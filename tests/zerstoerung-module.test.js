@@ -40,7 +40,7 @@ test('Alles, was andere Dateien aufrufen, ist definiert (Zeichnen, Takt, Filter,
 
 test('Jede Aktion aus CZ_ACTS hat Name und { dur, start, step } – keine Sofort-Hüllen ohne Animation', () => {
   const { api } = load();
-  assert.equal(api.CZ_ACTS.length, 21);
+  assert.equal(api.CZ_ACTS.length, 27);
   api.CZ_ACTS.forEach(id => {
     const A = api.CZ_DO[id]; assert.ok(A, id); assert.ok(api.CZ_NAMES[id], id);
     assert.equal(typeof A.start, 'function', id); assert.equal(typeof A.step, 'function', id);
@@ -64,7 +64,7 @@ test('Material-Reaktionen: gleiche Schlüssel wie die Physik, Aktions-Werte übe
 test('Verdrahtung: Schnitt, Zertrümmern und Feuer fragen das Material; die Aktion ist bekannt', () => {
   const s = czSource();
   assert.match(s, /C\.pieces\.push\(p\); czMatOnCut\(C, T, F, off, cut, src\); return p;/);
-  assert.match(s, /n = Math\.max\(1, Math\.round\(n \* czMatCfg\(.*\)\.shatterK\)\)/);
+  assert.match(s, /n = Math\.max\(1, Math\.round\(n \* czMatCfg\(.*\)\.shatterK\)\)|const mat = czMatCfg\(T\.kind === 'src' \? T\.el : T\.ref\.src, actId\);/);
   assert.match(s, /hp: czMatCfg\(el, C\.actId\)\.fireHp/);
   assert.match(s, /let A = CZ_DO\[id\]; C\.actId = id;/);
   assert.match(s, /C\._crack = crack0; return made;/, 'Zertrümmern setzt die Glas-Sprung-Sperre zurück');
