@@ -66,3 +66,7 @@
 .qneu .qhtools .qq,.qneu .qhtools .qq:first-child{background:linear-gradient(#fdfbff,#ece4fb)!important;border:2px solid #1a1030!important;border-bottom-width:6px!important;border-right-width:3px!important;box-shadow:inset 0 0 0 2px #fff,inset 0 -3px 0 2px #cdbdf0!important;padding:6px 2px 5px!important;transition:none}
 .qneu .qhtools .qq:active{transform:translateY(3px)!important;border-bottom-width:3px!important;margin:0 0 3px!important;background:#e2d6fa!important}
 .qneu .qhtools .qqhard.on{background:linear-gradient(#3b3a7a,#2b2a5e)!important;box-shadow:inset 0 0 0 2px #5b59a8!important}
+/* v3.289: Der Browser korrigiert beim Neuaufbau selbst die Scroll-Lage (Scroll-Anchoring) und kämpft damit gegen die eigene Wiederherstellung → Ruckeln. Aus. */
+#view,.sheet,#mbody{overflow-anchor:none}
+.sheet{-webkit-overflow-scrolling:touch}
+.catbody .pickrow,.sqmini{touch-action:manipulation}

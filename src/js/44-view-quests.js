@@ -226,13 +226,18 @@ function stdQuestPick(cat0, onPick, onBack) {
   draw();
 }
 function starterQuests(fromOnboarding) {
-  const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name));
+  const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name)); let _sqScroll = false;
   const draw = () => {
     const body = openModal('Quests auswählen', `<p>Jede Kategorie trainiert eine Eigenschaft deines Pixelmonsters.</p>
       ${CATS.filter(c => PRESETS[c.id]).map(c => { const n = PRESETS[c.id].filter((p, i) => sel.has(c.id + i)).length; const isOpen = open === c.id; return `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-oc="${c.id}">${catIc(c, 26)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait} · ${c.desc}</small></span>${n ? `<span class="pill" style="background:#3fbf55">${n} GEWÄHLT</span>` : ''}<em>${isOpen ? '▾' : '▸'}</em></button>${isOpen ? `<div class="catbody">${PRESETS[c.id].map((p, i) => { const k = c.id + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><br><small>${dup ? 'Schon angelegt' : (p.mini ? 'Mini: ' + esc(p.mini) : '') + (p.type === 'count' ? ' · Zählen' : p.type === 'once' ? ' · Einmalig' : p.days ? ' · ' + p.days.map(x => WD[x]).join(' ') : ' · täglich')}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>` : ''}</div>`; }).join('')}
       <div class="sticky-foot"><button class="btn" id="sqnew" style="margin-bottom:6px">＋ Eigene Quest erstellen</button><button class="btn pri" id="sqok">${sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen')}</button></div>`, fromOnboarding ? obOnClose('quests') : null); readable(body);
-    body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; sfx('sel'); draw(); });
-    body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk; if (sel.has(k)) sel.delete(k); else sel.add(k); sfx('sel'); draw(); });
+    body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; _sqScroll = !!open; sfx('sel'); draw(); });
+    /* v3.289: Ein Tipp auf eine Vorlage baut das Fenster NICHT mehr neu auf (das war das Ruckeln/Springen): nur Haken, Zähler und Knopf werden umgeschaltet. */
+    body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
+      b.classList.toggle('on', on); const ck = b.querySelector('.chk'); if (ck) { ck.classList.toggle('on', on); ck.textContent = on ? '✓' : ''; }
+      const cid = k.replace(/\d+$/, ''), n = PRESETS[cid].filter((q, i) => sel.has(cid + i)).length, hd = body.querySelector(`[data-oc="${cid}"]`);
+      if (hd) { let pl = hd.querySelector('.pill'); if (n && !pl) { pl = document.createElement('span'); pl.className = 'pill'; pl.style.background = '#3fbf55'; hd.insertBefore(pl, hd.querySelector('em')); } if (pl) { if (n) pl.textContent = n + ' GEWÄHLT'; else pl.remove(); } }
+      const ok = $('#sqok', body); if (ok) ok.textContent = sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen'); });
     const commit = () => sel.forEach(k => { const cat = k.replace(/\d+$/, ''), i = +k.slice(cat.length); const p = PRESETS[cat][i]; S.habits.push({id: uid(), name: p.t, cat, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
     $('#sqok', body).onclick = () => {
       commit();
@@ -245,7 +250,7 @@ function starterQuests(fromOnboarding) {
       if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
       else { afterChange(); habitModal(); }
     };
-    const mb = $('#mbody'); if (mb && open) { const el = mb.querySelector(`[data-oc="${open}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }
+    const mb = $('#mbody'); if (mb && open && _sqScroll) { _sqScroll = false; const el = mb.querySelector(`[data-oc="${open}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }   // nur beim Aufklappen, nicht bei jedem Tipp
   };
   draw();
 }

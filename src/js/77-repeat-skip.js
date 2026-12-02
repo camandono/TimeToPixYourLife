@@ -101,7 +101,7 @@ function bindQuestSwipe(root = document) {
     card.addEventListener('pointermove', e => { if (!on) return; const mx = e.clientX - x0, my = e.clientY - y0;
       if (!lock) { if (Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.5) lock = 'x'; else if (Math.abs(my) > 10) { lock = 'y'; on = false; return; } }
       if (lock === 'x') { dx = Math.min(0, mx); card.style.transform = `translateX(${dx}px)`; card.classList.toggle('swiping', dx < -70); } }, {passive: true});
-    const end = () => { if (!on) return; on = false; const go = lock === 'x' && dx < -70; card.style.transition = 'transform .15s'; card.style.transform = ''; setTimeout(() => { card.style.transition = ''; card.classList.remove('swiping'); }, 160);
+    const end = () => { if (!on) return; on = false; if (lock !== 'x') return; const go = dx < -70; card.style.transition = 'transform .15s'; card.style.transform = ''; setTimeout(() => { card.style.transition = ''; card.classList.remove('swiping'); }, 160);   /* v3.289: Tipp oder Hochscrollen fasst die Karte nicht mehr an */
       if (lock === 'x') { card._noclick = true; setTimeout(() => card._noclick = false, 250); } if (go) skipToday(card.dataset.hid); };
     card.addEventListener('pointerup', end); card.addEventListener('pointercancel', () => { on = false; card.style.transform = ''; card.classList.remove('swiping'); });
     card.addEventListener('click', e => { if (card._noclick) { e.stopPropagation(); e.preventDefault(); } }, true);

@@ -93,8 +93,10 @@ function modalSig(el) { if (!el || !el.getAttribute) return ''; const a = [...el
 function modalAnchorGet(sheet) { const T = _mTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !sheet.contains(T.el)) return null; const sig = modalSig(T.el); if (!sig) return null;
   const same = [...sheet.querySelectorAll(T.el.tagName)].filter(e => modalSig(e) === sig); return { sig, tag: T.el.tagName, idx: same.indexOf(T.el), y: T.el.getBoundingClientRect().top }; }   // Bildschirm-Lage (das Blatt selbst kann wachsen/schrumpfen)
 function modalAnchorKeep(sheet, fresh, A) { if (!A) return; const L = [...fresh.querySelectorAll(A.tag)].filter(e => modalSig(e) === A.sig), el = L[Math.max(0, Math.min(L.length - 1, A.idx))]; if (!el) return;
-  const fix = () => { const y = el.getBoundingClientRect().top; if (Math.abs(y - A.y) > 1) sheet.scrollTop += y - A.y; };
-  fix(); requestAnimationFrame(fix); [60, 150, 300, 500].forEach(ms => setTimeout(() => { if (el.isConnected) fix(); }, ms));   // auch nach Nacharbeiten (ausgeblendete Bereiche, Zurück-Knopf, Bilder)
+  let stop = false; const halt = () => { stop = true; ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(n => sheet.removeEventListener(n, halt, true)); };   // v3.289: wer scrollt, wird nicht mehr zurückgezogen
+  const fix = () => { if (stop) return; const y = el.getBoundingClientRect().top; if (Math.abs(y - A.y) > 1) sheet.scrollTop += y - A.y; };
+  fix(); requestAnimationFrame(fix); ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(n => sheet.addEventListener(n, halt, {capture: true, passive: true, once: true}));
+  [60, 150, 300, 500].forEach(ms => setTimeout(() => { if (el.isConnected) fix(); }, ms)); setTimeout(halt, 600);   // auch nach Nacharbeiten (ausgeblendete Bereiche, Zurück-Knopf, Bilder)
   if (_mTap) _mTap.el = el; }
 function openModal(title, html, onClose) {
   const _sttip = document.getElementById('sttip'); if (_sttip) _sttip.style.display = 'none'; document.querySelectorAll('.tipbub').forEach(el => el.remove());

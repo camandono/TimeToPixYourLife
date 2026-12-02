@@ -64,6 +64,16 @@ function checkVersionNews() {
   S.settings = S.settings || {}; S.settings.seenVersion = APP_VERSION; save();
   $('#vok', body).onclick = () => closeModal();
 }
+/* v3.289: Nach einem Tipp (z. B. Quest abhaken) baut renderView die Ansicht neu auf. Sortiert sich die Liste um oder ändert sich die Höhe darüber,
+   sprang bisher alles. Jetzt: das angetippte Element wird am Neuaufbau wiedererkannt (data-hid / id / data-Attribut) und bleibt an seiner Bildschirm-Stelle. */
+let _vTap = null;
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', e => { const t = e.target && e.target.closest && e.target.closest('#view [data-hid], #view [data-q], #view [data-inc], #view [data-dec], #view [data-ck], #view [id], #view [data-id]'); _vTap = t ? { el: t, t: Date.now() } : null; }, { capture: true, passive: true });
+function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-q', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
+  const card = own.startsWith('data-') && el.closest ? el.closest('[data-hid]') : null; if (card && card.dataset.hid) return `[data-hid="${CSS.escape(card.dataset.hid)}"]`;
+  return `[${own}="${CSS.escape(g(own))}"]`; }
+function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; const sel = viewAnchorSel(T.el); if (!sel) return null;
+  const host = v.querySelector(sel); if (!host) return null; return { sel, y: host.getBoundingClientRect().top }; } catch (e) { logErr('42:anchor', e); return null; } }
+function viewAnchorKeep(v, A) { if (!A) return; try { const el = v.querySelector(A.sel); if (!el) return; const dy = el.getBoundingClientRect().top - A.y; if (Math.abs(dy) > 1) window.scrollTo(0, window.scrollY + dy); } catch (e) { logErr('42:anchorkeep', e); } }
 function renderView() {
   const _sttip = document.getElementById('sttip'); if (_sttip) _sttip.style.display = 'none'; document.querySelectorAll('.tipbub').forEach(el => el.remove());
   const v = $('#view');
@@ -75,9 +85,10 @@ function renderView() {
   const hs = v.dataset.tab === t ? hsGrab(v) : [];
   // neu in einem Puffer aufbauen und Icons vorzeichnen, dann in einem Rutsch tauschen (kein leerer Zwischenzustand)
   const sy = window.scrollY, sameTab = v.dataset.tab === t; v.style.minHeight = v.offsetHeight + 'px';
+  const anc = sameTab ? viewAnchorGet(v) : null;   // v3.289: angetipptes Element merken (Abhaken: Liste sortiert um, Element bleibt unter dem Finger)
   const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? viewQuests() : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
   hydrate(nv); v.replaceChildren(...nv.childNodes); v.dataset.tab = t;
-  bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) window.scrollTo(0, sy);
+  bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) { window.scrollTo(0, sy); viewAnchorKeep(v, anc); }
 
   try { if (stkEditing) { if (S.ui.tab !== 'pet') { stkEditing = false; stkToolbar(); } else { stkBind(); stkToolbar(); } } } catch (e) { logErr('42:40', e); }
   if (hs.length) hsPut($('#view'), hs);

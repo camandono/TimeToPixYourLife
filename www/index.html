@@ -2625,6 +2625,10 @@ body.breathing{overflow:hidden}
 .qneu .qhtools .qq,.qneu .qhtools .qq:first-child{background:linear-gradient(#fdfbff,#ece4fb)!important;border:2px solid #1a1030!important;border-bottom-width:6px!important;border-right-width:3px!important;box-shadow:inset 0 0 0 2px #fff,inset 0 -3px 0 2px #cdbdf0!important;padding:6px 2px 5px!important;transition:none}
 .qneu .qhtools .qq:active{transform:translateY(3px)!important;border-bottom-width:3px!important;margin:0 0 3px!important;background:#e2d6fa!important}
 .qneu .qhtools .qqhard.on{background:linear-gradient(#3b3a7a,#2b2a5e)!important;box-shadow:inset 0 0 0 2px #5b59a8!important}
+/* v3.289: Der Browser korrigiert beim Neuaufbau selbst die Scroll-Lage (Scroll-Anchoring) und kämpft damit gegen die eigene Wiederherstellung → Ruckeln. Aus. */
+#view,.sheet,#mbody{overflow-anchor:none}
+.sheet{-webkit-overflow-scrolling:touch}
+.catbody .pickrow,.sqmini{touch-action:manipulation}
 /* v3.257 Reiter „Mehr“ (Andi: „in Details steckt die Liebe“): jede Kachel bekommt ein eigenes Pixel-Motiv rechts unten
    (Zahnrad bei Einstellungen statt Strahlenkranz, Pokal bei Erfolgen …), alle Kacheln gleich hoch. Erzeugt aus ASCII-Zeichnungen. */
 .morepanel .menu{grid-auto-rows:1fr}
@@ -11463,8 +11467,10 @@ function modalSig(el) { if (!el || !el.getAttribute) return ''; const a = [...el
 function modalAnchorGet(sheet) { const T = _mTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !sheet.contains(T.el)) return null; const sig = modalSig(T.el); if (!sig) return null;
   const same = [...sheet.querySelectorAll(T.el.tagName)].filter(e => modalSig(e) === sig); return { sig, tag: T.el.tagName, idx: same.indexOf(T.el), y: T.el.getBoundingClientRect().top }; }   // Bildschirm-Lage (das Blatt selbst kann wachsen/schrumpfen)
 function modalAnchorKeep(sheet, fresh, A) { if (!A) return; const L = [...fresh.querySelectorAll(A.tag)].filter(e => modalSig(e) === A.sig), el = L[Math.max(0, Math.min(L.length - 1, A.idx))]; if (!el) return;
-  const fix = () => { const y = el.getBoundingClientRect().top; if (Math.abs(y - A.y) > 1) sheet.scrollTop += y - A.y; };
-  fix(); requestAnimationFrame(fix); [60, 150, 300, 500].forEach(ms => setTimeout(() => { if (el.isConnected) fix(); }, ms));   // auch nach Nacharbeiten (ausgeblendete Bereiche, Zurück-Knopf, Bilder)
+  let stop = false; const halt = () => { stop = true; ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(n => sheet.removeEventListener(n, halt, true)); };   // v3.289: wer scrollt, wird nicht mehr zurückgezogen
+  const fix = () => { if (stop) return; const y = el.getBoundingClientRect().top; if (Math.abs(y - A.y) > 1) sheet.scrollTop += y - A.y; };
+  fix(); requestAnimationFrame(fix); ['touchstart', 'wheel', 'pointerdown', 'keydown'].forEach(n => sheet.addEventListener(n, halt, {capture: true, passive: true, once: true}));
+  [60, 150, 300, 500].forEach(ms => setTimeout(() => { if (el.isConnected) fix(); }, ms)); setTimeout(halt, 600);   // auch nach Nacharbeiten (ausgeblendete Bereiche, Zurück-Knopf, Bilder)
   if (_mTap) _mTap.el = el; }
 function openModal(title, html, onClose) {
   const _sttip = document.getElementById('sttip'); if (_sttip) _sttip.style.display = 'none'; document.querySelectorAll('.tipbub').forEach(el => el.remove());
@@ -11795,6 +11801,16 @@ function checkVersionNews() {
   S.settings = S.settings || {}; S.settings.seenVersion = APP_VERSION; save();
   $('#vok', body).onclick = () => closeModal();
 }
+/* v3.289: Nach einem Tipp (z. B. Quest abhaken) baut renderView die Ansicht neu auf. Sortiert sich die Liste um oder ändert sich die Höhe darüber,
+   sprang bisher alles. Jetzt: das angetippte Element wird am Neuaufbau wiedererkannt (data-hid / id / data-Attribut) und bleibt an seiner Bildschirm-Stelle. */
+let _vTap = null;
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', e => { const t = e.target && e.target.closest && e.target.closest('#view [data-hid], #view [data-q], #view [data-inc], #view [data-dec], #view [data-ck], #view [id], #view [data-id]'); _vTap = t ? { el: t, t: Date.now() } : null; }, { capture: true, passive: true });
+function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-q', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
+  const card = own.startsWith('data-') && el.closest ? el.closest('[data-hid]') : null; if (card && card.dataset.hid) return `[data-hid="${CSS.escape(card.dataset.hid)}"]`;
+  return `[${own}="${CSS.escape(g(own))}"]`; }
+function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; const sel = viewAnchorSel(T.el); if (!sel) return null;
+  const host = v.querySelector(sel); if (!host) return null; return { sel, y: host.getBoundingClientRect().top }; } catch (e) { logErr('42:anchor', e); return null; } }
+function viewAnchorKeep(v, A) { if (!A) return; try { const el = v.querySelector(A.sel); if (!el) return; const dy = el.getBoundingClientRect().top - A.y; if (Math.abs(dy) > 1) window.scrollTo(0, window.scrollY + dy); } catch (e) { logErr('42:anchorkeep', e); } }
 function renderView() {
   const _sttip = document.getElementById('sttip'); if (_sttip) _sttip.style.display = 'none'; document.querySelectorAll('.tipbub').forEach(el => el.remove());
   const v = $('#view');
@@ -11806,9 +11822,10 @@ function renderView() {
   const hs = v.dataset.tab === t ? hsGrab(v) : [];
   // neu in einem Puffer aufbauen und Icons vorzeichnen, dann in einem Rutsch tauschen (kein leerer Zwischenzustand)
   const sy = window.scrollY, sameTab = v.dataset.tab === t; v.style.minHeight = v.offsetHeight + 'px';
+  const anc = sameTab ? viewAnchorGet(v) : null;   // v3.289: angetipptes Element merken (Abhaken: Liste sortiert um, Element bleibt unter dem Finger)
   const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? viewQuests() : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
   hydrate(nv); v.replaceChildren(...nv.childNodes); v.dataset.tab = t;
-  bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) window.scrollTo(0, sy);
+  bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) { window.scrollTo(0, sy); viewAnchorKeep(v, anc); }
 
   try { if (stkEditing) { if (S.ui.tab !== 'pet') { stkEditing = false; stkToolbar(); } else { stkBind(); stkToolbar(); } } } catch (e) { logErr('42:40', e); }
   if (hs.length) hsPut($('#view'), hs);
@@ -12274,13 +12291,18 @@ function stdQuestPick(cat0, onPick, onBack) {
   draw();
 }
 function starterQuests(fromOnboarding) {
-  const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name));
+  const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name)); let _sqScroll = false;
   const draw = () => {
     const body = openModal('Quests auswählen', `<p>Jede Kategorie trainiert eine Eigenschaft deines Pixelmonsters.</p>
       ${CATS.filter(c => PRESETS[c.id]).map(c => { const n = PRESETS[c.id].filter((p, i) => sel.has(c.id + i)).length; const isOpen = open === c.id; return `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-oc="${c.id}">${catIc(c, 26)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait} · ${c.desc}</small></span>${n ? `<span class="pill" style="background:#3fbf55">${n} GEWÄHLT</span>` : ''}<em>${isOpen ? '▾' : '▸'}</em></button>${isOpen ? `<div class="catbody">${PRESETS[c.id].map((p, i) => { const k = c.id + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><br><small>${dup ? 'Schon angelegt' : (p.mini ? 'Mini: ' + esc(p.mini) : '') + (p.type === 'count' ? ' · Zählen' : p.type === 'once' ? ' · Einmalig' : p.days ? ' · ' + p.days.map(x => WD[x]).join(' ') : ' · täglich')}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>` : ''}</div>`; }).join('')}
       <div class="sticky-foot"><button class="btn" id="sqnew" style="margin-bottom:6px">＋ Eigene Quest erstellen</button><button class="btn pri" id="sqok">${sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen')}</button></div>`, fromOnboarding ? obOnClose('quests') : null); readable(body);
-    body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; sfx('sel'); draw(); });
-    body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk; if (sel.has(k)) sel.delete(k); else sel.add(k); sfx('sel'); draw(); });
+    body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; _sqScroll = !!open; sfx('sel'); draw(); });
+    /* v3.289: Ein Tipp auf eine Vorlage baut das Fenster NICHT mehr neu auf (das war das Ruckeln/Springen): nur Haken, Zähler und Knopf werden umgeschaltet. */
+    body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
+      b.classList.toggle('on', on); const ck = b.querySelector('.chk'); if (ck) { ck.classList.toggle('on', on); ck.textContent = on ? '✓' : ''; }
+      const cid = k.replace(/\d+$/, ''), n = PRESETS[cid].filter((q, i) => sel.has(cid + i)).length, hd = body.querySelector(`[data-oc="${cid}"]`);
+      if (hd) { let pl = hd.querySelector('.pill'); if (n && !pl) { pl = document.createElement('span'); pl.className = 'pill'; pl.style.background = '#3fbf55'; hd.insertBefore(pl, hd.querySelector('em')); } if (pl) { if (n) pl.textContent = n + ' GEWÄHLT'; else pl.remove(); } }
+      const ok = $('#sqok', body); if (ok) ok.textContent = sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen'); });
     const commit = () => sel.forEach(k => { const cat = k.replace(/\d+$/, ''), i = +k.slice(cat.length); const p = PRESETS[cat][i]; S.habits.push({id: uid(), name: p.t, cat, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
     $('#sqok', body).onclick = () => {
       commit();
@@ -12293,7 +12315,7 @@ function starterQuests(fromOnboarding) {
       if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
       else { afterChange(); habitModal(); }
     };
-    const mb = $('#mbody'); if (mb && open) { const el = mb.querySelector(`[data-oc="${open}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }
+    const mb = $('#mbody'); if (mb && open && _sqScroll) { _sqScroll = false; const el = mb.querySelector(`[data-oc="${open}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }   // nur beim Aufklappen, nicht bei jedem Tipp
   };
   draw();
 }
@@ -22092,7 +22114,7 @@ function flushAll(why) {
   try { if (_mActive(_modGuard) && typeof _modGuard.keep === 'function') _modGuard.keep(); } catch (e) { logErr('flush:keep:' + why, e); }
   try { if (typeof S !== 'undefined' && S) saveNow(); } catch (e) { logErr('flush:save:' + why, e); }
 }
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll('hidden'); });
   ['pagehide', 'beforeunload', 'freeze'].forEach(t => (t === 'freeze' ? document : window).addEventListener(t, () => flushAll(t)));
   setInterval(() => flushAll('takt'), 30000);
@@ -25481,7 +25503,7 @@ function bindQuestSwipe(root = document) {
     card.addEventListener('pointermove', e => { if (!on) return; const mx = e.clientX - x0, my = e.clientY - y0;
       if (!lock) { if (Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.5) lock = 'x'; else if (Math.abs(my) > 10) { lock = 'y'; on = false; return; } }
       if (lock === 'x') { dx = Math.min(0, mx); card.style.transform = `translateX(${dx}px)`; card.classList.toggle('swiping', dx < -70); } }, {passive: true});
-    const end = () => { if (!on) return; on = false; const go = lock === 'x' && dx < -70; card.style.transition = 'transform .15s'; card.style.transform = ''; setTimeout(() => { card.style.transition = ''; card.classList.remove('swiping'); }, 160);
+    const end = () => { if (!on) return; on = false; if (lock !== 'x') return; const go = dx < -70; card.style.transition = 'transform .15s'; card.style.transform = ''; setTimeout(() => { card.style.transition = ''; card.classList.remove('swiping'); }, 160);   /* v3.289: Tipp oder Hochscrollen fasst die Karte nicht mehr an */
       if (lock === 'x') { card._noclick = true; setTimeout(() => card._noclick = false, 250); } if (go) skipToday(card.dataset.hid); };
     card.addEventListener('pointerup', end); card.addEventListener('pointercancel', () => { on = false; card.style.transform = ''; card.classList.remove('swiping'); });
     card.addEventListener('click', e => { if (card._noclick) { e.stopPropagation(); e.preventDefault(); } }, true);
