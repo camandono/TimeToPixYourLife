@@ -68,14 +68,69 @@ function czMatOnCut(C, T, F, off, cut, src) {
   const mx = (ax + bx) / 2, my = (ay + by) / 2, a = Math.atan2(by - ay, bx - ax) + Math.PI / 2 + czR(-.5, .5), dx = Math.cos(a) * 400, dy = Math.sin(a) * 400;
   C._crack = 1; try { if (czSlice(C, T, mx - dx, my - dy, mx + dx, my + dy, false, .6) && typeof walkSnd === 'function') walkSnd('crack', true); } finally { C._crack = 0; }
 }
-/* Zertrümmern: mehrere Schnitte durch einen Punkt, Teile fliegen auseinander (für Explosionen auf schon Beschädigtes) */
-function czShatter(C, T, X, Y, n = 3, pow = 1.6) {
-  n = Math.max(1, Math.round(n * czMatCfg(T.kind === 'src' ? T.el : T.ref.src, C.actId).shatterK));   // v3.274: Glas in viele, Metall in wenige Stücke
-  let made = 0; const base = Math.random() * Math.PI; const crack0 = C._crack; C._crack = 1;   // beim Zertrümmern keine zusätzlichen Glas-Sprünge
-  for (let i = 0; i < n; i++) { const a = base + i * Math.PI / n + czR(-.25, .25), dx = Math.cos(a) * 400, dy = Math.sin(a) * 400;
+/* Zertrümmern: mehrere Schnitte durch einen Punkt, Teile fliegen auseinander (für Explosionen auf schon Beschädigtes).
+   v3.288: actId bestimmt das Shatter-Pattern (bombe=radial, laser=clean cuts, wirbel=spiral, splitter=chaotic, freeze=crystalline, etc.) */
+function czShatter(C, T, X, Y, n = 3, pow = 1.6, actId = C.actId) {
+  const mat = czMatCfg(T.kind === 'src' ? T.el : T.ref.src, actId);
+  n = Math.max(1, Math.round(n * mat.shatterK));
+  let made = 0; const base = Math.random() * Math.PI; const crack0 = C._crack; C._crack = 1;
+
+  // Pattern-spezifische Schnitt-Anzahl und Winkel
+  let cuts = n, angleOffset = 0, spiral = false, jitter = .25;
+  switch (actId) {
+    case 'bombe': case 'mini_bombe': cuts = n + 1; break;           // radial, mehr Schnitte
+    case 'laser': cuts = Math.max(2, n - 1); angleOffset = Math.PI / 2; break; // saubere Kreuz-Schnitte
+    case 'wirbel': cuts = n + 2; spiral = true; jitter = .4; break; // spiralförmig
+    case 'splitter': cuts = n + 3; jitter = .6; break;              // chaotisch viele
+    case 'freeze': cuts = n + 1; angleOffset = Math.PI / 4; break;  // kristallin (45°)
+    case 'plasma': cuts = n + 2; jitter = .35; break;               // unregelmäßig
+    case 'bomber': cuts = n; jitter = .3; break;                    // Bomben aus der Luft
+    case 'energie': cuts = Math.max(2, n - 1); break;               // gerader Strahl
+    case 'blitz': cuts = n + 1; jitter = .5; break;                 // verzweigt
+    default: break;
+  }
+
+  for (let i = 0; i < cuts; i++) {
+    let a = base + i * Math.PI / cuts + czR(-jitter, jitter);
+    if (spiral) a += i * .8; // Spiral-Versatz
+    a += angleOffset;
+    const dx = Math.cos(a) * 400, dy = Math.sin(a) * 400;
     const Ts = [T].concat(C.pieces.filter(p => p.src === (T.kind === 'src' ? T.el : T.ref.src)).slice(-4).map(czPartOfPiece));
-    for (const U of Ts) { const F = czPartFrame(U), L = czToLocal(U, F, X, Y); if (!czPointIn(U.poly, L)) continue; if (czSlice(C, U, X - dx, Y - dy, X + dx, Y + dy, false, pow)) made++; } }
+    for (const U of Ts) { const F = czPartFrame(U), L = czToLocal(U, F, X, Y); if (!czPointIn(U.poly, L)) continue; if (czSlice(C, U, X - dx, Y - dy, X + dx, Y + dy, false, pow)) made++; }
+  }
   C._crack = crack0; return made;
+}
+
+/* v3.288: Action-spezifische Partikel bei Schnitten */
+function czMatOnCut(C, T, F, off, cut, src) {
+  const M = czMatCfg(src, C.actId), i = off.findIndex(q => q.e === cut); if (i < 0) return;
+  const [ax, ay] = czToScreen(T, F, off[i]), [bx, by] = czToScreen(T, F, off[(i + 1) % off.length]), L = Math.hypot(bx - ax, by - ay) || 1;
+
+  // Base spark/fray from material
+  for (let k = 0; k < M.spark; k++) { const e = Math.random(), sp = czR(80, 240), a = Math.atan2(by - ay, bx - ax) + (Math.random() < .5 ? -1 : 1) * Math.PI / 2 + czR(-.6, .6);
+    C.parts.push({ k: 'spark', x: ax + (bx - ax) * e, y: ay + (by - ay) * e, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, g: 900, life: czR(.25, .55), r: czR(1.2, 2.2), c: pick(M.sparkCol) }); }
+  for (let k = 0; k < M.fray; k++) { const e = Math.random(); C.parts.push({ k: 'dust', x: ax + (bx - ax) * e, y: ay + (by - ay) * e, vx: czR(-50, 50), vy: czR(-70, -10), g: 300, life: czR(.4, .8), r: czR(1.2, 2.4), c: pick(M.frayCol || ['#d8d0c4']) }); }
+
+  // Action-spezifische Extra-Partikel
+  const act = C.actId;
+  if (act === 'laser' || act === 'plasma') {
+    // Laser/Plasma: glühende Linie entlang der Schnittkante
+    for (let k = 0; k < 4; k++) { const e = k / 3; C.parts.push({ k: 'glow', x: ax + (bx - ax) * e, y: ay + (by - ay) * e, vx: czR(-10, 10), vy: czR(-10, 10) - 30, g: 0, life: czR(.6, 1.2), r: czR(2, 5), c: act === 'laser' ? '#ff4400' : '#ff00ff' }); }
+  } else if (act === 'freeze') {
+    // Freeze: Eis-Kristalle
+    for (let k = 0; k < 3; k++) { const e = Math.random(); C.parts.push({ k: 'ice', x: ax + (bx - ax) * e, y: ay + (by - ay) * e, vx: czR(-20, 20), vy: czR(-40, -5), g: 100, life: czR(.8, 1.5), r: czR(2, 4), c: pick(['#a0e0ff', '#c0f0ff', '#ffffff']) }); }
+  } else if (act === 'splitter' || act === 'bombe' || act === 'mini_bombe') {
+    // Explosionen: extra Funken & Rauch
+    for (let k = 0; k < 3; k++) { C.parts.push({ k: 'smoke', x: (ax + bx) / 2 + czR(-10, 10), y: (ay + by) / 2 + czR(-10, 10), vx: czR(-20, 20), vy: czR(-30, -5), life: czR(.5, 1), r: czR(4, 8), c: 'rgba(60,50,40,' }); }
+  } else if (act === 'wirbel') {
+    // Wirbel: spiralförmige Partikel
+    for (let k = 0; k < 3; k++) { const a = k * 2.1; C.parts.push({ k: 'dust', x: (ax + bx) / 2, y: (ay + by) / 2, vx: Math.cos(a) * czR(30, 80), vy: Math.sin(a) * czR(30, 80) - 20, g: 50, life: czR(.5, 1), r: czR(2, 4), c: '#c9b8e8' }); }
+  }
+
+  // Glas-Riss-Chance (nur bei kalten Schnitten)
+  if (cut.hot || !M.crack || C._crack || Math.random() >= M.crack || C.pieces.length >= CZ_DMG.pieceMax - 1 || L < 24) return;
+  const mx = (ax + bx) / 2, my = (ay + by) / 2, a = Math.atan2(by - ay, bx - ax) + Math.PI / 2 + czR(-.5, .5), dx = Math.cos(a) * 400, dy = Math.sin(a) * 400;
+  C._crack = 1; try { if (czSlice(C, T, mx - dx, my - dy, mx + dx, my + dy, false, .6) && typeof walkSnd === 'function') walkSnd('crack', true); } finally { C._crack = 0; }
 }
 /* v3.257 Senkrechter Schnitt – v3.259 über das Schadensgedächtnis */
 function czCutV(C, el, f) { const T = czPartFor(C, el); if (!T) return false; f = clamp(f, .12, .88); const F = czPartFrame(T), [x1, y1] = czToScreen(T, F, { x: T.w * (f + czR(-.04, .04)), y: -20 }), [x2, y2] = czToScreen(T, F, { x: T.w * (f + czR(-.04, .04)), y: T.h + 20 });

@@ -585,6 +585,86 @@ const CZ_DO = {
     c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(S.x, S.y, 0, S.x, S.y, 80); g.addColorStop(0, 'rgba(255,200,100,.4)'); g.addColorStop(1, 'rgba(255,150,50,0)'); c.fillStyle = g; c.beginPath(); c.arc(S.x, S.y, 80, 0, Math.PI * 2); c.fill(); c.restore(); }
   }
 };
+/* ===== v3.288: LEICHTE AKTIONEN (wenig Schaden, viel Flair) ===== */
+CZ_DO.kratzer = { dur: 2.0,
+  start(C) { const o = C.o, L = czTargets({ noDevice: true, small: true }); if (!L.length) return null; const el = pick(czPickNear(L, o.x, o.y).slice(0, 8)), T = czTop(el);
+    czHop(o, T.x, T.y, performance.now()); return { el, a: czR(.3, .7), b: czR(.3, .7), dir: Math.random() < .5 ? -1 : 1 }; },
+  step(C, A, o, t, dt) { o.cz.pose = { turn: A.dir, mood: t < 1 ? 'surprised' : 'happy', armsUp: t > .5 && t < 1.5 };
+    if (t > 1.2 && !A.cut) { A.cut = 1; if (!A.el.isConnected) return true; czCut(C, A.el, A.a, A.b); walkSnd('swoosh', true); setTimeout(() => walkSnd('tap', true), 60); }
+    return t > A.dur; },
+  draw(c, C, A, o, t, x, y) { if (t < 1.5) return; const R = A.el.getBoundingClientRect(); if (!R) return;
+    c.save(); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2; c.lineCap = 'round'; c.shadowColor = '#fff'; c.shadowBlur = 4;
+    for (let i = 0; i < 3; i++) { const yy = R.top + R.height * (A.a + (A.b - A.a) * i / 2), xx1 = R.left - 8, xx2 = R.right + 8;
+      c.beginPath(); c.moveTo(xx1 + Math.sin(t * 10 + i) * 3, yy); c.lineTo(xx2 + Math.sin(t * 10 + i) * 3, yy); c.stroke(); } c.restore(); } };
+
+CZ_DO.funken = { dur: 2.5,
+  start(C) { const o = C.o, L = czTargets({ noDevice: false }); if (!L.length) return null; const el = czPickTarget(C, L, o) || pick(L), T = czTop(el);
+    czHop(o, T.x, T.y, performance.now()); return { el, x: T.x, y: T.y, phase: 'charge' }; },
+  step(C, A, o, t, dt) {
+    if (t < .8) { o.cz.pose = { mood: 'surprised', armsUp: true, squash: 1 + Math.sin(t * 20) * .5 };
+      if (Math.random() < .4) { const a = Math.random() * 6.28, d = czR(20, 60); C.parts.push({ k: 'spark', x: o.x + o.m + Math.cos(a) * d, y: o.y - o.hh * .5 + Math.sin(a) * d, vx: Math.cos(a) * czR(40, 100), vy: Math.sin(a) * czR(40, 100) - 30, g: 0, life: czR(.3, .5), r: czR(1.5, 3), c: pick(['#ffe14f', '#ffcf3f', '#ffffff', '#bff6ff']) }); }
+      return false; }
+    o.cz.pose = { mood: 'happy', armsUp: Math.floor(t * 4) % 2 === 0, bub: 'heart' };
+    if (Math.random() < .6) { const a = Math.random() * 6.28, v = czR(60, 150); C.parts.push({ k: 'glow', x: A.x, y: A.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 50, g: 100, life: czR(.5, 1.2), r: czR(2, 5), c: pick(['#ffe14f', '#ffcf3f', '#ffffff', '#ff8a00', '#bff6ff']) }); }
+    if (!A.boom && t > 1.5) { A.boom = 1; walkSnd('zap', true); C.light = .3; czQuakeInit(.2, 0, 0, .1); }
+    return t > A.dur; },
+  draw(c, C, A, o, t, x, y) { if (t < .8) return;
+    const px = A.x, py = A.y; c.save(); c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 4; i++) { const r = 8 + Math.sin(t * 15 + i) * 4 + i * 6, a = 1 - i * .2;
+      const g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(255,240,180,${a})`); g.addColorStop(1, 'rgba(255,180,50,0)'); c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill(); } c.restore(); } };
+
+CZ_DO.wohlfuehl = { dur: 3.0,
+  start(C) { const o = C.o, L = czTargets({ noDevice: false }); if (!L.length) return null; const el = czPickTarget(C, L, o) || pick(L), T = czTop(el);
+    czHop(o, T.x, T.y, performance.now()); return { el, x: T.x, y: T.y, heal: [] }; },
+  step(C, A, o, t, dt) {
+    if (t < 1.5) { o.cz.pose = { mood: 'surprised', armsUp: true, squash: 1, turn: Math.sin(t * 8) > 0 ? 1 : -1 };
+      if (Math.random() < .3) { const a = Math.random() * 6.28, r = czR(30, 100); C.parts.push({ k: 'glow', x: A.x + Math.cos(a) * r, y: A.y + Math.sin(a) * r, vx: -Math.cos(a) * r * .5, vy: -Math.sin(a) * r * .5 - 20, g: 0, life: czR(.8, 1.5), r: czR(3, 7), c: pick(['#6fd06a', '#a8e890', '#c8f8b0', '#8fffa0']) }); }
+      return false; }
+    o.cz.pose = { mood: 'happy', armsUp: false, squash: .3, bub: 'heart' };
+    // Leichte Heilung: burn/wet/gray reduzieren bei getroffenen Elementen
+    if (!A.healed) { A.healed = 1; czParts(C).forEach(T => { if (T.kind === 'src' && T.ref) { const r = T.ref; const d = Math.hypot(T.el.getBoundingClientRect().left + T.el.offsetWidth / 2 - A.x, T.el.getBoundingClientRect().top + T.el.offsetHeight / 2 - A.y); if (d < 200) { r.burn = Math.max(0, r.burn - .15); r.wet = Math.max(0, r.wet - .1); r.gray = Math.max(0, r.gray - .2); r.lit = .3; C.parts.push({ k: 'glow', x: A.x, y: A.y, vx: czR(-30, 30), vy: czR(-50, -10), g: 0, life: 1, r: czR(4, 8), c: '#6fd06a' }); } } }); }
+    C.light = .2 * Math.sin(t);
+    return t > A.dur; },
+  draw(c, C, A, o, t, x, y) {
+    c.save(); c.globalCompositeOperation = 'lighter'; const px = A.x, py = A.y;
+    for (let i = 0; i < 3; i++) { const r = 20 + Math.sin(t * 5 + i) * 10 + i * 15, a = .15 - i * .04;
+      const g = c.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(110,220,120,${a})`); g.addColorStop(.5, `rgba(80,200,100,${a * .5})`); g.addColorStop(1, 'rgba(60,180,80,0)'); c.fillStyle = g; c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill(); } c.restore(); } };
+
+CZ_DO.pixelstaub = { dur: 2.0,
+  start(C) { const o = C.o, L = czTargets({ noDevice: false }); if (!L.length) return null; const el = czPickTarget(C, L, o) || pick(L), T = czTop(el);
+    czHop(o, T.x, T.y, performance.now()); return { el, x: T.x, y: T.y }; },
+  step(C, A, o, t, dt) {
+    o.cz.pose = { mood: t < 1 ? 'surprised' : 'happy', armsUp: t > .5, squash: .5 + Math.sin(t * 10) * .2, turn: Math.sin(t * 6) > 0 ? 1 : -1 };
+    // Feiner Pixelstaub-Sternenregen
+    if (Math.random() < .8) { const a = Math.random() * 6.28, v = czR(40, 120), life = czR(.5, 1.5); C.parts.push({ k: 'dust', x: A.x + czR(-60, 60), y: A.y + czR(-60, 60), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, g: 80, life, r: czR(1, 3), c: pick(['#ffffff', '#ffe14f', '#bff6ff', '#ffcf3f', '#c8f8b0', '#ffd8ff']) }); }
+    C.light = .15;
+    return t > A.dur; },
+  draw(c, C, A, o, t, x, y) { } };
+
+CZ_DO.mini_bombe = { dur: 2.8,
+  start(C) { const o = C.o, L = czTargets({ noDevice: false }); if (!L.length) return null; const el = czPickTarget(C, L, o) || pick(L), T = czTop(el), bx = clamp(T.x + czR(-T.r.width * .2, T.r.width * .2), 30, innerWidth - 30);
+    czHop(o, bx - 10, T.y, performance.now()); return { bx, by: T.y, el, ph: 0 }; },
+  step(C, A, o, t, dt, ts) {
+    if (t < .4) { o.cz.pose = { squash: 1, mood: 'happy', turn: 1 }; return false; }
+    if (!A.placed) { A.placed = 1; A.T = ts; walkSnd('fuse', true); const away = A.bx < innerWidth / 2 ? 1 : -1; const tx = clamp(A.bx + away * czR(80, 140), 30, innerWidth - 30); czHop(o, tx, clamp(A.by + czR(-60, 60), 120, otBotY() - 10), ts, .5); A.away = away; return false; }
+    o.cz.pose = { armsUp: true, mood: 'surprised', turn: -A.away, squash: 1 };
+    if (Math.random() < .4) C.parts.push({ k: 'spark', x: A.bx + 4, y: A.by - 16, vx: czR(-30, 30), vy: czR(-60, -20), g: 200, life: .25, r: 1.2, c: Math.random() < .5 ? '#ffe14f' : '#ff8a00' });
+    if (t > 1.8 && !A.boom) { A.boom = ts; czBoom(C, A.bx, A.by - 6, 80); C.light = .4; }
+    if (A.boom) o.cz.pose = { mood: 'happy', armsUp: Math.floor(t * 5) % 2 === 0, turn: -A.away };
+    return t > A.dur; },
+  draw(c, C, A, o, t) { if (A.boom || t < .4) return; const x = A.bx, y = A.by, r = 7; c.save(); const g = c.createRadialGradient(x - 2, y - r - 2, 1, x, y - r, r); g.addColorStop(0, '#6a6a7a'); g.addColorStop(1, '#0d0d14'); c.fillStyle = g; c.beginPath(); c.arc(x, y - r, r, 0, Math.PI * 2); c.fill(); c.fillStyle = '#2a2a34'; c.fillRect(x + 2, y - 2 * r - 2, 4, 4); c.strokeStyle = '#c8a060'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + 5, y - 2 * r - 2); c.quadraticCurveTo(x + 8, y - 2 * r - 7, x + 5, y - 2 * r - 10); c.stroke(); c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.arc(x - 2, y - r - 3, 2, 0, Math.PI * 2); c.fill(); c.restore(); } };
+
+CZ_DO.sanft = { dur: 2.5,
+  start(C) { const o = C.o, L = czTargets({ noDevice: false }); if (!L.length) return null; const el = czPickTarget(C, L, o) || pick(L), T = czTop(el);
+    czHop(o, T.x, T.y, performance.now()); return { el, targets: czPickNear(czTargets({ noDevice: false }), T.x, T.y).slice(0, 6) }; },
+  step(C, A, o, t, dt) {
+    o.cz.pose = { mood: 'happy', armsUp: Math.floor(t * 3) % 2 === 0, squash: .3 + Math.sin(t * 8) * .2, turn: Math.sin(t * 4) > 0 ? 1 : -1, bub: 'heart' };
+    // Elemente wiegen sich sanft hin und her
+    A.targets.forEach((el, i) => { const r = czRec(el); if (!r) return; const phase = i * .8 + t * 2; r.vx += Math.sin(phase) * 15 * dt; r.vy += Math.cos(phase) * 8 * dt; r.vr += Math.sin(phase * 1.3) * .03 * dt; r.shake = .2; });
+    C.light = .1;
+    return t > A.dur; },
+  draw(c, C, A, o, t, x, y) { } };
+
 /* v3.266 Zauber-Strahl: macht sichtbar, dass das Pixelmonster die Quelle ist (Orb an der Hand + zackiger Strahl zum Ziel) */
 function czCast(c, o, x, y, tx, ty, col, t, k = 1) {
   const hx = x + o.m * .8, hy = y - o.hh * .55, r = 4 + Math.sin(t * 25) * 1.2 + k * 3, n = 8, dx = tx - hx, dy = ty - hy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;

@@ -101,9 +101,9 @@ function czTick(o, w, ts, dt) {
      Angriffe, die zur Lage passen, öfter (viele Ziele → Fläche; wenige → präzise; brennt etwas → Wasser).
    - Kleine Geschichten: nach manchen Angriffen folgt mit 35 % ein passender (CZ_FOLLOW).
    - Tempo nach Größe: kurze Pausen nach kleinen, eine Verschnaufpause (mit Jubel-Pose) nach großen Angriffen. */
-const CZ_SIZE = { small: ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben'], mid: ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel'], big: ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'] };
+const CZ_SIZE = { small: ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben', 'kratzer', 'funken', 'pixelstaub', 'mini_bombe', 'sanft'], mid: ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel', 'wohlfuehl'], big: ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'] };
 const czActSize = id => CZ_SIZE.big.includes(id) ? 'big' : CZ_SIZE.mid.includes(id) ? 'mid' : 'small';
-const CZ_FOLLOW = { feuer: ['wasser'], blitz: ['energie', 'feuer'], ranke: ['feuer'], farbe: ['kritzel'], schraube: ['messer'], freeze: ['bombe', 'splitter'], wasser: ['blitz'] };
+const CZ_FOLLOW = { feuer: ['wasser'], blitz: ['energie', 'feuer'], ranke: ['feuer'], farbe: ['kritzel'], schraube: ['messer'], freeze: ['bombe', 'splitter'], wasser: ['blitz'], wohlfuehl: ['pixelstaub'], funken: ['kratzer'], mini_bombe: ['bombe'] };
 function czPickAct(C, pool, targets) {
   const hist = C.hist || [], many = (targets || []).length > 12, few = (targets || []).length < 5;
   const W = pool.map(id => { let w = 1 / (1 + 2 * hist.filter(h => h === id).length); if (hist[hist.length - 1] === id) w *= .15;
@@ -131,10 +131,10 @@ function czNextAct(C, ts) {
   const n = C.n;
   const progress = clamp(Math.max(1 - remainingCount / C._initialTotal, (n - 5) / 24), 0, 1);
   const fewLeft = remainingCount < 5 && n >= 7;
-  const small = ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben'];   // v3.276: + Bilder klauen, Buchstabensalat                                   // klein, präzise
-  const mid = ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel'];                              // mittel, Fläche
-  const big = ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter'];                                          // groß, spektakulär (nur gegen Ende)
-  const sweep = ['wut', 'blackhole', 'plasma', 'freeze', 'splitter', 'laser', 'bomber', 'wirbel', 'bombe'];     // Finale: letzte Stücke
+  const small = ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben', 'kratzer', 'funken', 'pixelstaub', 'mini_bombe', 'sanft'];   // v3.288: +5 leichte Aktionen
+  const mid = ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel', 'wohlfuehl'];
+  const big = ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'];
+  const sweep = ['wut', 'blackhole', 'plasma', 'freeze', 'splitter', 'laser', 'bomber', 'wirbel', 'bombe', 'mini_bombe'];     // Finale: letzte Stücke
   let pool;
   if (n < 5) pool = small;
   else if (fewLeft) {
@@ -180,14 +180,33 @@ function czPose(o, ts, ps) { const Z = o.cz; if (!Z) return {}; if (Z.mv) return
 /* ---------- Welt: Teile, Federn, Feuer, Wasser, Partikel (läuft jedes Bild, auch beim Zurückspulen) ---------- */
 function czWorld(C, dt, ts) {
   if (C.restore) return czFx(C, dt, ts);
-  document.querySelectorAll('.device').forEach(el => { if (el.classList.contains('czdark')) return; const r = C.recs.get(el);   // v3.266: Konsole/Ei beschädigt → LCD aus
-    if ((r && (r.burn > .2 || (r.poly && r.poly.some(q => q.e)))) || C.pieces.some(p => p.src === el) || C.fires.some(F => F.rec.el === el)) {
-      if (!document.getElementById('czdarkcss')) { const st = document.createElement('style'); st.id = 'czdarkcss'; st.textContent = '.device.czdark .bezel{background:#05030a repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)!important;animation:czdead .18s steps(2) infinite}.device.czdark .bezel>*:not(.glass):not(.cstripe):not(.ledrow){visibility:hidden!important}@keyframes czdead{50%{background-position:0 1px}}.czdark .lcdbox>*,.lcdbox.czdark>*,.czdark.bezel>*:not(.glass):not(.cstripe):not(.ledrow){visibility:hidden!important}.czdark.bezel,.czdark.lcdbox,.device.czdark .lcdbox{background:#05030a!important}'; document.head.appendChild(st); }
-      el.classList.add('czdark'); C.dark = true; if (r) r.czdark = true; } });
-  if (C.dark) document.querySelectorAll('.device:not(.czdark)').forEach(el => { el.classList.add('czdark'); const r = C.recs.get(el); if (r) r.czdark = true; });   /* v3.282 (Andi): einmal aus = bleibt aus – auch nach einem Neuaufbau des Geräts */
-  /* v3.276 (Andi: „zwei verschiedene kaputte Bilder, nicht alle Teile aus“): auch abgeschnittene Bruchstücke des Geräts zeigen den toten Bildschirm */
-  if (C.dark) C.pieces.forEach(p => { const n = p.inner; if (!n || !n.classList || n.classList.contains('czdark')) return; if (n.classList.contains('device') || (p.src && p.src.classList && (p.src.classList.contains('device') || (p.src.closest && p.src.closest('.device'))))) { n.classList.add('czdark'); if (p.src) { const r = C.recs.get(p.src); if (r) r.czdark = true; } } });   /* v3.282: alle Splitter des Geräts (auch Splitter von Splittern) bleiben dunkel */
-  C.recs.forEach(r => {   // Federn: zurück zur (verschobenen) Ruhelage, Scharnier pendelt, Fallen, Schweben
+
+  // v3.288: Performance-Budget – wenn Frame zu lange dauert, teure Updates skippen
+  const budget = CZ_CFG.tickBudgetMs || 12; const t0 = performance.now(); const overBudget = () => performance.now() - t0 > budget;
+
+  // Device-LCD aus: nur alle 3 Frames prüfen (spart querySelectorAll)
+  if (!C._devTick) C._devTick = 0; C._devTick = (C._devTick + 1) % 3;
+  if (C._devTick === 0) {
+    document.querySelectorAll('.device').forEach(el => { if (el.classList.contains('czdark')) return; const r = C.recs.get(el);
+      if ((r && (r.burn > .2 || (r.poly && r.poly.some(q => q.e)))) || C.pieces.some(p => p.src === el) || C.fires.some(F => F.rec.el === el)) {
+        if (!document.getElementById('czdarkcss')) { const st = document.createElement('style'); st.id = 'czdarkcss'; st.textContent = '.device.czdark .bezel{background:#05030a repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)!important;animation:czdead .18s steps(2) infinite}.device.czdark .bezel>*:not(.glass):not(.cstripe):not(.ledrow){visibility:hidden!important}@keyframes czdead{50%{background-position:0 1px}}.czdark .lcdbox>*,.czdark.lcdbox>*,.czdark.bezel>*:not(.glass):not(.cstripe):not(.ledrow){visibility:hidden!important}.czdark.bezel,.czdark.lcdbox,.device.czdark .lcdbox{background:#05030a!important}'; document.head.appendChild(st); }
+        el.classList.add('czdark'); C.dark = true; if (r) r.czdark = true; } });
+  }
+  if (C.dark && C._devTick === 0) document.querySelectorAll('.device:not(.czdark)').forEach(el => { el.classList.add('czdark'); const r = C.recs.get(el); if (r) r.czdark = true; });
+  if (C.dark && C._devTick === 0) C.pieces.forEach(p => { const n = p.inner; if (!n || !n.classList || n.classList.contains('czdark')) return; if (n.classList.contains('device') || (p.src && p.src.classList && (p.src.classList.contains('device') || (p.src.closest && p.src.closest('.device'))))) { n.classList.add('czdark'); if (p.src) { const r = C.recs.get(p.src); if (r) r.czdark = true; } } });
+
+  // Cached viewport bounds for off-screen culling
+  const vpTop = (((document.getElementById('topbar') || {}).offsetHeight) || 48) + 4, vpBot = innerHeight - 4, vpLeft = -100, vpRight = innerWidth + 100;
+
+  C.recs.forEach(r => {
+    if (overBudget()) return;   // v3.288: Zeitbudget überschritten → restliche Records skippen
+    // Off-screen culling: Records weit außerhalb des Viewports nur minimal updaten
+    const b = r.base; if (b.right < vpLeft || b.left > vpRight || b.bottom < vpTop || b.top > vpBot) {
+      r.shake = Math.max(0, r.shake - dt * 2); r.lit = Math.max(0, r.lit - dt * 3);
+      if (r.hueT != null) r.hueA = Math.min(1, (r.hueA || 0) + dt * 1.5);
+      czRecApply(r, ts); return;
+    }
+
     let wasHinge = false, wasDrop = false;
     if (r.mode === 'spring') { const k = 42, d = 7.5; r.vx += (-(r.tx - r.rest.tx) * k - r.vx * d) * dt; r.vy += (-(r.ty - r.rest.ty) * k - r.vy * d) * dt; r.vr += (-(r.rot - r.rest.rot) * k - r.vr * d) * dt; }
     else if (r.mode === 'hinge') { r.vr += (-Math.sin(r.rot - r.hingeRest) * 9 - r.vr * .9) * dt; if (ts > r.dropAt) { r.mode = 'drop'; r.vy = 0; walkSnd('clink'); wasHinge = true; } }
@@ -195,7 +214,6 @@ function czWorld(C, dt, ts) {
     else if (r.mode === 'float') { r.vy += ((r.rest.ty + Math.sin(ts / 700 + r.base.left) * 6) - r.ty) * 3 * dt - r.vy * 1.5 * dt; r.vr += ((r.rest.rot + Math.sin(ts / 900 + r.base.top) * .08) - r.rot) * 3 * dt - r.vr * 1.5 * dt; }
     r.tx += r.vx * dt; r.ty += r.vy * dt; r.rot += r.vr * dt; r.shake = Math.max(0, r.shake - dt * 2); r.lit = Math.max(0, r.lit - dt * 3); if (r.hueT != null) r.hueA = Math.min(1, (r.hueA || 0) + dt * 1.5);
     czRecApply(r, ts);
-    // v3.283: Wenn Element in Drop-Mode fällt oder stark verbrannt, wecke darauf liegende Stücke
     if ((wasHinge || wasDrop) && typeof czWakeRestingOn === 'function') czWakeRestingOn(C, r.el);
     if (r.burn > .85 && !r._burnWoke && typeof czWakeRestingOn === 'function') { czWakeRestingOn(C, r.el); r._burnWoke = true; }
   });
@@ -204,31 +222,34 @@ function czWorld(C, dt, ts) {
   const restingPieces = C.pieces.filter(p => p.rest && p.cl.isConnected);
   const pieceStacks = restingPieces.map(p => { if (!p._sr || _takt.n - p._srN > 6) { const b = p.cl.getBoundingClientRect(); p._sr = { x1: b.left + 4, x2: b.right - 4, y: b.top + 3 }; p._srN = _takt.n; } return { x1: p._sr.x1, x2: p._sr.x2, y: p._sr.y, piece: p }; });   // v3.267: ruhende Stücke bewegen sich nicht – nicht jedes Bild messen
 
+  // Viewport für Piece-Culling
+  const pcTop = vpTop - 200, pcBot = vpBot + 200, pcLeft = vpLeft - 100, pcRight = vpRight + 100;
+
   C.pieces.forEach(p => {
-    czPieceShadow(p); if (!p.rest) p.restT0 = 0;   // v3.282: Liegezeit zählt erst, wenn es wirklich liegt
-    if (p.dissolve && !p.rest) { const dd = Math.min(1, (ts - p.dissolveT0) / 600); p.cl.style.opacity = 1 - dd; if (dd >= 1) { p.gone = 1; p.cl.remove(); return; } }   // v3.267: angestoßene, halb aufgelöste Stücke tauchen nicht wieder voll auf
+    if (overBudget()) return;   // v3.288: Zeitbudget
+    // Off-screen culling: Pieces weit weg nur minimal updaten
+    const b = p.cl.getBoundingClientRect(); if (b.right < pcLeft || b.left > pcRight || b.bottom < pcTop || b.top > pcBot) {
+      if (!p.rest) { p.vy += 1500 * dt; p.y += p.vy * dt; p.x += p.vx * dt; p.rot += p.vr * dt; p.cl.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.rot.toFixed(3)}rad)`; }
+      if (p.y > innerHeight + 300) { p.gone = 1; p.cl.remove(); }   // weit unten raus → weg
+      return;
+    }
+
+    czPieceShadow(p); if (!p.rest) p.restT0 = 0;
+    if (p.dissolve && !p.rest) { const dd = Math.min(1, (ts - p.dissolveT0) / 600); p.cl.style.opacity = 1 - dd; if (dd >= 1) { p.gone = 1; p.cl.remove(); return; } }
     if (p.rest) {
-      // Auflösen: NUR sehr kleine Stücke (absolute Pixelgröße < 80px²) verschwinden langsam
-      // Keine zeitbasierte Auflösung für große Stücke – die bleiben liegen bis sie getroffen werden
       const area = p.poly ? Math.abs(czPolyArea(p.poly)) : p.w * p.h;
       if (!p.restT0) p.restT0 = ts;
-      if (!p.dissolve && (area < CZ_DMG.dissolveArea || (area < CZ_DMG.fadeArea && ts - p.restT0 > CZ_DMG.fadeAfter))) {   // v3.282: auch mittelkleine Teile verschwinden nach ein paar Sekunden
-        p.dissolve = 1; p.dissolveT0 = ts;
-      }
+      if (!p.dissolve && (area < CZ_DMG.dissolveArea || (area < CZ_DMG.fadeArea && ts - p.restT0 > CZ_DMG.fadeAfter))) { p.dissolve = 1; p.dissolveT0 = ts; }
       if (p.dissolve) {
         const d = Math.min(1, (ts - p.dissolveT0) / 600);
         p.cl.style.opacity = 1 - d;
-        // Beim Auflösen: Staub-Partikel
-        if (Math.random() < d * .15) {
-          const b = taktRect(p.cl);
-          czDust(C, b.left + b.width / 2, b.top + b.height / 2, 2);
-        }
+        if (Math.random() < d * .15) { const bb = taktRect(p.cl); czDust(C, bb.left + bb.width / 2, bb.top + bb.height / 2, 2); }
         if (d >= 1) { p.gone = 1; p.cl.remove(); }
         return;
       }
-      if (!czRestCheck(C, p, dt, ts, restingPieces)) return;   // v3.270: liegt es noch? Stütze weg/zerschnitten → es fällt weiter (czRestCheck setzt p.rest = 0)
+      if (!czRestCheck(C, p, dt, ts, restingPieces)) return;
     }
-    czPiecePhys(C, p, dt, ts, restingPieces);   // v3.270: Starrkörper-Physik mit echter Form (65-welt-zerstoerung-physik.js): Kippen über Ecken, Reibung, Abprall nach Material, Ruhe nur bei stabiler Lage; schreibt auch das Transform und räumt aus dem Bild gefallene Stücke weg
+    czPiecePhys(C, p, dt, ts, restingPieces);
   });
   // Entferne aufgegebene Stücke
   C.pieces = C.pieces.filter(p => !p.gone && p.cl.isConnected);
@@ -242,25 +263,34 @@ function czWorld(C, dt, ts) {
   czFx(C, dt, ts, pieceStacks);
 }
 function czFx(C, dt, ts, pieceStacks = []) {
-  czIceStep(C, dt);   // v3.276 Eis-Kristalle (wachsen, fliegen, tauen)
-  czVineStep(C, dt, ts);   // v3.276 Ranken welken und verschwinden
-  C.parts = C.parts.filter(q => (q.life -= dt) > 0); C.parts.forEach(q => { q.vy += (q.g || 0) * dt; q.x += q.vx * dt; q.y += q.vy * dt;
-    if (q.g && q.k !== 'smoke') { const W = innerWidth, B = otBotY(); if (q.x < 2 && q.vx < 0) { q.x = 2; q.vx = -q.vx * .45; } else if (q.x > W - 2 && q.vx > 0) { q.x = W - 2; q.vx = -q.vx * .45; } if (q.y > B && q.vy > 0) { q.y = B; q.vy = -q.vy * .3; q.vx *= .7; } }   // v3.278 (Andi): Handy-Wände – Trümmer prallen an Rand und Boden ab
+  // v3.288: Ice/Vine nur alle 2 Frames (spart Rechenzeit bei vielen Parts)
+  if (!C._fxTick) C._fxTick = 0; C._fxTick = (C._fxTick + 1) % 2;
+  if (C._fxTick === 0) { czIceStep(C, dt); czVineStep(C, dt, ts); }
+
+  // Partikel-Update mit Viewport-Culling
+  const W = innerWidth, B = otBotY(), ptLeft = -50, ptRight = W + 50, ptTop = -50, ptBot = B + 100;
+  C.parts = C.parts.filter(q => { q.life -= dt; if (q.life <= 0) return false;
+    // Off-screen culling: Partikel weit draußen sofort entfernen
+    if (q.x < ptLeft || q.x > ptRight || q.y < ptTop || q.y > ptBot) return false;
+    return true; });
+  C.parts.forEach(q => { q.vy += (q.g || 0) * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+    if (q.g && q.k !== 'smoke') { if (q.x < 2 && q.vx < 0) { q.x = 2; q.vx = -q.vx * .45; } else if (q.x > W - 2 && q.vx > 0) { q.x = W - 2; q.vx = -q.vx * .45; } if (q.y > B && q.vy > 0) { q.y = B; q.vy = -q.vy * .3; q.vx *= .7; } }
     if (q.dr) { q.vx *= Math.pow(q.dr, dt); q.vy *= Math.pow(q.dr, dt); } });
   { const pm = czWild() ? CZ_WILD.partMax : CZ_CFG.partMax; if (C.parts.length > pm) C.parts.splice(0, C.parts.length - pm); }
+
   const plats = (C._pT || 0) < ts ? (C._pl = czPlatsFor(null), C._pT = ts + 300, C._pl) : C._pl;
   // Kombiniere UI-Flächen mit liegenden Bruchstücken für Wasser-Kollision
   const allSurfaces = (plats || []).concat(pieceStacks.map(s => ({ x1: s.x1, x2: s.x2, y: s.y, el: s.piece.cl, arc: null })));
   C.drops = C.drops.filter(d => { d.vy += 1300 * dt; const y0 = d.y; d.x += d.vx * dt; d.y += d.vy * dt; if (d.y > innerHeight + 20) return false;
     if (d.vy <= 0) return true; let hit = null, hs = null;
     for (const q of allSurfaces) { if (q.el === d.from || d.x < q.x1 - 30 || d.x > q.x2 + 30) continue;
-      let sf; if (q.el && C.recs.has(q.el)) { const ty = czTopAt(C, q.el, d.x); sf = ty == null ? null : { y: ty, x1: q.x1, x2: q.x2 }; }   // v3.276: schief/angeschnitten → echte Oberkante (durch ein Loch fällt der Tropfen durch)
+      let sf; if (q.el && C.recs.has(q.el)) { const ty = czTopAt(C, q.el, d.x); sf = ty == null ? null : { y: ty, x1: q.x1, x2: q.x2 }; }
       else sf = q.arc ? czSurf(q, d.x) : (d.x >= q.x1 && d.x <= q.x2 ? { y: q.y, x1: q.x1, x2: q.x2 } : null);
       if (sf && sf.y >= y0 - 1 && sf.y <= d.y + 1 && (!hs || sf.y < hs.y)) { hit = q; hs = sf; } }
     if (!hit) return true;
     czSplash(C, d.x, hs.y, 3);
-    // Schaum/Blasen beim Aufprall
-    for (let i = 0; i < 3; i++) C.parts.push({ k: 'foam', x: d.x + czR(-8, 8), y: hs.y - 2, vx: czR(-30, 30), vy: czR(-60, -10), g: 200, life: czR(.5, 1.2), r: czR(2, 5), c: 'rgba(200,230,255,' });
+    // Schaum/Blasen beim Aufprall (reduziert auf 2 statt 3)
+    for (let i = 0; i < 2; i++) C.parts.push({ k: 'foam', x: d.x + czR(-8, 8), y: hs.y - 2, vx: czR(-30, 30), vy: czR(-60, -10), g: 200, life: czR(.5, 1.2), r: czR(2, 5), c: 'rgba(200,230,255,' });
     // Pfütze auf UI-Element ODER auf Bruchstück
     if (hit.el instanceof HTMLElement && hit.el.closest && !hit.el.closest('#czlayer')) {
       const sp = czTopSpan(C, hit.el), sw = sp ? Math.max(1, sp.x2 - sp.x1) : 1, u = sp ? clamp((d.x - sp.x1) / sw, 0, 1) : .5;
@@ -268,13 +298,13 @@ function czFx(C, dt, ts, pieceStacks = []) {
       if (p) { p.w = Math.min(sw, p.w + 2); p.u += (u - p.u) * .06; p.vol = Math.min(1, p.vol + .05); }
       else if (sp && C.puddles.length < 24) C.puddles.push({ el: hit.el, u, w: 8, vol: .3, vx: 0, drain: 0, t0: ts });
     } else {
-      // Pfütze auf Bruchstück (vereinfacht: als Partikel-Effekt, da Bruchstücke keine echten DOM-Elemente für Pfützen sind)
       C.parts.push({ k: 'puddle', x: d.x, y: hs.y, life: czR(2, 4), r: czR(8, 16), c: 'rgba(159,220,255,.6)', vx: 0, vy: 0, g: 0 });
     }
     C.fires.forEach(F => { if (F.out) return; const R = taktRect(F.rec.el); if (d.x > R.left - 6 && d.x < R.right + 6 && d.y > R.top - 30 && d.y < R.bottom + 4) { F.hp = (F.hp || 8) - 1; if (F.hp <= 0) { F.out = 1; F.steam = 1.4; F.rec.wet = 1; walkSnd('sizzle', true); } } });
     return false; });
   czPuddleStep(C, dt);
-  C.fires.forEach(F => { if (F.steam > 0) { F.steam -= dt; const R = taktRect(F.rec.el), Fm = czForm(F.rec.el); for (let i = 0; i < 2; i++) { const sx2 = czR(R.left, R.right); C.parts.push({ k: 'smoke', x: sx2, y: Fm ? Fm.topY(sx2) : R.top, vx: czR(-10, 10), vy: czR(-70, -40), life: 1.2, r: czR(6, 12), c: 'rgba(235,240,255,' }); } } });
+  // Feuer-Dampf nur alle 2 Frames
+  if (C._fxTick === 0) C.fires.forEach(F => { if (F.steam > 0) { F.steam -= dt; const R = taktRect(F.rec.el), Fm = czForm(F.rec.el); for (let i = 0; i < 2; i++) { const sx2 = czR(R.left, R.right); C.parts.push({ k: 'smoke', x: sx2, y: Fm ? Fm.topY(sx2) : R.top, vx: czR(-10, 10), vy: czR(-70, -40), life: 1.2, r: czR(6, 12), c: 'rgba(235,240,255,' }); } } });
 }
 /* v3.276 Wasser auf Flächen (Andi: „sollte leer laufen und verschwinden, mit dem kaputten Element die Schräge wechseln“):
    Jede Pfütze liegt auf der ECHTEN Oberkante (czTopAt: gedreht, angeschnitten, Ei-Rundung) und fließt bergab – Gefälle beschleunigt,

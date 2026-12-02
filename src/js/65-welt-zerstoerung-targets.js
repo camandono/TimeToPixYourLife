@@ -93,10 +93,11 @@ const CZ_LAYER = { done: .7 };
 const _czLD = { t: 0, m: new Map() };
 const czInner = el => [...el.querySelectorAll(CZ_SEL.filter(s => s.startsWith('#view ')).map(s => s.slice(6)).join(','))].filter((d, i, a) => d !== el && a.indexOf(d) === i && !d.matches(CZ_SKIP) && !d.closest('#czlayer'));
 function czLayerDone(C, el) {
-  if (!C || !el) return false; const now = performance.now(); if (now - _czLD.t > 120) { _czLD.t = now; _czLD.m.clear(); } if (_czLD.m.has(el)) return _czLD.m.get(el);
-  const top = (((document.getElementById('topbar') || {}).offsetHeight) || 48) + 4, bot = innerHeight - 4;   // nur was man SIEHT zählt (weiter unten liegende Items kann es gar nicht erreichen)
-  const D0 = czInner(el).filter(d => { const r = taktRect(d); return r.width >= 30 && r.height >= 16 && r.bottom > top + 10 && r.top < bot - 10; }), D = D0.filter(d => !D0.some(e => e !== d && e.contains(d)));   // äußerste Ziele (Knopf in der Kachel zählt mit der Kachel)
+  if (!C || !el) return false; const now = performance.now(); if (now - _czLD.t > 60) { _czLD.t = now; _czLD.m.clear(); } if (_czLD.m.has(el)) return _czLD.m.get(el);
+  const top = (((document.getElementById('topbar') || {}).offsetHeight) || 48) + 4, bot = innerHeight - 4;
+  const D0 = czInner(el).filter(d => { const r = taktRect(d); return r.width >= 30 && r.height >= 16 && r.bottom > top + 10 && r.top < bot - 10; }), D = D0.filter(d => !D0.some(e => e !== d && e.contains(d)));
   let res = true; if (D.length) { const hit = D.filter(d => C.recs.has(d) || C.pieces.some(p => p.src === d) || [...C.recs.keys()].some(k => k.contains(d))).length; res = hit / D.length >= CZ_LAYER.done; }
+  else { res = true; }   // keine sichtbaren Kinder → sofort angreifbar
   _czLD.m.set(el, res); return res;
 }
 /* Ziel wählen: nur „freigegebene“ Ebenen (vorne immer, hinten erst wenn die vordere fertig ist), dann das nächste zum Pixelmonster.
