@@ -1,6 +1,11 @@
 package de.andiarbeit.pixelyou;
 
 import android.content.Context;
+import android.os.Build;
+import android.view.DisplayCutout;
+import android.view.RoundedCorner;
+import android.view.View;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -34,6 +39,41 @@ public class PixelUiPlugin extends Plugin {
             }
         });
         JSObject r = new JSObject(); r.put("on", on); call.resolve(r);
+    }
+
+    // v3.289: Echte Bildschirm-Daten des Handys statt Schätzung (Xiaomi & Co.): Radius der runden Ecken (Android 12+),
+    // Kamera-Ausschnitt/Notch (Android 9+) und Pixeldichte. Alles in CSS-Pixeln (= dp), so wie die WebView rechnet.
+    // Gelesen wird am Fenster selbst (getRootWindowInsets) – unabhängig davon, ob die WebView die Insets bekommt.
+    @PluginMethod
+    public void getScreenInfo(final PluginCall call) {
+        getActivity().runOnUiThread(new Runnable() {
+            @Override public void run() {
+                JSObject r = new JSObject();
+                try {
+                    float d = getContext().getResources().getDisplayMetrics().density; if (d <= 0) d = 1f;
+                    View dv = getActivity().getWindow().getDecorView();
+                    WindowInsets wi = Build.VERSION.SDK_INT >= 23 ? dv.getRootWindowInsets() : null;
+                    r.put("density", d); r.put("ok", wi != null);
+                    if (wi != null) {
+                        if (Build.VERSION.SDK_INT >= 28) {
+                            DisplayCutout dc = wi.getDisplayCutout();
+                            JSObject c = new JSObject();
+                            c.put("top", dc == null ? 0 : dc.getSafeInsetTop() / d); c.put("bottom", dc == null ? 0 : dc.getSafeInsetBottom() / d);
+                            c.put("left", dc == null ? 0 : dc.getSafeInsetLeft() / d); c.put("right", dc == null ? 0 : dc.getSafeInsetRight() / d);
+                            r.put("cutout", c);
+                        }
+                        if (Build.VERSION.SDK_INT >= 31) {
+                            JSObject k = new JSObject();
+                            int[] pos = {RoundedCorner.POSITION_TOP_LEFT, RoundedCorner.POSITION_TOP_RIGHT, RoundedCorner.POSITION_BOTTOM_LEFT, RoundedCorner.POSITION_BOTTOM_RIGHT};
+                            String[] nm = {"tl", "tr", "bl", "br"}; float mx = 0;
+                            for (int i = 0; i < 4; i++) { RoundedCorner rc = wi.getRoundedCorner(pos[i]); float v = rc == null ? 0 : rc.getRadius() / d; k.put(nm[i], v); if (v > mx) mx = v; }
+                            k.put("max", mx); r.put("corners", k);
+                        }
+                    }
+                } catch (Exception e) { r.put("ok", false); }
+                call.resolve(r);
+            }
+        });
     }
 
     @PluginMethod

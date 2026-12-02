@@ -16,7 +16,7 @@ function devGardenStart(immediate = false) {
 function devGardenRun(){
   const box=document.querySelector('#lcdslot'),dv=document.querySelector('#view .device'),p=S.pet;
   if(!box||!dv||!p||p.dead||p.stage===0)return toast('Display gerade nicht sichtbar – im Pixel-Reiter starten.');
-  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
+  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
   const st={box,dv,cv,t0:performance.now(),raf:0,lastRect:devLcdInnerRect(box),pollen:Array.from({length:18},()=>({x:.58+Math.random()*.34,y:.22+Math.random()*.48,a:Math.random()*6.28,s:1+Math.random()*2}))};
   _devGarden=st;sfx('evolve');if(!p.sleeping)anim={type:'sparkle',t0:now(),idle:true};st.raf=requestAnimationFrame(devGardenLoop);
 }

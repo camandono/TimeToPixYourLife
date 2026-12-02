@@ -265,7 +265,7 @@ function fwInsertFx(done) {
   const dv = document.querySelector('#view .device'); if (!dv) return done();
   const r = dv.getBoundingClientRect(), kind = fwMedium().k, red = typeof pfxReduced === 'function' && pfxReduced();
   const cv = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d;
-  cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:75;image-rendering:pixelated'; document.body.appendChild(cv);
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:75;image-rendering:pixelated'; document.body.appendChild(cv);
   const c = cv.getContext('2d'); c.scale(d, d); c.imageSmoothingEnabled = false;
   const k = Math.max(3, Math.round(r.width / 70)), sw = (kind === 'cart' ? 14 : 11) * k, sh = (kind === 'cart' ? 12 : 11) * k;
   const end = kind === 'cart' ? { x: r.left + r.width / 2 - sw / 2, y: r.top - sh * .35, clipY: r.top + 2 } : { x: r.right - sw * .3, y: r.top + r.height * .5 - sh / 2, clipX: r.right - 2 };

@@ -93,9 +93,9 @@ const SPECIAL_FX = {
     const EDIT = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]):not([type=color]),textarea,[contenteditable="true"]';
     const isEdit = el => !!(el && el.matches && el.matches(EDIT));
     const root = document.documentElement;
-    let baseH = window.innerHeight, orient = screen.width > screen.height;
+    let baseH = window.innerHeight, baseW = window.innerWidth;   // v3.289: Drehen/Fenstergröße (Split-Screen, Kleinfenster) erkennt man an der Fensterbreite – screen.* beschreibt das ganze Gerät, die Tastatur ändert nur die Höhe
     const setVars = () => {
-      const o = screen.width > screen.height; if (o !== orient) { orient = o; baseH = window.innerHeight; }
+      if (Math.abs(window.innerWidth - baseW) > 40) { baseW = window.innerWidth; baseH = window.innerHeight; }
       const h = window.innerHeight; if (h > baseH) baseH = h;
       root.style.setProperty('--vvh', h + 'px');
       document.body.classList.toggle('kb', baseH - h > 120 && isEdit(document.activeElement));

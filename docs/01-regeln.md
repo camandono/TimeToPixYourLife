@@ -113,7 +113,7 @@
 5. Bei Verhaltensänderungen: Test in `tests/` ergänzen (`tests/helpers/app.js`: `bootApp`, `legacyLocal()`).
 6. Versionsnummer erhöhen: `APP_VERSION` in `src/js/01-runtime.js` (der APK-Bau liest sie von dort).
 7. Kurzen Eintrag unter „Neu in vX.Y“ im Changelog (`docs/08-changelog.md`) ergänzen.
-8. Bei DEV-Animationen zusätzlich: LCD-/Scroll-Verhalten, dynamische Monsterposition, Pixelstil, Exklusivität, vollständiges Cleanup prüfen. Scrollen niemals sperren.
+8. Bei DEV-Animationen zusätzlich: LCD-/Scroll-Verhalten, dynamische Monsterposition, Pixelstil, Exklusivität, vollständiges Cleanup prüfen. Scrollen niemals sperren. Vollbild-Leinwände als `position:fixed; inset:0; width:100%; height:100%` anlegen (nicht `100vw/100vh`) und die Größe jeden Frame mit `innerWidth/innerHeight` abgleichen (`docs/02-architektur.md`).
 
 ## 7. Pixelmon-Animationen und -Reaktionen
 

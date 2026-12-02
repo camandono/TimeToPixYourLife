@@ -229,7 +229,7 @@ Beim Zuwerfen pixelig, beim Fangen Übergang zu `otRealDraw` (weich, Licht, Glan
 - **Schwung:** `motionAcc(min)` (39-geraet-form.js, devicemotion) – Spielzeug ab 1,2 m/s², träge gegen die Bewegung (`otStep`); Pixelmonster `walkMotion`: ab 6 m/s² Taumeln (`o.slide`), ab 15 m/s² Halt verlieren (`fling`, Sperre 2,5 s `o.motF`), nie während Animationen, Zerstörung, Fenster oder in der Hand.
 - **Neigung:** `walkTilt()` lässt das stehende Pixelmonster ohne Animation in Neigungsrichtung rutschen.
 - **Gewicht:** `OT_MASS` je Spielzeug (0,3–2,5) – Schwung, Neigen, `otImpulse`, Kick, Aufprall, Zusammenstoß (elastisch mit Gewicht).
-- **Bildschirmrand:** `screenWalls(y, m)` – runde Handy-Ecken und sichere Ränder sind Wände (Wurf, Hochnehmen, Spielzeug).
+- **Bildschirmrand:** `screenWalls(y, m)` – runde Handy-Ecken und sichere Ränder sind Wände (Wurf, Hochnehmen, Spielzeug). Seit v3.289 kommen Eckenradius und Kamera-Ausschnitt vom Handy selbst (`PixelUi.getScreenInfo`, neue APK nötig); ohne Plugin gilt die Schätzung (≈ 10 % der kurzen Seite).
 - **WILD-Modus** (`wildOn()`, 67-zufall-takt.js): alle 6–15 s eine Animation, mit freiem Tor geht das Pixelmonster nach 8 s Ruhe im Pixel-Reiter selbst hinaus; Zerstörung `CZ_WILD` (Start nach 6 s, kein Ende, Pausen 0,12–0,38 s, Zusatz-Explosionen, Explosionen ×1,6).
 - **Zerstörung:** Risse des Laserschwerts liegen auf eigener fester Ebene (`#czglass`, z-index 26: über App und Trümmern, hinter dem Pixelmonster), Beben über `czQuake` (Ansicht, Kopf, Tab-Leiste, Trümmer, Effekt-Ebene gemeinsam).
 

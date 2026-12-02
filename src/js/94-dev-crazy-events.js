@@ -17,7 +17,7 @@ function devCrazyStart(mode, immediate = false) {
 function devCrazyRun(mode){
   const box=document.querySelector('#lcdslot'),dv=document.querySelector('#view .device'),p=S.pet;
   if(!box||!dv||!p||p.dead||p.stage===0)return toast('Display gerade nicht sichtbar – im Pixel-Reiter starten.');
-  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
+  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
   const st={mode,box,dv,cv,t0:performance.now(),raf:0};_devCrazy=st;sfx('happy');if(!p.sleeping)anim={type:'look',t0:now(),idle:true};st.raf=requestAnimationFrame(devCrazyLoop);
 }
 function devCrazyLoop(ts){

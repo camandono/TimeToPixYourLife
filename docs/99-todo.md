@@ -249,7 +249,8 @@ Update 1.0 schaltet seit v3.258 das Magische Tor frei. Für die weiteren Updates
 - [ ] Update 4.0 (Stufe 8): z. B. Laserschwert & Meteoriten als „Profi-Chaos“, Gegner-Alarm draußen.
 - [ ] Update 5.0 (Stufe 9): z. B. zweites Pixelmonster aus dem Hotel darf mit durchs Tor.
 - [ ] Bestandsschutz klären: Wer eine Funktion schon kennt (wie beim Tor), behält sie.
-- [ ] Gerätetest: Wirken die runden Bildschirmecken (`screenFrame`, geschätzt ≈ 10 % der kurzen Seite) auf Andis Xiaomi richtig? Ggf. Wert anpassen.
+- [ ] Gerätetest (v3.289): Neue APK mit `PixelUi.getScreenInfo` bauen und auf Andis Xiaomi prüfen, ob `screenFrame().real` wahr ist und Pixelmonster/Spielzeug an den Ecken und am Kamera-Loch richtig abprallen (ohne Plugin gilt weiter die Schätzung ≈ 10 % der kurzen Seite).
+- [ ] Gerätetest (v3.289): Quests auswählen (Erststart) und Abhaken in der Quest-Liste auf dem Xiaomi: kein Springen, flüssiges Scrollen?
 
 ---
 

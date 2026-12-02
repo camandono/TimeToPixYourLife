@@ -54,12 +54,26 @@ function formSideX(F, y) { if (!F) return null; const r = F.r; let lo = r.left, 
    18–46 px) und lesen die sicheren Ränder (env(safe-area-inset-*)). screenWalls(y, m) = erlaubter x-Bereich auf Höhe y
    für etwas mit halber Breite m – an den Ecken rückt die Wand nach innen. Genutzt von Pixelmonster (Wurf/Hochnehmen) und Spielzeug. */
 const _scr = { t: 0, v: null };
+/* v3.289: Echte Werte vom Handy (PixelUi.getScreenInfo, braucht die neue APK): Radius der runden Ecken und Kamera-Ausschnitt.
+   Ohne Plugin (Browser, alte APK) bleibt alles wie bisher: Schätzung + env(safe-area-inset-*). Neu gelesen wird bei jeder Größenänderung. */
+let _scrNat = null, _scrNatKey = '', _scrNatBusy = false;
+function screenNativeRefresh() {
+  try {
+    const key = innerWidth + 'x' + innerHeight; if (_scrNatBusy || key === _scrNatKey) return;
+    const P = typeof isNativeApp === 'function' && isNativeApp() && typeof capP === 'function' && capP('PixelUi'); if (!P || !P.getScreenInfo) { _scrNatKey = key; return; }
+    _scrNatBusy = true; _scrNatKey = key;
+    P.getScreenInfo().then(r => { _scrNat = r && r.ok ? r : null; _scr.v = null; }).catch(e => { _scrNat = null; logErr('39:screenInfo', e); }).then(() => { _scrNatBusy = false; });
+  } catch (e) { logErr('39:screenNative', e); }
+}
 function screenFrame() {
   const t = typeof performance !== 'undefined' ? performance.now() : 0; if (_scr.v && t - _scr.t < 3000 && _scr.v.w === innerWidth && _scr.v.h === innerHeight) return _scr.v;
+  screenNativeRefresh();
   let ins = [0, 0, 0, 0];
   try { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(d); const cs = getComputedStyle(d); ins = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'].map(k => parseFloat(cs[k]) || 0); d.remove(); } catch (e) { logErr('scr:inset', e); }
-  const R = clamp(Math.round(Math.min(innerWidth, innerHeight) * .1), 18, 46);
-  _scr.t = t; _scr.v = { w: innerWidth, h: innerHeight, R, top: ins[0], right: innerWidth - ins[1], bottom: innerHeight - ins[2], left: ins[3] }; return _scr.v;
+  let R = clamp(Math.round(Math.min(innerWidth, innerHeight) * .1), 18, 46), real = false;
+  const N = _scrNat; if (N) { if (N.corners && N.corners.max > 0) { R = clamp(Math.round(N.corners.max), 8, 80); real = true; }
+    if (N.cutout) ins = [Math.max(ins[0], N.cutout.top || 0), Math.max(ins[1], N.cutout.right || 0), Math.max(ins[2], N.cutout.bottom || 0), Math.max(ins[3], N.cutout.left || 0)]; }
+  _scr.t = t; _scr.v = { w: innerWidth, h: innerHeight, R, real, top: ins[0], right: innerWidth - ins[1], bottom: innerHeight - ins[2], left: ins[3] }; return _scr.v;
 }
 function screenWalls(y, m = 0) {
   const F = screenFrame(); let lo = F.left + m, hi = F.right - m; const dy = Math.max(F.R - y, y - (F.h - F.R));

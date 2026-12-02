@@ -86,6 +86,10 @@ Neue Start-Erweiterungen: `hooks.before('boot', fn)` / `hooks.after('boot', fn)`
 
 **Zeichnen:** Fünf Reiter (`TABS`): `pet`, `quests`, `arena`, `shop`, `more`. `S.ui.tab` bestimmt den Reiter. `renderView()` baut die Ansicht als HTML-String, setzt sie in `#view` und bindet danach Klick-Handler. Dialoge: `openModal()` / `closeModal()`. Meldungen: `toast()`.
 
+**Scroll-Lage beim Neuaufbau (v3.289):** `renderView()` und `openModal()` bauen bei jedem Tipp alles neu auf. Das angetippte Element wird deshalb vorher gemerkt und danach an derselben Bildschirm-Stelle gehalten (`viewAnchorGet`/`viewAnchorKeep`, `modalAnchorGet`/`modalAnchorKeep`; die Fenster-Nachkorrektur stoppt, sobald gescrollt wird). Listen mit Auswahl (z. B. `starterQuests`) schalten Haken und Zähler direkt um, statt `draw()` neu aufzurufen. Auf `#view`, `.sheet`, `#mbody` ist `overflow-anchor:none` gesetzt.
+
+**Vollbild-Leinwand (v3.289):** Overlay-Leinwände über der ganzen App immer als `position:fixed; inset:0; width:100%; height:100%` (nicht `100vw/100vh`) und Pixelgröße aus `innerWidth × innerHeight` – nie aus `screen.*`. Hoch-/Querformat und Fenstergröße über die Fensterbreite erkennen, Handy-Ränder über `screenFrame()`.
+
 ---
 
 ## 6. Wo ändere ich was?

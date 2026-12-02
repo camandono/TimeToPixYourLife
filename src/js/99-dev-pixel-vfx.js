@@ -100,7 +100,7 @@ function pfxBiteMount(B) {
   const o = document.createElement('canvas'); o.className = 'fxbiteov'; o.width = D.w; o.height = D.h;
   o.style.cssText = `position:absolute;left:${-D.bw}px;top:${-D.bw}px;width:${D.w}px;height:${D.h}px;pointer-events:none;z-index:6;image-rendering:pixelated`;
   D.dv.appendChild(o); B.ov = o; B.mk = document.createElement('canvas');
-  const cv = document.createElement('canvas'); cv.className = 'fxbitecrumbs'; cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:95'; cv.width = innerWidth; cv.height = innerHeight;
+  const cv = document.createElement('canvas'); cv.className = 'fxbitecrumbs'; cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95'; cv.width = innerWidth; cv.height = innerHeight;
   document.body.appendChild(cv); B.cv = cv;
 }
 function pfxBiteMat(D, x, y) { // Material an diesem Punkt: Rahmen (Bezel) oder Gehäuse

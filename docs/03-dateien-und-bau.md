@@ -99,6 +99,8 @@ Die Zahl am Dateianfang bestimmt die Ladereihenfolge. Spätere Dateien dürfen f
 
 `native/` enthält Java (`MainActivity`, Widget-Provider, zwei Capacitor-Plugins), Layout-XML und die Benachrichtigungs-Icons. Der Workflow kopiert das in das generierte `android/`-Projekt und patcht das Manifest (`native/patch_manifest.py`).
 
+Eigene Methoden von `PixelUi`: `setNavBar`/`getNavBar`, `setSecure`, `getScreenInfo` (v3.289: Eckenradius, Kamera-Ausschnitt, Dichte – alter APK fehlt sie, dann Schätzung).
+
 Zugriff aus JS: `capP('Filesystem'|'Share'|'App'|'PixelWidget'|'PixelUi'|'NativeBiometric')`, `isNativeApp()`. Immer prüfen, ob das Plugin existiert – im Browser/Test fehlt es.
 
 Signiert wird mit `keystore/debug.keystore` (nur für privates Sideloading; für den Play Store braucht es einen Release-Key).
@@ -163,10 +165,10 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter). Neue Wesen 
 | `37-krypto.js` | KRYPTO (v3.255): verschlüsselte Backups – Tresor (`kVaultCreate`/`kVaultOpen`/`kVaultRepass`), `kEncryptText`/`kDecryptText`, Wiederherstellungsschlüssel. Format siehe `docs/04-spielstand.md` |
 | `38-privat-fenster.js` | PRIVATE FENSTER (v3.255): FLAG_SECURE über `PixelUi.setSecure`, solange Tagebuch/Geld/Fotos/Backup offen sind (`PRIV_TITLE`) |
 | `39-vorrang.js` | VORRANG-REGEL (v3.189): wer darf wann laufen? `VR_RANK`, `vrActive`, `vrHigher`, `vrMay`, `vrWho` – siehe `docs/16-register.md` |
-| `39-geraet-form.js` | v3.257: GERÄTEFORM – `formOf(el)` (echter Rand von Ei/Konsole aus CSS-Radien: `inside`, `project`, `topY/botY`, `outline.at`, Fixpunkte `anchors`), `screenFrame`/`screenWalls` (runde Handy-Ecken, sichere Ränder), v3.259 `motionAcc` (Schwung des Handys) |
+| `39-geraet-form.js` | v3.257: GERÄTEFORM – `formOf(el)` (echter Rand von Ei/Konsole aus CSS-Radien: `inside`, `project`, `topY/botY`, `outline.at`, Fixpunkte `anchors`), `screenFrame`/`screenWalls` (runde Handy-Ecken, sichere Ränder; v3.289: echte Werte über `PixelUi.getScreenInfo` + `screenNativeRefresh`, ohne Plugin Schätzung), v3.259 `motionAcc` (Schwung des Handys) |
 | `40-ui-helpers.js` | UI HELPERS |
 | `41-game-logic.js` | QUESTS: LOGIK |
-| `42-render-shell.js` | RENDER: TOP + NAV |
+| `42-render-shell.js` | RENDER: TOP + NAV (v3.289: `viewAnchorGet`/`viewAnchorKeep` – angetipptes Element behält beim Neuaufbau seine Bildschirm-Lage) |
 | `43-view-pet.js` | VIEW: MONSTER |
 | `44-view-quests.js` | VIEW: QUESTS |
 | `45-view-arena.js` | VIEW: ARENA |

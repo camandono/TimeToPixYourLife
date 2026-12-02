@@ -4,6 +4,27 @@
 
 ---
 
+## v3.289 – Flüssiges Scrollen & Abhaken, echte Bildschirm-Daten vom Handy, Papierkorb-Test (02.12.2026)
+
+**Scrollen / Abhaken (Meldung: „beim Abhaken springt es, beim Scrollen ruckelt es“):**
+- **Quests auswählen** (`starterQuests`, `44-view-quests.js`): Ein Tipp auf eine Vorlage baut das Fenster nicht mehr neu auf, es schaltet nur Haken, „N GEWÄHLT“ und den Knopf um. `scrollIntoView` läuft nur noch beim Aufklappen einer Kategorie.
+- **Fenster** (`modalAnchorKeep`, `40-ui-helpers.js`): Die Nachkorrekturen der Scroll-Lage (60–500 ms) stoppen, sobald der Finger/das Mausrad scrollt (`touchstart`, `wheel`, `pointerdown`, `keydown`) – gilt für alle Fenster.
+- **Ansicht** (`renderView`, `42-render-shell.js`): neue Helfer `viewAnchorGet`/`viewAnchorKeep`. Das zuletzt angetippte Element (`data-hid`, `data-q`, `data-inc`, `data-dec`, `data-ck`, `id`) behält nach dem Neuaufbau seine Bildschirm-Lage. Sortiert sich die Quest-Liste beim Abhaken um, springt nichts mehr (Messung: vorher ca. 90 px, jetzt unter 1 px).
+- **CSS** (`73-quests-neu.css`): `overflow-anchor:none` auf `#view`, `.sheet`, `#mbody` – das Scroll-Anchoring des Browsers arbeitete gegen die eigene Wiederherstellung.
+- **Wisch-Geste** (`bindQuestSwipe`, `77-repeat-skip.js`): Karte wird nur nach einem echten Seitwärtswisch zurückgesetzt, nicht bei jedem Tipp.
+
+**Gerätegröße (Xiaomi & Co.):**
+- **Neu: `PixelUi.getScreenInfo`** (`native/widget/PixelUiPlugin.java`, braucht neue APK): echter Radius der runden Ecken (Android 12+, `RoundedCorner`), Kamera-Ausschnitt (`DisplayCutout`, Android 9+) und Pixeldichte, in CSS-Pixeln. Gelesen am Fenster (`getRootWindowInsets`), unabhängig davon, ob die WebView die Insets bekommt.
+- **`screenFrame()`** (`39-geraet-form.js`) nimmt die echten Werte (Feld `real: true`), sonst wie bisher die Schätzung (≈ 10 % der kurzen Seite, 18–46 px) und `env(safe-area-inset-*)`; bei den Rändern gilt der größere Wert. Neu gelesen bei jeder Größenänderung (`screenNativeRefresh`).
+- **Drehen/Fenstergröße** (`90-loop-boot.js`): erkannt an der Fensterbreite statt `screen.width > screen.height` (`screen.*` meint das ganze Gerät, nicht das App-Fenster; Tastatur ändert nur die Höhe).
+- **Vollbild-Leinwände** (`#petsky`, `#walkcv`, `#racv`, `#otcv`, `#czglass`, `#czburn`, Pixel-Update, Garten, Events, Krümel): `position:fixed; inset:0; width:100%; height:100%` statt `100vw × 100vh` – CSS-Größe und Pixelgröße (`innerWidth × innerHeight`) stimmen immer überein.
+
+**Papierkorb-Test:** `69-papierkorb-entwuerfe.js` – die Prüfung `typeof window !== 'undefined'` vor den Flush-Listenern war entfernt worden; `tests/papierkorb.test.js` (VM ohne `window`) schlug mit „window is not defined“ fehl. Wieder drin.
+
+**Versioning:** `APP_VERSION` 3.288 → **3.289**, `package.json` 3.288 → **3.289**.
+
+---
+
 ## v3.288 – Zerstörung-Overhaul: Barrier-Bug, czdark-Persistenz, Combo-Integration, Farbwähler-Fix (02.12.2026)
 
 **Zerstörung (65-welt-zerstoerung*.js):**

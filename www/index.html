@@ -1196,7 +1196,7 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 .trait .tl{white-space:nowrap}
 .fhead{flex-wrap:wrap}.fhead small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 .shopv .shopfold .fhead small{order:5;flex-basis:100%;margin-top:3px;font-size:7px!important;opacity:.85}
-#petsky{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:none;image-rendering:pixelated;pointer-events:none}#app{z-index:1}
+#petsky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none;image-rendering:pixelated;pointer-events:none}#app{z-index:1}
 .pskygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pskygrid .chip{font-size:7px;padding:9px 2px}
 .devprev .pskyprev{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}.devprev.hassky{border-radius:12px;border:3px solid #1a1030}.devprev .dpscale,.devprev small{position:relative;z-index:1}.devprev.hassky small{color:#fff;text-shadow:1px 1px 0 #1a1030}
 /* v3.17 Trophäenhalle */
@@ -2069,13 +2069,13 @@ nav button .dot.ddot.dc-over{background:#ff3d3d;animation:qdblink2 1.2s steps(2)
 @keyframes tvdot{0%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){.fxtv .tvscan,.fxtv .tvnosig span,.fxtv .tvnosig::after{animation:none}.fxtv .tvscr.on,.fxtv .tvscr.off{animation-duration:.01s;animation-delay:0s}.fxtv .tvdot{display:none}}
 /* v3.172 Magische Tür: Overlay-Figur über der Oberfläche (unter Fenstern z=50, über der Tab-Leiste z=20) */
-#walkcv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:30;image-rendering:pixelated}
+#walkcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;image-rendering:pixelated}
 .walkpress{transform:translateY(2px)!important;filter:brightness(.9)!important}
 /* v3.196 Gegner-Alarm: kurzes Wackeln der Seite bei der Sprengung (nicht bei „Bewegung reduzieren“) */
 @keyframes zapshake{0%,100%{translate:0 0}20%{translate:-4px 2px}40%{translate:4px -2px}60%{translate:-3px 1px}80%{translate:2px -1px}}
 #view.zapshake{animation:zapshake .4s steps(6)}
 /* v3.204 Reiter-Animationen: eigene Leinwand über der App (nichts abfangen), benommener Gegner, Glanz auf dem Gehäuse */
-#racv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:31;image-rendering:pixelated}
+#racv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:31;image-rendering:pixelated}
 @keyframes radizzy{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-12deg) scale(.85,1.15)}35%{transform:rotate(10deg) scale(1.1,.9)}55%{transform:rotate(-6deg)}75%{transform:rotate(4deg)}}
 .ra-dizzy{animation:radizzy 1s ease-out}
 /* v3.242: Glanz nach dem Putzen = EIN weicher Schimmer, an die Gehäuseform geschnitten (kein Dauer-Streifen, kein Flackern) */
@@ -2109,7 +2109,7 @@ nav button .dot.ddot.dc-over{background:#ff3d3d;animation:qdblink2 1.2s steps(2)
 @keyframes pbwob{25%{border-radius:48% 52% 50% 50%}50%{border-radius:52% 48% 52% 48%}75%{border-radius:50% 50% 48% 52%}}
 @keyframes pbpop{60%{opacity:1;filter:brightness(1.4)}100%{opacity:0;width:110px;height:110px;margin:-19px 0 0 -19px}}
 @media (prefers-reduced-motion:reduce){#playbub{animation:none}}
-#otcv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:29;image-rendering:pixelated} /* v3.229 Spielzeug draußen */
+#otcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:29;image-rendering:pixelated} /* v3.229 Spielzeug draußen */
 
 /* v3.239 Hochnehmen: während das Pixelmonster am Finger hängt, nichts markieren/auswählen */
 body.walkgrab,body.walkgrab *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -2131,8 +2131,8 @@ body.czon{overflow:hidden;overscroll-behavior:none}
 
 /* v3.243 DEV-Leistungsmesser (02-takt.js) */
 #taktmeter{position:fixed;left:4px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:998;pointer-events:none;background:rgba(10,6,20,.82);color:#9cff9c;font:11px/1.3 ui-monospace,monospace;padding:3px 6px;border:1px solid #9cff9c;max-width:calc(100vw - 8px)}
-#czglass{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:26} /* v3.259: Risse hinter dem Pixelmonster (walkcv 30), über App und Trümmern (czlayer 25) */
-#czburn{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:0} /* v3.259: Laser-Spuren HINTER der App (#app z-index 1) */
+#czglass{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26} /* v3.259: Risse hinter dem Pixelmonster (walkcv 30), über App und Trümmern (czlayer 25) */
+#czburn{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0} /* v3.259: Laser-Spuren HINTER der App (#app z-index 1) */
 /* v3.264 Pixelmonster in der Rucksack-Blase: über der Blase leuchtet sie auf; mit Pixelmonster drin ohne Rucksack-Symbol */
 #playbub.catch{box-shadow:0 0 0 4px #ffe14f,0 0 22px 6px rgba(255,225,79,.75)}
 #playbub.petin .pbin{display:none}
@@ -5924,7 +5924,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.288';
+const APP_VERSION = '3.289';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -11231,12 +11231,26 @@ function formSideX(F, y) { if (!F) return null; const r = F.r; let lo = r.left, 
    18–46 px) und lesen die sicheren Ränder (env(safe-area-inset-*)). screenWalls(y, m) = erlaubter x-Bereich auf Höhe y
    für etwas mit halber Breite m – an den Ecken rückt die Wand nach innen. Genutzt von Pixelmonster (Wurf/Hochnehmen) und Spielzeug. */
 const _scr = { t: 0, v: null };
+/* v3.289: Echte Werte vom Handy (PixelUi.getScreenInfo, braucht die neue APK): Radius der runden Ecken und Kamera-Ausschnitt.
+   Ohne Plugin (Browser, alte APK) bleibt alles wie bisher: Schätzung + env(safe-area-inset-*). Neu gelesen wird bei jeder Größenänderung. */
+let _scrNat = null, _scrNatKey = '', _scrNatBusy = false;
+function screenNativeRefresh() {
+  try {
+    const key = innerWidth + 'x' + innerHeight; if (_scrNatBusy || key === _scrNatKey) return;
+    const P = typeof isNativeApp === 'function' && isNativeApp() && typeof capP === 'function' && capP('PixelUi'); if (!P || !P.getScreenInfo) { _scrNatKey = key; return; }
+    _scrNatBusy = true; _scrNatKey = key;
+    P.getScreenInfo().then(r => { _scrNat = r && r.ok ? r : null; _scr.v = null; }).catch(e => { _scrNat = null; logErr('39:screenInfo', e); }).then(() => { _scrNatBusy = false; });
+  } catch (e) { logErr('39:screenNative', e); }
+}
 function screenFrame() {
   const t = typeof performance !== 'undefined' ? performance.now() : 0; if (_scr.v && t - _scr.t < 3000 && _scr.v.w === innerWidth && _scr.v.h === innerHeight) return _scr.v;
+  screenNativeRefresh();
   let ins = [0, 0, 0, 0];
   try { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(d); const cs = getComputedStyle(d); ins = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'].map(k => parseFloat(cs[k]) || 0); d.remove(); } catch (e) { logErr('scr:inset', e); }
-  const R = clamp(Math.round(Math.min(innerWidth, innerHeight) * .1), 18, 46);
-  _scr.t = t; _scr.v = { w: innerWidth, h: innerHeight, R, top: ins[0], right: innerWidth - ins[1], bottom: innerHeight - ins[2], left: ins[3] }; return _scr.v;
+  let R = clamp(Math.round(Math.min(innerWidth, innerHeight) * .1), 18, 46), real = false;
+  const N = _scrNat; if (N) { if (N.corners && N.corners.max > 0) { R = clamp(Math.round(N.corners.max), 8, 80); real = true; }
+    if (N.cutout) ins = [Math.max(ins[0], N.cutout.top || 0), Math.max(ins[1], N.cutout.right || 0), Math.max(ins[2], N.cutout.bottom || 0), Math.max(ins[3], N.cutout.left || 0)]; }
+  _scr.t = t; _scr.v = { w: innerWidth, h: innerHeight, R, real, top: ins[0], right: innerWidth - ins[1], bottom: innerHeight - ins[2], left: ins[3] }; return _scr.v;
 }
 function screenWalls(y, m = 0) {
   const F = screenFrame(); let lo = F.left + m, hi = F.right - m; const dy = Math.max(F.R - y, y - (F.h - F.R));
@@ -21320,7 +21334,7 @@ function fwInsertFx(done) {
   const dv = document.querySelector('#view .device'); if (!dv) return done();
   const r = dv.getBoundingClientRect(), kind = fwMedium().k, red = typeof pfxReduced === 'function' && pfxReduced();
   const cv = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d;
-  cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:75;image-rendering:pixelated'; document.body.appendChild(cv);
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:75;image-rendering:pixelated'; document.body.appendChild(cv);
   const c = cv.getContext('2d'); c.scale(d, d); c.imageSmoothingEnabled = false;
   const k = Math.max(3, Math.round(r.width / 70)), sw = (kind === 'cart' ? 14 : 11) * k, sh = (kind === 'cart' ? 12 : 11) * k;
   const end = kind === 'cart' ? { x: r.left + r.width / 2 - sw / 2, y: r.top - sh * .35, clipY: r.top + 2 } : { x: r.right - sw * .3, y: r.top + r.height * .5 - sh / 2, clipX: r.right - 2 };
@@ -27050,9 +27064,9 @@ const SPECIAL_FX = {
     const EDIT = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]):not([type=color]),textarea,[contenteditable="true"]';
     const isEdit = el => !!(el && el.matches && el.matches(EDIT));
     const root = document.documentElement;
-    let baseH = window.innerHeight, orient = screen.width > screen.height;
+    let baseH = window.innerHeight, baseW = window.innerWidth;   // v3.289: Drehen/Fenstergröße (Split-Screen, Kleinfenster) erkennt man an der Fensterbreite – screen.* beschreibt das ganze Gerät, die Tastatur ändert nur die Höhe
     const setVars = () => {
-      const o = screen.width > screen.height; if (o !== orient) { orient = o; baseH = window.innerHeight; }
+      if (Math.abs(window.innerWidth - baseW) > 40) { baseW = window.innerWidth; baseH = window.innerHeight; }
       const h = window.innerHeight; if (h > baseH) baseH = h;
       root.style.setProperty('--vvh', h + 'px');
       document.body.classList.toggle('kb', baseH - h > 120 && isEdit(document.activeElement));
@@ -27107,7 +27121,7 @@ function devGardenStart(immediate = false) {
 function devGardenRun(){
   const box=document.querySelector('#lcdslot'),dv=document.querySelector('#view .device'),p=S.pet;
   if(!box||!dv||!p||p.dead||p.stage===0)return toast('Display gerade nicht sichtbar – im Pixel-Reiter starten.');
-  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
+  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
   const st={box,dv,cv,t0:performance.now(),raf:0,lastRect:devLcdInnerRect(box),pollen:Array.from({length:18},()=>({x:.58+Math.random()*.34,y:.22+Math.random()*.48,a:Math.random()*6.28,s:1+Math.random()*2}))};
   _devGarden=st;sfx('evolve');if(!p.sleeping)anim={type:'sparkle',t0:now(),idle:true};st.raf=requestAnimationFrame(devGardenLoop);
 }
@@ -27159,7 +27173,7 @@ function devCrazyStart(mode, immediate = false) {
 function devCrazyRun(mode){
   const box=document.querySelector('#lcdslot'),dv=document.querySelector('#view .device'),p=S.pet;
   if(!box||!dv||!p||p.dead||p.stage===0)return toast('Display gerade nicht sichtbar – im Pixel-Reiter starten.');
-  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
+  const cv=document.createElement('canvas');cv.width=innerWidth;cv.height=innerHeight;cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95;image-rendering:pixelated';document.body.appendChild(cv);
   const st={mode,box,dv,cv,t0:performance.now(),raf:0};_devCrazy=st;sfx('happy');if(!p.sleeping)anim={type:'look',t0:now(),idle:true};st.raf=requestAnimationFrame(devCrazyLoop);
 }
 function devCrazyLoop(ts){
@@ -28988,7 +29002,7 @@ function pfxBiteMount(B) {
   const o = document.createElement('canvas'); o.className = 'fxbiteov'; o.width = D.w; o.height = D.h;
   o.style.cssText = `position:absolute;left:${-D.bw}px;top:${-D.bw}px;width:${D.w}px;height:${D.h}px;pointer-events:none;z-index:6;image-rendering:pixelated`;
   D.dv.appendChild(o); B.ov = o; B.mk = document.createElement('canvas');
-  const cv = document.createElement('canvas'); cv.className = 'fxbitecrumbs'; cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:95'; cv.width = innerWidth; cv.height = innerHeight;
+  const cv = document.createElement('canvas'); cv.className = 'fxbitecrumbs'; cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95'; cv.width = innerWidth; cv.height = innerHeight;
   document.body.appendChild(cv); B.cv = cv;
 }
 function pfxBiteMat(D, x, y) { // Material an diesem Punkt: Rahmen (Bezel) oder Gehäuse
