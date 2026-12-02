@@ -101,7 +101,7 @@ function flushAll(why) {
   try { if (_mActive(_modGuard) && typeof _modGuard.keep === 'function') _modGuard.keep(); } catch (e) { logErr('flush:keep:' + why, e); }
   try { if (typeof S !== 'undefined' && S) saveNow(); } catch (e) { logErr('flush:save:' + why, e); }
 }
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll('hidden'); });
   ['pagehide', 'beforeunload', 'freeze'].forEach(t => (t === 'freeze' ? document : window).addEventListener(t, () => flushAll(t)));
   setInterval(() => flushAll('takt'), 30000);
