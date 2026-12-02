@@ -82,7 +82,7 @@
 .shopit.eq{background:#d8f8d8;outline:4px solid #22b14c;outline-offset:1px;box-shadow:3px 3px 0 #000,0 0 0 7px rgba(34,177,76,.25)}.shopit.eq:after{content:'✓';position:absolute;top:-8px;right:-8px;background:#22b14c;color:#fff;border:2px solid #000;font-size:12px;font-weight:900;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:50%}
 .swatch{width:34px;height:34px;border:3px solid #000;border-radius:50%;font-family:var(--pf);font-size:9px}
 .swatch.on{outline:3px solid var(--acc);outline-offset:2px}
-.swatch.pick{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:conic-gradient(#ff3b3b,#ffd23f,#6fd06a,#4fb8ff,#8a5cff,#ff3b3b)}
+.swatch.pick{width:34px;height:34px;border:3px solid #000;border-radius:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:conic-gradient(#ff3b3b,#ffd23f,#6fd06a,#4fb8ff,#8a5cff,#ff3b3b)}
 .swatch.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
 .swatch.pick span{pointer-events:none;font-size:14px}
 .lookprev{display:flex;justify-content:center;margin:0 0 8px}.lookhint{text-align:center;font-size:13px;color:#5a4a7a;margin:-2px 0 6px}

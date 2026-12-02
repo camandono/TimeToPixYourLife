@@ -42,7 +42,12 @@ function czCanStart(o, w) {
 }
 function czStart(o, ts, opt = {}) {
   if (_cz) return false; const w = _wk; if (!w || !o) return false;
-  _cz = { o, t0: ts, mini: !!opt.mini, only: opt.only || null, seq: Array.isArray(opt.seq) ? opt.seq.slice() : null, seqMode: Array.isArray(opt.seq), onAct: opt.onAct || null, onDone: opt.onDone || null, recs: new Map(), pieces: [], fires: [], parts: [], drops: [], puddles: [], scorch: [], vines: [], bolts: [], paint: [], tags: [], bombs: [], cracks: [], crack: null, burns: [], stars: [], whirl: null, petCol: null, beam: null, n: 0, next: ts + (opt.mini ? 150 : 900), cur: null, restore: null, sy: window.scrollY, light: 0, shake: 0, hintT: ts + 4000, last: ts };
+  // v3.283: Battle Engine Combo-Integration – wenn C.combo existiert (aus Battle Engine), als seq verwenden
+  const seqFromCombo = (typeof C !== 'undefined' && C && Array.isArray(C.combo) && C.combo.length) ? C.combo.slice() : null;
+  const finalSeq = Array.isArray(opt.seq) ? opt.seq.slice() : seqFromCombo;
+  _cz = { o, t0: ts, mini: !!opt.mini, only: opt.only || null, seq: finalSeq, seqMode: Array.isArray(finalSeq), onAct: opt.onAct || null, onDone: opt.onDone || null, recs: new Map(), pieces: [], fires: [], parts: [], drops: [], puddles: [], scorch: [], vines: [], bolts: [], paint: [], tags: [], bombs: [], cracks: [], crack: null, burns: [], stars: [], whirl: null, petCol: null, beam: null, n: 0, next: ts + (opt.mini ? 150 : 900), cur: null, restore: null, sy: window.scrollY, light: 0, shake: 0, hintT: ts + 4000, last: ts, hist: [] };
+  // v3.283: Combo verbrauchen (einmalig)
+  if (seqFromCombo && typeof C !== 'undefined' && C) { C.combo = null; }
   if (typeof walkSet === 'function') walkSet(o, 'chaos', { cz: { mv: null, pose: {} } }); else { o.act = null; o.plat = null; o.st = 'chaos'; o.cz = { mv: null, pose: {} }; }   // v3.243: ein Übergang
   if (!_cz.mini) { const b = document.createElement('div'); b.id = 'czblock'; b.setAttribute('aria-label', 'Tippen: alles wieder heil machen'); document.body.appendChild(b); _cz.block = b; document.body.classList.add('czon');
     const tap = e => { e.preventDefault(); e.stopPropagation(); if (_cz && !_cz.restore) czRestore('user'); }; b.addEventListener('pointerdown', tap); b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
@@ -68,6 +73,8 @@ function czAbort() { if (_cz) czCleanup(); }
 function czCleanup() {
   const C = _cz; if (!C) return; _cz = null; (C.texts || []).forEach(x => { try { if (x.node) x.node.textContent = x.orig; if (x.el) x.el.style.color = x.color; } catch (e) { logErr('cz:text', e); } }); C.recs.forEach(czRecReset); C.pieces.forEach(p => { if (p.cl) p.cl.remove(); if (p.src) p.src.style.clipPath = p.srcClip0 || ''; });   // v3.276 Buchstabensalat zurück; v3.278: Kommentar hatte das Zurücksetzen verschluckt
   document.querySelectorAll('.czdark').forEach(e => e.classList.remove('czdark')); { const sy = document.getElementById('czdarkcss'); if (sy) sy.remove(); }
+  // v3.283: czdark-Flag in Records zurücksetzen
+  C.recs.forEach(r => { r.czdark = false; });
   // v3.265: Explizit alle Geräte-Hüllen (device) von evtl. verbliebenen Brenn-Filtern befreien
   document.querySelectorAll('.device').forEach(el => { el.style.filter = ''; el.style.clipPath = ''; });
   czQuake(null, ''); ['czglass', 'czburn'].forEach(id => { const g2 = document.getElementById(id); if (g2) g2.remove(); });   // v3.258
@@ -176,17 +183,21 @@ function czWorld(C, dt, ts) {
   document.querySelectorAll('.device').forEach(el => { if (el.classList.contains('czdark')) return; const r = C.recs.get(el);   // v3.266: Konsole/Ei beschädigt → LCD aus
     if ((r && (r.burn > .2 || (r.poly && r.poly.some(q => q.e)))) || C.pieces.some(p => p.src === el) || C.fires.some(F => F.rec.el === el)) {
       if (!document.getElementById('czdarkcss')) { const st = document.createElement('style'); st.id = 'czdarkcss'; st.textContent = '.device.czdark .bezel{background:#05030a repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)!important;animation:czdead .18s steps(2) infinite}.device.czdark .bezel>*:not(.glass):not(.cstripe):not(.ledrow){visibility:hidden!important}@keyframes czdead{50%{background-position:0 1px}}.czdark .lcdbox>*,.lcdbox.czdark>*,.czdark.bezel>*:not(.glass):not(.cstripe):not(.ledrow){visibility:hidden!important}.czdark.bezel,.czdark.lcdbox,.device.czdark .lcdbox{background:#05030a!important}'; document.head.appendChild(st); }
-      el.classList.add('czdark'); C.dark = true; } });
-  if (C.dark) document.querySelectorAll('.device:not(.czdark)').forEach(el => el.classList.add('czdark'));   /* v3.282 (Andi): einmal aus = bleibt aus – auch nach einem Neuaufbau des Geräts */
+      el.classList.add('czdark'); C.dark = true; if (r) r.czdark = true; } });
+  if (C.dark) document.querySelectorAll('.device:not(.czdark)').forEach(el => { el.classList.add('czdark'); const r = C.recs.get(el); if (r) r.czdark = true; });   /* v3.282 (Andi): einmal aus = bleibt aus – auch nach einem Neuaufbau des Geräts */
   /* v3.276 (Andi: „zwei verschiedene kaputte Bilder, nicht alle Teile aus“): auch abgeschnittene Bruchstücke des Geräts zeigen den toten Bildschirm */
-  if (C.dark) C.pieces.forEach(p => { const n = p.inner; if (!n || !n.classList || n.classList.contains('czdark')) return; if (n.classList.contains('device') || (p.src && p.src.classList && (p.src.classList.contains('device') || (p.src.closest && p.src.closest('.device'))))) n.classList.add('czdark'); });   /* v3.282: alle Splitter des Geräts (auch Splitter von Splittern) bleiben dunkel */
+  if (C.dark) C.pieces.forEach(p => { const n = p.inner; if (!n || !n.classList || n.classList.contains('czdark')) return; if (n.classList.contains('device') || (p.src && p.src.classList && (p.src.classList.contains('device') || (p.src.closest && p.src.closest('.device'))))) { n.classList.add('czdark'); if (p.src) { const r = C.recs.get(p.src); if (r) r.czdark = true; } } });   /* v3.282: alle Splitter des Geräts (auch Splitter von Splittern) bleiben dunkel */
   C.recs.forEach(r => {   // Federn: zurück zur (verschobenen) Ruhelage, Scharnier pendelt, Fallen, Schweben
+    let wasHinge = false, wasDrop = false;
     if (r.mode === 'spring') { const k = 42, d = 7.5; r.vx += (-(r.tx - r.rest.tx) * k - r.vx * d) * dt; r.vy += (-(r.ty - r.rest.ty) * k - r.vy * d) * dt; r.vr += (-(r.rot - r.rest.rot) * k - r.vr * d) * dt; }
-    else if (r.mode === 'hinge') { r.vr += (-Math.sin(r.rot - r.hingeRest) * 9 - r.vr * .9) * dt; if (ts > r.dropAt) { r.mode = 'drop'; r.vy = 0; walkSnd('clink'); } }
-    else if (r.mode === 'drop') { r.vy += 1500 * dt; r.vr += (r.hingeRest - r.rot) * 2 * dt; const fl = otBotY() - (r.base.bottom + r.ty); if (fl <= 0 && r.vy > 0) { r.ty += fl; r.vy = -r.vy * .25; r.vr *= .5; if (Math.abs(r.vy) < 60) { r.vy = 0; r.mode = 'rest'; } walkSnd('crunch'); } }
+    else if (r.mode === 'hinge') { r.vr += (-Math.sin(r.rot - r.hingeRest) * 9 - r.vr * .9) * dt; if (ts > r.dropAt) { r.mode = 'drop'; r.vy = 0; walkSnd('clink'); wasHinge = true; } }
+    else if (r.mode === 'drop') { r.vy += 1500 * dt; r.vr += (r.hingeRest - r.rot) * 2 * dt; const fl = otBotY() - (r.base.bottom + r.ty); if (fl <= 0 && r.vy > 0) { r.ty += fl; r.vy = -r.vy * .25; r.vr *= .5; if (Math.abs(r.vy) < 60) { r.vy = 0; r.mode = 'rest'; } walkSnd('crunch'); wasDrop = true; } }
     else if (r.mode === 'float') { r.vy += ((r.rest.ty + Math.sin(ts / 700 + r.base.left) * 6) - r.ty) * 3 * dt - r.vy * 1.5 * dt; r.vr += ((r.rest.rot + Math.sin(ts / 900 + r.base.top) * .08) - r.rot) * 3 * dt - r.vr * 1.5 * dt; }
     r.tx += r.vx * dt; r.ty += r.vy * dt; r.rot += r.vr * dt; r.shake = Math.max(0, r.shake - dt * 2); r.lit = Math.max(0, r.lit - dt * 3); if (r.hueT != null) r.hueA = Math.min(1, (r.hueA || 0) + dt * 1.5);
     czRecApply(r, ts);
+    // v3.283: Wenn Element in Drop-Mode fällt oder stark verbrannt, wecke darauf liegende Stücke
+    if ((wasHinge || wasDrop) && typeof czWakeRestingOn === 'function') czWakeRestingOn(C, r.el);
+    if (r.burn > .85 && !r._burnWoke && typeof czWakeRestingOn === 'function') { czWakeRestingOn(C, r.el); r._burnWoke = true; }
   });
 
   // Sammle ruhende Stücke als Stapel-Flächen für Wasser & andere Stücke

@@ -117,9 +117,29 @@ function czPlatsFor(skip) { // v3.244: echte Stehflächen (mit Element und Ei-Ru
   else CZ_SEL.concat(['#view .panel']).forEach(sel => document.querySelectorAll(sel).forEach(el => { if (el === skip || el.closest('#czlayer') || el.closest('#mod') || el.closest('.playbar, #bepad')) return; const r = taktRect(el); if (r.width > 30 && r.top > 40 && r.top < innerHeight) L.push({ el, x1: r.left, x2: r.right, y: r.top }); }));
   return L; }
 // Oberfläche einer Fläche an Stelle x, JETZT (folgt Scrollen, Verschieben durch die Zerstörung und der Ei-Rundung)
-/* v3.282 (Andi: Teile bleiben an schon zerstörten „Barrieren“ hängen): ein Element, das größtenteils weggeschnitten oder verbrannt ist, trägt nichts mehr */
-function czSolid(el) { const C = _cz; if (!C || !el) return true; const r = C.recs.get(el); if (!r) return true; if (r.burn > .85 || r.mode === 'drop') return false;
-  if (r.poly && r.poly.length > 2) { const full = Math.max(1, r.base.width * r.base.height); if (Math.abs(czPolyArea(r.poly)) / full < .45) return false; } return true; }
+/* v3.283: Barrier-Fix – ein Element, das größtenteils weggeschnitten (Poly-Fläche < 45 %) oder verbrannt (burn > .85) ist, trägt nichts mehr.
+   Wenn ein solches Element "fällt" (Mode drop/hinge → rest), wecke alle darauf liegenden Stücke auf, damit sie neu prüfen (czRestCheck). */
+function czSolid(el) {
+  const C = _cz; if (!C || !el) return true;
+  const r = C.recs.get(el); if (!r) return true;
+  if (r.burn > .85 || r.mode === 'drop') { return false; }
+  if (r.poly && r.poly.length > 2) { const full = Math.max(1, r.base.width * r.base.height); if (Math.abs(czPolyArea(r.poly)) / full < .45) return false; }
+  return true;
+}
+
+/* v3.283: Wenn ein Element als Stütze wegfällt (Mode drop/hinge → rest, oder burn > .85), wecke alle ruhenden Stücke auf,
+   die darauf lagen, damit czRestCheck sie beim nächsten Tick neu evaluiert (fallen lassen). */
+function czWakeRestingOn(C, el) {
+  if (!C || !el) return;
+  const W = el.getBoundingClientRect();
+  C.pieces.forEach(p => {
+    if (!p.rest || p.gone || !p.cl.isConnected) return;
+    const b = p.cl.getBoundingClientRect();
+    // Stück liegt (teilweise) auf diesem Element?
+    if (b.right < W.left || b.left > W.right || b.bottom < W.top - 4 || b.top > W.bottom + 4) return;
+    p.rest = 0; p.vx = czR(-12, 12); p.vy = 0; p.vr = czR(-.3, .3); p.sleepT = 0; p.liveT = 0; p._wvOk = false; p._wv = null; p.restT0 = 0;
+  });
+}
 function czSurf(q, x) { if (!q.el || !q.el.isConnected || !czSolid(q.el)) return null; const r = taktRect(q.el); if (!r.width || x < r.left - 2 || x > r.right + 2) return null; const P = { y: r.top, arc: q.arc ? Object.assign({}, q.arc, { cx: r.left + r.width / 2 }) : null }; return { y: typeof walkSY === 'function' ? walkSY(P, x) : r.top, x1: r.left, x2: r.right }; }
 /* v3.257: Form eines Elements (Ei/Konsole/Panel), je Element und Bild zwischengespeichert */
 const _czForm = { ts: 0, m: new Map() };

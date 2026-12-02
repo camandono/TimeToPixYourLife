@@ -134,11 +134,13 @@ function beFight() {
   if (!_be.seq.length) return; if (typeof walkOut === 'function' && !walkOut()) { sfx('no'); return bePadMsg('Geht nur draußen – erst das Magische Tor öffnen.'); }
   if (typeof _cz !== 'undefined' && _cz && typeof czAbort === 'function') czAbort();
   const seq = _be.seq.slice(), run = _be.run = { seq, n: 0, bonus: 0, t0: performance.now() }; bePadMsg('Bereit machen …');
+  // v3.283: C.combo für auto-destruction Integration setzen (wird in czStart verbraucht)
+  if (typeof C !== 'undefined' && C) { C.combo = seq.slice(); }
   const tryStart = () => {
     if (_be.run !== run) return; const o = typeof _wk !== 'undefined' && _wk && _wk.o;
     if (!o || _wk.phase !== 'out') { if (performance.now() - run.t0 > 8000) bePadMsg('Dein Pixelmonster ist gerade nicht draußen.'); else setTimeout(tryStart, 250); return; }
     if (!(o.plat && ['stand', 'walk'].includes(o.st) && !o.act)) { if (performance.now() - run.t0 > 8000) return bePadMsg('Dein Pixelmonster ist beschäftigt – gleich nochmal versuchen.'); o.idleUntil = 0; o.tx = null; o.after = null; o.afterAct = null; setTimeout(tryStart, 250); return; }
-    const ok = czStart(o, performance.now(), { mini: true, seq, onAct: (id, prev, C, ts) => beOnAct(run, id, prev, C, ts), onDone: () => beOnDone(run) });
+    const ok = czStart(o, performance.now(), { mini: true, onAct: (id, prev, C, ts) => beOnAct(run, id, prev, C, ts), onDone: () => beOnDone(run) });
     if (!ok) return bePadMsg('Konnte nicht starten – gleich nochmal.');
     S.stats.battleEngine = (S.stats.battleEngine || 0) + 1; save(); walkSnd('swoosh', true);
   };

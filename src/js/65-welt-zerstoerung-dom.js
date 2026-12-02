@@ -8,7 +8,7 @@ function czRec(el) {
   if (C.recs.size >= (czWild() ? CZ_WILD.maxEls : CZ_CFG.maxEls)) return null; for (const k of C.recs.keys()) if (k.contains(el) || (el.contains(k) && !czLayerDone(C, el))) return null;   // nie verschachtelt – v3.276: außer die vordere Ebene ist fertig (Ebenen-Wechsel)
   const bb = el.getBoundingClientRect();
   const st = el.style; r = { el, orig: { transform: st.transform, transition: st.transition, filter: st.filter, clipPath: st.clipPath, transformOrigin: st.transformOrigin, willChange: st.willChange },
-    tx: 0, ty: 0, rot: 0, vx: 0, vy: 0, vr: 0, rest: { tx: 0, ty: 0, rot: 0 }, mode: 'spring', burn: 0, wet: 0, gray: 0, hue: null, lit: 0, shake: 0, base: bb, mass: clamp(26000 / Math.max(1, bb.width * bb.height), .18, 1) };   // große Teile (Ei, Panels) bewegen sich weniger
+    tx: 0, ty: 0, rot: 0, vx: 0, vy: 0, vr: 0, rest: { tx: 0, ty: 0, rot: 0 }, mode: 'spring', burn: 0, wet: 0, gray: 0, hue: null, lit: 0, shake: 0, base: bb, mass: clamp(26000 / Math.max(1, bb.width * bb.height), .18, 1), czdark: false };   // große Teile (Ei, Panels) bewegen sich weniger
   st.transition = 'none'; st.willChange = 'transform'; C.recs.set(el, r); return r;
 }
 function czNudge(r, dx, dy, dr) { const m = r.mass || 1; r.rest.tx = clamp(r.rest.tx + dx * m, -46, 46); r.rest.ty = clamp(r.rest.ty + dy * m, -40, 40); r.rest.rot = clamp(r.rest.rot + dr * m, -.22, .22); }
@@ -20,8 +20,11 @@ function czRecApply(r, ts) {
   if (r.gray > .01) f.push(`grayscale(${r.gray.toFixed(2)})`); if (r.hue != null && r.hueA > .01) f.push(`sepia(${r.hueA.toFixed(2)})`, `saturate(${(1 + r.hueA * 3).toFixed(2)})`, `hue-rotate(${Math.round((r.hue - 40) * r.hueA)}deg)`);
   if (r.wet > .01) f.push(`saturate(${(1 + r.wet * .4).toFixed(2)})`, `brightness(${(1 + r.wet * .06).toFixed(2)})`); if (r.lit > .01) f.push(`brightness(${(1 + r.lit * 1.6).toFixed(2)})`);
   const fs = f.join(' '); if (r._ff !== fs) { r._ff = fs; el.style.filter = fs; }
+  // v3.283: czdark persistieren – Klasse auf Element setzen/entfernen basierend auf r.czdark
+  if (r.czdark) { if (!el.classList.contains('czdark')) el.classList.add('czdark'); }
+  else { if (el.classList.contains('czdark')) el.classList.remove('czdark'); }
 }
-function czRecReset(r) { const el = r.el, o = r.orig; if (!el) return; Object.keys(o).forEach(k => { el.style[k] = o[k] || ''; }); }
+function czRecReset(r) { const el = r.el, o = r.orig; if (!el) return; Object.keys(o).forEach(k => { el.style[k] = o[k] || ''; }); if (r.czdark) el.classList.add('czdark'); else el.classList.remove('czdark'); }
 /* Tiefe Kopie mit eingefrorenen Stilen (sieht aus wie das Original, auch ohne die Eltern-Selektoren) */
 function czDeepClone(el) {
   const c = el.cloneNode(true), src = [el, ...el.querySelectorAll('*')], dst = [c, ...c.querySelectorAll('*')];

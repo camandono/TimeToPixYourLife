@@ -4,6 +4,22 @@
 
 ---
 
+## v3.288 – Zerstörung-Overhaul: Barrier-Bug, czdark-Persistenz, Combo-Integration, Farbwähler-Fix (02.12.2026)
+
+**Zerstörung (65-welt-zerstoerung*.js):**
+- **Barrier-Bug behoben:** `czSolid()` gibt jetzt `false` bei `burn > .85` **ODER** `polyArea/full < .45` – zerstörte Elemente tragen keine Stücke mehr. Neues `czWakeRestingOn(C, el)` weckt alle ruhenden Stücke auf, die auf dem fallenden/verbrannten Element lagen (Bounding-Box-Overlap + 4px Toleranz), damit `czRestCheck` sie im nächsten Tick fallen lässt.
+- **czdark-Persistenz:** Screen-Off-Dimming (`.czdark`) überlebt Rebuilds (Tab-Wechsel, Minimieren). Flag `r.czdark` in `czRec`/`czRecApply`/`czRecReset`/`czCleanup` gespiegelt – Klasse wird nach Neuaufbau sofort wieder gesetzt.
+- **Battle Engine Combo-Integration:** `czStart()` prüft und verbraucht `C.combo` (vom Battle Engine gesetzt) als festen `seq` für Auto-Destruction. Sequenzen (z.B. Wasser→Blitz) laufen jetzt auch außerhalb des Combo-Pads.
+- **Semantic Layer:** `CZ_LAYER.done = .7` (70%) beibehalten – Container fällt erst, wenn die meisten Inhalte weg sind.
+- **Piece-Lifecycle:** `CZ_DMG.minArea = 80` (Lösch-Schwelle), `fadeAfter = 7000ms`, `pieceMax = 56` unverändert – funktioniert.
+
+**Aussehen-Fenster (82-look-editor.js + CSS):**
+- **Farbwähler (`.swatch.pick`)** hat jetzt feste 34×34px, 3px Rand, `border-radius:50%` – gleiche Größe wie normale Farbfelder. Körperfarbe & Augenfarbe sitzen nun perfekt mittig nebeneinander in der `.row.wrap`.
+
+**Versioning:** Ein Bump für gesamtes Overhaul-Paket: `APP_VERSION` 3.287 → **3.288** (+0.01), `package.json` 1.0.0 → **3.288**.
+
+---
+
 ## v3.287 – Zerstörung: alle Anzeigen, halbe Elemente, Splitter verschwinden, besserer Ablauf (02.12.2026)
 
 Anzeigen im Pixel-Reiter (Charakter, Entwicklung: XP-Balken, Stufen-Punkte, Eigenschaften, Radar …) sind jetzt Ziele, obwohl sie nicht klickbar sind (`CZ_SEL`, `czSemanticLayer`). Elemente, die unten über den Rand ragen, zählen mit, sobald 24 px sichtbar sind. Kleine liegende Teile lösen sich nach ~7 s auf, eine Obergrenze für Teile und Partikel hält das Handy flüssig (`CZ_DMG.fadeArea/fadeAfter/partsMax`). Größtenteils zerstörte „Barrieren“ tragen nichts mehr (`czSolid`). Ablauf: gewichtete Angriffswahl ohne Wiederholungs-Schleifen, kleine Folge-Geschichten (Feuer → Wasser …), Tempo nach Größe des Angriffs (`czPickAct`, `CZ_FOLLOW`, `CZ_SIZE`).
