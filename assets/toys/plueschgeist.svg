@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe8f4"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8be4ff"/><stop offset="1" stop-color="#168de8"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff9bcf"/><stop offset="1" stop-color="#ec438f"/></linearGradient>
+ <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#fff28a"/><stop offset="1" stop-color="#ffb91e"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#d7b4ff"/><stop offset="1" stop-color="#8551d6"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#b7f47b"/><stop offset="1" stop-color="#4fb84a"/></linearGradient>
+ <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffd07a"/><stop offset="1" stop-color="#f07825"/></linearGradient>
+</defs>
+<style>
+ .ol{stroke:#29324d;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+ .thin{stroke:#29324d;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+ .shine{fill:#fff;opacity:.72}
+ .shadow{fill:#27324b;opacity:.12}
+</style>
+
+<path d="M256 80 Q380 80 385 225 Q390 300 430 350 Q445 390 405 400 Q365 410 345 380 Q310 435 256 415 Q202 435 167 380 Q145 410 105 400 Q65 390 82 350 Q122 300 127 225 Q132 80 256 80Z" fill="#f4f2ff" class="ol"/>
+<circle cx="215" cy="245" r="13" fill="#29324d"/><circle cx="297" cy="245" r="13" fill="#29324d"/>
+<path d="M230 290 Q256 315 282 290" fill="none" class="thin"/>
+<ellipse cx="180" cy="280" rx="20" ry="10" fill="#ffb4ca" opacity=".65"/><ellipse cx="332" cy="280" rx="20" ry="10" fill="#ffb4ca" opacity=".65"/>
+</svg>

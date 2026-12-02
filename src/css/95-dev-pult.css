@@ -1,0 +1,22 @@
+/* v3.185: DEV-Testpult als schwebender Knopf + verschiebbares Fenster */
+.devfab{position:fixed;left:8px;bottom:124px;z-index:72;padding:7px 10px;border:2px solid #1a1030;border-radius:10px;background:#ffcf3f;color:#1a1030;font:700 12px var(--tf,monospace);box-shadow:2px 2px 0 #1a1030;opacity:.9}
+.devfab.on{background:#5ce1e6}
+.devwin{position:fixed;z-index:71;width:min(360px,94vw);max-height:72vh;display:flex;flex-direction:column;background:#21183d;border:3px solid #1a1030;border-radius:12px;box-shadow:4px 4px 0 #1a1030}
+.devwin-hd{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#39245b;color:#ffe14f;font:700 12px var(--tf,monospace);border-radius:9px 9px 0 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.devwin-hd small{color:#cfc3f3;font-weight:400;flex:1}
+.devwin-x{border:2px solid #1a1030;background:#fff;color:#1a1030;font:700 12px var(--tf,monospace);width:28px;height:28px;border-radius:6px}
+.devwin-bd{overflow:auto;padding:0 0 6px}
+.devwin .pxdevanim{margin:0;border:none;box-shadow:none;border-radius:0}
+.devwin .pxdevanim-head{display:none}
+.dp-who{font-size:12px;background:#1a1030;color:#d9ccff;border:2px solid #000;padding:3px 6px;margin:4px 0}.dp-who b{color:#7dff9a;font-family:ui-monospace,monospace}
+/* v3.209 Mehr-Reiter: Entwicklermodus-Feld · Testkonten-Knöpfe */
+.devmore{border-color:#ffcf3f;background:#2a1d4b;color:#fff}.devmore .px{color:#ffcf3f;font-size:10px}.devmore .muted{color:#cfc3f3}
+.devpre{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 10px}.devpre b{font-size:13px}.devpre small{font:400 12px/1.25 system-ui,sans-serif;color:var(--muted)}
+/* v3.209 Pult: durchsichtig beim Abspielen, Stopp-Knopf, einklappen, System-Gruppen */
+.devwin{transition:opacity .25s}.devwin.ghost{opacity:.12;pointer-events:none}
+.devfab{transition:background .2s}.devfab.busy{background:#ff3d6d;color:#fff;opacity:.85}
+.devwin.min .devwin-bd{display:none}.devwin.min{max-height:none}
+.devwin-hd .devwin-x+.devwin-x{margin-left:-4px}
+.dp-sys{margin:6px 8px 8px;padding:6px 8px;border:2px solid #39245b;border-radius:8px;background:#2a1f4a}.dp-sys>b{display:block;color:#ffe14f;font:700 11px var(--tf,monospace);margin-bottom:4px}
+.dp-sys .dp-ctrl{margin:0;padding:0;display:flex!important;flex-wrap:wrap;gap:6px;grid-template-columns:none}.dp-sys .dp-ctrl .btn{flex:1 1 auto;min-width:0}.dp-sys .devsel{flex:1;min-width:0}
+

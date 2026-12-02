@@ -1,0 +1,51 @@
+Tamagotchi-Pixel-Art-Hintergründe – Bildübersicht
+Format: PNG, 1280 × 1024 px, Seitenverhältnis 5:4
+
+01_sonnige_wiese.png
+Sonnige Wiese – Obstbaum, Zaun, Sonnenblumen und kleine Blumen vor blauem Himmel.
+
+02_mondnacht.png
+Mondnacht – Dunkelvioletter Sternenhimmel, Sichelmond, sanfte Hügel und ein kleines Häuschen am Rand.
+
+03_tropischer_strand.png
+Tropischer Strand – Palmen, Meer, Sand, Muschel und Seestern.
+
+04_goldener_herbst.png
+Goldener Herbst – Oranger Baum, fallende Blätter, Zaun und warmer Sandboden.
+
+05_schneelandschaft.png
+Schneelandschaft – Schneeflocken, Tannen, Schneemann und heller Schnee.
+
+06_weltraum.png
+Weltraum – Ringplanet, Sterne, kleine Rakete und violetter Mondboden.
+
+07_windmuehlenhuegel.png
+Windmühlenhügel – Grüne Hügel, kleine Windmühle, Zaun und weiter blauer Himmel.
+
+08_waldlichtung.png
+Waldlichtung – Großer Baum, Büsche, Pilze und ruhige grüne Wiese.
+
+09_bauernhof.png
+Bauernhof – Rote Scheune, Silo, Heuballen und grüne Wiese.
+
+10_unterwasserwelt.png
+Unterwasserwelt – Blaues Wasser, Luftblasen, Wasserpflanzen und Korallen über sandigem Meeresboden.
+
+11_regenbogenhimmel.png
+Regenbogenhimmel – Bunter Regenbogen, Wolken und ein ruhiger lavendelfarbener Boden.
+
+12_felsige_huegel.png
+Felsige Hügel – Violette Felsformationen, kleine Büsche und grüne Ebene.
+
+13_kirschblueten_garten.png
+Kirschblütengarten – Rosa Blütenbaum, fallende Blütenblätter und Blumen am Wiesenrand.
+
+14_geisterstunde.png
+Geisterstunde – Dunkle Silhouetten von Baum und Haus vor violettem Nachthimmel mit leuchtenden Fenstern.
+
+15_wuestenlandschaft.png
+Wüstenlandschaft – Kakteen, Sonne, Felsen und warme Sandflächen.
+
+16_blumenzaun.png
+Blumenzaun – Bunte Blumen, Büsche und weißer Gartenzaun vor hellem Himmel.
+

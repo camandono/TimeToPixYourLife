@@ -1,0 +1,68 @@
+/* v3.257 Quest-Bereich neu (Entwurf mit Andi abgestimmt): eckig, harte Pixel-Schatten, helle Kategorie-Karten in der Kategoriefarbe
+   statt Dunkel-auf-Dunkel, Werkzeuge als Leiste in der Kopf-Karte, Filter als Segment-Leiste, Quests als Zeilen in der Karte.
+   Alles unter .qneu (Hülle aus viewQuests) – andere Bereiche mit .catsec (Projekte im Shop, Album …) bleiben unberührt. */
+.qneu .qhead.qhud{padding:12px 12px 0;margin:10px 12px 12px;box-shadow:4px 4px 0 #0c0618;row-gap:0}
+.qneu .qhud .qhlcd{box-shadow:inset 0 0 0 3px #3d2a6e,3px 3px 0 #1a1030}
+.qneu .qhud .qhday{font-size:9px;color:#6b5a8a;letter-spacing:.5px}
+.qneu .qhud .qhseg{margin:6px 0 5px}
+.qneu .qhud .qhcnt{color:#1a1030;font-size:17px}
+.qneu .qhchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.qneu .qhchips span{font-family:var(--tf);font-size:16px;line-height:1.15;background:#fff;border:2px solid #1a1030;padding:0 6px;white-space:nowrap;color:#1a1030}
+.qneu .qhud .qhbtn{border-bottom-width:3px;box-shadow:3px 3px 0 #1a1030}
+.qneu .qhud .qhbtn.qhnew{background:var(--acc-btn,#d12f7f)}
+.qneu .qhud .qhtools{grid-column:1/-1;margin:12px -12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid #1a1030;background:#e9ddff}
+.qneu .qhtools .qq{background:transparent;border:0;border-left:2px solid #c9b6ee;border-radius:0;box-shadow:none;padding:9px 2px 8px;margin:0;gap:4px}
+.qneu .qhtools .qq:first-child{border-left:0}
+.qneu .qhtools .qq:active{transform:none;background:#d9c8fa;margin:0;border-bottom-width:0}
+.qneu .qhtools .qq .qqi{background:transparent;border:0;box-shadow:none;width:auto;height:32px}
+.qneu .qhtools .qq b{font-family:var(--pf);font-size:7px;letter-spacing:.3px;text-transform:uppercase;margin-top:2px}
+.qneu .qhtools .qq small{display:none}
+.qneu .qhtools .qqhard.on{background:#2b2a5e}
+.qneu .qhtools .qqhard.on b{color:#fff}
+/* Filter als Segment-Leiste */
+.qneu .qfilter{padding:6px 12px 8px}
+.qneu .qfchips{background:#120a22;border:3px solid #4a3577;padding:3px;gap:3px;margin-bottom:6px}
+.qneu .qfchips .chip{background:transparent;border:0;color:#c9b8ec;box-shadow:none;opacity:1;margin:0;padding:9px 10px;font-family:var(--pf);font-size:7px}
+.qneu .qfchips .chip.on{background:#f4ecff;color:#1a1030;box-shadow:none;margin:0}
+.qneu .qfchips .chip[style*="--cc"]{border-bottom:3px solid var(--cc)}
+.qneu .qfchips .chip[style*="--cc"].on{background:var(--cc);color:#1a1030;box-shadow:none}
+.qneu .qfchips .chip .qdn{background:var(--acc-btn,#d12f7f);color:#fff}
+/* Kategorie-Karten */
+.qneu .catsec{margin:0 12px 14px;border:3px solid #1a1030;box-shadow:4px 4px 0 #0c0618;background:#fff}
+.qneu .catsec .cathead{background:color-mix(in srgb,var(--cc) 24%,#fff);box-shadow:inset 8px 0 0 var(--cc);border-bottom:3px solid #1a1030;color:#1a1030;flex-wrap:wrap;padding:9px 10px 9px 17px;gap:6px 10px}
+.qneu .catsec .cathead[data-folded="1"]{border-bottom:0}
+.qneu .catsec .cathead canvas{width:34px;height:34px;background:#fff;border:2px solid #1a1030;box-shadow:2px 2px 0 #1a1030}
+.qneu .catsec .cathead b{color:#1a1030;text-shadow:none}
+.qneu .catsec .cathead small{color:#4a3a6a}
+.qneu .catsec .cathead em{color:#1a1030}
+.qneu .catsec .cprog b{color:#1a1030;text-shadow:none}
+.qneu .catsec .cpips i{background:#fff;border:1px solid #1a1030}
+.qneu .catsec .cpips i.on{background:var(--cc)}
+.qneu .catsum{flex-basis:100%;margin:0 0 0 46px;font-family:var(--tf);font-size:17px;line-height:1.15;color:#3a2a5a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qneu .catbody{background:#fff;padding:0}
+.qneu .catbody .item.q.qcard{border:0;border-top:2px dashed #d6c8f0;box-shadow:none;margin:0;padding:11px 10px 11px 14px;background:#fff}
+.qneu .catbody .item.q.qcard:first-child{border-top:0}
+.qneu .catbody .item.q.qcard:after{display:none}
+.qneu .catbody .item.q.qcard.done{background:#f1fbf1!important}
+.qneu .qcard .qchk{width:46px;height:46px;border:3px solid var(--cc,#1a1030);border-radius:0;box-shadow:2px 2px 0 #1a1030}
+.qneu .qcard.done .qchk{background:#58d26b;border-color:#1a1030}
+.qneu .qcard .counter button{border-radius:0}
+.qneu .qcard .rank{border-radius:0}
+/* Mini-Quests und Kleine Siege passen sich an */
+.qneu .qxsec .catbody{padding:8px}
+/* v3.257 Gerät & Design → Gehäusemuster als Vorschau-Kacheln (74-patches … designSheet) */
+.dsptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.dspt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;background:#fff;border:3px solid #1a1030;box-shadow:3px 3px 0 #1a1030;font-family:var(--tf);font-size:15px;line-height:1.05;color:#1a1030}
+.dspt i{display:grid;place-items:center;width:100%;aspect-ratio:1;background-color:var(--shell,#9b6bff);background-size:70px 70px;border:2px solid #1a1030;font-style:normal;font-size:24px;color:#fff}
+.dspt.on{background:#ffd23f;box-shadow:inset 0 0 0 2px #1a1030,3px 3px 0 #1a1030}
+.dspt span{text-align:center;overflow-wrap:anywhere}
+.dspk .seg button{flex:1}
+/* v3.257: Außen-Hintergrund – Namen wurden abgeschnitten („etro-Stad“): 4 Spalten, Name darf umbrechen */
+.dssky .pskygrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.dssky .pskygrid .chip{white-space:normal!important;overflow:visible!important;font-size:6.5px!important;text-align:center;overflow-wrap:anywhere}
+/* v3.257 (Andi): Fokus · Sieg · Kalender · Ruhetag als Tastatur-Tasten – heller Tastenkopf, dunkle Kante unten/rechts,
+   beim Tippen sinkt die Taste ein. */
+.qneu .qhtools{gap:7px!important;padding:8px!important;background:#d8c9f5!important}
+.qneu .qhtools .qq,.qneu .qhtools .qq:first-child{background:linear-gradient(#fdfbff,#ece4fb)!important;border:2px solid #1a1030!important;border-bottom-width:6px!important;border-right-width:3px!important;box-shadow:inset 0 0 0 2px #fff,inset 0 -3px 0 2px #cdbdf0!important;padding:6px 2px 5px!important;transition:none}
+.qneu .qhtools .qq:active{transform:translateY(3px)!important;border-bottom-width:3px!important;margin:0 0 3px!important;background:#e2d6fa!important}
+.qneu .qhtools .qqhard.on{background:linear-gradient(#3b3a7a,#2b2a5e)!important;box-shadow:inset 0 0 0 2px #5b59a8!important}

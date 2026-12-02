@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe8f4"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8be4ff"/><stop offset="1" stop-color="#168de8"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff9bcf"/><stop offset="1" stop-color="#ec438f"/></linearGradient>
+ <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#fff28a"/><stop offset="1" stop-color="#ffb91e"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#d7b4ff"/><stop offset="1" stop-color="#8551d6"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#b7f47b"/><stop offset="1" stop-color="#4fb84a"/></linearGradient>
+ <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffd07a"/><stop offset="1" stop-color="#f07825"/></linearGradient>
+</defs>
+<style>
+ .ol{stroke:#29324d;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+ .thin{stroke:#29324d;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+ .shine{fill:#fff;opacity:.72}
+ .shadow{fill:#27324b;opacity:.12}
+</style>
+
+<circle cx="256" cy="260" r="178" fill="#ff6b3d" class="ol"/>
+<path d="M115 185 Q150 90 250 88" fill="none" stroke="#ffcf3f" stroke-width="30" stroke-linecap="round"/>
+<path d="M130 350 Q256 430 380 330" fill="none" stroke="#ffcf3f" stroke-width="22" stroke-linecap="round"/>
+<path d="M256 80 V35" stroke="#29324d" stroke-width="15" stroke-linecap="round"/>
+<rect x="222" y="25" width="68" height="42" rx="17" fill="#ffcf3f" class="thin"/>
+</svg>

@@ -1,0 +1,123 @@
+/* v3.172 Magische Tür: Overlay-Figur über der Oberfläche (unter Fenstern z=50, über der Tab-Leiste z=20) */
+#walkcv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:30;image-rendering:pixelated}
+.walkpress{transform:translateY(2px)!important;filter:brightness(.9)!important}
+/* v3.196 Gegner-Alarm: kurzes Wackeln der Seite bei der Sprengung (nicht bei „Bewegung reduzieren“) */
+@keyframes zapshake{0%,100%{translate:0 0}20%{translate:-4px 2px}40%{translate:4px -2px}60%{translate:-3px 1px}80%{translate:2px -1px}}
+#view.zapshake{animation:zapshake .4s steps(6)}
+/* v3.204 Reiter-Animationen: eigene Leinwand über der App (nichts abfangen), benommener Gegner, Glanz auf dem Gehäuse */
+#racv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:31;image-rendering:pixelated}
+@keyframes radizzy{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-12deg) scale(.85,1.15)}35%{transform:rotate(10deg) scale(1.1,.9)}55%{transform:rotate(-6deg)}75%{transform:rotate(4deg)}}
+.ra-dizzy{animation:radizzy 1s ease-out}
+/* v3.242: Glanz nach dem Putzen = EIN weicher Schimmer, an die Gehäuseform geschnitten (kein Dauer-Streifen, kein Flackern) */
+.device .raglint{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}
+.device .raglint b{position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42) 45%,rgba(255,255,255,.6) 50%,rgba(255,255,255,.42) 55%,transparent);transform:translateX(-130%) skewX(-18deg);animation:raglint 1.5s cubic-bezier(.4,.1,.3,1) forwards;will-change:transform}
+@keyframes raglint{to{transform:translateX(360%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.ra-dizzy{animation:none}.device .raglint{display:none}}
+
+/* v3.224 Hausmeister schraubt an einem Knopf */
+.walkfix{animation:walkfix .18s steps(2) infinite}@keyframes walkfix{0%{transform:rotate(-1.2deg)}100%{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){.walkfix{animation:none}}
+/* v3.224 Spielzeug zuwerfen (draußen) */
+#walktoy{position:fixed;left:50%;bottom:calc(var(--navh,118px) + 26px);transform:translateX(-50%);z-index:58;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#walktoy .wtball{pointer-events:auto;touch-action:none;width:84px;height:84px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.55) 60%,rgba(255,255,255,.2));box-shadow:0 0 0 3px #1a1030,0 6px 0 rgba(26,16,48,.35),0 0 24px rgba(255,230,120,.7);animation:wtbob 1.4s ease-in-out infinite;cursor:grab}
+#walktoy .wtball.hold{animation:none;cursor:grabbing}
+#walktoy .wtball canvas{width:58px!important;height:58px!important;image-rendering:pixelated}
+#walktoy small{font-family:var(--pf);font-size:8px;color:#fff;background:rgba(26,16,48,.82);padding:5px 8px;border:2px solid #fff}
+@keyframes wtbob{50%{transform:translateY(-8px)}}@media (prefers-reduced-motion:reduce){#walktoy .wtball{animation:none}}
+/* v3.226 Stopp-Knopf für längere automatische Animationen */
+#animstop{position:fixed;right:12px;bottom:calc(var(--navh,118px) + 14px);z-index:62;display:flex;align-items:center;gap:6px;padding:8px 12px;background:rgba(26,16,48,.45);color:#fff;border:2px solid rgba(255,255,255,.7);font-family:var(--pf);font-size:9px;backdrop-filter:blur(2px);opacity:.75;transition:opacity .15s}
+#animstop i{width:9px;height:9px;background:#ff5a6a;box-shadow:0 0 0 1px #fff}
+#animstop:hover,#animstop:focus-visible,#animstop:active{opacity:1;background:rgba(26,16,48,.8)}
+/* v3.228 Spiel-Blase (draußen) */
+#playbub{position:fixed;left:0;top:0;z-index:57;width:46px;height:46px;border-radius:50%;touch-action:none;cursor:grab;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.25) 9% 26%,transparent 30%),radial-gradient(circle at 50% 50%,rgba(190,240,255,.18) 55%,rgba(150,210,255,.45) 72%,rgba(255,180,240,.55) 86%,rgba(255,255,255,.75) 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.75),0 4px 14px rgba(26,16,48,.25);animation:pbwob 2.6s ease-in-out infinite}
+#playbub .pbin{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
+#playbub .pbin b{font-family:var(--pf);font-size:7px;color:#1a1030;background:rgba(255,255,255,.85);padding:2px 3px;border:1px solid #1a1030}
+#playbub.hold{animation:none;cursor:grabbing;box-shadow:0 0 0 3px #ffffff,0 6px 18px rgba(26,16,48,.35)}
+#playbub.pop{animation:pbpop .3s ease-out forwards}
+@keyframes pbwob{25%{border-radius:48% 52% 50% 50%}50%{border-radius:52% 48% 52% 48%}75%{border-radius:50% 50% 48% 52%}}
+@keyframes pbpop{60%{opacity:1;filter:brightness(1.4)}100%{opacity:0;width:110px;height:110px;margin:-19px 0 0 -19px}}
+@media (prefers-reduced-motion:reduce){#playbub{animation:none}}
+#otcv{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:29;image-rendering:pixelated} /* v3.229 Spielzeug draußen */
+
+/* v3.239 Hochnehmen: während das Pixelmonster am Finger hängt, nichts markieren/auswählen */
+body.walkgrab,body.walkgrab *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* v3.241 Materialien: Gummi gibt bei der Landung nach, weiche Karten drücken sich kurz ein (nur Optik, Klassen räumen sich selbst auf) */
+@keyframes walkboing{0%{transform:scale(1,1)}25%{transform:scale(1.07,.8)}55%{transform:scale(.97,1.08)}80%{transform:scale(1.02,.97)}100%{transform:scale(1,1)}}
+.walkboing{animation:walkboing .42s ease-out;transform-origin:50% 100%}
+@keyframes walkdent{0%{transform:translateY(0)}35%{transform:translateY(3px)}100%{transform:translateY(0)}}
+.walkdent{animation:walkdent .4s ease-out}
+@media (prefers-reduced-motion:reduce){.walkboing,.walkdent{animation:none}}
+
+/* v3.242 Zerstörung draußen: Sperr-Schicht (erster Tipp räumt auf), Ebene für abgeschnittene Teile, Scrollen gesperrt */
+#czblock{position:fixed;inset:0;z-index:45;background:transparent;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#czlayer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden}
+#czlayer>*{will-change:transform}
+body.czon{overflow:hidden;overscroll-behavior:none}
+/* v3.242 Spielzeug draußen: eine kleine Leinwand je Spielzeug (fest am Bildschirm oder im Dokument verankert) */
+.otoy{position:fixed;left:0;top:0;pointer-events:none;z-index:29;will-change:transform} /* v3.274: Spielzeug unter dem Pixelmonster (walkcv 30), über Glas-Rissen (26) – Fenster (50) bleiben darüber */
+
+/* v3.243 DEV-Leistungsmesser (02-takt.js) */
+#taktmeter{position:fixed;left:4px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:998;pointer-events:none;background:rgba(10,6,20,.82);color:#9cff9c;font:11px/1.3 ui-monospace,monospace;padding:3px 6px;border:1px solid #9cff9c;max-width:calc(100vw - 8px)}
+#czglass{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:26} /* v3.259: Risse hinter dem Pixelmonster (walkcv 30), über App und Trümmern (czlayer 25) */
+#czburn{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:0} /* v3.259: Laser-Spuren HINTER der App (#app z-index 1) */
+/* v3.264 Pixelmonster in der Rucksack-Blase: über der Blase leuchtet sie auf; mit Pixelmonster drin ohne Rucksack-Symbol */
+#playbub.catch{box-shadow:0 0 0 4px #ffe14f,0 0 22px 6px rgba(255,225,79,.75)}
+#playbub.petin .pbin{display:none}
+#playbub.petin{box-shadow:0 0 0 2px rgba(255,255,255,.85),inset 0 0 16px rgba(190,240,255,.6),0 6px 18px rgba(26,16,48,.22)}
+/* v3.275 Battle Engine als Combo-Pad: schwebt über der App (über Pixelmonster 30, Sperr-Schicht der Zerstörung 45 und Rucksack-Blase 57); solange ein Fenster offen ist, wartet es unsichtbar */
+body.mopen #bepad{display:none}
+#bepad{position:fixed;z-index:59;width:min(312px,calc(100vw - 12px));background:#1a1030;color:#fff;border:3px solid #ffcf3f;box-shadow:4px 4px 0 rgba(0,0,0,.45);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--rf)}
+#bepad.mini{width:auto}
+#bepad button,#bepad input{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font-family:var(--rf);min-width:0}
+#bepad .bpbody,#bepad .bpkeys,#bepad .bprow{min-width:0}
+#bepad .bph{display:flex;align-items:center;gap:6px;padding:6px 8px;cursor:grab;background:linear-gradient(#3b2266,#2a1a4a);border-radius:7px 7px 0 0;border-bottom:2px solid #ffcf3f}
+#bepad.mini .bph{border-bottom:0;border-radius:7px}
+#bepad .bph b{font-family:var(--pf);font-size:8px;letter-spacing:.5px;color:#ffcf3f;flex:1;white-space:nowrap}
+#bepad .bph .bpa{all:revert;width:64px;accent-color:#ffcf3f;margin:0}
+#bepad .bph button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid #ffcf3f;background:#1a1030;color:#ffcf3f;border-radius:6px;font-weight:700;line-height:1}
+#bepad .bpbody{padding:8px}
+#bepad .bpmode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+#bepad .bpmode button,#bepad .bprow button{border:2px solid #6b5f8a;background:#2a1a4a;color:#fff;border-radius:8px;padding:6px 4px;font:700 12px var(--rf)}
+#bepad .bpmode button.on{background:#ffcf3f;color:#1a1030;border-color:#ffcf3f}
+#bepad .bpkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:min(38vh,calc(100vh - 360px));min-height:110px;overflow:auto;padding:2px}
+#bepad .bpkey{overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 4px;background:#2a1a4a;color:#fff;border:2px solid #4a3a6e;border-bottom:4px solid #ff5ca8;border-radius:7px;min-height:48px}
+#bepad .bpkey.zerstoerung{border-bottom-color:#5ce1e6}
+#bepad .bpkey span{font-size:18px;line-height:1.1}
+#bepad .bpkey small{font-size:9px;line-height:1.1;text-align:center;color:#d8d0f0;overflow:hidden;max-height:2.2em}
+#bepad .bpkey:active{transform:translateY(2px);border-bottom-width:2px}
+#bepad .bpkey:disabled{opacity:.3}
+#bepad .bpslots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:4px}
+#bepad .bpslot{height:34px;display:grid;place-items:center;font-size:18px;border:2px dashed #6b5f8a;border-radius:7px;color:#6b5f8a}
+#bepad .bpslot.on{border-style:solid;border-color:#5ce1e6;color:#fff;background:#2a1a4a}
+#bepad .bpslot.bonus{border-color:#ffcf3f;box-shadow:0 0 8px #ffcf3f}
+#bepad .bpslot.now{background:#ff5ca8;border-color:#fff}
+#bepad .bpinfo{font-size:11px;color:#d8d0f0;margin:2px 0 6px;min-height:14px}
+#bepad .bpinfo b{color:#ffcf3f}
+#bepad .bprow{display:flex;gap:6px;margin:0 0 6px}
+#bepad .bprow button{flex:1}
+#bepad .bprow .bpgo{flex:2;background:#ff5ca8;border-color:#fff;font-family:var(--pf);font-size:9px}
+#bepad .bprow .bpgo:disabled{opacity:.4}
+#bepad .bpsave button.has{border-color:#5ce1e6}
+#bepad .bpsave button.save,#bepad .bpsave button.on{border-color:#ffcf3f;color:#ffcf3f}
+#bepad .bpmsg{font-size:12px;color:#ffcf3f;min-height:16px;margin:6px 0}
+@media (prefers-reduced-motion:reduce){#bepad .bpkey:active{transform:none}}
+
+/* v3.282 (Andi): Rucksack draußen im Pixelstil – Leder, Nähte, Klappe, Fächer */
+.sheet.bagsheet{background:#7a4a2a repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 6px)!important;color:#fff3dc}
+.sheet.bagsheet>h2{background:#5a321a!important;color:#ffd99a;margin:-14px -14px 12px;padding:14px;border-bottom:4px solid #2a160a}
+.sheet.bagsheet>h2>span{background:transparent!important;color:#ffd99a!important;border:0!important;box-shadow:none!important;padding:0!important}
+.sheet.bagsheet .bagtip{color:#ffe9c8!important}
+.bagwin{border:3px dashed #d9a066;padding:10px;background:#8a5632}
+.bagflap{display:flex;align-items:center;gap:8px;justify-content:center;margin:-10px -10px 10px;padding:8px;background:#5a321a;border-bottom:3px solid #2a160a}
+.bagflap b{font-family:var(--pf);font-size:7px;color:#ffd99a}
+.bagflap i{width:12px;height:12px;background:#ffd23f;border:2px solid #2a160a;box-shadow:inset -2px -2px 0 #c99700}
+.bagpockets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bagpk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:#b77a45;border:3px solid #2a160a;box-shadow:4px 4px 0 #2a160a,inset 0 0 0 2px #d9a066;color:#fff3dc;cursor:pointer}
+.bagpk b{font-family:var(--pf);font-size:8px}.bagpk small{font-size:11px;opacity:.85}
+.bagpk:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #2a160a,inset 0 0 0 2px #d9a066}
+.bagpk.be{background:#5a4a8a}
+.sheet.bagsheet .shopit{background:#b77a45;border-color:#2a160a;color:#fff3dc;box-shadow:3px 3px 0 #2a160a}
+.sheet.bagsheet .shopit .pr{color:#ffd23f}

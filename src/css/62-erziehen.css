@@ -1,0 +1,48 @@
+/* ===== v3.92: Erziehen – Disziplin-Leiste, Benimm-Momente, Trick-Schule mit A/B/C-Codes ===== */
+.discmeter{display:grid;grid-template-columns:1fr;gap:5px;background:#1a1030;color:#fff;border:3px solid #000;padding:8px 10px;margin:0 0 10px}
+.discmeter .dmlbl{display:flex;justify-content:space-between;align-items:baseline}.discmeter .dmlbl b{font-family:var(--pf);font-size:8px;color:#ffd23f}.discmeter .dmlbl em{font-style:normal;font-family:var(--pf);font-size:8px}
+.discmeter .dmseg{display:flex;gap:3px;height:14px}.discmeter .dmseg i{flex:1;background:#3d2a6e}.discmeter .dmseg i.on{background:#9b6bff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}.discmeter .dmseg i.on.gold{background:#ffd23f}
+.discmeter small{font-size:15px;color:#cbb8f0}
+.discseg{height:36px;margin:0 0 10px}.discseg button{font-size:8px!important}
+/* Benimm-Momente */
+.mnhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}.mnhead b{font-size:9px}
+.mnpips{display:flex;gap:4px}.mnpips i{width:16px;height:16px;border:3px solid #1a1030;background:#fff}.mnpips i.ok{background:#58d26b}.mnpips i.no{background:#ff8fc7}
+.mncard{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid #1a1030;box-shadow:4px 4px 0 #1a1030;padding:12px;margin-bottom:10px}
+.mncard .mnic{flex:none;width:58px;height:58px;display:grid;place-items:center;background:#2a1a4a;border:3px solid #1a1030}.mncard .mnic canvas{display:block}
+.mncard p{margin:0;font-size:19px;line-height:1.2}
+.mnopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mnopt{height:48px;font-family:var(--pf);font-size:7px;line-height:1.3;background:#fff;color:#1a1030;border:3px solid #1a1030;border-bottom:6px solid var(--mc);cursor:pointer;padding:0 4px}
+.mnopt:active{transform:translateY(3px);border-bottom-width:3px}
+.mnres{border:3px solid #1a1030;padding:10px;margin-bottom:8px;background:#effbea;border-left:8px solid #58d26b}.mnres.no{background:#fff0f6;border-left-color:#ff8fc7}
+.mnres b{font-family:var(--pf);font-size:8px}.mnres p{margin:6px 0 4px;font-size:17px;line-height:1.2}.mnres small{font-size:15px;color:#4a3d6e}
+.mndone{display:flex;gap:12px;align-items:center;background:#fff3b0;border:3px solid #1a1030;padding:12px}.mndone p{margin:0;font-size:18px}.mndone canvas{display:block;flex:none}
+/* Trick-Schule */
+.trstage .trbub{z-index:2}
+.tkpad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#2a1a4a;border:3px solid #000;border-top:0;padding:10px}
+.tkbox{min-width:0;color:#fff;display:grid;gap:5px}.tkbox .tkname{font-family:var(--pf);font-size:8px;color:#ffd23f}.tkbox .tkhint{font-size:16px;color:#cbb8f0}
+.tkcode,.tkin,.tkmini{display:flex;gap:3px;flex-wrap:wrap}
+.kc{width:22px;height:22px;display:grid;place-items:center;font-style:normal;font-family:var(--pf);font-size:9px;color:#1a1030;border:2px solid #000;background:#ffd23f}
+.kc.kcA{background:#ff8fc7}.kc.kcB{background:#ffd23f}.kc.kcC{background:#5ce1e6}.kc.hid{background:#4a3a72;color:#cbb8f0}
+.tkin i{width:22px;height:22px;border:2px dashed #7a6aa8;font-style:normal;display:grid;place-items:center;font-family:var(--pf);font-size:9px}
+.tkin i.kc{border-style:solid}
+.tkkeys{display:flex;gap:6px}
+.tkkey{width:50px;height:50px;border-radius:50%;font-family:var(--pf);font-size:13px;color:#1a1030;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd23f 45%,#d9a300);border:3px solid #1a1030;box-shadow:0 4px 0 #1a1030;cursor:pointer}
+.tkkey:active{transform:translateY(3px);box-shadow:0 1px 0 #1a1030}
+.trbtn{display:grid;grid-template-columns:1fr;row-gap:4px;text-align:left;padding:8px}.trbtn .tkmini .kc{width:16px;height:16px;font-size:7px;border-width:2px}
+.trbtn.sel{outline:3px solid #ff5ca8;outline-offset:1px}
+@media(max-width:360px){.tkpad{grid-template-columns:1fr}.tkkeys{justify-content:center}}
+.trbtn b{font-family:var(--pf);font-size:9px}.trbtn small{font-family:var(--tf);font-size:15px;line-height:1.1;color:#4a3d6e;white-space:normal}
+
+/* v3.282 (Andi): Erziehen im Alltag – Szene, „gerade eben“-Marke, Verlauf der letzten 7 Tage */
+.mnscene{position:relative;border:3px solid #1a1030;box-shadow:3px 3px 0 #1a1030;line-height:0;margin:0 0 8px}
+.mnscene canvas{width:100%;height:auto;aspect-ratio:80/44;image-rendering:pixelated;display:block}
+.mnlive{position:absolute;left:6px;top:6px;line-height:1.2;background:#ff3d6e;color:#fff;font-family:var(--pf);font-size:6px;padding:3px 5px;border:2px solid #1a1030;animation:mnblink 1s steps(2) infinite}
+@keyframes mnblink{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.mnlive{animation:none}}
+.mnhist{margin:12px 0 0;padding:8px;border:3px solid #1a1030;background:#f4efff}
+.mnhist .px{font-size:7px}
+.mnbars{display:flex;gap:6px;align-items:flex-end;height:64px;margin:8px 0 4px}
+.mnday{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1px;height:100%}
+.mnday i{display:block;width:70%;border:0}.mnday i.ok{background:#3fdc6a}.mnday i.no{background:#ff8a8a}
+.mnday small{font-size:10px;color:#6a5d86;margin-top:2px}
+.mnlast{list-style:none;margin:6px 0 0;padding:0;font-size:12px;line-height:1.35}
+.mnlast li{padding:2px 0;border-top:1px dashed #cbb8f0}.mnlast li.ok{color:#1f7a3a}.mnlast li.no{color:#a0303a}

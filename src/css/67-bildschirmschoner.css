@@ -1,0 +1,18 @@
+/* Bildschirmschoner (v3.265): Sperre fürs Scrollen dahinter + Auswahl-Chips im Einstellungsfenster */
+body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
+/* Der 3D-Schoner-Canvas muss den GESAMTEN Viewport abdecken (inkl. Nav-Bar) */
+#pxSaver3DCanvas {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483647 !important; /* Maximale Z-Index */
+  display: block !important;
+}
+.svopts{display:flex;flex-wrap:wrap;gap:6px}
+.svopts .chip{cursor:pointer}
+.svopts .chip.empty{opacity:.5;color:var(--txt-muted,#888)}
+.svopts .chip[data-preset]{min-width:80px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+/* Gamecard Auswahl-Status für Mehrfachauswahl */
+.gamecard.on { outline: 3px solid #ffcf3f; box-shadow: 0 0 12px rgba(255,207,63,0.6); }

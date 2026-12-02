@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe8f4"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8be4ff"/><stop offset="1" stop-color="#168de8"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff9bcf"/><stop offset="1" stop-color="#ec438f"/></linearGradient>
+ <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#fff28a"/><stop offset="1" stop-color="#ffb91e"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#d7b4ff"/><stop offset="1" stop-color="#8551d6"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#b7f47b"/><stop offset="1" stop-color="#4fb84a"/></linearGradient>
+ <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffd07a"/><stop offset="1" stop-color="#f07825"/></linearGradient>
+</defs>
+<style>
+ .ol{stroke:#29324d;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+ .thin{stroke:#29324d;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+ .shine{fill:#fff;opacity:.72}
+ .shadow{fill:#27324b;opacity:.12}
+</style>
+
+<circle cx="256" cy="225" r="150" fill="#bfe8ff" fill-opacity=".65" class="ol"/>
+<path d="M135 260 Q256 300 377 260" fill="none" stroke="#fff" stroke-width="10" opacity=".8"/>
+<path d="M256 110 L198 270 H314Z" fill="#3fb950" class="thin"/>
+<path d="M256 160 L215 270 H297Z" fill="#2b8e4a"/>
+<path d="M256 270 V320 M205 270 H307" stroke="#6b4a31" stroke-width="12"/>
+<path d="M145 365 H367 L400 425 H112Z" fill="#c98a4a" class="ol"/>
+<circle cx="175" cy="160" r="7" fill="#fff"/><circle cx="335" cy="190" r="7" fill="#fff"/><circle cx="200" cy="210" r="7" fill="#fff"/><circle cx="305" cy="130" r="7" fill="#fff"/><circle cx="350" cy="285" r="7" fill="#fff"/>
+</svg>
