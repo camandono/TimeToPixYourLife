@@ -37,6 +37,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .row{display:flex;gap:8px;align-items:center}
 .wrap{flex-wrap:wrap}
+.row.wrap{justify-content:center}
 .grow{flex:1}
 .muted{color:var(--muted)}
 .center{text-align:center}

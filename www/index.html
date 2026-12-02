@@ -46,6 +46,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .row{display:flex;gap:8px;align-items:center}
 .wrap{flex-wrap:wrap}
+.row.wrap{justify-content:center}
 .grow{flex:1}
 .muted{color:var(--muted)}
 .center{text-align:center}
@@ -19901,18 +19902,6 @@ function czSlice(C, T, X1, Y1, X2, Y2, hot, push = 1) {
   if (par) par.rest = 0;   // getroffenes Bruchstück kommt wieder in Bewegung
   wrap.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.rot.toFixed(3)}rad)`;
   C.pieces.push(p); czMatOnCut(C, T, F, off, cut, src); return p;
-}
-/* v3.274 Material-Reaktion auf einen Schnitt (Werte: CZ_MAT in -config.js): Funken/Glitzer und Fasern entlang der Schnittkante,
-   Glas springt (kalter Schnitt) mit etwas Glück ein zweites Mal quer durch die Schnittmitte. Ketten sind begrenzt (C._crack). */
-function czMatOnCut(C, T, F, off, cut, src) {
-  const M = czMatCfg(src, C.actId), i = off.findIndex(q => q.e === cut); if (i < 0) return;
-  const [ax, ay] = czToScreen(T, F, off[i]), [bx, by] = czToScreen(T, F, off[(i + 1) % off.length]), L = Math.hypot(bx - ax, by - ay) || 1;
-  for (let k = 0; k < M.spark; k++) { const e = Math.random(), sp = czR(80, 240), a = Math.atan2(by - ay, bx - ax) + (Math.random() < .5 ? -1 : 1) * Math.PI / 2 + czR(-.6, .6);
-    C.parts.push({ k: 'spark', x: ax + (bx - ax) * e, y: ay + (by - ay) * e, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, g: 900, life: czR(.25, .55), r: czR(1.2, 2.2), c: pick(M.sparkCol) }); }
-  for (let k = 0; k < M.fray; k++) { const e = Math.random(); C.parts.push({ k: 'dust', x: ax + (bx - ax) * e, y: ay + (by - ay) * e, vx: czR(-50, 50), vy: czR(-70, -10), g: 300, life: czR(.4, .8), r: czR(1.2, 2.4), c: pick(M.frayCol || ['#d8d0c4']) }); }
-  if (cut.hot || !M.crack || C._crack || Math.random() >= M.crack || C.pieces.length >= CZ_DMG.pieceMax - 1 || L < 24) return;
-  const mx = (ax + bx) / 2, my = (ay + by) / 2, a = Math.atan2(by - ay, bx - ax) + Math.PI / 2 + czR(-.5, .5), dx = Math.cos(a) * 400, dy = Math.sin(a) * 400;
-  C._crack = 1; try { if (czSlice(C, T, mx - dx, my - dy, mx + dx, my + dy, false, .6) && typeof walkSnd === 'function') walkSnd('crack', true); } finally { C._crack = 0; }
 }
 /* Zertrümmern: mehrere Schnitte durch einen Punkt, Teile fliegen auseinander (für Explosionen auf schon Beschädigtes).
    v3.288: actId bestimmt das Shatter-Pattern (bombe=radial, laser=clean cuts, wirbel=spiral, splitter=chaotic, freeze=crystalline, etc.) */
