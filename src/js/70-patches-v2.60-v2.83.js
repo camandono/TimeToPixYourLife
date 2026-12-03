@@ -359,7 +359,7 @@ function arenaRing() {
   const act = S.foes.filter(f => !f.defeated && !f.addict), ad = S.foes.filter(f => f.addict);
   const cap = act.length ? `${act.length} ${act.length === 1 ? 'Gegner' : 'Gegner'} im Ring · ${S.trophies.length} ${S.trophies.length === 1 ? 'Sieg' : 'Siege'}` : ad.length ? 'Kein Gewohnheits-Boss im Ring – deine Sucht-Monster schauen zu' : 'Der Ring ist leer – fordere einen Gegner heraus!';
   const cap2 = S.trip && S.pet ? `${esc(S.pet.name || 'Dein Pixelmonster')} ist auf Ausflug – der Ring wartet` : cap;
-  return `<div class="ringwrap"><canvas id="arenaring" width="160" height="84"></canvas><div class="ringcap"><span>${cap2}</span></div></div>`;
+  return `<div class="ringwrap" data-foe="${act.length ? act[0].id : ''}"><canvas id="arenaring" width="160" height="84"></canvas><div class="ringcap"><span>${cap2}</span></div></div>`;
 }
 function drawRing() {
   const cv = document.getElementById('arenaring'); if (!cv) return; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false; const f = ++_ringF; const old = LCD_MODE; LCD_MODE = false;

@@ -58,7 +58,7 @@ function czSemanticLayer(el) {
 
   // Layer 4: Inhaltselemente (Items, Karten, Buttons mit Inhalt)
   if (cl.contains('shopit') || cl.contains('item') || cl.contains('stcard') || cl.contains('gamecard') ||
-      cl.contains('qcard') || cl.contains('banner') || cl.contains('pill') || cl.contains('btn') ||
+      cl.contains('qcard') || cl.contains('ringwrap') || cl.contains('banner') || cl.contains('pill') || cl.contains('btn') ||
       cl.contains('tool') || cl.contains('bigbtn') || cl.contains('catsec') ||
       ['xpbar', 'stagedots', 'nextsil', 'trait', 'stat', 'dtile', 'nstat', 'tipbox', 'needmini', 'lvpill'].some(k => cl.contains(k))) return 4;   // v3.282: Anzeigen im Pixel-Reiter
   if (cl.contains('stats') || cl.contains('radarwrap')) return 3;
