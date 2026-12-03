@@ -31,7 +31,6 @@ test('Migration: Ereignisse und Fotos wandern nach IndexedDB, localStorage wird 
   assert.equal(JSON.parse(idb.store.get('pixelyou_v1_ph')).length, 1);
 });
 
-test('Neustart im IndexedDB-Modus: alles kommt zurück, neue Ereignisse werden gespeichert', async () => {
   const idb = fakeIdb();
   const a = app({ local: legacyLocal(), idb }); await a.ready(); await a.ev('migrateExtras()');
   a.ev('track("NEU_IDB"); saveNow()'); await sleep(50);
@@ -43,6 +42,45 @@ test('Neustart im IndexedDB-Modus: alles kommt zurück, neue Ereignisse werden g
   assert.equal(b.ev('S.pet.name'), 'Funki');
   assert.deepEqual(b.jsErrors, []);
 });
+
+
+test('Neustart im IndexedDB-Modus: alles kommt zurück, neue Ereignisse werden gespeichert', async () => {
+  const idb = fakeIdb();
+  const a = app({ local: legacyLocal(), idb });
+  await a.ready();
+  await a.ev('migrateExtras()');
+
+  // Orientierung speichern
+  a.ev('S.settings.orient = "portrait"; saveNow()');
+  await sleep(100);
+
+  a.ev('track("NEU_IDB"); saveNow()');
+  await sleep(50);
+
+  const n = a.ev('S.events.length');
+
+  // App neu starten
+  const b = app({
+    local: {
+      pixelyou_v1: a.ls('pixelyou_v1'),
+      pixelyou_v1_idb: '1'
+    },
+    idb
+  });
+
+  await b.ready();
+
+  assert.equal(b.ev('XMODE'), 'idb');
+  assert.equal(b.ev('S.events.length'), n);
+  assert.equal(b.ev('S.events.filter(e => e.k === "NEU_IDB").length'), 1);
+  assert.equal(b.ev('S.pet.name'), 'Funki');
+
+  // Neue Prüfung: Orientierung wurde gespeichert
+  assert.equal(b.ev('S.settings.orient'), 'portrait');
+
+  assert.deepEqual(b.jsErrors, []);
+});
+
 
 test('Backup einspielen im IndexedDB-Modus: Ereignisse stimmen, auch nach Neustart', async () => {
   const idb = fakeIdb();
