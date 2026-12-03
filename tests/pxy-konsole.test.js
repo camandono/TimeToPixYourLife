@@ -14,7 +14,7 @@ function load(settings, opt = {}) {
     S: { settings: settings || {} }, logErr: (w, e) => errs.push([w, e]), track() {}, tone() {}, sfxGain: null, audio: () => false,
     navigator: {}, requestAnimationFrame: () => 1, cancelAnimationFrame() {}, setTimeout, Math, console,
     pfxReduced: () => !!opt.reduced,
-    document: { getElementById: () => null, querySelector: () => null, hidden: false, body: { classList: { add() {}, remove() {} } } }
+    document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], hidden: false, body: { classList: { add() {}, remove() {} } } }
   };
   vm.createContext(ctx);
   vm.runInContext(SRC + ';this.api = { PXY_CFG, PXY_KEYS, PXY_PAD, PXY_KBD, PXY_GAMES, _pxy, pxyUnlocked, pxyGlareOn, pxyDpadDir, pxyNubAxis, pxyTiltMap, pxyLowPass, pxyGlareCss, pxyScale, pxyKey, pxyDown, pxyAxis, pxyOnInput, pxyReleaseAll, pxyRegisterGame, pxyRun, pxyStopGame };', ctx);
