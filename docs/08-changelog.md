@@ -4,6 +4,30 @@
 
 ---
 
+## v3.300 – PXY: Vollbild-Knopf (03.12.2026)
+
+- **Vollbild-Knopf oben links** auf der PXY (`.pxyfs`, `pxyFull`): Ein Tipp blendet Gehäuse und Tasten aus, nur das Display füllt den Bildschirm (`pxyScaleFull`, Pixel der Pixel-Ebene weiter ganzzahlig, schwarzer Rand). Der Knopf bleibt halbtransparent oben links und beendet das Vollbild wieder. Im Browser/PC zusätzlich echtes Vollbild (`requestFullscreen`; Esc beendet es). Im Vollbild liegen nur die nötigsten Tasten halbtransparent über dem Display (`.pxyov`/`.pxyob`): Kreuz ▲◀▶▼, ✕ (Gas), □ (Bremse), △ (Zurücksetzen), START (Pause); dazu weiter Gamepad/Tastatur und Tippen ins Display. HOME/SELECT/L/R nur im Normalmodus.
+- **Pixel Racing, Kamera „Kostüm-Blick“ repariert:** (1) Die Kamera rechnete mit der Weltmatrix des Karts vom Vorbild (`root` wurde in `syncVisual` gerade erst bewegt) – sie hing ein Bild hinterher und ruckelte bei Tempo und in Kurven. Jetzt `updateWorldMatrix(true, false)` inkl. Eltern (`game/cameras.ts`). (2) Beim Zurückschauen (L) wurde das Kostüm wieder eingeblendet, die Kamera saß mitten darin und sah Innenflächen. Jetzt bleibt es im Kostüm-Blick immer versteckt. Die gebaute `src/games/pixel-racing/game.js` wurde an beiden Stellen von Hand mitgezogen (kein esbuild verfügbar) – beim nächsten `npm run build` in `tools/games` kommt dasselbe aus der Quelle.
+- **Vollbild-Tasten verschiebbar:** Neuer Knopf ✥ neben dem Vollbild-Knopf schaltet den Bearbeiten-Modus (gestrichelte Rahmen); Tasten mit dem Finger ziehen, Position wird gespeichert (`S.pxy.pad`, Bruchteile des Displays, kein Schema-Sprung), ↺ setzt zurück. Im Bearbeiten-Modus lösen die Tasten nichts aus; beim Verlassen des Vollbilds endet er.
+- **L/R-Schultertasten abgerundet:** Sie sahen wie Flügel aus, weil die Enden über der Gehäuse-Rundung in der Luft hingen. Jetzt kürzer (126 px), weiter innen auf dem geraden Teil der Oberkante, in Gehäusefarbe (dunkler Lackverlauf mit hellem Rand) und mit rundem Außenende; Tastfläche `.pxyshhit` angepasst.
+- Dateien: `src/js/67-pxy-konsole.js`, `src/css/67-pxy-konsole.css`, `docs/21-pxy-konsole.md`.
+
+`APP_VERSION` auf **3.300**, `package.json` auf **3.300**.
+
+---
+
+## v3.299 – PXY: Startbildschirm, Pixel Racing (Zwischenstand) + Korrekturen (03.12.2026)
+
+- **L und R gehen jetzt:** Die Schultertasten lagen optisch hinter dem Gehäuse, die Gehäuse-Spalte fing jeden Tipp ab. Neu: Optik bleibt hinten (`.pxysh`, `data-kv`), eine unsichtbare Tastfläche (`.pxyshhit`) liegt obenauf und reicht etwas in die Gehäuse-Ecke.
+- **Gehäuse lange drücken öffnet „Gerät & Design“ nur noch im Pixel-Reiter** – nie hinter der PXY, dem Retro-PC oder einem Fenster (auch der laufende Timer bricht ab, wenn inzwischen ein Vollbild offen ist).
+- **DEV-Knopf** wird bei offener PXY ausgeblendet (lag über dem Gehäuse).
+- **Startbildschirm der PXY** (`67-pxy-spiele.js`): Kacheln mit ◀ ▶ bzw. L R wählen, ✕ oder START startet, HOME zurück. Zweite Kachel „BALD MEHR“ als Platzhalter für kommende Spiele.
+- **Pixel Racing** als erstes PXY-Spiel. Spiele liegen in `tools/games/<id>/` und werden erst beim Start aus `www/games/` nachgeladen (die App-Datei wächst nicht).
+  - **Fantasiewelt „Pixelwald-Ring“:** eigener Himmel mit zwei Monden, Polarlicht und Sternen (vier Stimmungen, Option HIMMEL), Sternen-Asphalt, Leucht-Randlinien, Regenbogen-Randsteine, Regenbogenbogen statt Brücke, Bonbon-Pfosten und Kristallmauern mit Pixelmon-Werbung, Riesenpilze, schwebende Inseln mit Wasserfällen nach oben, Geisterschiffe, Riesen-Würfeltiere am Horizont, hüpfende Fans, Sternensee mit Piratenbucht, Pilz-Kathedrale, Glühwürmchen.
+  - **Kostüm-Fahrer:** Tierkostüme mit runder Öffnung vorne, darin dein Pixelmonster bzw. deine Gegner und die Gewohnheits-Bosse aus der App (Bosse mit Krone). Alle Texte auf Deutsch.
+  - Modelle: Kenney (CC0) + eigene Asset-Bibliothek, beim Laden zu wenigen Zeichenaufrufen gebacken (`world/bake.ts`). Modelle liegen nur einmal im Repo (`tools/games/<id>/assets/`).
+- **Tests:** neu `tests/pxy-spiele.test.js` (ohne jsdom): Liste ↔ Quelle ↔ Bau, Startbildschirm, Speicher, Belohnung im Limit, Gegner/Bosse, Strecke und Fahrerfeld im Pixelmon-Universum.
+
 ## v3.298 – Battle Controller komplett neu (03.12.2026)
 
 - **Alles Alte raus:** `65-welt-battle-engine.js` (Combo-Pad), `65-welt-battle-controller.js` (zwei Sticks, Fadenkreuz) und `65-welt-battle-pilot.js` gelöscht, ebenso ihre Stile in `65-welt-ausflug.css`. Neu: `65-welt-battle-pad.js` + `65-welt-battle-pad.css`.

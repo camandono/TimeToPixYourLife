@@ -106,13 +106,14 @@ function pxyKey(k, down, src = 'touch') {
   if (!PXY_KEYS[k]) return;
   if (down === _pxy.down.has(k)) return;
   if (down) _pxy.down.add(k); else _pxy.down.delete(k);
-  const b = typeof document !== 'undefined' && document.querySelector(`#pxy [data-k="${k}"]`); if (b) b.classList.toggle('dn', down);
+  if (typeof document !== 'undefined' && document.querySelectorAll) document.querySelectorAll(`#pxy [data-k="${k}"], #pxy [data-kv="${k}"]`).forEach(b => b.classList.toggle('dn', down));   // v3.299: Schultern = Optik (data-kv) + Tastfläche
   if (src !== 'pad') pxyClick(k, down);
   if (['up', 'down', 'left', 'right'].includes(k)) pxyDpadTilt();
   for (const f of _pxy.subs.slice()) { try { f(k, down, src); } catch (e) { logErr('pxy:sub', e); } }
   const G = _pxy.game; if (G && G.key) { try { G.key(k, down, pxyApi()); } catch (e) { logErr('pxy:gkey', e); } }
-  if (k === 'home' && !down) pxyClose();
-  else if (k === 'start' && down && !G) pxyWallpaper(true);   // ohne Spiel: START lässt das Bild kurz aufleuchten
+  if (k === 'home' && !down) { if (G) pxyStopGame(); else pxyClose(); }   // v3.299: HOME im Spiel = zurück zum Startbildschirm
+  else if (!G && typeof pxyHomeKey === 'function') pxyHomeKey(k, down);    // v3.299: ohne Spiel bedienen die Tasten den Startbildschirm
+  else if (k === 'start' && down && !G) pxyWallpaper(true);
 }
 /* Steuerkreuz ist EIN Teil und kippt leicht in die gedrückte Richtung (wie ein echtes Kreuz auf seiner Wippe) */
 function pxyDpadTilt() {
@@ -130,21 +131,31 @@ function pxyGameCtx() {   // Pixel-Ebene 240 × 136
   const c = _pxyLow.getContext('2d'); c.imageSmoothingEnabled = false; return c;
 }
 function pxyPresent() { const c = pxyCtx(); if (!c || !_pxyLow) return; c.imageSmoothingEnabled = false; c.drawImage(_pxyLow, 0, 0, PXY_CFG.lcdW, PXY_CFG.lcdH); }
-function pxyApi() { return { W: PXY_CFG.lcdW, H: PXY_CFG.lcdH, gameW: PXY_CFG.gameW, gameH: PXY_CFG.gameH, get ctx() { return pxyCtx(); }, get low() { return pxyGameCtx(); }, present: pxyPresent, down: pxyDown, axis: pxyAxis }; }
+function pxyApi() {   /* v3.299: einmal je Spiel gebaut; Zusatz-Teile (mount, petFace, rivals, store, reward …) aus 67-pxy-spiele.js */
+  if (_pxy.api && _pxy.api.id === _pxy.gameId) return _pxy.api;
+  const A = { W: PXY_CFG.lcdW, H: PXY_CFG.lcdH, gameW: PXY_CFG.gameW, gameH: PXY_CFG.gameH, get ctx() { return pxyCtx(); }, get low() { return pxyGameCtx(); }, present: pxyPresent, down: pxyDown, axis: pxyAxis, onInput: pxyOnInput };
+  if (typeof pxyApiExtra === 'function') Object.assign(A, pxyApiExtra(_pxy.gameId));
+  A.id = _pxy.gameId; _pxy.api = A; return A;
+}
 /* Platzhalter-Hintergrund: ruhiger Farbverlauf mit Lichtbändern und „PXY“ – wird nur einmal gezeichnet (keine Schleife) */
-function pxyWallpaper(flash) {
-  const c = pxyCtx(); if (!c) return; const W = PXY_CFG.lcdW, H = PXY_CFG.lcdH; c.imageSmoothingEnabled = true;
+function pxyWallpaperBg(c) {   // v3.299: Hintergrund allein (auch für den Startbildschirm)
+  const W = PXY_CFG.lcdW, H = PXY_CFG.lcdH; c.imageSmoothingEnabled = true;
   const g = c.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, '#0a1238'); g.addColorStop(.55, '#1f3f9e'); g.addColorStop(1, '#4f8fe8');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const wave = (y0, amp, len, ph, a, w) => { c.beginPath(); for (let x = -10; x <= W + 10; x += 6) { const y = y0 + Math.sin(x / len + ph) * amp + Math.sin(x / (len * .43) + ph * 1.7) * amp * .3; x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = w; c.stroke(); };
   for (let i = 0; i < 7; i++) wave(150 + i * 5, 26 - i, 70 + i * 6, i * .35, .05 + (i === 3 ? .12 : 0), i === 3 ? 2 : 1.2);
   const r = c.createRadialGradient(W * .78, H * .12, 4, W * .78, H * .12, 180); r.addColorStop(0, 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H);
+}
+function pxyWallpaper(flash) {
+  const c = pxyCtx(); if (!c) return; const W = PXY_CFG.lcdW, H = PXY_CFG.lcdH; pxyWallpaperBg(c);
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.font = '48px "Press Start 2P", monospace'; c.fillStyle = 'rgba(0,0,0,.35)'; c.fillText('PXY', W / 2 + 3, H / 2 - 14 + 4);
   c.fillStyle = flash ? '#ffffff' : '#eef4ff'; c.shadowColor = flash ? 'rgba(160,210,255,.95)' : 'rgba(120,180,255,.6)'; c.shadowBlur = flash ? 22 : 10; c.fillText('PXY', W / 2, H / 2 - 14); c.shadowBlur = 0;
   c.font = '9px "Press Start 2P", monospace'; c.fillStyle = 'rgba(230,240,255,.85)'; c.fillText('PIXEL YOU · SPIELE FOLGEN', W / 2, H / 2 + 30);
-  if (flash) setTimeout(() => { if (pxyActive() && !_pxy.game) pxyWallpaper(false); }, 260);
+  if (flash) setTimeout(() => { if (pxyActive() && !_pxy.game) pxyIdle(); }, 260);
 }
+/* Leerlauf-Bild: Startbildschirm mit den Spielen (67-pxy-spiele.js), sonst das Platzhalter-Bild */
+function pxyIdle() { if (typeof pxyHomeDraw === 'function') pxyHomeDraw(); else pxyWallpaper(false); }
 
 /* ---------- Spiele (Schnittstelle für später, z. B. Kart) ---------- */
 function pxyRegisterGame(id, def) { if (!id || !def || typeof def.frame !== 'function') return false; PXY_GAMES[id] = def; return true; }
@@ -164,7 +175,8 @@ function pxyStopGame() {
   if (_pxy.loop) cancelAnimationFrame(_pxy.loop); _pxy.loop = 0;
   const G = _pxy.game; _pxy.game = null; _pxy.gameId = '';
   if (G && G.stop) { try { G.stop(pxyApi()); } catch (e) { logErr('pxy:stop', e); } }
-  if (pxyActive()) pxyWallpaper(false);
+  if (typeof pxyUnmountAll === 'function') pxyUnmountAll(); _pxy.api = null;
+  if (pxyActive()) pxyIdle();
 }
 
 /* ---------- Glas: Reflex folgt der Neigung ---------- */
@@ -216,7 +228,7 @@ function pxyHtml() {
   const B = (k, cls, inner = '') => `<button type="button" class="${cls}" data-k="${k}" aria-label="${esc(PXY_KEYS[k][0])} – ${esc(PXY_KEYS[k][1])}">${inner}</button>`;
   const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW);
   return `<div class="pxydev" style="width:${C.baseW}px;height:${C.baseH}px">
-    ${B('l', 'pxysh l', '<span>L</span>')}${B('r', 'pxysh r', '<span>R</span>')}
+    <i class="pxysh l" data-kv="l" aria-hidden="true"><span>L</span></i><i class="pxysh r" data-kv="r" aria-hidden="true"><span>R</span></i>
     <div class="pxyshell">
       <i class="pxygrip l"></i><i class="pxygrip r"></i>
       <div class="pxyleft">
@@ -233,18 +245,77 @@ function pxyHtml() {
         <i class="pxyled" title="Strom"></i><i class="pxyspk r"></i>
       </div>
     </div>
-  </div>`;
+    ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
+    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}</div>
+  </div>
+  <button type="button" class="pxyfs" data-fs="1" aria-label="Vollbild" aria-pressed="false" title="Vollbild"><svg class="fsin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg><svg class="fsout" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg></button><button type="button" class="pxyfs mv" data-mv="1" aria-label="Tasten verschieben" aria-pressed="false" title="Tasten verschieben"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M10 2.5 7.5 5M10 2.5 12.5 5M10 17.5 7.5 15M10 17.5 12.5 15M2.5 10 5 7.5M2.5 10 5 12.5M17.5 10 15 7.5M17.5 10 15 12.5"/></svg></button><button type="button" class="pxyfs rs" data-rs="1" aria-label="Tasten zurücksetzen" title="Tasten zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3"/></svg></button>`;
+}
+/* v3.300: Vollbild-Tasten verschiebbar – Mitte der Taste als Bruchteil (0..1) des Displays, gespeichert in S.pxy.pad (kein Schema-Sprung, wie S.pxy.games) */
+function pxyPadClamp(fx, fy) { const c = v => Math.min(.96, Math.max(.04, +v || 0)); return [+c(fx).toFixed(4), +c(fy).toFixed(4)]; }
+function pxyPadPlace(b, fx, fy) { b.style.left = (fx * 100).toFixed(2) + '%'; b.style.top = (fy * 100).toFixed(2) + '%'; b.style.right = 'auto'; b.style.bottom = 'auto'; b.style.transform = 'translate(-50%,-50%)'; }
+function pxyPadApply(el) {
+  const pad = (typeof S !== 'undefined' && S && S.pxy && S.pxy.pad) || {};
+  el.querySelectorAll('.pxyob').forEach(b => { const p = pad[b.dataset.k]; if (Array.isArray(p) && p.length === 2) { const q = pxyPadClamp(p[0], p[1]); pxyPadPlace(b, q[0], q[1]); } });
+}
+function pxyPadReset(el) {
+  el.querySelectorAll('.pxyob').forEach(b => { b.style.left = b.style.top = b.style.right = b.style.bottom = b.style.transform = ''; });
+  try { if (typeof pxyState === 'function') { delete pxyState().pad; if (typeof save === 'function') save(); } } catch (e) { logErr('pxy:padreset', e); }
+}
+function pxyEdit(on) {
+  const el = document.getElementById('pxy'); if (!el) return; if (on === undefined) on = !el.classList.contains('edit');
+  el.classList.toggle('edit', !!on); const b = el.querySelector('[data-mv]'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); pxyReleaseAll();
+}
+/* v3.300: Vollbild – nur das Display füllt den Bildschirm, Pixel der Pixel-Ebene ganzzahlig (sonst so groß wie möglich) */
+function pxyScaleFull(w, h, dpr = 1) {
+  const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW); if (!(w > 0 && h > 0)) return { k: 1, n: 0 };
+  const n = Math.floor(Math.min(w * dpr / C.gameW, h * dpr / C.gameH));
+  if (n < 1) return { k: +Math.min(w / C.lcdCss, h / lh).toFixed(4), n: 0 };
+  return { k: +(n * C.gameW / dpr / C.lcdCss).toFixed(4), n };
+}
+function pxyFull(on) {
+  const el = document.getElementById('pxy'); if (!el) return;
+  if (on === undefined) on = !el.classList.contains('full');
+  el.classList.toggle('full', !!on); if (!on) el.classList.remove('edit');
+  const b = el.querySelector('[data-fs]'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild'); b.title = on ? 'Vollbild beenden' : 'Vollbild'; }
+  pxyReleaseAll(); pxyFit();
+  try {   // Browser/PC: zusätzlich echtes Vollbild (in der App sind die Android-Leisten schon aus)
+    if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(e => logErr('pxy:fs', e));
+    else if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e));
+  } catch (e) { logErr('pxy:fs', e); }
 }
 /* Größe/Drehung: im Hochformat ohne Querformat-Sperre wird das Gehäuse gedreht; Display ganzzahlig (pxyScale) */
 function pxyFit() {
   const el = document.getElementById('pxy'); if (!el) return; const d = el.querySelector('.pxydev'); if (!d) return;
   const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight; _pxy.rot = h > w * 1.05;
-  const sc = pxyScale(_pxy.rot ? h : w, _pxy.rot ? w : h, window.devicePixelRatio || 1); _pxy.k = sc.k;
+  const dpr = window.devicePixelRatio || 1;
+  const sc = el.classList.contains('full') ? pxyScaleFull(_pxy.rot ? h : w, _pxy.rot ? w : h, dpr) : pxyScale(_pxy.rot ? h : w, _pxy.rot ? w : h, dpr); _pxy.k = sc.k;
   d.style.transform = `translate(-50%,-50%)${_pxy.rot ? ' rotate(90deg)' : ''} scale(${sc.k})`; el.classList.toggle('rot', _pxy.rot);
 }
 /* Bildschirm-Weg (Finger) → Weg im Gehäuse (gedreht und skaliert) */
 function pxyLocal(dx, dy) { const k = _pxy.k || 1; return _pxy.rot ? { x: dy / k, y: -dx / k } : { x: dx / k, y: dy / k }; }
 function pxyBind(el) {
+  const fs = el.querySelector('[data-fs]');   // v3.300: Vollbild-Knopf oben links
+  const mv = el.querySelector('[data-mv]'), rs = el.querySelector('[data-rs]'), ov = el.querySelector('.pxyov');
+  [mv, rs].forEach(x => { if (x) ['pointerdown', 'pointerup'].forEach(n => x.addEventListener(n, e => e.stopPropagation())); });
+  if (mv) mv.addEventListener('click', e => { e.preventDefault(); pxyEdit(); });
+  if (rs) rs.addEventListener('click', e => { e.preventDefault(); pxyPadReset(el); });
+  if (ov) {   // Verschieben: nur im Bearbeiten-Modus; die Erfassungs-Phase fängt den Tipp ab, bevor die Taste ihn als Eingabe zählt
+    let dr = null; const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW);
+    const pt = e => { const r = ov.getBoundingClientRect(); return pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); };
+    ov.addEventListener('pointerdown', e => {
+      const b = e.target.closest && e.target.closest('.pxyob'); if (!b || !el.classList.contains('edit')) return;
+      e.preventDefault(); e.stopPropagation(); const q = pt(e), br = b.getBoundingClientRect(), r = ov.getBoundingClientRect(), c = pxyLocal(br.left + br.width / 2 - (r.left + r.width / 2), br.top + br.height / 2 - (r.top + r.height / 2));
+      dr = { b, pid: e.pointerId, gx: q.x, gy: q.y, fx: c.x / C.lcdCss + .5, fy: c.y / lh + .5, nx: null, ny: null }; try { b.setPointerCapture(e.pointerId); } catch (x) { logErr('pxy:pcap', x); }
+    }, true);
+    ov.addEventListener('pointermove', e => { if (!dr || e.pointerId !== dr.pid) return; const q = pt(e), p = pxyPadClamp(dr.fx + (q.x - dr.gx) / C.lcdCss, dr.fy + (q.y - dr.gy) / lh); dr.nx = p[0]; dr.ny = p[1]; pxyPadPlace(dr.b, p[0], p[1]); });
+    ['pointerup', 'pointercancel'].forEach(n => ov.addEventListener(n, e => {
+      if (!dr || e.pointerId !== dr.pid) return; const d = dr; dr = null;
+      if (d.nx == null) return;
+      try { if (typeof pxyState === 'function') { const st = pxyState(); st.pad = st.pad && typeof st.pad === 'object' ? st.pad : {}; st.pad[d.b.dataset.k] = [d.nx, d.ny]; if (typeof save === 'function') save(); } } catch (x) { logErr('pxy:padsave', x); }
+    }));
+    pxyPadApply(el);
+  }
+  if (fs) { ['pointerdown', 'pointerup'].forEach(n => fs.addEventListener(n, e => e.stopPropagation())); fs.addEventListener('click', e => { e.preventDefault(); pxyFull(); if (typeof sfx === 'function') sfx('sel'); }); }
   // Einzeltasten: jede Taste hält ihren Finger selbst (mehrere Finger gleichzeitig möglich)
   el.querySelectorAll('button[data-k]').forEach(b => {
     const k = b.dataset.k, up = e => { if (e && e.pointerId != null && b._pid !== e.pointerId) return; b._pid = null; pxyKey(k, false); };
@@ -262,6 +333,12 @@ function pxyBind(el) {
     dp.addEventListener('pointermove', e => { if (e.pointerId === pid) at(e); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => dp.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; set([]); }));
   }
+  // v3.299: Tippen ins Display (Startbildschirm: Kachel wählen/starten)
+  const cv = el.querySelector('#pxycv');
+  if (cv) cv.addEventListener('pointerdown', e => {
+    if (_pxy.game || typeof pxyHomeTap !== 'function') return; const r = cv.getBoundingClientRect(), C = PXY_CFG, lh = C.lcdCss * C.lcdH / C.lcdW;
+    const q = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); pxyHomeTap((q.x / C.lcdCss + .5) * C.lcdW, (q.y / lh + .5) * C.lcdH);
+  });
   // Analog-Nub
   const nb = el.querySelector('[data-nub]'), kn = nb && nb.querySelector('.pxynubk');
   if (nb) {
@@ -288,11 +365,12 @@ function pxyOpen() {
   if (typeof saverSysBars === 'function') saverSysBars(true);
   pxyLock(true);
   const el = document.createElement('div'); el.id = 'pxy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'PXY-Konsole');
-  el.innerHTML = pxyHtml(); document.body.appendChild(el); pxyBind(el); pxyFit(); pxyWallpaper(false);
-  if (document.fonts && document.fonts.load) document.fonts.load('48px "Press Start 2P"').then(() => { if (pxyActive() && !_pxy.game) pxyWallpaper(false); }).catch(e => logErr('pxy:font', e));
+  el.innerHTML = pxyHtml(); document.body.appendChild(el); pxyBind(el); pxyFit(); pxyIdle();
+  if (document.fonts && document.fonts.load) document.fonts.load('48px "Press Start 2P"').then(() => { if (pxyActive() && !_pxy.game) pxyIdle(); }).catch(e => logErr('pxy:font', e));
   pxyTiltStart(); pxyGpStart();
   const on = (t, n, f, o) => { t.addEventListener(n, f, o); _pxy.off.push(() => t.removeEventListener(n, f, o)); };
   on(window, 'resize', () => { pxyFit(); });
+  on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) { const e2 = document.getElementById('pxy'); if (e2 && e2.classList.contains('full')) pxyFull(false); } });
   on(window, 'gamepadconnected', () => pxyGpStart());
   on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
   on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
@@ -303,6 +381,7 @@ function pxyClose() {
   const el = document.getElementById('pxy'); if (!el) return;
   pxyStopGame(); pxyTiltStop(); pxyGpStop(); _pxy.off.splice(0).forEach(f => { try { f(); } catch (e) { logErr('pxy:off', e); } });
   _pxy.down.clear(); _pxy.ax = _pxy.ay = _pxy.pax = _pxy.pay = 0;
+  try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e)); } catch (e) { logErr('pxy:fs', e); }
   el.remove(); document.body.classList.remove('pxyopen');
   if (typeof saverSysBars === 'function') saverSysBars(false);
   pxyLock(false);

@@ -291,7 +291,7 @@ Weitere Punkte (Stand v3.276, 02.12.2026):
 - [ ] **Geräte-Display kaputt:** Wird Ei/Konsole getroffen, soll der ganze Bildschirm einheitlich aus sein (heute: schwarz am Gerät, abgebrochene Teile zeigen noch das Bild).
 - [ ] **Ebenen-Wechsel auf dem Handy prüfen:** Wird Regal/Leiste im Shop nach den Items getroffen? Schwelle `CZ_LAYER.done` (70 %) passend?
 
-## Auf dem Handy prüfen (v3.296 – v3.298, 03.12.2026)
+## Auf dem Handy prüfen (v3.296 – v3.299, 03.12.2026)
 
 **PXY-Konsole (v3.296)**
 - [ ] Knopf „PXY“ in den Update-Funktionen neben „Schoner“ sichtbar, öffnet die Konsole im Vollbild.
@@ -302,6 +302,14 @@ Weitere Punkte (Stand v3.276, 02.12.2026):
 - [ ] Display scharf: Pixel gleich breit, keine verwaschenen Kanten.
 - [ ] Zurück-Taste und HOME schließen; dahinter laufen keine Animationen; keine automatischen Fenster über der Konsole.
 - [ ] Bluetooth-Gamepad (falls vorhanden) bedient die Tasten.
+
+**PXY-Spiele / Pixel Racing (v3.299)**
+- [ ] PXY öffnet mit dem Startbildschirm; ◀ ▶ und L R wechseln zwischen „Pixel Racing“ und „BALD MEHR“; ✕ startet, HOME zurück.
+- [ ] Erster Start: Ladebalken, danach Titel; zweiter Start deutlich schneller (Welt bleibt erhalten).
+- [ ] Ruckelt es im Rennen? GROB und FEIN vergleichen (Optionen → PIXEL), Handy wird nicht heiß.
+- [ ] Gesichter in der Kostüm-Öffnung erkennbar (Startaufstellung, beim Überholen, Blick zurück mit L); Bosse mit Krone.
+- [ ] Ton: Motor, Musik und Effekte nur, wenn die App-Töne an sind.
+- [ ] Münzen nach dem Rennen landen im Minispiel-Limit; Bestzeit bleibt nach App-Neustart.
 
 **Retro-PC (v3.297)**
 - [ ] Titelleiste mit X oben, X schließt; Knöpfe ‹ DESKTOP / GRÜN / AUS unten am Monitor gut lesbar (kein Weiß dahinter).

@@ -34,7 +34,7 @@ test('Knopf „Schoner“ steht im Bereich Update-Funktionen direkt neben „Tor
   assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal', 'saver', 'pxy']);   // v3.278: PX-OS als erster Knopf · v3.296: PXY neben dem Schoner
   assert.equal(J(a, `updFnList()[2][1]`), 'Schoner');
   a.ev(`foldSet('updfn', true); null`);
-  assert.equal(J(a, `(() => { const d = document.createElement('div'); d.innerHTML = updFnHtml(); return [...d.querySelectorAll('[data-act]')].map(b => b.dataset.act); })()`).join(), 'pxos,portal,saver');
+  assert.equal(J(a, `(() => { const d = document.createElement('div'); d.innerHTML = updFnHtml(); return [...d.querySelectorAll('[data-act]')].map(b => b.dataset.act); })()`).join(), 'pxos,portal,saver,pxy');   // v3.296: PXY-Knopf neben dem Schoner
   a.ev(`fwState().ver = 1; null`); assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal', 'pxy'], 'vor Update 2.0 kein Schoner-Knopf');
 });
 
