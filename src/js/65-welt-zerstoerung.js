@@ -201,7 +201,7 @@ function czWorld(C, dt, ts) {
   C.recs.forEach(r => {
     if (overBudget()) return;   // v3.288: Zeitbudget überschritten → restliche Records skippen
     // Off-screen culling: Records weit außerhalb des Viewports nur minimal updaten
-    const b = r.base; if (b.right < vpLeft || b.left > vpRight || b.bottom < vpTop || b.top > vpBot) {
+    const b = r.base; if (b.right < vpLeft || b.left > vpRight || (b.bottom < vpTop && !r.inTop) || b.top > vpBot) {   // v3.291: Kopfleisten-Records liegen über vpTop und wurden sonst nie bewegt (nur czRecApply)
       r.shake = Math.max(0, r.shake - dt * 2); r.lit = Math.max(0, r.lit - dt * 3);
       if (r.hueT != null) r.hueA = Math.min(1, (r.hueA || 0) + dt * 1.5);
       czRecApply(r, ts); return;

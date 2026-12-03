@@ -8,7 +8,7 @@ function czRec(el) {
   if (C.recs.size >= (czWild() ? CZ_WILD.maxEls : CZ_CFG.maxEls)) return null; for (const k of C.recs.keys()) if (k.contains(el) || (el.contains(k) && !czLayerDone(C, el))) return null;   // nie verschachtelt – v3.276: außer die vordere Ebene ist fertig (Ebenen-Wechsel)
   const bb = el.getBoundingClientRect();
   const st = el.style; r = { el, orig: { transform: st.transform, transition: st.transition, filter: st.filter, clipPath: st.clipPath, transformOrigin: st.transformOrigin, willChange: st.willChange },
-    tx: 0, ty: 0, rot: 0, vx: 0, vy: 0, vr: 0, rest: { tx: 0, ty: 0, rot: 0 }, mode: 'spring', burn: 0, wet: 0, gray: 0, hue: null, lit: 0, shake: 0, base: bb, mass: clamp(26000 / Math.max(1, bb.width * bb.height), .18, 1), czdark: false };   // große Teile (Ei, Panels) bewegen sich weniger
+    tx: 0, ty: 0, rot: 0, vx: 0, vy: 0, vr: 0, rest: { tx: 0, ty: 0, rot: 0 }, mode: 'spring', burn: 0, wet: 0, gray: 0, hue: null, lit: 0, shake: 0, base: bb, mass: clamp(26000 / Math.max(1, bb.width * bb.height), .18, 1), czdark: false, inTop: typeof czInTop === 'function' && czInTop(el) };   // große Teile (Ei, Panels) bewegen sich weniger; v3.291: inTop = Kopfleiste
   st.transition = 'none'; st.willChange = 'transform'; C.recs.set(el, r); return r;
 }
 function czNudge(r, dx, dy, dr) { const m = r.mass || 1; r.rest.tx = clamp(r.rest.tx + dx * m, -46, 46); r.rest.ty = clamp(r.rest.ty + dy * m, -40, 40); r.rest.rot = clamp(r.rest.rot + dr * m, -.22, .22); }

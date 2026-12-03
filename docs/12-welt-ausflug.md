@@ -315,3 +315,8 @@ Alle Animationen draußen gehören zu einer **Art**. Die Zuordnung steht an **ei
 - **Ziel:** `CZ_SEL` enthält `#view .ringwrap` (Arena-Ring mit den Bossen); `czSemanticLayer` stuft `.ringwrap` als Inhalt (Ebene 4) ein. Vorher wurde der Ring nie angegriffen.
 - **Boss-Erkennung:** `arenaRing()` (`70-patches-v2.60-v2.83.js`) setzt `data-foe` = ID des ersten aktiven Gewohnheits-Bosses (leer bei nur Sucht-Monstern oder leerem Ring). `bcArenaCheckStart` (`65-welt-battle-pilot.js`) liest diese ID – ohne sie startet das Erwachen nicht.
 - **Ablauf:** Hook auf `czNextAct` ruft `bcArenaOnDestructionAct` im Arena-Reiter auf: `bossEntry` → `petShocked` → `fight` (3–6 Konter) → `finalStrike` → `victory` → `idle`. Rein visuell (Sprechblasen, Welt-Puls), der Spielstand wird nicht verändert.
+
+## Kopfleiste & Ebenen-Wertung (v3.292, 03.12.2026)
+- **Kopfleiste ist Ziel:** `CZ_SEL` enthält `#topbar .logo` und `#topbar button` (Online-Punkt, Ton, Münzen). `czInTop(el)` erlaubt Lage oberhalb der Inhaltsgrenze und Mindestgröße 20×14 (statt 30×16). `czRec` setzt `r.inTop`; `czTick` überspringt diese Records nicht mehr beim Culling (`vpTop`).
+- **Auswahl:** `czPickNear` sortiert über `czDist` – Kopfleisten-Elemente zählen mit halber Entfernung. `czPickTarget` greift sie mit 35 % Chance zuerst an, solange dort noch nichts beschädigt ist (`C.n ≥ 2`, nicht `C.mini`).
+- **Ebenen-Wertung:** `czPickTarget` (mit Nähe): Entfernung + 220 (Container, dessen vordere Ebene nicht fertig ist) + 20 × (5 − Ebene). Ohne Nähe: Ebene absteigend, dann Blätter zuerst. Weiche Wertung statt harter Sperre (die Sperre hatte v3.288 wegen blockierter Inhalte entfernt).

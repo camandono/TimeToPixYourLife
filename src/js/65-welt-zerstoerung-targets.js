@@ -12,21 +12,25 @@ function czColorOf(el) {
 }
 const czColorKind = el => czKindOfHsl(czColorOf(el));
 
+/* v3.291: Kopfleiste (#topbar) – lag über der Inhaltsgrenze `top` und war deshalb nie Ziel; zu kleine Knöpfe (Ton/Online ~24 px) fielen durch die Mindestgröße */
+const czInTop = el => !!(el && el.closest && el.closest('#topbar'));
 // Kandidaten: sichtbar, groß genug, nicht im Fenster, nicht verschachtelt mit schon veränderten Elementen
 function czTargets(opt = {}) {
   const C = _cz, top = (((document.getElementById('topbar') || {}).offsetHeight) || 48) + 4, bot = innerHeight - 4, out = [];
   const busy = C ? [...C.recs.keys()].concat(C.pieces.map(p => p.src)) : [];
   CZ_SEL.forEach(sel => document.querySelectorAll(sel).forEach(el => {
     if (el.closest('#mod') || el.closest('#czlayer') || out.includes(el) || el.matches(CZ_SKIP)) return; if (opt.noDevice && (el.matches('.device') || el.closest('.device'))) return; if (opt.small && el.matches('.panel,.catsec,.device')) return;
-    const r = taktRect(el); if (r.width < 30 || r.height < 16 || r.top > bot - 24 || r.left < -4 || r.right > innerWidth + 40) return;   // v3.288: rechte Seite toleranter (+40px) wie unten (+24px) – Elemente, die leicht ragen, sind Ziele
+    const inTop = czInTop(el), r = taktRect(el); if (r.width < (inTop ? 20 : 30) || r.height < (inTop ? 14 : 16) || r.top > bot - 24 || r.left < -4 || r.right > innerWidth + 40) return;   // v3.288: rechte Seite toleranter (+40px) wie unten (+24px) – Elemente, die leicht ragen, sind Ziele
     // Elemente oberhalb des Inhaltsbereichs (topbar, etc.) ausschließen
-    if (r.top < top) return;
+    if (r.top < top && !inTop) return;   // v3.291: Kopfleiste darf oberhalb der Inhaltsgrenze liegen
     if (opt.free !== false && busy.some(b => b === el || b.contains(el) || (el.contains(b) && !czLayerDone(C, el)))) return; if (opt.notIn && opt.notIn.includes(el)) return;   // v3.276: hintere Ebene frei, wenn die vordere fertig ist
     out.push(el);
   }));
   return out;
 }
-const czPickNear = (L, x, y) => L.slice().sort((a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return Math.hypot(A.left + A.width / 2 - x, A.top - y) - Math.hypot(B.left + B.width / 2 - x, B.top - y); });
+/* v3.291: Kopfleisten-Elemente zählen für die Auswahl „halb so weit weg“ – das Pixelmonster steht meist unten und hätte sie sonst nie unter den nächsten Zielen */
+const czDist = (el, x, y) => { const r = el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - x, r.top - y) * (czInTop(el) ? .5 : 1); };
+const czPickNear = (L, x, y) => L.slice().sort((a, b) => czDist(a, x, y) - czDist(b, x, y));
 
 /* ========================================================================
    SEMANTISCHE EBENEN-ERKENNUNG FÜR ZERSTÖRUNG
@@ -51,6 +55,7 @@ function czSemanticLayer(el) {
   const cl = el.classList;
   const tag = el.tagName;
 
+  if (cl.contains('logo') && el.closest('#topbar')) return 4;   // v3.291: Kopfleisten-Logo = Inhalt (die Knöpfe daneben sind BUTTON = 5)
   if (cl.contains('fhead')) return 3;   // v3.276: Leiste eines Shop-Regals („Mahlzeiten“) – hinter den Items, vor dem Regalbrett
   // Layer 5: Atomare interaktive Blätter (höchste Priorität für Zerstörung)
   if (['BUTTON','A','INPUT','SELECT','TEXTAREA','CANVAS','IMG','VIDEO','IFRAME'].includes(tag)) return 5;
@@ -110,8 +115,16 @@ function czPickTarget(C, L, o, preferNear = true) {
   const content = L.filter(el => czSemanticLayer(el) >= 4);
   const pool = [...new Set([...ok, ...content])];   // v3.288: Container (ok) UND Inhalte (content) – Union, keine Exklusivität
   if (!pool.length) return null;
-  if (preferNear && o) return czPickNear(pool, o.x, o.y)[0];
-  return pool.slice().sort((a, b) => czSemanticLayer(b) - czSemanticLayer(a))[0];
+  /* v3.291 Fairness: Die Kopfleiste (Logo, Online, Ton, Münzen) liegt weit weg vom Pixelmonster und kam deshalb fast nie dran. Ist nach ein paar Angriffen
+     noch nichts in der Kopfleiste beschädigt, wird sie mit 35 % Chance bevorzugt (nur normale Sitzungen, nicht der Mini-Chaos). */
+  if (!C.mini && C.n >= 2 && Math.random() < .35) {
+    const tp = pool.filter(czInTop); if (tp.length && ![...C.recs.keys()].some(czInTop) && !C.pieces.some(p => czInTop(p.src))) return tp[Math.floor(Math.random() * tp.length)];
+  }
+  /* v3.291 Ebenen-Wertung: Blätter vor Containern, aber weich (kein Dauer-Blockieren wie vor v3.288). Ein Container, dessen vordere Ebene noch nicht fertig ist,
+     bekommt einen Malus; höhere Ebene = kleiner Bonus. Vorher zählte bei preferNear nur die Entfernung (die Ebenen-Sortierung galt nur im else-Zweig). */
+  const leafOf = el => !el.isConnected || czInner(el).length === 0 || czLayerDone(C, el);
+  if (preferNear && o) { const sc = el => czDist(el, o.x, o.y) + (leafOf(el) ? 0 : 220) + (5 - czSemanticLayer(el)) * 20; return pool.slice().sort((a, b) => sc(a) - sc(b))[0]; }
+  return pool.slice().sort((a, b) => (czSemanticLayer(b) - czSemanticLayer(a)) || ((leafOf(b) ? 1 : 0) - (leafOf(a) ? 1 : 0)))[0];
 }
 
 function czPlatsFor(skip) { // v3.244: echte Stehflächen (mit Element und Ei-Rundung) – dieselben wie beim Pixelmonster draußen, wenn vorhanden

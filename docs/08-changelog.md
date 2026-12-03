@@ -4,6 +4,20 @@
 
 ---
 
+## v3.292 – Kopfleiste wird zerstört, Ebenen-Wertung verbessert (03.12.2026)
+
+**Kopfleiste (Logo, Online-Punkt, Ton, Münzen):** war nie Ziel, aus vier Gründen: (1) nicht in `CZ_SEL` (2) `czTargets` schloss alles oberhalb der Inhaltsgrenze `top` aus (3) Ton-/Online-Knopf (~24 px) fielen durch die Mindestbreite 30 (4) `czTick` übersprang Records mit `base.bottom < vpTop` (Culling) – sie wurden nie bewegt.
+- `65-welt-zerstoerung-config.js`: `'#topbar .logo'`, `'#topbar button'` in `CZ_SEL`. `65-welt-zerstoerung-targets.js`: `czInTop`, Ausnahmen für Bereich und Mindestgröße (20×14), `czDist` (Kopfleiste zählt „halb so weit“) in `czPickNear`. `65-welt-zerstoerung-dom.js`: `r.inTop`. `65-welt-zerstoerung.js`: kein Culling für `r.inTop`.
+- **Fairness:** `czPickTarget` bevorzugt die Kopfleiste mit 35 %, solange nach ≥ 2 Angriffen noch nichts dort beschädigt ist (nicht im Mini-Chaos).
+
+**Ebenen-Logik (`czPickTarget`, `czSemanticLayer`):**
+- Bei `preferNear` zählte bisher nur die Entfernung – die Ebenen-Sortierung galt nur im Zweig ohne Nähe. Jetzt: Wertung = Entfernung + 220 Malus für Container, deren vordere Ebene noch nicht fertig ist + 20 je Ebenenstufe darunter. Weich, damit nichts dauerhaft blockiert (v3.288). Ohne Nähe: Ebene absteigend, dann Blätter zuerst.
+- `.logo` in `#topbar` = Ebene 4.
+
+**Tests:** neu `tests/kopfleiste-ebenen.test.js` (Quelltext-Prüfungen). **Nicht ausgeführt** (Schnellmodus). `APP_VERSION` auf 3.292. Beschreibung in `docs/12-welt-ausflug.md`.
+
+---
+
 ## v3.291 – Arena: Bosse erwachen jetzt wirklich bei Zerstörung (03.12.2026)
 
 - **Ursache:** Der Arena-Ring (`.ringwrap`) stand nicht in `CZ_SEL` – die Zerstörung hat ihn nie als Ziel gewählt. Außerdem setzte `arenaRing()` kein `data-foe`, deshalb fand `bcArenaCheckStart` nie einen Boss und das „Boss erwacht“-Ablauf (`65-welt-battle-pilot.js`) startete nie.
