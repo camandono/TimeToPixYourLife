@@ -83,7 +83,7 @@ test('Bau: Spiele liegen fertig unter src/games, Modelle nur einmal (tools/games
   const third = R('src/games/THIRD-PARTY.md'); assert.match(third, /three\.js/i); assert.match(third, /Kenney/); assert.match(third, /CC0/);
 });
 
-test('Pixel Racing: keine Altnamen im fertigen Spiel', () => {
+test('Pixel Racing: Strecke und Fahrerfeld im Pixelmon-Universum', () => {
   const js = R('src/games/pixel-racing/game.js');
-  for (const bad of [/Sakura/i, /Fuji/, /GR KART/, /Toyota/, /Gazoo/]) assert.doesNotMatch(js, bad);
+  for (const name of ['Pixelwald-Ring', 'Pixelmonster', 'PIXELMON GRAND PRIX']) assert.ok(js.includes(name), name);
 });
