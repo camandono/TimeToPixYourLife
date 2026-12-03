@@ -320,3 +320,8 @@ Alle Animationen draußen gehören zu einer **Art**. Die Zuordnung steht an **ei
 - **Kopfleiste ist Ziel:** `CZ_SEL` enthält `#topbar .logo` und `#topbar button` (Online-Punkt, Ton, Münzen). `czInTop(el)` erlaubt Lage oberhalb der Inhaltsgrenze und Mindestgröße 20×14 (statt 30×16). `czRec` setzt `r.inTop`; `czTick` überspringt diese Records nicht mehr beim Culling (`vpTop`).
 - **Auswahl:** `czPickNear` sortiert über `czDist` – Kopfleisten-Elemente zählen mit halber Entfernung. `czPickTarget` greift sie mit 35 % Chance zuerst an, solange dort noch nichts beschädigt ist (`C.n ≥ 2`, nicht `C.mini`).
 - **Ebenen-Wertung:** `czPickTarget` (mit Nähe): Entfernung + 220 (Container, dessen vordere Ebene nicht fertig ist) + 20 × (5 − Ebene). Ohne Nähe: Ebene absteigend, dann Blätter zuerst. Weiche Wertung statt harter Sperre (die Sperre hatte v3.288 wegen blockierter Inhalte entfernt).
+
+## Tab-Leiste als Ziel (v3.293, 03.12.2026)
+- `CZ_SEL` enthält `#nav` (die Leiste mit den Kassetten). Ebenen-Logik: Kassetten (`#nav button`, Ebene 5) zuerst; die Leiste ist erst dran, wenn ≥ `CZ_LAYER.done` ihrer sichtbaren Kassetten beschädigt oder weg sind (`czInner(#nav)` = `button`).
+- **Boden:** `czFloorY()` (65-welt-zerstoerung-physik.js) = `otBotY()` solange die Leiste heil ist, sonst `innerHeight + 600` (`czNavGone()`: Leiste hat eine Akte und `czSolid` ist false). So lösen sich liegende Stücke und fallen aus dem Bild. Die Leiste selbst fällt im Modus `drop` bis `innerHeight + 400`.
+- Leichte Aktionen (`opt.small`) und der Stehflächen-Fallback der Zerstörung (`czPlatsFor`) überspringen `#nav`.

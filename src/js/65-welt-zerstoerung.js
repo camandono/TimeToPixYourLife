@@ -210,7 +210,7 @@ function czWorld(C, dt, ts) {
     let wasHinge = false, wasDrop = false;
     if (r.mode === 'spring') { const k = 42, d = 7.5; r.vx += (-(r.tx - r.rest.tx) * k - r.vx * d) * dt; r.vy += (-(r.ty - r.rest.ty) * k - r.vy * d) * dt; r.vr += (-(r.rot - r.rest.rot) * k - r.vr * d) * dt; }
     else if (r.mode === 'hinge') { r.vr += (-Math.sin(r.rot - r.hingeRest) * 9 - r.vr * .9) * dt; if (ts > r.dropAt) { r.mode = 'drop'; r.vy = 0; walkSnd('clink'); wasHinge = true; } }
-    else if (r.mode === 'drop') { r.vy += 1500 * dt; r.vr += (r.hingeRest - r.rot) * 2 * dt; const fl = otBotY() - (r.base.bottom + r.ty); if (fl <= 0 && r.vy > 0) { r.ty += fl; r.vy = -r.vy * .25; r.vr *= .5; if (Math.abs(r.vy) < 60) { r.vy = 0; r.mode = 'rest'; } walkSnd('crunch'); wasDrop = true; } }
+    else if (r.mode === 'drop') { r.vy += 1500 * dt; r.vr += (r.hingeRest - r.rot) * 2 * dt; const fl = (r.el.id === 'nav' ? innerHeight + 400 : otBotY()) - (r.base.bottom + r.ty); if (fl <= 0 && r.vy > 0) {   /* v3.293: die Tab-Leiste fällt selbst bis unter den Bildschirm (ihr eigener Oberrand wäre sonst „Boden“) */ r.ty += fl; r.vy = -r.vy * .25; r.vr *= .5; if (Math.abs(r.vy) < 60) { r.vy = 0; r.mode = 'rest'; } walkSnd('crunch'); wasDrop = true; } }
     else if (r.mode === 'float') { r.vy += ((r.rest.ty + Math.sin(ts / 700 + r.base.left) * 6) - r.ty) * 3 * dt - r.vy * 1.5 * dt; r.vr += ((r.rest.rot + Math.sin(ts / 900 + r.base.top) * .08) - r.rot) * 3 * dt - r.vr * 1.5 * dt; }
     r.tx += r.vx * dt; r.ty += r.vy * dt; r.rot += r.vr * dt; r.shake = Math.max(0, r.shake - dt * 2); r.lit = Math.max(0, r.lit - dt * 3); if (r.hueT != null) r.hueA = Math.min(1, (r.hueA || 0) + dt * 1.5);
     czRecApply(r, ts);

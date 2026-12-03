@@ -52,7 +52,10 @@ function czPhEdgeAt(V, x, top) {
   return best;
 }
 const czPhTop = (q, x) => { const W = czPhWorld(q); return x < W.x1 || x > W.x2 ? null : czPhEdgeAt(W.V, x, true); };
-const czFloorY = () => otBotY();
+/* v3.293 (Andi: „die Trennung unten zu den Kassetten wird nicht beachtet, Teile bleiben hängen, obwohl der Bereich zerstört ist“): Die Tab-Leiste (#nav) ist selbst ein Ziel.
+   Ist sie zerstört (czSolid false), ist sie kein Boden mehr – liegende Stücke werden freigegeben (czRestCheck) und fallen bis unter den Bildschirm (dort entfernt). */
+function czNavGone() { const C = _cz, n = document.getElementById('nav'); if (!C || !n) return false; const r = C.recs.get(n); return !!r && !czSolid(n); }
+const czFloorY = () => czNavGone() ? innerHeight + 600 : otBotY();
 /* Oberkante eines Elements an Stelle x – bei zerschnittenen Elementen die echte Restform (Loch = null → Stück fällt durch) */
 function czPhElTop(C, q, x) {
   const sf = czSurf(q, x); if (!sf) return null; const r = C.recs.get(q.el); if (!r || !r.poly || q.arc) return sf.y;

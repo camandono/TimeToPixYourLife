@@ -1,5 +1,5 @@
 'use strict';
-/* v3.292: Kopfleiste (#topbar) ist Ziel der Zerstörung (vorher nie: nicht in CZ_SEL, oberhalb der Inhaltsgrenze, zu klein, beim Culling übersprungen)
+/* v3.292/3.293: Kopfleiste (#topbar) ist Ziel der Zerstörung (vorher nie: nicht in CZ_SEL, oberhalb der Inhaltsgrenze, zu klein, beim Culling übersprungen)
    + Ebenen-Wertung in czPickTarget (Blätter vor Containern, weich) + Arena-Ring als Ziel. Quelltext-Prüfungen, keine VM nötig. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -29,6 +29,15 @@ test('Ebenen: czPickTarget wertet Blätter vor Containern (auch bei preferNear) 
   assert.match(t, /const leafOf = el =>/); assert.match(t, /\(leafOf\(el\) \? 0 : 220\)/); assert.match(t, /!C\.mini && C\.n >= 2 && Math\.random\(\) < \.35/);
   assert.match(t, /czInTop\(el\) \? \.5 : 1/); assert.match(t, /czPickNear = \(L, x, y\) => L\.slice\(\)\.sort\(\(a, b\) => czDist\(a, x, y\) - czDist\(b, x, y\)\)/);
   assert.match(t, /cl\.contains\('logo'\) && el\.closest\('#topbar'\)\) return 4/);
+});
+
+test('Tab-Leiste (v3.293): #nav ist Ziel, Ebenen-Logik kennt ihre Kassetten, zerstört ist sie kein Boden mehr', () => {
+  assert.match(R('65-welt-zerstoerung-config.js'), /'#topbar button', '#nav'\]/);
+  const t = R('65-welt-zerstoerung-targets.js');
+  assert.match(t, /el\.id === 'nav' \? 'button'/); assert.match(t, /el\.matches\('\.panel,\.catsec,\.device,#nav'\)/); assert.match(t, /el === skip \|\| el\.id === 'nav'/);
+  const p = R('65-welt-zerstoerung-physik.js');
+  assert.match(p, /function czNavGone\(\)/); assert.match(p, /const czFloorY = \(\) => czNavGone\(\) \? innerHeight \+ 600 : otBotY\(\);/);
+  assert.match(R('65-welt-zerstoerung.js'), /r\.el\.id === 'nav' \? innerHeight \+ 400 : otBotY\(\)/);
 });
 
 test('Alle Zerstörungs-Module lassen sich weiterhin zusammen parsen', () => { assert.doesNotThrow(() => new Function(czSource())); });

@@ -4,6 +4,17 @@
 
 ---
 
+## v3.293 – Tab-Leiste (Trennung zu den Kassetten) wird zerstört (03.12.2026)
+
+**Meldung:** Die Leiste unten (die Trennung zu den Kassetten/Reitern) wurde bei der Zerstörung nicht beachtet, Teile blieben dort hängen, obwohl der Bereich schon zerstört war.
+- **Ursache:** Nur die Kassetten (`#nav button`) waren Ziele, nicht die Leiste `#nav` selbst. Außerdem ist der Oberrand der Leiste der Boden der Zerstörung (`czFloorY` → `otBotY`): Bruchstücke blieben darauf liegen, auch wenn alles andere weg war.
+- **Fix:** `#nav` in `CZ_SEL` (Ebenen-Logik: erst dran, wenn ihre Kassetten fertig sind – `czInner` kennt jetzt `#nav button`). Zerstört (`czSolid` false) ist sie kein Boden mehr: `czNavGone()` → `czFloorY` = unter dem Bildschirm, liegende Stücke fallen (`czRestCheck`) und werden außerhalb entfernt. Fällt die Leiste selbst (`mode: drop`), nutzt sie als Ziel die Bildschirmunterkante + 400 statt ihres eigenen Oberrands. `opt.small`-Aktionen und der Plattform-Fallback (`czPlatsFor`) lassen sie aus.
+- **Nicht geändert:** `otBotY()` (Boden für das Pixelmonster) – es steht weiter über der Leiste.
+
+**Tests:** `tests/kopfleiste-ebenen.test.js` erweitert. **Nicht ausgeführt** (Schnellmodus). `APP_VERSION` auf 3.293.
+
+---
+
 ## v3.292 – Kopfleiste wird zerstört, Ebenen-Wertung verbessert (03.12.2026)
 
 **Kopfleiste (Logo, Online-Punkt, Ton, Münzen):** war nie Ziel, aus vier Gründen: (1) nicht in `CZ_SEL` (2) `czTargets` schloss alles oberhalb der Inhaltsgrenze `top` aus (3) Ton-/Online-Knopf (~24 px) fielen durch die Mindestbreite 30 (4) `czTick` übersprang Records mit `base.bottom < vpTop` (Culling) – sie wurden nie bewegt.

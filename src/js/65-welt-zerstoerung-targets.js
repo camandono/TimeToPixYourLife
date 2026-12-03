@@ -19,7 +19,7 @@ function czTargets(opt = {}) {
   const C = _cz, top = (((document.getElementById('topbar') || {}).offsetHeight) || 48) + 4, bot = innerHeight - 4, out = [];
   const busy = C ? [...C.recs.keys()].concat(C.pieces.map(p => p.src)) : [];
   CZ_SEL.forEach(sel => document.querySelectorAll(sel).forEach(el => {
-    if (el.closest('#mod') || el.closest('#czlayer') || out.includes(el) || el.matches(CZ_SKIP)) return; if (opt.noDevice && (el.matches('.device') || el.closest('.device'))) return; if (opt.small && el.matches('.panel,.catsec,.device')) return;
+    if (el.closest('#mod') || el.closest('#czlayer') || out.includes(el) || el.matches(CZ_SKIP)) return; if (opt.noDevice && (el.matches('.device') || el.closest('.device'))) return; if (opt.small && el.matches('.panel,.catsec,.device,#nav')) return;
     const inTop = czInTop(el), r = taktRect(el); if (r.width < (inTop ? 20 : 30) || r.height < (inTop ? 14 : 16) || r.top > bot - 24 || r.left < -4 || r.right > innerWidth + 40) return;   // v3.288: rechte Seite toleranter (+40px) wie unten (+24px) – Elemente, die leicht ragen, sind Ziele
     // Elemente oberhalb des Inhaltsbereichs (topbar, etc.) ausschließen
     if (r.top < top && !inTop) return;   // v3.291: Kopfleiste darf oberhalb der Inhaltsgrenze liegen
@@ -96,7 +96,7 @@ function czSemanticLayer(el) {
    Die hinterste Fläche (Seiten-Hintergrund) bekommt nur Ruß und Risse (czBgMark, 65-welt-zerstoerung.js). */
 const CZ_LAYER = { done: .7 };
 const _czLD = { t: 0, m: new Map() };
-const czInner = el => [...el.querySelectorAll(CZ_SEL.filter(s => s.startsWith('#view ')).map(s => s.slice(6)).join(','))].filter((d, i, a) => d !== el && a.indexOf(d) === i && !d.matches(CZ_SKIP) && !d.closest('#czlayer'));
+const czInner = el => [...el.querySelectorAll(el.id === 'nav' ? 'button' : CZ_SEL.filter(s => s.startsWith('#view ')).map(s => s.slice(6)).join(','))].filter((d, i, a) => d !== el && a.indexOf(d) === i && !d.matches(CZ_SKIP) && !d.closest('#czlayer'));
 function czLayerDone(C, el) {
   if (!C || !el) return false; const now = performance.now(); if (now - _czLD.t > 60) { _czLD.t = now; _czLD.m.clear(); } if (_czLD.m.has(el)) return _czLD.m.get(el);
   const top = (((document.getElementById('topbar') || {}).offsetHeight) || 48) + 4, bot = innerHeight - 4;
@@ -130,7 +130,7 @@ function czPickTarget(C, L, o, preferNear = true) {
 function czPlatsFor(skip) { // v3.244: echte Stehflächen (mit Element und Ei-Rundung) – dieselben wie beim Pixelmonster draußen, wenn vorhanden
   const o = _wk && _wk.o, src = o && o.plats && o.plats.length && !o.modal ? o.plats : null, L = [];
   if (src) src.forEach(q => { if (q.el && q.el !== skip && q.key !== 'fenster') L.push({ el: q.el, arc: q.arc, x1: q.x1, x2: q.x2, y: q.y }); });
-  else CZ_SEL.concat(['#view .panel']).forEach(sel => document.querySelectorAll(sel).forEach(el => { if (el === skip || el.closest('#czlayer') || el.closest('#mod') || el.closest('.playbar, #bepad')) return; const r = taktRect(el); if (r.width > 30 && r.top > 40 && r.top < innerHeight) L.push({ el, x1: r.left, x2: r.right, y: r.top }); }));
+  else CZ_SEL.concat(['#view .panel']).forEach(sel => document.querySelectorAll(sel).forEach(el => { if (el === skip || el.id === 'nav' || el.closest('#czlayer') || el.closest('#mod') || el.closest('.playbar, #bepad')) return; const r = taktRect(el); if (r.width > 30 && r.top > 40 && r.top < innerHeight) L.push({ el, x1: r.left, x2: r.right, y: r.top }); }));
   return L; }
 // Oberfläche einer Fläche an Stelle x, JETZT (folgt Scrollen, Verschieben durch die Zerstörung und der Ei-Rundung)
 /* v3.283: Barrier-Fix – ein Element, das größtenteils weggeschnitten (Poly-Fläche < 45 %) oder verbrannt (burn > .85) ist, trägt nichts mehr.
