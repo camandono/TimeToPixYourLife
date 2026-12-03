@@ -488,13 +488,14 @@ function beExecuteTargetedAttack(actId, targetEl) {
   // Ziel-Modus bleibt aktiv für nächsten Angriff
 }
 
-/* Rucksack draußen: zwei Funktionen nebeneinander (Aufruf: 1× Tipp auf die Rucksack-Blase, 65-welt-extras.js) */
-function walkBagMenu() {   /* v3.282 (Andi): Rucksack im Pixelstil – Lederklappe, Nähte, zwei Fächer als große Knöpfe, keine Emojis */
+/* Rucksack draußen: zwei Funktionen nebeneinander (Aufruf: 1× Tipp auf die Rucksack-Blase, 65-welt-extras.js)
+   DEPRECATED: walkBagMenu ist jetzt in 65-welt-battle-controller.js (neuer Battle Controller mit N64-Design) */
+/* function walkBagMenu() {   // v3.282 (Andi): Rucksack im Pixelstil – Lederklappe, Nähte, zwei Fächer als große Knöpfe, keine Emojis
   const body = openModal('Rucksack', `<div class="bagwin"><div class="bagflap"><i></i><b>WAS NIMMST DU RAUS?</b><i></i></div>
     <div class="bagpockets"><button class="bagpk" id="bgtoy">${ic('ball', ['#fff', '#ff5a36'], 44)}<b>SPIELZEUG</b><small>Werfen &amp; spielen</small></button>
     <button class="bagpk be" id="bgbe">${ic('gamer', ['#9b6bff', '#5ce1e6'], 44)}<b>BATTLE ENGINE</b><small>Fernbedienung</small></button></div></div>`);
   { const sh = body.closest('.sheet'); if (sh) sh.classList.add('bagsheet'); }
   $('#bgtoy', body).onclick = () => walkToyPicker();
   $('#bgbe', body).onclick = () => beOpen();
-}
-FAQ.push(['Was ist die Battle Engine?', 'Eine Fernbedienung im Rucksack – nur draußen, wenn dein Pixelmonster unterwegs ist. Tippe die Rucksack-Blase an und wähle „Battle Engine“: Dann schwebt ein Pad über der App. Oben an der Leiste verschieben, mit dem Regler durchsichtiger machen, mit „_“ einklappen. ⚡ SOFORT: jede Taste startet genau einen Angriff. 🔗 COMBO: Tippe bis zu 6 Zerstörungs-Angriffe der Reihe nach, dann ▶ FIGHT – sie laufen nacheinander, der Schaden bleibt bis zum Ende stehen. Passende Übergänge geben einen Bonus (z. B. Wasser → Blitz = Kurzschluss, Frost → Bombe = Splitterregen), am Ende gibt es eine Wertung bis „PIXEL-APOKALYPSE!“. 🎲 würfelt eine Combo, 💾 und dann 1–3 speichert sie, 1–3 lädt sie wieder. „Alles heil“ macht sofort alles wieder ganz. 🎯 ZIEL: Wähle einen Angriff, dann tippe direkt auf ein Element in der App – das Pixelmonster greift genau dieses an. Danach kannst du den nächsten Angriff wählen und wieder zielen (Ketten möglich).']);
+} */
+/* FAQ.push(['Was ist die Battle Engine?', 'Eine Fernbedienung im Rucksack – nur draußen, wenn dein Pixelmonster unterwegs ist. Tippe die Rucksack-Blase an und wähle „Battle Engine“: Dann schwebt ein Pad über der App. Oben an der Leiste verschieben, mit dem Regler durchsichtiger machen, mit „_“ einklappen. ⚡ SOFORT: jede Taste startet genau einen Angriff. 🔗 COMBO: Tippe bis zu 6 Zerstörungs-Angriffe der Reihe nach, dann ▶ FIGHT – sie laufen nacheinander, der Schaden bleibt bis zum Ende stehen. Passende Übergänge geben einen Bonus (z. B. Wasser → Blitz = Kurzschluss, Frost → Bombe = Splitterregen), am Ende gibt es eine Wertung bis „PIXEL-APOKALYPSE!“. 🎲 würfelt eine Combo, 💾 und dann 1–3 speichert sie, 1–3 lädt sie wieder. „Alles heil“ macht sofort alles wieder ganz. 🎯 ZIEL: Wähle einen Angriff, dann tippe direkt auf ein Element in der App – das Pixelmonster greift genau dieses an. Danach kannst du den nächsten Angriff wählen und wieder zielen (Ketten möglich).']); */

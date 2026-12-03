@@ -1,10 +1,12 @@
-/* ================= ARENA-KAMPF (Prototyp) =================
+/* ================= ARENA-KAMPF (v3.290) =================
  * Ablauf: Arena-Bild oben antippen → Boss-Auswahl („Pixelmon vs. Boss“) → Vollbild-Kampf ohne Buttons
  * (nur eine unsichtbare Fläche oben links zum Verlassen). Die beiden Monster greifen sich abwechselnd mit
  * den Zerstörungs-Animationen an (Messer, Energiewelle, Blitz, Feuer, Bombe, Wasser) – gezeichnet mit den
  * vorhandenen czKnife/czBeam/czBolt/czFlame/czBucket/czOrb aus 65-welt-zerstoerung.js.
- * Prototyp = nur Optik: der Spielstand (HP der Bosse, Münzen, Quests) bleibt unberührt.
- */
+ * NEU: Wenn im Arena-Reiter eine Zerstörung läuft (Battle Controller / Chaos), erwachen die dargestellten Bosse
+ * zum Leben und greifen an. Das Pixelmonster nimmt KEINEN Schaden, kontert, und der zuschauende Arena-Pixelmonster
+ * wird lebendig, schaut erschrocken, fasst Mut und führt den finalen Schlag aus (3-6 Attacken).
+ * Alle Pixelmonster in der Welt erleben alle Attacken – sie sind EINE Welt. */
 let _ak = null;
 const AK_CFG = {
   messer: {dur: 1500, imp: .58, dmg: 1},
@@ -17,6 +19,29 @@ const AK_CFG = {
 const AK_KINDS = Object.keys(AK_CFG);
 const akFoes = () => S.foes.filter(f => !f.addict && !f.defeated);
 const akCl = x => Math.max(0, Math.min(1, x));
+
+/* ---------- Arena-Bild im Reiter als Zerstörungs-Ziel registrieren ---------- */
+function akRegisterArenaTarget() {
+  const ring = document.querySelector('.ringwrap');
+  if (!ring) return;
+  // Das Ring-Bild als czTarget markieren, damit die Zerstörung es angreift
+  ring.dataset.czTarget = 'arena-boss';
+  ring.dataset.czArenaBoss = ring.dataset.foe || '';
+  // Auch das Pixelmonster-Bild in der Arena als Ziel
+  const petImg = ring.querySelector('.petimg, canvas, img');
+  if (petImg) petImg.dataset.czTarget = 'arena-pet';
+}
+
+/* ---------- Zerstörung im Arena-Reiter: Boss-Erwachen triggern ---------- */
+function akOnDestructionStart() {
+  if (S.ui.tab !== 'arena') return;
+  akRegisterArenaTarget();
+  // Signal an Battle Pilot, dass Arena-Angriff startet
+  if (typeof bcArenaCheckStart === 'function') {
+    const C = typeof _cz !== 'undefined' ? _cz : null;
+    if (C) bcArenaCheckStart(C, performance.now());
+  }
+}
 
 /* Tippen aufs Arena-Bild oben (ein einziger Listener – die Ansicht wird oft neu gezeichnet) */
 document.addEventListener('click', e => {
@@ -150,7 +175,7 @@ function akBg(A, c, ts) {
   for (let x = 6; x < LW - 8; x += 16) R(c, x, ay + 5, 8, 3, (x / 16) % 2 ? '#ffd23f' : '#ffffff');
   // Ringseile + Pfosten hinter den Monstern
   [[6, '#ff3d3d'], [-1, '#ffffff'], [-8, '#3d8bff']].forEach(([dy, cl]) => { R(c, 4, fl - 24 + dy, LW - 8, 1, cl); R(c, 4, fl - 23 + dy, LW - 8, 1, shade(cl, -.4)); });
-  [3, LW - 7].forEach(x => { R(c, x, fl - 40, 4, 44, '#c9c9d9'); R(c, x, fl - 40, 4, 3, '#ffd23f'); });
+  [3, LW - 7].forEach(x => { R(c, x, fl - 40, 4, 44, '#c9c9d9'); R(c, x, fl - 40, 4, 3, '#ff5a76'); });
 }
 function akText(A, g, ts, over) {
   const s = A.s, w = A.cv.width, h = A.cv.height, fs = Math.max(8, Math.round(s * 2.2)), f = A.foe, p = S.pet;
@@ -203,4 +228,61 @@ function akAtk(A, g, T, ts) {
       break; }
   }
   g.restore();
+}
+
+/* ---- NEU: Arena-Zerstörungs-Integration (wird vom Battle Pilot aufgerufen) ---- */
+// Wird aufgerufen, wenn eine Zerstörungs-Aktion im Arena-Reiter ausgeführt wird
+function akDestructionAct(id, ts) {
+  if (!_ak || _ak.mode !== 'fight') return; // Nur im Vollbild-Kampf
+  // Die Zerstörung "triggert" einen Konter im Arena-Kampf
+  const A = _ak;
+  if (!A.turn && ts >= A.next) {
+    // Sofortiger Konter des Pixelmonsters
+    const counterKinds = ['messer', 'energie', 'blitz', 'feuer'];
+    const kind = counterKinds[Math.floor(Math.random() * counterKinds.length)];
+    A.turn = Object.assign({who: 'pet', kind, t0: ts, hit: false}, AK_CFG[kind]);
+    A.who = 'boss'; // Nächster wäre Boss, aber Pixelmonster kontert sofort
+    bcSay('⚡ ' + (S.pet.name || 'Pixelmonster') + ' kontert mit ' + kind + '!', 1500);
+  }
+}
+
+// Weltweiter Puls für alle Pixelmonster (visuelles Feedback)
+function akWorldPulse(type) {
+  document.querySelectorAll('.device, #walkcv, .ringwrap').forEach(el => {
+    if (type === 'attack') {
+      el.style.animation = 'akWorldPulse .3s ease-out';
+      setTimeout(() => el.style.animation = '', 300);
+    } else if (type === 'victory') {
+      el.style.animation = 'akWorldVictory .6s ease-out';
+      setTimeout(() => el.style.animation = '', 600);
+    }
+  });
+}
+
+// CSS für Welt-Puls (einmalig injizieren)
+if (typeof document !== 'undefined' && !document.getElementById('ak-world-pulse-css')) {
+  const st = document.createElement('style');
+  st.id = 'ak-world-pulse-css';
+  st.textContent = `
+@keyframes akWorldPulse {
+  0% { filter: brightness(1) hue-rotate(0deg); }
+  50% { filter: brightness(1.3) hue-rotate(30deg); transform: scale(1.02); }
+  100% { filter: brightness(1) hue-rotate(0deg); }
+}
+@keyframes akWorldVictory {
+  0% { filter: brightness(1); }
+  25% { filter: brightness(1.4) saturate(2) hue-rotate(60deg); transform: scale(1.05); }
+  50% { filter: brightness(1.2) saturate(1.5) hue-rotate(-30deg); }
+  100% { filter: brightness(1); }
+}
+`;
+  document.head.appendChild(st);
+}
+
+// Export für Battle Pilot
+if (typeof window !== 'undefined') {
+  window.akDestructionAct = akDestructionAct;
+  window.akWorldPulse = akWorldPulse;
+  window.akOnDestructionStart = akOnDestructionStart;
+  window.akRegisterArenaTarget = akRegisterArenaTarget;
 }

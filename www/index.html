@@ -2228,6 +2228,305 @@ body.mopen #bepad{display:none}
   #bepad .be-stick-cap{transition:none}
   #bepad .be-face-btn:active:not(.disabled),#bepad .be-dpad-btn:active,#bepad .be-shoulder:active,#bepad .be-trigger:active,#bepad .be-menu-btn:active{transform:none}
 }
+
+/* ========================================================================
+ * v3.290 Battle Controller – N64/Retro Controller Design
+ * Overlay-Fenster (draggable, opacity slider, minimize, close, position persistence)
+ * Dual-Stick N64-Silhouette (3-Haken-Design) mit allen Buttons
+ * Klassen: .bcshell, .bcbody, .bcshine, .bcwell, .bcstick, .bcbase, .bccap,
+ *          .bcdp, .bcd, .bcf, .bcs, .bcm, .bclcd, .bcw, .bcc, .bct, .bcline,
+ *          .bcleg, .bcl, .bcovl, .bchdr, .bcbtn, .bcwrap, .bctip
+ * ======================================================================== */
+
+/* --- Overlay Window --- */
+#bcpad{
+  position:fixed;z-index:65;
+  font-family:var(--rf);
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:left .2s ease,top .2s ease,opacity .2s ease;
+}
+#bcpad.minimized .bcbody{display:none}
+#bcpad.minimized .bchdr{min-height:32px}
+#bcpad.minimized .bcshine{display:none}
+
+.bcovl{position:absolute;inset:0;background:#0a0614;opacity:.85;border-radius:14px;pointer-events:none}
+.bchdr{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 10px;
+  background:linear-gradient(180deg,#2a1640,#1a0f30);
+  border:2px solid #3d2a5a;
+  border-bottom:3px solid #ffcf3f;
+  border-radius:12px 12px 0 0;
+  cursor:grab;
+  -webkit-app-region:drag;
+}
+.bchdr:active{cursor:grabbing}
+.bchdr .bctitle{
+  font-family:var(--pf);font-size:8px;letter-spacing:.5px;
+  color:#ffcf3f;flex:1;white-space:nowrap;
+  text-shadow:0 1px 0 #000;
+}
+.bchdr .bcbtn{
+  display:grid;place-items:center;
+  width:24px;height:24px;padding:0;
+  border:2px solid #ffcf3f;background:#1a0f30;
+  color:#ffcf3f;border-radius:5px;
+  font-weight:700;line-height:1;
+  font-family:var(--rf);font-size:10px;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bchdr .bcbtn:hover,.bchdr .bcbtn:focus-visible,.bchdr .bcbtn:active{
+  background:#2a1640;border-color:#fff;color:#fff
+}
+.bchdr .bcbtn.bcmin{color:#5ce1e6;border-color:#5ce1e6}
+.bchdr .bcbtn.bcmin:hover,.bchdr .bcbtn.bcmin:active{background:#0e2a3a;border-color:#5ce1e6;color:#5ce1e6}
+.bchdr .bcbtn.bcclose{color:#ff5a6a;border-color:#ff5a6a}
+.bchdr .bcbtn.bcclose:hover,.bchdr .bcbtn.bcclose:active{background:#3a0e1a;border-color:#ff5a6a;color:#ff5a6a}
+
+.bcopacity{
+  display:flex;align-items:center;gap:6px;padding:0 8px;
+  font-family:var(--pf);font-size:7px;color:#a8a0c8;
+  -webkit-app-region:no-drag;
+}
+.bcopacity input{
+  flex:1;max-width:80px;height:4px;
+  -webkit-appearance:none;appearance:none;
+  background:#2a1640;border:1px solid #3d2a5a;border-radius:2px;
+  accent-color:#ffcf3f;
+}
+.bcopacity input::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:12px;height:12px;border-radius:50%;
+  background:#ffcf3f;border:1px solid #c9a030;
+  box-shadow:0 0 4px rgba(255,207,63,.6);
+  cursor:pointer;
+}
+@media (prefers-reduced-motion:reduce){
+  #bcpad{transition:none}
+}
+
+/* --- Controller Body (N64 Silhouette) --- */
+.bcbody{
+  position:relative;
+  width:340px;height:200px;
+  background:transparent;
+  margin:0 auto;
+}
+.bcshine{
+  position:absolute;inset:0;border-radius:24px;
+  background:linear-gradient(110deg,
+    transparent 0%,
+    rgba(255,255,255,.08) 25%,
+    rgba(255,255,255,.15) 45%,
+    rgba(255,255,255,.08) 65%,
+    transparent 100%);
+  pointer-events:none;
+  opacity:.6;
+}
+.bcwell{
+  position:absolute;left:50%;top:28px;
+  width:140px;height:84px;margin-left:-70px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#1a0f30,#140a28);
+  border:2px solid #3d2a5a;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.05),0 4px 12px rgba(0,0,0,.4);
+  display:flex;align-items:center;justify-content:center;
+}
+.bclcd{
+  font-family:var(--pf);font-size:7px;color:#5ce1e6;
+  text-shadow:0 0 8px rgba(92,225,230,.5);
+  letter-spacing:.3px;
+}
+
+/* --- Analog Sticks --- */
+.bcstick{
+  position:absolute;
+  width:80px;height:80px;
+  touch-action:none;
+  display:grid;place-items:center;
+}
+.bcstick-left{left:70px;top:100px}
+.bcstick-right{left:270px;top:140px}
+
+.bcbase{
+  position:absolute;inset:0;border-radius:50%;
+  background:#1a0f30;
+  border:3px solid #3d2a5a;
+  box-shadow:
+    inset 0 3px 6px rgba(0,0,0,.5),
+    inset 0 -2px 4px rgba(255,255,255,.03),
+    0 4px 8px rgba(0,0,0,.4);
+}
+.bccap{
+  position:absolute;width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(180deg,#ffcf3f,#e8b830);
+  border:2px solid #c9a030;
+  box-shadow:
+    0 3px 6px rgba(0,0,0,.5),
+    inset 0 -3px 6px rgba(0,0,0,.3),
+    inset 0 2px 4px rgba(255,255,255,.2);
+  transition:transform .03s linear;
+  pointer-events:none;
+  display:grid;place-items:center;
+}
+.bccap::before{
+  content:'';width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff8e0,#ffcf3f 60%,#c9a030);
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.2);
+}
+.bcstick-label{
+  position:absolute;font-family:var(--pf);font-size:7px;color:#6b5f8a;
+  pointer-events:none;text-shadow:0 1px 0 #000;
+}
+.bcstick-left .bcstick-label{bottom:-12px;left:50%;transform:translateX(-50%)}
+.bcstick-right .bcstick-label{bottom:-12px;right:0}
+
+/* --- D-Pad (kreuzförmig, unten links am mittleren Haken) --- */
+.bcdp{
+  position:absolute;left:44px;top:142px;
+  display:grid;grid-template-columns:repeat(3,24px);grid-template-rows:repeat(3,24px);gap:2px;
+}
+.bcd{
+  display:grid;place-items:center;
+  background:#1a0f30;
+  border:2px solid #3d2a5a;
+  border-radius:5px;
+  font-family:var(--pf);font-size:8px;color:#8a7aa8;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bcd:active,.bcd.active{
+  background:#2a1640;border-color:#ffcf3f;color:#ffcf3f;transform:translateY(1px);
+}
+.bcd-up{grid-column:2;grid-row:1}
+.bcd-left{grid-column:1;grid-row:2}
+.bcd-center{grid-column:2;grid-row:2;background:#140a28;border-color:#2a1640;border-radius:5px}
+.bcd-right{grid-column:3;grid-row:2}
+.bcd-down{grid-column:2;grid-row:3}
+
+/* --- Face Buttons (4 Buttons: A B C ↓) --- */
+.bcf{
+  position:absolute;right:40px;top:80px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.bcf button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:#1a0f30;border:2px solid #3d2a5a;border-bottom:4px solid #ff5a6a;
+  border-radius:8px;padding:6px 8px;min-height:48px;
+  font-family:var(--rf);font-size:10px;color:#fff;line-height:1;
+  transition:background .1s,border-color .1s,transform .05s;
+}
+.bcf button.sel{
+  border-bottom-color:#ffcf3f;
+  box-shadow:0 0 12px rgba(255,207,63,.5);
+  background:#2a1640;
+}
+.bcf button small{font-size:7px;color:#c9a030}
+.bcf button:active:not(.disabled){transform:translateY(2px);border-bottom-width:2px}
+.bcf button.disabled{opacity:.3;cursor:not-allowed}
+
+/* --- Shoulder Buttons (L, R oben) --- */
+.bcs{
+  position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  display:flex;justify-content:center;gap:80px;
+}
+.bcs button{
+  display:grid;place-items:center;
+  width:56px;height:28px;
+  background:#1a0f30;border:2px solid #3d2a5a;
+  border-radius:6px;
+  font-family:var(--pf);font-size:7px;color:#a8a0c8;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bcs button:active{background:#2a1640;border-color:#ffcf3f;color:#ffcf3f;transform:translateY(1px)}
+
+/* --- Trigger Buttons (ZL, ZR unten an den Griffen) --- */
+.bcm{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  display:flex;justify-content:center;gap:80px;
+}
+.bcm button{
+  display:grid;place-items:center;
+  width:56px;height:28px;
+  background:#1a0f30;border:2px solid #3d2a5a;
+  border-bottom-width:4px;border-bottom-color:#5ce1e6;
+  border-radius:6px;
+  font-family:var(--pf);font-size:7px;color:#5ce1e6;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bcm button:active{background:#2a1640;border-color:#5ce1e6;color:#5ce1e6;transform:translateY(1px)}
+
+/* --- Controller Legs/Prongs (die 3 Haken der N64-Form) --- */
+.bcline{
+  position:absolute;bottom:0;left:50%;
+  width:2px;height:40px;
+  background:linear-gradient(180deg,transparent,#3d2a5a);
+  pointer-events:none;
+}
+.bcleg{
+  position:absolute;bottom:0;width:60px;height:40px;
+  background:linear-gradient(180deg,#1a0f30,#140a28);
+  border:2px solid #3d2a5a;
+  border-top:none;border-radius:0 0 12px 12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+  pointer-events:none;
+}
+.bcleg-left{left:20px}
+.bcleg-center{left:140px}
+.bcleg-right{right:20px}
+
+/* --- Controller Outline (SVG-basierte Silhouette) --- */
+.bcsvg{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;
+  overflow:visible;
+}
+
+/* --- Tooltip / Button Hints --- */
+.bctip{
+  position:fixed;z-index:100;
+  max-width:220px;padding:8px 10px;
+  background:rgba(26,16,48,.95);color:#fff;
+  border:2px solid #ffcf3f;border-radius:8px;
+  font-family:var(--pf);font-size:7px;line-height:1.4;
+  box-shadow:0 4px 16px rgba(0,0,0,.5),0 0 0 1px rgba(255,207,63,.3);
+  pointer-events:none;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .15s,transform .15s;
+}
+.bctip.show{opacity:1;transform:translateY(0)}
+.bctip b{color:#ffcf3f;display:block;margin-bottom:4px;font-family:var(--pf)}
+.bctip small{color:#a8a0c8}
+
+/* --- Button Legend (unten im Overlay) --- */
+.bclegend{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+  padding:8px;font-family:var(--pf);font-size:7px;color:#8a7aa8;
+}
+.bclegend kbd{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 6px;background:#1a0f30;border:1px solid #3d2a5a;border-radius:4px;
+  color:#d8d0f0;font-family:var(--rf);font-size:7px;
+}
+.bclegend kbd b{color:#ffcf3f}
+
+/* --- Parachute Indicator --- */
+.bcchute{
+  position:fixed;z-index:64;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-family:var(--pf);font-size:7px;color:#5ce1e6;
+  text-shadow:0 0 8px rgba(92,225,230,.7);
+}
+.bcchute canvas{filter:drop-shadow(0 0 6px rgba(92,225,230,.5))}
+
+/* --- Arena Boss Awakening Overlay --- */
+.bcawake{
+  position:fixed;inset:0;z-index:70;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,6,20,.85);
+}
+.bcawake canvas{filter:drop-shadow(0 0 24px rgba(255,90,106,.8))}
 /* ================= FENSTER-BEREICHE (v3.243) =================
    Jedes Fenster bekommt in openModal → modalPolish seinen Bereich (data-area). Nur CSS-Muster (Verläufe), keine Bilder.
    Fenster mit eigenem Thema (data-nm, themeSheet) und das Tagebuch (.dsheet) behalten ihr Aussehen. */
@@ -12334,13 +12633,15 @@ function starterQuests(fromOnboarding) {
   draw();
 }
 
-/* ================= ARENA-KAMPF (Prototyp) =================
+/* ================= ARENA-KAMPF (v3.290) =================
  * Ablauf: Arena-Bild oben antippen → Boss-Auswahl („Pixelmon vs. Boss“) → Vollbild-Kampf ohne Buttons
  * (nur eine unsichtbare Fläche oben links zum Verlassen). Die beiden Monster greifen sich abwechselnd mit
  * den Zerstörungs-Animationen an (Messer, Energiewelle, Blitz, Feuer, Bombe, Wasser) – gezeichnet mit den
  * vorhandenen czKnife/czBeam/czBolt/czFlame/czBucket/czOrb aus 65-welt-zerstoerung.js.
- * Prototyp = nur Optik: der Spielstand (HP der Bosse, Münzen, Quests) bleibt unberührt.
- */
+ * NEU: Wenn im Arena-Reiter eine Zerstörung läuft (Battle Controller / Chaos), erwachen die dargestellten Bosse
+ * zum Leben und greifen an. Das Pixelmonster nimmt KEINEN Schaden, kontert, und der zuschauende Arena-Pixelmonster
+ * wird lebendig, schaut erschrocken, fasst Mut und führt den finalen Schlag aus (3-6 Attacken).
+ * Alle Pixelmonster in der Welt erleben alle Attacken – sie sind EINE Welt. */
 let _ak = null;
 const AK_CFG = {
   messer: {dur: 1500, imp: .58, dmg: 1},
@@ -12353,6 +12654,29 @@ const AK_CFG = {
 const AK_KINDS = Object.keys(AK_CFG);
 const akFoes = () => S.foes.filter(f => !f.addict && !f.defeated);
 const akCl = x => Math.max(0, Math.min(1, x));
+
+/* ---------- Arena-Bild im Reiter als Zerstörungs-Ziel registrieren ---------- */
+function akRegisterArenaTarget() {
+  const ring = document.querySelector('.ringwrap');
+  if (!ring) return;
+  // Das Ring-Bild als czTarget markieren, damit die Zerstörung es angreift
+  ring.dataset.czTarget = 'arena-boss';
+  ring.dataset.czArenaBoss = ring.dataset.foe || '';
+  // Auch das Pixelmonster-Bild in der Arena als Ziel
+  const petImg = ring.querySelector('.petimg, canvas, img');
+  if (petImg) petImg.dataset.czTarget = 'arena-pet';
+}
+
+/* ---------- Zerstörung im Arena-Reiter: Boss-Erwachen triggern ---------- */
+function akOnDestructionStart() {
+  if (S.ui.tab !== 'arena') return;
+  akRegisterArenaTarget();
+  // Signal an Battle Pilot, dass Arena-Angriff startet
+  if (typeof bcArenaCheckStart === 'function') {
+    const C = typeof _cz !== 'undefined' ? _cz : null;
+    if (C) bcArenaCheckStart(C, performance.now());
+  }
+}
 
 /* Tippen aufs Arena-Bild oben (ein einziger Listener – die Ansicht wird oft neu gezeichnet) */
 document.addEventListener('click', e => {
@@ -12486,7 +12810,7 @@ function akBg(A, c, ts) {
   for (let x = 6; x < LW - 8; x += 16) R(c, x, ay + 5, 8, 3, (x / 16) % 2 ? '#ffd23f' : '#ffffff');
   // Ringseile + Pfosten hinter den Monstern
   [[6, '#ff3d3d'], [-1, '#ffffff'], [-8, '#3d8bff']].forEach(([dy, cl]) => { R(c, 4, fl - 24 + dy, LW - 8, 1, cl); R(c, 4, fl - 23 + dy, LW - 8, 1, shade(cl, -.4)); });
-  [3, LW - 7].forEach(x => { R(c, x, fl - 40, 4, 44, '#c9c9d9'); R(c, x, fl - 40, 4, 3, '#ffd23f'); });
+  [3, LW - 7].forEach(x => { R(c, x, fl - 40, 4, 44, '#c9c9d9'); R(c, x, fl - 40, 4, 3, '#ff5a76'); });
 }
 function akText(A, g, ts, over) {
   const s = A.s, w = A.cv.width, h = A.cv.height, fs = Math.max(8, Math.round(s * 2.2)), f = A.foe, p = S.pet;
@@ -12540,7 +12864,63 @@ function akAtk(A, g, T, ts) {
   }
   g.restore();
 }
-/* ================= VIEW: ARENA ================= */
+
+/* ---- NEU: Arena-Zerstörungs-Integration (wird vom Battle Pilot aufgerufen) ---- */
+// Wird aufgerufen, wenn eine Zerstörungs-Aktion im Arena-Reiter ausgeführt wird
+function akDestructionAct(id, ts) {
+  if (!_ak || _ak.mode !== 'fight') return; // Nur im Vollbild-Kampf
+  // Die Zerstörung "triggert" einen Konter im Arena-Kampf
+  const A = _ak;
+  if (!A.turn && ts >= A.next) {
+    // Sofortiger Konter des Pixelmonsters
+    const counterKinds = ['messer', 'energie', 'blitz', 'feuer'];
+    const kind = counterKinds[Math.floor(Math.random() * counterKinds.length)];
+    A.turn = Object.assign({who: 'pet', kind, t0: ts, hit: false}, AK_CFG[kind]);
+    A.who = 'boss'; // Nächster wäre Boss, aber Pixelmonster kontert sofort
+    bcSay('⚡ ' + (S.pet.name || 'Pixelmonster') + ' kontert mit ' + kind + '!', 1500);
+  }
+}
+
+// Weltweiter Puls für alle Pixelmonster (visuelles Feedback)
+function akWorldPulse(type) {
+  document.querySelectorAll('.device, #walkcv, .ringwrap').forEach(el => {
+    if (type === 'attack') {
+      el.style.animation = 'akWorldPulse .3s ease-out';
+      setTimeout(() => el.style.animation = '', 300);
+    } else if (type === 'victory') {
+      el.style.animation = 'akWorldVictory .6s ease-out';
+      setTimeout(() => el.style.animation = '', 600);
+    }
+  });
+}
+
+// CSS für Welt-Puls (einmalig injizieren)
+if (typeof document !== 'undefined' && !document.getElementById('ak-world-pulse-css')) {
+  const st = document.createElement('style');
+  st.id = 'ak-world-pulse-css';
+  st.textContent = `
+@keyframes akWorldPulse {
+  0% { filter: brightness(1) hue-rotate(0deg); }
+  50% { filter: brightness(1.3) hue-rotate(30deg); transform: scale(1.02); }
+  100% { filter: brightness(1) hue-rotate(0deg); }
+}
+@keyframes akWorldVictory {
+  0% { filter: brightness(1); }
+  25% { filter: brightness(1.4) saturate(2) hue-rotate(60deg); transform: scale(1.05); }
+  50% { filter: brightness(1.2) saturate(1.5) hue-rotate(-30deg); }
+  100% { filter: brightness(1); }
+}
+`;
+  document.head.appendChild(st);
+}
+
+// Export für Battle Pilot
+if (typeof window !== 'undefined') {
+  window.akDestructionAct = akDestructionAct;
+  window.akWorldPulse = akWorldPulse;
+  window.akOnDestructionStart = akOnDestructionStart;
+  window.akRegisterArenaTarget = akRegisterArenaTarget;
+}/* ================= VIEW: ARENA ================= */
 function viewArena() {
   creditAddicts();
   const addicts = S.foes.filter(f => f.addict), habitsF = S.foes.filter(f => !f.addict);
@@ -17515,7 +17895,202 @@ ACHIEVEMENTS.push(['door1', 'Durch das Tor', 'Erster Ausflug durch das Magische 
   ['rope10', 'Kletterass', '10× mit Seil und Haken hochgezogen', s => (s.stats.ropes || 0) >= 10],
   ['zap1', 'Pixel-Laser', 'Dein Pixelmonster hat draußen einen Gegner weggepustet', s => (s.stats.zaps || 0) >= 1]);
 FAQ.push(['Was ist die Magisches Tor?', 'Knopf „Tor“ unter dem Display (ab dem ersten Pixel-Update): Dein Pixelmonster öffnet ein Funken-Tor im Display und läuft bis zu 10 Minuten frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Tor oder das Tor im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magisches Tor“.']);
-/* ================= BATTLE ENGINE (v3.272) – Fernbedienung im Rucksack draußen =================
+/* ================= BATTLE CONTROLLER (v3.290) – ersetzt die Battle Engine komplett =================
+   Ein schwebendes Gamepad über der App (nur draußen, wenn das Magische Tor offen und das Pixelmonster unterwegs ist).
+   Aufruf: Rucksack-Blase 1× tippen → „Battle Controller“ (walkBagMenu unten) · Spielwiese · DEV-Pult → Draußen.
+   - Fenster wie bisher: an der Kopfzeile verschiebbar, Deckkraft per Regler (30–100 %), „_“ klappt ein, „✕“ schließt, Lage bleibt gemerkt.
+   - Form: N64/Retro-Controller mit ZWEI Analogsticks. Alles läuft über EIN Eingabe-Modell: _bc.L / _bc.R (Stick-Achsen −1…1) und bcPress(taste).
+     Touch, Maus und ein echtes Bluetooth-Gamepad (Gamepad-API, bcPoll) füttern dasselbe Modell – es gibt keine zweite Logik.
+   - Belegung (steht auch als Hinweis-Leiste unter dem Pad, „?“ blendet sie aus; Tasten antippen zeigt den langen Hinweis):
+       L-Stick  Pixelmonster laufen lassen · ruckartig hoch/runter oder am Rand weiterschieben = springen
+       Steuerkreuz  gezielt von Fläche zu Fläche springen (Knopf → Knopf → Karte …)
+       R-Stick  Fadenkreuz („Zielrohr“) frei über den ganzen Bildschirm
+       A Feuer · B Alles heil · X Drücken (löst den Knopf aus, auf dem es steht) · Y Waffen-Klasse (leicht/mittel/schwer)
+       LB/RB vorige/nächste Waffe · LT/RT Fadenkreuz springt auf das vorige/nächste Ziel · SELECT Hinweise · START Tor/Rucksack
+   - Tiefer Fall oder tiefer Sprung = Fallschirm (immer, solange der Controller offen ist: o.pilot, 65-welt-ausflug.js).
+   - Die Steuerung selbst (Laufen, Springen, Drücken, Zielen, Feuern) steht in 65-welt-battle-pilot.js, dieses Modul ist nur Oberfläche + Eingabe.
+   - Berührungen des Pads zählen NICHT als „Nutzer arbeitet“ (39-vorrang.js, bcIsPad) und nie als Ausweichen/Hochnehmen (65-welt-ausflug.js).
+   Doku: docs/12-welt-ausflug.md (Abschnitt Battle Controller) */
+const BC = { dead: .16, aimSpeed: 640, hopCool: 380, queueMax: 3, msgMs: 3600, tipMs: 7000, gap: 14 };
+const BC_CLASSES = [['LEICHT', 'small'], ['MITTEL', 'mid'], ['SCHWER', 'big']];
+const BC_HELP = {
+  L: 'L-STICK · Pixelmonster laufen lassen. Ruckartig hoch/runter oder am Rand weiterschieben = springen.',
+  R: 'R-STICK · Fadenkreuz über den Bildschirm bewegen. Rot = Ziel erfasst.',
+  UP: 'KREUZ · springt zur Fläche über dir.', DOWN: 'KREUZ · springt nach unten (tief = Fallschirm).', LEFT: 'KREUZ · springt zur Fläche links.', RIGHT: 'KREUZ · springt zur Fläche rechts.',
+  A: 'A · FEUER – die gewählte Waffe aufs Fadenkreuz.', B: 'B · ALLES HEIL – bricht ab und macht den Bildschirm sofort wieder ganz.',
+  X: 'X · DRÜCKEN – drückt den Knopf, auf dem dein Pixelmonster gerade steht.', Y: 'Y · KLASSE – Waffen-Klasse wechseln: leicht · mittel · schwer.',
+  LB: 'LB · vorige Waffe', RB: 'RB · nächste Waffe', LT: 'LT · Fadenkreuz springt aufs vorige Ziel', RT: 'RT · Fadenkreuz springt aufs nächste Ziel',
+  SEL: 'SELECT · Tasten-Hinweise ein/aus', START: 'START · Tor öffnen – oder (wenn offen) Rucksack mit Spielzeug'
+};
+const BC_LEGEND = [['A', 'Feuer', 'a'], ['B', 'Heil', 'b'], ['X', 'Drücken', 'x'], ['Y', 'Klasse', 'y'], ['LB', '◀ Waffe', 's'], ['RB', 'Waffe ▶', 's'], ['LT', '◀ Ziel', 's'], ['RT', 'Ziel ▶', 's'], ['L', 'Laufen', 't'], ['R', 'Zielen', 't'], ['✛', 'Springen', 'd']];
+const BC_TIPS = ['Linker Stick: laufen – ruckartig nach oben = Sprung.', 'Steuerkreuz: von Knopf zu Knopf springen.', 'Rechter Stick: Fadenkreuz. Rot = Treffer möglich.', 'A feuert, LB/RB wechseln die Waffe.', 'X drückt den Knopf, auf dem du stehst.', 'Y wechselt leicht · mittel · schwer.', 'Tief gefallen? Der Fallschirm öffnet sich von allein.', 'B macht alles sofort wieder heil.'];
+// Zeichenfläche des Pads: 340 × 200 – alle Elemente sitzen in diesen Einheiten (bcBox rechnet in Prozent um, das Pad skaliert frei)
+const bcBox = (cx, cy, w, h) => `left:${((cx - w / 2) / 3.4).toFixed(2)}%;top:${((cy - h / 2) / 2).toFixed(2)}%;width:${(w / 3.4).toFixed(2)}%;height:${(h / 2).toFixed(2)}%`;
+const _bc = {
+  open: false, last: 0, msg: '', msgT: 0, tipI: 0, tipT: 0, sig: '', lineSig: '',
+  L: { x: 0, y: 0, id: null }, R: { x: 0, y: 0, id: null },   // Stick-Achsen (−1…1); id = Finger, der den Stick hält
+  aim: { x: 0, y: 0, el: null, name: '', t: 0, cv: null },    // Fadenkreuz (Pilot-Modul)
+  hopAt: 0, hopQ: null, fireQ: null, flick: false, gp: null, gpB: {}
+};
+function bcIsOpen() { return _bc.open; }
+function bcIsPad(e) { return !!(e && e.target && e.target.closest && e.target.closest('#bcpad')); }
+function bcCfg() {
+  const s = S.settings; if (!s.bc || typeof s.bc !== 'object') { const o = s.bePad && typeof s.bePad === 'object' ? s.bePad : {}; s.bc = { x: o.x == null ? null : o.x, y: o.y == null ? null : o.y, a: o.a || .92, mini: !!o.mini }; delete s.bePad; }   // alte Lage/Deckkraft der Battle Engine übernehmen
+  const c = s.bc, D = { x: null, y: null, a: .92, mini: false, hints: true, cls: 0, wi: [0, 0, 0] };
+  Object.keys(D).forEach(k => { if (!(k in c)) c[k] = D[k]; }); if (!Array.isArray(c.wi) || c.wi.length !== 3) c.wi = [0, 0, 0]; c.cls = clamp(c.cls | 0, 0, 2);
+  return c;
+}
+
+/* ---------- Waffen: alle Zerstörungs-Aktionen (CZ_ACTS), nach Größe in drei Klassen (CZ_SIZE, 65-welt-zerstoerung.js) ---------- */
+function bcWeapons(cls) { const k = BC_CLASSES[cls == null ? bcCfg().cls : cls][1]; return (typeof CZ_ACTS !== 'undefined' ? CZ_ACTS : []).filter(id => typeof CZ_DO !== 'undefined' && CZ_DO[id] && czActSize(id) === k); }
+function bcWeapon() { const c = bcCfg(), L = bcWeapons(c.cls); return L.length ? L[((c.wi[c.cls] % L.length) + L.length) % L.length] : null; }
+function bcShort(id) { const n = typeof CZ_NAMES !== 'undefined' ? CZ_NAMES[id] : null; return n ? String(n[1]).replace(/^Chaos · /, '').split(':')[0].replace(/\s*\(.*$/, '') : id; }
+function bcCycle(d) { const c = bcCfg(), L = bcWeapons(c.cls); if (!L.length) return; c.wi[c.cls] = (c.wi[c.cls] + d + L.length * 4) % L.length; save(); sfx('sel'); bcLcd(); bcSay(BC_HELP[d < 0 ? 'LB' : 'RB'].split(' · ')[0] + ' · ' + bcShort(bcWeapon())); }
+function bcClass(d) { const c = bcCfg(); c.cls = (c.cls + d + 3) % 3; save(); sfx('sel'); bcLcd(); bcSay('Klasse ' + BC_CLASSES[c.cls][0] + ' · ' + bcWeapons(c.cls).length + ' Waffen'); }
+function bcList() { return bcWeapons(0).concat(bcWeapons(1), bcWeapons(2)).map(id => ({ id, ico: CZ_NAMES[id][0], name: bcShort(id) })); }   // für das DEV-Pult (Anzahl)
+
+/* ---------- Hinweise ---------- */
+function bcSay(t, ms) { _bc.msg = t; _bc.msgT = performance.now() + (ms || BC.msgMs); bcLine(); }
+function bcLine() {
+  const el = document.querySelector('#bcpad .bcline'); if (!el) return; const ts = performance.now();
+  if (ts > _bc.msgT && ts > _bc.tipT) { _bc.tipI = (_bc.tipI + 1) % BC_TIPS.length; _bc.tipT = ts + BC.tipMs; }
+  const t = ts < _bc.msgT ? _bc.msg : BC_TIPS[_bc.tipI]; if (t !== _bc.lineSig) { _bc.lineSig = t; el.textContent = t; el.classList.toggle('tip', ts >= _bc.msgT); }
+}
+function bcHaptic() { if (S.settings.vib && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { logErr('bc:vib', e); } } }
+
+/* ---------- Oberfläche: N64/Retro-Controller-Form ---------- */
+function bcPadHtml() {
+  const c = bcCfg(), k = (key, x, y, w, h, cls, txt) => `<button type="button" class="bck ${cls}" data-k="${key}" aria-label="${esc(BC_HELP[key])}" style="${bcBox(x, y, w, h)}">${txt}</button>`;
+  // N64-Controller-Silhouette: breiter Mittelteil, drei Griffe (links, Mitte, rechts), analogstick links, C-Stick rechts
+  const shell = '<svg class="bcshell" viewBox="0 0 340 200" aria-hidden="true"><path class="bcbody" d="M30 30C60 18 110 18 130 30L210 30C230 18 280 18 310 30C328 50 336 110 332 150C328 182 310 198 270 198C240 198 220 182 200 160C180 144 160 140 140 140L140 140C120 140 100 144 80 160C60 182 40 198 10 198C-30 182 -40 110 -36 50C-32 18 12 18 30 30Z"/><path class="bcshine" d="M40 38C68 28 112 28 126 37L214 37C228 28 272 28 300 38"/><rect class="bcwell" x="122" y="48" width="96" height="54" rx="6"/></svg>';
+  const sticks = [['L', 70, 100], ['R', 270, 140]].map(([w, x, y]) => `<div class="bcstick" data-s="${w}" role="slider" aria-label="${esc(BC_HELP[w])}" style="${bcBox(x, y, 66, 66)}"><i class="bcbase"></i><i class="bccap"><b>${w}</b></i></div>`).join('');
+  const dpad = `<i class="bcdp" style="${bcBox(124, 138, 48, 48)}"></i>` + [['UP', 124, 122, '▲'], ['DOWN', 124, 154, '▼'], ['LEFT', 108, 138, '◀'], ['RIGHT', 140, 138, '▶']].map(([n, x, y, g]) => k(n, x, y, 18, 18, 'bcd', g)).join('');
+  const face = [['A', 280, 90, 'a'], ['B', 305, 65, 'b'], ['X', 255, 65, 'x'], ['Y', 280, 40, 'y']].map(([n, x, y, cl]) => k(n, x, y, 29, 29, 'bcf ' + cl, n)).join('');
+  const top = [['LT', 25, 11, 50], ['LB', 85, 11, 52], ['RB', 248, 11, 52], ['RT', 308, 11, 50]].map(([n, x, y, w]) => k(n, x, y, w, 17, 'bcs', n)).join('');
+  const mid = k('SEL', 150, 42, 30, 10, 'bcm', 'SEL') + k('START', 190, 42, 30, 10, 'bcm', 'START');
+  const lcd = `<div class="bclcd" style="${bcBox(170, 75, 92, 50)}"><span class="bcw"></span><span class="bcc"></span><span class="bct"></span></div>`;
+  const legend = c.hints ? '<div class="bcleg" aria-label="Tasten-Übersicht">' + BC_LEGEND.map(([n, t, cl]) => `<span class="bcl"><b class="${cl}">${n}</b>${esc(t)}</span>`).join('') + '</div>' : '';
+  return `<div class="bch" data-bcdrag="1"><b>🎮 BATTLE CONTROLLER</b><input type="range" class="bca" min="0.3" max="1" step="0.05" value="${c.a}" aria-label="Deckkraft"><button type="button" data-bc="hints" class="${c.hints ? 'on' : ''}" aria-label="Tasten-Hinweise ein/aus">?</button><button type="button" data-bc="min" aria-label="Einklappen">${c.mini ? '▢' : '_'}</button><button type="button" data-bc="x" aria-label="Schließen">✕</button></div>` +
+    (c.mini ? '' : `<div class="bcbody2"><div class="bcgrid">${shell}${top}${mid}${lcd}${sticks}${dpad}${face}</div><div class="bcline" aria-live="polite"></div>${legend}</div>`);
+}
+function bcRender() {
+  const el = document.getElementById('bcpad'); if (!el) return; const c = bcCfg();
+  el.innerHTML = bcPadHtml(); el.style.opacity = c.a; el.classList.toggle('mini', !!c.mini); _bc.sig = ''; _bc.lineSig = '';
+  const w = el.offsetWidth || 360, h = el.offsetHeight || 300;
+  if (c.x == null) { c.x = Math.max(4, Math.round((innerWidth - w) / 2)); c.y = Math.max(60, innerHeight - h - 96); }
+  c.x = clamp(c.x, 0, Math.max(0, innerWidth - w)); c.y = clamp(c.y, 0, Math.max(0, innerHeight - (c.mini ? 40 : h) - 6)); el.style.left = c.x + 'px'; el.style.top = c.y + 'px';
+  bcLcd(); bcLine();
+}
+// Mitte des Pads: gewählte Waffe, Klasse, Ziel unter dem Fadenkreuz (nur bei Änderung neu schreiben)
+function bcLcd() {
+  const el = document.querySelector('#bcpad .bclcd'); if (!el) return; const c = bcCfg(), out = typeof walkOut === 'function' && walkOut(), id = bcWeapon(), L = bcWeapons(c.cls), A = _bc.aim;
+  const w = out ? (id ? CZ_NAMES[id][0] + ' ' + bcShort(id) : '—') : '🌀 TOR ZU', cl = out ? BC_CLASSES[c.cls][0] + ' ' + ((c.wi[c.cls] % Math.max(1, L.length)) + 1) + '/' + L.length : 'START drücken', t = out ? (A.el ? '🎯 ' + A.name : 'kein Ziel') : '';
+  const sig = w + '|' + cl + '|' + t + '|' + (A.el ? 1 : 0); if (sig === _bc.sig) return; _bc.sig = sig;
+  el.querySelector('.bcw').textContent = w; el.querySelector('.bcc').textContent = cl; const te = el.querySelector('.bct'); te.textContent = t; te.classList.toggle('hit', !!A.el);
+}
+function bcCap(which) { const S0 = _bc[which], el = document.querySelector(`#bcpad .bcstick[data-s="${which}"]`), cap = el && el.querySelector('.bccap'); if (!cap) return; const r = el.offsetWidth * .3; cap.style.transform = `translate(${(S0.x * r).toFixed(1)}px,${(S0.y * r).toFixed(1)}px)`; }
+
+/* ---------- Eingabe: Touch/Maus → Stick-Achsen und Tasten ---------- */
+function bcStickDown(e, el) {
+  const which = el.dataset.s, S0 = _bc[which]; if (S0.id != null) return; e.preventDefault();
+  try { el.setPointerCapture(e.pointerId); } catch (er) { logErr('bc:capture', er); }
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width * .34; S0.id = e.pointerId;
+  const mv = ev => { if (ev.pointerId !== S0.id) return; const dx = ev.clientX - cx, dy = ev.clientY - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / R); S0.x = dx / d * k; S0.y = dy / d * k; bcCap(which); };
+  const up = ev => { if (ev.pointerId !== S0.id) return; el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); S0.id = null; S0.x = 0; S0.y = 0; bcCap(which); };
+  el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); mv(e); bcSay(BC_HELP[which], 4200);
+}
+function bcKeyDown(key, btn) {
+  btn.classList.add('on'); const off = () => { btn.classList.remove('on'); window.removeEventListener('pointerup', off); window.removeEventListener('pointercancel', off); };
+  window.addEventListener('pointerup', off); window.addEventListener('pointercancel', off);
+  bcSay(BC_HELP[key], 4200); bcPress(key);
+}
+function bcPress(key) {
+  bcHaptic();
+  switch (key) {
+    case 'A': return bcFire();
+    case 'B': return bcHeal();
+    case 'X': return bcPush();
+    case 'Y': return bcClass(1);
+    case 'LB': return bcCycle(-1);
+    case 'RB': return bcCycle(1);
+    case 'LT': return bcAimStep(-1);
+    case 'RT': return bcAimStep(1);
+    case 'UP': case 'DOWN': case 'LEFT': case 'RIGHT': return bcHop(BC_DIRS[key][0], BC_DIRS[key][1]);
+    case 'SEL': { const c = bcCfg(); c.hints = !c.hints; save(); return bcRender(); }
+    case 'START': return bcStart();
+  }
+}
+function bcDragStart(e) {
+  const el = document.getElementById('bcpad'), c = bcCfg(), x0 = e.clientX, y0 = e.clientY, cx = c.x, cy = c.y; let moved = false;
+  const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!moved && Math.hypot(dx, dy) < 4) return; moved = true; c.x = clamp(cx + dx, 0, Math.max(0, innerWidth - el.offsetWidth)); c.y = clamp(cy + dy, 0, Math.max(0, innerHeight - (c.mini ? 40 : el.offsetHeight) - 6)); el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; };
+  const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); if (moved) save(); };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); e.preventDefault();
+}
+function bcPadDown(e) {
+  const st = e.target.closest('[data-s]'); if (st) return bcStickDown(e, st);
+  const b = e.target.closest('[data-k]'); if (b) { e.preventDefault(); return bcKeyDown(b.dataset.k, b); }
+  if (e.target.closest('[data-bcdrag]') && !e.target.closest('button,input')) bcDragStart(e);
+}
+function bcPadClick(e) {   // Kopfzeilen-Knöpfe; Tasten per Tastatur (Enter/Leertaste → click ohne Zeiger)
+  const b = e.target.closest('button'); if (!b) return; const c = bcCfg();
+  if (b.dataset.k && e.detail === 0) return bcPress(b.dataset.k);
+  const a = b.dataset.bc; if (!a) return;
+  if (a === 'x') return bcClose();
+  if (a === 'min') { c.mini = !c.mini; save(); return bcRender(); }
+  if (a === 'hints') { c.hints = !c.hints; save(); return bcRender(); }
+}
+
+/* ---------- Echtes Gamepad (Bluetooth/USB): gleiche Achsen und Tasten ---------- */
+const BC_GPMAP = { 0: 'A', 1: 'B', 2: 'X', 3: 'Y', 4: 'LB', 5: 'RB', 6: 'LT', 7: 'RT', 8: 'SEL', 9: 'START', 12: 'UP', 13: 'DOWN', 14: 'LEFT', 15: 'RIGHT' };
+function bcPoll() {
+  const list = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : null, g = list && [...list].find(x => x && x.connected);
+  if (!g) { if (_bc.gp) { _bc.gp = null; bcSay('Gamepad getrennt.'); } return; }
+  if (_bc.gp !== g.id) { _bc.gp = g.id; bcSay('🎮 Gamepad verbunden – es steuert genauso.'); }
+  const ax = i => Math.abs(g.axes[i] || 0) > BC.dead ? g.axes[i] : 0;
+  if (_bc.L.id == null) { _bc.L.x = ax(0); _bc.L.y = ax(1); }   // Berührung hat Vorrang
+  if (_bc.R.id == null) { _bc.R.x = ax(2); _bc.R.y = ax(3); }
+  Object.keys(BC_GPMAP).forEach(i => { const on = !!(g.buttons[i] && g.buttons[i].pressed); if (on && !_bc.gpB[i]) bcPress(BC_GPMAP[i]); _bc.gpB[i] = on; });
+}
+
+/* ---------- Öffnen / Schließen / Takt ---------- */
+function bcOpen() {
+  if (typeof closeModal === 'function') closeModal();
+  let el = document.getElementById('bcpad');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'bcpad'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Battle Controller'); document.body.appendChild(el);
+    el.addEventListener('pointerdown', bcPadDown); el.addEventListener('click', bcPadClick);
+    el.addEventListener('input', e => { if (e.target.classList.contains('bca')) { const c = bcCfg(); c.a = +e.target.value; el.style.opacity = c.a; save(); } });
+  }
+  _bc.open = true; _bc.last = 0; _bc.aim.x = innerWidth / 2; _bc.aim.y = innerHeight * .42; bcAimCanvas(true); bcRender(); sfx('sel');
+  taktAdd('bc', bcTick);
+  if (!(typeof walkOut === 'function' && walkOut())) bcSay('Tor ist zu – START öffnet es, dann geht’s los.', 5200); else bcSay('Los geht’s! Linker Stick: laufen. Rechter Stick: zielen. A: Feuer.', 5200);
+}
+function bcClose() {
+  if (!_bc.open && !document.getElementById('bcpad')) return; _bc.open = false; taktDel('bc');
+  const el = document.getElementById('bcpad'); if (el) el.remove(); bcAimCanvas(false);
+  _bc.L.x = _bc.L.y = _bc.R.x = _bc.R.y = 0; _bc.L.id = _bc.R.id = null; _bc.hopQ = _bc.fireQ = null;
+  const o = typeof _wk !== 'undefined' && _wk && _wk.o; if (o) { o.pilot = false; o.pilotMag = 0; o.tx = null; o.wv = 0; }
+  if (typeof _cz !== 'undefined' && _cz && _cz.live) czRestore('user');
+}
+function bcTick(ts) {
+  if (!_bc.open) return taktDel('bc');
+  const dt = Math.min(.05, (ts - (_bc.last || ts)) / 1000); _bc.last = ts;
+  try { bcPoll(); } catch (e) { logErr('bc:poll', e); }
+  const o = bcPet(); if (o) { o.pilot = true; bcDrive(o, ts); bcQueues(o, ts); }
+  bcAimMove(dt, ts); bcAimDraw(o, ts); bcLcd(); bcLine();
+}
+if (typeof window !== 'undefined') window.addEventListener('resize', () => { if (document.getElementById('bcpad')) bcRender(); });   // Drehen/Tastatur: Pad bleibt im Bild
+
+/* Rucksack draußen: zwei Fächer (1× Tipp auf die Rucksack-Blase, 65-welt-extras.js) */
+function walkBagMenu() {   /* v3.282 (Andi): Rucksack im Pixelstil – Lederklappe, Nähte, zwei Fächer als große Knöpfe, keine Emojis · v3.290: Fach „Battle Controller“ */
+  const body = openModal('Rucksack', `<div class="bagwin"><div class="bagflap"><i></i><b>WAS NIMMST DU RAUS?</b><i></i></div>
+    <div class="bagpockets"><button class="bagpk" id="bgtoy">${ic('ball', ['#fff', '#ff5a36'], 44)}<b>SPIELZEUG</b><small>Werfen &amp; spielen</small></button>
+    <button class="bagpk be" id="bgbe">${ic('gamer', ['#9b6bff', '#5ce1e6'], 44)}<b>BATTLE CONTROLLER</b><small>Gamepad</small></button></div></div>`);
+  { const sh = body.closest('.sheet'); if (sh) sh.classList.add('bagsheet'); }
+  $('#bgtoy', body).onclick = () => walkToyPicker();
+  $('#bgbe', body).onclick = () => bcOpen();
+}
+FAQ.push(['Was ist der Battle Controller?', 'Ein schwebendes Gamepad für draußen (Magisches Tor offen): Tippe die Rucksack-Blase an und wähle „Battle Controller“. Oben an der Leiste verschieben, mit dem Regler durchsichtiger machen, „_“ klappt ein, „?“ zeigt oder versteckt die Tasten-Übersicht. Linker Stick: dein Pixelmonster läuft durch die App – ruckartig nach oben oder unten (oder am Rand weiterschieben) springt es; das Steuerkreuz springt gezielt von Knopf zu Knopf; bei tiefem Fall öffnet sich der Fallschirm. X drückt den Knopf, auf dem es steht. Rechter Stick: Fadenkreuz über den ganzen Bildschirm (rot = Ziel erfasst), LT/RT springen von Ziel zu Ziel. LB/RB wechseln die Waffe, Y die Klasse (leicht · mittel · schwer), A feuert, B macht sofort alles wieder heil. Mehrere Treffer hintereinander bleiben stehen und heilen nach ein paar Sekunden von selbst. Ein echtes Bluetooth-Gamepad geht auch.']);/* ================= BATTLE ENGINE (v3.272) – Fernbedienung im Rucksack draußen =================
    Draußen (Magisches Tor offen, Pixelmonster unterwegs) hat der Rucksack zwei Funktionen: SPIELZEUG (wie bisher: werfen)
    und BATTLE ENGINE – eine Art Fernbedienung, mit der man einzelne Kampf- und Zerstörungsanimationen auslöst.
    - 1× auf die Rucksack-Blase tippen → Rucksack-Menü (walkBagMenu) → „Spielzeug“ (walkToyPicker) oder „Battle Engine“ (beOpen).
@@ -18005,17 +18580,358 @@ function beExecuteTargetedAttack(actId, targetEl) {
   // Ziel-Modus bleibt aktiv für nächsten Angriff
 }
 
-/* Rucksack draußen: zwei Funktionen nebeneinander (Aufruf: 1× Tipp auf die Rucksack-Blase, 65-welt-extras.js) */
-function walkBagMenu() {   /* v3.282 (Andi): Rucksack im Pixelstil – Lederklappe, Nähte, zwei Fächer als große Knöpfe, keine Emojis */
+/* Rucksack draußen: zwei Funktionen nebeneinander (Aufruf: 1× Tipp auf die Rucksack-Blase, 65-welt-extras.js)
+   DEPRECATED: walkBagMenu ist jetzt in 65-welt-battle-controller.js (neuer Battle Controller mit N64-Design) */
+/* function walkBagMenu() {   // v3.282 (Andi): Rucksack im Pixelstil – Lederklappe, Nähte, zwei Fächer als große Knöpfe, keine Emojis
   const body = openModal('Rucksack', `<div class="bagwin"><div class="bagflap"><i></i><b>WAS NIMMST DU RAUS?</b><i></i></div>
     <div class="bagpockets"><button class="bagpk" id="bgtoy">${ic('ball', ['#fff', '#ff5a36'], 44)}<b>SPIELZEUG</b><small>Werfen &amp; spielen</small></button>
     <button class="bagpk be" id="bgbe">${ic('gamer', ['#9b6bff', '#5ce1e6'], 44)}<b>BATTLE ENGINE</b><small>Fernbedienung</small></button></div></div>`);
   { const sh = body.closest('.sheet'); if (sh) sh.classList.add('bagsheet'); }
   $('#bgtoy', body).onclick = () => walkToyPicker();
   $('#bgbe', body).onclick = () => beOpen();
+} */
+/* FAQ.push(['Was ist die Battle Engine?', 'Eine Fernbedienung im Rucksack – nur draußen, wenn dein Pixelmonster unterwegs ist. Tippe die Rucksack-Blase an und wähle „Battle Engine“: Dann schwebt ein Pad über der App. Oben an der Leiste verschieben, mit dem Regler durchsichtiger machen, mit „_“ einklappen. ⚡ SOFORT: jede Taste startet genau einen Angriff. 🔗 COMBO: Tippe bis zu 6 Zerstörungs-Angriffe der Reihe nach, dann ▶ FIGHT – sie laufen nacheinander, der Schaden bleibt bis zum Ende stehen. Passende Übergänge geben einen Bonus (z. B. Wasser → Blitz = Kurzschluss, Frost → Bombe = Splitterregen), am Ende gibt es eine Wertung bis „PIXEL-APOKALYPSE!“. 🎲 würfelt eine Combo, 💾 und dann 1–3 speichert sie, 1–3 lädt sie wieder. „Alles heil“ macht sofort alles wieder ganz. 🎯 ZIEL: Wähle einen Angriff, dann tippe direkt auf ein Element in der App – das Pixelmonster greift genau dieses an. Danach kannst du den nächsten Angriff wählen und wieder zielen (Ketten möglich).']); */
+/* ================= BATTLE PILOT (v3.290) – was die Tasten des Battle Controllers bewirken =================
+   Gegenstück zu 65-welt-battle-controller.js (Oberfläche + Eingabe). Hier steht die Spiel-Logik, jeweils ein kleiner Baustein:
+   - LAUFEN  bcDrive: linker Stick setzt das Lauf-Ziel (o.tx) auf der aktuellen Fläche; Tempo = Ausschlag (o.pilotMag, walkUpdate).
+             Am Rand (oder vor einem Hindernis) weiterschieben = zur nächsten Fläche in dieser Richtung springen; gibt es keine,
+             tritt es nach kurzem Zögern über die Kante und fällt.
+   - SPRINGEN bcHop(vx, vy): wählt die beste Fläche in dieser Richtung (Kegel ±58°) und nimmt den passenden Weg der Magischen Tür –
+             Sprung (walkJump), Sprungfeder (walkSpringGo) oder Enterhaken (walkRopeGo) nach oben, bei tiefem Sprung/Sturz der Fallschirm
+             (walkChute, mit o.pilot immer). Steuerkreuz = genau eine Richtung, Stick = ruckartig geschnippt. Eingaben in der Luft werden 0,7 s gemerkt.
+   - DRÜCKEN bcPush: löst den echten Knopf aus, auf dem es steht (el.click()) – man bedient die App also mit dem Pixelmonster.
+   - ZIELEN  Fadenkreuz (_bc.aim) mit dem rechten Stick; Ziel = kleinstes Zerstörungs-Ziel (czTargets) unter dem Kreuz, sonst knapp daneben (28 px).
+             LT/RT springen in Leserichtung von Ziel zu Ziel. Eigene Leinwand #bcaim (Zielkasten, Schild, Linie zum Pixelmonster).
+   - FEUERN  bcFire: jede Betätigung = EIN Befehl {id, el, aim} an eine LIVE-SITZUNG der Zerstörung (czStart opt.live, czNextAct, 65-welt-zerstoerung.js).
+             Der Schaden bleibt stehen, bis B gedrückt wird, der Bildschirm gescrollt/angetippt wird oder CZ_CFG.liveIdleMs ohne Befehl vergehen.
+   - FALLSCHIRM: Tiefer Fall = Fallschirm (o.pilot immer), mit linker Stick beim Fallen lenkbar.
+   - ARENA: Wenn Zerstörung im Arena-Reiter läuft, erwachen die Bosse zum Leben und greifen an. Pixelmonster nimmt keinen Schaden,
+             kontert und der geschockte Arena-Pixelmonster macht den finalen Schlag.
+   - ALLE PIXELMONSTER: Alle Attacken beeinflussen alle Pixelmonster – sie sind in einer Welt und erleben alles gemeinsam. */
+const BC_DIRS = { UP: [0, -1], DOWN: [0, 1], LEFT: [-1, 0], RIGHT: [1, 0] };
+const BC_PUSH = 'button, [role="button"], .btn, .chip, .tool, .bigbtn, .act, .xpbtn, .mt, .mhq-t, .shopit, .pill, [data-dp]';
+const BC_NAMES = [['#nav button', 'Reiter'], ['.qcard', 'Quest'], ['.shopit', 'Shop-Item'], ['.stcard', 'Karte'], ['.gamecard', 'Spiel'], ['.catsec', 'Kategorie'], ['.chip', 'Chip'], ['.pill', 'Pille'], ['.banner', 'Banner'], ['.tool', 'Werkzeug'], ['.bigbtn', 'Knopf'], ['.btn', 'Knopf'], ['.item', 'Eintrag'], ['.panel', 'Panel'], ['.device', 'Konsole']];
+function bcPet() { return typeof walkOut === 'function' && walkOut() ? _wk.o : null; }
+function bcCanAct(o) { return !!(o && !o.hidden && o.plat && ['stand', 'walk'].includes(o.st) && !(typeof _cz !== 'undefined' && _cz) && !(o.modal && !o.plat.mod)); }
+const bcGapX = (pl, q) => q.x1 > pl.x2 ? q.x1 - pl.x2 : q.x2 < pl.x1 ? pl.x1 - q.x2 : 0;
+
+/* ---------- Laufen (linker Stick) ---------- */
+function bcDrive(o, ts) {
+  const L = _bc.L, mag = Math.hypot(L.x, L.y), pl = o.plat;
+  if (!bcCanAct(o)) {
+    o.pilotMag = 0; if (mag < .55) _bc.flick = false;
+    if (typeof _cz !== 'undefined' && _cz && _cz.live && mag > .5 && ts > (_bc.busyAt || 0)) { _bc.busyAt = ts + 4500; bcSay('Im Kampf – B macht alles heil, dann läufst du wieder.'); }
+    return;
+  }
+  if (mag < BC.dead) { _bc.flick = false; _bc.edgeT = 0; o.pilotMag = 0; if (o.pilotGo) { o.pilotGo = false; o.tx = null; o.wv = 0; } return; }
+  if (mag > .85 && Math.abs(L.y) > .45 && !_bc.flick) { _bc.flick = true; return bcHop(L.x, L.y); }   // ruckartig geschnippt = Sprung in diese Richtung
+  if (mag < .55) _bc.flick = false;
+  const ax = L.x; o.pilotMag = clamp((Math.abs(ax) - BC.dead) / (1 - BC.dead), 0, 1);
+  if (Math.abs(ax) < .2) { if (o.pilotGo) { o.pilotGo = false; o.tx = null; o.wv = 0; } return; }
+  o.act = null; o.after = null; o.afterAct = null; o.idleUntil = ts + 300;
+  const dir = Math.sign(ax), lo = Math.min(o.m * .6, pl.w / 2), hi = Math.max(pl.w - o.m * .6, pl.w / 2), next = o.off0 + dir * 22;
+  if (next >= lo && next <= hi && walkPathOk(o, pl, o.off0, next)) { _bc.edgeT = 0; o.tx = next; o.pilotGo = true; return; }
+  o.tx = null; o.pilotGo = false; o.wv = 0;   // Kante oder Hindernis
+  if (Math.abs(ax) < .55) return;
+  if (ts > _bc.hopAt && bcHop(dir, 0, true)) return;   // es gibt eine Fläche in dieser Richtung → hinüber
+  if (!_bc.edgeT) _bc.edgeT = ts;
+  if (ts - _bc.edgeT > 450 && o.off0 + dir * 2 > hi - 1 | o.off0 + dir * 2 < lo + 1) bcStepOff(o, dir);   // sonst: nach kurzem Zögern über die Kante
 }
-FAQ.push(['Was ist die Battle Engine?', 'Eine Fernbedienung im Rucksack – nur draußen, wenn dein Pixelmonster unterwegs ist. Tippe die Rucksack-Blase an und wähle „Battle Engine“: Dann schwebt ein Pad über der App. Oben an der Leiste verschieben, mit dem Regler durchsichtiger machen, mit „_“ einklappen. ⚡ SOFORT: jede Taste startet genau einen Angriff. 🔗 COMBO: Tippe bis zu 6 Zerstörungs-Angriffe der Reihe nach, dann ▶ FIGHT – sie laufen nacheinander, der Schaden bleibt bis zum Ende stehen. Passende Übergänge geben einen Bonus (z. B. Wasser → Blitz = Kurzschluss, Frost → Bombe = Splitterregen), am Ende gibt es eine Wertung bis „PIXEL-APOKALYPSE!“. 🎲 würfelt eine Combo, 💾 und dann 1–3 speichert sie, 1–3 lädt sie wieder. „Alles heil“ macht sofort alles wieder ganz. 🎯 ZIEL: Wähle einen Angriff, dann tippe direkt auf ein Element in der App – das Pixelmonster greift genau dieses an. Danach kannst du den nächsten Angriff wählen und wieder zielen (Ketten möglich).']);
-/* ================= AUSSEN-ANIMATIONEN (v3.224) =================
+function bcStepOff(o, dir) {   // über die Kante laufen und fallen – gibt es unten keine Fläche, bleibt es stehen
+  const pl = o.plat, x = pl.x1 + o.off0 + dir * 8; _bc.edgeT = 0;
+  if (!o.plats.some(q => q !== pl && x >= q.x1 - 4 && x <= q.x2 + 4 && q.y > o.y + 1)) return;
+  walkSet(o, 'fall', { x, vy: 0, fallChk: 0 }); o.dir = dir; S.stats.bcFalls = (S.stats.bcFalls || 0) + 1;
+}
+
+/* ---------- Springen (Steuerkreuz / Stick geschnippt / Rand) ---------- */
+function bcPickSurface(o, vx, vy) {
+  const pl = o.plat, n = Math.hypot(vx, vy) || 1, ux = vx / n, uy = vy / n; let best = null, bs = 1e9;
+  o.plats.forEach(q => {
+    if (q === pl || q.key === pl.key || walkSpot(o, q, q.w / 2) == null) return;
+    const px = clamp(o.x, q.x1, q.x2), dx = px - o.x, dy = walkSY(q, px) - o.y, par = dx * ux + dy * uy;
+    if (par < 6) return; const perp = Math.abs(dx * uy - dy * ux); if (perp > par * 1.6 + 40) return;   // Kegel ±58° (+ etwas Spielraum)
+    const sc = par + perp * 1.6; if (sc < bs) { bs = sc; best = q; }
+  });
+  return best;
+}
+function bcHop(vx, vy, quiet) {
+  const o = bcPet(); if (!o) return bcNoPet();
+  const ts = performance.now(); if (!bcCanAct(o)) { _bc.hopQ = { vx, vy, t: ts }; return false; }   // in der Luft/im Kampf: kurz merken
+  const q = bcPickSurface(o, vx, vy); _bc.hopAt = ts + BC.hopCool;
+  if (!q) { if (!quiet) { sfx('no'); bcSay('Da ist nichts zum Draufspringen.'); walkAct(o, 'look', ts, 'q'); } return false; }
+  return bcJumpTo(o, q, ts, quiet);
+}
+function bcJumpTo(o, q, ts, quiet) {
+  const pl = o.plat, up = pl.y - q.y, gap = bcGapX(pl, q), R = walkReach(o).filter(c => c.q === q), hop = R.find(c => !c.rope && !c.spring), spr = R.find(c => c.spring), rope = R.find(c => c.rope);
+  o.tx = null; o.act = null; o.pilotGo = false; o.pilotMag = 0;
+  if (hop || (up <= 0 && gap <= WALK_CFG.springGap)) walkJump(o, q, ts);   // tiefer/gleich hoch: jeder Weg bis zur Federweite – tief = Fallschirm
+  else if (spr) walkSpringGo(o, q, ts);
+  else if (rope) walkRopeGo(o, q, ts);
+  else { if (!quiet) { sfx('no'); bcSay(up > 0 ? 'Zu hoch – such dir eine Fläche dazwischen.' : 'Zu weit weg.'); walkAct(o, 'look', ts, 'excl'); } return false; }
+  S.stats.bcHops = (S.stats.bcHops || 0) + 1; return true;
+}
+
+/* ---------- Drücken (X) ---------- */
+function bcPush() {
+  const o = bcPet(); if (!o) return bcNoPet(); const q = o.plat, el = q && q.el;
+  if (!bcCanAct(o) || !el || !el.isConnected) { sfx('no'); return bcSay('Erst landen – dann drücken.'); }
+  if (!el.matches(BC_PUSH)) { sfx('no'); walkAct(o, 'look', performance.now(), 'q'); return bcSay('Hier gibt es nichts zu drücken. Stell dich auf einen Knopf.'); }
+  walkBoing(el); walkPuff(o, o.x, o.y - 2, 5, ['#ffffff', '#ffe14f']); sfx('sel'); S.stats.bcPush = (S.stats.bcPush || 0) + 1;
+  const nm = bcName(el); try { el.click(); } catch (e) { logErr('bc:push', e); } bcSay('👆 ' + nm);
+}
+function bcName(el) {
+  const hit = BC_NAMES.find(([s]) => el.matches(s)); let t = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim(); if (t.length > 14) t = t.slice(0, 13) + '…';
+  const kind = hit ? hit[1] : el.tagName.toLowerCase(); return t ? kind + ': ' + t : kind;
+}
+
+/* ---------- Zielen (rechter Stick, LT/RT) ---------- */
+function bcTargets() { try { return czTargets({ free: false }); } catch (e) { logErr('bc:targets', e); return []; } }
+function bcAimFind() {
+  const A = _bc.aim, L = bcTargets(); let best = null, ba = 1e12;
+  L.forEach(el => { const r = taktRect(el); if (A.x >= r.left && A.x <= r.right && A.y >= r.top && A.y <= r.bottom && r.width * r.height < ba) { ba = r.width * r.height; best = el; } });   // das kleinste Ziel unter dem Kreuz
+  if (!best) { let bd = 28; L.forEach(el => { const r = taktRect(el), d = Math.hypot(Math.max(r.left - A.x, 0, A.x - r.right), Math.max(r.top - A.y, 0, A.y - r.bottom)); if (d < bd) { bd = d; best = el; } }); }   // knapp daneben zählt auch
+  A.el = best; A.name = best ? bcName(best) : '';
+}
+function bcAimMove(dt, ts) {
+  const A = _bc.aim, R = _bc.R, m = Math.hypot(R.x, R.y); let moved = false;
+  if (m > BC.dead) { const k = Math.pow((m - BC.dead) / (1 - BC.dead), 1.6) * BC.aimSpeed * dt / m; A.x = clamp(A.x + R.x * k, 6, innerWidth - 6); A.y = clamp(A.y + R.y * k, 4, innerHeight - 6); moved = true; }
+  if (moved || ts - A.t > 250) { A.t = ts; bcAimFind(); }
+}
+function bcAimStep(d) {   // LT/RT: nächstes bzw. voriges Ziel in Leserichtung (nur Blätter – Container bleiben dem Stick vorbehalten)
+  const A = _bc.aim, all = bcTargets(), L = all.filter(a => !all.some(b => b !== a && a.contains(b)));
+  if (!L.length) { sfx('no'); return bcSay('Keine Ziele auf dieser Seite.'); }
+  L.sort((a, b) => { const p = taktRect(a), q = taktRect(b), ra = Math.round(p.top / 18), rb = Math.round(q.top / 18); return ra - rb || p.left - q.left; });
+  const i = L.indexOf(A.el), t = L[i < 0 ? (d > 0 ? 0 : L.length - 1) : (i + d + L.length) % L.length], r = taktRect(t);
+  A.x = clamp(r.left + r.width / 2, 6, innerWidth - 6); A.y = clamp(r.top + r.height / 2, 4, innerHeight - 6); A.el = t; A.name = bcName(t); A.t = performance.now(); sfx('sel'); bcSay('🎯 ' + A.name);
+}
+function bcAimCanvas(on) {
+  let cv = document.getElementById('bcaim');
+  if (!on) { if (cv) cv.remove(); _bc.aim.cv = null; return; }
+  if (!cv) { cv = document.createElement('canvas'); cv.id = 'bcaim'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); }
+  _bc.aim.cv = cv; cv.width = innerWidth; cv.height = innerHeight;
+}
+function bcAimDraw(o, ts) {
+  const A = _bc.aim, cv = A.cv; if (!cv || !cv.isConnected) return;
+  if (cv.width !== innerWidth || cv.height !== innerHeight) { cv.width = innerWidth; cv.height = innerHeight; }
+  const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); if (bcCfg().mini || !o) return;
+  const hit = !!(A.el && A.el.isConnected), col = hit ? '#ff3d6d' : '#ffe14f';
+  if (hit) {   // Zielkasten mit laufender Strichlinie + Namensschild
+    const r = taktRect(A.el); c.save(); c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.lineDashOffset = -((ts / 60) % 10); c.strokeRect(r.left + 1, r.top + 1, Math.max(1, r.width - 2), Math.max(1, r.height - 2)); c.restore();
+    c.font = '15px VT323, monospace'; const tw = Math.ceil(c.measureText(A.name).width) + 10, ty = r.top > 30 ? r.top - 17 : r.bottom + 2; c.fillStyle = 'rgba(26,16,48,.88)'; c.fillRect(Math.round(r.left), Math.round(ty), tw, 16); c.fillStyle = '#fff'; c.fillText(A.name, Math.round(r.left) + 5, Math.round(ty) + 12);
+  }
+  if (!o.hidden) { c.save(); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2; c.setLineDash([2, 6]); c.beginPath(); c.moveTo(o.x, o.y - o.hh * .6); c.lineTo(A.x, A.y); c.stroke(); c.restore(); }   // Zielrohr-Linie
+  const s = Math.round(15 + Math.sin(ts / 140) * 1.5), x = Math.round(A.x), y = Math.round(A.y), b = 7;   // Fadenkreuz im Pixelstil: Eckklammern + Mittelkreuz
+  c.fillStyle = 'rgba(0,0,0,.55)'; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { c.fillRect(x + sx * s - (sx > 0 ? b - 3 : -1) - 1, y + sy * s - 2, b + 2, 6); c.fillRect(x + sx * s - 2, y + sy * s - (sy > 0 ? b - 3 : -1) - 1, 6, b + 2); });
+  c.fillStyle = col; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { c.fillRect(x + sx * s - (sx > 0 ? b - 1 : 0), y + sy * s - 1, b, 2); c.fillRect(x + sx * s - 1, y + sy * s - (sy > 0 ? b - 1 : 0), 2, b); });
+  c.fillRect(x - 1, y - 6, 2, 4); c.fillRect(x - 1, y + 3, 2, 4); c.fillRect(x - 6, y - 1, 4, 2); c.fillRect(x + 3, y - 1, 4, 2);
+}
+
+/* ---------- Feuern (A) und Heilen (B) ---------- */
+function bcFire() {
+  const o = bcPet(); if (!o) return bcNoPet(); const id = bcWeapon(); if (!id) return;
+  bcAimFind(); const cmd = { id, el: _bc.aim.el, aim: { x: _bc.aim.x, y: _bc.aim.y }, t: performance.now() }; S.stats.bcShots = (S.stats.bcShots || 0) + 1;
+  let C = typeof _cz !== 'undefined' ? _cz : null;
+  if (C && !C.live) { czAbort(); C = null; }   // eine fremde Zerstörung (Mini-Chaos …) weicht dem Spieler
+  if (C && C.live && !C.restore) { if (C.queue.length >= BC.queueMax) { sfx('no'); return bcSay('Langsam – dein Pixelmonster ist noch dran.'); } C.queue.push(cmd); return; }
+  _bc.fireQ = cmd; if (!(C && C.restore) && bcCanAct(o)) bcQueues(o, performance.now()); else bcSay('Gleich … erst heil und landen.');   // sonst startet bcQueues nach der Landung
+}
+function bcSessionStart(o, ts, cmd) {
+  if (!czStart(o, ts, { mini: true, live: true, onAct: bcOnAct, onFail: bcOnFail, onDone: bcOnDone })) return bcSay('Das geht gerade nicht – gleich nochmal.');
+  _cz.queue.push(cmd); save();
+}
+function bcOnAct(id) { const n = CZ_NAMES[id]; bcSay((n ? n[0] + ' ' : '') + bcShort(id) + '!'); }
+function bcOnFail(id) { sfx('no'); bcSay('Kein Ziel für ' + bcShort(id) + ' – Fadenkreuz woandershin.'); }
+function bcOnDone() { bcSay('✔ Alles wieder heil – du kannst weiterlaufen.', 4200); }
+function bcHeal() {
+  _bc.fireQ = null; const C = typeof _cz !== 'undefined' ? _cz : null;
+  if (C) { if (C.live) C.queue.length = 0; czRestore('user'); sfx('ok'); bcSay('↺ Alles wieder heil.'); } else bcSay('Alles ganz – nichts zu heilen.');
+}
+function bcQueues(o, ts) {   // gemerkte Eingaben abarbeiten, sobald das Pixelmonster wieder steht
+  const H = _bc.hopQ; if (H) { if (ts - H.t > 700) _bc.hopQ = null; else if (bcCanAct(o)) { _bc.hopQ = null; bcHop(H.vx, H.vy); } }
+  const F = _bc.fireQ; if (F) { if (ts - F.t > 3000) { _bc.fireQ = null; bcSay('Zu spät – nochmal A drücken.'); } else if (typeof _cz !== 'undefined' && _cz && _cz.live && !_cz.restore) { _bc.fireQ = null; _cz.queue.push(F); } else if (bcCanAct(o)) { _bc.fireQ = null; bcSessionStart(o, ts, F); } }
+}
+
+/* ---------- Fallschirm-Handling (wird aus walkUpdate aufgerufen, wenn o.pilot und Fall) ---------- */
+function bcPilotChute(o, ts) {
+  if (!o.ch) {   // Fallschirm öffnen
+    o.ch = { t0: ts, vx: 0, vy: 0, steer: 0 };
+    walkSnd('swoosh', true); walkPuff(o, o.x, o.y, 8, ['#fff', '#ffcf3f']);
+    S.stats.bcChutes = (S.stats.bcChutes || 0) + 1;
+  }
+  // Lenken mit linkem Stick beim Fallen
+  const L = _bc.L; if (Math.abs(L.x) > BC.dead) { o.ch.steer = clamp(L.x * 120, -120, 120); }
+  o.ch.vx = o.ch.steer; o.ch.vy = Math.min(180, o.ch.vy + 20);   // sanftes Sinken, horizontal lenkbar
+  o.x += o.ch.vx * (ts - (o.ch._last || ts)) / 1000; o.y += o.ch.vy * (ts - (o.ch._last || ts)) / 1000;
+  o.ch._last = ts;
+  // Landung prüfen
+  const ground = o.plats.find(q => o.x >= q.x1 && o.x <= q.x2 && o.y + o.hh >= q.y - 10 && o.y < q.y);
+  if (ground) { walkSet(o, 'stand', { plat: ground }); o.ch = null; walkPuff(o, o.x, o.y, 6, ['#fff', '#c9b8e8']); sfx('pet'); walkAct(o, 'wave', ts); }
+}
+
+/* ---------- Tor ---------- */
+function bcNoPet() { sfx('no'); bcSay('Tor ist zu – START öffnet es.'); }
+function bcStart() {
+  if (bcPet()) return walkBagMenu();   // draußen: Rucksack (Spielzeug)
+  if (S.walk) return bcSay('Das Tor geht gerade auf …');
+  if (typeof walkStart === 'function') { walkStart(); if (S.walk) bcSay('🌀 Das Tor geht auf – gleich geht’s los!', 4200); else bcSay('Das Tor geht gerade nicht (Zimmer-Ansicht nötig).'); }
+}
+
+/* ================= ARENA-INTEGRATION: Zerstörung erweckt Bosse zum Leben =================
+   Wenn im Arena-Reiter eine Zerstörung läuft (oder Battle Controller feuert), werden die dargestellten Bosse lebendig.
+   Sie greifen das Pixelmonster an. Das Pixelmonster nimmt KEINEN Schaden und kontert.
+   Nach 3-6 Attacken stirbt der Boss. Der Pixelmonster auf der Arena (der zuschaut) wird lebendig,
+   schaut erschrocken, fasst Mut und führt den finalen Schlag aus.
+   ALLE Pixelmonster in der Welt erleben alle Attacken – sie sind EINE Welt. */
+
+// Wird aus czStart / bcFire aufgerufen, wenn wir im Arena-Reiter sind
+function bcArenaCheckStart(C, ts) {
+  if (S.ui.tab !== 'arena') return false;
+  if (!_bc.arena) _bc.arena = { active: false, boss: null, attacks: 0, maxAttacks: 3 + Math.floor(Math.random() * 4), arenaPet: null, phase: 'idle' };
+  const A = _bc.arena;
+  if (A.active) return true;
+  // Finde den Boss, der gerade in der Arena angezeigt wird
+  const ring = document.querySelector('.ringwrap'); if (!ring) return false;
+  const foeId = ring.dataset.foe; if (!foeId) return false;
+  const foe = S.foes.find(f => f.id === foeId); if (!foe) return false;
+  A.active = true; A.boss = foe; A.attacks = 0; A.maxAttacks = 3 + Math.floor(Math.random() * 4);
+  A.arenaPet = { ...S.pet, x: innerWidth / 2, y: innerHeight * .65, stage: S.pet.stage, look: S.pet.look, shiny: S.pet.shiny, name: S.pet.name };
+  A.phase = 'bossEntry';
+  // Boss-Erwachen-Animation starten
+  bcArenaBossEntry(A, foe, ts);
+  return true;
+}
+
+function bcArenaBossEntry(A, foe, ts) {
+  // Boss "erwacht" - Animation
+  walkSnd('boss', true);
+  bcSay('⚔️ ' + foe.name + ' erwacht!', 3000);
+  // Arena-Pixelmonster reagiert erschrocken
+  setTimeout(() => {
+    A.phase = 'petShocked';
+    bcSay('😱 ' + (S.pet.name || 'Dein Pixelmonster') + ' schaut entsetzt zu!', 3000);
+  }, 800);
+}
+
+function bcArenaProcessAttack(C, ts) {
+  if (!_bc.arena || !_bc.arena.active) return;
+  const A = _bc.arena;
+  if (A.phase !== 'fight') return;
+
+  A.attacks++;
+  const isFinal = A.attacks >= A.maxAttacks;
+
+  if (isFinal) {
+    // FINALER SCHLAG: Der geschockte Arena-Pixelmonster fasst Mut
+    A.phase = 'finalStrike';
+    bcSay('✨ ' + (S.pet.name || 'Dein Pixelmonster') + ' fasst allen Mut zusammen!', 2000);
+
+    // Spektakuläre finale Attacke
+    setTimeout(() => {
+      bcArenaFinalStrike(A, ts);
+    }, 1200);
+  } else {
+    // Normaler Konter
+    const attackNames = ['Messerschnitt', 'Energiewelle', 'Blitz', 'Feuerball', 'Wasserstrahl', 'Rankenpeitsche'];
+    const atk = attackNames[A.attacks % attackNames.length];
+    bcSay('⚔️ Konter: ' + atk + '! (' + A.attacks + '/' + A.maxAttacks + ')', 1500);
+    // Visuelles Feedback für alle Pixelmonster in der Welt
+    bcWorldPulse('attack', A.attacks, A.maxAttacks);
+  }
+}
+
+function bcArenaFinalStrike(A, ts) {
+  const finisherNames = ['Meteoritenschlag', 'Supernova', 'Dimensionsriss', 'Urknall', 'Pixel-Apokalypse'];
+  const finisher = finisherNames[Math.floor(Math.random() * finisherNames.length)];
+
+  bcSay('💥 FINALE ATTACKE: ' + finisher + '!', 3000);
+  walkSnd('kaboom', true);
+
+  // Boss stirbt dramatisch
+  setTimeout(() => {
+    bcArenaBossDeath(A, ts);
+  }, 800);
+}
+
+function bcArenaBossDeath(A, ts) {
+  bcSay('☠️ ' + A.boss.name + ' wurde besiegt!', 3000);
+  walkSnd('ok', true);
+
+  // Arena-Pixelmonster jubelt
+  A.phase = 'victory';
+  bcSay('🎉 ' + (S.pet.name || 'Dein Pixelmonster') + ' hat es geschafft!', 3000);
+
+  // Belohnung (später ausbauen)
+  setTimeout(() => {
+    bcArenaEnd(A);
+  }, 2500);
+}
+
+function bcArenaEnd(A) {
+  A.active = false; A.boss = null; A.phase = 'idle';
+  // Boss in der Arena als besiegt markieren
+  if (A.boss && typeof defeatFoe === 'function') {
+    // Nicht den echten Spielstand ändern - nur visuell
+  }
+  bcSay('✨ Die Arena wird still. Alle Pixelmonster atmen auf.', 3000);
+  bcWorldPulse('victory', 0, 0);
+}
+
+// Weltweiter Puls: alle Pixelmonster spüren die Attacke
+function bcWorldPulse(type, current, max) {
+  // In der Welt: alle sichtbaren Pixelmonster reagieren
+  document.querySelectorAll('.device, #walkcv, .pixelmonster').forEach(el => {
+    if (type === 'attack') {
+      el.style.animation = 'worldPulse .3s ease-out';
+      setTimeout(() => el.style.animation = '', 300);
+    } else if (type === 'victory') {
+      el.style.animation = 'worldVictory .6s ease-out';
+      setTimeout(() => el.style.animation = '', 600);
+    }
+  });
+}
+
+// Wird aus der Zerstörungs-Logik (czTick/czWorld) aufgerufen
+function bcArenaOnDestructionAct(id, C, ts) {
+  if (S.ui.tab !== 'arena') return;
+  if (!_bc.arena || !_bc.arena.active) bcArenaCheckStart(C, ts);
+  if (_bc.arena && _bc.arena.active && _bc.arena.phase === 'petShocked') {
+    _bc.arena.phase = 'fight';
+  }
+  if (_bc.arena && _bc.arena.active && _bc.arena.phase === 'fight') {
+    bcArenaProcessAttack(C, ts);
+  }
+}
+
+// CSS für Welt-Puls (einmalig injizieren)
+if (typeof document !== 'undefined' && !document.getElementById('bc-world-pulse-css')) {
+  const st = document.createElement('style');
+  st.id = 'bc-world-pulse-css';
+  st.textContent = `
+@keyframes worldPulse {
+  0% { filter: brightness(1) hue-rotate(0deg); }
+  50% { filter: brightness(1.3) hue-rotate(30deg); transform: scale(1.02); }
+  100% { filter: brightness(1) hue-rotate(0deg); }
+}
+@keyframes worldVictory {
+  0% { filter: brightness(1); }
+  25% { filter: brightness(1.4) saturate(2) hue-rotate(60deg); transform: scale(1.05); }
+  50% { filter: brightness(1.2) saturate(1.5) hue-rotate(-30deg); }
+  100% { filter: brightness(1); }
+}
+`;
+  document.head.appendChild(st);
+}
+
+// Hook in die Zerstörung: wenn eine Aktion ausgeführt wird, Arena prüfen
+const _origCzNextAct = typeof czNextAct === 'function' ? czNextAct : null;
+if (_origCzNextAct) {
+  czNextAct = function(C, ts) {
+    _origCzNextAct.call(this, C, ts);
+    if (C.cur && C.cur.id) {
+      bcArenaOnDestructionAct(C.cur.id, C, ts);
+    }
+  };
+}/* ================= AUSSEN-ANIMATIONEN (v3.224) =================
    Das Pixelmonster ist DRAUSSEN (Magisches Tor, 65-welt-ausflug.js) und macht dort besondere Dinge – Wunsch von Andi (29.11.2026):
      putzen      – seilt sich am Gerät ab und schrubbt Ei/Konsole mit einem echten Schwamm, danach glänzt das Gehäuse
      bazooka     – irgendein Boss (alle aus FOES + eigene) taucht irgendwo auf → Bazooka, Rakete, KAWUMM

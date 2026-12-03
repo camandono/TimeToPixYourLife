@@ -158,3 +158,302 @@ body.mopen #bepad{display:none}
   #bepad .be-stick-cap{transition:none}
   #bepad .be-face-btn:active:not(.disabled),#bepad .be-dpad-btn:active,#bepad .be-shoulder:active,#bepad .be-trigger:active,#bepad .be-menu-btn:active{transform:none}
 }
+
+/* ========================================================================
+ * v3.290 Battle Controller – N64/Retro Controller Design
+ * Overlay-Fenster (draggable, opacity slider, minimize, close, position persistence)
+ * Dual-Stick N64-Silhouette (3-Haken-Design) mit allen Buttons
+ * Klassen: .bcshell, .bcbody, .bcshine, .bcwell, .bcstick, .bcbase, .bccap,
+ *          .bcdp, .bcd, .bcf, .bcs, .bcm, .bclcd, .bcw, .bcc, .bct, .bcline,
+ *          .bcleg, .bcl, .bcovl, .bchdr, .bcbtn, .bcwrap, .bctip
+ * ======================================================================== */
+
+/* --- Overlay Window --- */
+#bcpad{
+  position:fixed;z-index:65;
+  font-family:var(--rf);
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:left .2s ease,top .2s ease,opacity .2s ease;
+}
+#bcpad.minimized .bcbody{display:none}
+#bcpad.minimized .bchdr{min-height:32px}
+#bcpad.minimized .bcshine{display:none}
+
+.bcovl{position:absolute;inset:0;background:#0a0614;opacity:.85;border-radius:14px;pointer-events:none}
+.bchdr{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 10px;
+  background:linear-gradient(180deg,#2a1640,#1a0f30);
+  border:2px solid #3d2a5a;
+  border-bottom:3px solid #ffcf3f;
+  border-radius:12px 12px 0 0;
+  cursor:grab;
+  -webkit-app-region:drag;
+}
+.bchdr:active{cursor:grabbing}
+.bchdr .bctitle{
+  font-family:var(--pf);font-size:8px;letter-spacing:.5px;
+  color:#ffcf3f;flex:1;white-space:nowrap;
+  text-shadow:0 1px 0 #000;
+}
+.bchdr .bcbtn{
+  display:grid;place-items:center;
+  width:24px;height:24px;padding:0;
+  border:2px solid #ffcf3f;background:#1a0f30;
+  color:#ffcf3f;border-radius:5px;
+  font-weight:700;line-height:1;
+  font-family:var(--rf);font-size:10px;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bchdr .bcbtn:hover,.bchdr .bcbtn:focus-visible,.bchdr .bcbtn:active{
+  background:#2a1640;border-color:#fff;color:#fff
+}
+.bchdr .bcbtn.bcmin{color:#5ce1e6;border-color:#5ce1e6}
+.bchdr .bcbtn.bcmin:hover,.bchdr .bcbtn.bcmin:active{background:#0e2a3a;border-color:#5ce1e6;color:#5ce1e6}
+.bchdr .bcbtn.bcclose{color:#ff5a6a;border-color:#ff5a6a}
+.bchdr .bcbtn.bcclose:hover,.bchdr .bcbtn.bcclose:active{background:#3a0e1a;border-color:#ff5a6a;color:#ff5a6a}
+
+.bcopacity{
+  display:flex;align-items:center;gap:6px;padding:0 8px;
+  font-family:var(--pf);font-size:7px;color:#a8a0c8;
+  -webkit-app-region:no-drag;
+}
+.bcopacity input{
+  flex:1;max-width:80px;height:4px;
+  -webkit-appearance:none;appearance:none;
+  background:#2a1640;border:1px solid #3d2a5a;border-radius:2px;
+  accent-color:#ffcf3f;
+}
+.bcopacity input::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:12px;height:12px;border-radius:50%;
+  background:#ffcf3f;border:1px solid #c9a030;
+  box-shadow:0 0 4px rgba(255,207,63,.6);
+  cursor:pointer;
+}
+@media (prefers-reduced-motion:reduce){
+  #bcpad{transition:none}
+}
+
+/* --- Controller Body (N64 Silhouette) --- */
+.bcbody{
+  position:relative;
+  width:340px;height:200px;
+  background:transparent;
+  margin:0 auto;
+}
+.bcshine{
+  position:absolute;inset:0;border-radius:24px;
+  background:linear-gradient(110deg,
+    transparent 0%,
+    rgba(255,255,255,.08) 25%,
+    rgba(255,255,255,.15) 45%,
+    rgba(255,255,255,.08) 65%,
+    transparent 100%);
+  pointer-events:none;
+  opacity:.6;
+}
+.bcwell{
+  position:absolute;left:50%;top:28px;
+  width:140px;height:84px;margin-left:-70px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#1a0f30,#140a28);
+  border:2px solid #3d2a5a;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.05),0 4px 12px rgba(0,0,0,.4);
+  display:flex;align-items:center;justify-content:center;
+}
+.bclcd{
+  font-family:var(--pf);font-size:7px;color:#5ce1e6;
+  text-shadow:0 0 8px rgba(92,225,230,.5);
+  letter-spacing:.3px;
+}
+
+/* --- Analog Sticks --- */
+.bcstick{
+  position:absolute;
+  width:80px;height:80px;
+  touch-action:none;
+  display:grid;place-items:center;
+}
+.bcstick-left{left:70px;top:100px}
+.bcstick-right{left:270px;top:140px}
+
+.bcbase{
+  position:absolute;inset:0;border-radius:50%;
+  background:#1a0f30;
+  border:3px solid #3d2a5a;
+  box-shadow:
+    inset 0 3px 6px rgba(0,0,0,.5),
+    inset 0 -2px 4px rgba(255,255,255,.03),
+    0 4px 8px rgba(0,0,0,.4);
+}
+.bccap{
+  position:absolute;width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(180deg,#ffcf3f,#e8b830);
+  border:2px solid #c9a030;
+  box-shadow:
+    0 3px 6px rgba(0,0,0,.5),
+    inset 0 -3px 6px rgba(0,0,0,.3),
+    inset 0 2px 4px rgba(255,255,255,.2);
+  transition:transform .03s linear;
+  pointer-events:none;
+  display:grid;place-items:center;
+}
+.bccap::before{
+  content:'';width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff8e0,#ffcf3f 60%,#c9a030);
+  box-shadow:inset 0 -2px 4px rgba(0,0,0,.2);
+}
+.bcstick-label{
+  position:absolute;font-family:var(--pf);font-size:7px;color:#6b5f8a;
+  pointer-events:none;text-shadow:0 1px 0 #000;
+}
+.bcstick-left .bcstick-label{bottom:-12px;left:50%;transform:translateX(-50%)}
+.bcstick-right .bcstick-label{bottom:-12px;right:0}
+
+/* --- D-Pad (kreuzförmig, unten links am mittleren Haken) --- */
+.bcdp{
+  position:absolute;left:44px;top:142px;
+  display:grid;grid-template-columns:repeat(3,24px);grid-template-rows:repeat(3,24px);gap:2px;
+}
+.bcd{
+  display:grid;place-items:center;
+  background:#1a0f30;
+  border:2px solid #3d2a5a;
+  border-radius:5px;
+  font-family:var(--pf);font-size:8px;color:#8a7aa8;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bcd:active,.bcd.active{
+  background:#2a1640;border-color:#ffcf3f;color:#ffcf3f;transform:translateY(1px);
+}
+.bcd-up{grid-column:2;grid-row:1}
+.bcd-left{grid-column:1;grid-row:2}
+.bcd-center{grid-column:2;grid-row:2;background:#140a28;border-color:#2a1640;border-radius:5px}
+.bcd-right{grid-column:3;grid-row:2}
+.bcd-down{grid-column:2;grid-row:3}
+
+/* --- Face Buttons (4 Buttons: A B C ↓) --- */
+.bcf{
+  position:absolute;right:40px;top:80px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.bcf button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:#1a0f30;border:2px solid #3d2a5a;border-bottom:4px solid #ff5a6a;
+  border-radius:8px;padding:6px 8px;min-height:48px;
+  font-family:var(--rf);font-size:10px;color:#fff;line-height:1;
+  transition:background .1s,border-color .1s,transform .05s;
+}
+.bcf button.sel{
+  border-bottom-color:#ffcf3f;
+  box-shadow:0 0 12px rgba(255,207,63,.5);
+  background:#2a1640;
+}
+.bcf button small{font-size:7px;color:#c9a030}
+.bcf button:active:not(.disabled){transform:translateY(2px);border-bottom-width:2px}
+.bcf button.disabled{opacity:.3;cursor:not-allowed}
+
+/* --- Shoulder Buttons (L, R oben) --- */
+.bcs{
+  position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  display:flex;justify-content:center;gap:80px;
+}
+.bcs button{
+  display:grid;place-items:center;
+  width:56px;height:28px;
+  background:#1a0f30;border:2px solid #3d2a5a;
+  border-radius:6px;
+  font-family:var(--pf);font-size:7px;color:#a8a0c8;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bcs button:active{background:#2a1640;border-color:#ffcf3f;color:#ffcf3f;transform:translateY(1px)}
+
+/* --- Trigger Buttons (ZL, ZR unten an den Griffen) --- */
+.bcm{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  display:flex;justify-content:center;gap:80px;
+}
+.bcm button{
+  display:grid;place-items:center;
+  width:56px;height:28px;
+  background:#1a0f30;border:2px solid #3d2a5a;
+  border-bottom-width:4px;border-bottom-color:#5ce1e6;
+  border-radius:6px;
+  font-family:var(--pf);font-size:7px;color:#5ce1e6;
+  transition:background .1s,border-color .1s,color .1s;
+}
+.bcm button:active{background:#2a1640;border-color:#5ce1e6;color:#5ce1e6;transform:translateY(1px)}
+
+/* --- Controller Legs/Prongs (die 3 Haken der N64-Form) --- */
+.bcline{
+  position:absolute;bottom:0;left:50%;
+  width:2px;height:40px;
+  background:linear-gradient(180deg,transparent,#3d2a5a);
+  pointer-events:none;
+}
+.bcleg{
+  position:absolute;bottom:0;width:60px;height:40px;
+  background:linear-gradient(180deg,#1a0f30,#140a28);
+  border:2px solid #3d2a5a;
+  border-top:none;border-radius:0 0 12px 12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+  pointer-events:none;
+}
+.bcleg-left{left:20px}
+.bcleg-center{left:140px}
+.bcleg-right{right:20px}
+
+/* --- Controller Outline (SVG-basierte Silhouette) --- */
+.bcsvg{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;
+  overflow:visible;
+}
+
+/* --- Tooltip / Button Hints --- */
+.bctip{
+  position:fixed;z-index:100;
+  max-width:220px;padding:8px 10px;
+  background:rgba(26,16,48,.95);color:#fff;
+  border:2px solid #ffcf3f;border-radius:8px;
+  font-family:var(--pf);font-size:7px;line-height:1.4;
+  box-shadow:0 4px 16px rgba(0,0,0,.5),0 0 0 1px rgba(255,207,63,.3);
+  pointer-events:none;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .15s,transform .15s;
+}
+.bctip.show{opacity:1;transform:translateY(0)}
+.bctip b{color:#ffcf3f;display:block;margin-bottom:4px;font-family:var(--pf)}
+.bctip small{color:#a8a0c8}
+
+/* --- Button Legend (unten im Overlay) --- */
+.bclegend{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+  padding:8px;font-family:var(--pf);font-size:7px;color:#8a7aa8;
+}
+.bclegend kbd{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 6px;background:#1a0f30;border:1px solid #3d2a5a;border-radius:4px;
+  color:#d8d0f0;font-family:var(--rf);font-size:7px;
+}
+.bclegend kbd b{color:#ffcf3f}
+
+/* --- Parachute Indicator --- */
+.bcchute{
+  position:fixed;z-index:64;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-family:var(--pf);font-size:7px;color:#5ce1e6;
+  text-shadow:0 0 8px rgba(92,225,230,.7);
+}
+.bcchute canvas{filter:drop-shadow(0 0 6px rgba(92,225,230,.5))}
+
+/* --- Arena Boss Awakening Overlay --- */
+.bcawake{
+  position:fixed;inset:0;z-index:70;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,6,20,.85);
+}
+.bcawake canvas{filter:drop-shadow(0 0 24px rgba(255,90,106,.8))}
