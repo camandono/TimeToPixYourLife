@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { fbm, rng, valueNoise } from '../core/math';
 
-// Every texture in the demo is generated at runtime on a canvas — no image assets.
+// Alle Texturen entstehen zur Laufzeit auf einem Canvas (Pixel-Schrift „Press Start 2P“ kommt aus der App).
 
 function canvas(w: number, h: number) {
   const c = document.createElement('canvas');
@@ -91,11 +91,18 @@ export function asphalt(): PBRSet {
           hgt -= 0.3;
         }
         const i = (y * S + x) * 4;
-        const g = Math.max(0, Math.min(1, v));
-        img.data[i] = g * 255 * 0.98;
-        img.data[i + 1] = g * 255;
-        img.data[i + 2] = g * 255 * 1.04;
+        // Sternen-Asphalt: tiefes Violett mit funkelnden Splittern (Türkis, Rosa, Gold)
+        const g = Math.max(0, Math.min(1, v * 1.35));
+        img.data[i] = g * 255 * 0.62;
+        img.data[i + 1] = g * 255 * 0.4;
+        img.data[i + 2] = g * 255 * 1.05;
         img.data[i + 3] = 255;
+        if (speck > 0.996) {
+          const pal = [[120, 255, 240], [255, 140, 220], [255, 230, 120]][Math.floor(rand() * 3)];
+          img.data[i] = pal[0];
+          img.data[i + 1] = pal[1];
+          img.data[i + 2] = pal[2];
+        }
         height[y * S + x] = hgt;
         const r = 0.78 + (speck > 0.93 ? -0.25 : 0) + n2 * 0.1;
         rimg.data[i] = rimg.data[i + 1] = rimg.data[i + 2] = Math.min(255, r * 255);
@@ -177,11 +184,14 @@ export function carbon(): THREE.Texture {
 /** Red/white kerb stripes; v runs along the track. */
 export function kerb(): THREE.Texture {
   return cached('kerb', () => {
+    // Regenbogen-Randstein: sechs Farbfelder entlang der Strecke
     const { c, ctx } = canvas(64, 256);
-    ctx.fillStyle = '#f3f3f0';
-    ctx.fillRect(0, 0, 64, 256);
-    ctx.fillStyle = '#d3161e';
-    ctx.fillRect(0, 0, 64, 128);
+    ['#ff4d6d', '#ff9f3f', '#ffe14f', '#58d26b', '#5ce1e6', '#9b6bff'].forEach((col, k) => {
+      ctx.fillStyle = col;
+      ctx.fillRect(0, (k * 256) / 6, 64, 256 / 6 + 1);
+    });
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.fillRect(0, 0, 10, 256);
     // grime
     const img = ctx.getImageData(0, 0, 64, 256);
     const rand = rng(5);
@@ -319,7 +329,7 @@ export function banner(text: string, bg: string, fg: string, accent?: string, w 
       ctx.fill();
     }
     ctx.fillStyle = fg;
-    ctx.font = `italic 900 ${Math.round(h * 0.62)}px "Titillium Web", Arial, sans-serif`;
+    ctx.font = `${Math.round(h * 0.42)}px "Press Start 2P", monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, w / 2, h / 2 + h * 0.04);
@@ -481,13 +491,13 @@ export function studioFloor(): THREE.Texture {
   });
 }
 
-/** Painted track text such as "SAKURA" on the run-off, or grid numbers. */
+/** Aufgemalte Schrift auf der Strecke (z. B. „PIXELMON“). */
 export function paintedText(text: string, w = 512, h = 128): THREE.Texture {
   return cached(`paint:${text}:${w}x${h}`, () => {
     const { c, ctx } = canvas(w, h);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(245,245,245,0.9)';
-    ctx.font = `italic 900 ${Math.round(h * 0.8)}px "Titillium Web", Arial, sans-serif`;
+    ctx.fillStyle = 'rgba(255,240,255,0.92)';
+    ctx.font = `${Math.round(h * 0.5)}px "Press Start 2P", monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, w / 2, h / 2);

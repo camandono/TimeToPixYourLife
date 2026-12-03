@@ -47,7 +47,7 @@ const RetroShader = {
       col = toSRGB(aces(col));
       float l = dot(col, vec3(0.299, 0.587, 0.114));
       col = clamp(mix(vec3(l), col, uSat), 0.0, 1.0);
-      col = floor(col * uLevels + 0.5 + bayer(px) * 0.9) / uLevels;
+      col = floor(col * uLevels + 0.5 + bayer(px) * 0.6) / uLevels;
       float v = smoothstep(0.98, 0.45, length(d * vec2(1.0, 1.3)));
       col *= mix(0.72, 1.0, v);
       col = mix(col, vec3(1.0), uFlash);
@@ -94,7 +94,7 @@ export class PxyRenderer {
     this.renderer.setSize(w, h, false);
     this.rt.setSize(w, h);
     this.mat.uniforms.uRes.value.set(w, h);
-    this.mat.uniforms.uLevels.value = m === 'pixel' ? 7 : 10;
+    this.mat.uniforms.uLevels.value = m === 'pixel' ? 10 : 16;
   }
 
   setSpeedFx(speed01: number) {

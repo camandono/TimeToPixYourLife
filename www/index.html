@@ -22224,7 +22224,7 @@ function pxyKey(k, down, src = 'touch') {
   if (!PXY_KEYS[k]) return;
   if (down === _pxy.down.has(k)) return;
   if (down) _pxy.down.add(k); else _pxy.down.delete(k);
-  if (typeof document !== 'undefined') document.querySelectorAll(`#pxy [data-k="${k}"], #pxy [data-kv="${k}"]`).forEach(b => b.classList.toggle('dn', down));   // v3.299: Schultern = Optik (data-kv) + Tastfläche
+  if (typeof document !== 'undefined' && document.querySelectorAll) document.querySelectorAll(`#pxy [data-k="${k}"], #pxy [data-kv="${k}"]`).forEach(b => b.classList.toggle('dn', down));   // v3.299: Schultern = Optik (data-kv) + Tastfläche
   if (src !== 'pad') pxyClick(k, down);
   if (['up', 'down', 'left', 'right'].includes(k)) pxyDpadTilt();
   for (const f of _pxy.subs.slice()) { try { f(k, down, src); } catch (e) { logErr('pxy:sub', e); } }

@@ -331,5 +331,7 @@ const def: PxyGameDef = {
     game = null;
   },
 };
+/** Nur zur Fehlersuche (Screenshots in der Entwicklung): Zugriff auf Welt und Spiel. */
+(def as PxyGameDef & { debug?: () => unknown }).debug = () => ({ world, game, THREE });
 if (typeof window.pxyRegisterGame === 'function') window.pxyRegisterGame('pixel-racing', def);
 export { THREE };

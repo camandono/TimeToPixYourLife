@@ -1,12 +1,12 @@
-// Sakura Kart Circuit — a fictional ~860 m kart track in the foothills of Mt. Fuji.
+// Pixelwald-Ring — rund 860 m Strecke im Pixelmon-Universum (Sternensee im Innenfeld, Riesenpilze, schwebende Inseln).
 // Control points run in race direction (clockwise seen from above, with +z pointing "down"
 // on the map). Each entry: [x, z, width, runoffLeft, runoffRight] — base run-off
 // widths; extra run-off is added automatically on the outside of corners.
 
 export type ControlPoint = [number, number, number, number, number];
 
-export const SAKURA_CIRCUIT: { name: string; points: ControlPoint[]; startIndex: number } = {
-  name: 'Sakura Kart Circuit',
+export const PIXELWALD_RING: { name: string; points: ControlPoint[]; startIndex: number } = {
+  name: 'Pixelwald-Ring',
   startIndex: 0,
   points: [
     // Main straight, heading west — start/finish at the first point
@@ -22,7 +22,7 @@ export const SAKURA_CIRCUIT: { name: string; points: ControlPoint[]; startIndex:
     [-111, -12, 9, 5, 5],
     [-106, -35, 9, 5, 5],
     [-107, -55, 9, 5, 5],
-    // T4 "Sakura" — long sweeping right onto the back straight
+    // T4 "Pilzbogen" — long sweeping right onto the back straight
     [-99, -75, 9.5, 5, 5],
     [-81, -88, 9.5, 5, 5],
     [-58, -92.5, 10, 5, 5],
@@ -30,7 +30,7 @@ export const SAKURA_CIRCUIT: { name: string; points: ControlPoint[]; startIndex:
     [-10, -93, 10, 5, 5],
     [40, -90, 10, 5, 5],
     [84, -92, 10, 5, 5],
-    // Hairpin "Fuji" — tight right, 180°
+    // Haarnadel "Mondkehre" — tight right, 180°
     [104, -90, 10.5, 5, 5],
     [118, -84.5, 10.5, 5, 5],
     [123, -72, 10.5, 5, 5],

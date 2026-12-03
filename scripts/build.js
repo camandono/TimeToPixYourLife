@@ -15,6 +15,7 @@
  *   src/fonts/*.woff          Schriften – per url(../fonts/NAME) im CSS, werden eingebettet
  *   src/vendor/sstext3d.min.js  fertig gebautes 3D-Schoner-Bündel (aus tools/sstext3d) – wird unausgeführt eingebettet, erst beim ersten Start des Schoners ausgeführt
  *   src/games/**              PXY-Spiele (fertig gebaut aus tools/games/) – werden nach www/games/ kopiert, nicht eingebettet
+ *   tools/games/<id>/assets/  Modelle/Bilder der Spiele – direkt nach www/games/<id>/assets/ kopiert
  *   src/media/tv/*.mp4        Videos („Sender“) für die Animation „Fernsehabend“ – jedes wird als Base64 in
  *                             <script class="mediaTv" data-tv="NAME"> eingebettet (NAME = Dateiname ohne .mp4; die App bleibt EINE Datei)
  */
@@ -83,6 +84,10 @@ const GAMES = path.join(SRC, 'games'), GOUT = path.join(path.dirname(OUT), 'game
 fs.rmSync(GOUT, { recursive: true, force: true });
 if (fs.existsSync(GAMES)) {
   let n = 0, bytes = 0; const cp = (a, b) => { fs.mkdirSync(b, { recursive: true }); for (const f of fs.readdirSync(a)) { const x = path.join(a, f), y = path.join(b, f); if (fs.statSync(x).isDirectory()) cp(x, y); else { fs.copyFileSync(x, y); n++; bytes += fs.statSync(x).size; } } };
-  cp(GAMES, GOUT); console.log('  PXY-Spiele: ' + n + ' Dateien, ' + (bytes / 1048576).toFixed(1) + ' MB → www/games/');
+  cp(GAMES, GOUT);
+  // Modelle/Bilder liegen nur EINMAL im Repo: tools/games/<id>/assets/ → www/games/<id>/assets/ (nicht doppelt unter src/games)
+  const TG = path.join(__dirname, '..', 'tools', 'games');
+  if (fs.existsSync(TG)) for (const id of fs.readdirSync(TG)) { const a = path.join(TG, id, 'assets'); if (fs.existsSync(path.join(TG, id, 'game.json')) && fs.existsSync(a)) cp(a, path.join(GOUT, id, 'assets')); }
+  console.log('  PXY-Spiele: ' + n + ' Dateien, ' + (bytes / 1048576).toFixed(1) + ' MB → www/games/');
 }
 console.log('✔ www/index.html gebaut –', jsFiles.length, 'JS-Dateien,', (html.length / 1024).toFixed(0), 'KB' + (release ? ' · RELEASE (ohne Entwicklermodus)' : ''));

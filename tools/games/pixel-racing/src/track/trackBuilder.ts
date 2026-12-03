@@ -165,8 +165,10 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
     normalScale: new THREE.Vector2(0.35, 0.35),
     roughnessMap: asphalt.roughnessMap,
     roughness: 1,
-    color: 0x9c9c9c,
-    envMapIntensity: 0.55,
+    color: 0xffffff,
+    envMapIntensity: 0.9,
+    emissive: 0x1a0838,
+    emissiveIntensity: 0.6,
   });
   const roadGeo = strip(
     track,
@@ -201,7 +203,7 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
   const rubberMat = new THREE.MeshStandardMaterial({
     map: TX.rubberBand(),
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.22,
     depthWrite: false,
     roughness: 0.7,
     polygonOffset: true,
@@ -212,7 +214,8 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
   group.add(rubberMesh);
 
   // White edge lines
-  const lineMat = new THREE.MeshStandardMaterial({ color: 0xf2f2ee, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 });
+  // Leuchtende Randlinien (Türkis) – im Dunkeln gut sichtbar
+  const lineMat = new THREE.MeshStandardMaterial({ color: 0x9ffcff, emissive: 0x2fe0ff, emissiveIntensity: 0.9, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 });
   for (const side of [1, -1]) {
     const g = strip(
       track,
@@ -231,7 +234,7 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
   }
 
   // Kerbs: raised red/white strips with a sloped inner lip
-  const kerbMat = new THREE.MeshStandardMaterial({ map: TX.kerb(), roughness: 0.55 });
+  const kerbMat = new THREE.MeshStandardMaterial({ map: TX.kerb(), roughness: 0.45, emissive: 0xffffff, emissiveMap: TX.kerb(), emissiveIntensity: 0.25 });
   for (const side of [1, -1] as const) {
     const g = strip(
       track,
@@ -300,7 +303,7 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
     nameGeo.rotateX(-Math.PI / 2);
     const nm = new THREE.Mesh(
       nameGeo,
-      new THREE.MeshStandardMaterial({ map: TX.paintedText('SAKURA', 1024, 256), transparent: true, depthWrite: false, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -3 }),
+      new THREE.MeshStandardMaterial({ map: TX.paintedText('PIXELMON', 1024, 256), transparent: true, depthWrite: false, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -3 }),
     );
     const np = track.pointAt(40);
     nm.position.set(np.x, np.y + 0.012, np.z);
@@ -326,8 +329,8 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
     g.rotation.y = heading;
     const wl = track.wallL[i0] + 1.0;
     const wr = track.wallR[i0] + 1.0;
-    const steel = new THREE.MeshStandardMaterial({ color: 0x2b2d31, metalness: 0.6, roughness: 0.45 });
-    const red = new THREE.MeshStandardMaterial({ color: 0xd0101a, roughness: 0.4 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0x8a5cff, metalness: 0.2, roughness: 0.25, emissive: 0x3a1a8a, emissiveIntensity: 0.4 });
+    const red = new THREE.MeshStandardMaterial({ color: 0xff5ca8, roughness: 0.35, emissive: 0x7a1050, emissiveIntensity: 0.3 });
     for (const lat of [wl, -wr]) {
       const pil = new THREE.Mesh(new THREE.BoxGeometry(0.6, 6.4, 0.6), steel);
       pil.position.set(lat, 3.2, 0);
@@ -343,7 +346,7 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
       [-0.46, Math.PI],
       [0.46, 0],
     ] as const) {
-      const ban = new THREE.Mesh(new THREE.PlaneGeometry(span * 0.96, 1.1), new THREE.MeshStandardMaterial({ map: TX.banner('SAKURA KART CIRCUIT', '#111', '#fff', '#e0001b', 2048, 128), roughness: 0.5 }));
+      const ban = new THREE.Mesh(new THREE.PlaneGeometry(span * 0.96, 1.1), new THREE.MeshStandardMaterial({ map: TX.banner('PIXELMON GRAND PRIX', '#1a1030', '#ffe14f', '#ff5ca8', 2048, 128), roughness: 0.5 }));
       ban.position.set((wl - wr) / 2, 5.9, zOff);
       ban.rotation.y = rot;
       g.add(ban);
@@ -353,9 +356,9 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
     group.add(g);
   }
 
-  // ---------------------------------------------------------------- bridge
+  // --------------------------------------------------------- rainbow arch
+  // Statt der Betonbrücke: ein Regenbogen spannt sich über die Gegengerade (sechs leuchtende Bänder)
   {
-    // find the back-straight sample nearest (15, -92)
     let bi = 0;
     let bd = Infinity;
     for (let i = 0; i < track.N; i++) {
@@ -368,47 +371,41 @@ export function buildTrack(track: Track, line: RacingLine, quality: 'low' | 'med
     const p = new THREE.Vector3(track.px[bi], track.py[bi], track.pz[bi]);
     const heading = Math.atan2(track.tx[bi], track.tz[bi]);
     const g = new THREE.Group();
+    g.name = 'rainbow';
     g.position.copy(p);
     g.rotation.y = heading;
-    const wl = track.wallL[bi] + 1.6;
-    const wr = track.wallR[bi] + 1.6;
-    const concrete = new THREE.MeshStandardMaterial({ color: 0xc9c6bf, roughness: 0.85 });
-    for (const lat of [wl, -wr]) {
-      const pil = new THREE.Mesh(new THREE.BoxGeometry(1.1, 6.2, 1.4), concrete);
-      pil.position.set(lat, 3.1, 0);
-      pil.castShadow = true;
-      pil.receiveShadow = true;
-      g.add(pil);
+    const wl = track.wallL[bi] + 2.5;
+    const wr = track.wallR[bi] + 2.5;
+    const R0 = (wl + wr) / 2;
+    const cols = [0xff4d6d, 0xff9f3f, 0xffe14f, 0x58d26b, 0x5ce1e6, 0x9b6bff];
+    cols.forEach((c, k) => {
+      const r = R0 + 4 - k * 0.9;
+      const band = new THREE.Mesh(
+        new THREE.TorusGeometry(r, 0.45, 6, 40, Math.PI),
+        new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.7, roughness: 0.4 }),
+      );
+      band.position.set((wl - wr) / 2, -1.5, 0);
+      band.scale.set(1, 1.25, 1);
+      band.castShadow = k === 0;
+      g.add(band);
+    });
+    // Wolken-Fundamente an beiden Enden
+    const cloudMat = new THREE.MeshStandardMaterial({ color: 0xfff4ff, roughness: 0.9, emissive: 0xffd8f4, emissiveIntensity: 0.25 });
+    for (const sx of [wl + 4, -wr - 4]) {
+      for (let k = 0; k < 5; k++) {
+        const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6 + (k % 3) * 0.5, 1), cloudMat);
+        puff.position.set(sx + Math.sin(k * 2.1) * 1.8, 0.6 + (k % 2) * 1.1, Math.cos(k * 1.7) * 1.8);
+        g.add(puff);
+      }
     }
-    const span = wl + wr + 1.1;
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(span, 1.5, 2.2), new THREE.MeshStandardMaterial({ color: 0x1a1b1f, roughness: 0.6 }));
-    deck.position.set((wl - wr) / 2, 6.6, 0);
-    deck.castShadow = true;
-    g.add(deck);
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(span, 0.9, 0.08), new THREE.MeshStandardMaterial({ color: 0xe0001b, roughness: 0.5 }));
-    rail.position.set((wl - wr) / 2, 7.8, 1.06);
-    g.add(rail);
-    const rail2 = rail.clone();
-    rail2.position.z = -1.06;
-    g.add(rail2);
-    const b1 = new THREE.Mesh(
-      new THREE.PlaneGeometry(span * 0.95, 1.3),
-      new THREE.MeshStandardMaterial({ map: TX.banner('CLAUDE OPUS 5.5', '#0e0e10', '#f4efe6', '#d97757', 2048, 128), roughness: 0.5, emissive: 0xffffff, emissiveIntensity: 0.05, emissiveMap: TX.banner('CLAUDE OPUS 5.5', '#0e0e10', '#f4efe6', '#d97757', 2048, 128) }),
-    );
-    b1.position.set((wl - wr) / 2, 6.6, -1.11);
-    b1.rotation.y = Math.PI;
-    g.add(b1);
-    const b2 = new THREE.Mesh(new THREE.PlaneGeometry(span * 0.95, 1.3), new THREE.MeshStandardMaterial({ map: TX.banner('GR KART · 215cc', '#f5f5f3', '#111', '#e0001b', 2048, 128), roughness: 0.5 }));
-    b2.position.set((wl - wr) / 2, 6.6, 1.11);
-    g.add(b2);
     group.add(g);
   }
 
   // ----------------------------------------------------------- brake boards
   {
     const boardMat = (txt: string) =>
-      new THREE.MeshStandardMaterial({ map: TX.banner(txt, '#f5f5f3', '#111', undefined, 256, 256), roughness: 0.6 });
-    const post = new THREE.MeshStandardMaterial({ color: 0x999999, roughness: 0.6 });
+      new THREE.MeshStandardMaterial({ map: TX.banner(txt, '#2a1050', '#ffe14f', undefined, 256, 256), roughness: 0.6, emissive: 0xffffff, emissiveMap: TX.banner(txt, '#2a1050', '#ffe14f', undefined, 256, 256), emissiveIntensity: 0.35 });
+    const post = new THREE.MeshStandardMaterial({ color: 0xff9ad5, roughness: 0.5 });
     for (const zi of line.brakeZones) {
       const k = track.curv[track.wrap(zi + 25)];
       const side = k < 0 ? 1 : -1; // outside of the coming corner
@@ -464,14 +461,14 @@ function buildTerrain(track: Track, heightAt: (x: number, z: number) => number, 
   const uv = new Float32Array(n * n * 2);
   const proj = newProj();
   const c = new THREE.Color();
-  const lawnA = new THREE.Color(0x5f9a3e);
-  const lawnB = new THREE.Color(0x6fa94a);
-  const grassA = new THREE.Color(0x5a8a36);
-  const grassB = new THREE.Color(0x86a64c);
-  const dry = new THREE.Color(0xa7a060);
-  const forest = new THREE.Color(0x2e4d27);
-  const forest2 = new THREE.Color(0x3d5f2c);
-  const gravel = new THREE.Color(0xc2ab86);
+  const lawnA = new THREE.Color(0x6fe0a8); // Minzrasen
+  const lawnB = new THREE.Color(0x8ef0c0);
+  const grassA = new THREE.Color(0x4fd09a);
+  const grassB = new THREE.Color(0xa6f06a);
+  const dry = new THREE.Color(0xff9ad5); // Bonbonwiesen
+  const forest = new THREE.Color(0x6a3cc8); // violette Hügel am Horizont
+  const forest2 = new THREE.Color(0x3a7ae0);
+  const gravel = new THREE.Color(0xffe08a); // Goldsand
   for (let j = 0; j < n; j++) {
     for (let i = 0; i < n; i++) {
       const x = CIRCUIT_CENTER.x + warp((i / SEG) * 2 - 1);
@@ -533,62 +530,66 @@ function buildTerrain(track: Track, heightAt: (x: number, z: number) => number, 
 
 // ----------------------------------------------------------------- barriers
 function buildBarriers(track: Track, group: THREE.Group, quality: string) {
-  // Tyre stacks (instanced), textured bands, a few painted ones at corners.
+  // Bonbon-Pfosten statt Reifenstapel: weiße Grundfarbe mit Zuckerstangen-Spirale, eingefärbt je Instanz.
   const sideTex = (() => {
     const cnv = document.createElement('canvas');
-    cnv.width = 16;
+    cnv.width = 32;
     cnv.height = 64;
     const ctx = cnv.getContext('2d')!;
-    ctx.fillStyle = '#d8d8d8';
-    ctx.fillRect(0, 0, 16, 64);
-    for (let k = 0; k < 3; k++) {
-      const y = k * 21.33;
-      const g = ctx.createLinearGradient(0, y, 0, y + 21.33);
-      g.addColorStop(0, '#6a6a6a');
-      g.addColorStop(0.18, '#d8d8d8');
-      g.addColorStop(0.82, '#cfcfcf');
-      g.addColorStop(1, '#5a5a5a');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, y, 16, 21.33);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 32, 64);
+    ctx.fillStyle = '#c8c0d8';
+    for (let k = -2; k < 6; k++) {
+      ctx.beginPath();
+      ctx.moveTo(0, k * 16);
+      ctx.lineTo(32, k * 16 + 16);
+      ctx.lineTo(32, k * 16 + 24);
+      ctx.lineTo(0, k * 16 + 8);
+      ctx.fill();
     }
     const t = new THREE.CanvasTexture(cnv);
     t.colorSpace = THREE.SRGBColorSpace;
+    t.magFilter = THREE.NearestFilter;
     return t;
   })();
   const topTex = (() => {
     const cnv = document.createElement('canvas');
-    cnv.width = cnv.height = 64;
+    cnv.width = cnv.height = 32;
     const ctx = cnv.getContext('2d')!;
-    ctx.fillStyle = '#111';
-    ctx.fillRect(0, 0, 64, 64);
-    ctx.fillStyle = '#d0d0d0';
-    ctx.beginPath();
-    ctx.arc(32, 32, 32, 0, Math.PI * 2);
-    ctx.arc(32, 32, 17, 0, Math.PI * 2, true);
-    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 32, 32);
+    ctx.fillStyle = '#d8d0e8';
+    for (let k = 0; k < 6; k++) {
+      ctx.beginPath();
+      ctx.moveTo(16, 16);
+      ctx.arc(16, 16, 16, (k * Math.PI) / 3, (k * Math.PI) / 3 + Math.PI / 6);
+      ctx.fill();
+    }
     const t = new THREE.CanvasTexture(cnv);
     t.colorSpace = THREE.SRGBColorSpace;
+    t.magFilter = THREE.NearestFilter;
     return t;
   })();
-  const stackGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.64, quality === 'low' ? 8 : 12, 1);
+  const stackGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.64, quality === 'low' ? 6 : 10, 1);
   stackGeo.translate(0, 0.32, 0);
   // the bottom cap sits below the ground and is never seen: drop its draw call
   stackGeo.groups = stackGeo.groups.filter((gr) => gr.materialIndex !== 2);
-  const mats = [new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.9 }), new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.9 })];
+  const mats = [new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.35, emissive: 0x2a1040, emissiveIntensity: 0.3 }), new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.35 })];
   const tyres: { x: number; y: number; z: number; c: number }[] = [];
   const rand = rng(42);
   for (const side of [1, -1] as const) {
-    const pts = wallPath(track, side, 0.32, 0.6, (i) => (side > 0 ? track.wallTypeL[i] : track.wallTypeR[i]) === 0);
+    const pts = wallPath(track, side, 0.32, quality === 'low' ? 0.85 : 0.6, (i) => (side > 0 ? track.wallTypeL[i] : track.wallTypeR[i]) === 0);
     pts.forEach((p, n) => {
       const curvy = Math.abs(track.curv[p.i]) > 1 / 45;
-      let c = 0x1d1d1f;
-      if (curvy && Math.floor(n / 2) % 4 === 0) c = n % 2 ? 0xf2f2f2 : 0xd11a24;
+      const CANDY = [0xff5ca8, 0x5ce1e6, 0xffe14f, 0x9b6bff, 0x7dffb0];
+      let c = CANDY[Math.floor(n / 3) % CANDY.length];
+      if (curvy && Math.floor(n / 2) % 4 === 0) c = n % 2 ? 0xffffff : 0xff4d6d;
       tyres.push({ x: p.x, y: p.y, z: p.z, c });
       // second row on the outside of fast corners
       if (curvy && rand() < 0.9) {
         const hx = Math.cos(p.heading) * side;
         const hz = -Math.sin(p.heading) * side;
-        tyres.push({ x: p.x + hx * 0.6, y: p.y, z: p.z + hz * 0.6, c: 0x1d1d1f });
+        tyres.push({ x: p.x + hx * 0.6, y: p.y, z: p.z + hz * 0.6, c: 0xb69bff });
       }
     });
   }
@@ -611,16 +612,16 @@ function buildBarriers(track: Track, group: THREE.Group, quality: string) {
     cnv.height = 128;
     const ctx = cnv.getContext('2d')!;
     const ads: [string, string, string][] = [
-      ['CLAUDE OPUS 5.5', '#1a1a1d', '#f1ece3'],
-      ['GR KART', '#e0001b', '#ffffff'],
-      ['SAKURA KART CIRCUIT', '#ffffff', '#111111'],
-      ['215cc · 4-STROKE', '#111111', '#e0001b'],
+      ['PIXEL YOU', '#1a1030', '#ff5ca8'],
+      ['PXY', '#ffe14f', '#1a1030'],
+      ['PIXELMON GP', '#5ce1e6', '#1a1030'],
+      ['MAGISCHES TOR', '#9b6bff', '#ffffff'],
     ];
     ads.forEach(([t, bg, fg], k) => {
       ctx.fillStyle = bg;
       ctx.fillRect(k * 512, 0, 512, 128);
       ctx.fillStyle = fg;
-      ctx.font = 'italic 900 58px "Titillium Web", Arial, sans-serif';
+      ctx.font = '40px "Press Start 2P", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(t, k * 512 + 256, 68, 480);
@@ -631,13 +632,16 @@ function buildBarriers(track: Track, group: THREE.Group, quality: string) {
     t.anisotropy = 8;
     return t;
   })();
-  const concreteMat = new THREE.MeshStandardMaterial({ color: 0xbdbab3, roughness: 0.9 });
-  const adMat = new THREE.MeshStandardMaterial({ map: adTex, roughness: 0.6 });
+  const concreteMat = new THREE.MeshStandardMaterial({ color: 0xb69bff, roughness: 0.3, emissive: 0x3a1a7a, emissiveIntensity: 0.35 }); // Kristallmauer
+  const adMat = new THREE.MeshStandardMaterial({ map: adTex, roughness: 0.6, emissive: 0xffffff, emissiveMap: adTex, emissiveIntensity: 0.45 });
   const fenceMat = new THREE.MeshStandardMaterial({
     map: TX.fence(),
     alphaTest: 0.5,
     side: THREE.DoubleSide,
-    metalness: 0.6,
+    color: 0xff9ad5,
+    emissive: 0xff5ca8,
+    emissiveIntensity: 0.5,
+    metalness: 0,
     roughness: 0.5,
     transparent: false,
   });
@@ -658,7 +662,7 @@ function buildBarriers(track: Track, group: THREE.Group, quality: string) {
     }
     flush();
   }
-  const postMesh = new THREE.InstancedMesh(postGeo, new THREE.MeshStandardMaterial({ color: 0x777b80, metalness: 0.7, roughness: 0.4 }), posts.length);
+  const postMesh = new THREE.InstancedMesh(postGeo, new THREE.MeshStandardMaterial({ color: 0xffe14f, metalness: 0.3, roughness: 0.4 }), posts.length);
   posts.forEach((p, k) => postMesh.setMatrixAt(k, m.makeTranslation(p.x, p.y, p.z)));
   postMesh.castShadow = true;
   group.add(postMesh);

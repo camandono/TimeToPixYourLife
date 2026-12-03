@@ -5,7 +5,7 @@
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // ../../../../../tmp/three/build/three.module.js
+  // ../../../tmp/three/build/three.module.js
   var three_module_exports = {};
   __export(three_module_exports, {
     ACESFilmicToneMapping: () => ACESFilmicToneMapping,
@@ -454,7 +454,7 @@
     warnOnce: () => warnOnce
   });
 
-  // ../../../../../tmp/three/build/three.core.js
+  // ../../../tmp/three/build/three.core.js
   var REVISION = "186";
   var MOUSE = { LEFT: 0, MIDDLE: 1, RIGHT: 2, ROTATE: 0, DOLLY: 1, PAN: 2 };
   var TOUCH = { ROTATE: 0, PAN: 1, DOLLY_PAN: 2, DOLLY_ROTATE: 3 };
@@ -32429,7 +32429,7 @@
     }
   }
 
-  // ../../../../../tmp/three/build/three.module.js
+  // ../../../tmp/three/build/three.module.js
   function WebGLAnimation() {
     let context = null;
     let isAnimating = false;
@@ -43927,7 +43927,7 @@ void main() {
     }
   };
 
-  // libs/three.js
+  // tools/games/libs/three.js
   window.PXY_LIB = window.PXY_LIB || {};
   window.PXY_LIB.three = three_module_exports;
 })();

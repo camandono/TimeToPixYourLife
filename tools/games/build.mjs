@@ -9,7 +9,7 @@
  * Aufbau (siehe tools/games/README.md):
  *   tools/games/<id>/game.json     Steckbrief: id, name, libs (z. B. ["three"]), entry (Standard src/pxy-main.ts)
  *   tools/games/<id>/src/…         Quellcode (TypeScript); der Einstieg ruft pxyRegisterGame(id, {...}) auf
- *   tools/games/<id>/assets/…      Modelle/Bilder – werden 1:1 nach src/games/<id>/assets/ kopiert
+ *   tools/games/<id>/assets/…      Modelle/Bilder – kopiert scripts/build.js direkt nach www/games/<id>/assets/ (liegen nur einmal im Repo)
  *   tools/games/libs/<lib>.js      gemeinsame Bibliothek (einmal geladen, von allen Spielen genutzt) → src/games/lib/<lib>.js
  *
  * Spiele bündeln „three“ NICHT selbst: der Import zeigt auf window.PXY_LIB.three (aus src/games/lib/three.js).
@@ -36,11 +36,6 @@ const globalLibs = {
     b.onLoad({ filter: /.*/, namespace: 'pxy-lib' }, a => ({ contents: `module.exports = window.PXY_LIB && window.PXY_LIB[${JSON.stringify(a.path)}];`, loader: 'js' }));
   }
 };
-const copyDir = (from, to) => {
-  if (!fs.existsSync(from)) return 0; let n = 0; fs.mkdirSync(to, { recursive: true });
-  for (const f of fs.readdirSync(from)) { const a = path.join(from, f), b2 = path.join(to, f); if (fs.statSync(a).isDirectory()) n += copyDir(a, b2); else { fs.copyFileSync(a, b2); n++; } }
-  return n;
-};
 const kb = f => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
 
 async function buildLib(lib) {
@@ -58,8 +53,7 @@ async function buildGame(id) {
     plugins: [globalLibs], legalComments: 'eof', logLevel: 'warning', define: { 'import.meta.env.DEV': 'false' },
     banner: { js: `/* PXY-Spiel „${meta.name}“ (${id}) – gebaut aus tools/games/${id} mit tools/games/build.mjs. Nicht von Hand ändern. */` }
   });
-  const n = copyDir(path.join(dir, 'assets'), path.join(outDir, 'assets'));
-  console.log('  game', id.padEnd(13), kb(out), n ? `+ ${n} Assets` : '');
+  console.log('  game', id.padEnd(13), kb(out));
 }
 
 fs.mkdirSync(OUT, { recursive: true });

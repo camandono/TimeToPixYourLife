@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Track } from '../track/track';
-import { SAKURA_CIRCUIT } from '../track/trackData';
+import { PIXELWALD_RING } from '../track/trackData';
 import { computeRacingLine, RacingLine } from '../track/racingLine';
 import { buildTrack, TrackVisuals } from '../track/trackBuilder';
 import { buildScenery, Scenery } from '../track/scenery';
@@ -10,7 +10,7 @@ import * as TX from '../render/textures';
 import type { TimeOfDay } from '../core/settings';
 import { DEBUG } from '../core/debug';
 
-// The persistent 3D world: circuit, scenery, sky/lighting and shared FX.
+// Die bleibende 3D-Welt: Strecke, Fantasie-Umgebung, Himmel/Licht und gemeinsame Effekte.
 
 export class World {
   scene = new THREE.Scene();
@@ -23,7 +23,7 @@ export class World {
   sparks!: Particles;
   dirt!: Particles;
   skids!: SkidMarks;
-  /** Tall structures (grandstand, pit building, tower, gantry, bridge) for camera checks. */
+  /** Hohe Bauten (Startbogen, Regenbogen, Pilzbauten) für die Kamera-Prüfung. */
   obstacles: THREE.Box3[] = [];
   time = 0;
 
@@ -39,28 +39,28 @@ export class World {
       lastLabel = label;
       await progress0(p, label);
     };
-    await progress(0.05, 'Sampling the Sakura circuit');
-    this.track = new Track(SAKURA_CIRCUIT.name, SAKURA_CIRCUIT.points);
-    await progress(0.12, 'Optimising the racing line');
+    await progress(0.05, 'Pixelwald-Ring wird vermessen');
+    this.track = new Track(PIXELWALD_RING.name, PIXELWALD_RING.points);
+    await progress(0.12, 'Ideallinie wird gezaubert');
     this.line = computeRacingLine(this.track);
-    await progress(0.22, 'Paving asphalt, kerbs and terrain');
+    await progress(0.22, 'Sternen-Asphalt und Regenbogen-Randsteine');
     this.visuals = buildTrack(this.track, this.line, quality);
     this.scene.add(this.visuals.group);
-    await progress(0.5, 'Planting sakura and pines');
-    this.scenery = buildScenery(this.track, this.visuals.terrainHeightAt, quality);
+    await progress(0.5, 'Riesenpilze und schwebende Inseln');
+    this.scenery = await buildScenery(this.track, this.visuals.terrainHeightAt, quality);
     this.scene.add(this.scenery.group);
     this.obstacles = tallBoxes(this.visuals.group, this.scenery.group);
-    await progress(0.72, 'Lighting the sky over Mt. Fuji');
+    await progress(0.72, 'Monde und Polarlicht anknipsen');
     this.env = new Environment(renderer, this.scene);
     this.env.setShadowQuality(shadowSize);
     this.env.apply(tod);
-    await progress(0.8, 'Mixing tyre smoke');
+    await progress(0.8, 'Glitzerstaub mischen');
     this.smoke = new Particles(quality === 'low' ? 600 : 1600, TX.smokePuff());
     this.dirt = new Particles(600, TX.softDot());
     this.sparks = new Particles(400, TX.softDot(), true);
     this.skids = new SkidMarks(quality === 'low' ? 1500 : 4000);
     this.scene.add(this.smoke.points, this.dirt.points, this.sparks.points, this.skids.mesh);
-    await progress(0.84, 'Tuning 215 cc engines');
+    await progress(0.84, 'Pixelmon steigen in ihre Kostüme');
     if (DEBUG) console.info('[world] build timings (ms)', this.timings);
   }
 
