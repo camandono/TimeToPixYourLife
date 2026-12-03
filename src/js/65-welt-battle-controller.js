@@ -1,4 +1,4 @@
-/* ================= BATTLE CONTROLLER (v3.290) – ersetzt die Battle Engine komplett =================
+/* ================= BATTLE CONTROLLER (v3.291) – ersetzt die Battle Engine komplett =================
    Ein schwebendes Gamepad über der App (nur draußen, wenn das Magische Tor offen und das Pixelmonster unterwegs ist).
    Aufruf: Rucksack-Blase 1× tippen → „Battle Controller“ (walkBagMenu unten) · Spielwiese · DEV-Pult → Draußen.
    - Fenster wie bisher: an der Kopfzeile verschiebbar, Deckkraft per Regler (30–100 %), „_“ klappt ein, „✕“ schließt, Lage bleibt gemerkt.
@@ -65,7 +65,7 @@ function bcHaptic() { if (S.settings.vib && navigator.vibrate) { try { navigator
 function bcPadHtml() {
   const c = bcCfg(), k = (key, x, y, w, h, cls, txt) => `<button type="button" class="bck ${cls}" data-k="${key}" aria-label="${esc(BC_HELP[key])}" style="${bcBox(x, y, w, h)}">${txt}</button>`;
   // N64-Controller-Silhouette: breiter Mittelteil, drei Griffe (links, Mitte, rechts), analogstick links, C-Stick rechts
-  const shell = '<svg class="bcshell" viewBox="0 0 340 200" aria-hidden="true"><path class="bcbody" d="M30 30C60 18 110 18 130 30L210 30C230 18 280 18 310 30C328 50 336 110 332 150C328 182 310 198 270 198C240 198 220 182 200 160C180 144 160 140 140 140L140 140C120 140 100 144 80 160C60 182 40 198 10 198C-30 182 -40 110 -36 50C-32 18 12 18 30 30Z"/><path class="bcshine" d="M40 38C68 28 112 28 126 37L214 37C228 28 272 28 300 38"/><rect class="bcwell" x="122" y="48" width="96" height="54" rx="6"/></svg>';
+  const shell = '<svg class="bcshell" viewBox="0 0 340 200" aria-hidden="true"><path class="bcbody" d="M22 34C52 22 108 22 128 34L212 34C232 22 288 22 318 34C334 60 337 120 329 160C323 190 300 197 276 195C250 193 232 176 214 158C198 144 184 142 170 142C156 142 142 144 126 158C108 176 90 193 64 195C40 197 17 190 11 160C3 120 6 60 22 34Z"/><path class="bcshine" d="M36 38C66 29 110 29 126 38L214 38C230 29 274 29 304 38"/><rect class="bcwell" x="122" y="48" width="96" height="54" rx="6"/></svg>';
   const sticks = [['L', 70, 100], ['R', 270, 140]].map(([w, x, y]) => `<div class="bcstick" data-s="${w}" role="slider" aria-label="${esc(BC_HELP[w])}" style="${bcBox(x, y, 66, 66)}"><i class="bcbase"></i><i class="bccap"><b>${w}</b></i></div>`).join('');
   const dpad = `<i class="bcdp" style="${bcBox(124, 138, 48, 48)}"></i>` + [['UP', 124, 122, '▲'], ['DOWN', 124, 154, '▼'], ['LEFT', 108, 138, '◀'], ['RIGHT', 140, 138, '▶']].map(([n, x, y, g]) => k(n, x, y, 18, 18, 'bcd', g)).join('');
   const face = [['A', 280, 90, 'a'], ['B', 305, 65, 'b'], ['X', 255, 65, 'x'], ['Y', 280, 40, 'y']].map(([n, x, y, cl]) => k(n, x, y, 29, 29, 'bcf ' + cl, n)).join('');
@@ -179,7 +179,7 @@ function bcTick(ts) {
   if (!_bc.open) return taktDel('bc');
   const dt = Math.min(.05, (ts - (_bc.last || ts)) / 1000); _bc.last = ts;
   try { bcPoll(); } catch (e) { logErr('bc:poll', e); }
-  const o = bcPet(); if (o) { o.pilot = true; bcDrive(o, ts); bcQueues(o, ts); }
+  const o = bcPet(); if (o) { if (!o.pilot) { o.pilot = true; o.act = null; o.after = null; o.afterAct = null; o.afterExtra = null; o.wantAct = null; if (['stand', 'walk'].includes(o.st)) { o.tx = null; o.wv = 0; } } bcDrive(o, ts); bcQueues(o, ts); }   // v3.291: beim Übernehmen laufende Geste/Wegziel verwerfen – ab jetzt bewegt nur noch der Controller
   bcAimMove(dt, ts); bcAimDraw(o, ts); bcLcd(); bcLine();
 }
 if (typeof window !== 'undefined') window.addEventListener('resize', () => { if (document.getElementById('bcpad')) bcRender(); });   // Drehen/Tastatur: Pad bleibt im Bild

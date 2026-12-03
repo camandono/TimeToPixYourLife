@@ -939,7 +939,7 @@ function walkUpdate(o, w, p, dt, ts) {
   if (o.st === 'fall') {
     // fällt → laufende Szene/Geste hört auf, Requisiten verschwinden
     o.act = null; if (!o.fallChk) { o.fallChk = 1; const below = o.plats.filter(q => o.x >= q.x1 - 4 && o.x <= q.x2 + 4 && q.y > o.y + 1).sort((a, b) => a.y - b.y)[0];
-      if (below && below.y - o.y > WALK_CFG.chuteMin && Math.random() < WALK_CFG.chuteChance && ts - (o.noChute || 0) > 1500) return walkChute(o, below, ts, o.x, below.y); } /* v3.231: von hoch oben → Fallschirm */
+      if (below && below.y - o.y > WALK_CFG.chuteMin && (o.pilot || Math.random() < WALK_CFG.chuteChance) && ts - (o.noChute || 0) > 1500) return walkChute(o, below, ts, o.x, below.y); } /* v3.231: von hoch oben → Fallschirm */
     const y0 = o.y; o.vy += WALK_CFG.g * dt; o.y += o.vy * dt; const hit = o.plats.find(q => { const sy = walkSY(q, o.x); return o.x >= q.x1 - 4 && o.x <= q.x2 + 4 && sy >= y0 - 1 && sy <= o.y + 1; });
     if (hit) { const bk = walkLandFx(o, hit, o.vy); if (bk > 0 && hit.mat === 'gummi' && o.vy > WALK_MAT_CFG.gummiMin) { o.y = walkSY(hit, o.x); o.vy = -o.vy * bk; o.land = ts; walkPuff(o, o.x, o.y - 2, 4, ['#ffffff', '#c9b8e8']); return; } o.fallChk = 0; o.plat = hit; o.off0 = clamp(o.x - hit.x1, 0, hit.w); o.y = walkSY(hit, o.x); o.st = 'stand'; o.land = ts; o.idleUntil = ts + 500; walkPuff(o, o.x, o.y - 2, 5, ['#ffffff', '#c9b8e8']); } else if (o.y > innerHeight + 60) walkPoof(o);
     return;
@@ -948,7 +948,7 @@ function walkUpdate(o, w, p, dt, ts) {
   if (pl.y < o.top - 2 || pl.y > (o.bot || innerHeight) + 2) return walkPoof(o, pick(o.plats.filter(q => q.key !== pl.key))); // Fläche weggescrollt → Zauber-Hüpfer
   if (pl.mod && pl.key !== 'fenster' && o.sheetR && (pl.y < o.sheetR.top + 30 || pl.y > o.sheetR.bottom - 4)) { const f = walkPlat(o, 'fenster'); return f ? walkJump(o, f, ts, .5, 30) : walkPoof(o); }   // v3.243: im Fenster weggescrollt → auf die Fensterkante
   if (o.pyKey !== pl.key) { o.pyKey = pl.key; o.py = null; } // neue Fläche: kein „Festhalten“ wegen des Sprungs
-  if (o.py != null && Math.abs(pl.y - o.py) > WALK_CFG.holdPx && o.st !== 'walk' && (!o.act || ['sit', 'look', 'gaze', 'read', 'count', 'whistle', 'scratch', 'stretch'].includes(o.act.n))) walkAct(o, 'hold', ts); // schnell gescrollt → festhalten
+  if (!o.pilot && o.py != null && Math.abs(pl.y - o.py) > WALK_CFG.holdPx && o.st !== 'walk' && (!o.act || ['sit', 'look', 'gaze', 'read', 'count', 'whistle', 'scratch', 'stretch'].includes(o.act.n))) walkAct(o, 'hold', ts); // schnell gescrollt → festhalten
   o.py = pl.y;
   if (walkMotion(o, w, ts)) return;   // v3.258: Schwung des Handys (robuster als Spielzeug)
   if (!o.slide && o.st === 'stand' && !o.act && !(typeof _cz !== 'undefined' && _cz) && w.phase === 'out') { const tl = walkTilt(); if (tl) { o.slide = tl * (pl.mat === 'eis' ? 90 : 38); o.tiltT = ts; } }   // v3.257: Handy neigen (Pose dreht sich über o.slide mit)
@@ -973,7 +973,7 @@ function walkUpdate(o, w, p, dt, ts) {
       if (o.after) { const q = walkPlat(o, o.after), rp = o.afterRope; o.after = null; o.afterRope = false; if (q) { if (rp) walkRope(o, q, ts); else walkJump(o, q, ts); } }
       else if (o.afterAct) { const a = o.afterAct; walkAct(o, a, ts); } }
   } else if (o.act) { if (ts - o.act.t0 > o.act.dur * 1000) { o.act = null; o.bf = null; o.idleUntil = ts + (200 + Math.random() * 500) / (typeof restlessK === 'function' ? restlessK() : 1); } }
-  else if (ts >= o.idleUntil) { o.idleUntil = ts + 250; walkThink(o, w, p, ts); }
+  else if (ts >= o.idleUntil) { o.idleUntil = ts + 250; if (!o.pilot || w.phase !== 'out') walkThink(o, w, p, ts); }   /* v3.291: Battle Controller offen (o.pilot) → keine Eigenbewegung, nur der Controller steuert; der Heimweg am Ende läuft weiter */
   o.x = pl.x1 + o.off0; if (pl.arc) o.y = walkSY(pl, o.x);   // v3.242: auf dem Ei der Rundung folgen
   walkPress(o, o.st !== 'jump' && pl.el.matches('button,.btn,.act,.xpbtn') ? pl.el : null);
 }
