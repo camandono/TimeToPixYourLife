@@ -8,6 +8,7 @@ import { Race, type RaceOptions, type ResultRow } from './game/race';
 import { settings } from './core/settings';
 import { audio } from './audio/audio';
 import { RIG_LABELS, type RigMode } from './game/cameras';
+import { moodName } from './render/environment';
 import { setGameContext } from './pxy/context';
 
 // PIXEL RACING – das erste Spiel der PXY. Ablauf: Laden → Titel (Rennen läuft im Hintergrund) → Rennen/Zeitjagd → Ergebnis.
@@ -63,7 +64,7 @@ class PixelRacing {
     await progress(0.02, 'Pixelwelt erwacht …');
     if (!world) {
       world = new World();
-      await world.build(this.r.renderer, 'low', this.r.shadowSize, 'afternoon', progress);
+      await world.build(this.r.renderer, 'low', this.r.shadowSize, settings.get('timeOfDay'), progress);
     }
     await progress(0.95, 'Startampel leuchtet …');
     this.startAttract();
@@ -143,7 +144,7 @@ class PixelRacing {
   // ------------------------------------------------------------- Menüs
   private titleItems(): MenuItem[] {
     return [
-      { id: 'race', label: 'PIXELPOKAL', hint: `${settings.get('laps')} Runden gegen ${settings.get('opponents')} Gegner` },
+      { id: 'race', label: 'PIXELPOKAL', hint: `Pixelwald-Ring · ${settings.get('laps')} Runden gegen ${settings.get('opponents')} Gegner` },
       { id: 'timetrial', label: 'ZEITJAGD', hint: 'Allein gegen die Uhr und deinen Geist' },
       { id: 'options', label: 'OPTIONEN' },
       { id: 'quit', label: 'ZUR PXY' },
@@ -155,7 +156,8 @@ class PixelRacing {
       { id: 'laps', label: 'RUNDEN', value: String(settings.get('laps')) },
       { id: 'opponents', label: 'GEGNER', value: String(settings.get('opponents')) },
       { id: 'difficulty', label: 'STÄRKE', value: d[settings.get('difficulty')] },
-      { id: 'camera', label: 'KAMERA', value: RIG_LABELS[settings.get('camera') as RigMode] || 'HINTEN' },
+      { id: 'sky', label: 'HIMMEL', value: moodName(settings.get('timeOfDay')).toUpperCase(), hint: 'Stimmung über dem Pixelwald-Ring' },
+      { id: 'camera', label: 'KAMERA', value: (RIG_LABELS[settings.get('camera') as RigMode] || 'Verfolger').toUpperCase() },
       { id: 'pixel', label: 'PIXEL', value: this.r.mode === 'pixel' ? 'GROB' : 'FEIN', hint: 'GROB: echter Retro-Look, schont den Akku' },
       { id: 'autoGas', label: 'AUTO-GAS', value: settings.get('autoGas') ? 'AN' : 'AUS' },
       { id: 'back', label: 'ZURÜCK' },
@@ -201,6 +203,10 @@ class PixelRacing {
       const m: PixelMode = this.r.mode === 'pixel' ? 'fein' : 'pixel';
       this.r.setMode(m);
       settings.set('pixel', m);
+    }
+    if (id === 'sky') {
+      settings.set('timeOfDay', cyc(['afternoon', 'golden', 'morning', 'noon'] as const, settings.get('timeOfDay')));
+      world?.setTimeOfDay(settings.get('timeOfDay'));
     }
     if (id === 'autoGas') settings.set('autoGas', !settings.get('autoGas'));
     this.input.autoGas = !!settings.get('autoGas');

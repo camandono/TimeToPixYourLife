@@ -6,6 +6,8 @@ export type PxyKey = 'up' | 'down' | 'left' | 'right' | 'cross' | 'circle' | 'sq
 export interface PxyRival {
   name: string;
   look: string;
+  /** true = einer deiner aktiven Gegner aus der App (im Spiel ein Boss mit Krone). */
+  boss?: boolean;
   face(size?: number): HTMLCanvasElement | null;
 }
 

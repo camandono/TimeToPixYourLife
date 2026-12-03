@@ -10,7 +10,11 @@
 - **Gehäuse lange drücken öffnet „Gerät & Design“ nur noch im Pixel-Reiter** – nie hinter der PXY, dem Retro-PC oder einem Fenster (auch der laufende Timer bricht ab, wenn inzwischen ein Vollbild offen ist).
 - **DEV-Knopf** wird bei offener PXY ausgeblendet (lag über dem Gehäuse).
 - **Startbildschirm der PXY** (`67-pxy-spiele.js`): Kacheln mit ◀ ▶ bzw. L R wählen, ✕ oder START startet, HOME zurück. Zweite Kachel „BALD MEHR“ als Platzhalter für kommende Spiele.
-- **Pixel Racing** als erstes PXY-Spiel – Zwischenstand, Welt und Fahrer werden noch umgebaut. Spiele liegen in `tools/games/<id>/` und werden erst beim Start aus `www/games/` nachgeladen.
+- **Pixel Racing** als erstes PXY-Spiel. Spiele liegen in `tools/games/<id>/` und werden erst beim Start aus `www/games/` nachgeladen (die App-Datei wächst nicht).
+  - **Fantasiewelt „Pixelwald-Ring“:** eigener Himmel mit zwei Monden, Polarlicht und Sternen (vier Stimmungen, Option HIMMEL), Sternen-Asphalt, Leucht-Randlinien, Regenbogen-Randsteine, Regenbogenbogen statt Brücke, Bonbon-Pfosten und Kristallmauern mit Pixelmon-Werbung, Riesenpilze, schwebende Inseln mit Wasserfällen nach oben, Geisterschiffe, Riesen-Würfeltiere am Horizont, hüpfende Fans, Sternensee mit Piratenbucht, Pilz-Kathedrale, Glühwürmchen.
+  - **Kostüm-Fahrer:** Tierkostüme mit runder Öffnung vorne, darin dein Pixelmonster bzw. deine Gegner und die Gewohnheits-Bosse aus der App (Bosse mit Krone). Alle Texte auf Deutsch.
+  - Modelle: Kenney (CC0) + eigene Asset-Bibliothek, beim Laden zu wenigen Zeichenaufrufen gebacken (`world/bake.ts`). Modelle liegen nur einmal im Repo (`tools/games/<id>/assets/`).
+- **Tests:** neu `tests/pxy-spiele.test.js` (ohne jsdom): Liste ↔ Quelle ↔ Bau, Startbildschirm, Speicher, Belohnung im Limit, Gegner/Bosse, keine Altnamen.
 
 ## v3.298 – Battle Controller komplett neu (03.12.2026)
 

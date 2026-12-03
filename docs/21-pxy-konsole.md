@@ -68,24 +68,39 @@ Ein Eingabe-Modell für **Touch, Tastatur und Bluetooth-Gamepad** – Spiele fra
 
 Tastenklick leise (`keyClick`, Ruhezone beachtet), kurze Vibration nur bei `S.settings.vib`. Das Gamepad wird nur abgefragt, solange eines verbunden ist (`pxyGpStart/pxyGpPoll`).
 
-## 6. Spiel einbauen (z. B. Kart)
+## 6. Spiele (v3.299)
 
-```js
-pxyRegisterGame('kart', {
-  name: 'Pixel-Kart',
-  start(api) { /* Strecke laden */ },
-  frame(dt, api) { const a = api.axis(); /* … */ api.low.fillRect(0, 0, 240, 136); api.present(); },
-  key(k, down, api) { if (k === 'start' && down) { /* Pause */ } },
-  stop(api) { /* aufräumen */ }
-});
-pxyRun('kart');      // nur bei offener PXY; Schleife läuft nur, solange ein Spiel läuft
-pxyStopGame();       // zurück zum Platzhalter-Bild
-```
+Die PXY öffnet mit dem **Startbildschirm** (`67-pxy-spiele.js`): Kacheln, ◀ ▶ oder L R wählen, ✕/START startet, HOME schließt die Konsole (im Spiel: HOME = zurück zum Startbildschirm). Die letzte Kachel „BALD MEHR“ ist ein Platzhalter.
 
-`api`: `W/H` (480 × 272), `gameW/gameH` (240 × 136), `ctx` (Display), `low` (Pixel-Ebene), `present()`, `down(k)`, `axis()`. `dt` ist auf 0,05 s begrenzt; bei verstecktem Fenster wird kein Bild berechnet. Fehler im Spiel landen im Fehlerprotokoll und beenden das Spiel.
+**Aufbau – ein Spiel = ein Ordner:**
+
+| Ort | Inhalt |
+|---|---|
+| `tools/games/<id>/game.json` | Steckbrief: `id`, `name`, `libs` (z. B. `["three"]`), `entry` |
+| `tools/games/<id>/src/` | Quellcode (TypeScript), Einstieg ruft `pxyRegisterGame(id, def)` auf |
+| `tools/games/<id>/assets/` | Modelle/Bilder – liegen nur hier; `scripts/build.js` kopiert sie nach `www/games/<id>/assets/` |
+| `tools/games/libs/<lib>.js` | gemeinsame Bibliothek (einmal geladen, für alle Spiele) |
+| `src/games/<id>/game.js`, `src/games/lib/<lib>.js` | **fertig gebaut und eingecheckt** (der GitHub-Bau braucht kein npm für Spiele) |
+| `PXY_GAME_LIST` in `67-pxy-spiele.js` | Eintrag für den Startbildschirm (id, Name, Untertitel, libs, Kachelfarben) |
+
+Bauen: `cd tools/games && npm install && npm run build` (oder `node build.mjs pixel-racing`, `--dev` = lesbar). Danach wie immer `node scripts/build.js`. Lizenzen der Fremdteile: `src/games/THIRD-PARTY.md` (three.js MIT, Kenney-Modelle CC0).
+
+**Schnittstelle (`api` im Spiel):** Tasten wie oben (`down`, `axis`, `key`-Rückruf), eigenes Bild einhängen (`mount(el)` – liegt im Display unter Glas und Reflex), `petName()`, `petFace(size)` (Pixelmonster als Pixel-Bild), `rivals(n)` (deine aktiven Gegner zuerst, `boss: true`, dann die Gewohnheits-Bosse ohne Sucht-Monster; je mit `face(size)`), `store.get/set` (eigener Speicher `S.pxy.games[id]`, max. 20 KB), `reward({coins, fun, xp, score})` (Münzen im täglichen Minispiel-Limit), `sound()`/`volume()`/`reduced()`, `asset(pfad)`, `quit()`.
+
+**Neues Spiel hinzufügen:** Ordner `tools/games/<id>/` mit `game.json` anlegen → bauen → Eintrag in `PXY_GAME_LIST` → `tests/pxy-spiele.test.js` prüft automatisch, dass Liste, Quelle und Bau zusammenpassen.
+
+### 6.1 Pixel Racing
+
+Kart-Rennen im Pixelmon-Universum auf dem **Pixelwald-Ring** (rund 860 m). Bild in 240 × 136 (GROB) oder 480 × 272 (FEIN) mit Retro-Filter (Farbstufen, Bayer-Raster, Vignette, Tempo-Streifen).
+
+- **Fahrer:** Tierkostüme aus der Asset-Bibliothek (`tools/games/pixel-racing/src/world/assetLibrary.ts`) mit runder Öffnung vorne – darin das Gesicht: dein Pixelmonster bzw. die Gegner/Bosse aus der App. Bosse tragen eine Krone und fahren etwas größere Karts (`kart/kartModel.ts`, Fahrerfeld `kart/roster.ts`).
+- **Welt:** eigener Himmel (zwei Monde, Polarlicht, Sterne, vier Stimmungen: Sternendämmerung, Glutnacht, Bonbon-Morgen, Zauberhimmel), Sternen-Asphalt, Regenbogen-Randsteine und -Bogen, Riesenpilze, Zauber- und Kristallbäume, schwebende Inseln mit Wasserfällen nach oben, Geisterschiffe, Riesen-Würfeltiere am Horizont, hüpfende Fans, Sternensee mit Piratenbucht, Pilz-Kathedrale, Glühwürmchen (`track/scenery.ts`, `render/environment.ts`).
+- **Leistung:** Modelle werden beim Laden „gebacken“ (`world/bake.ts`): einfarbige Teile wandern als Eckfarbe in einen gemeinsamen Topf, Wiederholtes wird instanziert, Einzelstücke verschmolzen. Richtwert im Rennen: ca. 200–300 Zeichenaufrufe inkl. Schatten.
+- **Menü:** PIXELPOKAL (Rennen), ZEITJAGD (gegen die Uhr und deinen Geist), OPTIONEN (Runden, Gegner, Stärke, Himmel, Kamera, Pixel GROB/FEIN, Auto-Gas), ZUR PXY.
+- **Steuerung:** ✕ Gas, □ oder ▼ Bremse, Nub/Kreuz lenken, L Blick zurück, △ zurücksetzen, SELECT Kamera, START Pause.
+- **Belohnung:** 8–30 Münzen je nach Platz (im Tageslimit der Minispiele), Bestzeit im Spiel-Speicher.
 
 ## 7. Offen
 
 - Freischaltung an ein Pixel-Update koppeln (aktuell immer sichtbar).
-- Spiele-Auswahl (XMB-artiges Menü) auf dem Display, sobald es das erste Spiel gibt.
 - Lautstärke-/Helligkeitstasten gibt es bewusst nicht.

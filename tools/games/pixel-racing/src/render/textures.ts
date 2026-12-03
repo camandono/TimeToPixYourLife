@@ -155,31 +155,6 @@ export function grassDetail(): THREE.Texture {
   });
 }
 
-/** 2x2 twill carbon-fibre weave. */
-export function carbon(): THREE.Texture {
-  return cached('carbon', () => {
-    const S = 256;
-    const { c, ctx } = canvas(S, S);
-    const cell = 16;
-    for (let y = 0; y < S / cell; y++) {
-      for (let x = 0; x < S / cell; x++) {
-        const horizontal = ((x + y) >> 1) % 2 === 0;
-        const g = ctx.createLinearGradient(
-          x * cell,
-          y * cell,
-          horizontal ? x * cell : (x + 1) * cell,
-          horizontal ? (y + 1) * cell : y * cell,
-        );
-        g.addColorStop(0, '#0d0d0f');
-        g.addColorStop(0.5, horizontal ? '#34353a' : '#26272b');
-        g.addColorStop(1, '#0d0d0f');
-        ctx.fillStyle = g;
-        ctx.fillRect(x * cell, y * cell, cell, cell);
-      }
-    }
-    return toTexture(c, { repeat: true });
-  });
-}
 
 /** Red/white kerb stripes; v runs along the track. */
 export function kerb(): THREE.Texture {
@@ -221,92 +196,8 @@ export function checker(cols = 12, rows = 2): THREE.Texture {
   });
 }
 
-/** Sidewall lettering; x maps to angle around the wheel, y to radius. */
-export function tireSidewall(): THREE.Texture {
-  return cached('sidewall', () => {
-    const W = 2048;
-    const H = 96;
-    const { c, ctx } = canvas(W, H);
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(235,235,235,0.92)';
-    ctx.textBaseline = 'middle';
-    for (let k = 0; k < 2; k++) {
-      const x0 = k * (W / 2);
-      ctx.font = 'italic 900 64px "Titillium Web", Arial, sans-serif';
-      ctx.fillText('GR KART', x0 + 90, H / 2 + 4);
-      ctx.font = '600 34px "Titillium Web", Arial, sans-serif';
-      ctx.fillText('SLICK · 11x7.10-5', x0 + 470, H / 2 + 4);
-      ctx.fillStyle = '#e0001b';
-      ctx.fillRect(x0 + 60, 18, 18, H - 36);
-      ctx.fillStyle = 'rgba(235,235,235,0.92)';
-    }
-    const t = toTexture(c);
-    t.wrapS = THREE.RepeatWrapping;
-    return t;
-  });
-}
 
-export function numberPlate(num: number, accent: string): THREE.Texture {
-  const { c, ctx } = canvas(256, 256);
-  ctx.fillStyle = '#fbfbf9';
-  ctx.fillRect(0, 0, 256, 256);
-  ctx.fillStyle = accent;
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(256, 0);
-  ctx.lineTo(256, 40);
-  ctx.lineTo(0, 64);
-  ctx.fill();
-  ctx.fillStyle = '#111';
-  ctx.beginPath();
-  ctx.moveTo(0, 64);
-  ctx.lineTo(256, 40);
-  ctx.lineTo(256, 52);
-  ctx.lineTo(0, 76);
-  ctx.fill();
-  ctx.fillStyle = '#111';
-  ctx.font = 'italic 900 150px "Titillium Web", Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(String(num), 128, 160);
-  return toTexture(c);
-}
 
-/** Equirectangular helmet livery: white shell with sweeping accent stripes. */
-export function helmet(accent: string, second: string): THREE.Texture {
-  const W = 512;
-  const H = 256;
-  const { c, ctx } = canvas(W, H);
-  ctx.fillStyle = '#f7f7f5';
-  ctx.fillRect(0, 0, W, H);
-  // Sweeping stripes on both sides of the shell (u=0.25 / u=0.75 are the sides)
-  for (const side of [0.25, 0.75]) {
-    const cx = side * W;
-    const dir = side < 0.5 ? 1 : -1;
-    ctx.save();
-    ctx.translate(cx, H * 0.52);
-    ctx.scale(dir, 1);
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.moveTo(-120, 30);
-    ctx.quadraticCurveTo(0, -40, 120, -10);
-    ctx.lineTo(120, 12);
-    ctx.quadraticCurveTo(0, -12, -120, 52);
-    ctx.fill();
-    ctx.fillStyle = second;
-    ctx.beginPath();
-    ctx.moveTo(-120, 58);
-    ctx.quadraticCurveTo(0, -4, 120, 18);
-    ctx.lineTo(120, 26);
-    ctx.quadraticCurveTo(0, 8, -120, 68);
-    ctx.fill();
-    ctx.restore();
-  }
-  // top centre stripe
-  ctx.fillStyle = accent;
-  ctx.fillRect(0, 0, W, 10);
-  return toTexture(c);
-}
 
 export function banner(text: string, bg: string, fg: string, accent?: string, w = 1024, h = 128): THREE.Texture {
   return cached(`banner:${text}:${bg}:${fg}:${accent}:${w}`, () => {
@@ -415,81 +306,8 @@ export function rubberBand(): THREE.Texture {
   });
 }
 
-/** Radial vignette used under the showroom kart as a fake contact shadow. */
-export function contactShadow(): THREE.Texture {
-  return cached('contact', () => {
-    const S = 256;
-    const { c, ctx } = canvas(S, S);
-    const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-    g.addColorStop(0, 'rgba(0,0,0,0.85)');
-    g.addColorStop(0.45, 'rgba(0,0,0,0.5)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, S, S);
-    return toTexture(c);
-  });
-}
 
-/** Brake disc with drilled holes. */
-export function brakeDisc(): THREE.Texture {
-  return cached('disc', () => {
-    const S = 256;
-    const { c, ctx } = canvas(S, S);
-    const g = ctx.createRadialGradient(S / 2, S / 2, S * 0.2, S / 2, S / 2, S / 2);
-    g.addColorStop(0, '#666');
-    g.addColorStop(0.3, '#b8b8b8');
-    g.addColorStop(0.98, '#9a9a9a');
-    g.addColorStop(1, '#555');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(S / 2, S / 2, S / 2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#222';
-    for (let ring = 0; ring < 2; ring++) {
-      const r = S * (0.33 + ring * 0.09);
-      for (let i = 0; i < 18; i++) {
-        const a = (i / 18) * Math.PI * 2 + ring * 0.17;
-        ctx.beginPath();
-        ctx.arc(S / 2 + Math.cos(a) * r, S / 2 + Math.sin(a) * r, 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    ctx.beginPath();
-    ctx.arc(S / 2, S / 2, S * 0.18, 0, Math.PI * 2);
-    ctx.fill();
-    return toTexture(c);
-  });
-}
 
-/** Floor texture for the showroom: subtle radial gradient + faint grid. */
-export function studioFloor(): THREE.Texture {
-  return cached('studio', () => {
-    const S = 1024;
-    const { c, ctx } = canvas(S, S);
-    const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-    g.addColorStop(0, '#2a2a2e');
-    g.addColorStop(0.6, '#141416');
-    g.addColorStop(1, '#070708');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, S, S);
-    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= S; i += 32) {
-      ctx.beginPath();
-      ctx.moveTo(i, 0);
-      ctx.lineTo(i, S);
-      ctx.moveTo(0, i);
-      ctx.lineTo(S, i);
-      ctx.stroke();
-    }
-    ctx.strokeStyle = 'rgba(224,0,27,0.5)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(S / 2, S / 2, S * 0.3, 0, Math.PI * 2);
-    ctx.stroke();
-    return toTexture(c);
-  });
-}
 
 /** Aufgemalte Schrift auf der Strecke (z. B. „PIXELMON“). */
 export function paintedText(text: string, w = 512, h = 128): THREE.Texture {

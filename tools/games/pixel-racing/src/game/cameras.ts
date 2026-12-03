@@ -9,13 +9,13 @@ import type { Racer } from './racer';
 export type RigMode = 'chase' | 'far' | 'cockpit' | 'tv' | 'heli' | 'orbit' | 'bumper';
 
 export const RIG_LABELS: Record<RigMode, string> = {
-  chase: 'Chase cam',
-  far: 'Far chase',
-  cockpit: 'Helmet cam',
-  tv: 'TV cam',
-  heli: 'Heli cam',
-  orbit: 'Orbit cam',
-  bumper: 'Bumper cam',
+  chase: 'Verfolger',
+  far: 'Weit',
+  cockpit: 'Kostüm-Blick',
+  tv: 'Pixel-TV',
+  heli: 'Wolkenkamera',
+  orbit: 'Rundflug',
+  bumper: 'Stoßstange',
 };
 
 export class CameraRig {

@@ -6,7 +6,7 @@ import { DIM } from './kartSpecs';
 // Planar vehicle dynamics for a direct-drive kart:
 //  • bicycle model with Pacejka "magic formula" lateral tyre forces
 //  • rear-only brakes and drive through a solid axle (combined-slip friction circle)
-//  • centrifugal clutch + torque curve for the 215 cc four-stroke, rev limiter
+//  • centrifugal clutch + torque curve for the Pixel-Motor, rev limiter
 //  • longitudinal load transfer, slope gravity, aero drag, rolling resistance
 //  • per-wheel surfaces: asphalt / kerb / grass
 
@@ -44,7 +44,7 @@ export const KART_PARAMS = {
   halfWidth: 0.58,
 };
 
-// Torque curve (rpm → N·m) for the 215 cc single — broad, flat, forgiving.
+// Torque curve (rpm → N·m) for the Pixel-Motor — broad, flat, forgiving.
 const TORQUE: [number, number][] = [
   [0, 0],
   [1500, 11.5],

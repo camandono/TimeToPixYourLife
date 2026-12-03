@@ -43,12 +43,12 @@ function pxyPetFace(size = 64) {
 }
 /* Gegner aus der App: zuerst deine aktiven Gegner/Bosse, dann die übrigen Gewohnheits-Bosse (ohne Sucht-Monster) */
 function pxyRivals(n = 7) {
-  const out = [], seen = new Set(), add = (look, name) => { if (!look || seen.has(look) || out.length >= n) return; seen.add(look); out.push({ look, name: String(name || look) }); };
+  const out = [], seen = new Set(), add = (look, name, boss) => { if (!look || seen.has(look) || out.length >= n) return; seen.add(look); out.push({ look, name: String(name || look), boss: !!boss }); };
   try {
-    (S.foes || []).filter(f => f && !f.dead && f.look).forEach(f => add(f.look, f.name));
-    (typeof FOES !== 'undefined' ? FOES : []).filter(f => !f.addict).forEach(f => add(f.look, f.name));
+    (S.foes || []).filter(f => f && !f.dead && f.look).forEach(f => add(f.look, f.name, true));   // deine aktiven Gegner = Bosse im Spiel
+    (typeof FOES !== 'undefined' ? FOES : []).filter(f => !f.addict).forEach(f => add(f.look, f.name, false));
   } catch (e) { logErr('pxy:rivals', e); }
-  return out.map(r => ({ name: r.name, look: r.look, face: size => { try { return typeof foeThumb === 'function' ? foeThumb(r.look, size || 64) : null; } catch (e) { logErr('pxy:foe', e); return null; } } }));
+  return out.map(r => ({ name: r.name, look: r.look, boss: r.boss, face: size => { try { return typeof foeThumb === 'function' ? foeThumb(r.look, size || 64) : null; } catch (e) { logErr('pxy:foe', e); return null; } } }));
 }
 function pxySoundOk() { const s = (S && S.settings) || {}; return !!(s.sound !== false && !s.mute && !(typeof soundQuiet === 'function' && soundQuiet())); }
 function pxyMount(el) { const scr = document.querySelector('#pxy .pxyscr'); if (!scr || !el) return false; scr.insertBefore(el, scr.querySelector('.pxygloss')); (_pxy.mounted || (_pxy.mounted = [])).push(el); return true; }

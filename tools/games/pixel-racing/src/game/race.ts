@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { PxyInput as Input } from '../core/pxyInput';
 import { clamp, rng } from '../core/math';
 import type { CameraMode, Difficulty } from '../core/settings';
-import { LIVERIES } from '../kart/kartModel';
+import { playerLivery, rivalLiveries } from '../kart/roster';
 import { audio, type EngineVoice } from '../audio/audio';
 import { AIDriver } from './ai';
 import { CameraRig, RIG_LABELS, RigMode } from './cameras';
@@ -109,12 +109,13 @@ export class Race {
     const rand = rng((Date.now() & 0xffff) + 7);
     const count = this.mode === 'timetrial' ? 1 : this.mode === 'attract' ? 8 : 1 + clamp(this.opts.opponents, 0, 7);
     const playerSlot = this.mode === 'race' ? Math.min(count - 1, 4) : -1;
-    // attract mode uses every livery; the red #1 gets an AI driver name
-    const aiLiveries = this.mode === 'attract' ? [{ ...LIVERIES[0], name: 'Kenta Arai', code: 'ARA' }, ...LIVERIES.slice(1)] : LIVERIES.slice(1);
+    // Fahrerfeld aus der App (Gegner/Bosse mit ihren Gesichtern), du mit deinem Pixelmonster
+    const me = playerLivery();
+    const aiLiveries = rivalLiveries(Math.max(1, count - (this.mode === 'attract' ? 0 : 1)));
     let aiIdx = 0;
     for (let slot = 0; slot < count; slot++) {
       const isPlayer = this.mode !== 'attract' && (this.mode === 'timetrial' || slot === playerSlot);
-      const livery = isPlayer ? LIVERIES[0] : aiLiveries[aiIdx++ % aiLiveries.length];
+      const livery = isPlayer ? me : aiLiveries[aiIdx++ % aiLiveries.length];
       const base = this.mode === 'attract' ? 0.95 : SKILL[this.opts.difficulty];
       const ai = isPlayer
         ? null
@@ -126,7 +127,7 @@ export class Race {
           });
       const r = new Racer(slot, livery, isPlayer, ai);
       if (isPlayer) {
-        r.name = 'You';
+        r.name = me.name;
         this.player = r;
         r.phys.assist = this.opts.assist;
         if (this.opts.autopilot) r.ai = new AIDriver({ skill: 0.95, aggression: 0.5, consistency: 0.97, reaction: 0.15 });
@@ -158,7 +159,7 @@ export class Race {
 
   private spawnGhost() {
     if (this.ghostRacer) return;
-    const g = new Racer(99, LIVERIES[0], false, null, 'ghost');
+    const g = new Racer(99, playerLivery(), false, null, 'ghost');
     g.isGhost = true;
     this.ghostRacer = g;
     g.model.root.visible = false;
@@ -219,7 +220,7 @@ export class Race {
         this.racers.forEach((r) => (r.lapStart = 0));
         audio.beep(1040, 0.5, 0.28);
         this.excitement = 1;
-        this.events.message('GO!', 'big', 1.2);
+        this.events.message('LOS!', 'big', 1.2);
         input.rumble(0.3, 0.6, 250);
       }
     }
@@ -232,7 +233,7 @@ export class Race {
       this.player.controls.brake = c.brake;
       if (input.consume('reset') && (this.state === 'running' || this.state === 'finished')) {
         this.player.resetToTrack(this.world.track);
-        this.events.message('Marshal assist — back on track', 'info', 1.6);
+        this.events.message('Ein Pixel-Geist setzt dich zurück', 'info', 1.6);
       }
     }
     if (input.consume('camera') && this.player && this.state !== 'finished') {
@@ -262,12 +263,12 @@ export class Race {
     // player hints
     if (this.player && this.state === 'running' && !this.player.finished) {
       const P = this.player.phys;
-      if (this.player.wrongWay > 1.2) this.events.message('WRONG WAY', 'bad', 0.3);
+      if (this.player.wrongWay > 1.2) this.events.message('FALSCHE RICHTUNG', 'bad', 0.3);
       if (Math.abs(P.speed) < 0.6 && this.player.controls.throttle > 0.5) this.player.stuckTime += dt;
       else this.player.stuckTime = 0;
       if (this.player.stuckTime > 2.5 && performance.now() - this.stuckHintShown > 4000) {
         this.stuckHintShown = performance.now();
-        this.events.message('Stuck? Press R to reset', 'info', 2.5);
+        this.events.message('Fest? △ setzt dich zurück', 'info', 2.5);
       }
     }
     if (this.state === 'finished') {
@@ -290,7 +291,7 @@ export class Race {
     if (this.mode === 'timetrial') {
       this.state = 'running';
       this.raceTime = 0;
-      this.events.message('Time Trial — the clock starts at the line', 'info', 2.5);
+      this.events.message('Zeitjagd – die Uhr startet an der Linie', 'info', 2.5);
     }
   }
 
@@ -350,7 +351,7 @@ export class Race {
         r.lapStart = this.raceTime;
         this.ghostRec.reset();
         this.curSectors = [];
-        this.events.message('Lap started', 'info', 1);
+        this.events.message('Runde läuft', 'info', 1);
         return;
       }
       const lapTime = this.raceTime - r.lapStart;
@@ -364,9 +365,9 @@ export class Race {
         this.ghostRec = new GhostLap();
         this.bestSectors = this.curSectors.slice();
         this.spawnGhost();
-        this.events.message(`NEW BEST  ${fmt(lapTime)}`, 'purple', 3);
+        this.events.message(`NEUE BESTZEIT  ${fmt(lapTime)}`, 'purple', 3);
       } else {
-        this.events.message(`LAP  ${fmt(lapTime)}   (+${(lapTime - prevBest).toFixed(3)})`, 'info', 2.5);
+        this.events.message(`RUNDE  ${fmt(lapTime)}   (+${(lapTime - prevBest).toFixed(3)})`, 'info', 2.5);
         this.ghostRec.reset();
       }
       r.bestLap = Math.min(r.bestLap, lapTime);
@@ -389,7 +390,7 @@ export class Race {
         this.finishTimer = 0;
         this.excitement = 1;
         const pos = this.positionOf(r);
-        this.events.message(pos === 1 ? 'WINNER!' : `FINISHED  P${pos}`, 'big', 3);
+        this.events.message(pos === 1 ? 'SIEG!' : `ZIEL – PLATZ ${pos}`, 'big', 3);
         // hand the player's kart to an AI for the cool-down lap
         r.ai = new AIDriver({ skill: 0.7, aggression: 0, consistency: 1, reaction: 0 });
         this.rig.setMode('tv');
@@ -399,9 +400,9 @@ export class Race {
     if (r.isPlayer) {
       const lapNo = completed + 1;
       const tag = lapTime <= overallBest + 1e-6 ? 'purple' : wasBest ? 'good' : 'info';
-      this.events.lapSplit?.(`Lap ${completed}  ${fmt(lapTime)}`, tag === 'info' ? 'good' : tag);
-      if (lapNo === this.opts.laps) this.events.message('FINAL LAP', 'big', 2);
-      else this.events.message(`LAP ${lapNo} / ${this.opts.laps}`, 'info', 1.6);
+      this.events.lapSplit?.(`Runde ${completed}  ${fmt(lapTime)}`, tag === 'info' ? 'good' : tag);
+      if (lapNo === this.opts.laps) this.events.message('LETZTE RUNDE', 'big', 2);
+      else this.events.message(`RUNDE ${lapNo} / ${this.opts.laps}`, 'info', 1.6);
     }
   }
 
@@ -451,7 +452,7 @@ export class Race {
   standings(): Standing[] {
     const ord = this.order();
     return ord.map((r, i) => ({
-      code: r.isPlayer ? 'YOU' : r.code,
+      code: r.code,
       name: r.name,
       color: r.livery.accent,
       gap: i === 0 ? 0 : r.finished ? r.finishTime - ord[0].finishTime : r.gap,
@@ -477,7 +478,7 @@ export class Race {
       const gap = i === 0 ? fmt(time) : `+${(time - (leader.finished ? leader.finishTime : time)).toFixed(3)}`;
       return {
         pos: i + 1,
-        name: r.isPlayer ? 'You' : r.name,
+        name: r.name,
         code: r.code,
         color: r.livery.accent,
         time,
