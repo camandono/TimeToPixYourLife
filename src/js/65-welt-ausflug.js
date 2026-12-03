@@ -329,7 +329,7 @@ function walkScan(o, ts, force) {
   if (!need) return; o.scanT = ts;
   const vv = window.visualViewport, vb = vv ? vv.offsetTop + vv.height : innerHeight; // offene Tastatur: unten ist dann kein Platz
   const top = ((document.getElementById('topbar') || {}).offsetHeight || 48) + 6, bot = Math.min(innerHeight, vb) - 2, list = [];
-  const add = (el, typ, tag, key) => { if (el.closest('.playbar, #bepad')) return; const r = taktRect(el);   // v3.278: Spielwiesen-Leiste ist keine Plattform
+  const add = (el, typ, tag, key) => { if (el.closest('.playbar, #btlpad')) return; const r = taktRect(el);   // v3.278: Spielwiesen-Leiste ist keine Plattform
    // v3.243: Messung einmal pro Bild (02-takt.js)
     if (r.width >= 28 && r.height > 6 && r.top >= top && r.top <= bot && r.right > 0 && r.left < innerWidth) {
     const arc = walkArcOf(el, r), x1 = Math.max(0, arc ? arc.cx - arc.rx * arc.lim : r.left), x2 = Math.min(innerWidth, arc ? arc.cx + arc.rx * arc.lim : r.right);   // v3.242: Ei = runde Oberkante
@@ -473,6 +473,7 @@ function walkGrabOk(w, o) { return w.phase === 'out' && !o.hidden && !['portal',
 function walkPtrDown(w, e) {
   const o = w.o; if (!o) return; const ts = performance.now(); if (w.gr || w.pr) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (e.target && e.target.closest && e.target.closest('#btlpad')) return;   // v3.298: Battle Controller – kein Ausweichen, kein Hochnehmen
   if (walkGrabOk(w, o) && walkGrabHit(o, e.clientX, e.clientY)) { w.pr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: ts, timer: setTimeout(() => { try { walkGrabGo(w); } catch (er) { logErr('65:grabgo', er); } }, WALK_CFG.grabMs) }; return; }
   walkDodge(o, e.clientX, e.clientY, ts);
 }

@@ -98,3 +98,25 @@ test('v3.235: Wischen über die Tastatur tippt Tasten der Reihe nach, mehrere Fi
 test('v3.236: Finger rutscht ab → Taste geht hoch, nächste drückt nur wenn da eine ist', () => {
   assert.match(SRC, /const go = \(id, p, k\) => \{ if \(k === p\.b\) return; lift\(id, p\); if \(!k\) return; p\.b = k;/);
 });
+
+/* v3.297 (Andi): Retro-PC wie ein echter alter PC – Titelleiste mit X, Knöpfe unten am Monitor, kein Weiß dahinter, große Konsole */
+test('v3.297 Gehäuse: Titelleiste mit X, Knöpfe am Monitorrahmen, Netzschalter, keine „.rbar“ (erbte Weiß vom Fortschrittsbalken)', () => {
+  const css = R('css/69-retro-pc.css');
+  assert.match(SRC, /<div class="rpcwin">[^`]*<span id="rpctitle">[^`]*<button type="button" id="rpcx"/);
+  assert.match(SRC, /<div class="rpcctl"><button type="button" id="rpcback">[^`]*id="rpcphos"[^`]*id="rpcoff"/, 'Knöpfe unten am Monitor');
+  assert.ok(SRC.indexOf('id="rpcglass"') < SRC.indexOf('class="rpcctl"'), 'Knopfleiste liegt UNTER dem Bildschirm');
+  assert.doesNotMatch(SRC, /class="rbar"/); assert.doesNotMatch(css, /\.rbar/);
+  assert.match(SRC, /querySelector\('#rpcx'\)\.onclick = \(\) => \{ sfx\('sel'\); rpcExit\(\); \}/, 'X schließt');
+  assert.match(SRC, /querySelector\('#rpcoff'\)\.onclick = \(\) => \{ sfx\('switch'\); rpcPower\(!_rpc\.power\); \}/, 'AUS schaltet aus/ein');
+  assert.match(SRC, /querySelector\('#rpcpwr'\)\.onclick/);
+  assert.match(css, /#rpc \.rcon\{height:45%!important/, 'Konsole knapp die Hälfte');
+});
+
+test('v3.297 Kontrast: Beschriftungen am Gehäuse erfüllen WCAG AA (≥ 4,5:1)', () => {
+  const lum = h => { const v = h.replace('#', '').match(/../g).map(x => parseInt(x, 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const css = R('css/69-retro-pc.css'), has = s => assert.ok(css.includes(s), s);
+  has('color:#f3ecd8'); has('linear-gradient(180deg,#3a352b,#24201a)'); has('color:#3b3326'); has('color:#4d4433'); has('color:#1b1710');
+  for (const [fg, bg, w] of [['#f3ecd8', '#3a352b', 'Knopf-Schrift'], ['#9dffb5', '#3a352b', 'GRÜN'], ['#ffd28a', '#3a352b', 'BERNSTEIN'], ['#3b3326', '#bfb594', 'Typenschild'], ['#4d4433', '#c4bb9e', 'Gehäuse-Plakette'], ['#ffffff', '#2d4fb4', 'Titel'], ['#1b1710', '#d8cfb4', 'X']])
+    assert.ok(ratio(fg, bg) >= 4.5, `${w}: ${ratio(fg, bg).toFixed(2)}`);
+});

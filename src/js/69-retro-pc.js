@@ -126,6 +126,7 @@ const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', mau
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
   t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'PX-OS 1.0'; b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
+  const off = document.getElementById('rpcoff'); if (off) off.textContent = _rpc.power ? 'AUS' : 'EIN';   // v3.297
 }
 function rpcKbdShow(on) { const k = document.getElementById('rpckbd'); if (k) k.style.display = on ? '' : 'none'; }
 function rpcGo(app) { // Programm wechseln (null = Desktop)
@@ -259,8 +260,13 @@ function rpcDiskRender() {
 function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-Bereich statt eines Fensters
   const old = document.getElementById('rpc'); if (old) return old; track('rpc_open'); document.body.classList.add('rpcopen'); rpcQuietBehind(); _rpc.exiting = false; if (typeof saverSysBars === 'function') saverSysBars(true);   // v3.276: Android-Leisten weg (echtes Vollbild)
   const el = document.createElement('div'); el.id = 'rpc'; if (rpcReduced()) el.classList.add('rm');
-  el.innerHTML = `<div id="rpcglass" class="${_rpc.phos}"><div class="rbar"><button id="rpcback">&lt; DESKTOP</button><span id="rpctitle">PX-OS 1.0</span><button id="rpcphos">GRÜN</button><button id="rpcoff">AUS</button></div>
-      <div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
+  /* v3.297 (Andi): wie ein echter PC der 80er/90er – Fenster-Titelleiste mit X oben, beiger Röhrenmonitor (Knöpfe unten am Rahmen,
+     dunkel mit heller Schrift, kein Weiß dahinter), darunter das Rechnergehäuse mit Laufwerk und rotem Netzschalter. Die alte Leiste hieß
+     „.rbar“ und erbte von der gleichnamigen Fortschrittsbalken-Klasse (30-v2-components.css) einen weißen Hintergrund. */
+  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">PX-OS 1.0</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
+    <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
+      <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
+    <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">PX 286</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
     <div id="rpckbd" style="display:none">${rpcKbdHtml()}<div id="rpcmon"><div class="rmi">${rpcPetHtml(34)}</div></div></div>`;
   document.body.appendChild(el); hydrate(el); _rpc.bx = 0; _rpc.by = 0; _rpc.ballOut = false; _rpc.diskBusy = false;
   { // Tastatur: mehrere Finger gleichzeitig, und mit der Hand über die Tasten wischen tippt sie der Reihe nach (Glissando)
@@ -282,7 +288,9 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
     else if (k) { S.settings.keyset = k.dataset.ks; save(); track('rpc_keyset', {id: k.dataset.ks}); rpcKey('key', 2); setTimeout(() => rpcKey('keyup', 2), 80); rpcRender(); } });
   el.querySelector('#rpcglass').addEventListener('pointerdown', () => { if (_rpc.booting) rpcBootDone(); });
   el.querySelector('#rpcback').onclick = () => { sfx('sel'); rpcGo(null); };
-  el.querySelector('#rpcoff').onclick = () => rpcExit();
+  el.querySelector('#rpcoff').onclick = () => { sfx('switch'); rpcPower(!_rpc.power); };   // v3.297: AUS schaltet den PC aus (EIN wieder an) – Schließen geht über das X
+  el.querySelector('#rpcx').onclick = () => { sfx('sel'); rpcExit(); };
+  el.querySelector('#rpcpwr').onclick = () => { sfx('switch'); rpcPower(!_rpc.power); };   // roter Netzschalter am Gehäuse
   el.querySelector('#rpcon').onclick = () => rpcBoot();
   el.querySelector('#rpcphos').onclick = () => { _rpc.phos = _rpc.phos === 'g' ? 'a' : 'g'; const gl = document.getElementById('rpcglass'); gl.classList.toggle('g', _rpc.phos === 'g'); gl.classList.toggle('a', _rpc.phos === 'a'); rpcBar(); sfx('switch'); };
   rpcBoot(); return el;

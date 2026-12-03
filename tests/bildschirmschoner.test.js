@@ -31,11 +31,11 @@ test('Freischaltung: erst mit Update 2.0 (PIXEL-OS 2.0) – Entwicklermodus sofo
 
 test('Knopf „Schoner“ steht im Bereich Update-Funktionen direkt neben „Tor“', () => {
   const a = app(); a.ev(`fwState().ver = 2; null`);
-  assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal', 'saver']);   // v3.278: PX-OS als erster Knopf
+  assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal', 'saver', 'pxy']);   // v3.278: PX-OS als erster Knopf · v3.296: PXY neben dem Schoner
   assert.equal(J(a, `updFnList()[2][1]`), 'Schoner');
   a.ev(`foldSet('updfn', true); null`);
   assert.equal(J(a, `(() => { const d = document.createElement('div'); d.innerHTML = updFnHtml(); return [...d.querySelectorAll('[data-act]')].map(b => b.dataset.act); })()`).join(), 'pxos,portal,saver');
-  a.ev(`fwState().ver = 1; null`); assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal'], 'vor Update 2.0 kein Schoner-Knopf');
+  a.ev(`fwState().ver = 1; null`); assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal', 'pxy'], 'vor Update 2.0 kein Schoner-Knopf');
 });
 
 test('Einstellungen: Standardtext „Send Pix“; kaputte oder zu lange Werte werden repariert', () => {

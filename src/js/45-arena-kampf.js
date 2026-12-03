@@ -294,7 +294,7 @@ function akDestructionAct(id, ts) {
     const kind = counterKinds[Math.floor(Math.random() * counterKinds.length)];
     A.turn = Object.assign({who: 'pet', kind, t0: ts, hit: false}, AK_CFG[kind]);
     A.who = 'boss'; // Nächster wäre Boss, aber Pixelmonster kontert sofort
-    bcSay('⚡ ' + (S.pet.name || 'Pixelmonster') + ' kontert mit ' + kind + '!', 1500);
+    if (typeof btSay === 'function') btSay('⚡ ' + (S.pet.name || 'Pixelmonster') + ' kontert mit ' + kind + '!', 1500);   // v3.298: Battle Controller neu
   }
 }
 

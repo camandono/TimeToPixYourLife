@@ -1,11 +1,7 @@
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
 body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpc{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#0b0a08;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
-#rpcglass{position:relative;flex:1;min-height:0;margin:6px 6px 0;border-radius:26px/34px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 60px rgba(0,0,0,.9),0 0 0 3px #1c1913}
-#rpc .rbar{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font-family:'VT323',monospace;font-size:19px;line-height:20px;color:var(--ph);text-shadow:0 0 4px var(--ph),0 0 10px var(--phg);border-bottom:1px solid var(--phg);position:relative;z-index:2;opacity:0;pointer-events:none}
-#rpcglass.on .rbar{opacity:1;pointer-events:auto}
-#rpc .rbar button{font:inherit;color:inherit;text-shadow:inherit;background:transparent;border:1px solid var(--ph);border-radius:0;min-height:0;padding:0 8px;box-shadow:none}
-#rpc .rbar button:active{background:var(--ph);color:#061008;text-shadow:none}
+#rpcglass{position:relative;flex:1;min-height:0;margin:0;border-radius:26px/34px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 60px rgba(0,0,0,.9),0 0 0 3px #1c1913}
 #rpctitle{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #rpcscr{position:relative;flex:1;min-height:0;box-sizing:border-box;padding:10px 16px 14px;overflow:hidden;font-family:'VT323',monospace;font-size:20px;line-height:20px;color:var(--ph);text-shadow:0 0 4px var(--ph),0 0 10px var(--phg);white-space:pre-wrap;word-break:break-all;opacity:0}
 #rpcglass.on #rpcscr{opacity:1}
@@ -33,7 +29,7 @@ body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpcon{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:#1c1a15;color:#9d9886;border:2px solid #4a463a;font:700 11px var(--pf);padding:12px 16px;min-height:0}
 #rpc.off #rpcon{display:block}
 /* Tastatur unten */
-#rpckbd{touch-action:none;position:relative;margin:6px 6px 0;background:#cfc6aa;border-radius:8px 8px 0 0;padding:8px 5px 9px;box-shadow:inset -3px -3px 0 #a99f80,inset 3px 3px 0 #e8e1cc}
+#rpckbd{touch-action:none;position:relative;margin:6px 8px 0;background:#cfc6aa;border-radius:8px 8px 0 0;padding:8px 5px 9px;box-shadow:inset -3px -3px 0 #a99f80,inset 3px 3px 0 #e8e1cc}
 #rpcmon{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:3;display:none;transition:left .15s steps(3),top .15s steps(3)}
 #rpcmon .rmi{width:34px;height:34px}
 #rpc.rm #rpcmon,#rpc.rm #rpcball,#rpc.rm .rfmon{transition:none}
@@ -69,9 +65,6 @@ body.rpcopen{overflow:hidden;overscroll-behavior:none}
 .morepanel .menu button.mt-retro{background:linear-gradient(#123a1c,#123a1c) right 9px bottom 8px/18px 11px no-repeat,linear-gradient(var(--mo),var(--mo)) right 6px bottom 5px/24px 17px no-repeat,#fff!important}
 
 /* v3.276 (Andi: „oben kann man die Buttons nicht gut lesen“): Kopfleiste größer, gefüllte Knöpfe mit dunkler Schrift */
-#rpc .rbar{font-size:22px;line-height:24px;padding:14px 14px 8px;gap:10px}
-#rpc .rbar button{background:var(--ph);color:#061008;text-shadow:none;border:2px solid var(--ph);padding:4px 10px;min-height:34px;font-weight:700;border-radius:3px}
-#rpc .rbar button:active{background:transparent;color:var(--ph)}
 /* v3.277 Spielwiese (Prototyp, 69-spielwiese.js): Vollbild-Fläche, keine Reiter-Leiste */
 body.playopen #nav,body.playopen #topbar{display:none!important}
 .playv{position:fixed;inset:0;background:#1a1030 repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 24px);z-index:1}
@@ -90,9 +83,6 @@ body.playopen #nav,body.playopen #topbar{display:none!important}
 
 /* ===== v3.282 (Andi): PX-OS feiner ===== */
 /* Leiste oben: schlanke Rahmen-Knöpfe statt dicker Blöcke */
-#rpc .rbar button{background:transparent!important;color:var(--ph)!important;text-shadow:0 0 4px var(--phg)!important;border:1px solid var(--ph)!important;padding:1px 8px!important;min-height:26px!important;font-weight:400!important;font-size:17px;border-radius:2px!important;box-shadow:inset 0 0 6px var(--phg)}
-#rpc .rbar button:active{background:var(--ph)!important;color:#061008!important}
-#rpc .rbar #rpctitle{flex:1;text-align:center;opacity:.85}
 /* „Monster tippt“: Pixelmonster einfarbig in Bildschirmfarbe */
 #rpc .rig .rpet{display:grid;place-items:center}
 #rpcglass.g .rig .rpet canvas{filter:grayscale(1) brightness(1.15) sepia(1) hue-rotate(75deg) saturate(5) drop-shadow(0 0 3px var(--phg))}
@@ -119,10 +109,6 @@ body.playopen #nav,body.playopen #topbar{display:none!important}
 
 /* ===== v3.282 (Andi): PX-OS schöner ===== */
 /* Leiste: schlank statt klobig – dünner Rahmen, kleinere Schrift */
-#rpc .rbar{font-size:18px;line-height:20px;padding:12px 12px 6px;gap:8px}
-#rpc .rbar button{background:transparent;color:var(--ph);text-shadow:0 0 4px var(--phg);border:1px solid var(--phg);padding:2px 8px;min-height:26px;font-weight:400;border-radius:0}
-#rpc .rbar button:active{background:var(--ph);color:#061008;text-shadow:none}
-#rpc .rbar #rpcoff{margin-left:auto}
 /* „Monster tippt“: Pixelmonster in Phosphor-Farbe (grün bzw. Bernstein) */
 #rpc .rig .rpet canvas{filter:grayscale(1) contrast(1.4) brightness(.9) sepia(1) hue-rotate(70deg) saturate(5) drop-shadow(0 0 3px var(--phg))}
 #rpcglass.a .rig .rpet canvas{filter:grayscale(1) contrast(1.4) brightness(.95) sepia(1) hue-rotate(-12deg) saturate(4) drop-shadow(0 0 3px var(--phg))}
@@ -146,3 +132,46 @@ body.playopen #nav,body.playopen #topbar{display:none!important}
 #rpc .rtb .rscr::after{content:'';position:absolute;left:2px;right:2px;top:4px;height:2px;background:#6e6650}
 #rpc .rtb .s1{left:30px;bottom:22px}#rpc .rtb .s2{right:30px;bottom:22px}
 #rpc .rmw .rside{flex:none;width:190px}
+
+
+/* ===== v3.297 (Andi): Retro-PC wie ein echter Computer der 80er/90er =====
+   Fenster-Titelleiste mit X · beiger Röhrenmonitor (dicker Rahmen, Typenschild, Drehregler, LED, Knöpfe UNTEN am Rahmen)
+   · flaches Rechnergehäuse mit zwei 5¼"-Laufwerken und rotem Netzschalter rechts · Tastatur wie bisher.
+   Knöpfe: dunkler Kunststoff mit heller Schrift (kein Weiß dahinter, Kontrast > 7:1). Die Konsole (C:\PX>) nimmt ~45 % des Bildschirms ein. */
+#rpc{background:radial-gradient(ellipse at 50% 30%,#2a2620,#0b0a08 75%)}
+#rpc .rpcwin{flex:none;display:flex;align-items:center;gap:8px;height:34px;margin:6px 8px 0;padding:0 4px 0 8px;border:2px solid #0b0a08;border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#2d4fb4,#132f86);color:#fff;font:400 20px/1 'VT323',monospace;letter-spacing:.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#rpc .rpcwico{flex:none;width:16px;height:13px;border:2px solid #fff;border-top-width:4px;border-radius:2px;box-shadow:inset 0 0 0 1px #132f86;background:#3fdc6a}
+#rpc #rpctitle{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 0 #000}
+#rpc #rpcx{flex:none;width:30px;height:26px;min-height:0;padding:0;border:0;border-radius:3px;background:#d8cfb4;color:#1b1710;font:700 16px/26px var(--pf);text-align:center;box-shadow:inset -2px -2px 0 #8f8568,inset 2px 2px 0 #f4efe0}
+#rpc #rpcx:active{box-shadow:inset 2px 2px 0 #8f8568,inset -2px -2px 0 #f4efe0}
+/* Monitor */
+#rpc .rpcmonc{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;margin:0 8px;padding:14px 14px 0;border:2px solid #0b0a08;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#e2dac2 0%,#d3caad 55%,#bfb594 100%);box-shadow:inset 3px 0 0 #ece6d2,inset -3px 0 0 #a99f80,inset 0 -4px 0 #a99f80}
+#rpc .rpcmonc #rpcglass{box-shadow:inset 0 0 60px rgba(0,0,0,.9),0 0 0 4px #2a261d,0 0 0 7px #9d9375,0 0 0 9px #efe8d4}
+#rpc .rpcctl{flex:none;display:flex;align-items:center;gap:8px;padding:14px 2px 12px;min-height:56px;box-sizing:border-box}
+#rpc .rpcctl button{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:4px;background:linear-gradient(180deg,#3a352b,#24201a);color:#f3ecd8;font:400 19px/34px 'VT323',monospace;letter-spacing:.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 #6d6450,0 3px 3px rgba(0,0,0,.35)}
+#rpc .rpcctl button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 #6d6450}
+#rpc #rpcphos{color:#9dffb5}#rpc #rpcglass.a~.rpcctl #rpcphos,#rpc .rpcmonc:has(#rpcglass.a) #rpcphos{color:#ffd28a}
+#rpc .rpcbrand{flex:1;min-width:0;text-align:center;font:400 8px/1.3 var(--pf);color:#3b3326;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+#rpc #rpcback[style*="hidden"]{display:none}   /* auf dem Desktop unsichtbar → kein Platz belegen */
+#rpc .rpcbrand small{display:block;font:400 15px/1 'VT323',monospace;letter-spacing:1px;color:#4d4433}
+#rpc .rpcknob{flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#cfc6aa,#8f8568 70%);box-shadow:0 1px 0 #6d6450,inset 0 0 0 1px #7b7158;position:relative}
+#rpc .rpcknob::after{content:'';position:absolute;left:7px;top:2px;width:2px;height:6px;background:#4d4433;border-radius:1px}
+#rpc .rpcled{flex:none;width:8px;height:8px;border-radius:50%;background:#3a6b40;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
+#rpc:not(.off) .rpcled{background:#5dff86;box-shadow:0 0 6px #3fdc6a,0 0 2px #fff}
+/* Rechnergehäuse unter dem Monitor */
+#rpc .rpcbase{flex:none;position:relative;display:flex;align-items:center;gap:10px;height:40px;margin:6px 4px 0;padding:0 14px;border:2px solid #0b0a08;border-radius:5px;background:linear-gradient(180deg,#ddd5bd,#c4bb9e);box-shadow:inset 0 2px 0 #efe9d6,inset 0 -3px 0 #a99f80}
+#rpc .rpcslot{width:74px;height:14px;border-radius:2px;background:linear-gradient(180deg,#b7ad8f,#cfc6aa);box-shadow:inset 0 0 0 1px #8f8568;position:relative}
+#rpc .rpcslot::after{content:'';position:absolute;left:8px;right:18px;top:6px;height:2px;background:#2a261d;border-radius:1px}
+#rpc .rpcslot::before{content:'';position:absolute;right:5px;top:4px;width:7px;height:6px;border-radius:1px;background:#8f8568}
+#rpc .rpcbadge{flex:1;text-align:right;font:400 15px/1 'VT323',monospace;color:#4d4433;letter-spacing:1px}
+#rpc #rpcpwr{flex:none;width:30px;height:22px;min-height:0;padding:0;border:0;border-radius:3px;background:linear-gradient(180deg,#e0473a,#a5231a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 #5e140e;pointer-events:auto}
+#rpc #rpcpwr:active{transform:translateY(2px);box-shadow:0 0 0 #5e140e}
+#rpc #rpckbd{margin:6px 4px 0;border:2px solid #0b0a08;border-bottom:0}
+/* Konsole (C:\PX>) groß: knapp die Hälfte des Bildschirms */
+#rpc .rcon{height:45%!important;min-height:120px}
+#rpc .rconlog{font-size:17px;line-height:18px}
+/* Querformat / sehr wenig Höhe: Gehäuse schmaler, Konsole etwas kleiner */
+@media (max-height:520px){#rpc .rpcwin{height:28px;font-size:18px;margin-top:4px}#rpc .rpcmonc{padding:8px 10px 0}#rpc .rpcctl{min-height:44px;padding:8px 2px 6px}#rpc .rpcctl button{min-height:30px;line-height:30px;font-size:17px}#rpc .rpcbase{display:none}#rpc .rcon{height:40%!important;min-height:80px}}
+@media (max-width:440px){#rpc .rpcctl{gap:6px}#rpc .rpcknob+.rpcknob{display:none}}
+@media (max-width:360px){#rpc .rpcknob{display:none}#rpc .rpcbrand{font-size:6px}}
+@media (prefers-reduced-motion:reduce){#rpc .rpcctl button:active,#rpc #rpcpwr:active{transform:none}}

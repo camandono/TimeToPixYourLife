@@ -1,6 +1,6 @@
 'use strict';
 /* v3.275 (Andis Liste vom 01.12.2026): Erststart in fester Reihenfolge ohne doppeltes Profil, Android-Zurück einen Schritt,
-   einheitliche Einstellungs-Knöpfe, Spielzeug stapelt sich und prallt vom Pixelmonster ab, Battle Engine als Combo-Pad, Schoner im Vollbild. */
+   einheitliche Einstellungs-Knöpfe, Spielzeug stapelt sich und prallt vom Pixelmonster ab, Battle Engine als Combo-Pad (v3.298 ersetzt durch den Battle Controller), Schoner im Vollbild. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -85,14 +85,11 @@ test('Spielzeug: fällt aufeinander und bleibt oben liegen, prallt vom Kopf ab; 
   assert.doesNotMatch(R('js/65-welt-spielzeug.js') + R('js/65-welt-ausflug.js'), /zIndex = '(9999|10000)'/);
 });
 
-test('Battle Engine Combo-Pad: Bonus-Übergänge, Wertung, Zufalls-Combo, Reihenfolge in der Zerstörung', async () => {
+test('Battle Controller (v3.298, ersetzt das Combo-Pad): öffnet schwebend, Android-Zurück schließt; Zerstörung kann eine feste Reihenfolge', async () => {
   const a = bootApp(); cleanup.push(a); await a.ready();
-  assert.equal(a.ev(`beComboBonus('wasser', 'blitz')`), 'Kurzschluss'); assert.equal(a.ev(`beComboBonus('blitz', 'wasser')`), null);
-  assert.equal(a.ev(`beRating(6, 2)`), 'PIXEL-APOKALYPSE!'); assert.equal(a.ev(`beRating(4, 0)`), 'Brutal!'); assert.equal(a.ev(`beRating(2, 0)`), 'Nice!');
-  for (let i = 0; i < 20; i++) { const c = JSON.parse(a.ev('JSON.stringify(beRandomCombo())')); assert.ok(c.length >= 2 && c.length <= 6); c.forEach(x => assert.ok(a.ev(`!!CZ_DO['${x}']`), x)); }
-  Object.keys(JSON.parse(a.ev('JSON.stringify(BE_COMBOS)'))).forEach(k => k.split('>').forEach(x => assert.ok(a.ev(`CZ_ACTS.includes('${x}')`), k)));
-  a.ev(`obSet(null); closeModal(); if (!S.pet) S.pet = newPet('glut'); S.onboard = true; bePadOpen(); null`); assert.ok(a.ev(`!!document.getElementById('bepad')`));
-  a.ev('appBack(); null'); assert.equal(a.ev(`!!document.getElementById('bepad')`), false, 'Android-Zurück schließt das Pad');
+  a.ev(`obSet(null); closeModal(); if (!S.pet) S.pet = newPet('glut'); S.onboard = true; btOpen(); null`); assert.ok(a.ev(`!!document.getElementById('btlpad')`));
+  assert.equal(a.ev(`document.querySelectorAll('#btlpad .bttab').length`), 4, 'vier Kategorien');
+  a.ev('appBack(); null'); assert.equal(a.ev(`!!document.getElementById('btlpad')`), false, 'Android-Zurück schließt das Pad');
   const z = R('js/65-welt-zerstoerung.js');
   assert.match(z, /let id = C\.seq && C\.seq\.length \? C\.seq\.shift\(\)/); assert.match(z, /C\.onAct\(id, prevId, C, ts\)/);
 });

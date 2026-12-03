@@ -403,7 +403,8 @@ function appBack() {
   if (typeof stkEditing !== 'undefined' && stkEditing && !$('#mod')) { stkCancel(); return; }               // 3. Sticker-Bearbeitung abbrechen
   if ($('#mod') && modalStepBack()) return;                                                                 // 4a. v3.275: im Fenster einen Schritt zurück (Unterseite → Übersicht)
   if ($('#mod')) { if (typeof modalDismiss === 'function') modalDismiss(); else closeModal(); return; }                                                                   // 4. Fenster schließen
-  if (document.getElementById('bepad') && typeof bePadClose === 'function') { bePadClose(); return; }                                       // 4c. v3.275: Battle-Engine-Pad schließen
+  if (document.getElementById('btlpad') && typeof btClose === 'function') { btClose(); return; }                                       // 4c. v3.275: Battle-Engine-Pad schließen
+  if (document.getElementById('pxy') && typeof pxyClose === 'function') { pxyClose(); return; }                                                           // 4d. v3.296: PXY-Konsole (Vollbild) schließen
   if (document.getElementById('rpc') && typeof rpcExit === 'function') { rpcExit(); return; }                                                                // 4b. Retro-PC (Vollbild) beenden
   if (_dance) { danceStop(); return; }
   if (mode !== 'normal') { mode = 'normal'; cleanState = null; renderView(); return; }                       // 5. Baden/Klo beenden

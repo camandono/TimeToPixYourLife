@@ -130,7 +130,7 @@ function czPickTarget(C, L, o, preferNear = true) {
 function czPlatsFor(skip) { // v3.244: echte Stehflächen (mit Element und Ei-Rundung) – dieselben wie beim Pixelmonster draußen, wenn vorhanden
   const o = _wk && _wk.o, src = o && o.plats && o.plats.length && !o.modal ? o.plats : null, L = [];
   if (src) src.forEach(q => { if (q.el && q.el !== skip && q.key !== 'fenster') L.push({ el: q.el, arc: q.arc, x1: q.x1, x2: q.x2, y: q.y }); });
-  else CZ_SEL.concat(['#view .panel']).forEach(sel => document.querySelectorAll(sel).forEach(el => { if (el === skip || el.id === 'nav' || el.closest('#czlayer') || el.closest('#mod') || el.closest('.playbar, #bepad')) return; const r = taktRect(el); if (r.width > 30 && r.top > 40 && r.top < innerHeight) L.push({ el, x1: r.left, x2: r.right, y: r.top }); }));
+  else CZ_SEL.concat(['#view .panel']).forEach(sel => document.querySelectorAll(sel).forEach(el => { if (el === skip || el.id === 'nav' || el.closest('#czlayer') || el.closest('#mod') || el.closest('.playbar, #btlpad')) return; const r = taktRect(el); if (r.width > 30 && r.top > 40 && r.top < innerHeight) L.push({ el, x1: r.left, x2: r.right, y: r.top }); }));
   return L; }
 // Oberfläche einer Fläche an Stelle x, JETZT (folgt Scrollen, Verschieben durch die Zerstörung und der Ei-Rundung)
 /* v3.283: Barrier-Fix – ein Element, das größtenteils weggeschnitten (Poly-Fläche < 45 %) oder verbrannt (burn > .85) ist, trägt nichts mehr.

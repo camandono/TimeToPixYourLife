@@ -24,7 +24,7 @@
    -parts (Teile, Schnitt, Zertrümmern), -physik (Starrkörper), -actions (die 19 Aktionen CZ_DO), -draw (Zeichnen, Beben). */
 let _cz = null, _czIn = (typeof performance !== 'undefined' ? performance.now() : 0);
 if (typeof document !== 'undefined') {
-  if (typeof vrOnInput === 'function') vrOnInput((t, kind) => { if (kind === 'scroll' && _cz && !_cz.mini) return; if (typeof bePadTouched === 'function' && bePadTouched()) return; _czIn = performance.now(); if (_cz && _cz.mini && !_cz.restore) czRestore('user'); });   // v3.275: Tippen aufs Combo-Pad heilt nicht   // v3.243: eine Eingabe-Quelle (39-vorrang.js)
+  if (typeof vrOnInput === 'function') vrOnInput((t, kind) => { if (kind === 'scroll' && _cz && !_cz.mini) return; _czIn = performance.now(); if (_cz && _cz.mini && !_cz.restore) czRestore('user'); });   // v3.275: Tippen aufs Combo-Pad heilt nicht   // v3.243: eine Eingabe-Quelle (39-vorrang.js)
   document.addEventListener('visibilitychange', () => {   // v3.281 (Andi): App minimiert → Zerstörung beenden; beim Zurückkommen keine alten Bruchstücke mehr
     if (document.hidden) { if (_cz) czAbort(); return; }
     if (!_cz) { const l = document.getElementById('czlayer'); if (l) l.innerHTML = ''; document.querySelectorAll('#czwipe, #czblock, #czglass, #czburn, #czdarkcss').forEach(e => e.remove()); document.body.classList.remove('czon'); document.querySelectorAll('.czdark').forEach(e => e.classList.remove('czdark')); }

@@ -4,7 +4,7 @@
 function czRec(el) {
   const C = _cz; if (!C) return null; let r = C.recs.get(el); if (r) return r;
   if (el.closest && el.closest('#czlayer')) return null;
-  if (el.closest && el.closest('.playbar, #bepad')) return null;   // v3.278: Werkzeugleiste der Spielwiese + Combo-Pad nie beschädigen   // v3.267: Bruchstücke (liegen in #czlayer) bekommen nie eine Akte – czRecApply überschrieb ihre Lage und das Teil „spawnte“ an der Ursprungsstelle wieder auf
+  if (el.closest && el.closest('.playbar, #btlpad')) return null;   // v3.278: Werkzeugleiste der Spielwiese + Combo-Pad nie beschädigen   // v3.267: Bruchstücke (liegen in #czlayer) bekommen nie eine Akte – czRecApply überschrieb ihre Lage und das Teil „spawnte“ an der Ursprungsstelle wieder auf
   if (C.recs.size >= (czWild() ? CZ_WILD.maxEls : CZ_CFG.maxEls)) return null; for (const k of C.recs.keys()) if (k.contains(el) || (el.contains(k) && !czLayerDone(C, el))) return null;   // nie verschachtelt – v3.276: außer die vordere Ebene ist fertig (Ebenen-Wechsel)
   const bb = el.getBoundingClientRect();
   const st = el.style; r = { el, orig: { transform: st.transform, transition: st.transition, filter: st.filter, clipPath: st.clipPath, transformOrigin: st.transformOrigin, willChange: st.willChange },

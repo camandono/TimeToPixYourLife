@@ -286,11 +286,21 @@ Alle Animationen draußen gehören zu einer **Art**. Die Zuordnung steht an **ei
 - **Offen:** auf einem echten Handy prüfen (Gefühl, Tempo, Last bei vielen Stücken – 56 Stücke × Ecken × Teilschritte).
 
 
-## Battle Engine als Combo-Pad (v3.275)
-- Rucksack-Blase → „Battle Engine“ öffnet ein schwebendes Pad `#bepad` (kein Fenster): an der Kopfzeile verschiebbar, Deckkraft-Regler (30–100 %), „_“ klappt ein, „✕“ oder Android-Zurück schließt. Lage/Deckkraft/Modus/Speicherplätze in `S.settings.bePad`. Bei offenem Fenster wird es ausgeblendet (`body.mopen`). Tippen aufs Pad heilt keine laufende Mini-Zerstörung (`bePadTouched`).
-- ⚡ SOFORT: jede Taste startet genau eine Animation (`beGoPad` → `walkDevGo`).
-- 🔗 COMBO: bis zu 6 Zerstörungs-Angriffe; ▶ FIGHT wartet, bis das Pixelmonster frei steht, und startet EINE Zerstörung mit fester Reihenfolge (`czStart(o, ts, { mini: true, seq, onAct, onDone })`, in `czNextAct`: `C.seq.shift()`). Der Schaden bleibt bis zum Ende stehen, dann heilt alles.
-- Bonus-Übergänge `BE_COMBOS` (14, z. B. `wasser>blitz` Kurzschluss) lösen zusätzlich `czExtraBoom` aus; Wertung `beRating` (Solo / Nice! / Brutal! / PIXEL-APOKALYPSE!), Statistik `S.stats.beCombos`, `beBest`.
+## Battle Controller (v3.298, komplett neu)
+Ersetzt die Battle Engine (Combo-Pad, v3.275), den Controller mit zwei Sticks und Fadenkreuz (v3.290) und den Battle Pilot. Datei `65-welt-battle-pad.js`, Stil `65-welt-battle-pad.css`.
+- **Öffnen:** Rucksack-Blase 1× tippen → „Battle Controller“ (`walkBagMenu`) · Spielwiese „🎮 Pad“ · DEV-Pult → Draußen. Schwebendes Pad `#btlpad`: Kopfzeile verschiebt, Regler = Deckkraft (30–100 %), „_“ klappt ein, „✕“ oder Android-Zurück schließt. Lage/Deckkraft/Auswahl in `S.settings.bc` (gab es schon; neue Felder `cat`, `sel` über Standardwerte, kein Schema-Sprung).
+- **Steuerkreuz** (jede Fläche ist ein Element der App – Knopf, Karte, Panel, Gerät):
+  - ▲ `btUp`: Sprung auf die nächste Fläche darüber (`btAbove`: höchstens `WALK_CFG.jumpUp` höher, waagerecht höchstens `BT.near` daneben), sonst Hüpfer auf der Stelle. **Nochmal ▲ in der Luft = Doppelsprung** (einmal pro Sprung, rechnet vom Punkt in der Luft, keine Hocke).
+  - ◀ ▶ halten `btWalk`: laufen; am Rand Sprung zur nächsten Fläche in dieser Richtung (`btSide`), gibt es keine, bleibt es stehen und schaut fragend.
+  - ▼ `btDown`: die Taste unter den Füßen gibt nach (`walkPress`), Sprung eine Ebene tiefer (`btBelow`); tief = Fallschirm wie gewohnt.
+- **Angriffe wie im RPG:** Kategorien `BT_CATS` – KAMPF (feste Liste `BT_KAMPF`: Messer, Laser, Energie, Bombe, Blitz, Feuer, Bomber, Wut, Laser-Alarm, Bazooka), MAGIE (alle übrigen `CZ_ACTS`), AKTION (`WALK_KIND.friedlich`), ITEM (Wurf, Spielzeug). Einträge kommen aus den vorhandenen Listen – nichts doppelt gepflegt.
+  - Zerstörung: `czStart(o, ts, { mini: true, only: id })` – genau eine Aktion, heilt sich danach selbst; Ziel = nächstes Element in Blickrichtung (`btPickTarget` → `_cz.nextTarget`). Nicht bei „Animationen entfernen“.
+  - Laser-Alarm, Bazooka und AKTION laufen über `walkDevGo` (gleicher Weg wie das DEV-Pult).
+  - Wurf: vorhandene Wurf-Physik (`fling`: Abprallen, Rutschen); Spielzeug: `walkToyPicker`.
+  - **Arten-Schalter gelten** (`walkKindOn`, `65-welt-arten.js`): `S.settings.chaos === false` sperrt KAMPF/MAGIE, `walkPeace === false` sperrt AKTION (Kategorie gestrichelt, Hinweis).
+- **Solange das Pad offen ist**, läuft das Pixelmonster nicht von selbst (`o.pilot`; nur eine gewählte AKTION darf anlaufen). Pad-Tasten zählen nicht als „Nutzer arbeitet“ (`39-vorrang.js`), lösen weder Ausweichen noch Hochnehmen aus (`walkPtrDown`) und sind nie Plattform oder Zerstörungs-Ziel.
+- Tastatur: Pfeile + Leertaste/Enter. Ein Gamepad wird bewusst nicht mehr abgefragt (so einfach wie möglich; die PXY-Konsole hat dafür ein eigenes Eingabe-Modell).
+- Test: `tests/battle-pad.test.js` (ohne jsdom), `tests/v3275.test.js` (öffnen/Zurück, jsdom).
 
 ## Spielzeug-Physik (v3.275)
 - `otCollide`: nebeneinander → elastischer Stoß mit Gewicht (wie v3.258); übereinander → oben drauf liegen (Höhe `otTH`), Kante oder rund → rutscht/rollt herunter, harter Fall → Abprall und Stauchung.
@@ -313,7 +323,7 @@ Alle Animationen draußen gehören zu einer **Art**. Die Zuordnung steht an **ei
 
 ## Arena: Bosse erwachen bei Zerstörung (v3.291, 03.12.2026)
 - **Ziel:** `CZ_SEL` enthält `#view .ringwrap` (Arena-Ring mit den Bossen); `czSemanticLayer` stuft `.ringwrap` als Inhalt (Ebene 4) ein. Vorher wurde der Ring nie angegriffen.
-- **Boss-Erkennung:** `arenaRing()` (`70-patches-v2.60-v2.83.js`) setzt `data-foe` = ID des ersten aktiven Gewohnheits-Bosses (leer bei nur Sucht-Monstern oder leerem Ring). `bcArenaCheckStart` (`65-welt-battle-pilot.js`) liest diese ID – ohne sie startet das Erwachen nicht.
+- **Boss-Erkennung:** `arenaRing()` (`70-patches-v2.60-v2.83.js`) setzt `data-foe` = ID des ersten aktiven Gewohnheits-Bosses (leer bei nur Sucht-Monstern oder leerem Ring). `akOnDestructionStart` (`45-arena-kampf.js`) meldet den Start einer Zerstörung im Arena-Reiter. Der dort geschützt aufgerufene Haken `bcArenaCheckStart` war nie definiert und ist mit dem alten Battle Pilot (v3.298) endgültig weg.
 - **Ablauf:** Hook auf `czNextAct` ruft `bcArenaOnDestructionAct` im Arena-Reiter auf: `bossEntry` → `petShocked` → `fight` (3–6 Konter) → `finalStrike` → `victory` → `idle`. Rein visuell (Sprechblasen, Welt-Puls), der Spielstand wird nicht verändert.
 
 ## Kopfleiste & Ebenen-Wertung (v3.292, 03.12.2026)

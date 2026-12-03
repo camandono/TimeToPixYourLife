@@ -1,0 +1,309 @@
+/* ================= PXY-KONSOLE (v3.296, Wunsch von Andi) =================
+   Vorbereitung für ein späteres Update: Auf der PXY laufen später Jump-and-Run- und Kart-Spiele mit eigener, größerer Grafik.
+   Heute gibt es die Konsole selbst – Gehäuse, Tasten, Display mit Platzhalter-Bild und Glas, das beim Neigen das Licht spiegelt.
+   - Knopf „PXY“ im Bereich UPDATE-FUNKTIONEN neben dem Schoner (updFnList in 43-view-pet.js). Immer sichtbar (pxyUnlocked).
+   - Eigene Vollbild-Ansicht (#pxy am <body>, wie Schoner/Retro-PC) – Ei und Konsole auf dem Pixel-Reiter bleiben unberührt.
+     body.pxyopen → screenCovered() (39-vorrang.js): hinter der PXY läuft nichts. Schließen: HOME, Zurück-Taste (appBack), Esc.
+   - Querformat: In der Handy-App wird die Drehung beim Öffnen auf Querformat gesperrt (pxyLock), beim Schließen gilt wieder die
+     eigene Einstellung (applyOrient). Klappt das Sperren nicht (Browser), dreht sich das Gehäuse im Hochformat um 90° (_pxy.rot).
+   - DISPLAY: feste Zeichenfläche 480 × 272 (Breitbild 30:17) – nie aus der Bildschirmgröße (Regel wie Arena, docs/02).
+     Spiele zeichnen entweder direkt in 480 × 272 (feine Grafik, Hintergründe) oder in die Pixel-Ebene 240 × 136, die pxyPresent()
+     ganzzahlig 2× hochzieht. pxyFit() wählt die Gehäusegröße so, dass das Display eine ganze Zahl Gerätepixel je Pixel bekommt.
+   - TASTEN: EIN Eingabe-Modell für Touch, Tastatur und Bluetooth-Gamepad (pxyKey/pxyDown/pxyAxis/pxyOnInput). Belegung PXY_KEYS,
+     Doku: docs/21-pxy-konsole.md. Steuerkreuz mit Diagonalen (pxyDpadDir), Analog-Nub (pxyNubAxis).
+   - SPIELE: pxyRegisterGame(id, {name, start, frame, key, stop}) und pxyRun(id). Ohne Spiel steht das Platzhalter-Bild „PXY“ da –
+     dann läuft KEINE Schleife (Akku).
+   - GLAS: Lichtreflex folgt der Neigung (deviceorientation), geglättet, schwach (PXY_CFG.glareMin/Max), nur per transform/opacity.
+     Sensor nur, solange die PXY offen und sichtbar ist. Bei „Animationen entfernen“ (pfxReduced) oder Schalter aus
+     (S.settings.pxyGlare === false, Einstellungen → Gerät) steht der Reflex still. */
+const PXY_CFG = {
+  lcdW: 480, lcdH: 272,          // Display-Zeichenfläche (fest)
+  gameW: 240, gameH: 136,        // Pixel-Ebene für Spiele (2× auf das Display)
+  baseW: 700, baseH: 304,        // Gehäuse in Entwurfs-Einheiten (CSS-px bei Maßstab 1)
+  lcdCss: 384,                   // Display-Breite im Entwurf (Höhe = 384 · 272/480)
+  tilt: 22,                      // Grad Neigung für vollen Reflex-Ausschlag
+  smooth: .14,                   // Glättung je Bild (0..1, kleiner = träger)
+  recenter: .004,                // Ruhelage wandert langsam mit (man hält das Handy anders → Reflex beruhigt sich)
+  eps: .002,                     // darunter wird nicht mehr nachgezeichnet
+  glareMin: .05, glareMax: .16,  // Deckkraft des Reflexes (dezent)
+  shiftX: 26, shiftY: 18,        // Weg des Reflexes in % der Displaygröße
+  nubR: 22, dead: .16            // Analog-Nub: Weg in Entwurfs-px, Totzone
+};
+/* Tasten: id → [Beschriftung, Bedeutung für Spiele] – die Belegung gilt für alle späteren PXY-Spiele (docs/21-pxy-konsole.md) */
+const PXY_KEYS = {
+  up: ['▲', 'Hoch · Springen'], down: ['▼', 'Runter · Ducken'], left: ['◀', 'Links'], right: ['▶', 'Rechts'],
+  cross: ['✕', 'Springen / Bestätigen / Gas'], circle: ['○', 'Zurück / Abbrechen / Bremse'], square: ['□', 'Angriff / Item benutzen'], triangle: ['△', 'Menü / Item wechseln'],
+  l: ['L', 'Links wechseln / Drift'], r: ['R', 'Rechts wechseln / Drift'],
+  select: ['SELECT', 'Ansicht / Karte'], start: ['START', 'Pause'], home: ['HOME', 'PXY schließen']
+};
+/* Standard-Gamepad (Gamepad-API, „standard mapping“): Knopf-Nummer → Taste */
+const PXY_PAD = { 0: 'cross', 1: 'circle', 2: 'square', 3: 'triangle', 4: 'l', 5: 'r', 6: 'l', 7: 'r', 8: 'select', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right', 16: 'home' };
+/* Tastatur (Bluetooth-Tastatur, Entwicklung am PC) */
+const PXY_KBD = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right',
+  k: 'cross', Enter: 'cross', l: 'circle', j: 'square', i: 'triangle', q: 'l', e: 'r', Shift: 'select', ' ': 'start', Escape: 'home' };
+const PXY_GAMES = {};
+const _pxy = { down: new Set(), ax: 0, ay: 0, pax: 0, pay: 0, subs: [], game: null, gameId: '', loop: 0, last: 0, rot: false, k: 1,
+  tilt: { x: 0, y: 0, tx: 0, ty: 0, bx: null, by: null, raf: 0 }, gp: { raf: 0, prev: {} }, off: [], off2: null };
+
+function pxyUnlocked() { return true; }   // später z. B. an ein Pixel-Update koppeln
+function pxyActive() { return typeof document !== 'undefined' && !!document.getElementById('pxy'); }
+function pxyGlareOn() { const s = (typeof S !== 'undefined' && S && S.settings) || {}; return s.pxyGlare !== false && !(typeof pfxReduced === 'function' && pfxReduced()); }
+
+/* ---------- reine Rechenbausteine (getestet ohne Browser, tests/pxy-konsole.test.js) ---------- */
+const pxyClamp = (v, a, b) => v < a ? a : v > b ? b : v;
+/* Steuerkreuz: Abstand vom Mittelpunkt → gedrückte Richtungen (Diagonale in einem 45°-Fenster, wie ein echtes Kreuz) */
+function pxyDpadDir(dx, dy, dead = 6) {
+  if (Math.hypot(dx, dy) < dead) return [];
+  const a = Math.atan2(dy, dx) * 180 / Math.PI, out = [], near = (c) => Math.abs(((a - c + 540) % 360) - 180) <= 67.5;
+  if (near(0)) out.push('right'); if (near(180)) out.push('left'); if (near(90)) out.push('down'); if (near(-90)) out.push('up');
+  return out;
+}
+/* Analog-Nub: Weg in px → Achsen −1..1 (mit Totzone, auf den Kreis begrenzt) */
+function pxyNubAxis(dx, dy, r = PXY_CFG.nubR, dead = PXY_CFG.dead) {
+  const m = Math.hypot(dx, dy) / r; if (!(m >= dead)) return { x: 0, y: 0 };
+  const k = (Math.min(1, m) - dead) / (1 - dead), a = Math.atan2(dy, dx);
+  return { x: +(Math.cos(a) * k).toFixed(3), y: +(Math.sin(a) * k).toFixed(3) };
+}
+/* Neigung (deviceorientation beta/gamma) je nach Bildschirm-Drehung auf Bildschirm-Achsen umrechnen; rot = Gehäuse per CSS gedreht */
+function pxyTiltMap(beta, gamma, angle = 0, rot = false) {
+  const b = +beta || 0, g = +gamma || 0, a = ((Math.round((+angle || 0) / 90) * 90) % 360 + 360) % 360;
+  let x = g, y = b;
+  if (a === 90) { x = b; y = -g; } else if (a === 180) { x = -g; y = -b; } else if (a === 270) { x = -b; y = g; }
+  return rot ? { x: y, y: -x } : { x, y };
+}
+/* Glättung: ein Schritt Richtung Ziel */
+function pxyLowPass(cur, target, k = PXY_CFG.smooth) { return cur + (target - cur) * k; }
+/* Reflex aus der relativen Neigung (−1..1): Verschiebung in % und Deckkraft */
+function pxyGlareCss(x, y) {
+  const cx = pxyClamp(x, -1, 1), cy = pxyClamp(y, -1, 1), m = Math.min(1, Math.hypot(cx, cy));
+  return { tx: +(cx * PXY_CFG.shiftX).toFixed(2), ty: +(cy * PXY_CFG.shiftY).toFixed(2), op: +(PXY_CFG.glareMin + (PXY_CFG.glareMax - PXY_CFG.glareMin) * m).toFixed(3) };
+}
+/* Gehäuse-Maßstab: passt in (w, h); Display bekommt eine ganze Zahl Gerätepixel je Pixel der Pixel-Ebene (240 breit) */
+function pxyScale(w, h, dpr = 1) {
+  const C = PXY_CFG, k0 = Math.min(w / C.baseW, h / C.baseH) * .96; if (!(k0 > 0)) return { k: 1, n: 0 };
+  const dev = C.lcdCss * k0 * dpr, n = Math.floor(dev / C.gameW);
+  if (n < 1) return { k: +k0.toFixed(4), n: 0 };
+  return { k: +(n * C.gameW / dpr / C.lcdCss).toFixed(4), n };
+}
+
+/* ---------- Eingabe-Modell ---------- */
+function pxyDown(k) { return _pxy.down.has(k); }
+function pxyAxis() {   // Nub/Gamepad-Stick, sonst Steuerkreuz
+  let x = _pxy.ax || _pxy.pax, y = _pxy.ay || _pxy.pay;
+  if (!x && !y) { x = (pxyDown('right') ? 1 : 0) - (pxyDown('left') ? 1 : 0); y = (pxyDown('down') ? 1 : 0) - (pxyDown('up') ? 1 : 0); }
+  return { x, y };
+}
+function pxyOnInput(fn) { _pxy.subs.push(fn); return () => { _pxy.subs = _pxy.subs.filter(f => f !== fn); }; }
+function pxyClick(k, down) {
+  if (!down) return;
+  try {
+    const s = S.settings || {};
+    if (s.keyClick !== false && s.sound && !s.mute && !(typeof soundQuiet === 'function' && soundQuiet()) && typeof audio === 'function' && audio()) tone(k === 'home' ? 900 : 1700, .018, 'square', 0, sfxGain, .05);
+    if (s.vib && navigator.vibrate) navigator.vibrate(6);
+  } catch (e) { logErr('pxy:click', e); }
+}
+function pxyKey(k, down, src = 'touch') {
+  if (!PXY_KEYS[k]) return;
+  if (down === _pxy.down.has(k)) return;
+  if (down) _pxy.down.add(k); else _pxy.down.delete(k);
+  const b = typeof document !== 'undefined' && document.querySelector(`#pxy [data-k="${k}"]`); if (b) b.classList.toggle('dn', down);
+  if (src !== 'pad') pxyClick(k, down);
+  if (['up', 'down', 'left', 'right'].includes(k)) pxyDpadTilt();
+  for (const f of _pxy.subs.slice()) { try { f(k, down, src); } catch (e) { logErr('pxy:sub', e); } }
+  const G = _pxy.game; if (G && G.key) { try { G.key(k, down, pxyApi()); } catch (e) { logErr('pxy:gkey', e); } }
+  if (k === 'home' && !down) pxyClose();
+  else if (k === 'start' && down && !G) pxyWallpaper(true);   // ohne Spiel: START lässt das Bild kurz aufleuchten
+}
+/* Steuerkreuz ist EIN Teil und kippt leicht in die gedrückte Richtung (wie ein echtes Kreuz auf seiner Wippe) */
+function pxyDpadTilt() {
+  const w = typeof document !== 'undefined' && document.querySelector('#pxy .pdw'); if (!w) return;
+  const rx = (pxyDown('up') ? 9 : 0) - (pxyDown('down') ? 9 : 0), ry = (pxyDown('right') ? 9 : 0) - (pxyDown('left') ? 9 : 0);
+  w.style.transform = rx || ry ? `perspective(220px) rotateX(${rx}deg) rotateY(${ry}deg)` : '';
+}
+function pxyReleaseAll() { [..._pxy.down].forEach(k => pxyKey(k, false, 'reset')); _pxy.ax = _pxy.ay = _pxy.pax = _pxy.pay = 0; }
+
+/* ---------- Display ---------- */
+function pxyCtx() { const c = document.getElementById('pxycv'); return c ? c.getContext('2d') : null; }
+let _pxyLow = null;
+function pxyGameCtx() {   // Pixel-Ebene 240 × 136
+  if (!_pxyLow) { _pxyLow = document.createElement('canvas'); _pxyLow.width = PXY_CFG.gameW; _pxyLow.height = PXY_CFG.gameH; }
+  const c = _pxyLow.getContext('2d'); c.imageSmoothingEnabled = false; return c;
+}
+function pxyPresent() { const c = pxyCtx(); if (!c || !_pxyLow) return; c.imageSmoothingEnabled = false; c.drawImage(_pxyLow, 0, 0, PXY_CFG.lcdW, PXY_CFG.lcdH); }
+function pxyApi() { return { W: PXY_CFG.lcdW, H: PXY_CFG.lcdH, gameW: PXY_CFG.gameW, gameH: PXY_CFG.gameH, get ctx() { return pxyCtx(); }, get low() { return pxyGameCtx(); }, present: pxyPresent, down: pxyDown, axis: pxyAxis }; }
+/* Platzhalter-Hintergrund: ruhiger Farbverlauf mit Lichtbändern und „PXY“ – wird nur einmal gezeichnet (keine Schleife) */
+function pxyWallpaper(flash) {
+  const c = pxyCtx(); if (!c) return; const W = PXY_CFG.lcdW, H = PXY_CFG.lcdH; c.imageSmoothingEnabled = true;
+  const g = c.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, '#0a1238'); g.addColorStop(.55, '#1f3f9e'); g.addColorStop(1, '#4f8fe8');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const wave = (y0, amp, len, ph, a, w) => { c.beginPath(); for (let x = -10; x <= W + 10; x += 6) { const y = y0 + Math.sin(x / len + ph) * amp + Math.sin(x / (len * .43) + ph * 1.7) * amp * .3; x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.strokeStyle = `rgba(255,255,255,${a})`; c.lineWidth = w; c.stroke(); };
+  for (let i = 0; i < 7; i++) wave(150 + i * 5, 26 - i, 70 + i * 6, i * .35, .05 + (i === 3 ? .12 : 0), i === 3 ? 2 : 1.2);
+  const r = c.createRadialGradient(W * .78, H * .12, 4, W * .78, H * .12, 180); r.addColorStop(0, 'rgba(255,255,255,.18)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '48px "Press Start 2P", monospace'; c.fillStyle = 'rgba(0,0,0,.35)'; c.fillText('PXY', W / 2 + 3, H / 2 - 14 + 4);
+  c.fillStyle = flash ? '#ffffff' : '#eef4ff'; c.shadowColor = flash ? 'rgba(160,210,255,.95)' : 'rgba(120,180,255,.6)'; c.shadowBlur = flash ? 22 : 10; c.fillText('PXY', W / 2, H / 2 - 14); c.shadowBlur = 0;
+  c.font = '9px "Press Start 2P", monospace'; c.fillStyle = 'rgba(230,240,255,.85)'; c.fillText('PIXEL YOU · SPIELE FOLGEN', W / 2, H / 2 + 30);
+  if (flash) setTimeout(() => { if (pxyActive() && !_pxy.game) pxyWallpaper(false); }, 260);
+}
+
+/* ---------- Spiele (Schnittstelle für später, z. B. Kart) ---------- */
+function pxyRegisterGame(id, def) { if (!id || !def || typeof def.frame !== 'function') return false; PXY_GAMES[id] = def; return true; }
+function pxyLoop(t) {
+  if (!_pxy.game || !pxyActive()) { _pxy.loop = 0; return; }
+  const dt = Math.min(.05, Math.max(0, (t - (_pxy.last || t)) / 1000)); _pxy.last = t;
+  if (!document.hidden) { try { _pxy.game.frame(dt, pxyApi()); } catch (e) { logErr('pxy:frame', e); return pxyStopGame(); } }
+  _pxy.loop = requestAnimationFrame(pxyLoop);
+}
+function pxyRun(id) {
+  const G = PXY_GAMES[id]; if (!G || !pxyActive()) return false; pxyStopGame();
+  _pxy.game = G; _pxy.gameId = id; _pxy.last = 0;
+  try { if (G.start) G.start(pxyApi()); } catch (e) { logErr('pxy:start', e); _pxy.game = null; return false; }
+  _pxy.loop = requestAnimationFrame(pxyLoop); return true;
+}
+function pxyStopGame() {
+  if (_pxy.loop) cancelAnimationFrame(_pxy.loop); _pxy.loop = 0;
+  const G = _pxy.game; _pxy.game = null; _pxy.gameId = '';
+  if (G && G.stop) { try { G.stop(pxyApi()); } catch (e) { logErr('pxy:stop', e); } }
+  if (pxyActive()) pxyWallpaper(false);
+}
+
+/* ---------- Glas: Reflex folgt der Neigung ---------- */
+function pxyGlareApply(x, y) {
+  const el = document.querySelector('#pxy .pxyglare'); if (!el) return; const g = pxyGlareCss(x, y);
+  el.style.transform = `translate3d(${g.tx}%,${g.ty}%,0)`; el.style.opacity = g.op;
+}
+function pxyTiltStep() {
+  const T = _pxy.tilt; T.raf = 0;
+  T.x = pxyLowPass(T.x, T.tx); T.y = pxyLowPass(T.y, T.ty); pxyGlareApply(T.x, T.y);
+  if (Math.abs(T.tx - T.x) > PXY_CFG.eps || Math.abs(T.ty - T.y) > PXY_CFG.eps) T.raf = requestAnimationFrame(pxyTiltStep);
+}
+function pxyOnOrient(e) {
+  if (e.beta == null || e.gamma == null) return;
+  const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0, m = pxyTiltMap(e.beta, e.gamma, ang, _pxy.rot), T = _pxy.tilt;
+  if (T.bx == null) { T.bx = m.x; T.by = m.y; }
+  T.bx = pxyLowPass(T.bx, m.x, PXY_CFG.recenter); T.by = pxyLowPass(T.by, m.y, PXY_CFG.recenter);
+  T.tx = pxyClamp((m.x - T.bx) / PXY_CFG.tilt, -1, 1); T.ty = pxyClamp((m.y - T.by) / PXY_CFG.tilt, -1, 1);
+  if (!T.raf && (Math.abs(T.tx - T.x) > PXY_CFG.eps || Math.abs(T.ty - T.y) > PXY_CFG.eps)) T.raf = requestAnimationFrame(pxyTiltStep);
+}
+function pxyTiltStart() {
+  const el = document.getElementById('pxy'); if (!el) return; pxyTiltStop();
+  const on = pxyGlareOn() && typeof window.DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function';
+  el.classList.toggle('still', !on); pxyGlareApply(0, 0); if (!on || document.hidden) return;
+  window.addEventListener('deviceorientation', pxyOnOrient);
+}
+function pxyTiltStop() {
+  const T = _pxy.tilt; window.removeEventListener('deviceorientation', pxyOnOrient);
+  if (T.raf) cancelAnimationFrame(T.raf); T.raf = 0; T.bx = T.by = null; T.x = T.y = T.tx = T.ty = 0;
+}
+
+/* ---------- Bluetooth-Gamepad (nur abfragen, solange eines verbunden ist) ---------- */
+function pxyGpPoll() {
+  const G = _pxy.gp; G.raf = 0; if (!pxyActive()) return;
+  const pads = (navigator.getGamepads && [...navigator.getGamepads()].filter(Boolean)) || []; if (!pads.length) { pxyKeyPadReset(); return; }
+  const p = pads[0], now2 = {};
+  for (const n in PXY_PAD) { const b = p.buttons[n]; if (b && b.pressed) now2[PXY_PAD[n]] = true; }
+  for (const k of Object.keys(PXY_KEYS)) { const d = !!now2[k]; if (d !== !!G.prev[k]) pxyKey(k, d, 'pad'); }
+  G.prev = now2;
+  const ax = p.axes[0] || 0, ay = p.axes[1] || 0; _pxy.pax = Math.abs(ax) > PXY_CFG.dead ? ax : 0; _pxy.pay = Math.abs(ay) > PXY_CFG.dead ? ay : 0;
+  G.raf = requestAnimationFrame(pxyGpPoll);
+}
+function pxyKeyPadReset() { const G = _pxy.gp; Object.keys(G.prev).forEach(k => pxyKey(k, false, 'pad')); G.prev = {}; _pxy.pax = _pxy.pay = 0; }
+function pxyGpStart() { const G = _pxy.gp; if (G.raf || !navigator.getGamepads) return; const any = [...navigator.getGamepads()].some(Boolean); if (any) G.raf = requestAnimationFrame(pxyGpPoll); }
+function pxyGpStop() { const G = _pxy.gp; if (G.raf) cancelAnimationFrame(G.raf); G.raf = 0; G.prev = {}; }
+
+/* ---------- Gehäuse ---------- */
+function pxyHtml() {
+  const B = (k, cls, inner = '') => `<button type="button" class="${cls}" data-k="${k}" aria-label="${esc(PXY_KEYS[k][0])} – ${esc(PXY_KEYS[k][1])}">${inner}</button>`;
+  const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW);
+  return `<div class="pxydev" style="width:${C.baseW}px;height:${C.baseH}px">
+    ${B('l', 'pxysh l', '<span>L</span>')}${B('r', 'pxysh r', '<span>R</span>')}
+    <div class="pxyshell">
+      <i class="pxygrip l"></i><i class="pxygrip r"></i>
+      <div class="pxyleft">
+        <div class="pxydpad" data-dpad="1" role="group" aria-label="Steuerkreuz"><div class="pdw"><i class="pdx"></i>${['up', 'right', 'down', 'left'].map(k => `<i class="pd ${k}" data-k="${k}" aria-hidden="true">${PXY_KEYS[k][0]}</i>`).join('')}<i class="pdc"></i></div></div>
+        <div class="pxynub" data-nub="1" role="group" aria-label="Analog-Nub"><i class="pxynubk"></i></div>
+        <i class="pxyspk l"></i>
+      </div>
+      <div class="pxymid">
+        <div class="pxybezel"><div class="pxyscr" style="width:${C.lcdCss}px;height:${lh}px"><canvas id="pxycv" width="${C.lcdW}" height="${C.lcdH}" aria-label="PXY-Display"></canvas><i class="pxygloss"></i><i class="pxyglare"></i></div></div>
+        <div class="pxyrow">${B('home', 'pxysys home', '<span>HOME</span>')}<span class="pxylogo">PXY</span>${B('select', 'pxysys', '<span>SELECT</span>')}${B('start', 'pxysys', '<span>START</span>')}</div>
+      </div>
+      <div class="pxyright">
+        <div class="pxyface">${B('triangle', 'pf tri', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5 17 16H3z"/></svg>')}${B('circle', 'pf cir', '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.2"/></svg>')}${B('cross', 'pf crs', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5 15.5 15.5M15.5 4.5 4.5 15.5"/></svg>')}${B('square', 'pf sqr', '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.2" y="4.2" width="11.6" height="11.6"/></svg>')}</div>
+        <i class="pxyled" title="Strom"></i><i class="pxyspk r"></i>
+      </div>
+    </div>
+  </div>`;
+}
+/* Größe/Drehung: im Hochformat ohne Querformat-Sperre wird das Gehäuse gedreht; Display ganzzahlig (pxyScale) */
+function pxyFit() {
+  const el = document.getElementById('pxy'); if (!el) return; const d = el.querySelector('.pxydev'); if (!d) return;
+  const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight; _pxy.rot = h > w * 1.05;
+  const sc = pxyScale(_pxy.rot ? h : w, _pxy.rot ? w : h, window.devicePixelRatio || 1); _pxy.k = sc.k;
+  d.style.transform = `translate(-50%,-50%)${_pxy.rot ? ' rotate(90deg)' : ''} scale(${sc.k})`; el.classList.toggle('rot', _pxy.rot);
+}
+/* Bildschirm-Weg (Finger) → Weg im Gehäuse (gedreht und skaliert) */
+function pxyLocal(dx, dy) { const k = _pxy.k || 1; return _pxy.rot ? { x: dy / k, y: -dx / k } : { x: dx / k, y: dy / k }; }
+function pxyBind(el) {
+  // Einzeltasten: jede Taste hält ihren Finger selbst (mehrere Finger gleichzeitig möglich)
+  el.querySelectorAll('button[data-k]').forEach(b => {
+    const k = b.dataset.k, up = e => { if (e && e.pointerId != null && b._pid !== e.pointerId) return; b._pid = null; pxyKey(k, false); };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b._pid = e.pointerId; try { b.setPointerCapture(e.pointerId); } catch (x) { logErr('pxy:cap', x); } pxyKey(k, true); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, up));
+    b.addEventListener('click', e => e.preventDefault());
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  // Steuerkreuz: ein Finger, Richtung nach Winkel (Daumen kann rollen, Diagonalen gehen)
+  const dp = el.querySelector('[data-dpad]');
+  if (dp) {
+    let pid = null; const set = L => ['up', 'down', 'left', 'right'].forEach(k => pxyKey(k, L.includes(k)));
+    const at = e => { const r = dp.getBoundingClientRect(), q = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); set(pxyDpadDir(q.x, q.y, 7)); };
+    dp.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; try { dp.setPointerCapture(pid); } catch (x) { logErr('pxy:dcap', x); } at(e); });
+    dp.addEventListener('pointermove', e => { if (e.pointerId === pid) at(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => dp.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; set([]); }));
+  }
+  // Analog-Nub
+  const nb = el.querySelector('[data-nub]'), kn = nb && nb.querySelector('.pxynubk');
+  if (nb) {
+    let pid = null, ox = 0, oy = 0;
+    const mv = e => { const q = pxyLocal(e.clientX - ox, e.clientY - oy), a = pxyNubAxis(q.x, q.y); _pxy.ax = a.x; _pxy.ay = a.y;
+      const m = Math.min(1, Math.hypot(q.x, q.y) / PXY_CFG.nubR) * PXY_CFG.nubR * .45, ang = Math.atan2(q.y, q.x); kn.style.transform = Math.hypot(q.x, q.y) > 1 ? `translate(${(Math.cos(ang) * m).toFixed(1)}px,${(Math.sin(ang) * m).toFixed(1)}px)` : ''; };
+    nb.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; ox = e.clientX; oy = e.clientY; try { nb.setPointerCapture(pid); } catch (x) { logErr('pxy:ncap', x); } nb.classList.add('dn'); });
+    nb.addEventListener('pointermove', e => { if (e.pointerId === pid) mv(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => nb.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; _pxy.ax = _pxy.ay = 0; kn.style.transform = ''; nb.classList.remove('dn'); }));
+  }
+}
+function pxyLock(on) {
+  try {
+    const SO = typeof Capacitor !== 'undefined' && Capacitor.Plugins && Capacitor.Plugins.ScreenOrientation;
+    if (on) { if (SO) SO.lock({ orientation: 'landscape' }).catch(e => logErr('pxy:lock', e)); return; }
+    if (typeof applyOrient === 'function') applyOrient();
+  } catch (e) { logErr('pxy:lock', e); }
+}
+function pxyOpen() {
+  if (!pxyUnlocked()) return; if (pxyActive()) return;
+  if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal();
+  track('pxy_open'); document.body.classList.add('pxyopen');
+  if (typeof rpcQuietBehind === 'function') rpcQuietBehind();
+  if (typeof saverSysBars === 'function') saverSysBars(true);
+  pxyLock(true);
+  const el = document.createElement('div'); el.id = 'pxy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'PXY-Konsole');
+  el.innerHTML = pxyHtml(); document.body.appendChild(el); pxyBind(el); pxyFit(); pxyWallpaper(false);
+  if (document.fonts && document.fonts.load) document.fonts.load('48px "Press Start 2P"').then(() => { if (pxyActive() && !_pxy.game) pxyWallpaper(false); }).catch(e => logErr('pxy:font', e));
+  pxyTiltStart(); pxyGpStart();
+  const on = (t, n, f, o) => { t.addEventListener(n, f, o); _pxy.off.push(() => t.removeEventListener(n, f, o)); };
+  on(window, 'resize', () => { pxyFit(); });
+  on(window, 'gamepadconnected', () => pxyGpStart());
+  on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
+  on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
+  on(document, 'keyup', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (k) pxyKey(k, false, 'kbd'); });
+  if (typeof sfx === 'function') sfx('sel');
+}
+function pxyClose() {
+  const el = document.getElementById('pxy'); if (!el) return;
+  pxyStopGame(); pxyTiltStop(); pxyGpStop(); _pxy.off.splice(0).forEach(f => { try { f(); } catch (e) { logErr('pxy:off', e); } });
+  _pxy.down.clear(); _pxy.ax = _pxy.ay = _pxy.pax = _pxy.pay = 0;
+  el.remove(); document.body.classList.remove('pxyopen');
+  if (typeof saverSysBars === 'function') saverSysBars(false);
+  pxyLock(false);
+}

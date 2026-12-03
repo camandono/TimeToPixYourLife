@@ -22,6 +22,7 @@ Ein Offline-Habit-Tracker mit einem Pixelmonster als Begleiter. Quests abhaken, 
 | **einen der 16 Display-Effekte** neu bauen willst | `docs/07-display-effekte.md` |
 | **am Quest-Bereich** (Quests, Wiederholung, Favoriten, Projekte, Fristen) arbeiten willst | `docs/17-quests.md` |
 | **am Retro-PC** (Tastatur, Klangprofile, Röhre, Disketten) arbeiten willst | `docs/18-retro-pc.md` |
+| **an der PXY-Konsole** (Tasten, Display, Spiele einbauen) arbeiten willst | `docs/21-pxy-konsole.md` |
 | **im Play Store veröffentlichen** willst (Schlüssel, Release-Bau, Data Safety, Prüfliste) | `docs/19-release.md` |
 | **den Spielstand `S`** verstehen willst | `docs/04-spielstand.md` |
 | **die Formeln hinter XP, Quests, Arena & Co.** verstehen willst | `docs/09-algorithmen.md` |
@@ -70,6 +71,7 @@ PixelYou/
 │   ├── 15-offene-fragen.md     # Fragen an Andi aus unbeaufsichtigten Läufen
 │   ├── 16-register.md          # Register-Stellen + Vorrang-Regel „wer darf wann laufen“
 │   ├── 20-arbeitsmodus.md      # Schnellmodus (nur einbauen) vs. Vollmodus (+ testen), Modus-Frage, Dateilieferung
+│   ├── 21-pxy-konsole.md       # PXY-Konsole: Gehäuse, Display 480×272, Tastenbelegung, Spiele einbauen
 │   └── 99-todo.md              # Offene Aufgaben, bekannte Schwachstellen, Ideen
 ├── src/                   # Quellcode (HIER wird entwickelt)
 │   ├── js/                # gut 80 Module, nach Dateinamen sortiert in ein Skript gebaut

@@ -24,7 +24,7 @@ function devPixelAnimationMenuHtml() {
   return `<section class="pxdevanim devpult" aria-label="DEV-Testpult für Pixelmon-Animationen und Reaktionen">
     <div class="pxdevanim-head"><span>🧪 DEV-TESTPULT</span><small>Kachel antippen = starten · Esc/■ = stoppen</small></div>
     <div class="dp-tabs" role="tablist">${tabs.map(g => `<button type="button" role="tab" class="dp-tab ${g === DEV_PULT.tab ? 'on' : ''}" data-dptab="${g}" aria-selected="${g === DEV_PULT.tab}">${tabName[g]} <b>${count(g)}</b></button>`).join('')}</div>
-    ${DEV_PULT.tab === 'draussen' && typeof beOpen === 'function' ? `<div class="dp-sys"><b>🎮 Battle Engine · ${typeof beList === 'function' ? beList().length : 0} Animationen (Kampf + Zerstörung)</b><div class="dp-ctrl"><button type="button" class="btn sm" data-dpdo="beopen">🎮 Fernbedienung öffnen</button><button type="button" class="btn sm" data-dpdo="beheal">↺ Alles heil</button></div></div>` : ''}
+    ${DEV_PULT.tab === 'draussen' && typeof btOpen === 'function' ? `<div class="dp-sys"><b>⚔ Battle Controller · Steuerkreuz + Angriffe (Kampf, Magie, Aktion, Item)</b><div class="dp-ctrl"><button type="button" class="btn sm" data-dpdo="btopen">⚔ Battle Controller öffnen</button><button type="button" class="btn sm" data-dpdo="btheal">↺ Alles heil</button></div></div>` : ''}
     ${DEV_PULT.tab === 'draussen' ? `<div class="dp-grid">${wl.map(it => `<button type="button" class="dp-tile ${DEV_PULT.lastWalk === it.id ? 'last' : ''}" data-dpwalk="${esc(it.id)}" title="${esc(it.desc)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div>` : ''}
     ${DEV_PULT.tab === 'reiter' ? `<div class="dp-grid">${rl.map(it => `<button type="button" class="dp-tile" data-dpra="${esc(it.id)}" title="Reiter: ${esc(it.tab)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div><p class="dp-hint">Springt zum passenden Reiter und startet dort.</p>` : ''}
     ${DEV_PULT.tab === 'system' ? devPultSystemHtml() : ''}
@@ -49,13 +49,12 @@ function devPixelAnimationMenuHtml() {
 function devPultSystemHtml() {
   const g = (t, html) => `<div class="dp-sys"><b>${t}</b><div class="dp-ctrl">${html}</div></div>`, B = (a, t, c = 'sm') => `<button type="button" class="btn ${c}" data-dpdo="${a}">${t}</button>`;
   const F = typeof fwState === 'function' ? fwState() : null, wx = typeof WX !== 'undefined' ? WX : {};
-  const pspOn = S.devPsp === true;
   return (F ? g(`Pixel-Update · Gerät v${F.ver}.0${F.due ? ' · Update ' + F.due + '.0 fällig' : ''}${F.virusSince ? ' · VIRUS' : ''}`, B('fw:due', '💾 Fällig') + B('fw:code', '+10 Code') + B('fw:virus', '🦠 Virus') + B('fw:glitch', '⚡ Störer') + B('fw:worm', '🪱 Wurm') + B('fw:off', 'Virus aus') + B('fw:burnfx', '▶ Brennen') + B('fw:insfx', '▶ Einstecken') + B('fw:reset', '↺ v0')) : '')
     + (typeof polSnap === 'function' ? g('Polaroid', B('polsnap', '📸 Foto') + B('politch', '🍑 Mich juckt\'s')) : '')
     + g('Test-Wetter', `<select id="dpwx" class="devsel">${['<option value="">Echtes Wetter</option>'].concat(Object.entries(wx).map(([k, v]) => `<option value="${k}" ${S.ui.wxForce === k ? 'selected' : ''}>${v.i} ${v.n}</option>`)).join('')}</select>` + B('wxset', 'Setzen'))
     + g('Pult', B('ghost', (DEV_PULT.ghost !== false ? '✓ ' : '') + 'Durchsichtig beim Abspielen') + B('devmenu', '⚙️ Entwickler-Menü') + B('stopall', '■ Alles stoppen'))
-    + g('PSP-Modus (DEV)', B('psp', (pspOn ? '✓ ' : '') + 'PSP-Look: Konsole + CD/DVD-Reiter'))
-    + '<p class="dp-hint">Ein-/Ausschalten des Entwicklermodus nur im Reiter Mehr. PSP-Modus nur für Entwicklung.</p>';
+    + g('PXY-Konsole', B('pxy', '🎮 PXY öffnen'))
+    + '<p class="dp-hint">Ein-/Ausschalten des Entwicklermodus nur im Reiter Mehr.</p>';
 }
 /* Läuft gerade etwas, das man sehen will? Dann wird das Fenster durchsichtig und der DEV-Knopf zum Stopp-Knopf. */
 function devPultBusy() {
@@ -111,11 +110,11 @@ function devPixelMenuBind() {
     const a = b.dataset.dpdo, keys = Object.keys(LINES), p = S.pet;
     if (a === 'stop' || a === 'stopall') return devPultStopAll();
     if (a === 'ghost') { DEV_PULT.ghost = DEV_PULT.ghost === false; return devPultRefresh(); }
-    if (a === 'beopen') { DEV_PULT.open = false; devPultRefresh(); return beOpen(); }   // v3.272: Battle-Engine-Fernbedienung (65-welt-battle-engine.js)
-    if (a === 'beheal') return beHeal();
+    if (a === 'btopen') { DEV_PULT.open = false; devPultRefresh(); return btOpen(); }   // v3.298: Battle Controller (65-welt-battle-pad.js)
+    if (a === 'btheal') { if (typeof _cz !== 'undefined' && _cz && typeof czRestore === 'function') czRestore('user'); if (typeof walkDevStop === 'function') walkDevStop(); return; }
     if (a === 'devmenu') { DEV_PULT.open = false; devPultRefresh(); return devModal(); }
     if (a === 'wxset') { const v = ($('#dpwx') || {}).value || null; S.ui.wxForce = v; if (typeof _wxLastKind !== 'undefined') _wxLastKind = null; save(); if (typeof wxReact === 'function') wxReact(); renderView(); return toast(v ? 'Test-Wetter: ' + WX[v].n : 'Echtes Wetter aktiv.'); }
-    if (a === 'psp') { S.devPsp = !S.devPsp; save(); applyPspMode(); devPultRefresh(); return toast(S.devPsp ? '🎮 PSP-Modus an – Konsole & CD/DVD-Look' : 'PSP-Modus aus'); }
+    if (a === 'pxy') { DEV_PULT.open = false; devPultRefresh(); return pxyOpen(); }   // v3.296: echte PXY-Konsole statt des alten DEV-Farbschemas
     if (a.startsWith('fw:') || a === 'polsnap' || a === 'politch') DEV_PULT.runAt = Date.now();
     if (a.startsWith('fw:')) return fwDev(a.slice(3));
     if (a.startsWith('ra:')) return raDevGo(a.slice(3));

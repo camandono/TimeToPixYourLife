@@ -3,7 +3,7 @@
    damit Zerstörung und Pixelmonster stabile Elemente sehen). „✏️ Bauen“ bricht die Zerstörung ab und geht zurück.
    Programm „Spielwiese“ im Retro-PC (PX-OS): Der PC geht aus und es erscheint eine leere Vollbild-Fläche (ohne Reiter-Leiste und
    ohne Android-Leisten). Oben eine kleine Werkzeugleiste: Elemente gezielt erzeugen (Knopf, Kachel, Shop-Item, Panel, Chip, Text)
-   oder „🎲 ×10“ zufällig; „👾“ holt das Pixelmonster heraus (Magisches Tor), „🎮“ öffnet die Battle Engine (Combo-Pad),
+   oder „🎲 ×10“ zufällig; „👾“ holt das Pixelmonster heraus (Magisches Tor), „🎮“ öffnet den Battle Controller,
    „🧹“ leert, „↺“ lädt die letzte Szene, „‹ PX-OS“ führt zurück in den PC. Die Elemente lassen sich mit dem Finger verschieben.
    Technik: Die Spielwiese wird IN #view gezeichnet (renderView → playRender, 42-render-shell.js) und benutzt dieselben Klassen wie die
    App (.btn, .mt, .shopit, .panel, .chip …) – Zerstörung, Physik und Pixelmonster wirken dort ohne Sonderlogik.
@@ -24,7 +24,7 @@ function playOpen() {
   if (typeof toast === 'function') toast('Spielwiese: Elemente erzeugen und verschieben, dann „Speichern & los“.', 2800);
 }
 function playClose(back) {
-  if (typeof _cz !== 'undefined' && _cz && typeof czAbort === 'function') czAbort(); if (typeof bePadClose === 'function') bePadClose();
+  if (typeof _cz !== 'undefined' && _cz && typeof czAbort === 'function') czAbort(); if (typeof btClose === 'function') btClose();
   S.ui.playLast = _play.els.map(e => ({ k: e.k, x: e.x, y: e.y })); save();
   _play.on = false; document.body.classList.remove('playopen'); if (typeof saverSysBars === 'function') saverSysBars(false); renderView();
   if (back && typeof rpcModal === 'function') rpcModal();
@@ -36,7 +36,7 @@ function playAdd(k, x, y) {
 }
 const playElHtml = (e, i) => `<div class="playel" data-pi="${i}" style="left:${e.x}px;top:${e.y}px">${e.html}</div>`;
 function playMode(edit) {   // Bauen ↔ Spielen. Beim Bauen ruht jede Zerstörung, beim Spielen ist Verschieben aus.
-  _play.edit = edit; if (edit) { if (typeof _cz !== 'undefined' && _cz) czAbort(); if (typeof bePadClose === 'function') bePadClose(); }
+  _play.edit = edit; if (edit) { if (typeof _cz !== 'undefined' && _cz) czAbort(); if (typeof btClose === 'function') btClose(); }
   else { S.ui.playLast = _play.els.map(e => ({ k: e.k, x: e.x, y: e.y })); save(); if (typeof walkOut === 'function' && walkOut() && typeof walkScan === 'function' && S.walk && S.walk.o) walkScan(S.walk.o, performance.now(), true); }
   const v = document.querySelector('.playv'); if (v) v.classList.toggle('playlive', !edit);
 }
@@ -56,7 +56,7 @@ function playRender(v) {
     if (a === 'go') { if (!_play.els.length) return toast('Erst ein paar Elemente erzeugen.'); return playMode(false); }
     if (a === 'edit') return playMode(true);
     if (a === 'pet') { if (typeof walkOut === 'function' && walkOut()) return toast('Dein Pixelmonster ist schon da.'); if (typeof walkStart === 'function') walkStart(); return; }
-    if (a === 'pad') { if (typeof bePadOpen === 'function') bePadOpen(); return; }
+    if (a === 'pad') { if (typeof btOpen === 'function') btOpen(); return; }   // v3.298: neuer Battle Controller
     if (a === 'back') return playClose(true); };
   const area = document.getElementById('playarea');   // Elemente verschieben (nicht während einer Zerstörung)
   area.addEventListener('pointerdown', ev => { const el = ev.target.closest('.playel'); if (!el || !_play.edit) return; const e = _play.els[+el.dataset.pi]; if (!e) return;
@@ -65,4 +65,4 @@ function playRender(v) {
     const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); });
 }
-FAQ.push(['Was ist die Spielwiese?', 'Ein Programm im Retro-PC (Prototyp): eine leere Fläche, auf der du Knöpfe, Kacheln, Items und mehr erzeugst und verschiebst. Dann holst du mit 👾 dein Pixelmonster dazu und lässt es mit der Battle Engine (🎮) alles zerlegen. „‹ PX-OS“ führt zurück.']);
+FAQ.push(['Was ist die Spielwiese?', 'Ein Programm im Retro-PC (Prototyp): eine leere Fläche, auf der du Knöpfe, Kacheln, Items und mehr erzeugst und verschiebst. Dann holst du mit 👾 dein Pixelmonster dazu und lässt es mit dem Battle Controller (🎮) alles zerlegen. „‹ PX-OS“ führt zurück.']);

@@ -31,7 +31,7 @@ const VR_INPUT_QUIET = 4000;
 const VR_MORNING_OFF = ['effect', 'polaroid'];
 let _vrInput = 0;
 /** v3.257: Ist die App gerade von einem Vollbild verdeckt (Retro-PC) oder verborgen? Dann braucht niemand Animationen im Hintergrund. */
-function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov')));   /* v3.261: auch hinter dem Arena-Kampf */ }
+function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('pxyopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov')));   /* v3.261: auch hinter dem Arena-Kampf */ }
 
 /* Welche Abläufe laufen gerade? → [{ who, rank }] (ohne Doppelte) */
 function vrActive() {
@@ -95,5 +95,5 @@ function vrOnInput(fn) { if (typeof fn === 'function') _vrSubs.push(fn); }
 function vrInput(kind) { _vrInput = Date.now(); _vrInputKind = kind; for (const f of _vrSubs) { try { f(_vrInput, kind); } catch (e) { logErr('vr:sub', e); } } }
 function vrEditing() { try { const a = document.activeElement; if (a && a.matches && a.matches(VR_EDIT_SEL)) return true; const vv = typeof window !== 'undefined' && window.visualViewport; return !!(vv && vv.height < innerHeight - 120); } catch (e) { logErr('vr:edit', e); return false; } }
 function vrUserBusy(ms = VR_BUSY_MS) { return Date.now() - _vrInput < ms || vrEditing(); }
-['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => vrInput(ev), { passive: true, capture: true }));
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, e => { if (e && e.target && e.target.closest && e.target.closest('#btlpad')) return; vrInput(ev); }, { passive: true, capture: true }));   // v3.298: Tasten des Battle Controllers zählen nicht als „Nutzer arbeitet“
 document.addEventListener('scroll', () => vrInput('scroll'), { passive: true, capture: true });   // capture: auch Scrollen in Fenstern/Listen

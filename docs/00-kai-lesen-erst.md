@@ -69,5 +69,6 @@ PixelYou ist ein **Vanilla-JS-Habit-Tracker ohne Framework, ohne Bundler, ohne `
 - `docs/16-register.md` — Register-Stellen für Pixelmon-Inhalte und die Vorrang-Regel
 - `docs/17-quests.md` — der Quest-Bereich komplett: Datenmodell, Planung, Abhaken, Ansicht, Fenster, Erweitern
 - `docs/18-retro-pc.md` — Retro-PC: Klangprofile, Röhre, Kugelmaus, Disketten, offene Etappen
+- `docs/21-pxy-konsole.md` — PXY-Konsole: Tastenbelegung, Display-Raster 480×272, Spiele-Schnittstelle (`pxyRegisterGame`)
 - `docs/20-arbeitsmodus.md` — Schnellmodus (nur einbauen) vs. Vollmodus (einbauen + testen), Modus-Frage, sofortige Lieferung der Dateien
 - `docs/19-release.md` — Play-Store-Release: Upload-Schlüssel, Release-Workflow, Datenschutz-/Data-Safety-Angaben, Prüfliste, Rückweg

@@ -4,6 +4,49 @@
 
 ---
 
+## v3.298 – Battle Controller komplett neu (03.12.2026)
+
+- **Alles Alte raus:** `65-welt-battle-engine.js` (Combo-Pad), `65-welt-battle-controller.js` (zwei Sticks, Fadenkreuz) und `65-welt-battle-pilot.js` gelöscht, ebenso ihre Stile in `65-welt-ausflug.css`. Neu: `65-welt-battle-pad.js` + `65-welt-battle-pad.css`.
+- **Wie ein Spiel:** Steuerkreuz links, RPG-Menü in der Mitte (KAMPF · MAGIE · AKTION · ITEM mit Auswahl-Zeiger), großer A-Knopf rechts, Hinweiszeile („Steht auf: …“). Fenster bleibt verschiebbar, Deckkraft-Regler bleibt.
+- **Steuerung:** ▲ Sprung, ▲ in der Luft Doppelsprung · ◀ ▶ laufen, am Rand zur nächsten Fläche · ▼ eine Ebene tiefer fallen.
+- **Vorhandenes genutzt:** Zerstörung (kleine Fassung, heilt sich selbst) gegen das Element in Blickrichtung, Außen-Extras und friedliche Beschäftigungen über `walkDevGo`, Wurf-Physik, Spielzeug, Arten-Schalter `chaos`/`walkPeace`.
+- **Fixes nebenbei:** Pad-Tasten zählen nicht mehr als „Nutzer arbeitet“ (das bremste das Laufen), lösen kein Ausweichen/Hochnehmen aus. `bcSay` in `45-arena-kampf.js` war ungeschützt – jetzt `btSay` mit Prüfung. Offener Punkt „Lenken im Fall / bcPilotChute“ erledigt (Datei weg).
+- **Tests:** neu `tests/battle-pad.test.js` (ohne jsdom); `tests/v3275.test.js` prüft jetzt das neue Pad statt des Combo-Pads.
+
+`APP_VERSION` auf **3.298**, `package.json` auf **3.298**.
+
+---
+
+## v3.297 – Retro-PC wie ein echter alter PC (03.12.2026)
+
+- **Gehäuse:** Fenster-Titelleiste mit **X** zum Schließen, beiger Röhrenmonitor mit dickem Rahmen, Typenschild, Drehreglern und Betriebs-LED, darunter ein Rechnergehäuse mit zwei Laufwerken und rotem Netzschalter (`69-retro-pc.js` `rpcModal`, `69-retro-pc.css`).
+- **Lesbarkeit:** ‹ DESKTOP, GRÜN/BERNSTEIN und AUS stehen jetzt **unten am Monitorrahmen** als dunkle Tasten mit heller Schrift. Ursache des weißen Hintergrunds: Die Leiste trug die Klasse `.rbar`, die global ein weißer Fortschrittsbalken ist – entfernt.
+- **AUS** schaltet den PC aus (Knopf wird zu **EIN**); Schließen über X oder Zurück.
+- **Konsole** unten auf dem Desktop: 45 % der Bildschirmhöhe statt 112 px.
+- **Tests:** `tests/retro-pc.test.js` – Aufbau, keine `.rbar`, X/AUS/Netzschalter, Konsolenhöhe, WCAG-AA-Kontraste der Beschriftungen.
+
+`APP_VERSION` auf **3.297**, `package.json` auf **3.297**.
+
+---
+
+## v3.296 – PXY-Konsole (Pixel-You-Handheld) (03.12.2026)
+
+- **Fehlte:** Der frühere „PSP-Modus“ war nur ein DEV-Schalter im Entwickler-Pult (`S.devPsp`, dunkles Farbschema `html.psp-mode`) und stand nie in `updFnList()` – darum gab es keinen Knopf neben dem Schoner. Farbschema und Schalter sind entfernt.
+- **Neu:** Knopf „PXY“ in den UPDATE-FUNKTIONEN neben „Schoner“. Öffnet eine eigene Vollbild-Ansicht (`src/js/67-pxy-konsole.js`, `src/css/67-pxy-konsole.css`): Breitbild-Handheld-Gehäuse mit L/R, Steuerkreuz (Diagonalen), Analog-Nub, △ ○ ✕ □, HOME/SELECT/START, Lautsprecher, LED.
+- **Display:** feste Zeichenfläche 480 × 272 plus Pixel-Ebene 240 × 136 (ganzzahlig 2×), Gehäuse-Maßstab so gewählt, dass jedes Pixel gleich viele Gerätepixel hat. Platzhalter-Bild „PXY“ ohne Dauerschleife.
+- **Tasten:** ein Eingabe-Modell für Touch, Tastatur und Bluetooth-Gamepad; Belegung und Spiele-Schnittstelle (`pxyRegisterGame`, `pxyRun`) in `docs/21-pxy-konsole.md` – vorbereitet für das Kart-Spiel.
+- **Glas:** Lichtreflex folgt der Neigung (geglättet, Deckkraft 5–16 %, Sensor nur bei offener, sichtbarer PXY). Fest bei „Animationen entfernen“ oder Schalter aus (Einstellungen → Gerät, `S.settings.pxyGlare`, fehlt = an).
+- Querformat-Sperre in der Handy-App, sonst dreht sich das Gehäuse im Hochformat. Zurück-Taste und HOME schließen; dahinter läuft nichts (`screenCovered`).
+- **Fix nebenbei:** Automatische Fenster (`popupTick`, `40-ui-helpers.js`) warten jetzt, solange PXY oder Retro-PC offen sind – vorher konnten sie sich über das Vollbild legen.
+- **Tests:** neu `tests/pxy-konsole.test.js` (ohne jsdom); `tests/bildschirmschoner.test.js` erwartet den PXY-Knopf.
+
+- **Steuerkreuz** aus einem Stück (Kreuzform), kippt beim Drücken leicht in die Richtung (`pxyDpadTilt`).
+- **Name:** Die Konsole heißt **PXY** (Pixel You) – „PSP“ ist eine geschützte Marke und kommt in Oberfläche, Code und Dateinamen nicht mehr vor.
+
+`APP_VERSION` auf **3.296**, `package.json` auf **3.296**.
+
+---
+
 ## v3.295 – Fix: Orientierung beim IndexedDB-Start, Web-Orientation-API (03.12.2026)
 
 - **Fehler:** `applyOrient()` (`src/js/02-resize-handler.js`) prüfte `typeof S !== 'undefined'`. Weil `S` deklariert, aber beim asynchronen IndexedDB-Start noch `null` ist (`typeof null === 'object'`), warf `S.settings` einen Fehler; die gespeicherte Orientierung wurde in diesem Modus nie angewendet. Jetzt: echte Prüfung auf `S` (mit `try/catch` gegen die „temporal dead zone“) und zusätzlich `hooks.after('boot', applyOrient)`, damit die Einstellung nach dem Laden greift.

@@ -38,6 +38,7 @@ ball:["..kkkkkk..",".k112222k.","k1w122222k","k11222222k","k22222111k","k2222111
 yoyo:["....k.....","....k.....","..kkkkkk..",".k1w1111k.",".k111111k.","kkkkkkkkkk",".k222222k.",".k222222k.","..kkkkkk..",".........."],
 top:["....kk....","....kk....","..kkkkkk..",".k112211k.","k11222211k",".k112211k.","..kkkkkk..","...k22k...","....kk....",".........."],
 firewall:["...3..3...","..323.32..",".23232232.","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk","k1k11k11kk","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk"],
+pxy:["..........","..........",".11111111.","1112222111","1312ww2131","1332ww2331","1312222131","1112222111",".11111111.",".........."], /* v3.296 PXY-Konsole: Gehäuse (1), Display (2), Kreuz/Tasten (3) */
 retropc:[".kkkkkkkk.",".k111111k.",".k122221k.",".k122221k.",".k111111k.",".kkkkkkkk.","...k11k...","kkkkkkkkkk","k3k3k3k3kk","kkkkkkkkkk"],
 gamer:[".kkkkkkk..",".k11111k..",".k1kkk1k..",".k1k2k1k..",".k1kkk1k..",".k11111k..",".k3k1k3k..",".k11111k..",".kkkkkkk..",".........."],
 puzzle:[".kkkkkkkk.", "k1w11k333k", "k11111k33k", "k11111k33k", "kkkkkkkkkk", "k4w44k111k", "k4444k111k", "k44444k11k", "k44444k11k", ".kkkkkkkk."],

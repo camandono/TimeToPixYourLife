@@ -154,3 +154,4 @@ Gegner/Trophäen mit Namen „Gras-Nebelgeist“ → „Weed-Nebelgeist“ (eige
 - v3.263: `S.stats.bestSlice` (Pixel-Schnitt, Punkte) und `S.stats.bestDoodle` (Pixel-Hopser, Meter) – Rekorde der neuen Minispiele, in `defaultState` (0); alte Stände lesen sie mit `|| 0`.
 
 - v3.269: `S.settings.walkPeace` (friedliche Außen-Animationen, **fehlt = an**, kein Schema-Sprung: `!== false`). `S.settings.chaos` ist jetzt der Schalter „Zerstörung draußen“ für die ganze Art `zerstoerung` (Chaos, Bazooka, Gegner-Alarm, Knabbern) – Name und Standard unverändert.
+- v3.296: `S.settings.pxyGlare` (Glas-Reflex der PXY-Konsole beim Neigen, **fehlt = an**, kein Schema-Sprung: `!== false`). Das alte DEV-Feld `S.devPsp` wird nicht mehr gelesen (bleibt in alten Spielständen liegen, harmlos).

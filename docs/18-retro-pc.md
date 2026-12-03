@@ -101,3 +101,12 @@ Weitere offene Punkte:
 - Tipp-Meditation entfernt. Spielwiese hat ein eigenes Symbol, das „Monster tippt“-Symbol ist grün bzw. bernstein wie der Bildschirm.
 - Leiste oben (‹ DESKTOP · GRÜN/BERNSTEIN · AUS) schlanker. Kugelmaus groß, als Maus von unten mit Kabel. Disketten-Symbol detaillierter.
 - **Konsole** unten auf dem Desktop (`rpcConHtml`, `rpcConStart`, `rpcConCmd`): lustige Codes/Hinweise laufen durch, Eingabe mit Befehlen HILFE, VER, ZEIT, DATUM, NAME, CLS – Platzhalter für spätere Funktionen. Nichts wird gespeichert.
+
+## v3.297 (Andi): wie ein echter alter PC
+- **Aufbau** (`rpcModal`): Fenster-Titelleiste `.rpcwin` (blau wie Windows 3.x, Titel `#rpctitle`, **X** `#rpcx` = `rpcExit`) · beiger Röhrenmonitor `.rpcmonc` mit dickem Rahmen um `#rpcglass` · Knopfleiste `.rpcctl` **unten am Monitorrahmen**: ‹ DESKTOP · GRÜN/BERNSTEIN · Typenschild „PIXEL YOU / PX-OS“ · Drehregler (Deko) · Betriebs-LED · AUS/EIN · darunter das Rechnergehäuse `.rpcbase` mit zwei 5¼"-Laufwerken, Plakette „PX 286“ und rotem Netzschalter `#rpcpwr` · Tastatur wie bisher. Vorbild: IBM PC 5150 (Monitor auf dem Gehäuse, Netzschalter rechts, beige).
+- **AUS** schaltet den PC jetzt aus (`rpcPower(false)`, Knopf heißt dann **EIN**), der rote Netzschalter ebenso. Schließen nur noch über **X** oder Android-Zurück.
+- **Fehler behoben:** Die alte Leiste hieß `.rbar` – dieselbe Klasse ist global ein Fortschrittsbalken (`30-v2-components.css`, `background:#fff`). Darum lagen GRÜN und AUS auf Weiß. Die Klasse gibt es im Retro-PC nicht mehr (Test prüft das).
+- **Kontrast:** Knöpfe dunkler Kunststoff mit heller Schrift, Typenschild/Plakette dunkel auf Beige, Titel weiß auf Blau – alles ≥ 4,5:1 (Test `retro-pc` rechnet die WCAG-Werte nach).
+- **Konsole** (C:\PX>) nimmt 45 % der Bildschirmhöhe ein (mind. 120 px); bei wenig Höhe (Querformat) 40 %, Rechnergehäuse ausgeblendet.
+- Sperren, Einstellungen und Mehr-Kachel unverändert (`rpcModal`, IDs `#rpc`, `#rpcglass`, `#rpcscr`, `#rpcback`, `#rpcphos`, `#rpcoff`, `#rpctitle` bleiben).
+

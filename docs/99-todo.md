@@ -287,7 +287,34 @@ Weitere Punkte (Stand v3.276, 02.12.2026):
 - [ ] **Spielwiese ausbauen** (v3.277 Prototyp): auf dem Handy testen; ggf. Größen/Texte wählbar, mehrere Szenen speichern.
 - [ ] **Bilder klauen / Buchstabensalat / Bildschirm aus** (v3.277) auf dem Handy prüfen.
 - [ ] CI-Ergebnis von v3.276/v3.277 prüfen (Andi: Fehler später gemeinsam ansehen).
-- [ ] **Battle Controller – Lenken im Fall (03.12.):** `bcPilotChute` (`65-welt-battle-pilot.js`) ist nicht angeschlossen und kollidiert mit `walkChute` (`o.ch`). Entweder löschen oder den linken Stick in den vorhandenen Fallschirm-Zustand (`o.st === 'chute'`, `walkUpdate`) einspeisen. Außerdem: Controller auf dem Gerät durchtesten (Sticks, Kreuz, Schließen, Einklappen, Drehen).
 - [ ] **Neue Animationen (Idee 02.12.):** Bilder auf Knöpfen erkennen und wegschleudern; Buchstaben erkennen und durcheinanderwürfeln – nur bei unbeschädigten Elementen, auch in der Battle Engine.
 - [ ] **Geräte-Display kaputt:** Wird Ei/Konsole getroffen, soll der ganze Bildschirm einheitlich aus sein (heute: schwarz am Gerät, abgebrochene Teile zeigen noch das Bild).
 - [ ] **Ebenen-Wechsel auf dem Handy prüfen:** Wird Regal/Leiste im Shop nach den Items getroffen? Schwelle `CZ_LAYER.done` (70 %) passend?
+
+## Auf dem Handy prüfen (v3.296 – v3.298, 03.12.2026)
+
+**PXY-Konsole (v3.296)**
+- [ ] Knopf „PXY“ in den Update-Funktionen neben „Schoner“ sichtbar, öffnet die Konsole im Vollbild.
+- [ ] Handy-App dreht beim Öffnen ins Querformat, nach dem Schließen gilt wieder die eigene Einstellung (auch „Nur Hochformat“).
+- [ ] Alle Tasten reagieren (L/R, Steuerkreuz inkl. Diagonalen und Kippen, Nub, △ ○ ✕ □, HOME/SELECT/START); mehrere Finger gleichzeitig.
+- [ ] Glas-Reflex beim Neigen: dezent, ruckelt nicht, beruhigt sich beim Halten; mit „Animationen entfernen“ steht er still; Schalter in Einstellungen → Gerät.
+- [ ] Akku: nach dem Schließen keine Sensor-/Gamepad-Abfrage mehr (Akku-Verbrauch in Android-Einstellungen nach 10 Min. PXY offen ansehen).
+- [ ] Display scharf: Pixel gleich breit, keine verwaschenen Kanten.
+- [ ] Zurück-Taste und HOME schließen; dahinter laufen keine Animationen; keine automatischen Fenster über der Konsole.
+- [ ] Bluetooth-Gamepad (falls vorhanden) bedient die Tasten.
+
+**Retro-PC (v3.297)**
+- [ ] Titelleiste mit X oben, X schließt; Knöpfe ‹ DESKTOP / GRÜN / AUS unten am Monitor gut lesbar (kein Weiß dahinter).
+- [ ] AUS schaltet aus (Knopf wird EIN), roter Netzschalter schaltet ein/aus.
+- [ ] Konsole C:\PX> knapp halber Bildschirm; Eingabe mit Handy-Tastatur funktioniert, Desktop-Symbole bleiben scrollbar.
+- [ ] Querformat: Gehäuse ohne Rechnerteil, alles passt.
+- [ ] Sperren, Einstellungen und Mehr-Kachel funktionieren wie vorher.
+
+**Battle Controller (v3.298)**
+- [ ] Rucksack → „Battle Controller“ öffnet das Pad; verschieben, Deckkraft, „_“ und „✕“ gehen; Lage bleibt nach Neustart.
+- [ ] ▲ springt, ▲ in der Luft = Doppelsprung, ◀ ▶ halten = laufen und an der Kante hinüberspringen, ▼ fällt eine Ebene.
+- [ ] Pixelmonster läuft nicht von selbst weg, solange das Pad offen ist; nach dem Schließen wieder normal.
+- [ ] Kategorien KAMPF / MAGIE / AKTION / ITEM wählbar, Liste scrollt; A führt aus; Zerstörung trifft das Element in Blickrichtung und heilt sich.
+- [ ] Mit „Zerstörung“ aus (Einstellungen) sind KAMPF/MAGIE gesperrt; mit „Friedliche Animationen“ aus ist AKTION gesperrt.
+- [ ] Wurf (ITEM) schleudert das Pixelmonster, es landet sauber; Spielzeug öffnet die Auswahl.
+- [ ] Tippen auf das Pad lässt nichts ausweichen/hochnehmen und heilt keine laufende Zerstörung.
