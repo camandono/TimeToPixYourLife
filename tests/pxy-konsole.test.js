@@ -151,7 +151,8 @@ test('v3.300 Schultertasten: Gehäusefarbe, kürzer, innen auf der geraden Oberk
 
 test('v3.300 Tasten verschieben: Grenzen, Speicherort, Bearbeiten-Modus', () => {
   const { pxyPadClamp: c } = load().api;
-  assert.deepEqual(c(.5, .5), [.5, .5]); assert.deepEqual(c(-3, 9), [.04, .96]); assert.deepEqual(c(NaN, 'x'), [.04, .04]);
+  const J = v => JSON.stringify(v);   // Arrays aus dem vm-Kontext haben einen anderen Prototyp → per JSON vergleichen
+  assert.equal(J(c(.5, .5)), J([.5, .5])); assert.equal(J(c(-3, 9)), J([.04, .96])); assert.equal(J(c(NaN, 'x')), J([.04, .04]));
   const js = R('js/67-pxy-konsole.js');
   assert.match(js, /data-mv="1"/); assert.match(js, /pxyPadSet\(d\.b\.dataset\.k/); assert.match(js, /classList\.contains\('edit'\)/);
   assert.match(R('css/67-pxy-konsole.css'), /#pxy\.edit \.pxyob\{outline/);
