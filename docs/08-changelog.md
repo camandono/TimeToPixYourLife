@@ -11,7 +11,7 @@
 - **Fix:** `#nav` in `CZ_SEL` (Ebenen-Logik: erst dran, wenn ihre Kassetten fertig sind – `czInner` kennt jetzt `#nav button`). Zerstört (`czSolid` false) ist sie kein Boden mehr: `czNavGone()` → `czFloorY` = unter dem Bildschirm, liegende Stücke fallen (`czRestCheck`) und werden außerhalb entfernt. Fällt die Leiste selbst (`mode: drop`), nutzt sie als Ziel die Bildschirmunterkante + 400 statt ihres eigenen Oberrands. `opt.small`-Aktionen und der Plattform-Fallback (`czPlatsFor`) lassen sie aus.
 - **Nicht geändert:** `otBotY()` (Boden für das Pixelmonster) – es steht weiter über der Leiste.
 
-**Tests:** `tests/kopfleiste-ebenen.test.js` erweitert. **Nicht ausgeführt** (Schnellmodus). `APP_VERSION` auf 3.293.
+**Tests:** `tests/kopfleiste-ebenen.test.js` erweitert. **CI-Korrektur:** `czNavGone` (physik) prüft jetzt `typeof _cz/document/czSolid`, weil `tests/zerstoerung-physik.test.js` die Datei allein in einer VM lädt (sonst „_cz is not defined“, 4 rote Tests). `APP_VERSION` auf 3.293.
 
 ---
 
