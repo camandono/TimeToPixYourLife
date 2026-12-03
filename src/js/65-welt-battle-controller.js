@@ -1,8 +1,8 @@
-/* ================= BATTLE CONTROLLER (v3.291) – ersetzt die Battle Engine komplett =================
+/* ================= BATTLE CONTROLLER (v3.290) – ersetzt die Battle Engine komplett =================
    Ein schwebendes Gamepad über der App (nur draußen, wenn das Magische Tor offen und das Pixelmonster unterwegs ist).
    Aufruf: Rucksack-Blase 1× tippen → „Battle Controller“ (walkBagMenu unten) · Spielwiese · DEV-Pult → Draußen.
    - Fenster wie bisher: an der Kopfzeile verschiebbar, Deckkraft per Regler (30–100 %), „_“ klappt ein, „✕“ schließt, Lage bleibt gemerkt.
-   - Form: N64/Retro-Controller mit ZWEI Analogsticks. Alles läuft über EIN Eingabe-Modell: _bc.L / _bc.R (Stick-Achsen −1…1) und bcPress(taste).
+   - Form: Xbox-/PS-Gamepad mit ZWEI Analogsticks. Alles läuft über EIN Eingabe-Modell: _bc.L / _bc.R (Stick-Achsen −1…1) und bcPress(taste).
      Touch, Maus und ein echtes Bluetooth-Gamepad (Gamepad-API, bcPoll) füttern dasselbe Modell – es gibt keine zweite Logik.
    - Belegung (steht auch als Hinweis-Leiste unter dem Pad, „?“ blendet sie aus; Tasten antippen zeigt den langen Hinweis):
        L-Stick  Pixelmonster laufen lassen · ruckartig hoch/runter oder am Rand weiterschieben = springen
@@ -61,15 +61,14 @@ function bcLine() {
 }
 function bcHaptic() { if (S.settings.vib && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { logErr('bc:vib', e); } } }
 
-/* ---------- Oberfläche: N64/Retro-Controller-Form ---------- */
+/* ---------- Oberfläche ---------- */
 function bcPadHtml() {
   const c = bcCfg(), k = (key, x, y, w, h, cls, txt) => `<button type="button" class="bck ${cls}" data-k="${key}" aria-label="${esc(BC_HELP[key])}" style="${bcBox(x, y, w, h)}">${txt}</button>`;
-  // N64-Controller-Silhouette: breiter Mittelteil, drei Griffe (links, Mitte, rechts), analogstick links, C-Stick rechts
-  const shell = '<svg class="bcshell" viewBox="0 0 340 200" aria-hidden="true"><path class="bcbody" d="M22 34C52 22 108 22 128 34L212 34C232 22 288 22 318 34C334 60 337 120 329 160C323 190 300 197 276 195C250 193 232 176 214 158C198 144 184 142 170 142C156 142 142 144 126 158C108 176 90 193 64 195C40 197 17 190 11 160C3 120 6 60 22 34Z"/><path class="bcshine" d="M36 38C66 29 110 29 126 38L214 38C230 29 274 29 304 38"/><rect class="bcwell" x="122" y="48" width="96" height="54" rx="6"/></svg>';
-  const sticks = [['L', 70, 100], ['R', 270, 140]].map(([w, x, y]) => `<div class="bcstick" data-s="${w}" role="slider" aria-label="${esc(BC_HELP[w])}" style="${bcBox(x, y, 66, 66)}"><i class="bcbase"></i><i class="bccap"><b>${w}</b></i></div>`).join('');
+  const shell = '<svg class="bcshell" viewBox="0 0 340 200" aria-hidden="true"><path class="bcbody" d="M64 30C84 20 112 24 130 32L210 32C228 24 256 20 276 30C306 40 328 92 332 142C336 178 320 194 302 194C282 194 270 178 256 162C246 150 234 146 220 146L120 146C106 146 94 150 84 162C70 178 58 194 38 194C20 194 4 178 8 142C12 92 34 40 64 30Z"/><path class="bcshine" d="M70 36C88 28 110 30 126 37L214 37C230 30 252 28 270 36"/><rect class="bcwell" x="122" y="48" width="96" height="54" rx="6"/></svg>';
+  const sticks = [['L', 84, 76], ['R', 212, 134]].map(([w, x, y]) => `<div class="bcstick" data-s="${w}" role="slider" aria-label="${esc(BC_HELP[w])}" style="${bcBox(x, y, 66, 66)}"><i class="bcbase"></i><i class="bccap"><b>${w}</b></i></div>`).join('');
   const dpad = `<i class="bcdp" style="${bcBox(124, 138, 48, 48)}"></i>` + [['UP', 124, 122, '▲'], ['DOWN', 124, 154, '▼'], ['LEFT', 108, 138, '◀'], ['RIGHT', 140, 138, '▶']].map(([n, x, y, g]) => k(n, x, y, 18, 18, 'bcd', g)).join('');
-  const face = [['A', 280, 90, 'a'], ['B', 305, 65, 'b'], ['X', 255, 65, 'x'], ['Y', 280, 40, 'y']].map(([n, x, y, cl]) => k(n, x, y, 29, 29, 'bcf ' + cl, n)).join('');
-  const top = [['LT', 25, 11, 50], ['LB', 85, 11, 52], ['RB', 248, 11, 52], ['RT', 308, 11, 50]].map(([n, x, y, w]) => k(n, x, y, w, 17, 'bcs', n)).join('');
+  const face = [['A', 264, 100, 'a'], ['B', 287, 77, 'b'], ['X', 241, 77, 'x'], ['Y', 264, 54, 'y']].map(([n, x, y, cl]) => k(n, x, y, 29, 29, 'bcf ' + cl, n)).join('');
+  const top = [['LT', 38, 11, 54], ['LB', 98, 11, 56], ['RB', 242, 11, 56], ['RT', 302, 11, 54]].map(([n, x, y, w]) => k(n, x, y, w, 17, 'bcs', n)).join('');
   const mid = k('SEL', 150, 42, 30, 10, 'bcm', 'SEL') + k('START', 190, 42, 30, 10, 'bcm', 'START');
   const lcd = `<div class="bclcd" style="${bcBox(170, 75, 92, 50)}"><span class="bcw"></span><span class="bcc"></span><span class="bct"></span></div>`;
   const legend = c.hints ? '<div class="bcleg" aria-label="Tasten-Übersicht">' + BC_LEGEND.map(([n, t, cl]) => `<span class="bcl"><b class="${cl}">${n}</b>${esc(t)}</span>`).join('') + '</div>' : '';
@@ -179,7 +178,7 @@ function bcTick(ts) {
   if (!_bc.open) return taktDel('bc');
   const dt = Math.min(.05, (ts - (_bc.last || ts)) / 1000); _bc.last = ts;
   try { bcPoll(); } catch (e) { logErr('bc:poll', e); }
-  const o = bcPet(); if (o) { if (!o.pilot) { o.pilot = true; o.act = null; o.after = null; o.afterAct = null; o.afterExtra = null; o.wantAct = null; if (['stand', 'walk'].includes(o.st)) { o.tx = null; o.wv = 0; } } bcDrive(o, ts); bcQueues(o, ts); }   // v3.291: beim Übernehmen laufende Geste/Wegziel verwerfen – ab jetzt bewegt nur noch der Controller
+  const o = bcPet(); if (o) { o.pilot = true; bcDrive(o, ts); bcQueues(o, ts); }
   bcAimMove(dt, ts); bcAimDraw(o, ts); bcLcd(); bcLine();
 }
 if (typeof window !== 'undefined') window.addEventListener('resize', () => { if (document.getElementById('bcpad')) bcRender(); });   // Drehen/Tastatur: Pad bleibt im Bild

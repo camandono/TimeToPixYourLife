@@ -4,6 +4,27 @@
 
 ---
 
+## v3.291 – Battle Controller repariert: Pad sieht richtig aus, Pixelmonster bewegt sich nur noch per Controller (03.12.2026)
+
+**Meldung (Andi):** „Der Battle Controller ist vollkommen verbuggt, ich kann ihn nicht richtig anzeigen oder wegdrücken. Das Pixelmonster soll sich in dem Modus gar nicht mehr bewegen, außer man steuert es auf dem Controller.“
+
+**Ursachen:**
+- Das CSS in `65-welt-ausflug.css` gehörte zu einem älteren Markup (`.bcbody`, `.bcf`, `.bcs`, `.bcm`, `.bcline`, `.bcleg` als Container). `bcPadHtml()` (`65-welt-battle-controller.js`) baut aber `.bch`, `.bcbody2`, `.bcgrid`, `.bck` – dafür gab es keine Regeln. Die alten Regeln trafen stattdessen die falschen Elemente (z. B. bekam der SVG-Pfad `.bcbody` die Größe 340×200 und `position:relative`).
+- `#bcaim` (Zielleinwand, `bcAimCanvas`) hatte gar keine CSS-Regel, lag im Dokumentfluss und schob die App auseinander.
+- `o.pilot` wurde vom Controller gesetzt, aber in `walkUpdate`/`walkThink` (`65-welt-ausflug.js`) nirgends ausgewertet (die Doku behauptete das). Das Pixelmonster wählte weiter eigene Beschäftigungen, und der Fallschirm bei tiefem Sturz kam nur zufällig.
+
+**Behoben:**
+- **CSS** (`65-welt-ausflug.css`): kompletter v3.290-Block ersetzt durch Regeln passend zum Markup – Kopfzeile `.bch` (Titel, Deckkraft-Regler, `?`, `_`, `✕`), Zeichenfläche `.bcgrid` (340×200 per `aspect-ratio`, Schrift in `cqw`), Silhouette `.bcshell`, Sticks (`.bcstick/.bcbase/.bccap`, Kappe ohne eigenes `transform`, weil `bcCap` es setzt), Tasten `.bck` (`.bcd` Kreuz, `.bcf a/b/x/y` Gesichtstasten, `.bcs` Schultern, `.bcm` SEL/START), LCD `.bclcd`, Hinweiszeile `.bcline`, Tasten-Übersicht `.bcleg/.bcl`. `#bcaim` ist `position:fixed`, `pointer-events:none`, z-index 64 (Pad 65). Bei offenem Fenster ist das Pad ausgeblendet (`body.mopen #bcpad`, wie früher `#bepad`). Alte, nicht mehr passende Regeln (`.bcovl`, `.bchdr`, `.bctip`, `.bclegend`, `.bcchute`, `.bcawake`, …) entfernt – kein JS verwendet sie.
+- **Silhouette** (`bcPadHtml`): SVG-Pfad passt jetzt in die 340×200-Fläche (vorher ragte er bis x = −40 hinaus).
+- **Pilot-Modus** (`65-welt-ausflug.js`, `walkUpdate`): Solange `o.pilot` gesetzt ist, ruft die Leerlauf-Stelle `walkThink` nicht mehr auf – das Pixelmonster bewegt sich nur noch durch den Controller. Ausnahme: Phase `back` (Heimweg am Ende der Zeit) läuft weiter, sonst bliebe es draußen hängen. Das „Festhalten“-Zucken beim Scrollen (`walkAct 'hold'`) entfällt im Pilot-Modus. Tiefer Fall öffnet **immer** den Fallschirm (`o.pilot || Math.random() < WALK_CFG.chuteChance`), über das vorhandene `walkChute`.
+- **Übernahme** (`bcTick`): Beim ersten Takt mit offenem Controller werden laufende Geste, Wegziel und Folge-Aktionen (`act`, `after`, `afterAct`, `afterExtra`, `wantAct`, `tx`) verworfen.
+
+**Bekannt / offen:** `bcPilotChute` (`65-welt-battle-pilot.js`) wird nirgends aufgerufen und würde mit `walkChute` (`o.ch`) kollidieren – toter Code; Lenken im Fall per linkem Stick gibt es daher noch nicht (siehe `docs/99-todo.md`).
+
+**Versioning:** `APP_VERSION` 3.289 → **3.291** (v3.290 hatte den Battle Controller ohne Versionsnummer eingeführt), `package.json` 3.289 → **3.291**.
+
+---
+
 ## v3.289 – Flüssiges Scrollen & Abhaken, echte Bildschirm-Daten vom Handy, Papierkorb-Test (02.12.2026)
 
 **Scrollen / Abhaken (Meldung: „beim Abhaken springt es, beim Scrollen ruckelt es“):**

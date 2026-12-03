@@ -287,6 +287,7 @@ Weitere Punkte (Stand v3.276, 02.12.2026):
 - [ ] **Spielwiese ausbauen** (v3.277 Prototyp): auf dem Handy testen; ggf. Größen/Texte wählbar, mehrere Szenen speichern.
 - [ ] **Bilder klauen / Buchstabensalat / Bildschirm aus** (v3.277) auf dem Handy prüfen.
 - [ ] CI-Ergebnis von v3.276/v3.277 prüfen (Andi: Fehler später gemeinsam ansehen).
+- [ ] **Battle Controller – Lenken im Fall (03.12.):** `bcPilotChute` (`65-welt-battle-pilot.js`) ist nicht angeschlossen und kollidiert mit `walkChute` (`o.ch`). Entweder löschen oder den linken Stick in den vorhandenen Fallschirm-Zustand (`o.st === 'chute'`, `walkUpdate`) einspeisen. Außerdem: Controller auf dem Gerät durchtesten (Sticks, Kreuz, Schließen, Einklappen, Drehen).
 - [ ] **Neue Animationen (Idee 02.12.):** Bilder auf Knöpfen erkennen und wegschleudern; Buchstaben erkennen und durcheinanderwürfeln – nur bei unbeschädigten Elementen, auch in der Battle Engine.
 - [ ] **Geräte-Display kaputt:** Wird Ei/Konsole getroffen, soll der ganze Bildschirm einheitlich aus sein (heute: schwarz am Gerät, abgebrochene Teile zeigen noch das Bild).
 - [ ] **Ebenen-Wechsel auf dem Handy prüfen:** Wird Regal/Leiste im Shop nach den Items getroffen? Schwelle `CZ_LAYER.done` (70 %) passend?

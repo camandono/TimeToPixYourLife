@@ -286,7 +286,15 @@ Alle Animationen draußen gehören zu einer **Art**. Die Zuordnung steht an **ei
 - **Offen:** auf einem echten Handy prüfen (Gefühl, Tempo, Last bei vielen Stücken – 56 Stücke × Ecken × Teilschritte).
 
 
-## Battle Engine als Combo-Pad (v3.275)
+## Battle Controller (v3.290, repariert v3.291)
+- Ersetzt die Battle Engine (`#bepad`, v3.275; deprecated, siehe unten). Aufruf: Rucksack-Blase 1× tippen → „Battle Controller“ (`walkBagMenu`) · Spielwiese · DEV-Pult → Draußen. Nur draußen sinnvoll (Tor offen); sonst zeigt das LCD „TOR ZU“, START öffnet das Tor.
+- **Dateien:** `65-welt-battle-controller.js` (Oberfläche + Eingabe, `#bcpad`), `65-welt-battle-pilot.js` (Steuerlogik: Laufen, Springen, Drücken, Zielen, Feuern), CSS im Block „v3.291 Battle Controller“ in `65-welt-ausflug.css`. Markup und CSS gehören zusammen: Wer eine Klasse in `bcPadHtml()` ändert, ändert sie auch im CSS (so ging es in v3.290 schief).
+- **Aufbau:** `#bcpad` > `.bch` (Kopfzeile: verschieben, Deckkraft 30–100 %, `?`, `_`, `✕`) + `.bcbody2` > `.bcgrid` (Zeichenfläche 340×200, Elemente per Prozent aus `bcBox`; Schrift in `cqw`) + `.bcline` (Hinweis) + `.bcleg` (Tasten-Übersicht). Lage/Deckkraft/Einklappen/Hinweise/Waffe in `S.settings.bc`. Die Zielleinwand `#bcaim` liegt fest über der App (z-index 64, Pad 65, `pointer-events:none`). Bei offenem Fenster ist das Pad unsichtbar (`body.mopen`).
+- **Pilot-Modus (`o.pilot`):** Solange der Controller offen und das Pixelmonster draußen ist, setzt `bcTick` `o.pilot = true` und verwirft beim ersten Takt Geste/Wegziel/Folge-Aktionen. `walkUpdate` (`65-welt-ausflug.js`) ruft dann **kein** `walkThink` mehr auf – das Pixelmonster bewegt sich nur durch den Controller (L-Stick, Kreuz, X). Ausnahmen: Phase `back` (Heimweg am Ende der Zeit) läuft weiter; Fallen/Springen/Fallschirm/Zerstörung laufen normal. Tiefer Fall öffnet immer den Fallschirm (`walkChute`). `bcClose` setzt `o.pilot = false`, danach lebt das Pixelmonster wieder von selbst.
+- **Belegung:** L-Stick laufen (ruckartig hoch/runter oder am Rand weiterschieben = springen) · Kreuz von Fläche zu Fläche springen · R-Stick Fadenkreuz · A Feuer · B alles heil · X Knopf drücken · Y Waffen-Klasse · LB/RB Waffe · LT/RT Ziel · SELECT Hinweise · START Tor/Rucksack. Ein echtes Bluetooth-Gamepad geht über `bcPoll`.
+- **Offen:** `bcPilotChute` ist nicht angeschlossen (toter Code, Konflikt mit `walkChute`) – Lenken im Fall fehlt noch.
+
+## Battle Engine als Combo-Pad (v3.275, deprecated seit v3.290 – ersetzt durch den Battle Controller)
 - Rucksack-Blase → „Battle Engine“ öffnet ein schwebendes Pad `#bepad` (kein Fenster): an der Kopfzeile verschiebbar, Deckkraft-Regler (30–100 %), „_“ klappt ein, „✕“ oder Android-Zurück schließt. Lage/Deckkraft/Modus/Speicherplätze in `S.settings.bePad`. Bei offenem Fenster wird es ausgeblendet (`body.mopen`). Tippen aufs Pad heilt keine laufende Mini-Zerstörung (`bePadTouched`).
 - ⚡ SOFORT: jede Taste startet genau eine Animation (`beGoPad` → `walkDevGo`).
 - 🔗 COMBO: bis zu 6 Zerstörungs-Angriffe; ▶ FIGHT wartet, bis das Pixelmonster frei steht, und startet EINE Zerstörung mit fester Reihenfolge (`czStart(o, ts, { mini: true, seq, onAct, onDone })`, in `czNextAct`: `C.seq.shift()`). Der Schaden bleibt bis zum Ende stehen, dann heilt alles.
