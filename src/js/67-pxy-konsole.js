@@ -106,7 +106,7 @@ function pxyKey(k, down, src = 'touch') {
   if (!PXY_KEYS[k]) return;
   if (down === _pxy.down.has(k)) return;
   if (down) _pxy.down.add(k); else _pxy.down.delete(k);
-  const b = typeof document !== 'undefined' && document.querySelector(`#pxy [data-k="${k}"]`); if (b) b.classList.toggle('dn', down);
+  if (typeof document !== 'undefined') document.querySelectorAll(`#pxy [data-k="${k}"], #pxy [data-kv="${k}"]`).forEach(b => b.classList.toggle('dn', down));   // v3.299: Schultern = Optik (data-kv) + Tastfläche
   if (src !== 'pad') pxyClick(k, down);
   if (['up', 'down', 'left', 'right'].includes(k)) pxyDpadTilt();
   for (const f of _pxy.subs.slice()) { try { f(k, down, src); } catch (e) { logErr('pxy:sub', e); } }
@@ -228,7 +228,7 @@ function pxyHtml() {
   const B = (k, cls, inner = '') => `<button type="button" class="${cls}" data-k="${k}" aria-label="${esc(PXY_KEYS[k][0])} – ${esc(PXY_KEYS[k][1])}">${inner}</button>`;
   const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW);
   return `<div class="pxydev" style="width:${C.baseW}px;height:${C.baseH}px">
-    ${B('l', 'pxysh l', '<span>L</span>')}${B('r', 'pxysh r', '<span>R</span>')}
+    <i class="pxysh l" data-kv="l" aria-hidden="true"><span>L</span></i><i class="pxysh r" data-kv="r" aria-hidden="true"><span>R</span></i>
     <div class="pxyshell">
       <i class="pxygrip l"></i><i class="pxygrip r"></i>
       <div class="pxyleft">
@@ -245,6 +245,7 @@ function pxyHtml() {
         <i class="pxyled" title="Strom"></i><i class="pxyspk r"></i>
       </div>
     </div>
+    ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
   </div>`;
 }
 /* Größe/Drehung: im Hochformat ohne Querformat-Sperre wird das Gehäuse gedreht; Display ganzzahlig (pxyScale) */

@@ -2341,10 +2341,13 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 #pxy .pxydev{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
 
 /* Schultertasten (hinter dem Gehäuse, ragen oben heraus) */
-#pxy .pxysh{position:absolute;top:0;width:156px;height:34px;border-radius:46px 46px 6px 6px;background:linear-gradient(180deg,#8d939e 0%,#4b5059 45%,#25282e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.6);color:#e6e9ef;font-size:9px;text-align:center;transition:transform .05s}
+#pxy .pxysh{position:absolute;display:block;font-style:normal;top:0;width:156px;height:34px;border-radius:46px 46px 6px 6px;background:linear-gradient(180deg,#8d939e 0%,#4b5059 45%,#25282e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.6);color:#e6e9ef;font-size:9px;text-align:center;transition:transform .05s}
 #pxy .pxysh span{position:absolute;top:7px;left:0;right:0}
 #pxy .pxysh.l{left:44px;transform-origin:0 100%}#pxy .pxysh.r{right:44px;transform-origin:100% 100%}
 #pxy .pxysh.dn{transform:translateY(3px);filter:brightness(.8)}
+/* v3.299: Tastfläche der Schultern liegt ÜBER dem Gehäuse (vorher fing die Gehäuse-Spalte jeden Tipp ab) – reicht etwas über den Rand und in die Gehäuse-Ecke */
+#pxy .pxyshhit{position:absolute;top:-14px;width:176px;height:64px;z-index:5;background:none;border-radius:40px 40px 0 0}
+#pxy .pxyshhit.l{left:34px}#pxy .pxyshhit.r{right:34px}
 
 /* Gehäuse */
 #pxy .pxyshell{position:absolute;left:0;right:0;top:16px;bottom:0;border-radius:150px/144px;display:grid;grid-template-columns:150px 1fr 150px;
@@ -2403,6 +2406,7 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 #pxy .pf.dn{transform:scale(.93);filter:brightness(.7);box-shadow:inset 0 2px 4px rgba(0,0,0,.9)}
 #pxy .pxyled{position:absolute;right:40px;top:186px;width:6px;height:6px;border-radius:50%;background:#59ff9a;box-shadow:0 0 6px #2fe07a,0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){#pxy .pxysh,#pxy .pd,#pxy .pdw,#pxy .pf,#pxy .pxysys,#pxy .pxynubk{transition:none}}
+body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Konsole */
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
 body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpc{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#0b0a08;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
@@ -6379,7 +6383,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.298';
+const APP_VERSION = '3.299';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -22220,7 +22224,7 @@ function pxyKey(k, down, src = 'touch') {
   if (!PXY_KEYS[k]) return;
   if (down === _pxy.down.has(k)) return;
   if (down) _pxy.down.add(k); else _pxy.down.delete(k);
-  const b = typeof document !== 'undefined' && document.querySelector(`#pxy [data-k="${k}"]`); if (b) b.classList.toggle('dn', down);
+  if (typeof document !== 'undefined') document.querySelectorAll(`#pxy [data-k="${k}"], #pxy [data-kv="${k}"]`).forEach(b => b.classList.toggle('dn', down));   // v3.299: Schultern = Optik (data-kv) + Tastfläche
   if (src !== 'pad') pxyClick(k, down);
   if (['up', 'down', 'left', 'right'].includes(k)) pxyDpadTilt();
   for (const f of _pxy.subs.slice()) { try { f(k, down, src); } catch (e) { logErr('pxy:sub', e); } }
@@ -22342,7 +22346,7 @@ function pxyHtml() {
   const B = (k, cls, inner = '') => `<button type="button" class="${cls}" data-k="${k}" aria-label="${esc(PXY_KEYS[k][0])} – ${esc(PXY_KEYS[k][1])}">${inner}</button>`;
   const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW);
   return `<div class="pxydev" style="width:${C.baseW}px;height:${C.baseH}px">
-    ${B('l', 'pxysh l', '<span>L</span>')}${B('r', 'pxysh r', '<span>R</span>')}
+    <i class="pxysh l" data-kv="l" aria-hidden="true"><span>L</span></i><i class="pxysh r" data-kv="r" aria-hidden="true"><span>R</span></i>
     <div class="pxyshell">
       <i class="pxygrip l"></i><i class="pxygrip r"></i>
       <div class="pxyleft">
@@ -22359,6 +22363,7 @@ function pxyHtml() {
         <i class="pxyled" title="Strom"></i><i class="pxyspk r"></i>
       </div>
     </div>
+    ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
   </div>`;
 }
 /* Größe/Drehung: im Hochformat ohne Querformat-Sperre wird das Gehäuse gedreht; Display ganzzahlig (pxyScale) */
@@ -22520,19 +22525,23 @@ async function pxyLaunch(id) {
 }
 
 /* ---------- Startbildschirm ---------- */
+/* Kacheln = Spiele + eine „BALD“-Kachel als Platzhalter (so reagieren ◀ ▶ / L R auch mit nur einem Spiel sichtbar) */
+const PXY_SOON_TILE = { id: '', name: 'BALD MEHR', sub: 'Weitere Spiele kommen mit Updates', soon: true };
+function pxyHomeTiles() { return PXY_GAME_LIST.concat([PXY_SOON_TILE]); }
 function pxyHomeKey(k, down) {
-  if (!down || _pxh.busy) return; const n = PXY_GAME_LIST.length;
-  if (k === 'left' || k === 'l') { _pxh.sel = (_pxh.sel - 1 + n) % n; _pxh.err = ''; return pxyHomeDraw(); }
-  if (k === 'right' || k === 'r') { _pxh.sel = (_pxh.sel + 1) % n; _pxh.err = ''; return pxyHomeDraw(); }
-  if (k === 'cross' || k === 'start') { const g = PXY_GAME_LIST[_pxh.sel]; if (g) { if (typeof sfx === 'function') sfx('sel'); pxyLaunch(g.id); } }
+  if (!down || _pxh.busy) return; const T = pxyHomeTiles(), n = T.length, snd = n2 => { if (typeof sfx === 'function') sfx(n2); };
+  if (k === 'left' || k === 'l') { _pxh.sel = (_pxh.sel - 1 + n) % n; _pxh.err = ''; snd('sel'); return pxyHomeDraw(); }
+  if (k === 'right' || k === 'r') { _pxh.sel = (_pxh.sel + 1) % n; _pxh.err = ''; snd('sel'); return pxyHomeDraw(); }
+  if (k === 'cross' || k === 'start') { const g = T[_pxh.sel]; if (!g) return; if (g.soon) { snd('no'); return; } snd('sel'); pxyLaunch(g.id); }
 }
 /* Tippen ins Display: Kachel wählen bzw. starten */
 function pxyHomeTap(x, y) {
-  if (_pxy.game || _pxh.busy) return; const i = PXY_GAME_LIST.findIndex((g, j) => { const b = pxyTileBox(j); return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; });
+  if (_pxy.game || _pxh.busy) return; const i = pxyHomeTiles().findIndex((g, j) => { const b = pxyTileBox(j); return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; });
   if (i < 0) return; if (i === _pxh.sel) return pxyHomeKey('cross', true); _pxh.sel = i; pxyHomeDraw();
 }
-function pxyTileBox(i) { const n = PXY_GAME_LIST.length, w = 92, gap = 14, x0 = (PXY_CFG.lcdW - (n * w + (n - 1) * gap)) / 2; return { x: x0 + i * (w + gap), y: 92, w, h: 92 }; }
+function pxyTileBox(i) { const n = pxyHomeTiles().length, w = 92, gap = 14, x0 = (PXY_CFG.lcdW - (n * w + (n - 1) * gap)) / 2; return { x: x0 + i * (w + gap), y: 92, w, h: 92 }; }
 function pxyTileArt(c, g, b, on) {   // eigenes Kachelbild: Pixel-Kart in Spielfarben
+  if (g.soon) { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '28px "Press Start 2P", monospace'; c.fillStyle = on ? '#ffffff' : 'rgba(255,255,255,.45)'; c.fillText('?', b.x + b.w / 2, b.y + b.h / 2 + 2); c.textBaseline = 'top'; return; }
   const [c1, c2, c3] = g.col || ['#ff4fa3', '#24dbe5', '#ffd335'], u = 4, ox = b.x + b.w / 2 - 9 * u, oy = b.y + 22;
   const K = ['.....aa.....', '....abba....', '..ccbbbbcc..', '.cccccccccc.', 'dcccccccccccd', 'dd.ee..ee.dd', '...ee..ee...'];
   const col = { a: c3, b: '#ffffff', c: c1, d: '#1a1626', e: c2 };
@@ -22545,13 +22554,14 @@ function pxyHomeDraw() {
   c.font = '10px "Press Start 2P", monospace'; c.fillStyle = '#eef4ff'; c.fillText('PXY', 14, 12);
   c.font = '8px "Press Start 2P", monospace'; c.fillStyle = 'rgba(230,240,255,.7)'; c.fillText('SPIELE', 50, 14);
   try { const d = new Date(); c.textAlign = 'right'; c.fillText(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), W - 14, 14); } catch (e) { logErr('pxy:clock', e); }
-  PXY_GAME_LIST.forEach((g, i) => {
+  const T = pxyHomeTiles(); if (_pxh.sel >= T.length) _pxh.sel = 0;
+  T.forEach((g, i) => {
     const b = pxyTileBox(i), on = i === _pxh.sel;
     c.fillStyle = on ? 'rgba(255,255,255,.22)' : 'rgba(10,18,60,.45)'; c.fillRect(b.x, b.y, b.w, b.h);
     c.strokeStyle = on ? '#ffffff' : 'rgba(255,255,255,.35)'; c.lineWidth = on ? 3 : 1; c.strokeRect(b.x + .5, b.y + .5, b.w - 1, b.h - 1);
     pxyTileArt(c, g, b, on);
   });
-  const g = PXY_GAME_LIST[_pxh.sel] || {}; c.textAlign = 'center';
+  const g = T[_pxh.sel] || {}; c.textAlign = 'center';
   c.font = '12px "Press Start 2P", monospace'; c.fillStyle = '#ffffff'; c.fillText(g.name || '', W / 2, 200);
   c.font = '8px "Press Start 2P", monospace'; c.fillStyle = _pxh.err ? '#ff9aa6' : 'rgba(230,240,255,.85)';
   c.fillText(_pxh.busy ? 'LÄDT …' : _pxh.err || g.sub || '', W / 2, 220);
@@ -26105,7 +26115,8 @@ function designSheet() {
 }
 { let lpT = 0, lpXY = null;
   document.addEventListener('pointerdown', e => { const dv = e.target.closest && e.target.closest('#view .device'); if (!dv || e.target.closest('canvas, button, .stk, #toytidy, #discooff') || document.body.classList.contains('stkedit') || (S && S.focus)) return;
-    lpXY = [e.clientX, e.clientY]; clearTimeout(lpT); lpT = setTimeout(() => { lpXY = null; if (S.settings.vib && navigator.vibrate) try { navigator.vibrate(25); } catch (er) { logErr('74:207', er); } designSheet(); }, 600); });
+    if (!S || !S.ui || S.ui.tab !== 'pet' || document.getElementById('mod') || (typeof screenCovered === 'function' && screenCovered()) || /\b(pxyopen|rpcopen)\b/.test(document.body.className)) return;   // v3.299: nur im Pixel-Reiter, nie hinter PXY/Retro-PC/Fenstern
+    lpXY = [e.clientX, e.clientY]; clearTimeout(lpT); lpT = setTimeout(() => { lpXY = null; if ((typeof screenCovered === 'function' && screenCovered()) || document.getElementById('mod') || S.ui.tab !== 'pet') return; if (S.settings.vib && navigator.vibrate) try { navigator.vibrate(25); } catch (er) { logErr('74:207', er); } designSheet(); }, 600); });
   const cancel = e => { if (!lpXY) return; if (e.type === 'pointermove' && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) < 10) return; clearTimeout(lpT); lpXY = null; };
   ['pointermove', 'pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, cancel, {passive: true})); }
 FAQ.push(['Wie ändere ich schnell das Aussehen von Ei oder Konsole?', 'Halte das Gehäuse (nicht das Display) kurz gedrückt. Im Fenster „Gerät & Design“ wählst du Gerät, Gehäuse, Display, Muster und Hintergrund – mit Vorschau. Übernommen wird erst mit „Speichern“, „Abbrechen“ stellt alles zurück.']);

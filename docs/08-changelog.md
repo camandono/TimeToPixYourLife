@@ -4,6 +4,14 @@
 
 ---
 
+## v3.299 – PXY: Startbildschirm, Pixel Racing (Zwischenstand) + Korrekturen (03.12.2026)
+
+- **L und R gehen jetzt:** Die Schultertasten lagen optisch hinter dem Gehäuse, die Gehäuse-Spalte fing jeden Tipp ab. Neu: Optik bleibt hinten (`.pxysh`, `data-kv`), eine unsichtbare Tastfläche (`.pxyshhit`) liegt obenauf und reicht etwas in die Gehäuse-Ecke.
+- **Gehäuse lange drücken öffnet „Gerät & Design“ nur noch im Pixel-Reiter** – nie hinter der PXY, dem Retro-PC oder einem Fenster (auch der laufende Timer bricht ab, wenn inzwischen ein Vollbild offen ist).
+- **DEV-Knopf** wird bei offener PXY ausgeblendet (lag über dem Gehäuse).
+- **Startbildschirm der PXY** (`67-pxy-spiele.js`): Kacheln mit ◀ ▶ bzw. L R wählen, ✕ oder START startet, HOME zurück. Zweite Kachel „BALD MEHR“ als Platzhalter für kommende Spiele.
+- **Pixel Racing** als erstes PXY-Spiel – Zwischenstand, Welt und Fahrer werden noch umgebaut. Spiele liegen in `tools/games/<id>/` und werden erst beim Start aus `www/games/` nachgeladen.
+
 ## v3.298 – Battle Controller komplett neu (03.12.2026)
 
 - **Alles Alte raus:** `65-welt-battle-engine.js` (Combo-Pad), `65-welt-battle-controller.js` (zwei Sticks, Fadenkreuz) und `65-welt-battle-pilot.js` gelöscht, ebenso ihre Stile in `65-welt-ausflug.css`. Neu: `65-welt-battle-pad.js` + `65-welt-battle-pad.css`.

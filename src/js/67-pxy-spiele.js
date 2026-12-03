@@ -79,19 +79,23 @@ async function pxyLaunch(id) {
 }
 
 /* ---------- Startbildschirm ---------- */
+/* Kacheln = Spiele + eine „BALD“-Kachel als Platzhalter (so reagieren ◀ ▶ / L R auch mit nur einem Spiel sichtbar) */
+const PXY_SOON_TILE = { id: '', name: 'BALD MEHR', sub: 'Weitere Spiele kommen mit Updates', soon: true };
+function pxyHomeTiles() { return PXY_GAME_LIST.concat([PXY_SOON_TILE]); }
 function pxyHomeKey(k, down) {
-  if (!down || _pxh.busy) return; const n = PXY_GAME_LIST.length;
-  if (k === 'left' || k === 'l') { _pxh.sel = (_pxh.sel - 1 + n) % n; _pxh.err = ''; return pxyHomeDraw(); }
-  if (k === 'right' || k === 'r') { _pxh.sel = (_pxh.sel + 1) % n; _pxh.err = ''; return pxyHomeDraw(); }
-  if (k === 'cross' || k === 'start') { const g = PXY_GAME_LIST[_pxh.sel]; if (g) { if (typeof sfx === 'function') sfx('sel'); pxyLaunch(g.id); } }
+  if (!down || _pxh.busy) return; const T = pxyHomeTiles(), n = T.length, snd = n2 => { if (typeof sfx === 'function') sfx(n2); };
+  if (k === 'left' || k === 'l') { _pxh.sel = (_pxh.sel - 1 + n) % n; _pxh.err = ''; snd('sel'); return pxyHomeDraw(); }
+  if (k === 'right' || k === 'r') { _pxh.sel = (_pxh.sel + 1) % n; _pxh.err = ''; snd('sel'); return pxyHomeDraw(); }
+  if (k === 'cross' || k === 'start') { const g = T[_pxh.sel]; if (!g) return; if (g.soon) { snd('no'); return; } snd('sel'); pxyLaunch(g.id); }
 }
 /* Tippen ins Display: Kachel wählen bzw. starten */
 function pxyHomeTap(x, y) {
-  if (_pxy.game || _pxh.busy) return; const i = PXY_GAME_LIST.findIndex((g, j) => { const b = pxyTileBox(j); return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; });
+  if (_pxy.game || _pxh.busy) return; const i = pxyHomeTiles().findIndex((g, j) => { const b = pxyTileBox(j); return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; });
   if (i < 0) return; if (i === _pxh.sel) return pxyHomeKey('cross', true); _pxh.sel = i; pxyHomeDraw();
 }
-function pxyTileBox(i) { const n = PXY_GAME_LIST.length, w = 92, gap = 14, x0 = (PXY_CFG.lcdW - (n * w + (n - 1) * gap)) / 2; return { x: x0 + i * (w + gap), y: 92, w, h: 92 }; }
+function pxyTileBox(i) { const n = pxyHomeTiles().length, w = 92, gap = 14, x0 = (PXY_CFG.lcdW - (n * w + (n - 1) * gap)) / 2; return { x: x0 + i * (w + gap), y: 92, w, h: 92 }; }
 function pxyTileArt(c, g, b, on) {   // eigenes Kachelbild: Pixel-Kart in Spielfarben
+  if (g.soon) { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '28px "Press Start 2P", monospace'; c.fillStyle = on ? '#ffffff' : 'rgba(255,255,255,.45)'; c.fillText('?', b.x + b.w / 2, b.y + b.h / 2 + 2); c.textBaseline = 'top'; return; }
   const [c1, c2, c3] = g.col || ['#ff4fa3', '#24dbe5', '#ffd335'], u = 4, ox = b.x + b.w / 2 - 9 * u, oy = b.y + 22;
   const K = ['.....aa.....', '....abba....', '..ccbbbbcc..', '.cccccccccc.', 'dcccccccccccd', 'dd.ee..ee.dd', '...ee..ee...'];
   const col = { a: c3, b: '#ffffff', c: c1, d: '#1a1626', e: c2 };
@@ -104,13 +108,14 @@ function pxyHomeDraw() {
   c.font = '10px "Press Start 2P", monospace'; c.fillStyle = '#eef4ff'; c.fillText('PXY', 14, 12);
   c.font = '8px "Press Start 2P", monospace'; c.fillStyle = 'rgba(230,240,255,.7)'; c.fillText('SPIELE', 50, 14);
   try { const d = new Date(); c.textAlign = 'right'; c.fillText(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), W - 14, 14); } catch (e) { logErr('pxy:clock', e); }
-  PXY_GAME_LIST.forEach((g, i) => {
+  const T = pxyHomeTiles(); if (_pxh.sel >= T.length) _pxh.sel = 0;
+  T.forEach((g, i) => {
     const b = pxyTileBox(i), on = i === _pxh.sel;
     c.fillStyle = on ? 'rgba(255,255,255,.22)' : 'rgba(10,18,60,.45)'; c.fillRect(b.x, b.y, b.w, b.h);
     c.strokeStyle = on ? '#ffffff' : 'rgba(255,255,255,.35)'; c.lineWidth = on ? 3 : 1; c.strokeRect(b.x + .5, b.y + .5, b.w - 1, b.h - 1);
     pxyTileArt(c, g, b, on);
   });
-  const g = PXY_GAME_LIST[_pxh.sel] || {}; c.textAlign = 'center';
+  const g = T[_pxh.sel] || {}; c.textAlign = 'center';
   c.font = '12px "Press Start 2P", monospace'; c.fillStyle = '#ffffff'; c.fillText(g.name || '', W / 2, 200);
   c.font = '8px "Press Start 2P", monospace'; c.fillStyle = _pxh.err ? '#ff9aa6' : 'rgba(230,240,255,.85)';
   c.fillText(_pxh.busy ? 'LÄDT …' : _pxh.err || g.sub || '', W / 2, 220);

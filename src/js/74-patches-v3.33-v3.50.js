@@ -253,7 +253,8 @@ function designSheet() {
 }
 { let lpT = 0, lpXY = null;
   document.addEventListener('pointerdown', e => { const dv = e.target.closest && e.target.closest('#view .device'); if (!dv || e.target.closest('canvas, button, .stk, #toytidy, #discooff') || document.body.classList.contains('stkedit') || (S && S.focus)) return;
-    lpXY = [e.clientX, e.clientY]; clearTimeout(lpT); lpT = setTimeout(() => { lpXY = null; if (S.settings.vib && navigator.vibrate) try { navigator.vibrate(25); } catch (er) { logErr('74:207', er); } designSheet(); }, 600); });
+    if (!S || !S.ui || S.ui.tab !== 'pet' || document.getElementById('mod') || (typeof screenCovered === 'function' && screenCovered()) || /\b(pxyopen|rpcopen)\b/.test(document.body.className)) return;   // v3.299: nur im Pixel-Reiter, nie hinter PXY/Retro-PC/Fenstern
+    lpXY = [e.clientX, e.clientY]; clearTimeout(lpT); lpT = setTimeout(() => { lpXY = null; if ((typeof screenCovered === 'function' && screenCovered()) || document.getElementById('mod') || S.ui.tab !== 'pet') return; if (S.settings.vib && navigator.vibrate) try { navigator.vibrate(25); } catch (er) { logErr('74:207', er); } designSheet(); }, 600); });
   const cancel = e => { if (!lpXY) return; if (e.type === 'pointermove' && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) < 10) return; clearTimeout(lpT); lpXY = null; };
   ['pointermove', 'pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, cancel, {passive: true})); }
 FAQ.push(['Wie ändere ich schnell das Aussehen von Ei oder Konsole?', 'Halte das Gehäuse (nicht das Display) kurz gedrückt. Im Fenster „Gerät & Design“ wählst du Gerät, Gehäuse, Display, Muster und Hintergrund – mit Vorschau. Übernommen wird erst mit „Speichern“, „Abbrechen“ stellt alles zurück.']);
