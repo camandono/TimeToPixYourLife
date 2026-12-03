@@ -1,0 +1,6 @@
+{
+  "id": "pixel-racing",
+  "name": "Pixel Racing",
+  "libs": ["three"],
+  "entry": "src/pxy-main.ts"
+}

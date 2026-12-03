@@ -14,6 +14,7 @@
  *   src/js/*.js               Skripte (Reihenfolge = Dateiname, ein gemeinsamer Scope)
  *   src/fonts/*.woff          Schriften – per url(../fonts/NAME) im CSS, werden eingebettet
  *   src/vendor/sstext3d.min.js  fertig gebautes 3D-Schoner-Bündel (aus tools/sstext3d) – wird unausgeführt eingebettet, erst beim ersten Start des Schoners ausgeführt
+ *   src/games/**              PXY-Spiele (fertig gebaut aus tools/games/) – werden nach www/games/ kopiert, nicht eingebettet
  *   src/media/tv/*.mp4        Videos („Sender“) für die Animation „Fernsehabend“ – jedes wird als Base64 in
  *                             <script class="mediaTv" data-tv="NAME"> eingebettet (NAME = Dateiname ohne .mp4; die App bleibt EINE Datei)
  */
@@ -77,4 +78,11 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, html);
 const PP = path.join(SRC, 'privacypolicy.html');
 if (fs.existsSync(PP)) fs.copyFileSync(PP, path.join(path.dirname(OUT), 'privacypolicy.html'));
+// v3.299 PXY-Spiele: src/games/ (fertig gebaut aus tools/games/) 1:1 nach www/games/ – lädt die App erst beim Start eines Spiels
+const GAMES = path.join(SRC, 'games'), GOUT = path.join(path.dirname(OUT), 'games');
+fs.rmSync(GOUT, { recursive: true, force: true });
+if (fs.existsSync(GAMES)) {
+  let n = 0, bytes = 0; const cp = (a, b) => { fs.mkdirSync(b, { recursive: true }); for (const f of fs.readdirSync(a)) { const x = path.join(a, f), y = path.join(b, f); if (fs.statSync(x).isDirectory()) cp(x, y); else { fs.copyFileSync(x, y); n++; bytes += fs.statSync(x).size; } } };
+  cp(GAMES, GOUT); console.log('  PXY-Spiele: ' + n + ' Dateien, ' + (bytes / 1048576).toFixed(1) + ' MB → www/games/');
+}
 console.log('✔ www/index.html gebaut –', jsFiles.length, 'JS-Dateien,', (html.length / 1024).toFixed(0), 'KB' + (release ? ' · RELEASE (ohne Entwicklermodus)' : ''));
