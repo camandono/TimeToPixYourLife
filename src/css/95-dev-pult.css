@@ -1,7 +1,7 @@
 /* v3.185: DEV-Testpult als schwebender Knopf + verschiebbares Fenster */
 .devfab{position:fixed;left:8px;bottom:124px;z-index:72;padding:7px 10px;border:2px solid #1a1030;border-radius:10px;background:#ffcf3f;color:#1a1030;font:700 12px var(--tf,monospace);box-shadow:2px 2px 0 #1a1030;opacity:.9}
 .devfab.on{background:#5ce1e6}
-.devwin{position:fixed;z-index:71;width:min(360px,94vw);max-height:72vh;display:flex;flex-direction:column;background:#21183d;border:3px solid #1a1030;border-radius:12px;box-shadow:4px 4px 0 #1a1030}
+.devwin{position:fixed;z-index:71;width:min(360px,94vw);max-height:72dvh;max-height:72vh;display:flex;flex-direction:column;background:#21183d;border:3px solid #1a1030;border-radius:12px;box-shadow:4px 4px 0 #1a1030}
 .devwin-hd{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#39245b;color:#ffe14f;font:700 12px var(--tf,monospace);border-radius:9px 9px 0 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .devwin-hd small{color:#cfc3f3;font-weight:400;flex:1}
 .devwin-x{border:2px solid #1a1030;background:#fff;color:#1a1030;font:700 12px var(--tf,monospace);width:28px;height:28px;border-radius:6px}
@@ -9,6 +9,28 @@
 .devwin .pxdevanim{margin:0;border:none;box-shadow:none;border-radius:0}
 .devwin .pxdevanim-head{display:none}
 .dp-who{font-size:12px;background:#1a1030;color:#d9ccff;border:2px solid #000;padding:3px 6px;margin:4px 0}.dp-who b{color:#7dff9a;font-family:ui-monospace,monospace}
+
+/* PSP-Modus (DEV only) - Console & CD/DVD Look */
+html.psp-mode .device{background:#0a0a12;border-radius:16px;box-shadow:inset 0 -2px 8px #000, 0 4px 24px #0008}
+html.psp-mode .device::before{content:'';position:absolute;inset:-2px;background:linear-gradient(135deg,#1a1a2e,#0f0f1a);border-radius:18px;z-index:-1;opacity:.8}
+html.psp-mode .tabbar{background:linear-gradient(180deg,#1a1a2e,#0f0f1a);border-top:2px solid #2a2a4a;border-radius:0 0 14px 14px}
+html.psp-mode .tabbar button{color:#8a8ab8;text-shadow:0 1px 2px #000}
+html.psp-mode .tabbar button.on{background:linear-gradient(180deg,#2a2a4a,#1a1a3a);color:#ffd74f;box-shadow:inset 0 1px 0 #3a3a5a,0 -2px 8px #0006}
+html.psp-mode .panel{background:#141428;border:1px solid #2a2a4a;border-radius:10px;box-shadow:inset 0 1px 0 #2a2a4a}
+html.psp-mode .panel h3,html.psp-mode .panel b{color:#e8e8f0;text-shadow:0 1px 2px #000}
+html.psp-mode .muted{color:#7a7ab8}
+html.psp-mode .btn{background:linear-gradient(180deg,#2a2a4a,#1a1a3a);border:1px solid #3a3a5a;color:#e8e8f0;text-shadow:0 1px 2px #000;box-shadow:0 2px 4px #0008}
+html.psp-mode .btn:hover,html.psp-mode .btn:active{background:linear-gradient(180deg,#3a3a5a,#2a2a4a)}
+html.psp-mode .btn.pri{background:linear-gradient(180deg,#3a5a8a,#2a4a7a);border-color:#4a6a9a}
+html.psp-mode .btn.ok{background:linear-gradient(180deg,#2a6a3a,#1a5a2a);border-color:#3a7a4a}
+html.psp-mode .btn.bad{background:linear-gradient(180deg,#8a3a3a,#7a2a2a);border-color:#9a4a4a}
+html.psp-mode input,html.psp-mode select,html.psp-mode textarea{background:#0a0a1a;border:1px solid #2a2a4a;color:#e8e8f0;border-radius:6px}
+html.psp-mode .chip{background:#1a1a3a;border:1px solid #2a2a4a;color:#b8b8d8}
+html.psp-mode .chip:hover{background:#2a2a5a}
+html.psp-mode ::-webkit-scrollbar{width:8px;height:8px}
+html.psp-mode ::-webkit-scrollbar-track{background:#0a0a1a}
+html.psp-mode ::-webkit-scrollbar-thumb{background:#2a2a4a;border-radius:4px}
+html.psp-mode ::-webkit-scrollbar-thumb:hover{background:#3a3a5a}
 /* v3.209 Mehr-Reiter: Entwicklermodus-Feld · Testkonten-Knöpfe */
 .devmore{border-color:#ffcf3f;background:#2a1d4b;color:#fff}.devmore .px{color:#ffcf3f;font-size:10px}.devmore .muted{color:#cfc3f3}
 .devpre{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 10px}.devpre b{font-size:13px}.devpre small{font:400 12px/1.25 system-ui,sans-serif;color:var(--muted)}

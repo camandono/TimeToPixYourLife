@@ -4,6 +4,52 @@
 
 ---
 
+## v3.294 – Querformat (Landscape) Support für Handys (03.12.2026)
+
+**Ziel:** PixelYou funktioniert sauber im Querformat auf Handys (320–430 px Höhe im Querformat = 568–915 px Breite) – Portrait bleibt COMPLETT UNVERÄNDERT.
+
+**CSS-Layout (src/css/76-querformat.css – NEU, ~480 Zeilen):**
+- `--dev-w` Variable ersetzt `min(372px, 94vw)` in allen CSS-Dateien (10-base.css, 30-v2-components.css)
+- `--dev-w-landscape` berechnet sich aus verfügbarer Höhe: `min(372px, 94vw, calc((100dvh - safe-areas - 48px) * 0.85))`
+- **Alle `vh` → `dvh` mit `vh` Fallback** + `env(safe-area-inset-*)` für Notches/Home-Indikator (20-readable-layout.css, 50-v3-additions.css, 57-polaroid.css, 65-welt-ausflug.css, 95-dev-pult.css, 76-querformat.css)
+- **Device (.device/.console/.brand)** skaliert nach HÖHE im Querformat (Breite = `--dev-w-landscape`)
+- **Nav** wird zu vertikaler Leiste rechts (fix, 64px breit) mit Safe-Area-Inset
+- **Modals/Sheets** (`#mod .sheet`): `max-height: calc(100dvh - safe-areas - 24px)`, zweispaltige Grids
+- **Arena/Boss-Canvas** (`.arenacv`, `#arena`): CSS-Skalierung, feste 320×256 interne Auflösung, `aspect-ratio: 320/256`, `image-rendering: pixelated`
+- **Screensaver** (`#pxSaver3DCanvas`): `100dvw × 100dvh`
+- **Polaroid** (`#polcv`, `.polaroid-canvas`): `max-height: 90dvh`, `max-width: 90dvw`
+- **Dev-Pult** (`.devprev .dpscale`): nutzt `--dev-w-landscape`
+- **Tablet/Foldable (≥600px Breite)**: eigene Regeln, `#app` max-width 720px, zentriert, breitere Nav (72px), größere Buttons/Device
+- **Sehr schmale Handys (≤360px Höhe)**: `--nav-w-landscape: 56px`, kleinere Buttons/D-Pad
+- **Portrait-Override**: `[data-orient="portrait"]` auf `<html>` deaktiviert ALLE Querformat-Regeln (Einstellung „Nur Hochformat“)
+
+**JavaScript (src/js/02-resize-handler.js – NEU):**
+- Zentraler debounced Resize/Orientation-Handler (~150ms)
+- Aktualisiert `--dev-w` CSS Variable
+- Triggert Neu-Berechnung: Walk-Ausflug (`walkScan`), Arena (`akSize`), Screensaver (`PSKY`)
+- Schließt Tooltips/Popovers (`.tipbub`, `#pjpop`, `#polov`) bei Rotation
+- Dispatcht `py:resize` und `py:orientchange` Custom Events
+- Initialisiert `data-orient` auf `<html>` SOFORT anhand Fenstergröße (funktioniert auch headless)
+
+**Arena-Kampf (src/js/45-arena-kampf.js):**
+- Feste 320×256 interne Auflösung (`IW`/`IH`)
+- CSS-Transform-Skalierung (`cssScale`, `cssTx`, `cssTy`)
+- `AK_ATK_SCALE` Konstante für Attack-Rendering
+
+**Walk-Ausflug (src/js/65-welt-ausflug.js):**
+- `walkScan` Funktion für Resize-Neuberechnung der Spots/Platforms/Golf/Zap
+- `scanT` Throttle-Variable
+
+**Tests:**
+- `tests/landscape.test.js` – 16 Unit-Tests (CSS-Variablen, Media Queries, Portrait unverändert, keine festen Breiten >480px, JS-Handler)
+- `tests/landscape-screenshots.test.js` – 15 Playwright E2E-Tests mit Screenshots für 12 Gerätegrößen (Phone 320–430px Portrait/Landscape, Tablet, Foldable) + Portrait-Override + Arena Canvas + Dev-Pult
+
+**Nicht geändert:** Keine Spiellogik, kein Save-Daten, kein Balancing. Portrait-Modus identisch zu v3.293.
+
+`APP_VERSION` auf **3.294**, `package.json` auf **3.294**.
+
+---
+
 ## v3.293 – Tab-Leiste (Trennung zu den Kassetten) wird zerstört (03.12.2026)
 
 **Meldung:** Die Leiste unten (die Trennung zu den Kassetten/Reitern) wurde bei der Zerstörung nicht beachtet, Teile blieben dort hängen, obwohl der Bereich schon zerstört war.

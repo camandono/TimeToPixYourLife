@@ -90,6 +90,14 @@ Neue Start-Erweiterungen: `hooks.before('boot', fn)` / `hooks.after('boot', fn)`
 
 **Vollbild-Leinwand (v3.289):** Overlay-Leinwände über der ganzen App immer als `position:fixed; inset:0; width:100%; height:100%` (nicht `100vw/100vh`) und Pixelgröße aus `innerWidth × innerHeight` – nie aus `screen.*`. Hoch-/Querformat und Fenstergröße über die Fensterbreite erkennen, Handy-Ränder über `screenFrame()`.
 
+**Querformat-Support (v3.294):**
+- **CSS:** `src/css/76-querformat.css` – zentrale Media Queries `@media (orientation:landscape) and (max-height:500px):not([data-orient="portrait"])` für Handys, separate Regeln für Tablets/Foldables (`min-width:600px`) und sehr schmale Handys (`max-height:360px`)
+- **CSS Variable `--dev-w`:** ersetzt `min(372px,94vw)` in `10-base.css` und `30-v2-components.css`; Portrait-Wert in `:root`, Querformat-Wert `--dev-w-landscape` berechnet aus verfügbarer Höhe (100dvh minus Safe-Areas minus Nav-Höhe)
+- **Alle `vh` → `dvh` mit `vh` Fallback** + `env(safe-area-inset-*)` für Notches/Home-Indikator (20-readable-layout.css, 50-v3-additions.css, 57-polaroid.css, 65-welt-ausflug.css, 95-dev-pult.css, 76-querformat.css)
+- **JS:** `src/js/02-resize-handler.js` – debounced Resize/Orientation-Handler (~150ms), aktualisiert `--dev-w`, triggert `walkScan` (Walk-Ausflug), `akSize` (Arena), `PSKY` (Screensaver), schließt Tooltips/Popovers, dispatcht `py:resize` / `py:orientchange`
+- **Arena:** feste 320×256 interne Auflösung (`IW`/`IH` in `45-arena-kampf.js`), CSS-Transform-Skalierung
+- **Portrait-Override:** `[data-orient="portrait"]` auf `<html>` deaktiviert ALLE Querformat-CSS-Regeln (Einstellung „Nur Hochformat“, Step 5)
+
 ---
 
 ## 6. Wo ändere ich was?

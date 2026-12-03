@@ -78,7 +78,7 @@ em.fold{font-style:normal;font-family:var(--pf);font-size:11px;margin-left:6px}
 .menu canvas{width:30px;height:30px;flex:none}
 /* modal */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,4,20,.72);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--panel);width:100%;max-width:480px;max-height:90vh;overflow:auto;border:4px solid #000;border-bottom:none;padding:14px 14px 26px;animation:up .18s steps(4)}
+.sheet{background:var(--panel);width:100%;max-width:480px;max-height:90dvh;max-height:90vh;overflow:auto;border:4px solid #000;border-bottom:none;padding:14px 14px 26px;animation:up .18s steps(4)}
 @keyframes up{from{transform:translateY(40%)}to{transform:none}}
 .sheet h2{font-family:var(--pf);font-size:12px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
 .x{font-family:var(--pf);font-size:12px;background:#fff;border:3px solid #000;width:32px;height:32px}

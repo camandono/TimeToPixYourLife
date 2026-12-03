@@ -138,6 +138,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter). Neue Wesen 
 |---|---|
 | `00-core-utils.js` | Grundlagen: strict mode, Zeitreise-Uhr (Dev), `$`, `now()`, `dkey()` |
 | `01-runtime.js` | LAUFZEIT-GRUNDLAGEN: Fehlerprotokoll + Hooks (v3.85) |
+| `02-resize-handler.js` | RESIZE / ORIENTATION CHANGE HANDLER (v3.282): zentraler Handler für Fenstergrößen- und Ausrichtungsänderungen, debounced (~150ms), --dev-w, py:resize/py:orientchange Events, `applyOrient()` für Capacitor ScreenOrientation |
 | `02-takt.js` | ZENTRALER TAKT (v3.243): ein `requestAnimationFrame` für alle Bild-Schleifen über der App (`taktAdd`/`taktDel`), steht bei verborgener App still; `taktRect` (Messung einmal pro Bild), Leistungsmesser `taktStats`/`taktMeter` |
 | `10-data-categories-enemies.js` | KATEGORIEN & EIGENSCHAFTEN |
 | `11-data-sprites.js` | SPRITES (10x10) |

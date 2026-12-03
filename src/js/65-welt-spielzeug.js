@@ -25,7 +25,7 @@ const _ot = { cv: null, items: [], raf: 0, last: 0, scanT: 0, plats: [], tc: nul
 const outToys = () => { S.outToys = (Array.isArray(S.outToys) ? S.outToys : []).filter(t => ITEM[t.id] && now() - t.t < 24 * 36e5); return S.outToys; };
 const outToysN = () => outToys().length;
 const otK = () => clamp(Math.round(innerWidth / 130), 2, 3) * 1.45;
-const OT_ROUND = ['ball', 'huepfball', 'kristallkugel', 'schneekugel'];
+const OT_ROUND = ['ball', 'huepfball', 'kristallkugel', 'schneekugel', 'frisbee'];
 /* v3.258 (Andi): Spielzeuge sind unterschiedlich schwer. 1 = Fußball. Leichtes fliegt beim Schwung/Stoß weiter und wird mehr herumgeschubst,
    Schweres rutscht kaum, springt weniger und schiebt Leichtes beim Zusammenstoß weg. Unbekannt = 1. */
 const OT_MASS = { blasen: .3, drachen: .35, kartenspiel: .4, frisbee: .5, plueschgeist: .5, quietscheente: .5, leuchtstab: .5, kuscheldecke: .6, springseil: .6, jojo: .6,
@@ -106,7 +106,12 @@ function otStep(q, dt, ts) {
     q.plat = null; const y0 = q.y; q.vy += OT_G * dt + my * dt; q.vx += mx * dt; q.vx *= Math.pow(.85, dt); q.x += q.vx * dt; q.y += q.vy * dt; q.spin += q.vx * dt * .05; q.rot += (ball ? q.vx / hw : q.vx * .004) * dt;
     if (q.vy > 0) { const L = otLand(q, y0); if (L) { q.y = L.sy; const imp = q.vy;
       if (imp > 260 && (ball || imp > 700 * Math.sqrt(otMass(q)))) { q.vy = -imp * (ball ? .58 : .22) / Math.sqrt(otMass(q)); q.vx *= ball ? .85 : .5; q.sq = Math.min(1, imp / 1100); if (ball && typeof walkSnd === 'function' && q.vy < -200) walkSnd('boing'); }
-      else { q.vy = 0; q.plat = L; q.sq = Math.min(.6, imp / 1400); } } }
+      else { q.vy = 0; q.plat = L; q.sq = Math.min(.6, imp / 1400); }
+      // Wumms: Partikel bei Aufprall
+      if (imp > 150 && typeof walkPuff === 'function' && _wk && _wk.o) walkPuff(_wk.o, q.x, q.y - 5 * otK(), Math.min(8, Math.round(imp / 100)), ['#ffffff', '#ffe14f', '#5ce1e6', '#c9b8e8']);
+      // Squash-Effekt stärker
+      q.sq = Math.max(q.sq, Math.min(1.2, imp / 800));
+    } }
   }
   { const [wl, wr] = typeof screenWalls === 'function' ? screenWalls(q.y, hw) : [hw, innerWidth - hw]; if (q.x < wl) { q.x = wl; q.vx = Math.abs(q.vx) * .6; } if (q.x > wr) { q.x = wr; q.vx = -Math.abs(q.vx) * .6; } }   /* v3.257: runde Bildschirmecken */
   if (q.y < -2000) { q.y = -2000; q.vy = Math.abs(q.vy) * .3; }

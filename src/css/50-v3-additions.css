@@ -63,7 +63,7 @@ body:not(.focuslock) .flockcap{display:none}
 .winsec .catbody input,.minisec input{font-family:var(--tf)!important;font-size:18px!important}
 .surebox{margin:8px 0;padding:10px;background:#fff0f3;border:2px solid var(--bad);box-shadow:2px 2px 0 #1a1030}.surebox p{margin:0 0 8px;font-size:15px;line-height:1.35}
 .chip.pjfilt{border-style:dashed}.chip.pjfilt.on{background:var(--pc,#7a5cd0);color:#fff;border-style:solid}
-.pjpop{position:fixed;z-index:60;min-width:180px;max-width:80vw;max-height:50vh;overflow:auto;background:#fff;border:3px solid #1a1030;box-shadow:4px 4px 0 #1a1030;padding:6px}
+.pjpop{position:fixed;z-index:60;min-width:180px;max-width:80vw;max-height:50dvh;max-height:50vh;overflow:auto;background:#fff;border:3px solid #1a1030;box-shadow:4px 4px 0 #1a1030;padding:6px}
 .pjpop small{display:block;font-family:var(--pf);font-size:7px;color:#5a4a7a;margin:2px 4px 6px}.pjpop button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 8px;background:#fff;border:0;border-bottom:1px solid #e6dcf6;text-align:left;font-size:15px;color:#1a1030}
 .pjpop button i{width:10px;height:10px;background:var(--pc);border:2px solid #1a1030;flex:none}.pjpop .pjpopman{color:#7a5cd0;font-weight:700;border-bottom:0}
 .dsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-bottom:8px}.dsit{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;background:#fff;border:2px solid #1a1030;color:#1a1030}
@@ -116,14 +116,14 @@ body:not(.focuslock) .flockcap{display:none}
 .osit{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;background:#fff;border:2px solid #1a1030;min-height:74px}.osit img{width:44px;height:44px;image-rendering:pixelated}.osit small{font-size:10px;text-align:center;line-height:1.1;overflow-wrap:anywhere}
 .osit.empty{border-style:dashed;justify-content:center;cursor:pointer;background:rgba(255,255,255,.6)}.osit.empty b{font-family:var(--pf);font-size:16px;color:#9a8fb8}
 .ospv{margin:10px auto 6px;width:160px;height:160px;border:3px solid #1a1030;background:repeating-conic-gradient(#e8e4f0 0 25%,#fff 0 50%) 0 0/16px 16px;position:relative}.ospv canvas{width:100%;height:100%;image-rendering:pixelated}.ospv span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--pf);font-size:8px;color:#9a8fb8}
-#stktb{max-height:min(46vh,380px);display:flex;flex-direction:column;padding:8px 10px 10px!important}
+#stktb{max-height:min(46dvh,380px);max-height:min(46vh,380px);display:flex;flex-direction:column;padding:8px 10px 10px!important}
 #stktb .stktop{flex-wrap:nowrap;gap:6px}#stktb .stktop small{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15;font-size:12px}#stktb .stktop b.stkchg{font-size:11px;white-space:nowrap}
 #stktb .stktop .btn.sm{padding:6px 8px;font-size:11px;flex:none}#stktb .stkfr button{padding:6px 11px}
 #stktb .stktools{margin:6px 0;min-height:34px;align-items:center;flex-wrap:nowrap;overflow-x:auto}#stktb .stktools button{padding:5px 9px;font-size:13px;flex:none}#stktb .stktools button.ghost{background:#3a2a6a;color:#fff;margin-left:auto}
 #stktb .stkhint{font-size:12px}#stktb .stkcats{flex:none}
 #stktb .stktray{flex:1 1 auto;min-height:60px;max-height:none!important;overflow-y:auto;overscroll-behavior:contain}
 body.stkon #app{padding-bottom:calc(var(--stkh,0px) + 12px)!important}
-#stktb{max-height:min(38vh,330px)}#stktb .stkgap{flex:1}#stktb .stktop .btn.sm{font-size:10px;padding:7px 9px}
+#stktb{max-height:min(38dvh,330px);max-height:min(38vh,330px)}#stktb .stkgap{flex:1}#stktb .stktop .btn.sm{font-size:10px;padding:7px 9px}
 #stktb .stkcnt{flex:none;font:700 12px system-ui,sans-serif;color:#cbb8f0;background:#3a2a6a;border:2px solid #000;padding:5px 7px;margin-right:2px}#stktb .stkcnt b{color:#ffd23f}
 .dsprev{position:sticky;top:-14px;z-index:3;background:var(--bg2,#f4effc);margin:-4px -4px 8px;padding-bottom:4px;border-bottom:2px dashed #c9bde4}
 .dsit span{font-size:8px!important;line-height:1.35!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:auto;-webkit-hyphens:auto}
@@ -154,7 +154,7 @@ body.stkon #app{padding-bottom:calc(var(--stkh,0px) + 12px)!important}
 .dslinks button:active{border-style:solid}
 
 /* v3.65 Tastatur-Komfort */
-.sheet{max-height:calc(var(--vvh,100vh)*.9)}
+.sheet{max-height:calc(var(--vvh,100dvh)*.9);max-height:calc(var(--vvh,100vh)*.9)}
 .sheet input,.sheet textarea,.sheet select{scroll-margin:24px 0}
 body.kb nav{display:none}
 body.kb .sheet{padding-bottom:12px}

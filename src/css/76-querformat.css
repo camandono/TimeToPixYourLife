@@ -1,0 +1,376 @@
+/* ================= QUERFORMAT (LANDSCAPE) – Handys 320–430 px Höhe =================
+ * Basis-Query: @media (orientation:landscape) and (max-height:500px)
+ * Greift NUR auf Handys im Querformat. Tablets (≥600 px Breite) haben eigene Regeln unten.
+ * Hochformat bleibt COMPLETT UNVERÄNDERT.
+ * Zusätzlich: [data-orient="portrait"] auf <html> unterdrückt ALLE Querformat-Regeln (Einstellung „Nur Hochformat“). */
+
+/* --- CSS-Variable für Geräte-Breite (ersetzt min(372px,94vw)) --- */
+:root {
+  --dev-w: min(372px, 94vw);               /* Hochformat: wie bisher */
+  --dev-w-landscape: min(372px, 94vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 48px) * 0.85)); /* Querformat: aus verfügbarer Höhe */
+  --nav-h: 72px;                            /* Nav-Höhe im Hochformat */
+  --nav-w-landscape: 64px;                  * Nav-Breite im Querformat (vertikale Leiste) */
+}
+
+/* ============================================================
+ * 1) BASIS: #app volle Breite, Safe-Areas, Padding für Nav
+ * ============================================================ */
+@media (orientation:landscape) and (max-height:500px):not([data-orient="portrait"]) {
+  #app {
+    max-width: none !important;
+    width: 100%;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: calc(var(--nav-w-landscape) + env(safe-area-inset-bottom, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Topbar kompakt */
+  .top {
+    padding: 6px 10px 4px;
+  }
+  .logo { font-size: 11px; }
+  .logo small { font-size: 14px; }
+  .coins { font-size: 10px; padding: 3px 6px; }
+  .coin { width: 10px; height: 10px; }
+
+  /* Panels etwas schmaler */
+  .panel { margin: 6px 10px; padding: 8px 10px; }
+}
+
+/* ============================================================
+ * 2) GERÄT (.device, .device.console, .brand) – skaliert nach HÖHE
+ * ============================================================ */
+@media (orientation:landscape) and (max-height:500px):not([data-orient="portrait"]) {
+  /* Variable für Querformat nutzen */
+  .devwrap { padding: 4px 0 0; }
+
+  .device,
+  .device.console {
+    width: var(--dev-w-landscape) !important;
+    padding-top: calc(var(--dev-w-landscape) * 0.12) !important;
+    padding-left: calc(var(--dev-w-landscape) * 0.08) !important;
+    padding-right: calc(var(--dev-w-landscape) * 0.08) !important;
+    padding-bottom: calc(var(--dev-w-landscape) * 0.25) !important;
+  }
+
+  .device:not(.console) {
+    border-radius: 48% 48% 42% 42% / 55% 55% 45% 45%;
+  }
+
+  .device.console {
+    border-radius: 12px 12px 48px 12px;
+    padding-top: calc(var(--dev-w-landscape) * 0.05) !important;
+    padding-bottom: calc(var(--dev-w-landscape) * 0.35) !important;
+  }
+
+  .brand {
+    font-size: 7px;
+    margin-bottom: 4px;
+  }
+
+  .bezel {
+    border-radius: 12px;
+    padding: 8px;
+  }
+
+  .lcdbox { border-width: 2px; }
+
+  /* Buttons (A/B) */
+  .dbtns {
+    bottom: calc(var(--dev-w-landscape) * 0.07) !important;
+    gap: 16px;
+  }
+  .dbtn {
+    width: 32px;
+    height: 32px;
+    font-size: 8px;
+  }
+  .dbtn:nth-child(2) { margin-top: 10px; }
+
+  /* Console-spezifisch */
+  .device.console .dbtns {
+    bottom: calc(var(--dev-w-landscape) * 0.09) !important;
+    padding-right: 18px;
+    gap: 10px;
+  }
+  .device.console .dbtn {
+    width: 34px;
+    height: 34px;
+  }
+  .device.console .dbtn:nth-child(2) { margin-top: -12px; }
+
+  /* D-Pad */
+  .dpad {
+    left: calc(var(--dev-w-landscape) * 0.06) !important;
+    bottom: calc(var(--dev-w-landscape) * 0.08) !important;
+    width: 68px;
+    height: 68px;
+  }
+  .dpad .dp { width: 22px; height: 22px; }
+
+  /* Grill */
+  .grill { right: 14px; bottom: 8px; gap: 4px; }
+  .grill i { width: 4px; height: 24px; }
+}
+
+/* ============================================================
+ * 3) NAVIGATION – vertikale Leiste rechts (oder links bei RTL)
+ * ============================================================ */
+@media (orientation:landscape) and (max-height:500px):not([data-orient="portrait"]) {
+  nav {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    right: env(safe-area-inset-right, 0px);
+    bottom: env(safe-area-inset-bottom, 0px);
+    left: auto;
+    width: var(--nav-w-landscape);
+    height: auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-top: none;
+    border-left: 3px solid #000;
+    box-shadow: -3px 0 0 #3b2266;
+    z-index: 20;
+  }
+
+  nav:after { display: none; }
+
+  nav .in {
+    flex-direction: column;
+    width: auto;
+    gap: 4px;
+    max-width: none;
+  }
+
+  nav button {
+    flex: none;
+    width: 48px;
+    min-height: 48px;
+    padding: 6px 4px;
+    font-size: 6px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+  }
+
+  nav button canvas { width: 22px; height: 22px; }
+
+  nav button.on {
+    background: #3b2266;
+    border-color: #000;
+    box-shadow: inset -3px 0 0 #ff5ca8;
+  }
+
+  nav button .dot {
+    position: static;
+    margin: 2px 0 0;
+    width: 7px;
+    height: 7px;
+  }
+
+  /* html background für Nav-Hintergrund */
+  html { background: #120a22; }
+}
+
+/* ============================================================
+ * 4) MODALS / SHEETS (#mod .sheet) – max-height dvh, zweispaltig
+ * ============================================================ */
+@media (orientation:landscape) and (max-height:500px):not([data-orient="portrait"]) {
+  #mod .sheet {
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px);
+    max-width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 24px);
+    margin: 12px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #mod .sheet h2 {
+    padding: 10px 14px;
+    font-size: 13px;
+    flex: 0 0 auto;
+  }
+
+  #mod #mbody {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    padding: 0 14px 14px;
+  }
+
+  /* Zweispaltig für breitere Inhalte im Querformat */
+  .catsec { margin: 8px 0; }
+  .catbody { padding: 6px 8px 4px; }
+
+  .grid2, .grid3, .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .foegrid { grid-template-columns: repeat(2, 1fr) !important; }
+  .foepick { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .catgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .chipgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .dtiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+  .actions { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .xpgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* ============================================================
+ * 5) ARENA / BOSS-CANVAS – CSS-Skalierung, interne 320×256 bleiben
+ * ============================================================ */
+@media (orientation:landscape) and (max-height:500px):not([data-orient="portrait"]) {
+  .arenacv,
+  #arena {
+    width: 100% !important;
+    max-width: min(480px, 90dvw) !important;
+    height: auto !important;
+    aspect-ratio: 320 / 256;
+    image-rendering: pixelated;
+  }
+  /* #akcv (Vollbild-Kampf) wird per JS (akSize) via CSS-Transform skaliert –
+     feste 320×256 interne Auflösung, daher keine CSS-Regeln hier nötig */
+
+  .akpick { padding-top: calc(env(safe-area-inset-top, 0px) + 40px); }
+  .aktit { font-size: 11px; }
+  .akname { font-size: 10px; }
+  .aktile { width: 72px; padding: 5px 3px; }
+  .aktile canvas { width: 40px; height: 40px; }
+  .aktile small { font-size: 9px; }
+}
+
+/* ============================================================
+ * 6) BILDSCHIRMSCHONER / POLAROID / DEV-PULT / RETRO-PC – dvh statt vh
+ * ============================================================ */
+@media (orientation:landscape) and (max-height:500px):not([data-orient="portrait"]) {
+  #pxSaver3DCanvas {
+    width: 100dvw !important;
+    height: 100dvh !important;
+  }
+
+  /* Polaroid-Canvas (falls fixed) */
+  #polcv, .polaroid-canvas {
+    max-height: 90dvh;
+    max-width: 90dvw;
+  }
+
+  /* Dev-Pult */
+  .devprev .dpscale {
+    width: var(--dev-w-landscape) !important;
+  }
+
+  /* Retro-PC */
+  .cudwrap canvas { max-height: 80dvh; }
+}
+
+/* ============================================================
+ * 7) AUFLÖSUNGEN: SEHR SCHMALE HANDYS (≤340 px Breite im Hochformat = ≤568 px Höhe im Querformat)
+ * ============================================================ */
+@media (orientation:landscape) and (max-height:360px):not([data-orient="portrait"]) {
+  :root { --nav-w-landscape: 56px; }
+
+  .device, .device.console {
+    width: min(320px, 92vw, calc((100dvh - 56px) * 0.8)) !important;
+  }
+
+  .dbtn { width: 28px; height: 28px; font-size: 7px; }
+  .device.console .dbtn { width: 30px; height: 30px; }
+
+  .dpad { width: 60px; height: 60px; }
+  .dpad .dp { width: 20px; height: 20px; }
+
+  nav button { width: 44px; min-height: 44px; font-size: 5px; }
+  nav button canvas { width: 20px; height: 20px; }
+
+  .top { padding: 4px 8px 3px; }
+  .logo { font-size: 10px; }
+  .coins { font-size: 9px; }
+
+  .panel { margin: 4px 8px; padding: 6px 8px; font-size: 15px; }
+  .btn { font-size: 9px; padding: 8px 8px; }
+
+  .act { font-size: 12px; }
+  .act canvas { width: 24px; height: 24px; }
+}
+
+/* ============================================================
+ * 8) BREITE GERÄTE / TABLETS / FALT-HANDYS (≥600 px Breite)
+ * ============================================================ */
+@media (orientation:landscape) and (min-width:600px):not([data-orient="portrait"]) {
+  #app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  nav {
+    position: fixed;
+    left: auto;
+    right: 16px;
+    top: 16px;
+    bottom: 16px;
+    width: 72px;
+    border-left: 3px solid #000;
+    box-shadow: -3px 0 0 #3b2266;
+  }
+
+  nav button { width: 56px; min-height: 56px; font-size: 7px; }
+  nav button canvas { width: 24px; height: 24px; }
+
+  .devwrap { justify-content: center; padding: 16px 0 0; }
+
+  .device, .device.console {
+    width: min(420px, 60vw, calc((100dvh - 32px) * 0.9)) !important;
+  }
+
+  .dbtn { width: 40px; height: 40px; font-size: 10px; }
+  .device.console .dbtn { width: 44px; height: 44px; }
+
+  .dpad { width: 84px; height: 84px; }
+  .dpad .dp { width: 28px; height: 28px; }
+
+  /* Modals breiter */
+  #mod .sheet { max-width: 640px; }
+
+  .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .foegrid { grid-template-columns: repeat(3, 1fr) !important; }
+  .foepick { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .catgrid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .actions { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
+
+/* ============================================================
+ * 9) HILFSKLASSEN für JS-Umschaltung (Einstellung „Nur Hochformat“)
+ * ============================================================ */
+/* Wird per JS auf <html> gesetzt: data-orient="portrait" */
+html[data-orient="portrait"] .device,
+html[data-orient="portrait"] .device.console,
+html[data-orient="portrait"] .brand,
+html[data-orient="portrait"] .dbtns,
+html[data-orient="portrait"] .dbtn,
+html[data-orient="portrait"] .dpad,
+html[data-orient="portrait"] .grill,
+html[data-orient="portrait"] nav,
+html[data-orient="portrait"] #mod .sheet,
+html[data-orient="portrait"] .arenacv,
+html[data-orient="portrait"] #arena,
+html[data-orient="portrait"] #akcv,
+html[data-orient="portrait"] #pxSaver3DCanvas {
+  /* Querformat-Regeln werden durch :not([data-orient="portrait"]) oben bereits deaktiviert */
+}
+
+/* ============================================================
+ * 10) PRINT / REDUCED MOTION – keine Querformat-Animationen
+ * ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  @media (orientation:landscape) and (max-height:500px) {
+    .device .shellfx { animation: none !important; }
+    .breath { transition: none !important; }
+    .sos { animation: none !important; }
+  }
+}

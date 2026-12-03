@@ -4,7 +4,7 @@
 .polflash.go{opacity:0}
 .polov{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,4,20,0);transition:background .3s;touch-action:none}
 .polov.on{background:rgba(10,4,20,.6)}
-.polcard{background:#f6f1e6;padding:12px 12px 10px;width:min(78vw,330px);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 3px #000;transform:translateY(60vh) rotate(var(--rot));transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:grab;user-select:none;-webkit-user-select:none}
+.polcard{background:#f6f1e6;padding:12px 12px 10px;width:min(78vw,330px);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 3px #000;transform:translateY(60dvh) rotate(var(--rot));transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:grab;user-select:none;-webkit-user-select:none}
 .polov.on .polcard{transform:rotate(var(--rot))}
 .polimg{aspect-ratio:1;background:#1a1030;overflow:hidden;border:2px solid #2a2030}
 .polimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;filter:brightness(.12) sepia(.8) contrast(.7) blur(1.5px);transition:filter 3.2s ease-out .4s}

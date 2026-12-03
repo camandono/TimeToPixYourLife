@@ -1,6 +1,6 @@
 {
   "name": "pixel-you",
-  "version": "3.293",
+  "version": "3.294",
   "private": true,
   "description": "Pixel You – Monster Habit Tracker",
   "scripts": {
@@ -18,12 +18,14 @@
     "@capacitor/filesystem": "^7.0.0",
     "@capacitor/geolocation": "^7.0.0",
     "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/screen-orientation": "^7.0.0",
     "@capacitor/share": "^7.0.0",
     "@capgo/capacitor-health": "^7.0.0",
     "@capgo/capacitor-native-biometric": "^7.1.13"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
+    "@playwright/test": "^1.65.2",
     "jsdom": "^31.0.1"
   }
 }

@@ -11,8 +11,8 @@ let _shockLast = 0;
 PFX_DEFS.stromschlag = {
   dur: SHOCK_CFG.dur,
   pose(t) {
-    if (t < .25) return { mood: 'surprised', dy: -1 };
-    if (t < 1.7) { const k = pfxTick(t, 20); return { mood: 'surprised', armsUp: true, dx: k % 2 ? 1 : -1, dy: k % 3 ? 0 : -1, squash: k % 2 }; }   // zappelt
+    if (t < .25) { const k = Math.min(1, t / .25); return { mood: 'surprised', dy: -1 - Math.round(3 * Math.sin(k * Math.PI * 1.5)), squash: 1 + Math.floor(k * 2) }; } // federnder Einstieg
+    if (t < 1.7) { const k = pfxTick(t, 20); return { mood: 'surprised', armsUp: true, dx: k % 2 ? 1 : -1, dy: k % 3 ? 0 : -1, squash: 1 + k % 2 }; }   // zappelt
     if (t < 2.7) return { mood: 'sad', dy: 0, nod: pfxTick(t, 4) % 2 };                                                                       // benommen
     return { mood: 'happy', dy: 0 };
   },

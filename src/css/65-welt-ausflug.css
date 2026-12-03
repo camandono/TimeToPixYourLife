@@ -82,7 +82,7 @@ body.mopen #bepad{display:none}
 #bepad .bpmode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 #bepad .bpmode button,#bepad .bprow button{border:2px solid #6b5f8a;background:#2a1a4a;color:#fff;border-radius:8px;padding:6px 4px;font:700 12px var(--rf)}
 #bepad .bpmode button.on{background:#ffcf3f;color:#1a1030;border-color:#ffcf3f}
-#bepad .bpkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:min(38vh,calc(100vh - 360px));min-height:110px;overflow:auto;padding:2px}
+#bepad .bpkeys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:min(38dvh,calc(100dvh - 360px));max-height:min(38vh,calc(100vh - 360px));min-height:110px;overflow:auto;padding:2px}
 #bepad .bpkey{overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 4px;background:#2a1a4a;color:#fff;border:2px solid #4a3a6e;border-bottom:4px solid #ff5ca8;border-radius:7px;min-height:48px}
 #bepad .bpkey.zerstoerung{border-bottom-color:#5ce1e6}
 #bepad .bpkey span{font-size:18px;line-height:1.1}
