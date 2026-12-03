@@ -1,10 +1,12 @@
 /* ================= RENDER: TOP + NAV ================= */
 let logoTaps = 0, logoT = 0;
+/* PSP-Modus (DEV only): Klasse auf <html> setzen. Wird von renderTop() und vom DEV-Pult-Schalter genutzt, damit der Look sofort wirkt. */
+function applyPspMode() { document.documentElement.classList.toggle('psp-mode', !!(S && S.dev && S.devPsp)); }
 function renderTop() {
   const p = S.pet; const sub = p ? (p.dead ? 'R.I.P. ' + esc(p.name) : p.stage === 0 ? 'Ein Ei …' : esc(p.name || LINES[p.line].name) + ' · ' + STAGE_NAMES[p.stage]) : 'Time to Pix Your Life';
   const dotCol = _online ? '#3fb950' : '#ff3d3d';
   // PSP-Modus (DEV only) - Console & CD/DVD Look
-  document.documentElement.classList.toggle('psp-mode', !!(S.dev && S.devPsp));
+  applyPspMode();
   const tb = $('#topbar'); const th = `<div class="logo" id="logo">PIXEL YOU${S.dev ? ' <span class="pill" style="background:#ffcf3f;color:#000">DEV</span>' : ''}<small>${sub}</small></div><div class="row" style="gap:8px;align-items:center"><button class="onlinebtn" id="onlinebtn" aria-label="${_online ? 'Online' : 'Offline'} – was heißt das?"><span class="onlinedot" style="width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto;background:${dotCol};box-shadow:0 0 4px ${dotCol}"></span></button><button class="mutebtn" id="mutebtn" aria-label="${soundModeLabel()} – tippen zum Wechseln">${soundModeIcon()}</button><button class="coins coinsbtn" id="coinsbtn" aria-label="${S.coins} Münzen – was heißt das?"><span class="coin"></span>${S.coins}</button></div>`;
   if (tb.innerHTML === th && tb._ok) return; tb.innerHTML = th; tb._ok = true;
   $('#onlinebtn').onclick = e => { e.stopPropagation(); topTip('online'); };

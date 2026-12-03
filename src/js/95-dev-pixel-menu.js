@@ -115,7 +115,7 @@ function devPixelMenuBind() {
     if (a === 'beheal') return beHeal();
     if (a === 'devmenu') { DEV_PULT.open = false; devPultRefresh(); return devModal(); }
     if (a === 'wxset') { const v = ($('#dpwx') || {}).value || null; S.ui.wxForce = v; if (typeof _wxLastKind !== 'undefined') _wxLastKind = null; save(); if (typeof wxReact === 'function') wxReact(); renderView(); return toast(v ? 'Test-Wetter: ' + WX[v].n : 'Echtes Wetter aktiv.'); }
-    if (a === 'psp') { S.devPsp = !S.devPsp; save(); devPultRefresh(); return toast(S.devPsp ? '🎮 PSP-Modus an – Konsole & CD/DVD-Look' : 'PSP-Modus aus'); }
+    if (a === 'psp') { S.devPsp = !S.devPsp; save(); applyPspMode(); devPultRefresh(); return toast(S.devPsp ? '🎮 PSP-Modus an – Konsole & CD/DVD-Look' : 'PSP-Modus aus'); }
     if (a.startsWith('fw:') || a === 'polsnap' || a === 'politch') DEV_PULT.runAt = Date.now();
     if (a.startsWith('fw:')) return fwDev(a.slice(3));
     if (a.startsWith('ra:')) return raDevGo(a.slice(3));

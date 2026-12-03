@@ -19,7 +19,7 @@ test('Hooks: before läuft rückwärts, after vorwärts, Fehler blockieren nicht
 
 test('Hooks: alle früheren boot-Wrapper sind registriert (5 before, 8 after – v3.172: + walkResume der Magischen Tür, v3.184: + fwTick des Pixel-Updates, v3.255: + privates Fenster)', () => {
   const a = app();
-  assert.equal(a.ev('hooks.count("boot")'), 13);
+  assert.equal(a.ev('hooks.count("boot")'), 14);
 });
 
 test('Fehlerprotokoll: gleiche Fehler werden gezählt, Puffer ist begrenzt', () => {
