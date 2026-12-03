@@ -17,7 +17,7 @@ function load(settings, opt = {}) {
     document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], hidden: false, body: { classList: { add() {}, remove() {} } } }
   };
   vm.createContext(ctx);
-  vm.runInContext(SRC + ';this.api = { PXY_CFG, PXY_KEYS, PXY_PAD, PXY_KBD, PXY_GAMES, _pxy, pxyUnlocked, pxyGlareOn, pxyDpadDir, pxyNubAxis, pxyTiltMap, pxyLowPass, pxyGlareCss, pxyScale, pxyScaleFull, pxyPadClamp, pxyKey, pxyDown, pxyAxis, pxyOnInput, pxyReleaseAll, pxyRegisterGame, pxyRun, pxyStopGame };', ctx);
+  vm.runInContext(SRC + ';this.api = { PXY_CFG, PXY_KEYS, PXY_PAD, PXY_KBD, PXY_GAMES, _pxy, pxyUnlocked, pxyGlareOn, pxyDpadDir, pxyNubAxis, pxyTiltMap, pxyLowPass, pxyGlareCss, pxyScale, pxyScaleFull, pxyPadClamp, pxyPadScale, pxyPadOpacity, pxyKey, pxyDown, pxyAxis, pxyOnInput, pxyReleaseAll, pxyRegisterGame, pxyRun, pxyStopGame };', ctx);
   ctx.errs = errs; return ctx;
 }
 
@@ -153,6 +153,15 @@ test('v3.300 Tasten verschieben: Grenzen, Speicherort, Bearbeiten-Modus', () => 
   const { pxyPadClamp: c } = load().api;
   assert.deepEqual(c(.5, .5), [.5, .5]); assert.deepEqual(c(-3, 9), [.04, .96]); assert.deepEqual(c(NaN, 'x'), [.04, .04]);
   const js = R('js/67-pxy-konsole.js');
-  assert.match(js, /data-mv="1"/); assert.match(js, /st\.pad\[d\.b\.dataset\.k\]/); assert.match(js, /classList\.contains\('edit'\)/);
+  assert.match(js, /data-mv="1"/); assert.match(js, /pxyPadSet\(d\.b\.dataset\.k/); assert.match(js, /classList\.contains\('edit'\)/);
   assert.match(R('css/67-pxy-konsole.css'), /#pxy\.edit \.pxyob\{outline/);
+});
+
+test('v3.300 Tasten-Größe und Sichtbarkeit: Grenzen und Bedienfeld', () => {
+  const { pxyPadScale: s, pxyPadOpacity: o } = load().api;
+  assert.equal(s(1), 1); assert.equal(s(.1), .6); assert.equal(s(9), 1.8); assert.equal(s(NaN), 1);
+  assert.equal(o(1), 1); assert.equal(o(.01), .3); assert.equal(o(5), 1);
+  const js = R('js/67-pxy-konsole.js');
+  assert.match(js, /data-sz/); assert.match(js, /data-op/); assert.match(js, /padOp/);
+  assert.match(R('css/67-pxy-konsole.css'), /#pxy\.full\.edit \.pxyedp\{display:flex/);
 });
