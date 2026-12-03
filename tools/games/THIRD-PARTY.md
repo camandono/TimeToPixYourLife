@@ -1,4 +1,8 @@
-# Fremd-Lizenzen der PXY-Spiele
+# Urheber und Fremd-Lizenzen der PXY-Spiele
+
+## Pixel Racing
+
+Spiel, Strecke „Pixelwald-Ring“, Fantasiewelt, Kostüm-Fahrer und Asset-Bibliothek: © 2026 Andi (camandono). Alle Rechte vorbehalten.
 
 Die PXY-Spiele (src/games/, gebaut aus tools/games/) enthalten folgende Fremdbestandteile:
 
@@ -32,4 +36,4 @@ THE SOFTWARE.
 
 ## Kenney – Cube Pets, Mini Forest, Nature Kit, Pirate Kit (CC0 1.0)
 
-3D-Modelle in src/games/pixel-racing/assets/. Erstellt und verbreitet von Kenney (www.kenney.nl), Lizenz: Creative Commons Zero (CC0), https://creativecommons.org/publicdomain/zero/1.0/ – Namensnennung nicht erforderlich, aber gern gesehen.
+3D-Modelle in tools/games/pixel-racing/assets/ (in der App: www/games/pixel-racing/assets/). Erstellt und verbreitet von Kenney (www.kenney.nl), Lizenz: Creative Commons Zero (CC0), https://creativecommons.org/publicdomain/zero/1.0/ – Namensnennung nicht erforderlich, aber gern gesehen.
