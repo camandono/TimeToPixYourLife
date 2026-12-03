@@ -80,7 +80,10 @@ function _notifyOrientationChange() {
  * - 'portrait': Erzwingt Hochformat via Capacitor plugin (native) + CSS [data-orient="portrait"]
  */
 function applyOrient() {
-  const s = (typeof S !== 'undefined' && S.settings) ? S.settings : { orient: 'auto' };
+  // S ist beim IndexedDB-Start (asynchron) noch null, und typeof null === 'object' – deshalb echt auf S prüfen.
+  // try/catch fängt zusätzlich die „temporal dead zone“ ab, falls S noch gar nicht deklariert ist.
+  let s = { orient: 'auto' };
+  try { if (S && S.settings) s = S.settings; } catch (e) { /* S noch nicht bereit → Standard */ }
   const mode = s.orient || 'auto';
 
   if (mode === 'portrait') {
@@ -95,9 +98,10 @@ function applyOrient() {
       });
     } else if (typeof screen !== 'undefined' && screen.orientation && screen.orientation.lock) {
       // Fallback: Web Screen Orientation API
-      screen.orientation.lock('portrait').catch(e => {
-        console.warn('[Orient] Web lock failed:', e.message);
-      });
+      try {
+        const pr = screen.orientation.lock('portrait'); // Promise (Fehler z. B. ohne Vollbild: ignorieren)
+        if (pr && typeof pr.catch === 'function') pr.catch(e => console.warn('[Orient] Web lock failed:', e.message));
+      } catch (e) { console.warn('[Orient] Web lock failed:', e.message); }
     }
   } else {
     // 'auto' - System darf drehen
@@ -110,9 +114,10 @@ function applyOrient() {
         console.warn('[Orient] Capacitor unlock failed:', e.message);
       });
     } else if (typeof screen !== 'undefined' && screen.orientation && screen.orientation.unlock) {
-      screen.orientation.unlock().catch(e => {
+      // unlock() liefert laut Spezifikation undefined (kein Promise) – deshalb kein .catch darauf
+      try { screen.orientation.unlock(); } catch (e) {
         console.warn('[Orient] Web unlock failed:', e.message);
-      });
+      }
     }
   }
 }
@@ -187,6 +192,10 @@ window.pyResize = {
   isLandscape: _isLandscape,
   applyOrient
 };
+
+// Nach dem Start (bei IndexedDB-Ständen erst nach dem asynchronen Laden) die gespeicherte Orientierung anwenden:
+// Der Auto-Init unten läuft schon bei DOMContentLoaded, wenn S evtl. noch null ist.
+hooks.after('boot', applyOrient);
 
 // Auto-Init wenn DOM ready
 if (document.readyState === 'loading') {

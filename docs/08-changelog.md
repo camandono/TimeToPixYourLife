@@ -4,6 +4,16 @@
 
 ---
 
+## v3.295 – Fix: Orientierung beim IndexedDB-Start, Web-Orientation-API (03.12.2026)
+
+- **Fehler:** `applyOrient()` (`src/js/02-resize-handler.js`) prüfte `typeof S !== 'undefined'`. Weil `S` deklariert, aber beim asynchronen IndexedDB-Start noch `null` ist (`typeof null === 'object'`), warf `S.settings` einen Fehler; die gespeicherte Orientierung wurde in diesem Modus nie angewendet. Jetzt: echte Prüfung auf `S` (mit `try/catch` gegen die „temporal dead zone“) und zusätzlich `hooks.after('boot', applyOrient)`, damit die Einstellung nach dem Laden greift.
+- **Fehler:** `screen.orientation.unlock()` liefert laut Spezifikation `undefined`, nicht ein Promise – das `.catch` darauf warf in echten Browsern. `lock`/`unlock` sind im Web-Zweig jetzt abgesichert.
+- **Tests:** `tests/landscape-screenshots.test.js` war eine identische Kopie der Playwright-Datei `landscape-screenshots.spec.js` und scheiterte unter `node --test` sofort; die Kopie ist entfernt. Playwright-Tests laufen weiter mit `npx playwright test`.
+
+**Nicht geändert:** Keine Spiellogik, kein Save-Daten, kein Balancing.
+
+---
+
 ## v3.294 – Querformat (Landscape) Support für Handys (03.12.2026)
 
 **Ziel:** PixelYou funktioniert sauber im Querformat auf Handys (320–430 px Höhe im Querformat = 568–915 px Breite) – Portrait bleibt COMPLETT UNVERÄNDERT.
@@ -42,7 +52,7 @@
 
 **Tests:**
 - `tests/landscape.test.js` – 16 Unit-Tests (CSS-Variablen, Media Queries, Portrait unverändert, keine festen Breiten >480px, JS-Handler)
-- `tests/landscape-screenshots.test.js` – 15 Playwright E2E-Tests mit Screenshots für 12 Gerätegrößen (Phone 320–430px Portrait/Landscape, Tablet, Foldable) + Portrait-Override + Arena Canvas + Dev-Pult
+- `tests/landscape-screenshots.spec.js` – 15 Playwright E2E-Tests mit Screenshots für 12 Gerätegrößen (Phone 320–430px Portrait/Landscape, Tablet, Foldable) + Portrait-Override + Arena Canvas + Dev-Pult
 
 **Nicht geändert:** Keine Spiellogik, kein Save-Daten, kein Balancing. Portrait-Modus identisch zu v3.293.
 
