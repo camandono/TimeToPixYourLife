@@ -4,6 +4,14 @@
 
 ---
 
+## v3.300 – 3DPX: 3D-Viewer für alle Pixelmon (04.12.2026)
+
+- **Neue Update-Funktion 3DPX** (Pixel → Bedürfnisse → Update-Funktionen, rechts neben PXY): zeigt alle 8 Pixelmon-Linien in allen 10 Stufen als 3D-Voxel auf schwarzem Hintergrund (`67-3dpx-viewer.js`, CSS `67-3dpx-viewer.css`).
+- Standardmäßig mit dem Theme der jeweiligen Linie, Drehen und Neigen per Maus/Touch, automatische Drehung und Wippen, Tasten/Gamepad zum Wechseln von Linie und Stufe.
+- Gitterdaten werden beim Bau nach `www/daten/` kopiert (`scripts/build.js`); Three.js kommt aus `games/lib/three.js`.
+- Icon `3dpx` in `11-data-sprites.js`; Pause-Ausnahme für 3DPX in `43-view-pet.js`.
+- Dateikarte (`docs/03-dateien-und-bau.md`) um die neuen Dateien ergänzt.
+
 ## v3.299 – PXY: Startbildschirm, Pixel Racing (Zwischenstand) + Korrekturen (03.12.2026)
 
 - **L und R gehen jetzt:** Die Schultertasten lagen optisch hinter dem Gehäuse, die Gehäuse-Spalte fing jeden Tipp ab. Neu: Optik bleibt hinten (`.pxysh`, `data-kv`), eine unsichtbare Tastfläche (`.pxyshhit`) liegt obenauf und reicht etwas in die Gehäuse-Ecke.
