@@ -4,13 +4,18 @@
 
 ---
 
-## v3.300 – 3DPX: 3D-Viewer für alle Pixelmon (04.12.2026)
+## v3.300 – PXY: Vollbild-Knopf (03.12.2026)
 
-- **Neue Update-Funktion 3DPX** (Pixel → Bedürfnisse → Update-Funktionen, rechts neben PXY): zeigt alle 8 Pixelmon-Linien in allen 10 Stufen als 3D-Voxel auf schwarzem Hintergrund (`67-3dpx-viewer.js`, CSS `67-3dpx-viewer.css`).
-- Standardmäßig mit dem Theme der jeweiligen Linie, Drehen und Neigen per Maus/Touch, automatische Drehung und Wippen, Tasten/Gamepad zum Wechseln von Linie und Stufe.
-- Gitterdaten werden beim Bau nach `www/daten/` kopiert (`scripts/build.js`); Three.js kommt aus `games/lib/three.js`.
-- Icon `3dpx` in `11-data-sprites.js`; Pause-Ausnahme für 3DPX in `43-view-pet.js`.
-- Dateikarte (`docs/03-dateien-und-bau.md`) um die neuen Dateien ergänzt.
+- **Vollbild-Knopf oben links** auf der PXY (`.pxyfs`, `pxyFull`): Ein Tipp blendet Gehäuse und Tasten aus, nur das Display füllt den Bildschirm (`pxyScaleFull`, Pixel der Pixel-Ebene weiter ganzzahlig, schwarzer Rand). Der Knopf bleibt halbtransparent oben links und beendet das Vollbild wieder. Im Browser/PC zusätzlich echtes Vollbild (`requestFullscreen`; Esc beendet es). Im Vollbild liegen nur die nötigsten Tasten halbtransparent über dem Display (`.pxyov`/`.pxyob`): Kreuz ▲◀▶▼, ✕ (Gas), □ (Bremse), △ (Zurücksetzen), START (Pause); dazu weiter Gamepad/Tastatur und Tippen ins Display. HOME/SELECT/L/R nur im Normalmodus.
+- **Pixel Racing, Kamera „Kostüm-Blick“ repariert:** (1) Die Kamera rechnete mit der Weltmatrix des Karts vom Vorbild (`root` wurde in `syncVisual` gerade erst bewegt) – sie hing ein Bild hinterher und ruckelte bei Tempo und in Kurven. Jetzt `updateWorldMatrix(true, false)` inkl. Eltern (`game/cameras.ts`). (2) Beim Zurückschauen (L) wurde das Kostüm wieder eingeblendet, die Kamera saß mitten darin und sah Innenflächen. Jetzt bleibt es im Kostüm-Blick immer versteckt. Die gebaute `src/games/pixel-racing/game.js` wurde an beiden Stellen von Hand mitgezogen (kein esbuild verfügbar) – beim nächsten `npm run build` in `tools/games` kommt dasselbe aus der Quelle.
+- **Vollbild-Tasten größenverstellbar:** Im Bearbeiten-Modus erscheint oben mittig ein Bedienfeld: Regler **Größe** (60–180 %, für die angetippte Taste, ohne Auswahl für alle; „ALLE“ hebt die Auswahl auf) und Regler **Sichtbar** (30–100 %, alle Tasten). Gespeichert in `S.pxy.pad[taste] = { x, y, s }` und `S.pxy.padOp`; ↺ setzt alles zurück. Tastatur-Pfeile bedienen die Regler, nicht das Spiel.
+- **Vollbild-Tasten verschiebbar:** Neuer Knopf ✥ neben dem Vollbild-Knopf schaltet den Bearbeiten-Modus (gestrichelte Rahmen); Tasten mit dem Finger ziehen, Position wird gespeichert (`S.pxy.pad`, Bruchteile des Displays, kein Schema-Sprung), ↺ setzt zurück. Im Bearbeiten-Modus lösen die Tasten nichts aus; beim Verlassen des Vollbilds endet er.
+- **L/R-Schultertasten abgerundet:** Sie sahen wie Flügel aus, weil die Enden über der Gehäuse-Rundung in der Luft hingen. Jetzt kürzer (126 px), weiter innen auf dem geraden Teil der Oberkante, in Gehäusefarbe (dunkler Lackverlauf mit hellem Rand) und mit rundem Außenende; Tastfläche `.pxyshhit` angepasst.
+- Dateien: `src/js/67-pxy-konsole.js`, `src/css/67-pxy-konsole.css`, `docs/21-pxy-konsole.md`.
+
+`APP_VERSION` auf **3.300**, `package.json` auf **3.300**.
+
+---
 
 ## v3.299 – PXY: Startbildschirm, Pixel Racing (Zwischenstand) + Korrekturen (03.12.2026)
 

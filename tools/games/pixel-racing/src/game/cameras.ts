@@ -70,7 +70,7 @@ export class CameraRig {
     this.shake = Math.max(0, this.shake - dt * 2.2);
     const surfaceShake = target.phys.onKerb * 0.25 + target.phys.onGrass * 0.35;
     const sh = Math.min(1.2, this.shake + surfaceShake * clamp(speed / 12, 0, 1));
-    target.model.setCockpitView(this.mode === 'cockpit' && !this.lookBack);
+    target.model.setCockpitView(this.mode === 'cockpit'); // auch beim Zurückschauen versteckt: sonst sitzt die Kamera INNEN im Kostüm
 
     switch (this.mode) {
       case 'chase':
@@ -114,7 +114,8 @@ export class CameraRig {
       }
       case 'cockpit': {
         const body = target.model.body;
-        body.updateMatrixWorld();
+        // inkl. Eltern (root): syncVisual hat root.position/rotation gerade erst gesetzt, matrixWorld stammt sonst vom Vorbild → Kamera hängt ein Bild hinterher und ruckelt
+        body.updateWorldMatrix(true, false);
         const eye = this.tmp.set(-0.04 + clamp(-target.phys.latG * 0.02, -0.04, 0.04), 0.79, -0.33);
         body.localToWorld(eye);
         cam.position.copy(eye);

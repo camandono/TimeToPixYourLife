@@ -112,11 +112,11 @@ function banners() {
 function fmtLeft(ms) { ms = Math.max(0, ms); const m = Math.floor(ms / 6e4), s = Math.floor(ms % 6e4 / 1000); return pad(m) + ':' + pad(s); }
 function updateCleanBar() { const b = $('#cleanbar'); if (b && cleanState) b.style.width = Math.round(cleanState.prog * 100) + '%'; }
 function doAction(id) {
-  audio(); if (S.petPause && !['light', 'saver', '3dpx'].includes(id)) { sfx('no'); return toast('Dein Pixelmonster ist pausiert. Beende die Pause oben, um es zu pflegen.'); }
+  audio(); if (S.petPause && !['light', 'saver'].includes(id)) { sfx('no'); return toast('Dein Pixelmonster ist pausiert. Beende die Pause oben, um es zu pflegen.'); }
   switch (id) {
     case 'feed': return feedModal(); case 'play': return gamesModal(); case 'clean': return startClean(); case 'poop': return startPoop();
     case 'med': return medModal(); case 'light': return toggleLight(); case 'pet': return cuddleModal(); case 'disc': return discModal();
-    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return pxyOpen(); case '3dpx': return dpxOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
+    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return pxyOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
   }
 }
 function bindView(t) {
@@ -210,6 +210,6 @@ function batt(level, sm) { const n = ENERGY[level] ? ENERGY[level][1] : 0; retur
 /* v3.258 (Andi): Funktionen aus den Pixel-Updates (bisher das Magische Tor) stehen NICHT zwischen den Bedürfnissen, sondern darunter
    in einem eigenen, einklappbaren Bereich – getrennt durch eine feine Linie. Standard: zu (die Bedürfnisse bleiben wie gewohnt).
    Klappzustand wie bei Quests/Shop nur für den laufenden Tag (40-klappen.js). */
-function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Tor zu' : 'Tor', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); L.push(['3dpx', '3DPX', '3dpx', ['#1a1030', '#5b8cff', '#ffffff'], '#5b8cff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Tor; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); v3.300: 3DPX 3D-Viewer (67-3dpx-viewer.js); 5. Eintrag = Akzentfarbe */
+function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Tor zu' : 'Tor', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Tor; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
 function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const open = foldGet('updfn', !!S.walk);
   return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span><em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }

@@ -17,7 +17,7 @@ function load(settings, opt = {}) {
     document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], hidden: false, body: { classList: { add() {}, remove() {} } } }
   };
   vm.createContext(ctx);
-  vm.runInContext(SRC + ';this.api = { PXY_CFG, PXY_KEYS, PXY_PAD, PXY_KBD, PXY_GAMES, _pxy, pxyUnlocked, pxyGlareOn, pxyDpadDir, pxyNubAxis, pxyTiltMap, pxyLowPass, pxyGlareCss, pxyScale, pxyKey, pxyDown, pxyAxis, pxyOnInput, pxyReleaseAll, pxyRegisterGame, pxyRun, pxyStopGame };', ctx);
+  vm.runInContext(SRC + ';this.api = { PXY_CFG, PXY_KEYS, PXY_PAD, PXY_KBD, PXY_GAMES, _pxy, pxyUnlocked, pxyGlareOn, pxyDpadDir, pxyNubAxis, pxyTiltMap, pxyLowPass, pxyGlareCss, pxyScale, pxyScaleFull, pxyPadClamp, pxyPadScale, pxyPadOpacity, pxyKey, pxyDown, pxyAxis, pxyOnInput, pxyReleaseAll, pxyRegisterGame, pxyRun, pxyStopGame };', ctx);
   ctx.errs = errs; return ctx;
 }
 
@@ -124,4 +124,45 @@ test('Verdrahtung: Knopf neben dem Schoner, Vollbild verdeckt, Zurück schließt
   for (const f of ['js/42-render-shell.js', 'js/95-dev-pixel-menu.js', 'css/95-dev-pult.css']) assert.doesNotMatch(R(f), /psp-mode|applyPspMode|devPsp/, f);
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'src', 'css', '67-pxy-konsole.css')));
   assert.match(R('js/40-ui-helpers.js'), /function popupTick\(\) \{[\s\S]{0,600}classList\.contains\('pxyopen'\) \|\| b\.classList\.contains\('rpcopen'\)\)\) return;/, 'keine automatischen Fenster über dem Vollbild');
+});
+
+test('v3.300 Vollbild: Knopf oben links, Display füllt den Bildschirm ganzzahlig', () => {
+  const { pxyScaleFull: f, PXY_CFG: C } = load().api;
+  const a = f(1280, 720, 1); assert.ok(a.n >= 1 && Math.abs(a.k * C.lcdCss - a.n * C.gameW) < 0.5);
+  assert.ok(a.k * C.lcdCss <= 1280 && a.k * Math.round(C.lcdCss * C.lcdH / C.lcdW) <= 720);
+  const b = f(200, 100, 1); assert.equal(b.n, 0); assert.ok(b.k > 0);
+  assert.match(R('js/67-pxy-konsole.js'), /class="pxyfs"/);
+  assert.match(R('css/67-pxy-konsole.css'), /#pxy\.full \.pxyshell/);
+});
+
+test('v3.300 Vollbild-Tasten: nur das Nötigste liegt über dem Display', () => {
+  const js = R('js/67-pxy-konsole.js');
+  assert.match(js, /class="pxyov"/);
+  for (const k of ['up', 'left', 'right', 'down', 'cross', 'square', 'triangle', 'start']) assert.ok(js.includes(`['${k}',`), k);
+  assert.match(R('css/67-pxy-konsole.css'), /#pxy\.full \.pxyov\{display:block/);
+});
+
+test('v3.300 Schultertasten: Gehäusefarbe, kürzer, innen auf der geraden Oberkante', () => {
+  const css = R('css/67-pxy-konsole.css');
+  assert.match(css, /#pxy \.pxysh\{[^}]*width:126px/);
+  assert.match(css, /#pxy \.pxysh\.l\{left:104px/);
+  assert.doesNotMatch(css, /#8d939e/);
+});
+
+test('v3.300 Tasten verschieben: Grenzen, Speicherort, Bearbeiten-Modus', () => {
+  const { pxyPadClamp: c } = load().api;
+  const J = v => JSON.stringify(v);   // Arrays aus dem vm-Kontext haben einen anderen Prototyp → per JSON vergleichen
+  assert.equal(J(c(.5, .5)), J([.5, .5])); assert.equal(J(c(-3, 9)), J([.04, .96])); assert.equal(J(c(NaN, 'x')), J([.04, .04]));
+  const js = R('js/67-pxy-konsole.js');
+  assert.match(js, /data-mv="1"/); assert.match(js, /pxyPadSet\(d\.b\.dataset\.k/); assert.match(js, /classList\.contains\('edit'\)/);
+  assert.match(R('css/67-pxy-konsole.css'), /#pxy\.edit \.pxyob\{outline/);
+});
+
+test('v3.300 Tasten-Größe und Sichtbarkeit: Grenzen und Bedienfeld', () => {
+  const { pxyPadScale: s, pxyPadOpacity: o } = load().api;
+  assert.equal(s(1), 1); assert.equal(s(.1), .6); assert.equal(s(9), 1.8); assert.equal(s(NaN), 1);
+  assert.equal(o(1), 1); assert.equal(o(.01), .3); assert.equal(o(5), 1);
+  const js = R('js/67-pxy-konsole.js');
+  assert.match(js, /data-sz/); assert.match(js, /data-op/); assert.match(js, /padOp/);
+  assert.match(R('css/67-pxy-konsole.css'), /#pxy\.full\.edit \.pxyedp\{display:flex/);
 });

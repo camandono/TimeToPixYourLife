@@ -87,3 +87,11 @@ test('Pixel Racing: Strecke und Fahrerfeld im Pixelmon-Universum', () => {
   const js = R('src/games/pixel-racing/game.js');
   for (const name of ['Pixelwald-Ring', 'Pixelmonster', 'PIXELMON GRAND PRIX']) assert.ok(js.includes(name), name);
 });
+
+test('v3.300 Pixel Racing Kostüm-Blick: Kamera folgt ohne Bild-Verzug, Kostüm bleibt beim Zurückschauen versteckt', () => {
+  for (const f of ['tools/games/pixel-racing/src/game/cameras.ts', 'src/games/pixel-racing/game.js']) {
+    const s = R(f);
+    assert.doesNotMatch(s, /setCockpitView\(this\.mode\s*===\s*["']cockpit["']\s*&&/, f);
+    assert.match(s, /updateWorldMatrix\((true|!0),\s*(false|!1)\)/, f);
+  }
+});
