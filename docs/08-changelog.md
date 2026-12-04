@@ -4,6 +4,27 @@
 
 ---
 
+## v3.303 – Pixel Racing: Pixelmon als Fahrer, keine Bosse mehr (04.12.2026)
+
+- **PXY · Pixel Racing:** Die Fahrer sind jetzt die 3D-Pixelmon (gleiche Figuren wie in 3DPX) statt Tierkostüm mit Gesicht. Du fährst mit der Linie deines Pixelmonsters, die Gegner sind die übrigen Linien der Reihe nach (bei Platz-Anzahl über 11 wiederholen sie sich). **Bosse und Kronen sind entfernt**, es gibt keine größeren Boss-Karts mehr; die Gegner aus der App (`api.rivals`) werden im Rennen nicht mehr benutzt.
+- Neue App-Schnittstelle `api.petLine()` (`67-pxy-spiele.js`).
+- Quellen: `tools/games/pixel-racing/src/kart/pixelmonDrivers.ts` (neu), `kartModel.ts`, `roster.ts`, `pxy/api.ts`. **`src/games/pixel-racing/game.js` wurde von Hand gepatcht**, weil hier kein npm/three zum Neubauen da war (Banner-Zeile bleibt; vorne eingefügt `window.__pxyPixelmon`). Bei der nächsten Gelegenheit mit `cd tools/games && npm install && node build.mjs pixel-racing` aus den Quellen neu bauen – das Ergebnis ist inhaltlich gleich.
+- Nicht getestet (Schnellmodus); nur Syntaxprüfung und ein Trockenlauf der 12 Figuren mit three.js r186.
+
+`APP_VERSION` auf **3.303**, `package.json` auf **3.303**.
+
+---
+
+## v3.302 – Neue Wesen Dino + Häufchen, 3DPX komplett (04.12.2026)
+
+- **Dino (Element Urzeit)** und **Häufchen (Element Kompost)** als neue Linien mit je 10 Stufen, Sprüchen, je 2 Alltagsszenen und 10 Geschichtskapiteln (`78-wesen-urzeit-haufen.js`). Eier erscheinen nach dem Roboter in der Eier-Auswahl; alle Schleifen über `LINES` (Dev-Menü, Besucher, Looks) nehmen sie automatisch mit.
+- **3DPX:** jetzt alle 12 Linien. Neu: Elefant, Baumwesen, Dino, Häufchen (`buildElefant`, `buildBaum`, `buildDino`, `buildHaufen`); die Linienwahl ‹ › läuft über `DPX_LINES.length` statt fest 8.
+- Nicht getestet (Schnellmodus); nur `node --check` auf die geänderten Dateien.
+
+`APP_VERSION` auf **3.302**, `package.json` auf **3.302**.
+
+---
+
 ## v3.301 – 3DPX + Finger-Anzeige (04.12.2026)
 
 - **3DPX:** neuer Knopf bei den Bedürfnissen (neben PXY). Öffnet eine Vollbild-Ansicht mit allen 8 Pixelmon-Linien als 3D-Figuren auf schwarzem Hintergrund (`67-3dpx-viewer.js`, `67-3dpx-viewer.css`). Drehen mit dem Finger (mit Trägheit), Zwei-Finger-Zoom; Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen. Auch bei Monster-Pause nutzbar.

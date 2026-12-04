@@ -31,6 +31,8 @@ export interface PxyApi {
   mount(el: HTMLElement): boolean;
   petFace(size?: number): HTMLCanvasElement | null;
   petName(): string;
+  /** Linie deines Pixelmonsters (glut, welle, … haufen) – bestimmt das 3D-Modell des Fahrers. */
+  petLine?(): string;
   rivals(n?: number): PxyRival[];
   store: { get(): Record<string, unknown>; set(v: Record<string, unknown>): boolean };
   reward(r: { coins?: number; fun?: number; xp?: number; score?: number }): PxyReward;

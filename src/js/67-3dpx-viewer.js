@@ -1,9 +1,10 @@
-/* v3.301 – 3DPX: Vollbild-3D-Ansicht aller 8 Pixelmon-Linien (Knopf „3DPX“ bei den Bedürfnissen, `updFnList` in 43-view-pet.js).
+/* v3.301 – 3DPX: Vollbild-3D-Ansicht aller 12 Pixelmon-Linien (Knopf „3DPX“ bei den Bedürfnissen, `updFnList` in 43-view-pet.js).
    Schwarzer Hintergrund, Drehen mit dem Finger (Trägheit), Zwei-Finger-Zoom, Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen.
    three.js kommt lazy aus games/lib/three.js (wie bei PXY); die Figuren sind die Bauteile aus pixelmonDrivers.ts (Typen entfernt, in dpxMakeDriver gekapselt). */
-const DPX_LINES = [['glut', 'DRACHE'], ['welle', 'QUALLE'], ['spross', 'PILZWESEN'], ['funke', 'ALIEN'], ['schatten', 'GEIST'], ['kristall', 'KRISTALLWESEN'], ['fuchs', 'MONDFUCHS'], ['robo', 'MEGA-ROBOTER']];
+const DPX_LINES = [['glut', 'DRACHE'], ['welle', 'QUALLE'], ['spross', 'PILZWESEN'], ['funke', 'ALIEN'], ['schatten', 'GEIST'], ['kristall', 'KRISTALLWESEN'], ['fuchs', 'MONDFUCHS'], ['robo', 'MEGA-ROBOTER'], ['elefant', 'ELEFANT'], ['baum', 'BAUMWESEN'], ['dino', 'DINO'], ['haufen', 'HÄUFCHEN']];
 const DPX_COL = { glut: ['#e8503a', '#ffd9a0', '#ffcf3f'], welle: ['#ff8fd0', '#ffe6f5', '#7ae0ff'], spross: ['#e8d8b8', '#fff6e6', '#e83a3a'], funke: ['#6fe0a0', '#e6fff2', '#ff4fd8'],
-  schatten: ['#6b4a9e', '#8c70c4', '#7ae0ff'], kristall: ['#a98cff', '#e6dcff', '#5ce1e6'], fuchs: ['#ff9a4a', '#fff3e0', '#7ae0ff'], robo: ['#e8403a', '#f4f6fa', '#ffd23f'] };
+  schatten: ['#6b4a9e', '#8c70c4', '#7ae0ff'], kristall: ['#a98cff', '#e6dcff', '#5ce1e6'], fuchs: ['#ff9a4a', '#fff3e0', '#7ae0ff'], robo: ['#e8403a', '#f4f6fa', '#ffd23f'],
+  elefant: ['#8a9ab8', '#c9d4e6', '#ff9ac0'], baum: ['#5ac84a', '#e8c89a', '#ff8fc7'], dino: ['#3fb8a0', '#fff0b8', '#ff8a3d'], haufen: ['#8a5a2e', '#c9955a', '#7ae04a'] };
 const _dpx = { lib: null, drv: null, st: null };
 
 function dpxMakeDriver(THREE) {
@@ -23,6 +24,10 @@ function dpxMakeDriver(THREE) {
     'kristall',
     'fuchs',
     'robo',
+    'elefant',
+    'baum',
+    'dino',
+    'haufen',
   ];
 
   const materialCache = new Map                                    ();
@@ -871,6 +876,150 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
+  // ===== Elefant (Steppe) =====
+  function buildElefant(palette) {
+    const root = createGroup('pixelmon-elefant');
+
+    root.add(blob('body', 'base', palette, 0.6, 0.48, 0.46, 0, 0.3, 0));
+    root.add(blob('belly', 'belly', palette, 0.36, 0.3, 0.14, 0, 0.26, 0.17, 10, 6));
+    feet(root, palette, 0.16, 0.12, 'dark');
+    arms(root, palette, 0.3, 0.38, 0.13, 'base', 'dark');
+    // Schwänzchen mit Quaste
+    root.add(place(rotate(cone('tail', 'dark', palette, 0.035, 0.2, 6), 2.5, 0, 0), 0, 0.26, -0.3));
+    root.add(blob('tail-tuft', 'accent', palette, 0.07, 0.07, 0.07, 0, 0.17, -0.39, 6, 4));
+
+    const head = makeHead(palette, 0.68, 0.58, 0.52, 0.5);
+    face(head, palette, 0.58, 0.52, 0.5, { eyeX: 0.15, eyeY: 0.06, eyeW: 0.07, eyeH: 0.09 });
+    // riesige Schlappohren mit rosa Innenseite
+    for (const side of [-1, 1]) {
+      head.add(place(rotate(blob('ear', 'base', palette, 0.06, 0.4, 0.34, 0, 0, 0, 10, 7), 0, side * 0.35, side * 0.12), side * 0.34, 0.03, -0.02));
+      head.add(place(rotate(blob('ear-inner', 'accent', palette, 0.03, 0.28, 0.23, 0, 0, 0, 9, 6), 0, side * 0.35, side * 0.12), side * 0.315, 0.03, -0.01));
+    }
+    // Rüssel: vier Glieder, vorn eingerollt
+    const tz = surfaceZ(0.58, 0.52, 0.5, 0, -0.05);
+    head.add(
+      blob('trunk-1', 'base', palette, 0.15, 0.17, 0.14, 0, -0.07, tz + 0.01, 9, 6),
+      blob('trunk-2', 'base', palette, 0.13, 0.17, 0.13, 0, -0.2, tz + 0.05, 9, 6),
+      blob('trunk-3', 'base', palette, 0.11, 0.16, 0.11, 0, -0.32, tz + 0.09, 9, 6),
+      blob('trunk-tip', 'dark', palette, 0.1, 0.07, 0.1, 0, -0.4, tz + 0.14, 8, 5),
+    );
+    // Stoßzähne
+    for (const side of [-1, 1]) {
+      head.add(place(rotate(cone('tusk', 'belly', palette, 0.03, 0.17, 6), -1.0, 0, side * -0.28), side * 0.1, -0.17, tz + 0.02));
+    }
+    root.add(head);
+    return root;
+  }
+
+  // ===== Baum (Baumwesen) =====
+  function buildBaum(palette) {
+    const root = createGroup('pixelmon-baum');
+
+    // Stamm-Körper aus Holz (belly), Wurzelfüße
+    root.add(place(cylinder('trunk', 'belly', palette, 0.2, 0.27, 0.44, 10), 0, 0.26, 0));
+    root.add(place(cylinder('trunk-rings', 'dark', palette, 0.205, 0.215, 0.035, 10), 0, 0.15, 0));
+    for (const side of [-1, 1]) {
+      root.add(place(rotate(cone('root', 'dark', palette, 0.07, 0.2, 5), 0, 0, side * -1.35), side * 0.25, 0.05, 0.04));
+      root.add(place(rotate(cone('root-back', 'dark', palette, 0.06, 0.18, 5), 1.35, 0, side * -0.4), side * 0.1, 0.05, -0.24));
+    }
+    arms(root, palette, 0.23, 0.36, 0.12, 'belly', 'base');
+    // Äste mit Blättern
+    for (const side of [-1, 1]) {
+      root.add(place(rotate(cone('branch', 'dark', palette, 0.035, 0.22, 5), 0, 0, side * -1.1), side * 0.27, 0.5, 0));
+      root.add(blob('branch-leaf', 'base', palette, 0.15, 0.1, 0.12, side * 0.38, 0.56, 0, 7, 5));
+    }
+
+    // Kopf = Baumkrone aus Laubkugeln, Gesicht in der Mitte
+    const head = createGroup('head');
+    head.position.set(0, 0.66, 0);
+    head.add(blob('head-shell', 'belly', palette, 0.5, 0.42, 0.44, 0, -0.04, 0, 12, 8));
+    face(head, palette, 0.5, 0.42, 0.44, { eyeX: 0.11, eyeY: -0.04, eyeW: 0.07, eyeH: 0.09, mouthY: -0.14, cheeks: true });
+    head.add(
+      blob('crown-main', 'base', palette, 0.62, 0.3, 0.58, 0, 0.2, -0.03, 12, 7),
+      blob('crown-left', 'base', palette, 0.28, 0.26, 0.3, -0.22, 0.15, 0.0, 9, 6),
+      blob('crown-right', 'base', palette, 0.28, 0.26, 0.3, 0.22, 0.15, 0.0, 9, 6),
+      blob('crown-top', 'dark', palette, 0.34, 0.2, 0.32, 0.02, 0.36, -0.04, 9, 6),
+    );
+    // Blüten / Früchte in der Krone
+    [[-0.2, 0.3, 0.12], [0.18, 0.33, 0.1], [0.0, 0.2, 0.26], [0.24, 0.17, 0.2]].forEach(([x, y, z], i) => {
+      head.add(blob(`blossom-${i}`, 'accent', palette, 0.07, 0.07, 0.07, x, y, z, 7, 5));
+    });
+    root.add(head);
+    return root;
+  }
+
+  // ===== Dino (Urzeit) =====
+  function buildDino(palette) {
+    const root = createGroup('pixelmon-dino');
+
+    root.add(blob('body', 'base', palette, 0.56, 0.5, 0.44, 0, 0.3, 0));
+    for (let i = 0; i < 4; i++) {
+      root.add(blob(`belly-stripe-${i}`, 'belly', palette, 0.32 - i * 0.015, 0.06, 0.12, 0, 0.45 - i * 0.075, 0.18, 10, 6));
+    }
+    feet(root, palette, 0.15, 0.13, 'dark');
+    arms(root, palette, 0.28, 0.36, 0.1, 'base', 'belly'); // kurze T-Rex-Ärmchen
+
+    // Dicker Schwanz, läuft spitz aus
+    root.add(
+      blob('tail-base', 'base', palette, 0.26, 0.26, 0.3, 0, 0.2, -0.28, 9, 6),
+      place(rotate(cone('tail-mid', 'base', palette, 0.12, 0.34, 7), -1.45, 0, 0), 0, 0.2, -0.5),
+      place(rotate(cone('tail-tip', 'belly', palette, 0.045, 0.14, 5), -1.45, 0, 0), 0, 0.2, -0.7),
+    );
+    // Rückenplatten
+    [[0.54, -0.1, 0.17], [0.47, -0.2, 0.15], [0.37, -0.27, 0.13], [0.27, -0.34, 0.12], [0.2, -0.43, 0.1]].forEach(([y, z, h], i) => {
+      root.add(place(rotate(cone(`plate-${i}`, 'accent', palette, h * 0.5, h * 1.5, 4), -0.4, Math.PI / 4, 0), 0, y + h * 0.3, z));
+    });
+
+    const head = makeHead(palette, 0.68, 0.6, 0.52, 0.5);
+    face(head, palette, 0.6, 0.52, 0.5, { eyeX: 0.15, eyeY: 0.05, eyeW: 0.075, eyeH: 0.1, mouthY: -0.17, cheeks: true });
+    const mz = surfaceZ(0.6, 0.52, 0.5, 0, -0.1);
+    head.add(blob('snout', 'belly', palette, 0.3, 0.17, 0.13, 0, -0.1, mz - 0.025, 10, 6));
+    for (const side of [-1, 1]) {
+      head.add(blob('nostril', 'ink', palette, 0.03, 0.025, 0.02, side * 0.05, -0.05, mz + 0.04, 5, 4));
+      head.add(place(rotate(cone('horn', 'belly', palette, 0.04, 0.14, 5), -0.2, 0, side * -0.4), side * 0.15, 0.29, 0.02));
+    }
+    // Nackenfächer
+    const frill = place(scale(sphere('frill', 'accent', palette, 0.5, 12, 8), 0.62, 0.5, 0.06), 0, 0.06, -0.24);
+    head.add(frill);
+    for (let k = 0; k < 5; k++) {
+      const a = Math.PI * (0.1 + 0.2 * k);
+      head.add(place(rotate(cone('frill-spike', 'belly', palette, 0.035, 0.12, 4), 0, 0, a - Math.PI / 2), Math.cos(a) * 0.32, 0.06 + Math.sin(a) * 0.27, -0.24));
+    }
+    root.add(head);
+    return root;
+  }
+
+  // ===== Häufchen (Kompost) =====
+  function buildHaufen(palette) {
+    const root = createGroup('pixelmon-haufen');
+
+    // Drei Soft-Eis-Etagen + Locke
+    root.add(blob('tier-bottom', 'base', palette, 0.7, 0.26, 0.58, 0, 0.14, 0, 14, 7));
+    root.add(blob('tier-mid-shade', 'dark', palette, 0.5, 0.06, 0.42, 0, 0.29, 0, 12, 5));
+    root.add(blob('tier-top', 'base', palette, 0.34, 0.2, 0.3, 0, 0.5, -0.02, 12, 6));
+    root.add(blob('swirl', 'base', palette, 0.2, 0.14, 0.18, 0, 0.62, -0.02, 10, 6));
+    root.add(place(cone('swirl-tip', 'base', palette, 0.07, 0.16, 7), 0.02, 0.76, -0.02));
+
+    // Gesicht auf der unteren Etage
+    const head = createGroup('head');
+    head.position.set(0, 0.2, 0);
+    head.add(blob('face-patch', 'belly', palette, 0.44, 0.2, 0.2, 0, -0.02, 0.2, 10, 6));
+    face(head, palette, 0.7, 0.3, 0.58, { eyeX: 0.13, eyeY: 0.04, eyeW: 0.075, eyeH: 0.095, mouthY: -0.08, cheeks: true });
+    root.add(head);
+
+    // Keimling mit Blüte auf der Spitze
+    root.add(place(cylinder('sprout-stem', 'accent', palette, 0.012, 0.016, 0.14, 5), 0.02, 0.88, -0.02));
+    for (const side of [-1, 1]) {
+      root.add(place(rotate(blob('sprout-leaf', 'accent', palette, 0.13, 0.04, 0.07, 0, 0, 0, 7, 4), 0, 0, side * 0.45), 0.02 + side * 0.07, 0.94, -0.02));
+    }
+    // Mistkäfer-Freund und Fliege als Schmuck
+    root.add(blob('beetle', 'ink', palette, 0.1, 0.07, 0.12, 0.28, 0.32, 0.2, 7, 5));
+    root.add(place(rotate(cone('bow-left', 'accent', palette, 0.05, 0.1, 4), 0, 0, Math.PI / 2), -0.045, 0.37, 0.15));
+    root.add(place(rotate(cone('bow-right', 'accent', palette, 0.05, 0.1, 4), 0, 0, -Math.PI / 2), 0.045, 0.37, 0.15));
+    arms(root, palette, 0.33, 0.24, 0.1, 'base', 'belly');
+    return root;
+  }
+
   const BUILDERS         
                
                                            
@@ -883,6 +1032,10 @@ function dpxMakeDriver(THREE) {
     kristall: buildKristall,
     fuchs: buildFuchs,
     robo: buildRobo,
+    elefant: buildElefant,
+    baum: buildBaum,
+    dino: buildDino,
+    haufen: buildHaufen,
   };
 
   // Auf Cockpit-Höhe begrenzen (Kopfoberkante höchstens 1,0 m)
@@ -1025,7 +1178,7 @@ function dpxStart(el, T) {
     el.style.setProperty('--ac', c[2]); el.querySelector('.dpxnm').textContent = name; el.querySelector('.dpxsub').textContent = 'STUFE ' + st.stage + ' / 10  ·  ' + (st.i + 1) + ' / 8';
   };
   st.act = (a, b) => {
-    if (a === 'prev' || a === 'next') { st.i = (st.i + (a === 'next' ? 1 : 7)) % 8; build(); }
+    if (a === 'prev' || a === 'next') { st.i = (st.i + (a === 'next' ? 1 : DPX_LINES.length - 1)) % DPX_LINES.length; build(); }
     else if (a === 'up' || a === 'dn') { st.stage = Math.max(1, Math.min(10, st.stage + (a === 'up' ? 1 : -1))); build(); }
     else if (a === 'spin') { st.spin = !st.spin; b.classList.toggle('on', st.spin); }
     else if (a === 'reset') { st.yaw = DEF.yaw; st.pitch = DEF.pitch; st.dist = DEF.dist; st.vy = st.spin ? .55 : 0; }

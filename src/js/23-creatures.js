@@ -1,7 +1,7 @@
 /* ================= 8 WESEN – jeweils 10 sichtbar verschiedene Entwicklungsstufen ================= */
 
 // Basis-Wesen: glut = Drache · welle = Qualle · spross = Pilzwesen · funke = Alien · schatten = Geist · kristall = Kristallwesen
-// Weitere Wesen: Mondfuchs · Mega-Roboter (definiert in 78-wesen-fuchs-robo.js)
+// Weitere Wesen: Mondfuchs · Mega-Roboter (definiert in 78-wesen-fuchs-robo.js) · Dino · Häufchen (definiert in 78-wesen-urzeit-haufen.js)
 // Interne Kennungen bleiben (alte Spielstände funktionieren weiter):
 // Alle Wesen liefern dieselben Ankerpunkte (top, eyeX/eyeY, neckY, brx/bry, armY, bottom) – so passt jedes Item.
 function polyFill(buf, pts, c) {

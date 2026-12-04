@@ -36,7 +36,7 @@ Der Quellcode in `src/` wird von `scripts/build.js` zu **einer** Datei `www/inde
 | `60–64` | Fokus-Modus, Snake, Tricks/Kuscheln, Sprechblasen, Tagebuch-Sperre, Finanzen, Wetter, Hilfe, Berechtigungen, Sounds |
 | `65` | Außenwelt (Magisches Tor, Spielzeug, Battle Controller, Portal) und Zerstörung: 8 Bausteine `65-welt-zerstoerung-*.js` + Ablauf `65-welt-zerstoerung.js` |
 | `70–76` | Nachträgliche Erweiterungen/Patches (in Reihenfolge belassen!) |
-| `78` | Neue Wesen Mondfuchs + Mega-Roboter (`78-wesen-fuchs-robo.js`, v3.162) |
+| `78` | Neue Wesen Mondfuchs + Mega-Roboter (`78-wesen-fuchs-robo.js`, v3.162), Dino + Häufchen (`78-wesen-urzeit-haufen.js`, v3.302) |
 | `80–89` | Ansichten: Shop, Mehr, Aussehen-Editor, Statistik/Geld/Erfolge, Einstellungen, Spiele, Lebenszyklus, Entwickler |
 | `90` | Haupt-Schleife und Start (Boot) |
 | `98–99` | Pixelmon-Verhaltenskatalog (98) und Pixel-FX: Toolkit, Reaktionen, Alltagsszenen, Display-Effekte (99) |

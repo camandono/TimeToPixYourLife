@@ -1,12 +1,13 @@
 import * as THREE from 'three';
-import { buildAnimalDriver, createAsset, DriverType } from '../world/assetLibrary';
+import { createAsset, DriverType } from '../world/assetLibrary';
+import { buildPixelmonRacer } from './pixelmonDrivers';
 import { bake } from '../world/bake';
 import { clamp } from '../core/math';
 import { DIM } from './kartSpecs';
 
-// Kostüm-Karts des Pixelmon-Universums.
-// Kart und Tierkostüm kommen aus der Asset-Bibliothek; das Kostüm hat vorne eine RUNDE ÖFFNUNG,
-// aus der das Gesicht des Pixelmon schaut (dein Pixelmonster bzw. die Gegner/Bosse aus der App).
+// Karts des Pixelmon-Universums (v3.303).
+// Das Kart kommt aus der Asset-Bibliothek; darin sitzt als Fahrer ein 3D-Pixelmon (kart/pixelmonDrivers.ts):
+// du mit der Linie deines Pixelmonsters, die Gegner mit den übrigen Linien. Keine Bosse mehr.
 // Für flüssige Bilder wird alles Einfarbige zu wenigen Meshes verschmolzen (bake.ts).
 
 export interface KartLivery {
@@ -17,12 +18,12 @@ export interface KartLivery {
   accent2: number;
   helmet: string;
   helmet2: string;
-  /** Asset-Bibliothek: Kart-Bauart (kart-*) und Tierkostüm. */
+  /** Asset-Bibliothek: Kart-Bauart (kart-*); `animal` bleibt nur als Altlast der Liveries. */
   kart: string;
   animal: DriverType;
-  /** Gesicht für die Kostüm-Öffnung (Pixel-Bild); null = gezeichnetes Ersatzgesicht. */
-  face?: (size: number) => HTMLCanvasElement | null;
-  boss?: boolean;
+  /** Pixelmon-Linie des 3D-Fahrers (glut, welle, … haufen) und seine Farben [Grund, Bauch, Akzent]. */
+  line?: string;
+  cols?: string[];
 }
 
 /** Ersatz-Fahrerfeld, wenn die App keine Gegner liefert (Namen im Pixelmon-Stil). */
@@ -56,56 +57,6 @@ export interface KartVisualState {
 
 export type KartDetail = 'showroom' | 'race' | 'ghost';
 
-const VISOR = new Set(['dark-visor', 'visor-highlight', 'visor-eye-left', 'visor-eye-right']);
-
-/** Gezeichnetes Ersatzgesicht (Pixel), falls kein Bild aus der App kommt. */
-function fallbackFace(col: string) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 16;
-  const x = c.getContext('2d')!;
-  x.fillStyle = col;
-  x.fillRect(0, 0, 16, 16);
-  x.fillStyle = '#1a1030';
-  x.fillRect(4, 5, 2, 3);
-  x.fillRect(10, 5, 2, 3);
-  x.fillRect(5, 11, 6, 1);
-  x.fillRect(4, 10, 1, 1);
-  x.fillRect(11, 10, 1, 1);
-  x.fillStyle = '#ffffff';
-  x.fillRect(4, 5, 1, 1);
-  x.fillRect(10, 5, 1, 1);
-  return c;
-}
-
-const faceCache = new Map<string, THREE.Texture>();
-function faceTexture(l: KartLivery) {
-  const key = l.code + ':' + l.name;
-  let t = faceCache.get(key);
-  if (t) return t;
-  let cnv: HTMLCanvasElement | null = null;
-  try {
-    cnv = l.face ? l.face(64) : null;
-  } catch {
-    cnv = null;
-  }
-  // Gesicht auf hellen Grund setzen und etwas heranzoomen (Vorschaubilder haben Rand und Transparenz)
-  const out = document.createElement('canvas');
-  out.width = out.height = 48;
-  const g = out.getContext('2d')!;
-  g.imageSmoothingEnabled = false;
-  g.fillStyle = new THREE.Color(l.helmet).lerp(new THREE.Color(0xffffff), 0.75).getStyle();
-  g.fillRect(0, 0, 48, 48);
-  if (cnv) g.drawImage(cnv, cnv.width * 0.12, cnv.height * 0.08, cnv.width * 0.76, cnv.height * 0.76, 0, 0, 48, 48);
-  else g.drawImage(fallbackFace(l.helmet), 0, 0, 48, 48);
-  t = new THREE.CanvasTexture(out);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.magFilter = THREE.NearestFilter;
-  t.minFilter = THREE.NearestFilter;
-  t.generateMipmaps = false;
-  faceCache.set(key, t);
-  return t;
-}
-
 const GHOST = new THREE.MeshStandardMaterial({ color: 0x7fd4ff, emissive: 0x2a7fff, emissiveIntensity: 0.6, transparent: true, opacity: 0.3, depthWrite: false, roughness: 0.4 });
 
 export class KartModel {
@@ -130,42 +81,14 @@ export class KartModel {
     const sp = socket ? socket.position.clone() : new THREE.Vector3(0, 0.25, -0.13);
     this.addBaked(this.body, bake(kart), detail !== 'ghost');
 
-    // ---- Tierkostüm mit Gesichtsöffnung
+    // ---- Pixelmon als Fahrer (gleiche 3D-Figuren wie in der 3DPX-Ansicht der App)
     if (withDriver) {
-      const d = buildAnimalDriver(livery.animal);
-      const visor: THREE.Object3D[] = [];
-      d.traverse((o) => VISOR.has(o.name) && visor.push(o));
-      visor.forEach((o) => o.removeFromParent());
-      this.addBaked(this.driver, bake(d), detail !== 'ghost');
-      // Öffnung: dunkler Rand, Polster-Ring in Kostümfarbe, darin das Pixelmon-Gesicht
-      const hy = 0.655;
-      const hz = 0.272;
-      const ringCol = new THREE.Color(livery.helmet);
-      const rim = new THREE.Mesh(new THREE.CircleGeometry(0.215, 20), new THREE.MeshBasicMaterial({ color: 0x1a1030 }));
-      rim.position.set(0, hy, hz);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 6, 20), new THREE.MeshStandardMaterial({ color: ringCol.clone().lerp(new THREE.Color(0xffffff), 0.45), roughness: 0.8 }));
-      ring.position.set(0, hy, hz + 0.03);
-      const face = new THREE.Mesh(new THREE.CircleGeometry(0.19, 20), new THREE.MeshBasicMaterial({ map: faceTexture(livery) }));
-      face.position.set(0, hy, hz + 0.02);
-      this.head.add(rim, face, ring);
-      if (livery.boss) {
-        // Bosse tragen eine goldene Zackenkrone
-        const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.12, 6, 1, true), new THREE.MeshStandardMaterial({ color: 0xffd23f, emissive: 0xffa000, emissiveIntensity: 0.5, metalness: 0.4, roughness: 0.3, side: THREE.DoubleSide }));
-        crown.position.set(0, 0.98, 0);
-        for (let k = 0; k < 6; k++) {
-          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.12, 4), crown.material);
-          const a = (k / 6) * Math.PI * 2;
-          spike.position.set(Math.cos(a) * 0.16, 1.1, Math.sin(a) * 0.16);
-          this.head.add(spike);
-        }
-        this.head.add(crown);
-      }
+      this.addBaked(this.driver, bake(buildPixelmonRacer(livery.line || 'glut', livery.cols)), detail !== 'ghost');
       this.driver.add(this.head);
       this.driver.position.copy(sp);
-      this.driver.scale.setScalar(1.12); // große Köpfe = besser zu erkennen auf dem kleinen Display
+      this.driver.scale.setScalar(0.95);
       this.body.add(this.driver);
     }
-    if (livery.boss) this.root.scale.setScalar(1.12);
     if (detail === 'ghost') this.applyGhost();
     this.root.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) o.castShadow = detail !== 'ghost';

@@ -56,7 +56,7 @@ function pxyUnmountAll() { (_pxy.mounted || []).splice(0).forEach(el => { try { 
 /* Zusatz-Teile der Spiel-Schnittstelle (pxyApi hängt sie an) */
 function pxyApiExtra(id) {
   return {
-    id, mount: pxyMount, petFace: pxyPetFace, petName: () => (S.pet && S.pet.name) || 'Pixelmonster', rivals: pxyRivals,
+    id, mount: pxyMount, petFace: pxyPetFace, petName: () => (S.pet && S.pet.name) || 'Pixelmonster', petLine: () => (S.pet && S.pet.line) || 'glut', rivals: pxyRivals,
     store: pxyStore(id), reward: r => pxyReward(id, r), sound: pxySoundOk, volume: () => clamp(+(S.settings && S.settings.vol) || .7, 0, 1),
     reduced: () => typeof pfxReduced === 'function' && pfxReduced(), asset: p => PXY_GAME_BASE + id + '/assets/' + p, quit: () => pxyStopGame()
   };
