@@ -22,7 +22,7 @@ function rndPoolInside() {
 const rndShuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 function rndTick(force) {
   if (!S || !S.ui) return false;
-  if (!force && (!rndOn() || document.hidden || document.querySelector('#mod .sheet') || Date.now() - _rndInput < (wildOn() ? 3000 : RND_CFG.quietMs))) return false;
+  if (!force && (!rndOn() || document.hidden || (typeof screenCovered === 'function' && screenCovered()) || document.querySelector('#mod .sheet') || Date.now() - _rndInput < (wildOn() ? 3000 : RND_CFG.quietMs))) return false;
   if (!S.ui.rndNext) { rndNextSet(); save(); return false; }
   if (!force && now() < S.ui.rndNext) return false;
   const p = S.pet; if (!p || p.dead || !p.stage || p.sleeping || p.lightOff || S.trip || S.focus) return false;
@@ -47,7 +47,7 @@ setInterval(() => { try { rndTick(false); } catch (e) { logErr('rnd:tick', e); }
    hinaus (dort zerstört es nach wenigen Sekunden, siehe CZ_WILD in 65-welt-zerstoerung.js). */
 function wildOn() { return !!(S && S.settings && S.settings.lifeFx === 'wild' && rndOn()); }
 setInterval(() => { try {
-  if (!wildOn() || document.hidden) return; rndTick(false);
+  if (!wildOn() || document.hidden || (typeof screenCovered === 'function' && screenCovered())) return; rndTick(false);
   const p = S.pet; if (S.walk || !p || p.dead || !p.stage || p.sleeping || p.lightOff || S.trip || S.focus || S.petPause || S.ui.tab !== 'pet') return;
   if (document.querySelector('#mod .sheet') || Date.now() - _rndInput < 8000 || (typeof _pfx !== 'undefined' && _pfx)) return;
   if (typeof portalOn === 'function' && portalOn() && typeof walkStart === 'function') walkStart();

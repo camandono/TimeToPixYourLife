@@ -71,7 +71,10 @@ if (typeof document !== 'undefined') document.addEventListener('pointerdown', e 
 function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-q', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
   const card = own.startsWith('data-') && el.closest ? el.closest('[data-hid]') : null; if (card && card.dataset.hid) return `[data-hid="${CSS.escape(card.dataset.hid)}"]`;
   return `[${own}="${CSS.escape(g(own))}"]`; }
-function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; const sel = viewAnchorSel(T.el); if (!sel) return null;
+function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; /* v3.305 (Andi): Quests, Filter „ALLE“ – das Bild bleibt stabil, wo man gerade dran war. Die abgehakte Quest rutscht nach unten, die Ansicht folgt ihr NICHT;
+     verankert wird an der Filterleiste (ändert sich oben etwas, bleibt sie trotzdem an ihrer Stelle). */
+  if (S.ui.tab === 'quests' && S.ui.questCat === 'all' && T.el.closest('[data-hid], [data-q], [data-inc], [data-dec], [data-ck]')) { const fb = v.querySelector('.qfilter'); return fb ? { sel: '.qfilter', y: fb.getBoundingClientRect().top } : null; }
+  const sel = viewAnchorSel(T.el); if (!sel) return null;
   const host = v.querySelector(sel); if (!host) return null; return { sel, y: host.getBoundingClientRect().top }; } catch (e) { logErr('42:anchor', e); return null; } }
 function viewAnchorKeep(v, A) { if (!A) return; try { const el = v.querySelector(A.sel); if (!el) return; const dy = el.getBoundingClientRect().top - A.y; if (Math.abs(dy) > 1) window.scrollTo(0, window.scrollY + dy); } catch (e) { logErr('42:anchorkeep', e); } }
 function renderView() {

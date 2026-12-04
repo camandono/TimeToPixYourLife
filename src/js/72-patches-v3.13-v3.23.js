@@ -187,6 +187,7 @@ function pskyMoon(c, x, y) { c.fillStyle = '#fff3c4'; [[1, 0, 3], [0, 1, 5], [0,
 function pskySun(c, x, y, r, col, glow) { c.fillStyle = glow; for (let yy = -r - 2; yy <= r + 2; yy++) for (let xx = -r - 2; xx <= r + 2; xx++) if (xx * xx + yy * yy <= (r + 2) * (r + 2)) c.fillRect(x + xx, y + yy, 1, 1); c.fillStyle = col; for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r) c.fillRect(x + xx, y + yy, 1, 1); }
 function pskyCloud(c, x, y, s, col, sh) { const blobs = [[0, 2, 10, 3], [2, 0, 6, 3], [6, 1, 6, 3], [-2, 3, 14, 2]]; blobs.forEach(([dx, dy, ww, hh]) => { c.fillStyle = col; c.fillRect(Math.round(x + dx * s), Math.round(y + dy * s), Math.round(ww * s), Math.round(hh * s)); }); c.fillStyle = sh; c.fillRect(Math.round(x - 2 * s), Math.round(y + 4.5 * s), Math.round(14 * s), Math.max(1, Math.round(s))); }
 function pskyDraw() {
+  if ((typeof screenCovered === 'function' && screenCovered())) return;   // v3.305: Vollbild-Fenster offen → Seiten-Hintergrund steht still
   try { pskyPreview(); } catch (e) { logErr('72:163', e); }
   if (!pskyOn()) { if (PSKY.cv) PSKY.cv.style.display = 'none'; return; }
   pskyInit(); const cv = PSKY.cv; cv.style.display = 'block'; const c = cv.getContext('2d'), w = PSKY.w, h = PSKY.h, t = ++PSKY.t;

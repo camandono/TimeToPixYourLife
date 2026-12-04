@@ -4,6 +4,18 @@
 
 ---
 
+## v3.305 – Sammel-Korrekturen: Spielzeug, Start-Fenster, Doppeltipp, Quests, Retro-PC, Vollbild-Ruhe (04.12.2026)
+
+- **Spielzeug draußen wird nicht mehr abgeschnitten:** Die Leinwand je Spielzeug ist jetzt 96×96 statt 30×30 Pixel-Einheiten (`OT_SPAN`, `otDrawPixel`/`otPlace` in `65-welt-spielzeug.js`); `ttPx` kennt einen „freien Modus“ (`TT_FREE`, `79-toy-tap.js`) – Rakete, Frisbee, Herzen, Noten usw. laufen über den alten Rand hinaus. Im Zimmer unverändert.
+- **Start-Fenster „Quests auswählen“:** das Etikett „N GEWÄHLT“ ist immer vorhanden (bei 0 unsichtbar, feste Mindestbreite) → der Kategorie-Kopf wird beim ersten Haken nicht mehr höher, nichts springt (`starterQuests`, `.sqpill`).
+- **Doppeltipp-Hintergrund nur im Pixel-Reiter:** Erlaubnisliste statt Ausschlussliste (nur in `#view[data-tab=pet]`, nie bei Vollbild-Fenster, Polaroid, Kampf, Fenster).
+- **Quests, Filter „ALLE“:** Beim Abhaken folgt die Ansicht der Quest nicht mehr nach unten; verankert wird an der Filterleiste (`viewAnchorGet`, `42-render-shell.js`). Andere Filter unverändert.
+- **Retro-PC:** Titelleiste „VIRTUAL PIXEL MACHINE“; unten im grünen Bildschirm steht fest „PX-OS 1.0“ (`.rconver`).
+- **Vollbild-Ruhe (Retro-PC, Schoner, PXY, 3DPX):** Der zentrale Takt pausiert bei `screenCovered()` (`taktKick`); Zufalls-Ereignisse, Reiter-Animation, Spiel-Blase, Seiten-Hintergrund (`pskyDraw`), Polaroid und Töne von Ausflug/Spielzeug prüfen `screenCovered()`; schwebende Elemente (Blase, Spielzeug-Taste, Kampf-Pad, Stopp-Knopf, Leinwände) sind per CSS ausgeblendet (`69-retro-pc.css`).
+- Nicht geändert (Wunsch): Bedürfnis-Balken per Wisch.
+- Dateien: `src/js/01-runtime.js`, `02-takt.js`, `42-render-shell.js`, `44-view-quests.js`, `65-welt-ausflug.js`, `65-welt-extras.js`, `65-welt-spielzeug.js`, `67-reiter-anim.js`, `67-zufall-takt.js`, `69-retro-pc.js`, `72-patches-v3.13-v3.23.js`, `74-patches-v3.33-v3.50.js`, `79-toy-tap.js`, `99-polaroid.js`, `src/css/30-v2-components.css`, `src/css/69-retro-pc.css`, `package.json`.
+- Nicht getestet (Schnellmodus); nur Syntaxprüfung (`node --check`). Betroffene Tests: `toy-tap`, `items`, `walk`, `starterquests`, `popup-flow`, `retro-pc`, `takt-vorrang`, `vorrang`, `reiter-anim`, `seiten-hintergruende`, `habits`, `questfollow`.
+
 ## v3.304 – PXY-Vollbild: Analog-Stick bei Pixel Racing (04.12.2026)
 
 - Im Vollbild ersetzt bei Pixel Racing ein **Analog-Stick** das Steuerkreuz (`.pxyst`, `#pxy.stick`, Eintrag `stick: true` in `PXY_GAME_LIST`). Er lenkt stufenlos über `pxyAxis()`; nach unten drücken bremst, in den Menüs wirken die Richtungen wie Tastendrücke. Verschieb- und skalierbar im Bearbeiten-Modus (✥), Zurücksetzen mit ↺. Andere Spiele und die normale Konsole behalten das Steuerkreuz.

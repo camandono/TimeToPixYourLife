@@ -125,7 +125,7 @@ const RPC_HDR = {write: 'PX> SCHREIBEN', mon: 'PX> PIXELMONSTER TIPPT', klang: '
 const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS'};
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
-  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'PX-OS 1.0'; b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
+  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'VIRTUAL PIXEL MACHINE';   // v3.305: oben der Rechner, „PX-OS 1.0“ steht unten im grünen Bildschirm b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
   const off = document.getElementById('rpcoff'); if (off) off.textContent = _rpc.power ? 'AUS' : 'EIN';   // v3.297
 }
 function rpcKbdShow(on) { const k = document.getElementById('rpckbd'); if (k) k.style.display = on ? '' : 'none'; }
@@ -263,7 +263,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
   /* v3.297 (Andi): wie ein echter PC der 80er/90er – Fenster-Titelleiste mit X oben, beiger Röhrenmonitor (Knöpfe unten am Rahmen,
      dunkel mit heller Schrift, kein Weiß dahinter), darunter das Rechnergehäuse mit Laufwerk und rotem Netzschalter. Die alte Leiste hieß
      „.rbar“ und erbte von der gleichnamigen Fortschrittsbalken-Klasse (30-v2-components.css) einen weißen Hintergrund. */
-  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">PX-OS 1.0</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
+  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">VIRTUAL PIXEL MACHINE</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
     <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
       <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
     <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">PX 286</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
@@ -316,7 +316,7 @@ const RPC_CON_LINES = ['C:\\PX> SCAN PIXEL.SYS ... OK', 'LADE KEKSE.DLL ........
   'UPDATE VERFÜGBAR: Bald neue Programme (Baustelle)', 'TIPP: Grün oder Bernstein – oben umschalten', 'C:\\PX> DIR /W  ... 640 KB reichen für alle', '{name}.EXE läuft stabil', 'SPEICHER: 1 Pixelmonster, 0 Viren',
   'TIPP: „Monster tippt“ – {name} schreibt dir was', 'KAFFEE.SYS nicht gefunden – bitte nachfüllen', 'REM Gut gemacht heute!', 'NIBBLE 1010 0110 ... PIXEL OK', 'SUCHE EASTER-EGG ... noch nicht'];
 let _rpcCon = null;
-function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlog" id="rpcclog"></div><label class="rconin"><span>C:\\PX&gt;</span><input id="rpccin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" enterkeyhint="send" aria-label="Befehl eingeben"></label></div>`; }
+function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlog" id="rpcclog"></div><div class="rconver" aria-hidden="true">PX-OS 1.0</div><label class="rconin"><span>C:\\PX&gt;</span><input id="rpccin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" enterkeyhint="send" aria-label="Befehl eingeben"></label></div>`; }
 function rpcConPrint(t, cls) { const lg = document.getElementById('rpcclog'); if (!lg) return; const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; lg.appendChild(d); while (lg.children.length > 30) lg.firstChild.remove(); lg.scrollTop = lg.scrollHeight; }
 function rpcConStart(scr) {
   clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES).replace(/\{name\}/g, nm);

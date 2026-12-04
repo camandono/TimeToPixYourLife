@@ -14,7 +14,12 @@ const _takt = { subs: new Map(), raf: 0, n: 0, last: 0, ft: [], meter: null };
 function taktAdd(id, fn) { if (typeof fn !== 'function') return; _takt.subs.set(id, fn); taktKick(); }
 function taktDel(id) { _takt.subs.delete(id); }
 function taktHas(id) { return _takt.subs.has(id); }
-function taktKick() { if (_takt.raf || !_takt.subs.size || (typeof document !== 'undefined' && document.hidden)) return; _takt.raf = requestAnimationFrame(taktFrame); }
+function taktKick() {
+  if (_takt.raf || !_takt.subs.size || (typeof document !== 'undefined' && document.hidden)) return;
+  /* v3.305 (Andi): Vollbild (Retro-PC, Schoner, PXY, 3DPX) verdeckt die App → hinter dem Fenster läuft NICHTS: Ausflug-Figur, Spielzeug, Blase, Reiter-Animation pausieren (alle 300 ms nur ein Blick, ob das Fenster zu ist). */
+  if (typeof screenCovered === 'function' && screenCovered()) { _takt.last = 0; _takt.raf = setTimeout(() => { _takt.raf = 0; taktKick(); }, 300); return; }
+  _takt.raf = requestAnimationFrame(taktFrame);
+}
 function taktFrame(ts) {
   _takt.raf = 0; _takt.n++;
   if (_takt.last) { _takt.ft.push(ts - _takt.last); if (_takt.ft.length > 240) _takt.ft.shift(); } _takt.last = ts;

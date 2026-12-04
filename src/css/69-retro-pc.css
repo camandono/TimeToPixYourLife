@@ -175,3 +175,13 @@ body.playopen #nav,body.playopen #topbar{display:none!important}
 @media (max-width:440px){#rpc .rpcctl{gap:6px}#rpc .rpcknob+.rpcknob{display:none}}
 @media (max-width:360px){#rpc .rpcknob{display:none}#rpc .rpcbrand{font-size:6px}}
 @media (prefers-reduced-motion:reduce){#rpc .rpcctl button:active,#rpc #rpcpwr:active{transform:none}}
+
+/* v3.305: feste Zeile „PX-OS 1.0“ unten im grünen Bildschirm, direkt über der Eingabezeile */
+#rpc .rconver{flex:none;text-align:right;padding:0 6px 1px;font-size:14px;line-height:14px;letter-spacing:1px;opacity:.7}
+
+/* v3.305 (Andi): Vollbild-Fenster (Retro-PC, PXY, 3DPX, Schoner) dürfen nicht von Hintergrund-Animationen gestört werden –
+   alles, was sonst über ihnen schwebt (Spiel-Blase, Spielzeug-Taste, Kampf-Pad, Stopp-Knopf) und die Ausflug-/Spielzeug-Leinwände sind ausgeblendet. */
+body.rpcopen :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov),
+body.pxyopen :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov),
+body.dpxopen :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov),
+body.SS3dTextActive :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov){visibility:hidden!important;pointer-events:none!important}

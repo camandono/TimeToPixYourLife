@@ -202,7 +202,7 @@ function raEnd(why) {
 function raFrame(ts) {
   const st = _ra; if (!st) return taktDel('reiter');
   const t = (ts - st.t0) / 1000, def = st.def;
-  if (S.ui.tab !== def.tab || S.walk || document.hidden || document.querySelector('#mod .sheet') || (st.el && !st.el.isConnected)) return raEnd('abort');
+  if (S.ui.tab !== def.tab || S.walk || document.hidden || (typeof screenCovered === 'function' && screenCovered()) || document.querySelector('#mod .sheet') || (st.el && !st.el.isConnected)) return raEnd('abort');
   if (t > def.dur) return raEnd('done');
   const c = st.ctx; if (st.cv.width !== innerWidth || st.cv.height !== innerHeight) { st.cv.width = innerWidth; st.cv.height = innerHeight; } c.clearRect(0, 0, st.cv.width, st.cv.height); c.imageSmoothingEnabled = false;
   const dt = Math.min(.05, (ts - (st.last || ts)) / 1000); st.last = ts;
@@ -246,7 +246,7 @@ function raShine(sweep = true) {
 
 function raTick() {
   try {
-    if (!S || !S.ui) return; const tab = S.ui.tab; if (tab !== _raTab.tab) { _raTab = { tab, since: now() }; if (_ra && _ra.def.tab !== tab) raEnd('abort'); }
+    if (!S || !S.ui || (typeof screenCovered === 'function' && screenCovered())) return; const tab = S.ui.tab; if (tab !== _raTab.tab) { _raTab = { tab, since: now() }; if (_ra && _ra.def.tab !== tab) raEnd('abort'); }
     if (_ra || now() - _raTab.since < RA_CFG.minOnTab) return;   // v3.242: kein Dauer-Glanz mehr (flackerte), nur noch der einmalige Schimmer nach dem Putzen
     if (tab === 'pet') { if (S.ui.raClean !== dkey() && Math.random() < RA_CFG.cleanChance) raClean(false); return; }
     const ids = Object.keys(RA_DEFS).filter(id => RA_DEFS[id].tab === tab && id !== 'flag'); if (!ids.length) return;

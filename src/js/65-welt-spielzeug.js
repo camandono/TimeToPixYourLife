@@ -173,15 +173,16 @@ function otImpulse(x, y, r, power = 900) {
     q.vx += (dx / (d || 1)) * f; q.vy = Math.min(q.vy, -Math.abs(f) * .7 - 120); q.plat = null; q.sq = .4; });
 }
 function otRemember() { const L = outToys(); _ot.items.forEach(q => { const t = L.find(z => z.id === q.id); if (t) { t.fx = q.x / innerWidth; t.fy = clamp(q.y, 0, innerHeight) / innerHeight; } }); }
+const OT_SPAN = 96;   // v3.305: Kantenlänge der Spielzeug-Leinwand in Pixel-Einheiten (vorher 30 → Rakete/Frisbee wurden bei der Antipp-Animation abgeschnitten)
 function otDrawPixel(c, q, B) { // pixelige Fassung (wie im Zimmer) – mittig in die Leinwand
-  const it = ITEM[q.id]; if (!it) return; const k = otK(), tc = _ot.tc || (_ot.tc = Object.assign(document.createElement('canvas'), { width: W, height: H })), x2 = tc.getContext('2d');
-  x2.imageSmoothingEnabled = false; x2.clearRect(0, 0, W, H); const old = LCD_MODE; LCD_MODE = false;
+  const it = ITEM[q.id]; if (!it) return; const S2 = OT_SPAN, tc = _ot.tc || (_ot.tc = Object.assign(document.createElement('canvas'), { width: S2, height: S2 })), x2 = tc.getContext('2d');
+  x2.imageSmoothingEnabled = false; x2.clearRect(0, 0, S2, S2); const old = LCD_MODE; LCD_MODE = false;
   const tp = typeof toyTapPose === 'function' ? toyTapPose(q) : { dx: 0, dy: 0, flip: null }, cols = (S.tint && S.tint[q.id]) ? [S.tint[q.id], ...it.c.slice(1)] : it.c, f = FRAME;
-  const bx = 35 + (tp.dx || 0), by = 40 + (tp.dy || 0), flip = tp.flip != null ? tp.flip : q.id === 'kreisel' ? Math.floor(f / 3) % 2 === 1 : q.vx < 0;
+  const bx = S2 / 2 - 5 + (tp.dx || 0), by = S2 / 2 - 5 + (tp.dy || 0), flip = tp.flip != null ? tp.flip : q.id === 'kreisel' ? Math.floor(f / 3) % 2 === 1 : q.vx < 0;   // Bild (10×10) mittig
   drawSpr(x2, it.spr, bx, by, cols, 1, flip);
-  if (q.id === 'blasen') for (let j = 0; j < 4; j++) { const yy = 38 - ((f * .6 + j * 11 + q.ph * 9) % 28), xx = bx + 5 + Math.round(Math.sin(f / 9 + j) * 5); if (yy > 10) { P(x2, xx, yy, '#bff4ff'); P(x2, xx + 1, yy, '#bff4ff'); P(x2, xx, yy - 1, '#ffffff'); } }
-  if (typeof toyTapFx === 'function') toyTapFx(x2, tp, bx, by);
-  LCD_MODE = old; c.imageSmoothingEnabled = false; const s = B / (30 * k); c.drawImage(tc, 40 - 15, 45 - 15, 30, 30, -B / 2, -B / 2, 30 * k * s, 30 * k * s);
+  if (q.id === 'blasen') for (let j = 0; j < 4; j++) { const yy = S2 / 2 - 7 - ((f * .6 + j * 11 + q.ph * 9) % 28), xx = bx + 5 + Math.round(Math.sin(f / 9 + j) * 5); if (yy > 13) { P(x2, xx, yy, '#bff4ff'); P(x2, xx + 1, yy, '#bff4ff'); P(x2, xx, yy - 1, '#ffffff'); } }
+  if (typeof toyTapFx === 'function') toyTapFx(x2, tp, bx, by, { w: S2, h: S2 });
+  LCD_MODE = old; c.imageSmoothingEnabled = false; c.drawImage(tc, 0, 0, S2, S2, -B / 2, -B / 2, B, B);
 }
 function otFrame(ts) {
   if (!_ot.cv) return taktDel('toys'); const cv = _ot.cv, c = cv.getContext('2d');
@@ -196,7 +197,7 @@ function otFrame(ts) {
 }
 /* Eigene Leinwand je Spielzeug zeichnen und hinstellen. Liegt es auf mitscrollendem Inhalt → im Dokument verankert (absolute). */
 function otPlace(q, ts, c) {
-  const k = otK(), B = Math.round(30 * k), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const k = otK(), B = Math.round(OT_SPAN * k), dpr = Math.min(2, window.devicePixelRatio || 1);
   if (!q.cv || !q.cv.isConnected) { const e = document.createElement('canvas'); e.className = 'otoy'; e.width = Math.round(B * dpr); e.height = Math.round(B * dpr); e.style.width = B + 'px'; e.style.height = B + 'px'; document.body.appendChild(e); q.cv = e; }
   const cv = q.cv, x = cv.getContext('2d'); if (cv.width !== Math.round(B * dpr)) { cv.width = cv.height = Math.round(B * dpr); cv.style.width = cv.style.height = B + 'px'; }
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(dpr, 0, 0, dpr, B / 2 * dpr, B / 2 * dpr);

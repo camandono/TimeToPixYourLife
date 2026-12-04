@@ -355,3 +355,6 @@ body.mopen{overflow:hidden;overscroll-behavior:none}.modal{overscroll-behavior:c
 .bgsep::before,.bgsep::after{content:'';flex:1;border-top:1px dashed currentColor;opacity:.5}
 .albit{position:relative}
 .hdtag{position:absolute;top:-6px;left:-6px;z-index:2;background:#1a1030;color:#ffe14f;font:700 9px/1 'Press Start 2P',monospace;padding:3px 3px 2px;border:2px solid #ffe14f;box-shadow:2px 2px 0 #000;pointer-events:none}
+
+/* v3.305: „N GEWÄHLT“ im Standard-Quest-Fenster reserviert seinen Platz (kein Springen beim ersten Haken) */
+.cathead .sqpill{flex:none;min-width:86px;text-align:center;white-space:nowrap;box-sizing:border-box}.cathead .sqpill.off{visibility:hidden}

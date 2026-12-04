@@ -30,7 +30,7 @@ function polFreeOutside() { // draußen: Figur steht ruhig auf einer breiten Fl�
 /* Automatik: jede Minute eine kleine Chance (nur im Pixel-Reiter, tagsüber, gute Laune, 1× pro Tag) → im Schnitt 2–3× pro Woche */
 function polTick() {
   try {
-    if (!S || !S.pet || !polOn() || !(S.walk ? polFreeOutside() : polFree())) return; S.pol = S.pol || {};
+    if (!S || !S.pet || !polOn() || (typeof screenCovered === 'function' && screenCovered()) || !(S.walk ? polFreeOutside() : polFree())) return; S.pol = S.pol || {};
     if (typeof vrMay === 'function' && !vrMay('polaroid')) return; // v3.189 Vorrang-Regel: nicht in Einführung, wartende Fenster, Morgenruhe, direkt nach Berührung
     const h = new Date().getHours(); if (S.pol.day === dkey() || h < POL_CFG.hours[0] || h >= POL_CFG.hours[1]) return;
     if ((S.pet.st.fun || 0) < POL_CFG.minFun || Math.random() > POL_CFG.chance) return;

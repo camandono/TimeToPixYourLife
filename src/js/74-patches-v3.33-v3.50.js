@@ -283,7 +283,10 @@ function pskyCycle() { const i = PSKY_LIST.findIndex(x => x[0] === (S.settings.p
   toast(`Seiten-Hintergrund: <b>${n[1]}</b> (${(i + 1) % PSKY_LIST.length + 1}/${PSKY_LIST.length}) · Doppeltipp neben das Gerät für den nächsten`, 2200); }
 { let _pt = {t: 0, x: 0, y: 0};
   document.addEventListener('pointerdown', e => { if (!S || S.ui.tab !== 'pet' || $('#mod') || document.body.classList.contains('stkedit')) return;
-    const t = e.target; if (!t.closest || !t.closest('#view, main, body') || t.closest('.device, button, a, input, textarea, select, label, .panel, .banner, .card, .needs, .catsec, .charpanel, .erlpanel, .devtop, #nav, #top, header, .toast')) { _pt.t = 0; return; }
+    // v3.305: NUR im Pixel-Reiter – Vollbild-Fenster (Retro-PC, PXY, 3DPX, Schoner), Polaroid, Kampf u. Ä. zählen nie
+    if ((typeof screenCovered === 'function' && screenCovered()) || document.getElementById('polov') || document.querySelector('#rpc, #pxy, #dpx, #czblock, .playv')) { _pt.t = 0; return; }
+    const vw = document.getElementById('view'); if (!vw || vw.dataset.tab !== 'pet') { _pt.t = 0; return; }
+    const t = e.target; if (!t.closest || !(t === vw || t.closest('#view') || t === document.body || t === document.documentElement || t.id === 'app' || t.closest('#app')) || t.closest('.device, button, a, input, textarea, select, label, .panel, .banner, .card, .needs, .catsec, .charpanel, .erlpanel, .devtop, #nav, #top, header, .toast')) { _pt.t = 0; return; }
     const n = now(); if (n - _pt.t < 380 && Math.hypot(e.clientX - _pt.x, e.clientY - _pt.y) < 30) { _pt.t = 0; pskyCycle(); return; } _pt = {t: n, x: e.clientX, y: e.clientY}; }); }
 FAQ.push(['Wie wechsle ich schnell den Seiten-Hintergrund?', 'Tippe im Pixel-Reiter zweimal schnell neben das Ei bzw. die Konsole. Jeder Doppeltipp zeigt den nächsten Seiten-Hintergrund: Standard, Sterne, Wetter, Synthwave, Ozean, Pixelwald, Retro-Stadt, Kirschblüten. Fest einstellen geht unter Einstellungen → Gerät & Display.']);
 

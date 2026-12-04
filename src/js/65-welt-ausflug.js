@@ -287,7 +287,7 @@ function walkDoorScreen() {
 // Ruhezone (Konzept B): Quest-Reiter oder Fenster mit Eingabefeld → draußen keine Geräusche.
 function walkQuiet() { return typeof soundQuiet === 'function' ? soundQuiet() : !!(S.ui && S.ui.tab === 'quests'); } // v3.180: zentrale Ruhe-Regel (31-audio.js)
 function walkSnd(n, force) {
-  const o = _wk && _wk.o, ts = performance.now(); if (walkQuiet()) return;
+  const o = _wk && _wk.o, ts = performance.now(); if (walkQuiet() || (typeof screenCovered === 'function' && screenCovered())) return;
   if (!force && o && ts - (o.snd || 0) < WALK_CFG.sndMs) return; if (o) o.snd = ts;
   if (typeof lifeSnd === 'function') lifeSnd(n); else sfx(n);
 }

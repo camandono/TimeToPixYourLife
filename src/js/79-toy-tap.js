@@ -6,7 +6,8 @@
    Der Zustand liegt nur flüchtig in q.tap (q = _toyP[id]) – nichts im Spielstand.
    Neues Spielzeug im Shop = neuer Eintrag hier (tests/toy-tap.test.js prüft, dass jedes Spielzeug eine Animation hat). */
 const TT_COL = {r: '#ff3d3d', y: '#ffe14f', b: '#3fa9ff', g: '#3fbf55', p: '#ff5ca8', w: '#ffffff', c: '#7ad3ff', l: '#c8ff3f', s: '#c9c9d9', o: '#ff9a3c', n: '#8a5a2a', u: '#9b6cff', G: '#9bbc0f', P: '#ffb3d9'};
-const ttPx = (c, x, y, col) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < W && y >= 9 && y < H) P(c, x, y, TT_COL[col] || col); };
+let TT_FREE = null; // v3.305: draußen (große Leinwand je Spielzeug) gilt ihr Rand statt des Zimmer-Displays – nichts wird mehr abgeschnitten
+const ttPx = (c, x, y, col) => { x = Math.round(x); y = Math.round(y); const mw = TT_FREE ? TT_FREE.w : W, mh = TT_FREE ? TT_FREE.h : H, y0 = TT_FREE ? 0 : 9; if (x >= 0 && x < mw && y >= y0 && y < mh) P(c, x, y, TT_COL[col] || col); };
 const ttRect = (c, x, y, w, h, col) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) ttPx(c, x + i, y + j, col); };
 const ttSpr = (c, rows, x, y, col) => { rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === '#') ttPx(c, x + i, y + j, col); }); };
 const ttArc = (k, a, b, h) => { const u = (k - a) / (b - a); return u <= 0 || u >= 1 ? 0 : 4 * h * u * (1 - u); }; // Sprungbogen 0…h, nur zwischen a und b
@@ -78,6 +79,7 @@ const TOYTAP = {
 
 function ttSound(n) {
   try {
+    if (typeof screenCovered === 'function' && screenCovered()) return;   // v3.305: hinter Vollbild-Fenstern bleibt es still
     if (typeof n === 'number') { if (!S.settings.sound || S.settings.mute || document.hidden || !audio()) return; tone(n, 0.14, 'triangle', 0, sfxGain, 0.22); return; }
     lifeSnd(n);
   } catch (e) { logErr('toytap:snd', e); }
@@ -97,6 +99,6 @@ function toyTapPose(q) {
   const k = ms / st.dur, o = st.d.pose ? st.d.pose(k, ms, q) : {}, red = typeof pfxReduced === 'function' && pfxReduced();
   return {dx: red ? 0 : (o.dx || 0), dy: red ? 0 : (o.dy || 0), flip: red ? null : (o.flip == null ? null : o.flip), st, k, ms};
 }
-function toyTapFx(c, tp, x, y) { if (tp.st && tp.st.d.fx) { try { tp.st.d.fx(c, tp.k, tp.ms, x, y); } catch (e) { logErr('toytap:fx', e); tp.st.dur = 0; } } }
+function toyTapFx(c, tp, x, y, free) { if (tp.st && tp.st.d.fx) { try { TT_FREE = free || null; tp.st.d.fx(c, tp.k, tp.ms, x, y); } catch (e) { logErr('toytap:fx', e); tp.st.dur = 0; } finally { TT_FREE = null; } } }
 
 FAQ.push(['Was passiert, wenn ich ein Spielzeug im Zimmer antippe?', 'Jedes Spielzeug reagiert auf seine Art – der Ball hüpft, die Ente quietscht, das Keyboard spielt Töne, die Rakete startet … Das dauert nur einen Moment. Ein Ton kommt nur, wenn er passt: Kreisel, Malkasten oder Schneekugel bleiben leise. Spielzeug liegt im Zimmer, nachdem du damit gespielt hast.']);
