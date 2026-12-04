@@ -153,7 +153,7 @@ function rkTick(A, ts) {
 function rkWin(A, ts) {
   const B = A.btl, f = A.foe; B.ph = 'over'; B.endAt = ts + 1900; A.over = {t0: ts, win: 'pet'}; sfx('fanfare');
   let txt = `${rkPN()} gewinnt!`;
-  if (f.rkWinDay !== dkey()) { const c = 8 + (f.lvl || 1) * 4 + (B.boss ? 6 : 0); f.rkWinDay = dkey(); try { addCoins(c, 'arena-kampf'); save(); } catch (e) { logErr('45:rk-win', e); } txt += ` +${c} Münzen`; }
+  if (!f.rnd && f.rkWinDay !== dkey()) { const c = 8 + (f.lvl || 1) * 4 + (B.boss ? 6 : 0); f.rkWinDay = dkey(); try { addCoins(c, 'arena-kampf'); save(); } catch (e) { logErr('45:rk-win', e); } txt += ` +${c} Münzen`; }
   track('rk_win', {foe: f.name}); rkSay(A, txt); rkRender(A);
 }
 function rkAdvance(A, ts) {

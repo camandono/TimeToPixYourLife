@@ -19,6 +19,11 @@ const AK_CFG = {
 };
 const AK_KINDS = Object.keys(AK_CFG);
 const akFoes = () => S.foes.filter(f => !f.addict && !f.defeated);
+/* Kein eigener Boss im Ring? Dann drei zufällige Gegner aus dem Gegner-Katalog (nur für diesen Kampf, nicht im Spielstand). */
+function akRandomFoes(n = 3) {
+  const pool = FOES.filter(x => x.look).slice().sort(() => Math.random() - .5).slice(0, n);
+  return pool.map(x => ({id: 'rnd_' + x.id, name: x.name, look: x.look, cat: x.cat || '', hp: x.hp || 200, maxHp: x.hp || 200, lvl: 1, tier: 0, rnd: true}));
+}
 const akCl = x => Math.max(0, Math.min(1, x));
 
 /* ---------- Arena-Bild im Reiter als Zerstörungs-Ziel registrieren ---------- */
@@ -51,11 +56,11 @@ document.addEventListener('click', e => {
 });
 
 function akOpen() {
-  const p = S.pet, L = akFoes();
-  if (!L.length) { toast('Noch kein Boss im Ring – lege unten einen Gewohnheits-Boss an.'); return; }
+  const p = S.pet; let L = akFoes();
+  if (!L.length) L = akRandomFoes(3);
   if (S.trip || !p || p.stage < 1 || p.dead) { toast('Dein Pixelmonster ist gerade nicht kampfbereit.'); return; }
   const ov = document.createElement('div'); ov.id = 'akov'; document.body.appendChild(ov);
-  _ak = {ov, sel: L[0].id, raf: 0, mode: 'pick'}; akPick();
+  _ak = {ov, sel: L[0].id, raf: 0, mode: 'pick', list: L}; akPick();
 }
 function akClose() {
   const A = _ak; if (!A) return; cancelAnimationFrame(A.raf);
@@ -65,7 +70,7 @@ function akClose() {
 
 /* ---- Schritt 1: Auswahl – klassisches „Pixelmon vs. Boss“-Bild ---- */
 function akPick() {
-  const A = _ak, L = akFoes(); if (!L.length) { akClose(); return; }
+  const A = _ak, L = A.list || akFoes(); if (!L.length) { akClose(); return; }
   const f = L.find(x => x.id === A.sel) || L[0]; A.sel = f.id; A.mode = 'pick'; cancelAnimationFrame(A.raf);
   A.ov.className = 'akov akpick';
   A.ov.innerHTML = `<button class="akx" id="akx" aria-label="Zurück"></button><b class="px aktit">WÄHLE DEINEN GEGNER</b><canvas id="akpv" width="320" height="256"></canvas>`
@@ -98,6 +103,7 @@ function akSize() {
   const IW = 320, IH = 256;
   A.IW = IW; A.IH = IH;
   A.off.width = IW; A.off.height = IH;
+  A.cv.width = IW; A.cv.height = IH;   // Bildschirm-Canvas = logische Auflösung (sonst nur Standard 300x150 sichtbar)
   // Calculate CSS scale to fit 320×256 into screen (preserve aspect ratio, letterbox)
   const scaleX = w / IW;
   const scaleY = h / IH;
@@ -118,7 +124,7 @@ function akSize() {
   A.crowd = null;
 }
 function akReset(ts) { const A = _ak; A.hp = {pet: 100, boss: 100}; A.turn = null; A.over = null; A.hurt = null; A.shake = 0; A.fx = []; A.who = 'pet'; A.next = ts + 900; A.last = ''; }
-const akPos = (A, who) => ({x: (who === 'pet' ? A.px : A.bx) * A.s, y: (A.floorY - 16) * A.s});
+const akPos = (A, who) => ({x: who === 'pet' ? A.px : A.bx, y: A.floorY - 16});
 
 function akFrame(ts) {
   const A = _ak; if (!A || A.mode !== 'fight') return;
@@ -234,11 +240,11 @@ function akText(A, g, ts, over) {
   g.fillStyle = '#000'; g.fillText(String(p.name || 'PIXELMON').toUpperCase().slice(0, 10), 4 + 2, y + 2); g.fillText(String(f.name).toUpperCase().slice(0, 10), IW - 4 - bw + 2, y + 2);
   g.fillStyle = '#fff'; g.fillText(String(p.name || 'PIXELMON').toUpperCase().slice(0, 10), 4, y); g.fillText(String(f.name).toUpperCase().slice(0, 10), IW - 4 - bw, y);
   // schwach sichtbarer Hinweis auf die unsichtbare Verlassen-Fläche (top-left in logical coords)
-  g.globalAlpha = .22; g.fillStyle = '#fff'; g.font = `24px 'Press Start 2P', monospace`; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('✕', 32, 32); g.globalAlpha = 1;
+  
   // Schadenszahlen (in logical coords)
   g.textAlign = 'center'; g.textBaseline = 'middle'; A.fx = A.fx.filter(q => ts - q.t0 < 900);
-  A.fx.forEach(q => { const k = (ts - q.t0) / 900; g.globalAlpha = 1 - k * k; g.font = `32px 'Press Start 2P', monospace`; g.fillStyle = '#000'; g.fillText(q.txt, q.x + 3, q.y - k * 14 + 3); g.fillStyle = q.col; g.fillText(q.txt, q.x, q.y - k * 14); }); g.globalAlpha = 1;
-  if (over) { const k = akCl((ts - over.t0) / 300), win = over.win === 'pet'; g.font = `${Math.round(56 * (.6 + .4 * k))}px 'Press Start 2P', monospace`; g.fillStyle = '#000'; g.fillText(win ? 'SIEG!' : 'K.O.', IW / 2 + 4, IH * .3 + 4); g.fillStyle = win ? '#ffd23f' : '#ff3d3d'; g.fillText(win ? 'SIEG!' : 'K.O.', IW / 2, IH * .3); }
+  A.fx.forEach(q => { const k = (ts - q.t0) / 900; g.globalAlpha = 1 - k * k; g.font = `12px 'Press Start 2P', monospace`; g.fillStyle = '#000'; g.fillText(q.txt, q.x + 1, q.y - k * 14 + 1); g.fillStyle = q.col; g.fillText(q.txt, q.x, q.y - k * 14); }); g.globalAlpha = 1;
+  if (over) { const k = akCl((ts - over.t0) / 300), win = over.win === 'pet'; g.font = `${Math.round(22 * (.6 + .4 * k))}px 'Press Start 2P', monospace`; g.fillStyle = '#000'; g.fillText(win ? 'SIEG!' : 'K.O.', IW / 2 + 1, IH * .3 + 1); g.fillStyle = win ? '#ffd23f' : '#ff3d3d'; g.fillText(win ? 'SIEG!' : 'K.O.', IW / 2, IH * .3); }
   g.restore();
 }
 

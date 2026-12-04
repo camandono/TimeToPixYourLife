@@ -15,7 +15,7 @@
 .aktile small{font-size:10px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .akgo{min-width:200px;font-size:14px}
 .akx,.akexit{position:absolute;left:0;top:env(safe-area-inset-top,0px);width:64px;height:64px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
-.akpick .akx:before{content:"✕";display:block;color:#fff;opacity:.55;font:16px/64px 'Press Start 2P',monospace;text-align:center}
+.akfight .akexit:before,.akpick .akx:before{content:"✕";display:block;color:#fff;opacity:.55;font:16px/64px 'Press Start 2P',monospace;text-align:center}
 .akfight{touch-action:none}
 /* #akcv styling is handled by JS (akSize) for fixed 320×256 internal resolution with CSS scale */
 #akcv{display:block;image-rendering:pixelated;touch-action:none}

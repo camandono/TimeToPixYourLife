@@ -42,8 +42,17 @@ test('Arena-Bild antippen öffnet die Boss-Auswahl, Kampf startet, unsichtbare F
   assert.equal(a.ev('_ak'), null);
 });
 
-test('ohne Boss im Ring: nur Hinweis, keine Auswahl', async () => {
+test('ohne Boss im Ring: drei zufällige Gegner zur Auswahl, Kampf läuft ohne Fehler, kein Spielstand-Eintrag', async () => {
   const a = await app(false);
   click(a, '.ringwrap');
-  assert.equal(a.w.document.getElementById('akov'), null);
+  assert.ok(a.w.document.querySelector('#akov.akpick'), 'Auswahl offen');
+  assert.equal(a.w.document.querySelectorAll('.aktile').length, 3);
+  click(a, '#akgo');
+  assert.ok(a.w.document.querySelector('#akov.akfight #akcv'), 'Kampfbild offen');
+  assert.equal(a.ev('_ak.cv.width'), 320, 'Canvas hat die volle Kampfauflösung');
+  a.ev(`(() => { const A = _ak; let ts = 1000; for (let i = 0; i < 200; i++, ts += 16) { akStep(A, ts); akDraw(A, ts); } })()`);
+  assert.deepEqual(a.jsErrors, []);
+  assert.equal(a.ev('S.foes.length'), 0, 'Zufallsgegner landen nicht im Spielstand');
+  click(a, '#akexit');
+  assert.equal(a.ev('_ak'), null);
 });
