@@ -54,3 +54,13 @@ test('Entwicklung ersetzt kein offenes Fenster', () => {
   assert.equal(title(a), 'Offen'); assert.equal(J(a, 'evoQueue.length'), 1);
   a.ev(`evoQueue.length = 0; null`);
 });
+
+test('Kein automatisches Fenster über einem Vollbild (PXY, 3DPX, PX-OS) – danach geht es normal weiter', () => {
+  const a = app();
+  for (const cls of ['pxyopen', 'dpxopen', 'rpcopen']) {
+    a.ev(`_popQ.length = 0; window.__o = []; _modClosedAt = 0; document.body.classList.add('${cls}'); popupLater('x', () => __o.push('x'), 3); popupTick(); null`);
+    assert.deepEqual(J(a, '__o'), [], cls + ': Fenster wartet');
+    a.ev(`document.body.classList.remove('${cls}'); popupTick(); null`);
+    assert.deepEqual(J(a, '__o'), ['x'], cls + ': nach dem Schließen kommt es');
+  }
+});

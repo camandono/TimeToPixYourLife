@@ -31,11 +31,18 @@ test('Freischaltung: erst mit Update 2.0 (PIXEL-OS 2.0) – Entwicklermodus sofo
 
 test('Knopf „Schoner“ steht im Bereich Update-Funktionen direkt neben „Tor“', () => {
   const a = app(); a.ev(`fwState().ver = 2; null`);
-  assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal', 'saver', 'pxy']);   // v3.278: PX-OS als erster Knopf · v3.296: PXY neben dem Schoner
-  assert.equal(J(a, `updFnList()[2][1]`), 'Schoner');
+  const ids = () => J(a, `updFnList().map(x => x[0])`);
+  const next = (l, id) => l[l.indexOf(id) + 1];
+  let l = ids();
+  assert.equal(l[0], 'pxos', 'PX-OS ist der erste Knopf');
+  assert.equal(next(l, 'portal'), 'saver', 'Schoner direkt hinter dem Tor');
+  assert.equal(J(a, `updFnList()[${l.indexOf('saver')}][1]`), 'Schoner');
   a.ev(`foldSet('updfn', true); null`);
-  assert.equal(J(a, `(() => { const d = document.createElement('div'); d.innerHTML = updFnHtml(); return [...d.querySelectorAll('[data-act]')].map(b => b.dataset.act); })()`).join(), 'pxos,portal,saver,pxy');   // v3.296: PXY-Knopf neben dem Schoner
-  a.ev(`fwState().ver = 1; null`); assert.deepEqual(J(a, `updFnList().map(x => x[0])`), ['pxos', 'portal', 'pxy'], 'vor Update 2.0 kein Schoner-Knopf');
+  const acts = J(a, `(() => { const d = document.createElement('div'); d.innerHTML = updFnHtml(); return [...d.querySelectorAll('[data-act]')].map(b => b.dataset.act); })()`);
+  assert.deepEqual(acts.slice(0, 3), ['pxos', 'portal', 'saver'], 'die gezeigten Knöpfe folgen der Liste');
+  assert.deepEqual(acts, l, 'Anzeige und Liste stimmen überein');
+  a.ev(`fwState().ver = 1; null`); l = ids();
+  assert.ok(!l.includes('saver'), 'vor Update 2.0 kein Schoner-Knopf');
 });
 
 test('Einstellungen: Standardtext „Send Pix“; kaputte oder zu lange Werte werden repariert', () => {

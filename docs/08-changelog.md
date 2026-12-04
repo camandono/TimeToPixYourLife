@@ -4,6 +4,16 @@
 
 ---
 
+## v3.304 – PXY-Vollbild: Analog-Stick bei Pixel Racing (04.12.2026)
+
+- Im Vollbild ersetzt bei Pixel Racing ein **Analog-Stick** das Steuerkreuz (`.pxyst`, `#pxy.stick`, Eintrag `stick: true` in `PXY_GAME_LIST`). Er lenkt stufenlos über `pxyAxis()`; nach unten drücken bremst, in den Menüs wirken die Richtungen wie Tastendrücke. Verschieb- und skalierbar im Bearbeiten-Modus (✥), Zurücksetzen mit ↺. Andere Spiele und die normale Konsole behalten das Steuerkreuz.
+- Dateien: `src/js/67-pxy-konsole.js`, `src/js/67-pxy-spiele.js`, `src/css/67-pxy-konsole.css`, `docs/21-pxy-konsole.md`.
+- Nicht getestet (Schnellmodus); nur Syntaxprüfung und die PXY-Tests.
+
+`APP_VERSION` auf **3.304**, `package.json` auf **3.304**.
+
+---
+
 ## v3.303 – Pixel Racing: Pixelmon als Fahrer, keine Bosse mehr (04.12.2026)
 
 - **PXY · Pixel Racing:** Die Fahrer sind jetzt die 3D-Pixelmon (gleiche Figuren wie in 3DPX) statt Tierkostüm mit Gesicht. Du fährst mit der Linie deines Pixelmonsters, die Gegner sind die übrigen Linien der Reihe nach (bei Platz-Anzahl über 11 wiederholen sie sich). **Bosse und Kronen sind entfernt**, es gibt keine größeren Boss-Karts mehr; die Gegner aus der App (`api.rivals`) werden im Rennen nicht mehr benutzt.

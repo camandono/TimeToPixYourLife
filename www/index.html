@@ -2446,6 +2446,12 @@ body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Kons
 #pxy .pxyob{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:50%;width:34px;height:34px;font-size:13px;color:rgba(255,255,255,.8);background:rgba(18,20,26,.34);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34);text-shadow:0 1px 2px rgba(0,0,0,.7)}
 #pxy .pxyob.dn{background:rgba(255,255,255,.34);color:#fff}
 #pxy .pxyob.up{left:40px;bottom:78px}#pxy .pxyob.left{left:6px;bottom:42px}#pxy .pxyob.right{left:74px;bottom:42px}#pxy .pxyob.down{left:40px;bottom:6px}
+/* v3.304: Analog-Stick statt Steuerkreuz (nur Vollbild bei Spielen mit stick: true, z. B. Pixel Racing) */
+#pxy .pxyob.pxyst{display:none;left:8px;bottom:8px;width:100px;height:100px;touch-action:none;background:radial-gradient(circle,rgba(18,20,26,.22) 0 58%,rgba(18,20,26,.42) 60% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+#pxy.stick .pxyob.pxyst{display:block}
+#pxy.stick .pxyob.up,#pxy.stick .pxyob.left,#pxy.stick .pxyob.right,#pxy.stick .pxyob.down{display:none}
+#pxy .pxystk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 8px rgba(0,0,0,.45);pointer-events:none}
+#pxy .pxyob.pxyst.dn{background:radial-gradient(circle,rgba(255,255,255,.12) 0 58%,rgba(255,255,255,.3) 60% 100%)}
 #pxy .pxyob.cross{right:8px;bottom:14px;width:56px;height:56px;font-size:20px}
 #pxy .pxyob.square{right:72px;bottom:8px;width:42px;height:42px;font-size:16px}
 #pxy .pxyob.triangle{right:20px;bottom:80px;width:30px;height:30px;font-size:11px}
@@ -6445,7 +6451,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.303';
+const APP_VERSION = '3.304';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -23562,12 +23568,14 @@ function pxyLoop(t) {
 function pxyRun(id) {
   const G = PXY_GAMES[id]; if (!G || !pxyActive()) return false; pxyStopGame();
   _pxy.game = G; _pxy.gameId = id; _pxy.last = 0;
+  { const e = document.getElementById('pxy'), m = typeof PXY_GAME_LIST !== 'undefined' && PXY_GAME_LIST.find(g => g.id === id); if (e) e.classList.toggle('stick', !!(m && m.stick)); }   // v3.304: Vollbild-Analogstick statt Steuerkreuz (Spiel-Eintrag stick: true)
   try { if (G.start) G.start(pxyApi()); } catch (e) { logErr('pxy:start', e); _pxy.game = null; return false; }
   _pxy.loop = requestAnimationFrame(pxyLoop); return true;
 }
 function pxyStopGame() {
   if (_pxy.loop) cancelAnimationFrame(_pxy.loop); _pxy.loop = 0;
   const G = _pxy.game; _pxy.game = null; _pxy.gameId = '';
+  { const e = document.getElementById('pxy'); if (e && e.classList.contains('stick')) { e.classList.remove('stick'); ['up', 'down', 'left', 'right'].forEach(k => pxyKey(k, false)); _pxy.ax = _pxy.ay = 0; e.querySelectorAll('.pxystk').forEach(n => { n.style.transform = ''; }); } }
   if (G && G.stop) { try { G.stop(pxyApi()); } catch (e) { logErr('pxy:stop', e); } }
   if (typeof pxyUnmountAll === 'function') pxyUnmountAll(); _pxy.api = null;
   if (pxyActive()) pxyIdle();
@@ -23640,7 +23648,7 @@ function pxyHtml() {
       </div>
     </div>
     ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
-    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}</div>
+    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}<div class="pxyob pxyst" data-k="stick" role="group" aria-label="Analog-Stick"><i class="pxystk"></i></div></div>
   </div>
   <button type="button" class="pxyfs" data-fs="1" aria-label="Vollbild" aria-pressed="false" title="Vollbild"><svg class="fsin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg><svg class="fsout" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg></button><button type="button" class="pxyfs mv" data-mv="1" aria-label="Tasten verschieben" aria-pressed="false" title="Tasten verschieben"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M10 2.5 7.5 5M10 2.5 12.5 5M10 17.5 7.5 15M10 17.5 12.5 15M2.5 10 5 7.5M2.5 10 5 12.5M17.5 10 15 7.5M17.5 10 15 12.5"/></svg></button><button type="button" class="pxyfs rs" data-rs="1" aria-label="Tasten zurücksetzen" title="Tasten zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3"/></svg></button>
   <div class="pxyedp" role="group" aria-label="Tasten anpassen"><span class="pxyedt" data-edt>ALLE</span><label>Größe<input type="range" min="60" max="180" step="5" value="100" data-sz aria-label="Größe der Taste"></label><label>Sichtbar<input type="range" min="30" max="100" step="5" value="100" data-op aria-label="Sichtbarkeit der Tasten"></label><button type="button" class="pxyedall" data-all="1">ALLE</button></div>`;
@@ -23673,7 +23681,7 @@ function pxyPadReset(el) {
 function pxyPadSel(el, k) {
   el._pxySel = k || ''; el.querySelectorAll('.pxyob').forEach(b => b.classList.toggle('sel', !!k && b.dataset.k === k));
   const lab = el.querySelector('[data-edt]'), sz = el.querySelector('[data-sz]'), op = el.querySelector('[data-op]');
-  if (lab) lab.textContent = k ? PXY_KEYS[k][0] : 'ALLE';
+  if (lab) lab.textContent = k ? (PXY_KEYS[k] ? PXY_KEYS[k][0] : 'STICK') : 'ALLE';
   if (sz) sz.value = String(Math.round((k ? pxyPadScale(pxyPadGet(k).s) : pxyPadScale(pxyPadGet('cross').s)) * 100));
   if (op) op.value = String(Math.round(pxyPadOpacity(typeof S !== 'undefined' && S && S.pxy && S.pxy.padOp) * 100));
 }
@@ -23770,6 +23778,21 @@ function pxyBind(el) {
     if (_pxy.game || typeof pxyHomeTap !== 'function') return; const r = cv.getBoundingClientRect(), C = PXY_CFG, lh = C.lcdCss * C.lcdH / C.lcdW;
     const q = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); pxyHomeTap((q.x / C.lcdCss + .5) * C.lcdW, (q.y / lh + .5) * C.lcdH);
   });
+  // v3.304: Analog-Stick im Vollbild (nur Spiele mit stick: true): Achsen wie der Nub (pxyAxis), dazu ab halbem Ausschlag die Richtungstasten (Menüs, ▼ = Bremse)
+  const st = el.querySelector('.pxyst'), sk = st && st.querySelector('.pxystk');
+  if (st) {
+    let pid = null;
+    const dirs = L => ['up', 'down', 'left', 'right'].forEach(k => pxyKey(k, L.includes(k)));
+    const mv = e => {
+      const r = st.getBoundingClientRect(), c = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)), h = pxyLocal(r.width / 2, 0), rad = Math.hypot(h.x, h.y) * .85;
+      const a = pxyNubAxis(c.x, c.y, rad, .1); _pxy.ax = a.x; _pxy.ay = a.y; dirs(pxyDpadDir(c.x, c.y, rad * .5));
+      const t = st.offsetWidth * .3; sk.style.transform = a.x || a.y ? `translate(${(a.x * t).toFixed(1)}px,${(a.y * t).toFixed(1)}px)` : '';
+    };
+    st.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; try { st.setPointerCapture(pid); } catch (x) { logErr('pxy:scap', x); } st.classList.add('dn'); mv(e); });
+    st.addEventListener('pointermove', e => { if (e.pointerId === pid) mv(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => st.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; _pxy.ax = _pxy.ay = 0; dirs([]); sk.style.transform = ''; st.classList.remove('dn'); }));
+    st.addEventListener('contextmenu', e => e.preventDefault());
+  }
   // Analog-Nub
   const nb = el.querySelector('[data-nub]'), kn = nb && nb.querySelector('.pxynubk');
   if (nb) {
@@ -23830,7 +23853,7 @@ function pxyClose() {
    Spielstand: S.pxy = { games: { <id>: {...} } } – wird bei Bedarf angelegt (kein Schema-Sprung, wie fwState). */
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
-  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], col: ['#ff4fa3', '#24dbe5', '#ffd335'] }
+  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] }
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 

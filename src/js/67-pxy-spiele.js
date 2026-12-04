@@ -11,7 +11,7 @@
    Spielstand: S.pxy = { games: { <id>: {...} } } – wird bei Bedarf angelegt (kein Schema-Sprung, wie fwState). */
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
-  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], col: ['#ff4fa3', '#24dbe5', '#ffd335'] }
+  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] }
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 

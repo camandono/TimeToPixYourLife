@@ -102,7 +102,8 @@ test('Spiele: anmelden, starten, Tasten weiterreichen, stoppen', () => {
   assert.equal(a.pxyRegisterGame('x', {}), false, 'ohne frame kein Spiel');
   assert.equal(a.pxyRegisterGame('kart', { start: () => seen.push('start'), frame() {}, key: (k, d) => seen.push(k + d), stop: () => seen.push('stop') }), true);
   assert.equal(a.pxyRun('kart'), false, 'nur bei offener PXY');
-  c.document.getElementById = id => (id === 'pxy' ? {} : null);
+  const fakeEl = { classList: { contains: () => false, toggle() {}, remove() {}, add() {} }, querySelectorAll: () => [] };   // wie ein echtes Element, nur ohne DOM
+  c.document.getElementById = id => (id === 'pxy' ? fakeEl : null);
   assert.equal(a.pxyRun('kart'), true); a.pxyKey('cross', true); a.pxyStopGame();
   assert.deepEqual(seen, ['start', 'crosstrue', 'stop']);
 });
@@ -123,7 +124,6 @@ test('Verdrahtung: Knopf neben dem Schoner, Vollbild verdeckt, Zurück schließt
   assert.match(SRC, /window\.removeEventListener\('deviceorientation', pxyOnOrient\)/, 'Sensor wird wieder abgemeldet (Akku)');
   for (const f of ['js/42-render-shell.js', 'js/95-dev-pixel-menu.js', 'css/95-dev-pult.css']) assert.doesNotMatch(R(f), /psp-mode|applyPspMode|devPsp/, f);
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'src', 'css', '67-pxy-konsole.css')));
-  assert.match(R('js/40-ui-helpers.js'), /function popupTick\(\) \{[\s\S]{0,600}classList\.contains\('pxyopen'\) \|\| b\.classList\.contains\('rpcopen'\)\)\) return;/, 'keine automatischen Fenster über dem Vollbild');
 });
 
 test('v3.300 Vollbild: Knopf oben links, Display füllt den Bildschirm ganzzahlig', () => {

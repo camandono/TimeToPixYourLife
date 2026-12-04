@@ -94,6 +94,12 @@ body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Kons
 #pxy .pxyob{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:50%;width:34px;height:34px;font-size:13px;color:rgba(255,255,255,.8);background:rgba(18,20,26,.34);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34);text-shadow:0 1px 2px rgba(0,0,0,.7)}
 #pxy .pxyob.dn{background:rgba(255,255,255,.34);color:#fff}
 #pxy .pxyob.up{left:40px;bottom:78px}#pxy .pxyob.left{left:6px;bottom:42px}#pxy .pxyob.right{left:74px;bottom:42px}#pxy .pxyob.down{left:40px;bottom:6px}
+/* v3.304: Analog-Stick statt Steuerkreuz (nur Vollbild bei Spielen mit stick: true, z. B. Pixel Racing) */
+#pxy .pxyob.pxyst{display:none;left:8px;bottom:8px;width:100px;height:100px;touch-action:none;background:radial-gradient(circle,rgba(18,20,26,.22) 0 58%,rgba(18,20,26,.42) 60% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+#pxy.stick .pxyob.pxyst{display:block}
+#pxy.stick .pxyob.up,#pxy.stick .pxyob.left,#pxy.stick .pxyob.right,#pxy.stick .pxyob.down{display:none}
+#pxy .pxystk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 8px rgba(0,0,0,.45);pointer-events:none}
+#pxy .pxyob.pxyst.dn{background:radial-gradient(circle,rgba(255,255,255,.12) 0 58%,rgba(255,255,255,.3) 60% 100%)}
 #pxy .pxyob.cross{right:8px;bottom:14px;width:56px;height:56px;font-size:20px}
 #pxy .pxyob.square{right:72px;bottom:8px;width:42px;height:42px;font-size:16px}
 #pxy .pxyob.triangle{right:20px;bottom:80px;width:30px;height:30px;font-size:11px}
