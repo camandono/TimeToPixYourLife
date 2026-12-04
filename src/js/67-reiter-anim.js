@@ -202,7 +202,7 @@ function raEnd(why) {
 function raFrame(ts) {
   const st = _ra; if (!st) return taktDel('reiter');
   const t = (ts - st.t0) / 1000, def = st.def;
-  if (S.ui.tab !== def.tab || S.walk || document.hidden || (typeof screenCovered === 'function' && screenCovered()) || document.querySelector('#mod .sheet') || (st.el && !st.el.isConnected)) return raEnd('abort');
+  if (S.ui.tab !== def.tab || S.walk || document.hidden || document.querySelector('#mod .sheet') || (typeof screenCovered === 'function' && screenCovered()) || (st.el && !st.el.isConnected)) return raEnd('abort');
   if (t > def.dur) return raEnd('done');
   const c = st.ctx; if (st.cv.width !== innerWidth || st.cv.height !== innerHeight) { st.cv.width = innerWidth; st.cv.height = innerHeight; } c.clearRect(0, 0, st.cv.width, st.cv.height); c.imageSmoothingEnabled = false;
   const dt = Math.min(.05, (ts - (st.last || ts)) / 1000); st.last = ts;
