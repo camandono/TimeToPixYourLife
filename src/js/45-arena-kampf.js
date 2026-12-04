@@ -6,7 +6,8 @@
  * NEU: Wenn im Arena-Reiter eine Zerstörung läuft (Battle Controller / Chaos), erwachen die dargestellten Bosse
  * zum Leben und greifen an. Das Pixelmonster nimmt KEINEN Schaden, kontert, und der zuschauende Arena-Pixelmonster
  * wird lebendig, schaut erschrocken, fasst Mut und führt den finalen Schlag aus (3-6 Attacken).
- * Alle Pixelmonster in der Welt erleben alle Attacken – sie sind EINE Welt. */
+ * Alle Pixelmonster in der Welt erleben alle Attacken – sie sind EINE Welt.
+ * UPDATE 5: Der Vollbild-Kampf ist jetzt rundenbasiert (Menü ANGRIFF/FÄHIGKEIT/ITEM) – Logik in 45-arena-rundenkampf.js, Daten in 45-arena-moves.js. */
 let _ak = null;
 const AK_CFG = {
   messer: {dur: 1500, imp: .58, dmg: 1},
@@ -85,6 +86,7 @@ function akFight(f) {
   document.getElementById('akexit').onclick = akClose;
   A.cv = document.getElementById('akcv'); A.g = A.cv.getContext('2d'); A.off = document.createElement('canvas'); A.c = A.off.getContext('2d');
   A.rs = () => akSize(); window.addEventListener('resize', A.rs); akSize(); akReset(0);
+  rkStart(A);   // Update 5: rundenbasiertes Menü (45-arena-rundenkampf.js)
   playMusic('battle'); A.raf = requestAnimationFrame(akFrame);
 }
 function akSize() {
@@ -128,6 +130,7 @@ function akFrame(ts) {
 
 /* Kampflogik: abwechselnd angreifen, Treffer, K.O., danach Revanche in Dauerschleife */
 function akStep(A, ts) {
+  if (A.btl) return rkStep(A, ts);   // Update 5: Runden-Logik statt Zufalls-Schleife
   if (!A.t0) { A.t0 = ts; A.next = ts + 900; }
   if (A.over) { if (ts - A.over.t0 > 3300) akReset(ts); return; }
   if (!A.turn && ts >= A.next) {
@@ -199,6 +202,7 @@ function akDraw(A, ts) {
   g.drawImage(A.off, 0, 0, IW, IH, sx, sy, IW, IH);
   if (T) akAtk(A, g, T, ts);
   akText(A, g, ts, over);
+  if (A.btl) rkDraw(A, g, ts);   // Update 5: Status-Chips, HP-Zahlen, Finale
 }
 function akBg(A, c, ts) {
   const IW = A.IW, IH = A.IH, fl = A.floorY, f = Math.floor(ts / 140);
@@ -278,6 +282,7 @@ function akAtk(A, g, T, ts) {
       if (p > .35 && p < .88) { g.fillStyle = '#9fdcff'; for (let i = 0; i < 22; i++) { const ph = (ts / 520 + i * .137) % 1; g.fillRect(bx + Math.sin(i * 7) * s * 5 + s * 4, by + s * 4 + ph * (D.y - by + s * 14), 3, 7); } }
       if (p > .45 && p < .95) { g.fillStyle = 'rgba(90,184,255,.5)'; g.beginPath(); g.ellipse(D.x, D.y + s * 12, s * (4 + akCl((p - .45) / .3) * 9), s * 2, 0, 0, Math.PI * 2); g.fill(); }
       break; }
+    default: rkFx(A, g, T, ts);   // Update 5: neue Kampf-Effekte (schlag, heil, aura, gift, wirr, schwach)
   }
   g.restore();
 }

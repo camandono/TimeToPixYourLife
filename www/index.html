@@ -786,6 +786,9 @@ body.mopen{overflow:hidden;overscroll-behavior:none}.modal{overscroll-behavior:c
 .bgsep::before,.bgsep::after{content:'';flex:1;border-top:1px dashed currentColor;opacity:.5}
 .albit{position:relative}
 .hdtag{position:absolute;top:-6px;left:-6px;z-index:2;background:#1a1030;color:#ffe14f;font:700 9px/1 'Press Start 2P',monospace;padding:3px 3px 2px;border:2px solid #ffe14f;box-shadow:2px 2px 0 #000;pointer-events:none}
+
+/* v3.305: „N GEWÄHLT“ im Standard-Quest-Fenster reserviert seinen Platz (kein Springen beim ersten Haken) */
+.cathead .sqpill{flex:none;min-width:86px;text-align:center;white-space:nowrap;box-sizing:border-box}.cathead .sqpill.off{visibility:hidden}
 /* ===== SPIEL-WELT: ein Kachel-Typ, ruhige Überschriften, einheitliche Abzeichen ===== */
 .sechead small{font-size:13.5px;line-height:1.25;margin-top:4px}
 #view .panel>p,#view .panel>.hint{font-size:14px;line-height:1.35}
@@ -1859,6 +1862,20 @@ body.kb .sheet{padding-bottom:12px}
 .akfight{touch-action:none}
 /* #akcv styling is handled by JS (akSize) for fixed 320×256 internal resolution with CSS scale */
 #akcv{display:block;image-rendering:pixelated;touch-action:none}
+
+/* ===== Update 5: Rundenkampf-Menü ===== */
+.rkm{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:6px;padding:28px 8px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(12,6,24,0),rgba(12,6,24,.94) 34%);pointer-events:none}
+.rkm>*{pointer-events:auto}
+.rkmsg{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;color:#fff;text-shadow:1px 1px #000;white-space:pre-line;min-height:32px}
+.rkbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:34vh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.rkb{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:8px 10px;min-height:44px;border:2px solid #6a94f0;border-radius:6px;background:#1c1040;color:#fff;font-family:'Press Start 2P',monospace;font-size:10px;cursor:pointer}
+.rkb b{font-weight:400}.rkb b i{font-style:normal;color:#ffd23f;font-size:8px}
+.rkb small{font-family:'VT323',monospace;font-size:15px;line-height:1;color:#bfe8ff}
+.rkb:active{background:#3a2478}
+.rkb:disabled{opacity:.45;cursor:default}
+.rkb.rkback,.rkb.rkinfo{border-color:#8a7aa8;background:#120a24}
+.rkb.rklock{border-style:dashed}
+.akfight .rkm{touch-action:manipulation}
 /* ===== v3.90: Quest-Reiter aufgeräumt – HUD-Kopf, einheitliche Filterleiste, Fristen-Leiste ===== */
 /* Kopf: LCD-Zähler · Datum + Segmentbalken · zwei gleich große Knöpfe */
 .qhead.qhud{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:3px solid #1a1030;box-shadow:4px 4px 0 #1a1030}
@@ -2390,6 +2407,7 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 #pxy .pdc{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#2c2f36,#1b1d22);box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.06);pointer-events:none}
 #pxy .pd.dn{color:#c9d0dc;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.28),rgba(0,0,0,0) 75%)}
 #pxy .pxynub{position:absolute;left:50px;top:174px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#050506 0 60%,#1a1c21 64%,#0b0c0f 100%);box-shadow:inset 0 3px 6px rgba(0,0,0,.95)}
+#pxy .pxynub::before{content:'';position:absolute;inset:-20px;border-radius:50%;border:1px solid rgba(190,200,220,.09);background:radial-gradient(circle,rgba(255,255,255,.03) 0 66%,rgba(255,255,255,0) 68%);pointer-events:auto}
 #pxy .pxynubk{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8b919c 0%,#4a4f58 40%,#2a2d33 100%);box-shadow:inset 0 -3px 5px rgba(0,0,0,.55),inset 0 2px 2px rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.8);pointer-events:none;transition:transform .08s}
 #pxy .pxynub.dn .pxynubk{transition:none}
 
@@ -2408,12 +2426,13 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 #pxy.still .pxyglare{opacity:.07!important;transform:translate3d(-6%,-5%,0)!important}
 #pxy .pxyrow{display:flex;align-items:center;gap:14px}
 #pxy .pxysys{height:20px;padding:0 12px;border-radius:10px;background:linear-gradient(180deg,#2e323a,#17191e);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.8);color:#d5dae3;font-size:7px;letter-spacing:.5px;transition:transform .05s}
-#pxy .pxysys.home{color:#f1f3f7}
+#pxy .pxysys.home{width:28px;height:28px;padding:0;margin-right:6px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f1f3f7;background:radial-gradient(circle at 45% 30%,#5a606c 0%,#2a2d34 55%,#15171c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1.5px rgba(160,200,255,.35),0 2px 4px rgba(0,0,0,.85)}
+#pxy .pxysys.home svg{width:15px;height:15px;fill:none;stroke:#eaf2ff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #pxy .pxysys.dn{transform:translateY(1px);filter:brightness(.75)}
 #pxy .pxylogo{font-family:var(--pf);font-size:12px;letter-spacing:3px;color:#c7ccd6;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,255,255,.15)}
 
 /* Rechte Seite: Symboltasten (Raute) + Strom-LED */
-#pxy .pxyface{position:absolute;left:16px;top:38px;width:118px;height:118px}
+#pxy .pxyface{position:absolute;left:16px;top:62px;width:118px;height:118px}
 #pxy .pf{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 45% 35%,#3a3e47 0%,#191b20 60%,#0d0e11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;transition:transform .05s}
 #pxy .pf svg{width:20px;height:20px;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #pxy .pf.tri{left:40px;top:0}#pxy .pf.tri svg{stroke:#5fd6a8}
@@ -2421,7 +2440,7 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 #pxy .pf.crs{left:40px;bottom:0}#pxy .pf.crs svg{stroke:#86b0ff}
 #pxy .pf.sqr{left:0;top:40px}#pxy .pf.sqr svg{stroke:#f2a0d6}
 #pxy .pf.dn{transform:scale(.93);filter:brightness(.7);box-shadow:inset 0 2px 4px rgba(0,0,0,.9)}
-#pxy .pxyled{position:absolute;right:40px;top:186px;width:6px;height:6px;border-radius:50%;background:#59ff9a;box-shadow:0 0 6px #2fe07a,0 0 2px #fff}
+#pxy .pxyled{position:absolute;left:72px;right:auto;top:40px;width:6px;height:6px;border-radius:50%;background:#59ff9a;box-shadow:0 0 6px #2fe07a,0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){#pxy .pxysh,#pxy .pd,#pxy .pdw,#pxy .pf,#pxy .pxysys,#pxy .pxynubk{transition:none}}
 body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Konsole */
 
@@ -2447,14 +2466,16 @@ body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Kons
 #pxy .pxyob.dn{background:rgba(255,255,255,.34);color:#fff}
 #pxy .pxyob.up{left:40px;bottom:78px}#pxy .pxyob.left{left:6px;bottom:42px}#pxy .pxyob.right{left:74px;bottom:42px}#pxy .pxyob.down{left:40px;bottom:6px}
 /* v3.304: Analog-Stick statt Steuerkreuz (nur Vollbild bei Spielen mit stick: true, z. B. Pixel Racing) */
-#pxy .pxyob.pxyst{display:none;left:8px;bottom:8px;width:100px;height:100px;touch-action:none;background:radial-gradient(circle,rgba(18,20,26,.22) 0 58%,rgba(18,20,26,.42) 60% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+#pxy .pxyob.pxyst{display:none;left:0;bottom:0;width:150px;height:150px;touch-action:none;background:radial-gradient(circle,rgba(255,255,255,.04) 0 66%,rgba(255,255,255,0) 68%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+#pxy .pxyob.pxyst::before{content:'';position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:radial-gradient(circle,rgba(18,20,26,.22) 0 58%,rgba(18,20,26,.42) 60% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);pointer-events:none}
 #pxy.stick .pxyob.pxyst{display:block}
 #pxy.stick .pxyob.up,#pxy.stick .pxyob.left,#pxy.stick .pxyob.right,#pxy.stick .pxyob.down{display:none}
 #pxy .pxystk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 8px rgba(0,0,0,.45);pointer-events:none}
-#pxy .pxyob.pxyst.dn{background:radial-gradient(circle,rgba(255,255,255,.12) 0 58%,rgba(255,255,255,.3) 60% 100%)}
+#pxy .pxyob.pxyst.dn::before{background:radial-gradient(circle,rgba(255,255,255,.12) 0 58%,rgba(255,255,255,.3) 60% 100%)}
 #pxy .pxyob.cross{right:8px;bottom:14px;width:56px;height:56px;font-size:20px}
 #pxy .pxyob.square{right:72px;bottom:8px;width:42px;height:42px;font-size:16px}
 #pxy .pxyob.triangle{right:20px;bottom:80px;width:30px;height:30px;font-size:11px}
+#pxy .pxyob.select{right:72px;top:8px;width:auto;height:20px;padding:0 9px;border-radius:10px;font-size:7px;letter-spacing:.5px}
 #pxy .pxyob.start{right:8px;top:8px;width:auto;height:20px;padding:0 9px;border-radius:10px;font-size:7px;letter-spacing:.5px}
 
 /* v3.300: Tasten verschieben (nur im Vollbild): Knopf neben dem Vollbild-Knopf, im Bearbeiten-Modus gestrichelte Rahmen; Zurücksetzen-Knopf */
@@ -2475,6 +2496,12 @@ body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Kons
 /* v3.301 Finger-Anzeige: Leuchtring unter jedem Finger + Punkte oben = Zahl der erkannten Finger */
 #pxy .pxyfd{position:fixed;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #ffd65a;background:rgba(255,214,90,.16);box-shadow:0 0 16px #ffd65a;pointer-events:none;z-index:9}
 #pxy .pxyfg{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);color:#ffd65a;font-size:15px;line-height:1;letter-spacing:5px;text-shadow:0 0 8px #ffd65a;pointer-events:none;z-index:9}
+
+/* v3.306: Flackern beim Vollbild-Wechsel – die App dahinter ist bei offener PXY nie sichtbar, das Gehäuse blendet beim Wechsel kurz aus */
+body.pxyopen #app,body.pxyopen nav{visibility:hidden}
+#pxy{isolation:isolate;background-color:#07080b}
+#pxy.full{background:#000}
+#pxy.swap .pxydev{visibility:hidden}
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
 body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpc{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#0b0a08;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
@@ -2652,6 +2679,16 @@ body.playopen #nav,body.playopen #topbar{display:none!important}
 @media (max-width:440px){#rpc .rpcctl{gap:6px}#rpc .rpcknob+.rpcknob{display:none}}
 @media (max-width:360px){#rpc .rpcknob{display:none}#rpc .rpcbrand{font-size:6px}}
 @media (prefers-reduced-motion:reduce){#rpc .rpcctl button:active,#rpc #rpcpwr:active{transform:none}}
+
+/* v3.305: feste Zeile „PX-OS 1.0“ unten im grünen Bildschirm, direkt über der Eingabezeile */
+#rpc .rconver{flex:none;text-align:right;padding:0 6px 1px;font-size:14px;line-height:14px;letter-spacing:1px;opacity:.7}
+
+/* v3.305 (Andi): Vollbild-Fenster (Retro-PC, PXY, 3DPX, Schoner) dürfen nicht von Hintergrund-Animationen gestört werden –
+   alles, was sonst über ihnen schwebt (Spiel-Blase, Spielzeug-Taste, Kampf-Pad, Stopp-Knopf) und die Ausflug-/Spielzeug-Leinwände sind ausgeblendet. */
+body.rpcopen :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov),
+body.pxyopen :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov),
+body.dpxopen :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov),
+body.SS3dTextActive :is(#playbub,#walktoy,#animstop,#btlpad,#walkcv,#racv,#otcv,.otoy,#czlayer,#czglass,#czblock,#raglint,.polov){visibility:hidden!important;pointer-events:none!important}
 /* v3.238 Firewall (69-firewall.js): Kopf, Alarm-Zeilen, Platzhalter ohne Foto */
 .fwhead{display:flex;gap:10px;align-items:center;margin-bottom:8px}.fwhead small{display:block;color:#6a6a86;line-height:1.3}
 .fwshield{flex:none;display:flex}.fwshield canvas{width:40px;height:40px}
@@ -2780,6 +2817,9 @@ body.breathing{overflow:hidden}
 #view,.sheet,#mbody{overflow-anchor:none}
 .sheet{-webkit-overflow-scrolling:touch}
 .catbody .pickrow,.sqmini{touch-action:manipulation}
+
+/* v3.306: Zähler springt nicht (Breite kommt inline aus cntFix) */
+.qcard .counter{flex:none}.qcard .counter .cnt{flex:none;text-align:center;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
 /* v3.257 Reiter „Mehr“ (Andi: „in Details steckt die Liebe“): jede Kachel bekommt ein eigenes Pixel-Motiv rechts unten
    (Zahnrad bei Einstellungen statt Strahlenkranz, Pokal bei Erfolgen …), alle Kacheln gleich hoch. Erzeugt aus ASCII-Zeichnungen. */
 .morepanel .menu{grid-auto-rows:1fr}
@@ -6451,7 +6491,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.304';
+const APP_VERSION = '3.307';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -6632,6 +6672,9 @@ function _handleResize() {
   const w = innerWidth;
   const h = innerHeight;
 
+  // v3.306: Solange die PXY offen ist, nichts im Hintergrund neu rechnen (Vollbild-Wechsel flackerte); _lastW/_lastH bleiben alt → beim Schließen wird nachgeholt (pxyClose)
+  if (document.body && document.body.classList.contains('pxyopen')) return;
+
   // Nur reagieren, wenn sich Größe wirklich geändert hat (nicht nur Tastatur)
   if (Math.abs(w - _lastW) < 4 && Math.abs(h - _lastH) < 4) return;
 
@@ -6724,7 +6767,12 @@ const _takt = { subs: new Map(), raf: 0, n: 0, last: 0, ft: [], meter: null };
 function taktAdd(id, fn) { if (typeof fn !== 'function') return; _takt.subs.set(id, fn); taktKick(); }
 function taktDel(id) { _takt.subs.delete(id); }
 function taktHas(id) { return _takt.subs.has(id); }
-function taktKick() { if (_takt.raf || !_takt.subs.size || (typeof document !== 'undefined' && document.hidden)) return; _takt.raf = requestAnimationFrame(taktFrame); }
+function taktKick() {
+  if (_takt.raf || !_takt.subs.size || (typeof document !== 'undefined' && document.hidden)) return;
+  /* v3.305 (Andi): Vollbild (Retro-PC, Schoner, PXY, 3DPX) verdeckt die App → hinter dem Fenster läuft NICHTS: Ausflug-Figur, Spielzeug, Blase, Reiter-Animation pausieren (alle 300 ms nur ein Blick, ob das Fenster zu ist). */
+  if (typeof screenCovered === 'function' && screenCovered()) { _takt.last = 0; _takt.raf = setTimeout(() => { _takt.raf = 0; taktKick(); }, 300); return; }
+  _takt.raf = requestAnimationFrame(taktFrame);
+}
 function taktFrame(ts) {
   _takt.raf = 0; _takt.n++;
   if (_takt.last) { _takt.ft.push(ts - _takt.last); if (_takt.ft.length > 240) _takt.ft.shift(); } _takt.last = ts;
@@ -12559,7 +12607,10 @@ if (typeof document !== 'undefined') document.addEventListener('pointerdown', e 
 function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-q', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
   const card = own.startsWith('data-') && el.closest ? el.closest('[data-hid]') : null; if (card && card.dataset.hid) return `[data-hid="${CSS.escape(card.dataset.hid)}"]`;
   return `[${own}="${CSS.escape(g(own))}"]`; }
-function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; const sel = viewAnchorSel(T.el); if (!sel) return null;
+function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; /* v3.305 (Andi): Quests, Filter „ALLE“ – das Bild bleibt stabil, wo man gerade dran war. Die abgehakte Quest rutscht nach unten, die Ansicht folgt ihr NICHT;
+     verankert wird an der Filterleiste (ändert sich oben etwas, bleibt sie trotzdem an ihrer Stelle). */
+  if (S.ui.tab === 'quests' && S.ui.questCat === 'all' && T.el.closest('[data-hid], [data-q], [data-inc], [data-dec], [data-ck]')) { const fb = v.querySelector('.qfilter'); return fb ? { sel: '.qfilter', y: fb.getBoundingClientRect().top } : null; }
+  const sel = viewAnchorSel(T.el); if (!sel) return null;
   const host = v.querySelector(sel); if (!host) return null; return { sel, y: host.getBoundingClientRect().top }; } catch (e) { logErr('42:anchor', e); return null; } }
 function viewAnchorKeep(v, A) { if (!A) return; try { const el = v.querySelector(A.sel); if (!el) return; const dy = el.getBoundingClientRect().top - A.y; if (Math.abs(dy) > 1) window.scrollTo(0, window.scrollY + dy); } catch (e) { logErr('42:anchorkeep', e); } }
 function renderView() {
@@ -12814,6 +12865,11 @@ function batt(level, sm) { const n = ENERGY[level] ? ENERGY[level][1] : 0; retur
 function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Tor zu' : 'Tor', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Tor; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
 function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const open = foldGet('updfn', !!S.walk);
   return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span><em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }
+/* v3.306: Zähler-Breite fest nach dem Ziel reserviert (Schrift stufenweise kleiner) – die Quest-Karte wird beim Hochzählen nicht mehr höher */
+function cntFix(v, target) {
+  const d = String(Math.max(+v || 0, +target || 0)).length, len = target ? d * 2 + 1 : Math.max(4, d), fs = len <= 7 ? 9 : len <= 9 ? 8 : len <= 11 ? 7 : 6, w = Math.ceil(len * fs + 4);
+  return `font-size:${fs}px;width:${w}px;min-width:${w}px;white-space:nowrap`;
+}
 /* ================= VIEW: QUESTS ================= */
 function viewQuests() {
   const k = dkey(), d = fromKey(k); const hard = !!S.hard[k]; const low = lowEnergy();
@@ -12921,7 +12977,7 @@ function qRow(h) {
   const meta = `${h.desc ? `<div class="qdesc">${esc(h.desc)}</div>` : ''}<div class="qmeta">${top}</div>${bot}`;
   const miniTxt = low && h.mini ? `<div class="mini">Mini: ${esc(h.mini)}</div>` : '';
   const cl = h.checklist && h.checklist.length ? `<div class="cklist">${h.checklist.map((c, i) => { const d = ckDone(h, i); return `<button class="${d ? 'on' : ''}" data-ck="${h.id}|${i}">${d ? '☑' : '☐'} ${esc(c.t)}</button>`; }).join('')}</div>` : '';
-  if (h.type === 'count') { const v = (h.log || {})[k] || 0; return `<div class="item q qcard ${done ? 'done' : ''} ${sch ? '' : 'free'}" data-hid="${h.id}" style="--cc:${(CAT[h.cat] || {}).col || '#888'}"><div class="grow" data-edit="${h.id}"><b class="qn">${esc(h.name)}</b>${favOf(h) ? '<span class="qfav" title="Favorit">⭐</span>' : ''}${!sch ? ` <span class="muted">· ${freeTxt(h)}</span>` : ''}${meta}${miniTxt}</div><div class="counter"><button data-dec="${h.id}">−</button><b class="px cnt">${h.target ? v + '/' + h.target : v}</b><button data-inc="${h.id}">+</button></div></div>`; }
+  if (h.type === 'count') { const v = (h.log || {})[k] || 0; return `<div class="item q qcard ${done ? 'done' : ''} ${sch ? '' : 'free'}" data-hid="${h.id}" style="--cc:${(CAT[h.cat] || {}).col || '#888'}"><div class="grow" data-edit="${h.id}"><b class="qn">${esc(h.name)}</b>${favOf(h) ? '<span class="qfav" title="Favorit">⭐</span>' : ''}${!sch ? ` <span class="muted">· ${freeTxt(h)}</span>` : ''}${meta}${miniTxt}</div><div class="counter"><button data-dec="${h.id}">−</button><b class="px cnt" style="${cntFix(v, h.target)}">${h.target ? v + '/' + h.target : v}</b><button data-inc="${h.id}">+</button></div></div>`; }
   return `<div class="item q qcard ${done ? 'done' : ''} ${sch ? '' : 'free'}" data-hid="${h.id}" style="--cc:${(CAT[h.cat] || {}).col || '#888'}"><div class="grow" data-edit="${h.id}"><b class="qn">${esc(h.name)}</b>${favOf(h) ? '<span class="qfav" title="Favorit">⭐</span>' : ''}${!sch ? ` <span class="muted">· ${freeTxt(h)}</span>` : ''}${meta}${miniTxt}${cl}</div><button class="chk qchk ${done ? 'on' : ''}" data-q="${h.id}" aria-label="${done ? 'Erledigt – antippen zum Zurücknehmen' : 'Abhaken' + (rw ? ` – bringt ${rw.xp} XP und ${rw.coins} Münzen` : '')}">${done ? '✓' : ''}</button></div>`;
 }
 function bindQuests() {
@@ -13045,14 +13101,14 @@ function starterQuests(fromOnboarding) {
   const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name)); let _sqScroll = false;
   const draw = () => {
     const body = openModal('Quests auswählen', `<p>Jede Kategorie trainiert eine Eigenschaft deines Pixelmonsters.</p>
-      ${CATS.filter(c => PRESETS[c.id]).map(c => { const n = PRESETS[c.id].filter((p, i) => sel.has(c.id + i)).length; const isOpen = open === c.id; return `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-oc="${c.id}">${catIc(c, 26)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait} · ${c.desc}</small></span>${n ? `<span class="pill" style="background:#3fbf55">${n} GEWÄHLT</span>` : ''}<em>${isOpen ? '▾' : '▸'}</em></button>${isOpen ? `<div class="catbody">${PRESETS[c.id].map((p, i) => { const k = c.id + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><br><small>${dup ? 'Schon angelegt' : (p.mini ? 'Mini: ' + esc(p.mini) : '') + (p.type === 'count' ? ' · Zählen' : p.type === 'once' ? ' · Einmalig' : p.days ? ' · ' + p.days.map(x => WD[x]).join(' ') : ' · täglich')}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>` : ''}</div>`; }).join('')}
+      ${CATS.filter(c => PRESETS[c.id]).map(c => { const n = PRESETS[c.id].filter((p, i) => sel.has(c.id + i)).length; const isOpen = open === c.id; return `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-oc="${c.id}">${catIc(c, 26)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait} · ${c.desc}</small></span><span class="pill sqpill${n ? '' : ' off'}" style="background:#3fbf55">${n} GEWÄHLT</span><em>${isOpen ? '▾' : '▸'}</em></button>${isOpen ? `<div class="catbody">${PRESETS[c.id].map((p, i) => { const k = c.id + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><br><small>${dup ? 'Schon angelegt' : (p.mini ? 'Mini: ' + esc(p.mini) : '') + (p.type === 'count' ? ' · Zählen' : p.type === 'once' ? ' · Einmalig' : p.days ? ' · ' + p.days.map(x => WD[x]).join(' ') : ' · täglich')}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>` : ''}</div>`; }).join('')}
       <div class="sticky-foot"><button class="btn" id="sqnew" style="margin-bottom:6px">＋ Eigene Quest erstellen</button><button class="btn pri" id="sqok">${sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen')}</button></div>`, fromOnboarding ? obOnClose('quests') : null); readable(body);
     body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; _sqScroll = !!open; sfx('sel'); draw(); });
     /* v3.289: Ein Tipp auf eine Vorlage baut das Fenster NICHT mehr neu auf (das war das Ruckeln/Springen): nur Haken, Zähler und Knopf werden umgeschaltet. */
     body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
       b.classList.toggle('on', on); const ck = b.querySelector('.chk'); if (ck) { ck.classList.toggle('on', on); ck.textContent = on ? '✓' : ''; }
       const cid = k.replace(/\d+$/, ''), n = PRESETS[cid].filter((q, i) => sel.has(cid + i)).length, hd = body.querySelector(`[data-oc="${cid}"]`);
-      if (hd) { let pl = hd.querySelector('.pill'); if (n && !pl) { pl = document.createElement('span'); pl.className = 'pill'; pl.style.background = '#3fbf55'; hd.insertBefore(pl, hd.querySelector('em')); } if (pl) { if (n) pl.textContent = n + ' GEWÄHLT'; else pl.remove(); } }
+      if (hd) { const pl = hd.querySelector('.sqpill'); if (pl) { pl.textContent = n + ' GEWÄHLT'; pl.classList.toggle('off', !n); } }   // v3.305: Etikett ist immer da (Platz reserviert) → Kopf wird nie höher/niedriger
       const ok = $('#sqok', body); if (ok) ok.textContent = sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen'); });
     const commit = () => sel.forEach(k => { const cat = k.replace(/\d+$/, ''), i = +k.slice(cat.length); const p = PRESETS[cat][i]; S.habits.push({id: uid(), name: p.t, cat, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
     $('#sqok', body).onclick = () => {
@@ -13079,7 +13135,8 @@ function starterQuests(fromOnboarding) {
  * NEU: Wenn im Arena-Reiter eine Zerstörung läuft (Battle Controller / Chaos), erwachen die dargestellten Bosse
  * zum Leben und greifen an. Das Pixelmonster nimmt KEINEN Schaden, kontert, und der zuschauende Arena-Pixelmonster
  * wird lebendig, schaut erschrocken, fasst Mut und führt den finalen Schlag aus (3-6 Attacken).
- * Alle Pixelmonster in der Welt erleben alle Attacken – sie sind EINE Welt. */
+ * Alle Pixelmonster in der Welt erleben alle Attacken – sie sind EINE Welt.
+ * UPDATE 5: Der Vollbild-Kampf ist jetzt rundenbasiert (Menü ANGRIFF/FÄHIGKEIT/ITEM) – Logik in 45-arena-rundenkampf.js, Daten in 45-arena-moves.js. */
 let _ak = null;
 const AK_CFG = {
   messer: {dur: 1500, imp: .58, dmg: 1},
@@ -13158,6 +13215,7 @@ function akFight(f) {
   document.getElementById('akexit').onclick = akClose;
   A.cv = document.getElementById('akcv'); A.g = A.cv.getContext('2d'); A.off = document.createElement('canvas'); A.c = A.off.getContext('2d');
   A.rs = () => akSize(); window.addEventListener('resize', A.rs); akSize(); akReset(0);
+  rkStart(A);   // Update 5: rundenbasiertes Menü (45-arena-rundenkampf.js)
   playMusic('battle'); A.raf = requestAnimationFrame(akFrame);
 }
 function akSize() {
@@ -13201,6 +13259,7 @@ function akFrame(ts) {
 
 /* Kampflogik: abwechselnd angreifen, Treffer, K.O., danach Revanche in Dauerschleife */
 function akStep(A, ts) {
+  if (A.btl) return rkStep(A, ts);   // Update 5: Runden-Logik statt Zufalls-Schleife
   if (!A.t0) { A.t0 = ts; A.next = ts + 900; }
   if (A.over) { if (ts - A.over.t0 > 3300) akReset(ts); return; }
   if (!A.turn && ts >= A.next) {
@@ -13272,6 +13331,7 @@ function akDraw(A, ts) {
   g.drawImage(A.off, 0, 0, IW, IH, sx, sy, IW, IH);
   if (T) akAtk(A, g, T, ts);
   akText(A, g, ts, over);
+  if (A.btl) rkDraw(A, g, ts);   // Update 5: Status-Chips, HP-Zahlen, Finale
 }
 function akBg(A, c, ts) {
   const IW = A.IW, IH = A.IH, fl = A.floorY, f = Math.floor(ts / 140);
@@ -13351,6 +13411,7 @@ function akAtk(A, g, T, ts) {
       if (p > .35 && p < .88) { g.fillStyle = '#9fdcff'; for (let i = 0; i < 22; i++) { const ph = (ts / 520 + i * .137) % 1; g.fillRect(bx + Math.sin(i * 7) * s * 5 + s * 4, by + s * 4 + ph * (D.y - by + s * 14), 3, 7); } }
       if (p > .45 && p < .95) { g.fillStyle = 'rgba(90,184,255,.5)'; g.beginPath(); g.ellipse(D.x, D.y + s * 12, s * (4 + akCl((p - .45) / .3) * 9), s * 2, 0, 0, Math.PI * 2); g.fill(); }
       break; }
+    default: rkFx(A, g, T, ts);   // Update 5: neue Kampf-Effekte (schlag, heil, aura, gift, wirr, schwach)
   }
   g.restore();
 }
@@ -13410,7 +13471,423 @@ if (typeof window !== 'undefined') {
   window.akWorldPulse = akWorldPulse;
   window.akOnDestructionStart = akOnDestructionStart;
   window.akRegisterArenaTarget = akRegisterArenaTarget;
-}/* ================= VIEW: ARENA ================= */
+}/* ================= ARENA-RUNDENKAMPF: DATEN (Update 5) =================
+ * Reine Daten, keine Logik (die steht in 45-arena-rundenkampf.js). Alles hier ist erweiterbar:
+ *  - RK_STATUS  : Statusveränderungen (Dauer in Runden, Wirkung wird in rkTick/rkMods ausgewertet)
+ *  - RK_MOVES   : Fähigkeiten pro Monster-Rasse (LINES-Schlüssel), freigeschaltet über die Stufe (p.stage)
+ *  - RK_BOSS    : Kampfset je Gegner-Aussehen (FOES[].look), 4 Fähigkeiten: 1+2 immer, 3 ab 66 % HP, 4 ab 33 % HP
+ *  - RK_TOY_RACE: Spielzeug, das zu einer Rasse passt (Wirkung verdoppelt)
+ * Animationen (anim): messer, energie, blitz, feuer, bombe, wasser = vorhandene Zerstörungs-Animationen (czKnife, czBeam …);
+ *                     schlag, heil, aura, gift, wirr, schwach = neue kleine Kampf-Effekte (btlFx in 45-arena-rundenkampf.js).
+ * Fähigkeits-Format: {id, name, anim, type:'dmg'|'heal'|'sup', pow, stage, cd, fx:[…], desc, line?}
+ *   pow  = Schadensstärke (dmg) oder Heilung in % der Max-HP (heal) · cd = Abklingzeit in Runden · stage = nötige Stufe
+ *   fx   = ['f:poison:70:3' (Gegner, Status, Chance %, Runden), 's:regen:100:3' (selbst), 's:cleanse' (negative Status weg)]
+ */
+const RK_STATUS = {
+  poison:  {n: 'Vergiftung',                  ab: 'GIFT', col: '#9b5cff', bad: 1, dot: .06},
+  burn:    {n: 'Verbrennung',                 ab: 'GLUT', col: '#ff7a1a', bad: 1, dot: .05, out: .9},
+  slow:    {n: 'Verlangsamung',               ab: 'SLOW', col: '#6aa8ff', bad: 1, fail: .35},
+  atkdown: {n: 'Angriffsschwächung',          ab: 'ATK-', col: '#ff6a6a', bad: 1, out: .7},
+  defdown: {n: 'Verteidigungsschwächung',     ab: 'DEF-', col: '#ffb14f', bad: 1, inn: 1.3},
+  confuse: {n: 'Verwirrung',                  ab: 'WIRR', col: '#ffe14f', bad: 1, self: .35},
+  debuff:  {n: 'Temporäre Schwächung',        ab: 'SCHW', col: '#c9a0c9', bad: 1, out: .8, inn: 1.2},
+  daze:    {n: 'Abgelenkt (setzt aus)',       ab: 'ZZZ',  col: '#bfe8ff', bad: 1, skip: 1},
+  regen:   {n: 'Regeneration',                ab: 'REG',  col: '#5dff8a', heal: .07},
+  buff:    {n: 'Temporäre Verstärkung',       ab: 'STK+', col: '#ffd23f', out: 1.3, inn: .8},
+  dodge:   {n: 'Ausweichen',                  ab: 'AUSW', col: '#7ae0ff', dodge: .45}
+};
+const RK_BAD = Object.keys(RK_STATUS).filter(k => RK_STATUS[k].bad);
+
+/* Kurzschreibweise: M(id, name, anim, type, pow, stage, cd, fx, desc) */
+const RK_MOVES = {};
+function rkM(line, a) { (RK_MOVES[line] = RK_MOVES[line] || []).push({id: line + '_' + a[0], name: a[1], anim: a[2], type: a[3], pow: a[4], stage: a[5], cd: a[6], fx: a[7] || [], desc: a[8], line}); }
+/* Alle Rassen: der Grundangriff */
+RK_MOVES._all = [{id: 'rempler', name: 'Pixel-Rempler', anim: 'schlag', type: 'dmg', pow: 9, stage: 1, cd: 0, fx: [], desc: 'Ein ehrlicher Rempler. Immer bereit.'}];
+[
+ ['glut', [
+  ['funken', 'Funkenspucken', 'feuer', 'dmg', 11, 1, 0, ['f:burn:25:2'], 'Kleine Flammen – manchmal brennt es nach.'],
+  ['kralle', 'Krallenhieb', 'messer', 'dmg', 14, 2, 0, [], 'Scharfe Drachenkrallen.'],
+  ['glutatem', 'Glutatem', 'feuer', 'dmg', 17, 3, 2, ['f:burn:65:3'], 'Heißer Atem, setzt den Gegner in Brand.'],
+  ['waerme', 'Wärmende Glut', 'heil', 'heal', 22, 4, 5, ['s:regen:100:3'], 'Heilt und wärmt von innen (Regeneration).'],
+  ['zorn', 'Drachenzorn', 'bombe', 'dmg', 27, 7, 3, ['f:defdown:55:3'], 'Wuchtige Feuerexplosion, die den Schutz bricht.']]],
+ ['welle', [
+  ['strahl', 'Wasserstrahl', 'wasser', 'dmg', 11, 1, 0, [], 'Ein kräftiger Strahl.'],
+  ['nessel', 'Nesselfaden', 'blitz', 'dmg', 13, 2, 0, ['f:slow:50:2'], 'Zuckt durch den Gegner und bremst ihn.'],
+  ['leucht', 'Leuchtschock', 'blitz', 'dmg', 15, 3, 2, ['f:confuse:45:2'], 'Grelles Licht – der Gegner sieht Sterne.'],
+  ['gezeiten', 'Heilende Gezeiten', 'heil', 'heal', 24, 4, 5, ['s:cleanse'], 'Heilt und spült schlechte Zustände weg.'],
+  ['flut', 'Flutwelle', 'wasser', 'dmg', 26, 7, 3, ['f:slow:65:3'], 'Eine riesige Welle zieht den Gegner mit.']]],
+ ['spross', [
+  ['spore', 'Sporenwolke', 'gift', 'dmg', 8, 1, 0, ['f:poison:70:3'], 'Giftige Sporen.'],
+  ['hut', 'Hutstoß', 'schlag', 'dmg', 13, 2, 0, [], 'Ein Kopfstoß mit dem Pilzhut.'],
+  ['moos', 'Moosverband', 'heil', 'heal', 20, 3, 5, ['s:regen:100:3'], 'Weiches Moos heilt langsam weiter.'],
+  ['muede', 'Müdigkeitssporen', 'schwach', 'sup', 0, 5, 3, ['f:atkdown:90:3', 'f:slow:50:3'], 'Der Gegner wird schlapp und langsam.'],
+  ['pilzdonner', 'Pilzdonner', 'bombe', 'dmg', 25, 8, 3, ['f:poison:80:3'], 'Eine Sporenexplosion.']]],
+ ['funke', [
+  ['antenne', 'Antennenblitz', 'blitz', 'dmg', 12, 1, 0, [], 'Ein Funke von den Antennen.'],
+  ['wirbel', 'Gedankenwirbel', 'wirr', 'sup', 0, 2, 3, ['f:confuse:85:3'], 'Bringt den Gegner durcheinander.'],
+  ['heilstrahl', 'Heilstrahl', 'heil', 'heal', 22, 3, 5, ['s:cleanse'], 'Außerirdische Medizin.'],
+  ['ufo', 'UFO-Strahl', 'energie', 'dmg', 18, 5, 2, ['f:defdown:45:3'], 'Ein Traktorstrahl, der Panzerung löst.'],
+  ['nova', 'Supernova', 'energie', 'dmg', 29, 8, 3, [], 'Gewaltige Energiewelle aus dem All.']]],
+ ['schatten', [
+  ['griff', 'Spukgriff', 'schlag', 'dmg', 11, 1, 0, [], 'Eine kalte Geisterhand.'],
+  ['schreck', 'Schreckgesicht', 'schwach', 'sup', 0, 2, 3, ['f:atkdown:85:3'], 'Buh! Der Gegner traut sich weniger.'],
+  ['irrlicht', 'Irrlicht-Tanz', 'wirr', 'dmg', 8, 3, 2, ['f:confuse:60:2'], 'Tanzende Lichter verwirren.'],
+  ['seele', 'Seelenatem', 'heil', 'heal', 18, 5, 4, ['s:dodge:100:2'], 'Heilt und macht schwer zu treffen.'],
+  ['geister', 'Geisterwelle', 'energie', 'dmg', 25, 7, 3, ['f:slow:60:3'], 'Eine kalte Welle bremst den Gegner.']]],
+ ['kristall', [
+  ['splitter', 'Splitterwurf', 'messer', 'dmg', 12, 1, 0, [], 'Scharfe Kristallsplitter.'],
+  ['panzer', 'Kristallpanzer', 'aura', 'sup', 0, 2, 4, ['s:buff:100:4'], 'Stärker und härter für vier Runden.'],
+  ['licht', 'Lichtbrechung', 'energie', 'dmg', 15, 3, 2, ['f:confuse:35:2'], 'Gebrochenes Licht blendet.'],
+  ['kern', 'Kernleuchten', 'heil', 'heal', 20, 4, 5, ['s:regen:100:3'], 'Der leuchtende Kern heilt.'],
+  ['regen', 'Edelsteinregen', 'messer', 'dmg', 23, 6, 3, ['f:defdown:50:3'], 'Ein Schauer aus Edelsteinen.']]],
+ ['elefant', [
+  ['ruessel', 'Rüsselschlag', 'schlag', 'dmg', 12, 1, 0, [], 'Ein kräftiger Schwung.'],
+  ['dusche', 'Wasserdusche', 'wasser', 'dmg', 10, 2, 0, ['f:atkdown:35:2'], 'Kalte Dusche dämpft den Mut.'],
+  ['spritzer', 'Erfrischender Spritzer', 'heil', 'heal', 24, 3, 5, ['s:cleanse'], 'Heilt und erfrischt.'],
+  ['trampeln', 'Trampeln', 'bombe', 'dmg', 20, 4, 2, ['f:slow:50:2'], 'Der Boden bebt.'],
+  ['gedaechtnis', 'Elefantengedächtnis', 'aura', 'sup', 0, 5, 4, ['s:buff:100:4'], 'Erinnert sich an alle Siege.'],
+  ['mammut', 'Mammutsturm', 'bombe', 'dmg', 28, 8, 3, ['f:defdown:50:3'], 'Ein Ansturm wie eine Lawine.']]],
+ ['baum', [
+  ['ast', 'Ast-Hieb', 'schlag', 'dmg', 11, 1, 0, [], 'Ein Schlag mit dem Ast.'],
+  ['wurzel', 'Wurzelfessel', 'schwach', 'dmg', 7, 2, 2, ['f:slow:85:3'], 'Wurzeln halten den Gegner fest.'],
+  ['blaetter', 'Blätterregen', 'messer', 'dmg', 14, 3, 0, [], 'Scharfe Blätter wirbeln.'],
+  ['photo', 'Photosynthese', 'heil', 'heal', 26, 4, 5, ['s:regen:100:3'], 'Tankt Sonne und heilt.'],
+  ['rinde', 'Rindenpanzer', 'aura', 'sup', 0, 5, 4, ['s:buff:100:4'], 'Harte Rinde schützt.'],
+  ['waldzorn', 'Waldzorn', 'blitz', 'dmg', 27, 8, 3, ['f:daze:40:1'], 'Der ganze Wald schlägt zurück.']]],
+ ['fuchs', [
+  ['mondkratzer', 'Mondkratzer', 'messer', 'dmg', 12, 1, 0, [], 'Schnelle Krallen im Mondlicht.'],
+  ['mondlicht', 'Mondlicht', 'heil', 'heal', 20, 3, 5, ['s:cleanse'], 'Sanftes Licht heilt.'],
+  ['trugbild', 'Trugbild', 'wirr', 'sup', 0, 2, 3, ['f:confuse:85:2', 's:dodge:100:2'], 'Zwei Füchse – welcher ist echt?'],
+  ['sternschnuppe', 'Sternschnuppe', 'blitz', 'dmg', 19, 5, 2, [], 'Ein Funkenregen vom Himmel.'],
+  ['vollmond', 'Vollmond-Heulen', 'aura', 'sup', 0, 7, 5, ['s:buff:100:4', 's:regen:100:3'], 'Stärkt und heilt langsam.'],
+  ['finsternis', 'Mondfinsternis', 'energie', 'dmg', 28, 9, 3, ['f:atkdown:70:3'], 'Das Licht erlischt.']]],
+ ['robo', [
+  ['laser', 'Laserschuss', 'energie', 'dmg', 13, 1, 0, [], 'Präziser Strahl.'],
+  ['schraube', 'Schraubenwurf', 'messer', 'dmg', 12, 2, 0, [], 'Rotierende Schrauben.'],
+  ['repair', 'Reparaturmodus', 'heil', 'heal', 25, 3, 5, ['s:cleanse'], 'Selbstreparatur: heilt und entfernt Fehler.'],
+  ['hack', 'Störsignal', 'schwach', 'sup', 0, 4, 3, ['f:slow:75:3', 'f:defdown:50:3'], 'Stört die Steuerung des Gegners.'],
+  ['overdrive', 'Overdrive', 'aura', 'sup', 0, 5, 4, ['s:buff:100:4'], 'Mehr Leistung für vier Runden.'],
+  ['kanone', 'Mega-Kanone', 'energie', 'dmg', 30, 8, 3, [], 'Volle Ladung.']]],
+ ['dino', [
+  ['biss', 'Urzeit-Biss', 'schlag', 'dmg', 14, 1, 0, [], 'Ein ordentlicher Biss.'],
+  ['bruell', 'Urzeit-Gebrüll', 'schwach', 'sup', 0, 2, 3, ['f:atkdown:85:3'], 'Das Gebrüll lässt den Gegner zittern.'],
+  ['schwanz', 'Schwanzschlag', 'schlag', 'dmg', 15, 3, 1, ['f:defdown:40:2'], 'Wuchtig und aus dem Nichts.'],
+  ['snack', 'Saurier-Snack', 'heil', 'heal', 24, 4, 5, ['s:regen:100:2'], 'Fressrausch heilt.'],
+  ['meteor', 'Meteoritenschauer', 'bombe', 'dmg', 28, 7, 3, ['f:burn:70:3'], 'Das Ende der Dinos – diesmal für den Gegner.']]],
+ ['haufen', [
+  ['matsch', 'Matschwurf', 'schlag', 'dmg', 10, 1, 0, ['f:poison:35:2'], 'Klatsch! Und es stinkt.'],
+  ['stink', 'Stinkwolke', 'gift', 'dmg', 6, 2, 2, ['f:poison:90:3'], 'Unerträglich.'],
+  ['panzer', 'Schleim-Panzer', 'aura', 'sup', 0, 3, 4, ['s:buff:100:4'], 'Rutschig und robust.'],
+  ['kompost', 'Kompost-Kur', 'heil', 'heal', 22, 4, 5, ['s:regen:100:3'], 'Aus Mist wird neue Kraft.'],
+  ['lawine', 'Müllawine', 'bombe', 'dmg', 24, 6, 3, ['f:poison:75:3'], 'Eine Lawine aus dem Haufen.']]]
+].forEach(([line, list]) => list.forEach(a => rkM(line, a)));
+
+/* Gegner-Sets nach Aussehen: [Name, Anim, Stärke, Effekte]  (Index 0-1 immer, 2 ab 66 %, 3 ab 33 % HP) */
+const RK_BOSS = {
+  smoke:  [['Qualmstoß', 'feuer', 9, []], ['Hustenanfall', 'gift', 6, ['f:poison:80:3']], ['Teerlunge', 'bombe', 14, ['f:atkdown:50:3']], ['Kettenraucher-Wut', 'feuer', 20, ['s:buff:100:3', 'f:burn:60:3']]],
+  weed:   [['Nebelschwaden', 'gift', 6, ['f:confuse:70:2']], ['Trägheitsdunst', 'schwach', 0, ['f:slow:85:3']], ['Dauerrausch', 'wirr', 8, ['f:daze:40:1']], ['Total entspannt', 'heil', 18, ['s:regen:100:3']]],
+  bottle: [['Flaschenwurf', 'schlag', 10, []], ['Rausch-Gebräu', 'gift', 6, ['f:confuse:75:3']], ['Kater-Schlag', 'bombe', 15, ['f:defdown:50:3']], ['Absturz', 'bombe', 24, ['s:buff:100:3']]],
+  vape:   [['Dampfwolke', 'gift', 7, ['f:slow:50:2']], ['Aroma-Nebel', 'wirr', 6, ['f:confuse:65:2']], ['Mega-Wolke', 'energie', 15, ['f:atkdown:55:3']], ['Dampfwalze', 'bombe', 22, ['s:buff:100:3']]],
+  can:    [['Koffein-Kick', 'blitz', 10, ['s:dodge:60:2']], ['Zitterattacke', 'blitz', 8, ['f:confuse:55:2']], ['Crash-Welle', 'energie', 15, ['f:slow:55:3']], ['Overdose', 'blitz', 22, ['s:buff:100:3']]],
+  slot:   [['Einarmiger Schlag', 'schlag', 11, []], ['Glückssträhne', 'aura', 0, ['s:buff:100:3']], ['Jackpot-Salve', 'bombe', 16, ['f:defdown:50:3']], ['Alles auf Rot', 'blitz', 26, ['f:daze:35:1']]],
+  candy:  [['Zuckerwurf', 'schlag', 9, []], ['Klebrige Fäden', 'schwach', 5, ['f:slow:80:3']], ['Zuckerschock', 'bombe', 14, ['f:confuse:50:2']], ['Heißhunger', 'heil', 20, ['s:regen:100:3', 's:buff:100:3']]],
+  film:   [['Grelle Bilder', 'blitz', 9, ['f:confuse:55:2']], ['Verführerischer Blick', 'wirr', 6, ['f:daze:50:1']], ['Flimmerfeuer', 'energie', 15, ['f:atkdown:50:3']], ['Dauerschleife', 'wirr', 12, ['f:confuse:80:3', 's:buff:100:3']]],
+  hund:   [['Knurren', 'schwach', 5, ['f:atkdown:75:3']], ['Biss der Faulheit', 'schlag', 11, []], ['Ausreden-Regen', 'wirr', 8, ['f:slow:60:3']], ['Heute nicht!', 'heil', 20, ['s:regen:100:3', 's:buff:100:3']]],
+  phone:  [['Benachrichtigung', 'blitz', 8, ['f:daze:35:1']], ['Endlos-Feed', 'wirr', 7, ['f:confuse:70:3']], ['Blaulicht', 'energie', 14, ['f:atkdown:55:3']], ['Akku-Schock', 'blitz', 22, ['s:buff:100:3']]],
+  social: [['Selfie-Blitz', 'blitz', 9, ['f:confuse:50:2']], ['Like-Welle', 'aura', 0, ['s:buff:100:3']], ['Shitstorm', 'bombe', 15, ['f:defdown:55:3']], ['Viral gehen', 'energie', 24, ['s:regen:100:3']]],
+  golem:  [['Morgen-Schlag', 'schlag', 12, []], ['Steinerne Ausrede', 'aura', 0, ['s:buff:100:4']], ['Frist-Lawine', 'bombe', 16, ['f:slow:55:3']], ['Letzter Drücker', 'bombe', 26, ['f:defdown:60:3']]],
+  oni:    [['Keulenhieb', 'schlag', 12, []], ['Schnäppchen-Fluch', 'schwach', 5, ['f:debuff:80:3']], ['Rabatt-Rausch', 'wirr', 8, ['f:confuse:60:2']], ['Kaufrausch', 'bombe', 25, ['s:buff:100:3']]],
+  slime:  [['Fettspritzer', 'gift', 8, ['f:slow:50:2']], ['Schleimwurf', 'schlag', 10, []], ['Kalorienbombe', 'bombe', 15, ['f:defdown:50:3']], ['Fressflut', 'heil', 20, ['s:regen:100:3']]],
+  couch:  [['Kissenschlag', 'schlag', 10, []], ['Sofa-Sog', 'schwach', 4, ['f:slow:85:3']], ['Fernbedienungs-Blitz', 'blitz', 13, ['f:daze:35:1']], ['Tiefes Versinken', 'heil', 20, ['s:regen:100:3', 's:buff:100:3']]],
+  shadow: [['Kalte Hand', 'schlag', 10, []], ['Isolations-Dunkel', 'schwach', 5, ['f:atkdown:80:3']], ['Stille Leere', 'energie', 14, ['f:slow:55:3']], ['Schatten-Umarmung', 'bombe', 23, ['f:debuff:70:3']]],
+  owl:    [['Nachtflug', 'schlag', 10, ['s:dodge:55:2']], ['Müde-Ruf', 'schwach', 4, ['f:slow:80:3']], ['Sternen-Blick', 'wirr', 8, ['f:confuse:65:2']], ['Wachbleib-Fluch', 'energie', 22, ['f:atkdown:60:3']]],
+  kraken: [['Tentakelhieb', 'schlag', 11, []], ['Tintenwolke', 'gift', 6, ['f:confuse:70:2']], ['Krempel-Wirbel', 'messer', 15, ['f:defdown:50:3']], ['Chaos-Strudel', 'wasser', 24, ['f:slow:60:3', 's:buff:100:3']]],
+  blob:   [['Blob-Stoß', 'schlag', 10, []], ['Ideen-Klebe', 'schwach', 5, ['f:slow:80:3']], ['Leere Leinwand', 'wirr', 8, ['f:confuse:70:2']], ['Totale Blockade', 'bombe', 22, ['f:daze:40:1', 's:buff:100:3']]]
+};
+RK_BOSS._default = [['Rempler', 'schlag', 10, []], ['Wutausbruch', 'bombe', 14, ['f:defdown:40:2']], ['Druckwelle', 'energie', 17, ['f:atkdown:50:3']], ['Letztes Aufbäumen', 'bombe', 23, ['s:buff:100:3']]];
+
+/* Spielzeug passend zur Rasse: doppelte Wirkung */
+const RK_TOY_RACE = {dinofigur: 'dino', blechroboter: 'robo', plueschgeist: 'schatten', kristallkugel: 'kristall', miniufo: 'funke', spielrakete: 'funke', schneekugel: 'welle', quietscheente: 'welle', kuscheldecke: 'haufen', leuchtstab: 'glut'};
+/* Spielzeug, das im Kampf einen eigenen Effekt hat (sonst wird er aus eff abgeleitet, siehe rkItemFx) */
+const RK_TOY_FX = {
+  ball: ['f:daze:55:1'], jojo: ['f:confuse:55:2'], kreisel: ['f:confuse:50:2', 'f:defdown:40:2'], konsole: ['s:buff:100:3'], puzzle: ['s:buff:100:3'],
+  teddy: ['h:12', 's:regen:100:3'], blasen: ['f:atkdown:70:3'], drachen: ['s:dodge:100:2'], skate: ['s:dodge:100:3'], piano: ['s:regen:100:3', 's:buff:100:2'],
+  malkasten: ['f:debuff:70:3'], frisbee: ['s:dodge:100:2'], springfeder: ['f:slow:70:3'], plueschgeist: ['h:12', 's:regen:100:3'], kuscheldecke: ['h:10', 's:regen:100:3'],
+  trommel: ['s:buff:100:3', 'f:confuse:35:2'], blechroboter: ['f:atkdown:65:3'], schneekugel: ['f:daze:50:1'], springseil: ['s:dodge:100:2', 'h:6'], huepfball: ['s:dodge:100:3']
+};
+/* Spezial-Items (Medizin) mit echter Kampfwirkung: h = Heilung in % der Max-HP, d = direkter Schaden am Gegner */
+const RK_SPECIAL_FX = {
+  medizin: ['h:30', 's:cleanse'], vitamin: ['h:15', 's:buff:100:3'], elixier: ['h:100', 's:cleanse'], grossheiltrank: ['h:60', 's:cleanse'],
+  energiestern: ['h:10', 's:regen:100:4'], traumkissen: ['h:15', 's:regen:100:3'], gegnerbombe: ['d:25'], partykanone: ['f:confuse:80:3', 'f:daze:40:1'],
+  freundschaftsband: ['s:buff:100:4', 'h:8']
+};
+/* ================= ARENA-RUNDENKAMPF (Update 5) =================
+ * Macht aus dem Vollbild-Kampf (45-arena-kampf.js) einen rundenbasierten Kampf mit Menü:
+ *   ANGRIFF (Schadens-Fähigkeiten) · FÄHIGKEIT (Heilung/Unterstützung) · ITEM (echte Items aus dem Rucksack).
+ * Daten (Fähigkeiten, Status, Boss-Sets, Item-Regeln): 45-arena-moves.js.
+ * Eingehängt in 45-arena-kampf.js: akFight → rkStart · akStep → rkStep · akDraw → rkDraw · akAtk (default) → rkFx.
+ * Regeln:
+ *  - Die HP-Werte des Kampfes sind eigene Kampf-Werte. Die Gewohnheits-HP (f.hp/f.defeated) und Clean-Tage bleiben UNVERÄNDERT.
+ *  - Dein Pixelmonster fällt nie unter 1 HP. Bei 1 HP kommen drei Freunde (S.friends, sonst zufällig) und besiegen den Gegner per Kamehameha.
+ *  - Items: nur aus dem vorhandenen Inventar (S.inv für Verbrauchsgüter, S.owned für Spielzeug). Verbrauchsgüter werden abgezogen,
+ *    gratis Essen (free) und Spielzeug werden nie verbraucht (Spielzeug: 1× pro Kampf). Spielzeug-Pausen (p.toyCd) bleiben unberührt.
+ *  - Belohnung: 1× pro Tag und Gegner Münzen (f.rkWinDay), sonst keine Änderung am Spielstand. */
+const RK_FXCFG = {schlag: {dur: 950, imp: .4}, heil: {dur: 1300, imp: .5}, aura: {dur: 1300, imp: .5}, gift: {dur: 1400, imp: .45}, wirr: {dur: 1300, imp: .45}, schwach: {dur: 1200, imp: .45}};
+const rkPN = () => String((S.pet && S.pet.name) || 'Pixelmon');
+const rkFoeName = A => String(A.foe.name);
+const rkIsBoss = f => !!(f.addict || (f.maxHp || 0) >= 200 || (f.lvl || 1) > 1);
+const rkName = (A, who) => who === 'pet' ? rkPN() : rkFoeName(A);
+
+/* ---------- Werte aus den vorhandenen Eigenschaften (CATS: fit=STR, health=VIT, food=AUS, mind=WEI, crea=FAN, learn=INT, social=EMP, home=ORD) ---------- */
+function rkPetStats(p) {
+  const st = clamp(p.stage || 1, 1, 10), T = k => traitLv((p.traits || {})[k]);
+  return {max: Math.round(70 + st * 14 + T('health') * 8 + T('food') * 4), atk: 6 + st * 1.5 + T('fit') * 1.2 + T('crea') * .8,
+    def: 4 + st * 1.2 + T('health') * 1.2 + T('home') * .8, heal: 1 + T('social') * .04, luck: T('learn') * 2, crit: .06 + T('mind') * .01};
+}
+function rkFoeStats(f) {
+  const lvl = f.lvl || 1, boss = rkIsBoss(f);
+  return {max: f.addict ? 200 + (f.tier || 0) * 25 : clamp(Math.round(f.maxHp || 150), 60, 600), atk: 7 + (lvl - 1) * 3 + (boss ? 5 : 0), def: 6 + (lvl - 1) * 2 + (boss ? 4 : 0)};
+}
+function rkPetMoves(p) { return RK_MOVES._all.concat(RK_MOVES[p.line] || []); }
+function rkBossMove(m, i) { const t = m[1] === 'heil' ? 'heal' : (m[2] > 0 ? 'dmg' : 'sup'); return {id: 'b' + i, name: m[0], anim: m[1], type: t, pow: m[2], cd: t === 'heal' ? 5 : t === 'sup' ? 3 : m[2] >= 20 ? 2 : 0, fx: m[3] || []}; }
+
+/* ---------- Start ---------- */
+function rkStart(A) {
+  const p = S.pet, f = A.foe, ps = rkPetStats(p), fs = rkFoeStats(f), boss = rkIsBoss(f);
+  A.btl = {ph: 'intro', max: {pet: ps.max, boss: fs.max}, hp: {pet: ps.max, boss: fs.max}, ps, fs, st: {pet: [], boss: []}, cd: {pet: {}, boss: {}}, used: {}, queue: [], round: 1, bphase: 1,
+    log: [], boss, menu: null, t0: 0, gap: 0, finaleDone: false, nodaze: {pet: -9, boss: -9}};
+  A.hp = {pet: 100, boss: 100}; A.over = null; A.turn = null; A.fx = [];
+  A.ov.insertAdjacentHTML('beforeend', '<div class="rkm" id="rkm"><div class="rkmsg" id="rkmsg"></div><div class="rkbtns" id="rkbtns"></div></div>');
+  rkSay(A, `${rkFoeName(A)}${boss ? ' (BOSS)' : ''} fordert ${rkPN()} heraus!`); rkRender(A);
+}
+function rkSay(A, txt) { const B = A.btl; B.log.push(txt); if (B.log.length > 3) B.log.shift(); const m = document.getElementById('rkmsg'); if (m) m.textContent = B.log.slice(-2).join('\n'); }
+
+/* ---------- Status ---------- */
+const rkHas = (B, who, id) => B.st[who].some(s => s.id === id);
+function rkMul(B, who, key) { let m = 1; B.st[who].forEach(s => { const v = RK_STATUS[s.id][key]; if (v) m *= v; }); return m; }
+function rkAddSt(A, who, id, dur) {
+  const B = A.btl, list = B.st[who], d = RK_STATUS[id]; if (!d) return false;
+  if (id === 'daze') { if (B.round - B.nodaze[who] < 3) return false; B.nodaze[who] = B.round; }
+  if (id === 'buff') B.st[who] = list.filter(s => s.id !== 'debuff'); if (id === 'debuff') B.st[who] = list.filter(s => s.id !== 'buff');
+  const e = B.st[who].find(s => s.id === id); if (e) e.t = Math.max(e.t, dur); else B.st[who].push({id, t: dur});
+  rkSay(A, `${rkName(A, who)}: ${d.n}!`); return true;
+}
+function rkCleanse(A, who, only) {
+  const B = A.btl, bad = only ? [only] : RK_BAD, n = B.st[who].length; B.st[who] = B.st[who].filter(s => !bad.includes(s.id));
+  if (B.st[who].length < n) rkSay(A, `${rkName(A, who)} fühlt sich besser.`);
+}
+function rkFloat(A, who, txt, col, ts) { const P = akPos(A, who); A.fx.push({x: P.x, y: P.y - AK_ATK_SCALE * 16, t0: ts, txt, col}); }
+function rkHeal(A, who, amt, ts) { const B = A.btl; amt = Math.max(1, Math.round(amt)); const before = B.hp[who]; B.hp[who] = Math.min(B.max[who], B.hp[who] + amt); const real = B.hp[who] - before; if (real > 0) { rkFloat(A, who, '+' + real, '#6dff95', ts); } return real; }
+function rkHurt(A, who, dmg, ts) { const B = A.btl; B.hp[who] = Math.max(who === 'pet' ? 1 : 0, B.hp[who] - dmg); A.hurt = {who, t0: ts}; rkFloat(A, who, '-' + dmg, who === 'boss' ? '#ffe14f' : '#ff6a6a', ts); }
+
+/* Effekt-Zeichenfolgen: 'f:poison:70:3' (Gegner) · 's:regen:100:3' (selbst) · 's:cleanse[:status]' · 'h:30' (Heilung in % Max-HP) · 'd:25' (fester Schaden) */
+function rkFxRun(A, user, str, ts) {
+  const B = A.btl, opp = user === 'pet' ? 'boss' : 'pet', q = str.split(':'), k = q[0];
+  if (k === 'h') return rkHeal(A, user, B.max[user] * (+q[1] || 0) / 100 * (user === 'pet' ? B.ps.heal : 1), ts);
+  if (k === 'd') { const d = Math.round(+q[1] || 0); rkHurt(A, opp, d, ts); A.shake = ts + 420; sfx('hit'); return; }
+  const who = k === 'f' ? opp : user; if (q[1] === 'cleanse') return rkCleanse(A, who, q[2]);
+  const chance = (+q[2] || 100) + (user === 'pet' && k === 'f' ? B.ps.luck : 0);
+  if (Math.random() * 100 < chance) rkAddSt(A, who, q[1], +q[3] || 3);
+}
+function rkDamage(A, user, pow, ts) {
+  const B = A.btl, tgt = user === 'pet' ? 'boss' : 'pet', a = user === 'pet' ? B.ps.atk : B.fs.atk, d = tgt === 'pet' ? B.ps.def : B.fs.def;
+  const dd = RK_STATUS.dodge.dodge; if (rkHas(B, tgt, 'dodge') && Math.random() < dd) { rkSay(A, `${rkName(A, tgt)} weicht aus!`); rkFloat(A, tgt, 'MISS', '#7ae0ff', ts); return 0; }
+  let dmg = pow * (a / (a + d * .7 + 4)) * 3 * rkMul(B, user, 'out') * rkMul(B, tgt, 'inn') * (.9 + Math.random() * .2);
+  if (Math.random() < (user === 'pet' ? B.ps.crit : .06)) { dmg *= 1.5; rkSay(A, 'Volltreffer!'); }
+  dmg = Math.max(1, Math.round(dmg)); rkHurt(A, tgt, dmg, ts); A.shake = ts + (pow >= 24 ? 480 : 260); sfx('hit'); return dmg;
+}
+function rkApplyMove(A, who, mv, ts) {
+  const B = A.btl; B.cd[who][mv.id] = mv.cd || 0;
+  if (mv.type === 'dmg') rkDamage(A, who, mv.pow, ts);
+  else if (mv.type === 'heal') { rkHeal(A, who, B.max[who] * mv.pow / 100 * (who === 'pet' ? B.ps.heal : 1), ts); sfx('ok'); }
+  else sfx('sel');
+  (mv.fx || []).forEach(fx => rkFxRun(A, who, fx, ts));
+}
+
+/* ---------- Items: nur echte Items aus dem vorhandenen Inventar ---------- */
+function rkFoodFx(it) {
+  const e = it.eff || {}, fx = [], h = clamp(Math.round((e.h || 0) * .45 + (e.he || 0) * 1.6 + (e.f || 0) * .15), 0, 40);
+  if (h > 0) fx.push('h:' + h); if (e.e >= 10) fx.push('s:regen:100:' + (e.e >= 25 ? 3 : 2));
+  if (e.f >= 15 && it.kind === 'snack') fx.push('s:buff:100:2'); if (e.he > 0 && it.kind !== 'snack') fx.push('s:cleanse:poison');
+  if (it.kind === 'drink' && e.e > 0) fx.push('s:cleanse:slow'); return fx;
+}
+function rkToyFx(it) {
+  let fx = RK_TOY_FX[it.id] ? RK_TOY_FX[it.id].slice() : null; const e = it.eff || {};
+  if (!fx) { fx = [e.f >= 28 ? 'f:daze:45:1' : 'f:confuse:45:2']; if (e.d > 0) fx.push('s:buff:100:3'); if (e.e <= -5) fx.push('s:dodge:100:2'); if (e.he > 0) fx.push('h:' + e.he); if (e.b > 0) fx.push('s:regen:100:3'); }
+  if (S.pet && RK_TOY_RACE[it.id] === S.pet.line) fx = fx.map(x => { const q = x.split(':'); if (q[0] === 'f' || q[0] === 's') { if (q[2] && q[2] !== 'cleanse') q[2] = '100'; if (q[3]) q[3] = String(+q[3] + 1); } return q.join(':'); }).concat(['h:10']);
+  return fx;
+}
+function rkItemList() {
+  const out = [];
+  ITEMS.forEach(it => {
+    let fx = null, count = '';
+    if (it.type === 'food') { if (!(it.free || S.inv[it.id] > 0)) return; fx = rkFoodFx(it); count = it.free ? '∞' : '×' + S.inv[it.id]; }
+    else if (it.type === 'toy') { if (!S.owned[it.id]) return; fx = rkToyFx(it); count = 'Spielzeug'; }
+    else if (it.type === 'special') { if (!(S.inv[it.id] > 0) || !RK_SPECIAL_FX[it.id]) return; fx = RK_SPECIAL_FX[it.id].slice(); count = '×' + S.inv[it.id]; }
+    if (fx && fx.length) out.push({it, fx, count, race: it.type === 'toy' && S.pet && RK_TOY_RACE[it.id] === S.pet.line});
+  });
+  return out;
+}
+function rkFxText(fx) {
+  return fx.map(x => { const q = x.split(':'), k = q[0]; if (k === 'h') return 'Heilt ' + q[1] + ' %'; if (k === 'd') return q[1] + ' Schaden';
+    if (q[1] === 'cleanse') return 'Reinigt'; const d = RK_STATUS[q[1]]; if (!d) return ''; return (k === 'f' ? 'Gegner ' : '') + d.ab + (+q[2] < 100 ? ' ' + q[2] + '%' : ''); }).filter(Boolean).join(' · ');
+}
+
+/* ---------- Boss-KI mit Kampfphasen ---------- */
+function rkBossPick(A, ts) {
+  const B = A.btl, set = RK_BOSS[A.foe.look] || RK_BOSS._default, pct = B.hp.boss / B.max.boss;
+  const n = B.boss ? (pct <= .33 ? 4 : pct <= .66 ? 3 : 2) : (pct <= .5 ? 3 : 2);
+  if (n > B.bphase) { B.bphase = n; rkSay(A, B.boss ? `${rkFoeName(A)} geht in Phase ${n - 1}!` : `${rkFoeName(A)} wird wütend!`); A.shake = ts + 500; if (B.boss) rkAddSt(A, 'boss', 'buff', 2); }
+  const pool = set.slice(0, n).map(rkBossMove).filter(m => !(B.cd.boss[m.id] > 0) && !(m.type === 'heal' && pct > .6));
+  if (!pool.length) return rkBossMove(set[0], 0);
+  const w = []; pool.forEach((m, i) => { for (let k = 0; k <= (i === pool.length - 1 ? 1 : 0); k++) w.push(m); }); return w[Math.floor(Math.random() * w.length)];
+}
+
+/* ---------- Ablauf ---------- */
+function rkChoose(A, act) { const B = A.btl; if (B.ph !== 'menu') return; B.menu = null; B.ph = 'act'; B.queue = [act, {who: 'boss'}, {tick: 1}]; rkRender(A); }
+function rkExec(A, a, ts) {
+  const B = A.btl; if (a.tick) { rkTick(A, ts); B.gap = ts + 650; return; }
+  const who = a.who, nm = rkName(A, who);
+  if (rkHas(B, who, 'daze')) { rkSay(A, `${nm} ist abgelenkt und setzt aus!`); B.st[who] = B.st[who].filter(s => s.id !== 'daze'); B.gap = ts + 1000; return; }
+  if (rkHas(B, who, 'slow') && Math.random() < RK_STATUS.slow.fail) { rkSay(A, `${nm} ist zu langsam!`); B.gap = ts + 1000; return; }
+  if (rkHas(B, who, 'confuse') && Math.random() < RK_STATUS.confuse.self) { const d = Math.max(1, Math.round(B.max[who] * .07)); rkSay(A, `${nm} ist verwirrt und trifft sich selbst!`); rkHurt(A, who, d, ts); sfx('hit'); B.gap = ts + 1000; return; }
+  let mv = a.mv, kind, fn;
+  if (a.item) {
+    const it = a.item.it; if (it.type !== 'toy' && !it.free) { if (!(S.inv[it.id] > 0)) { rkSay(A, 'Nicht mehr im Rucksack.'); B.gap = ts + 700; return; } S.inv[it.id]--; }
+    if (it.type === 'toy') B.used[it.id] = true; try { save(); } catch (e) { logErr('45:rk-save', e); }
+    kind = a.item.fx.some(x => x.startsWith('d:')) ? 'bombe' : a.item.fx.some(x => x.startsWith('h:')) ? 'heil' : a.item.fx.some(x => x.startsWith('f:')) ? 'wirr' : 'aura';
+    rkSay(A, `${nm} setzt ${it.name} ein!`); fn = t => a.item.fx.forEach(x => rkFxRun(A, 'pet', x, t));
+  } else {
+    if (who === 'boss') mv = rkBossPick(A, ts); kind = mv.anim; rkSay(A, `${nm}: ${mv.name}!`); fn = t => rkApplyMove(A, who, mv, t);
+  }
+  A.turn = Object.assign({who, kind, t0: ts, hit: false, apch: 0, fn}, AK_CFG[kind] || RK_FXCFG[kind] || {dur: 1300, imp: .5});
+}
+function rkTick(A, ts) {
+  const B = A.btl;
+  ['pet', 'boss'].forEach(who => {
+    B.st[who].forEach(s => { const d = RK_STATUS[s.id];
+      if (d.dot) { const dmg = Math.max(1, Math.round(B.max[who] * d.dot)); rkHurt(A, who, dmg, ts); rkSay(A, `${rkName(A, who)} leidet unter ${d.n} (-${dmg}).`); }
+      if (d.heal) { const h = rkHeal(A, who, B.max[who] * d.heal, ts); if (h > 0) rkSay(A, `${rkName(A, who)} regeneriert (+${h}).`); }
+      s.t--; });
+    const gone = B.st[who].filter(s => s.t <= 0); B.st[who] = B.st[who].filter(s => s.t > 0); gone.forEach(s => rkSay(A, `${RK_STATUS[s.id].n} bei ${rkName(A, who)} endet.`));
+    Object.keys(B.cd[who]).forEach(k => { if (B.cd[who][k] > 0) B.cd[who][k]--; });
+  });
+}
+function rkWin(A, ts) {
+  const B = A.btl, f = A.foe; B.ph = 'over'; B.endAt = ts + 1900; A.over = {t0: ts, win: 'pet'}; sfx('fanfare');
+  let txt = `${rkPN()} gewinnt!`;
+  if (f.rkWinDay !== dkey()) { const c = 8 + (f.lvl || 1) * 4 + (B.boss ? 6 : 0); f.rkWinDay = dkey(); try { addCoins(c, 'arena-kampf'); save(); } catch (e) { logErr('45:rk-win', e); } txt += ` +${c} Münzen`; }
+  track('rk_win', {foe: f.name}); rkSay(A, txt); rkRender(A);
+}
+function rkAdvance(A, ts) {
+  const B = A.btl, T = A.turn;
+  if (T) {
+    const p = (ts - T.t0) / T.dur; T.apch = p < .3 ? Math.sin(p / .3 * Math.PI / 2) * 18 : p < .45 ? Math.sin((.45 - p) / .15 * Math.PI / 2) * 18 : 0;
+    if (!T.hit && p >= T.imp) { T.hit = true; try { T.fn(ts); } catch (e) { logErr('45:rk-fn', e); } }
+    if (p >= 1) { A.turn = null; B.gap = ts + 380; } return;
+  }
+  if (ts < B.gap) return;
+  if (B.hp.boss <= 0) return rkWin(A, ts);
+  if (B.hp.pet <= 1 && !B.finaleDone) return rkFinaleStart(A, ts);
+  const a = B.queue.shift(); if (a) return rkExec(A, a, ts);
+  B.round++; B.ph = 'menu'; B.menu = 'main'; rkSay(A, `Runde ${B.round} – was tut ${rkPN()}?`); rkRender(A);
+}
+function rkStep(A, ts) {
+  const B = A.btl; if (!B.t0) B.t0 = ts;
+  A.hp.pet = Math.max(1, Math.round(B.hp.pet / B.max.pet * 100)); A.hp.boss = Math.max(B.hp.boss > 0 ? 1 : 0, Math.round(B.hp.boss / B.max.boss * 100));
+  if (B.ph === 'intro') { if (ts - B.t0 > 1300) { B.ph = 'menu'; B.menu = 'main'; rkRender(A); } return; }
+  if (B.ph === 'act') return rkAdvance(A, ts);
+  if (B.ph === 'finale') return rkFinaleStep(A, ts);
+  if (B.ph === 'over' && !B.endShown && ts > B.endAt) { B.endShown = true; rkRender(A); }
+}
+
+/* ---------- Finale: Freunde + Kamehameha ---------- */
+function rkFriends() {
+  const fr = (S.friends || []).slice().sort(() => Math.random() - .5).slice(0, 3), names = ['Pixi', 'Momo', 'Nico', 'Lumi', 'Bobo', 'Zazu', 'Fips', 'Tilda'], keys = Object.keys(LINES);
+  while (fr.length < 3) fr.push({name: names[Math.floor(Math.random() * names.length)], line: keys[Math.floor(Math.random() * keys.length)], stage: rint(2, 6), col: null});
+  return fr.map(f => ({name: String(f.name), line: LINES[f.line] ? f.line : keys[0], stage: clamp(f.stage || 3, 1, 6), col: f.col}));
+}
+function rkFinaleStart(A, ts) {
+  const B = A.btl; B.finaleDone = true; B.ph = 'finale'; B.queue = []; B.menu = null; A.turn = null; B.fin = {t0: ts, fr: rkFriends(), m: []}; rkRender(A);
+  rkSay(A, `${rkPN()} kann nicht mehr … nur noch 1 HP!`); sfx('no');
+}
+function rkFinaleStep(A, ts) {
+  const B = A.btl, F = B.fin, t = ts - F.t0;
+  if (!F.s1 && t > 1500) { F.s1 = 1; rkSay(A, `${F.fr[0].name}, ${F.fr[1].name} und ${F.fr[2].name} eilen herbei!`); sfx('ok'); }
+  if (!F.s2 && t > 3400) { F.s2 = 1; rkSay(A, 'Gemeinsam sammeln sie ihre Kraft …'); }
+  if (!F.s3 && t > 5600) { F.s3 = 1; rkSay(A, 'KA – ME – HA – ME – HAAA!'); sfx('boss'); A.shake = ts + 1800; }
+  if (!F.s4 && t > 6400) { F.s4 = 1; B.hp.boss = 0; A.hurt = {who: 'boss', t0: ts}; }
+  if (t > 8000) { B.hp.boss = 0; rkWin(A, ts); }
+}
+function rkDrawFinale(A, g, ts) {
+  const B = A.btl, F = B.fin; if (!F || B.ph !== 'finale') return; const t = ts - F.t0, s = AK_ATK_SCALE, fl = A.floorY, IW = A.IW, fi = Math.floor(ts / 170), ease = x => x * x * (3 - 2 * x);
+  const P = akPos(A, 'pet'), pk = P.x + s * 10;
+  F.fr.forEach((f, i) => { const key = fi + 'h'; if (!F.m[i] || F.m[i].k !== key) { try { F.m[i] = {k: key, m: buildMonster(f.line, f.stage, {mood: 'happy', frame: fi, look: {col: f.col}})}; } catch (e) { logErr('45:rk-fr', e); return; } }
+    const k = ease(akCl((t - 1300 - i * 350) / 1100)); if (k <= 0) return; const tx = A.px - 22 * (i + 1), x = Math.round(-30 + (tx + 30) * k);
+    drawPet(g, F.m[i].m, x, Math.round(fl - F.m[i].m.geo.bottom - Math.abs(Math.sin(ts / 200 + i)) * 2), {}, fi); });
+  g.save();
+  if (t > 3400 && t < 6400) { const k = akCl((t - 3400) / 2200); czOrb(g, pk, P.y - s * 4, s * (1 + k * 5), ts / 1000);
+    F.fr.forEach((f, i) => czOrb(g, A.px - 22 * (i + 1) + s * 4, P.y - s * 4, s * (.6 + k * 2.4), ts / 1000 + i)); }
+  if (t > 5600 && t < 7600) { const k = akCl((t - 5600) / 300) * akCl((7600 - t) / 400); czBeam(g, {x: pk, y: P.y - s * 4, dir: 1, w: s * 7 * k + 1}, ts);
+    g.fillStyle = `rgba(255,255,255,${.35 * k})`; g.fillRect(0, 0, IW, A.IH); }
+  g.restore();
+}
+
+/* ---------- Zeichnen: Status-Chips, HP-Zahlen, neue Effekte ---------- */
+function rkDraw(A, g, ts) {
+  const B = A.btl, IW = A.IW, bw = Math.min(60, Math.floor(IW / 2 - 8)), y = A.hudY + 16; g.save(); g.textBaseline = 'top'; g.textAlign = 'left'; g.font = `6px 'Press Start 2P', monospace`;
+  g.fillStyle = '#000'; g.fillText(`${B.hp.pet}/${B.max.pet}`, 5, A.hudY + 7 + 9); g.fillStyle = '#fff'; g.fillText(`${B.hp.pet}/${B.max.pet}`, 4, A.hudY + 7 + 8);
+  const sx = IW - 4 - bw; g.fillStyle = '#000'; g.fillText(`${Math.max(0, B.hp.boss)}/${B.max.boss}`, sx + 1, A.hudY + 7 + 9); g.fillStyle = '#fff'; g.fillText(`${Math.max(0, B.hp.boss)}/${B.max.boss}`, sx, A.hudY + 7 + 8);
+  ['pet', 'boss'].forEach(who => B.st[who].forEach((s, i) => { const d = RK_STATUS[s.id], x = who === 'pet' ? 4 + (i % 2) * 31 : IW - 4 - bw + (i % 2) * 31, yy = y + 8 + Math.floor(i / 2) * 9;
+    g.fillStyle = '#000'; g.fillRect(x, yy, 29, 8); g.fillStyle = d.col; g.fillRect(x + 1, yy + 1, 27, 6); g.fillStyle = '#1a1030'; g.fillText(d.ab + s.t, x + 2, yy + 1); }));
+  g.restore(); rkDrawFinale(A, g, ts);
+  if (B.ph === 'finale' && ts - B.fin.t0 > 5600) { const t = ts - B.fin.t0; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `14px 'Press Start 2P', monospace`; g.fillStyle = '#000'; g.fillText('KAMEHAMEHA!', IW / 2 + 1, A.IH * .3 + 1); g.fillStyle = '#7ae0ff'; g.fillText('KAMEHAMEHA!', IW / 2, A.IH * .3 + (Math.floor(t / 60) % 2)); g.restore(); }
+}
+/* Neue kleine Kampf-Effekte (zusätzlich zu den vorhandenen Zerstörungs-Animationen) – aufgerufen aus akAtk (default) */
+function rkFx(A, g, T, ts) {
+  const p = (ts - T.t0) / T.dur, s = AK_ATK_SCALE, F = akPos(A, T.who), D = akPos(A, T.who === 'pet' ? 'boss' : 'pet'), dir = T.who === 'pet' ? 1 : -1;
+  const plus = (x, y, c) => { g.fillStyle = c; g.fillRect(x - 1, y - 4, 3, 9); g.fillRect(x - 4, y - 1, 9, 3); };
+  g.save();
+  switch (T.kind) {
+    case 'schlag': if (p > .3 && p < .8) { const k = (p - .3) / .5, cy = D.y - s * 6; g.strokeStyle = '#fff3b0'; g.lineWidth = 3;
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + k, r1 = s * (3 + k * 3), r2 = s * (6 + k * 7); g.beginPath(); g.moveTo(D.x + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.lineTo(D.x + Math.cos(a) * r2, cy + Math.sin(a) * r2); g.stroke(); }
+      g.fillStyle = `rgba(255,255,255,${.5 * (1 - k)})`; g.beginPath(); g.arc(D.x, cy, s * (4 + k * 5), 0, 7); g.fill(); } break;
+    case 'heil': for (let i = 0; i < 10; i++) { const ph = (p * 1.2 + i * .1) % 1; g.globalAlpha = Math.sin(ph * Math.PI) * akCl((1 - p) * 4); plus(F.x + Math.sin(i * 2.3) * s * 7, F.y - s * 4 - ph * s * 22, '#7dff9a'); } break;
+    case 'aura': { const r = s * (6 + p * 10); g.globalAlpha = akCl(1 - p); g.strokeStyle = '#ffd23f'; g.lineWidth = 3; g.beginPath(); g.ellipse(F.x, F.y - s * 5, r, r * .8, 0, 0, 7); g.stroke();
+      g.fillStyle = '#ffe98a'; for (let i = 0; i < 3; i++) { const ph = (p * 1.3 + i * .25) % 1, x = F.x + (i - 1) * s * 5, yy = F.y - ph * s * 20; g.beginPath(); g.moveTo(x, yy - 6); g.lineTo(x + 5, yy); g.lineTo(x - 5, yy); g.fill(); } break; }
+    case 'gift': if (p > .2) for (let i = 0; i < 12; i++) { const ph = (ts / 700 + i * .17) % 1; g.globalAlpha = (1 - ph) * .85; g.fillStyle = i % 2 ? '#9b5cff' : '#6fe06a'; g.beginPath(); g.arc(D.x + Math.sin(i * 5) * s * 6, D.y - ph * s * 20, 3 + i % 3, 0, 7); g.fill(); } break;
+    case 'wirr': if (p > .3) for (let i = 0; i < 4; i++) { const a = ts / 180 + i * Math.PI / 2; plus(D.x + Math.cos(a) * s * 6, D.y - s * 18 + Math.sin(a) * s * 2, '#ffe14f'); } break;
+    case 'schwach': if (p > .3) { g.fillStyle = '#ff6a6a'; for (let i = 0; i < 3; i++) { const yy = D.y - s * 18 + ((p * 2 + i * .3) % 1) * s * 14, x = D.x + (i - 1) * s * 5; g.beginPath(); g.moveTo(x - 5, yy - 5); g.lineTo(x + 5, yy - 5); g.lineTo(x, yy + 4); g.fill(); } } break;
+  }
+  g.restore();
+}
+
+/* ---------- Menü (DOM über dem Canvas) ---------- */
+function rkRender(A) {
+  const B = A.btl, box = document.getElementById('rkbtns'); if (!box) return; box.innerHTML = '';
+  const btn = (html, fn, dis, cls) => { const b = document.createElement('button'); b.className = 'rkb ' + (cls || ''); b.innerHTML = html; if (dis) b.disabled = true; else b.onclick = () => { sfx('sel'); fn(); }; box.appendChild(b); return b; };
+  const back = () => btn('◀ ZURÜCK', () => { B.menu = 'main'; rkRender(A); }, false, 'rkback');
+  if (B.ph === 'over') { if (!B.endShown) return; btn('NOCHMAL', () => akFight(A.foe)); btn('ZURÜCK', () => akPick()); return; }
+  if (B.ph !== 'menu') return;
+  if (B.menu === 'main') {
+    btn('⚔ ANGRIFF', () => { B.menu = 'dmg'; rkRender(A); }); btn('✦ FÄHIGKEIT', () => { B.menu = 'sup'; rkRender(A); });
+    btn('🎒 ITEM', () => { B.menu = 'item'; rkRender(A); }); btn('☰ INFO', () => { rkSay(A, `${rkPN()} Stufe ${S.pet.stage} · ATK ${Math.round(B.ps.atk)} DEF ${Math.round(B.ps.def)}`); }, false, 'rkinfo'); return;
+  }
+  if (B.menu === 'dmg' || B.menu === 'sup') {
+    const all = rkPetMoves(S.pet).filter(m => B.menu === 'dmg' ? m.type === 'dmg' : m.type !== 'dmg');
+    all.forEach(m => { const cd = B.cd.pet[m.id] || 0, locked = m.stage > (S.pet.stage || 1);
+      const meta = locked ? 'ab Stufe ' + m.stage : cd > 0 ? 'Pause ' + cd : [m.type === 'dmg' ? 'Stärke ' + m.pow : m.type === 'heal' ? 'Heilt ' + m.pow + ' %' : '', rkFxText(m.fx)].filter(Boolean).join(' · ');
+      btn(`<b>${locked ? '???' : esc(m.name)}</b><small>${esc(meta)}</small>`, () => rkChoose(A, {who: 'pet', mv: m}), locked || cd > 0, locked ? 'rklock' : ''); });
+    back(); return;
+  }
+  if (B.menu === 'item') {
+    const list = rkItemList(); if (!list.length) rkSay(A, 'Keine Items mit Kampfwirkung im Rucksack.');
+    list.forEach(x => { const used = B.used[x.it.id];
+      btn(`<b>${esc(x.it.name)} <i>${esc(x.count)}</i></b><small>${used ? 'schon benutzt' : esc((x.race ? '★ ' : '') + rkFxText(x.fx))}</small>`, () => rkChoose(A, {who: 'pet', item: x}), !!used); });
+    back();
+  }
+}
+/* ================= VIEW: ARENA ================= */
 function viewArena() {
   creditAddicts();
   const addicts = S.foes.filter(f => f.addict), habitsF = S.foes.filter(f => !f.addict);
@@ -17564,7 +18041,7 @@ function walkDoorScreen() {
 // Ruhezone (Konzept B): Quest-Reiter oder Fenster mit Eingabefeld → draußen keine Geräusche.
 function walkQuiet() { return typeof soundQuiet === 'function' ? soundQuiet() : !!(S.ui && S.ui.tab === 'quests'); } // v3.180: zentrale Ruhe-Regel (31-audio.js)
 function walkSnd(n, force) {
-  const o = _wk && _wk.o, ts = performance.now(); if (walkQuiet()) return;
+  const o = _wk && _wk.o, ts = performance.now(); if (walkQuiet() || (typeof screenCovered === 'function' && screenCovered())) return;
   if (!force && o && ts - (o.snd || 0) < WALK_CFG.sndMs) return; if (o) o.snd = ts;
   if (typeof lifeSnd === 'function') lifeSnd(n); else sfx(n);
 }
@@ -18909,7 +19386,7 @@ function bubFrame(ts) {
 }
 function bubHide() { if (!_bub.el) return; taktDel('bub'); _bub.el.remove(); _bub.el = null; _bub.sz = 0; }
 function bubPop() { const el = _bub.el; if (!el) return; _bub.popped = true; taktDel('bub'); el.classList.add('pop'); walkSnd('blub', true); setTimeout(() => { if (_bub.el === el) { el.remove(); _bub.el = null; } }, 320); toast('Blase geplatzt – sie kommt wieder, wenn du die App neu öffnest.', 2600); }
-setInterval(() => { try { if (walkOut() && !_bub.popped && !document.querySelector('#mod .sheet') && !document.getElementById('walktoy') && !(typeof czHold === 'function' && czHold())) bubShow();   /* v3.242: während der Zerstörung keine Blase (Tipp = aufräumen) */ else if (_bub.el && !_bub.el.classList.contains('pop') && !walkBubbleOn()) bubHide(); if (_bub.el && walkBubbleOn()) _bub.el.style.pointerEvents = document.querySelector('#mod .sheet') ? 'none' : '';   /* v3.264: über einem offenen Fenster schwebt die Blase mit, lässt aber Tipps durch */ } catch (e) { logErr('bub', e); } }, 500);
+setInterval(() => { try { if ((typeof screenCovered === 'function' && screenCovered())) return; if (walkOut() && !_bub.popped && !document.querySelector('#mod .sheet') && !document.getElementById('walktoy') && !(typeof czHold === 'function' && czHold())) bubShow();   /* v3.242: während der Zerstörung keine Blase (Tipp = aufräumen) */ else if (_bub.el && !_bub.el.classList.contains('pop') && !walkBubbleOn()) bubHide(); if (_bub.el && walkBubbleOn()) _bub.el.style.pointerEvents = document.querySelector('#mod .sheet') ? 'none' : '';   /* v3.264: über einem offenen Fenster schwebt die Blase mit, lässt aber Tipps durch */ } catch (e) { logErr('bub', e); } }, 500);
 /* ---------- v3.264: Pixelmonster in der Rucksack-Blase ----------
    Draußen kann man das Pixelmonster hochnehmen (Finger halten) und über die Rucksack-Blase ziehen: sie leuchtet gelb auf.
    Loslassen = es wird in die Blase gesteckt (Zustand 'bubble', Blase wächst um die Figur) und schwebt mit ihr durch den
@@ -19504,15 +19981,16 @@ function otImpulse(x, y, r, power = 900) {
     q.vx += (dx / (d || 1)) * f; q.vy = Math.min(q.vy, -Math.abs(f) * .7 - 120); q.plat = null; q.sq = .4; });
 }
 function otRemember() { const L = outToys(); _ot.items.forEach(q => { const t = L.find(z => z.id === q.id); if (t) { t.fx = q.x / innerWidth; t.fy = clamp(q.y, 0, innerHeight) / innerHeight; } }); }
+const OT_SPAN = 96;   // v3.305: Kantenlänge der Spielzeug-Leinwand in Pixel-Einheiten (vorher 30 → Rakete/Frisbee wurden bei der Antipp-Animation abgeschnitten)
 function otDrawPixel(c, q, B) { // pixelige Fassung (wie im Zimmer) – mittig in die Leinwand
-  const it = ITEM[q.id]; if (!it) return; const k = otK(), tc = _ot.tc || (_ot.tc = Object.assign(document.createElement('canvas'), { width: W, height: H })), x2 = tc.getContext('2d');
-  x2.imageSmoothingEnabled = false; x2.clearRect(0, 0, W, H); const old = LCD_MODE; LCD_MODE = false;
+  const it = ITEM[q.id]; if (!it) return; const S2 = OT_SPAN, tc = _ot.tc || (_ot.tc = Object.assign(document.createElement('canvas'), { width: S2, height: S2 })), x2 = tc.getContext('2d');
+  x2.imageSmoothingEnabled = false; x2.clearRect(0, 0, S2, S2); const old = LCD_MODE; LCD_MODE = false;
   const tp = typeof toyTapPose === 'function' ? toyTapPose(q) : { dx: 0, dy: 0, flip: null }, cols = (S.tint && S.tint[q.id]) ? [S.tint[q.id], ...it.c.slice(1)] : it.c, f = FRAME;
-  const bx = 35 + (tp.dx || 0), by = 40 + (tp.dy || 0), flip = tp.flip != null ? tp.flip : q.id === 'kreisel' ? Math.floor(f / 3) % 2 === 1 : q.vx < 0;
+  const bx = S2 / 2 - 5 + (tp.dx || 0), by = S2 / 2 - 5 + (tp.dy || 0), flip = tp.flip != null ? tp.flip : q.id === 'kreisel' ? Math.floor(f / 3) % 2 === 1 : q.vx < 0;   // Bild (10×10) mittig
   drawSpr(x2, it.spr, bx, by, cols, 1, flip);
-  if (q.id === 'blasen') for (let j = 0; j < 4; j++) { const yy = 38 - ((f * .6 + j * 11 + q.ph * 9) % 28), xx = bx + 5 + Math.round(Math.sin(f / 9 + j) * 5); if (yy > 10) { P(x2, xx, yy, '#bff4ff'); P(x2, xx + 1, yy, '#bff4ff'); P(x2, xx, yy - 1, '#ffffff'); } }
-  if (typeof toyTapFx === 'function') toyTapFx(x2, tp, bx, by);
-  LCD_MODE = old; c.imageSmoothingEnabled = false; const s = B / (30 * k); c.drawImage(tc, 40 - 15, 45 - 15, 30, 30, -B / 2, -B / 2, 30 * k * s, 30 * k * s);
+  if (q.id === 'blasen') for (let j = 0; j < 4; j++) { const yy = S2 / 2 - 7 - ((f * .6 + j * 11 + q.ph * 9) % 28), xx = bx + 5 + Math.round(Math.sin(f / 9 + j) * 5); if (yy > 13) { P(x2, xx, yy, '#bff4ff'); P(x2, xx + 1, yy, '#bff4ff'); P(x2, xx, yy - 1, '#ffffff'); } }
+  if (typeof toyTapFx === 'function') toyTapFx(x2, tp, bx, by, { w: S2, h: S2 });
+  LCD_MODE = old; c.imageSmoothingEnabled = false; c.drawImage(tc, 0, 0, S2, S2, -B / 2, -B / 2, B, B);
 }
 function otFrame(ts) {
   if (!_ot.cv) return taktDel('toys'); const cv = _ot.cv, c = cv.getContext('2d');
@@ -19527,7 +20005,7 @@ function otFrame(ts) {
 }
 /* Eigene Leinwand je Spielzeug zeichnen und hinstellen. Liegt es auf mitscrollendem Inhalt → im Dokument verankert (absolute). */
 function otPlace(q, ts, c) {
-  const k = otK(), B = Math.round(30 * k), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const k = otK(), B = Math.round(OT_SPAN * k), dpr = Math.min(2, window.devicePixelRatio || 1);
   if (!q.cv || !q.cv.isConnected) { const e = document.createElement('canvas'); e.className = 'otoy'; e.width = Math.round(B * dpr); e.height = Math.round(B * dpr); e.style.width = B + 'px'; e.style.height = B + 'px'; document.body.appendChild(e); q.cv = e; }
   const cv = q.cv, x = cv.getContext('2d'); if (cv.width !== Math.round(B * dpr)) { cv.width = cv.height = Math.round(B * dpr); cv.style.width = cv.style.height = B + 'px'; }
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(dpr, 0, 0, dpr, B / 2 * dpr, B / 2 * dpr);
@@ -23427,7 +23905,7 @@ const PXY_CFG = {
   eps: .002,                     // darunter wird nicht mehr nachgezeichnet
   glareMin: .05, glareMax: .16,  // Deckkraft des Reflexes (dezent)
   shiftX: 26, shiftY: 18,        // Weg des Reflexes in % der Displaygröße
-  nubR: 22, dead: .16            // Analog-Nub: Weg in Entwurfs-px, Totzone
+  nubR: 30, dead: .16            // Analog-Nub: Weg in Entwurfs-px, Totzone
 };
 /* Tasten: id → [Beschriftung, Bedeutung für Spiele] – die Belegung gilt für alle späteren PXY-Spiele (docs/21-pxy-konsole.md) */
 const PXY_KEYS = {
@@ -23640,7 +24118,7 @@ function pxyHtml() {
       </div>
       <div class="pxymid">
         <div class="pxybezel"><div class="pxyscr" style="width:${C.lcdCss}px;height:${lh}px"><canvas id="pxycv" width="${C.lcdW}" height="${C.lcdH}" aria-label="PXY-Display"></canvas><i class="pxygloss"></i><i class="pxyglare"></i></div></div>
-        <div class="pxyrow">${B('home', 'pxysys home', '<span>HOME</span>')}<span class="pxylogo">PXY</span>${B('select', 'pxysys', '<span>SELECT</span>')}${B('start', 'pxysys', '<span>START</span>')}</div>
+        <div class="pxyrow">${B('home', 'pxysys home', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5 8.5V16h3.6v-4.2h2.8V16H15V8.5"/></svg>')}<span class="pxylogo">PXY</span>${B('select', 'pxysys', '<span>SELECT</span>')}${B('start', 'pxysys', '<span>START</span>')}</div>
       </div>
       <div class="pxyright">
         <div class="pxyface">${B('triangle', 'pf tri', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5 17 16H3z"/></svg>')}${B('circle', 'pf cir', '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.2"/></svg>')}${B('cross', 'pf crs', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5 15.5 15.5M15.5 4.5 4.5 15.5"/></svg>')}${B('square', 'pf sqr', '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.2" y="4.2" width="11.6" height="11.6"/></svg>')}</div>
@@ -23648,7 +24126,7 @@ function pxyHtml() {
       </div>
     </div>
     ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
-    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}<div class="pxyob pxyst" data-k="stick" role="group" aria-label="Analog-Stick"><i class="pxystk"></i></div></div>
+    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['select', 'SELECT'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}<div class="pxyob pxyst" data-k="stick" role="group" aria-label="Analog-Stick"><i class="pxystk"></i></div></div>
   </div>
   <button type="button" class="pxyfs" data-fs="1" aria-label="Vollbild" aria-pressed="false" title="Vollbild"><svg class="fsin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg><svg class="fsout" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg></button><button type="button" class="pxyfs mv" data-mv="1" aria-label="Tasten verschieben" aria-pressed="false" title="Tasten verschieben"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M10 2.5 7.5 5M10 2.5 12.5 5M10 17.5 7.5 15M10 17.5 12.5 15M2.5 10 5 7.5M2.5 10 5 12.5M17.5 10 15 7.5M17.5 10 15 12.5"/></svg></button><button type="button" class="pxyfs rs" data-rs="1" aria-label="Tasten zurücksetzen" title="Tasten zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3"/></svg></button>
   <div class="pxyedp" role="group" aria-label="Tasten anpassen"><span class="pxyedt" data-edt>ALLE</span><label>Größe<input type="range" min="60" max="180" step="5" value="100" data-sz aria-label="Größe der Taste"></label><label>Sichtbar<input type="range" min="30" max="100" step="5" value="100" data-op aria-label="Sichtbarkeit der Tasten"></label><button type="button" class="pxyedall" data-all="1">ALLE</button></div>`;
@@ -23696,12 +24174,17 @@ function pxyScaleFull(w, h, dpr = 1) {
   if (n < 1) return { k: +Math.min(w / C.lcdCss, h / lh).toFixed(4), n: 0 };
   return { k: +(n * C.gameW / dpr / C.lcdCss).toFixed(4), n };
 }
+/* v3.306: Wechsel Vollbild ↔ Normal ohne Flackern: Gehäuse kurz unsichtbar (#pxy.swap), bis die Fenstergröße sich beruhigt hat, dann einmal sauber neu anpassen */
+function pxySwap() {
+  const el = document.getElementById('pxy'); if (!el) return; el.classList.add('swap'); clearTimeout(_pxy.swapT);
+  _pxy.swapT = setTimeout(() => { const e2 = document.getElementById('pxy'); if (!e2) return; pxyFit(); requestAnimationFrame(() => requestAnimationFrame(() => { const e3 = document.getElementById('pxy'); if (e3) e3.classList.remove('swap'); })); }, 220);
+}
 function pxyFull(on) {
   const el = document.getElementById('pxy'); if (!el) return;
   if (on === undefined) on = !el.classList.contains('full');
   el.classList.toggle('full', !!on); if (!on) el.classList.remove('edit');
   const b = el.querySelector('[data-fs]'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild'); b.title = on ? 'Vollbild beenden' : 'Vollbild'; }
-  pxyReleaseAll(); pxyFit();
+  pxyReleaseAll(); pxySwap(); pxyFit();
   try {   // Browser/PC: zusätzlich echtes Vollbild (in der App sind die Android-Leisten schon aus)
     if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(e => logErr('pxy:fs', e));
     else if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e));
@@ -23779,10 +24262,12 @@ function pxyBind(el) {
     const q = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); pxyHomeTap((q.x / C.lcdCss + .5) * C.lcdW, (q.y / lh + .5) * C.lcdH);
   });
   // v3.304: Analog-Stick im Vollbild (nur Spiele mit stick: true): Achsen wie der Nub (pxyAxis), dazu ab halbem Ausschlag die Richtungstasten (Menüs, ▼ = Bremse)
+  /* v3.306: Stick/Nub lösen immer auch Richtungstasten aus (wie ein zweites Steuerkreuz) – gedrückt/losgelassen wird nur, was dieser Stick selbst gesetzt hat */
+  const mkDirs = () => { let cur = []; return L => { ['up', 'down', 'left', 'right'].forEach(k => { const on = L.includes(k), was = cur.includes(k); if (on !== was) pxyKey(k, on); }); cur = L.slice(); }; };
   const st = el.querySelector('.pxyst'), sk = st && st.querySelector('.pxystk');
   if (st) {
     let pid = null;
-    const dirs = L => ['up', 'down', 'left', 'right'].forEach(k => pxyKey(k, L.includes(k)));
+    const dirs = mkDirs();
     const mv = e => {
       const r = st.getBoundingClientRect(), c = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)), h = pxyLocal(r.width / 2, 0), rad = Math.hypot(h.x, h.y) * .85;
       const a = pxyNubAxis(c.x, c.y, rad, .1); _pxy.ax = a.x; _pxy.ay = a.y; dirs(pxyDpadDir(c.x, c.y, rad * .5));
@@ -23796,12 +24281,12 @@ function pxyBind(el) {
   // Analog-Nub
   const nb = el.querySelector('[data-nub]'), kn = nb && nb.querySelector('.pxynubk');
   if (nb) {
-    let pid = null, ox = 0, oy = 0;
-    const mv = e => { const q = pxyLocal(e.clientX - ox, e.clientY - oy), a = pxyNubAxis(q.x, q.y); _pxy.ax = a.x; _pxy.ay = a.y;
+    let pid = null, ox = 0, oy = 0; const ndirs = mkDirs();
+    const mv = e => { const q = pxyLocal(e.clientX - ox, e.clientY - oy), a = pxyNubAxis(q.x, q.y); _pxy.ax = a.x; _pxy.ay = a.y; ndirs(pxyDpadDir(q.x, q.y, PXY_CFG.nubR * .5));
       const m = Math.min(1, Math.hypot(q.x, q.y) / PXY_CFG.nubR) * PXY_CFG.nubR * .45, ang = Math.atan2(q.y, q.x); kn.style.transform = Math.hypot(q.x, q.y) > 1 ? `translate(${(Math.cos(ang) * m).toFixed(1)}px,${(Math.sin(ang) * m).toFixed(1)}px)` : ''; };
     nb.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; ox = e.clientX; oy = e.clientY; try { nb.setPointerCapture(pid); } catch (x) { logErr('pxy:ncap', x); } nb.classList.add('dn'); });
     nb.addEventListener('pointermove', e => { if (e.pointerId === pid) mv(e); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => nb.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; _pxy.ax = _pxy.ay = 0; kn.style.transform = ''; nb.classList.remove('dn'); }));
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => nb.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; _pxy.ax = _pxy.ay = 0; ndirs([]); kn.style.transform = ''; nb.classList.remove('dn'); }));
   }
 }
 function pxyLock(on) {
@@ -23823,7 +24308,7 @@ function pxyOpen() {
   if (document.fonts && document.fonts.load) document.fonts.load('48px "Press Start 2P"').then(() => { if (pxyActive() && !_pxy.game) pxyIdle(); }).catch(e => logErr('pxy:font', e));
   pxyTiltStart(); pxyGpStart();
   const on = (t, n, f, o) => { t.addEventListener(n, f, o); _pxy.off.push(() => t.removeEventListener(n, f, o)); };
-  on(window, 'resize', () => { pxyFit(); });
+  on(window, 'resize', () => { pxyFit(); const e = document.getElementById('pxy'); if (e && e.classList.contains('swap')) pxySwap(); });
   on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) { const e2 = document.getElementById('pxy'); if (e2 && e2.classList.contains('full')) pxyFull(false); } });
   on(window, 'gamepadconnected', () => pxyGpStart());
   on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
@@ -23836,7 +24321,8 @@ function pxyClose() {
   pxyStopGame(); pxyTiltStop(); pxyGpStop(); _pxy.off.splice(0).forEach(f => { try { f(); } catch (e) { logErr('pxy:off', e); } });
   _pxy.down.clear(); _pxy.ax = _pxy.ay = _pxy.pax = _pxy.pay = 0;
   try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e)); } catch (e) { logErr('pxy:fs', e); }
-  el.remove(); document.body.classList.remove('pxyopen');
+  clearTimeout(_pxy.swapT); el.remove(); document.body.classList.remove('pxyopen');
+  if (window.pyResize && window.pyResize.debounced) window.pyResize.debounced();   // v3.306: Größe/Drehung nach dem Schließen nachholen
   if (typeof saverSysBars === 'function') saverSysBars(false);
   pxyLock(false);
 }
@@ -23853,7 +24339,8 @@ function pxyClose() {
    Spielstand: S.pxy = { games: { <id>: {...} } } – wird bei Bedarf angelegt (kein Schema-Sprung, wie fwState). */
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
-  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] }
+  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
+  { id: 'pixel-hopper', name: 'PIXEL HOPPER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 
@@ -23935,14 +24422,107 @@ function pxyHomeTap(x, y) {
   if (_pxy.game || _pxh.busy) return; const i = pxyHomeTiles().findIndex((g, j) => { const b = pxyTileBox(j); return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; });
   if (i < 0) return; if (i === _pxh.sel) return pxyHomeKey('cross', true); _pxh.sel = i; pxyHomeDraw();
 }
-function pxyTileBox(i) { const n = pxyHomeTiles().length, w = 92, gap = 14, x0 = (PXY_CFG.lcdW - (n * w + (n - 1) * gap)) / 2; return { x: x0 + i * (w + gap), y: 92, w, h: 92 }; }
-function pxyTileArt(c, g, b, on) {   // eigenes Kachelbild: Pixel-Kart in Spielfarben
-  if (g.soon) { c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '28px "Press Start 2P", monospace'; c.fillStyle = on ? '#ffffff' : 'rgba(255,255,255,.45)'; c.fillText('?', b.x + b.w / 2, b.y + b.h / 2 + 2); c.textBaseline = 'top'; return; }
-  const [c1, c2, c3] = g.col || ['#ff4fa3', '#24dbe5', '#ffd335'], u = 4, ox = b.x + b.w / 2 - 9 * u, oy = b.y + 22;
-  const K = ['.....aa.....', '....abba....', '..ccbbbbcc..', '.cccccccccc.', 'dcccccccccccd', 'dd.ee..ee.dd', '...ee..ee...'];
-  const col = { a: c3, b: '#ffffff', c: c1, d: '#1a1626', e: c2 };
-  K.forEach((row, y) => [...row].forEach((ch, x) => { if (col[ch]) { c.fillStyle = col[ch]; c.fillRect(ox + x * u * 1.5, oy + y * u, u * 1.5, u); } }));
-  if (on) { c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(b.x + 10, b.y + 6, 3, 3); c.fillRect(b.x + b.w - 14, b.y + 12, 2, 2); }
+function pxyTileBox(i) { const n = pxyHomeTiles().length, w = 106, gap = 18, x0 = (PXY_CFG.lcdW - (n * w + (n - 1) * gap)) / 2; return { x: x0 + i * (w + gap), y: 36, w, h: 150 }; }
+/* v3.306: Spiel-Cover im Hochformat wie eine Spielehülle (Pixel Racing: Sonnenuntergang, zwei Monde, Rennstrecke mit Regenbogen-Randsteinen, Kart, Logo, PXY-Leiste).
+   Wird einmal in eine eigene Leinwand gezeichnet und zwischengespeichert (Startbildschirm zeichnet nur bei Eingabe, kein Dauer-Neuzeichnen). */
+function pxyCoverRacing(w, h) {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
+  const R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
+  const HZ = 86, cx = w / 2;
+  // Himmel: Lila → Pink → Orange in Pixelbändern
+  const bands = ['#1d0846', '#2a0b5e', '#3d1070', '#561578', '#7a1a82', '#a21f88', '#cc2a86', '#ee4a86', '#ff7a7a', '#ffa86a', '#ffd27a'];
+  bands.forEach((col, i) => R(0, i * HZ / bands.length, w, Math.ceil(HZ / bands.length) + 1, col));
+  [[8, 6], [20, 42], [34, 12], [58, 5], [92, 10], [100, 30], [14, 62], [96, 56], [46, 46]].forEach(([x, y], i) => R(x, y, i % 3 ? 1 : 2, i % 3 ? 1 : 2, '#fff7d6'));
+  // zwei Monde
+  const moon = (mx, my, r, col, sh) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r) R(mx + x, my + y, 1, 1, (x + y > r * .5) ? sh : col); };
+  moon(78, 56, 10, '#fff1c9', '#e0c690'); R(74, 52, 3, 3, '#e8d3a0'); R(80, 59, 2, 2, '#e8d3a0');
+  moon(24, 50, 5, '#b9f3ff', '#7fc6dc');
+  // Sonnenband am Horizont + ferne Pilzhügel
+  R(0, HZ - 5, w, 5, '#ffe29a'); [[12, 12], [40, 18], [72, 14], [96, 10]].forEach(([x, r]) => { for (let y = 0; y < r * .55; y++) { const hw = Math.round(Math.sqrt(Math.max(0, r * r - (r - y * 1.8) * (r - y * 1.8)))); R(x - hw / 2 * .9, HZ - 1 - y, hw * .9, 1, y % 5 === 4 ? '#3a1466' : '#2a0f4e'); } });
+  // Boden: Gras-Streifen und Strecke in Perspektive, leichte Linkskurve
+  for (let y = HZ; y < h; y++) {
+    const t = (y - HZ) / (h - HZ), z = 1 / (t + .09), st = Math.floor(z * 1.7) % 2, bend = (1 - t) * (1 - t) * -16, half = 3 + t * 66, cc = cx + bend;
+    R(0, y, w, 1, st ? '#1b6b52' : '#145a45');
+    const cw = Math.max(1, half * .2), rainbow = ['#ff4fa3', '#24dbe5', '#ffd335', '#9b5cff'][Math.floor(z * 1.7) % 4];
+    R(cc - half - cw, y, cw, 1, st ? rainbow : '#ffffff'); R(cc + half, y, cw, 1, st ? rainbow : '#ffffff');
+    R(cc - half, y, half * 2, 1, st ? '#3b3660' : '#35305a');
+    if (Math.floor(z * 1.1) % 2 === 0) R(cc - Math.max(.5, half * .03), y, Math.max(1, half * .06), 1, '#ffd335');
+  }
+  // Kart (Pixel-Sprite 13 × 9, ×3) mit Pixelmon-Fahrer
+  const K = ['....hhhh.....', '...hhyyhh....', '...hyeyyh....', '...hhyyhh....', '..ppppppp....', '.pppwwwwppp..', 'ppppppppppppp', 'dpppppppppppd', 'dddd.....dddd'];
+  const col = { h: '#ffd335', y: '#ffe98a', e: '#1a1030', p: '#ff4fa3', w: '#ffffff', d: '#14101f' }, u = 3, kx = Math.round(cx - 6.5 * u + 2), ky = 108;
+  R(kx - 2, ky + 9 * u, 13 * u + 4, 3, 'rgba(0,0,0,.35)');
+  K.forEach((row, yy) => [...row].forEach((ch, xx) => { if (col[ch]) R(kx + xx * u, ky + yy * u, u, u, col[ch]); }));
+  R(kx + 4 * u, ky + 4 * u, u, u, '#24dbe5'); R(kx + 8 * u, ky + 6 * u, u, u, '#24dbe5');   // Zierstreifen
+  // Tempo-Streifen
+  [[4, 100, 16], [10, 112, 12], [84, 104, 16], [92, 118, 10], [2, 126, 12]].forEach(([x, y, l]) => R(x, y, l, 1, 'rgba(255,255,255,.7)'));
+  // Logo: PIXEL / RACING mit dunkler Kontur und Farbverlauf
+  const fontOk = !document.fonts || !document.fonts.check || document.fonts.check('12px "Press Start 2P"');
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  const logo = (t, y, sz, c1, c2) => { c.font = sz + 'px "Press Start 2P", monospace'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = '#150a30'; c.strokeText(t, cx + 1, y + 2); c.fillStyle = '#ff4fa3'; c.fillText(t, cx + 2, y + 3);
+    const g = c.createLinearGradient(0, y, 0, y + sz); g.addColorStop(0, c1); g.addColorStop(1, c2); c.lineWidth = 3; c.strokeStyle = '#150a30'; c.strokeText(t, cx, y); c.fillStyle = g; c.fillText(t, cx, y); };
+  logo('PIXEL', 8, 15, '#fff7a8', '#ffb02e'); logo('RACING', 28, 12, '#aef6ff', '#24dbe5');
+  // Cover-Rahmen + PXY-Leiste unten
+  R(0, h - 12, w, 12, '#0b0c10'); R(0, h - 12, w, 1, '#3b4050');
+  c.font = '6px "Press Start 2P", monospace'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#e6e9ef'; c.fillText('PXY', 5, h - 5);
+  ['#ff4fa3', '#24dbe5', '#ffd335', '#9b5cff'].forEach((cl, i) => R(w - 30 + i * 6, h - 8, 4, 4, cl));
+  R(0, 0, w, 1, 'rgba(255,255,255,.35)'); R(0, 0, 1, h, 'rgba(255,255,255,.2)'); R(w - 1, 0, 1, h, 'rgba(0,0,0,.35)');
+  return { cv, ok: fontOk };
+}
+function pxyCoverHopper(w, h) {   // v3.307: Cover „Pixel Hopper“ – Bonbon-Himmel, drei Spuren, Pixelmonster von hinten, Gegner und Stern, Logo, PXY-Leiste
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
+  const R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
+  const HZ = 80, cx = w / 2;
+  const bands = ['#2fc9d6', '#4fd6dc', '#7ce2e0', '#a6ecea', '#ffd9e6', '#ffc2da', '#ffa9cf', '#ff8fc3', '#ffd27a'];
+  bands.forEach((col, i) => R(0, i * HZ / bands.length, w, Math.ceil(HZ / bands.length) + 1, col));
+  const sun = (mx, my, r) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r) R(mx + x, my + y, 1, 1, y > r * .35 ? '#ff7ab8' : '#fff3a8'); };
+  sun(cx + 6, HZ - 12, 14);
+  [[12, 52, 14], [88, 56, 12]].forEach(([x, y, ww]) => { R(x, y, ww, 4, '#ffffff'); R(x + 3, y - 3, ww - 6, 3, '#ffffff'); });
+  // Hügel + Pixel-Bäume am Horizont
+  R(0, HZ - 6, w, 6, '#58d26b'); [[6, 9], [24, 7], [82, 8], [98, 10]].forEach(([x, r]) => { R(x, HZ - 6 - r, 3, r, '#6b4a2a'); R(x - 4, HZ - 6 - r - 7, 11, 8, '#2fae52'); R(x - 2, HZ - 6 - r - 10, 7, 4, '#3fcf68'); });
+  // Boden + Straße mit drei Spuren in Perspektive
+  for (let y = HZ; y < h; y++) {
+    const t = (y - HZ) / (h - HZ), z = 1 / (t + .09), st = Math.floor(z * 1.7) % 2, half = 6 + t * 62;
+    R(0, y, w, 1, st ? '#7be27a' : '#6ad56b'); R(cx - half - 2, y, half * 2 + 4, 1, '#ffffff'); R(cx - half, y, half * 2, 1, st ? '#4a4572' : '#443f6a');
+    if (Math.floor(z * 1.1) % 2 === 0) [-1, 1].forEach(sx => R(cx + sx * half / 3 - .5, y, Math.max(1, half * .05), 1, '#ffd335'));
+  }
+  // Gegner (Gewohnheits-Boss) links, Stern rechts
+  const foe = ['.rrrrrr.', 'rrrrrrrr', 'rwwrrwwr', 'rwkrrwkr', 'rrrrrrrr', 'rkkkkkkr', '.rrrrrr.'], fc = { r: '#ff5a5a', w: '#ffffff', k: '#1a0f2e' };
+  foe.forEach((row, yy) => [...row].forEach((ch, xx) => fc[ch] && R(cx - 30 + xx * 2.6, 96 + yy * 2.6, 2.6, 2.6, fc[ch])));
+  [[0, 2, 0], [-1, 1, 1], [1, 1, 1], [0, 0, 1], [0, -1, 1], [0, 1, 1], [-2, 0, 2], [2, 0, 2]].forEach(([dx, dy]) => R(cx + 30 + dx * 3, 92 + dy * 3, 3, 3, '#ffd335'));
+  // Pixelmonster von hinten, mitten auf der Strecke, mitten im Sprung
+  const M = ['.a.......a.', '.aa.....aa.', '..bbbbbbb..', '.bbbbbbbbb.', 'bbbbbbbbbbb', 'bbbbbcbbbbb', 'bbbbbbbbbbb', '.bbbbbbbbb.', '..bb...bb..'], mc = { a: '#ffd335', b: '#58d26b', c: '#2fae52' }, u = 3.4, mx = Math.round(cx - 5.5 * u), my = 112;
+  R(cx - 14, my + 9 * u + 6, 28, 3, 'rgba(0,0,0,.3)');
+  M.forEach((row, yy) => [...row].forEach((ch, xx) => mc[ch] && R(mx + xx * u, my + yy * u, u, u, mc[ch])));
+  R(mx + 2 * u, my + 4 * u, u, u, '#ffffff'); R(mx + 8 * u, my + 4 * u, u, u, '#ffffff');   // Glanzpunkte
+  [[6, 100, 14], [10, 114, 10], [86, 104, 14], [92, 120, 9]].forEach(([x, y, l]) => R(x, y, l, 1, 'rgba(255,255,255,.75)'));
+  // Logo
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  const logo = (t, y, sz, c1, c2) => { c.font = sz + 'px "Press Start 2P", monospace'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = '#150a30'; c.strokeText(t, cx + 1, y + 2); c.fillStyle = '#24dbe5'; c.fillText(t, cx + 2, y + 3);
+    const g = c.createLinearGradient(0, y, 0, y + sz); g.addColorStop(0, c1); g.addColorStop(1, c2); c.lineWidth = 3; c.strokeStyle = '#150a30'; c.strokeText(t, cx, y); c.fillStyle = g; c.fillText(t, cx, y); };
+  logo('PIXEL', 8, 15, '#fff7a8', '#ffb02e'); logo('HOPPER', 28, 12, '#c8ffc0', '#3fcf68');
+  R(0, h - 12, w, 12, '#0b0c10'); R(0, h - 12, w, 1, '#3b4050');
+  c.font = '6px "Press Start 2P", monospace'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#e6e9ef'; c.fillText('PXY', 5, h - 5);
+  ['#58d26b', '#ffd335', '#24dbe5', '#ff4fa3'].forEach((cl, i) => R(w - 30 + i * 6, h - 8, 4, 4, cl));
+  R(0, 0, w, 1, 'rgba(255,255,255,.35)'); R(0, 0, 1, h, 'rgba(255,255,255,.2)'); R(w - 1, 0, 1, h, 'rgba(0,0,0,.35)');
+  return { cv, ok: !document.fonts || !document.fonts.check || document.fonts.check('12px "Press Start 2P"') };
+}
+function pxyCoverGeneric(g, w, h) {   // Platzhalter-Cover für künftige Spiele: Farbverlauf in Spielfarben + Name
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'), [c1, c2, c3] = g.col || ['#ff4fa3', '#24dbe5', '#ffd335'];
+  const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, c2); gr.addColorStop(.6, c1); gr.addColorStop(1, c3); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#0b0c10'; c.fillRect(0, h - 12, w, 12); c.font = '8px "Press Start 2P", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(String(g.name || '').slice(0, 9), w / 2, h / 2);
+  return { cv, ok: true };
+}
+const _pxCover = {};
+function pxyTileArt(c, g, b, on) {
+  if (g.soon) {   // dunkle Hülle mit Fragezeichen
+    c.fillStyle = '#10131c'; c.fillRect(b.x, b.y, b.w, b.h); c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1; c.strokeRect(b.x + 5.5, b.y + 5.5, b.w - 11, b.h - 23);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '30px "Press Start 2P", monospace'; c.fillStyle = on ? '#ffffff' : 'rgba(255,255,255,.4)'; c.fillText('?', b.x + b.w / 2, b.y + b.h / 2 - 6);
+    c.font = '6px "Press Start 2P", monospace'; c.fillStyle = 'rgba(255,255,255,.55)'; c.fillText('BALD', b.x + b.w / 2, b.y + b.h - 8); c.textBaseline = 'top'; return;
+  }
+  let e = _pxCover[g.id]; if (!e) { e = g.id === 'pixel-racing' ? pxyCoverRacing(b.w, b.h) : g.id === 'pixel-hopper' ? pxyCoverHopper(b.w, b.h) : pxyCoverGeneric(g, b.w, b.h); if (e.ok) _pxCover[g.id] = e; }   // erst nach geladener Schrift zwischenspeichern
+  c.imageSmoothingEnabled = false; c.drawImage(e.cv, b.x, b.y);
+  if (on) { c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(b.x + b.w - 16, b.y + 52, 2, 2); }
 }
 function pxyHomeDraw() {
   const c = pxyCtx(); if (!c || _pxy.game) return; pxyWallpaperBg(c);
@@ -23953,9 +24533,10 @@ function pxyHomeDraw() {
   const T = pxyHomeTiles(); if (_pxh.sel >= T.length) _pxh.sel = 0;
   T.forEach((g, i) => {
     const b = pxyTileBox(i), on = i === _pxh.sel;
-    c.fillStyle = on ? 'rgba(255,255,255,.22)' : 'rgba(10,18,60,.45)'; c.fillRect(b.x, b.y, b.w, b.h);
-    c.strokeStyle = on ? '#ffffff' : 'rgba(255,255,255,.35)'; c.lineWidth = on ? 3 : 1; c.strokeRect(b.x + .5, b.y + .5, b.w - 1, b.h - 1);
+    c.save(); if (on) { c.shadowColor = 'rgba(255,255,255,.75)'; c.shadowBlur = 14; c.fillStyle = '#000'; c.fillRect(b.x - 3, b.y - 3, b.w + 6, b.h + 6); } c.restore();
     pxyTileArt(c, g, b, on);
+    if (!on) { c.fillStyle = 'rgba(10,18,60,.5)'; c.fillRect(b.x, b.y, b.w, b.h); }
+    c.strokeStyle = on ? '#ffffff' : 'rgba(255,255,255,.3)'; c.lineWidth = on ? 3 : 1; c.strokeRect(b.x - (on ? 1 : -.5), b.y - (on ? 1 : -.5), b.w + (on ? 2 : -1), b.h + (on ? 2 : -1));
   });
   const g = T[_pxh.sel] || {}; c.textAlign = 'center';
   c.font = '12px "Press Start 2P", monospace'; c.fillStyle = '#ffffff'; c.fillText(g.name || '', W / 2, 200);
@@ -24167,7 +24748,7 @@ function raEnd(why) {
 function raFrame(ts) {
   const st = _ra; if (!st) return taktDel('reiter');
   const t = (ts - st.t0) / 1000, def = st.def;
-  if (S.ui.tab !== def.tab || S.walk || document.hidden || document.querySelector('#mod .sheet') || (st.el && !st.el.isConnected)) return raEnd('abort');
+  if (S.ui.tab !== def.tab || S.walk || document.hidden || document.querySelector('#mod .sheet') || (typeof screenCovered === 'function' && screenCovered()) || (st.el && !st.el.isConnected)) return raEnd('abort');
   if (t > def.dur) return raEnd('done');
   const c = st.ctx; if (st.cv.width !== innerWidth || st.cv.height !== innerHeight) { st.cv.width = innerWidth; st.cv.height = innerHeight; } c.clearRect(0, 0, st.cv.width, st.cv.height); c.imageSmoothingEnabled = false;
   const dt = Math.min(.05, (ts - (st.last || ts)) / 1000); st.last = ts;
@@ -24211,7 +24792,7 @@ function raShine(sweep = true) {
 
 function raTick() {
   try {
-    if (!S || !S.ui) return; const tab = S.ui.tab; if (tab !== _raTab.tab) { _raTab = { tab, since: now() }; if (_ra && _ra.def.tab !== tab) raEnd('abort'); }
+    if (!S || !S.ui || (typeof screenCovered === 'function' && screenCovered())) return; const tab = S.ui.tab; if (tab !== _raTab.tab) { _raTab = { tab, since: now() }; if (_ra && _ra.def.tab !== tab) raEnd('abort'); }
     if (_ra || now() - _raTab.since < RA_CFG.minOnTab) return;   // v3.242: kein Dauer-Glanz mehr (flackerte), nur noch der einmalige Schimmer nach dem Putzen
     if (tab === 'pet') { if (S.ui.raClean !== dkey() && Math.random() < RA_CFG.cleanChance) raClean(false); return; }
     const ids = Object.keys(RA_DEFS).filter(id => RA_DEFS[id].tab === tab && id !== 'flag'); if (!ids.length) return;
@@ -24254,7 +24835,7 @@ function rndPoolInside() {
 const rndShuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 function rndTick(force) {
   if (!S || !S.ui) return false;
-  if (!force && (!rndOn() || document.hidden || document.querySelector('#mod .sheet') || Date.now() - _rndInput < (wildOn() ? 3000 : RND_CFG.quietMs))) return false;
+  if (!force && (!rndOn() || document.hidden || (typeof screenCovered === 'function' && screenCovered()) || document.querySelector('#mod .sheet') || Date.now() - _rndInput < (wildOn() ? 3000 : RND_CFG.quietMs))) return false;
   if (!S.ui.rndNext) { rndNextSet(); save(); return false; }
   if (!force && now() < S.ui.rndNext) return false;
   const p = S.pet; if (!p || p.dead || !p.stage || p.sleeping || p.lightOff || S.trip || S.focus) return false;
@@ -24279,7 +24860,7 @@ setInterval(() => { try { rndTick(false); } catch (e) { logErr('rnd:tick', e); }
    hinaus (dort zerstört es nach wenigen Sekunden, siehe CZ_WILD in 65-welt-zerstoerung.js). */
 function wildOn() { return !!(S && S.settings && S.settings.lifeFx === 'wild' && rndOn()); }
 setInterval(() => { try {
-  if (!wildOn() || document.hidden) return; rndTick(false);
+  if (!wildOn() || document.hidden || (typeof screenCovered === 'function' && screenCovered())) return; rndTick(false);
   const p = S.pet; if (S.walk || !p || p.dead || !p.stage || p.sleeping || p.lightOff || S.trip || S.focus || S.petPause || S.ui.tab !== 'pet') return;
   if (document.querySelector('#mod .sheet') || Date.now() - _rndInput < 8000 || (typeof _pfx !== 'undefined' && _pfx)) return;
   if (typeof portalOn === 'function' && portalOn() && typeof walkStart === 'function') walkStart();
@@ -24696,7 +25277,7 @@ const RPC_HDR = {write: 'PX> SCHREIBEN', mon: 'PX> PIXELMONSTER TIPPT', klang: '
 const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS'};
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
-  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'PX-OS 1.0'; b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
+  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'VIRTUAL PIXEL MACHINE';   // v3.305: oben der Rechner, „PX-OS 1.0“ steht unten im grünen Bildschirm b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
   const off = document.getElementById('rpcoff'); if (off) off.textContent = _rpc.power ? 'AUS' : 'EIN';   // v3.297
 }
 function rpcKbdShow(on) { const k = document.getElementById('rpckbd'); if (k) k.style.display = on ? '' : 'none'; }
@@ -24834,7 +25415,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
   /* v3.297 (Andi): wie ein echter PC der 80er/90er – Fenster-Titelleiste mit X oben, beiger Röhrenmonitor (Knöpfe unten am Rahmen,
      dunkel mit heller Schrift, kein Weiß dahinter), darunter das Rechnergehäuse mit Laufwerk und rotem Netzschalter. Die alte Leiste hieß
      „.rbar“ und erbte von der gleichnamigen Fortschrittsbalken-Klasse (30-v2-components.css) einen weißen Hintergrund. */
-  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">PX-OS 1.0</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
+  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">VIRTUAL PIXEL MACHINE</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
     <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
       <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
     <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">PX 286</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
@@ -24887,7 +25468,7 @@ const RPC_CON_LINES = ['C:\\PX> SCAN PIXEL.SYS ... OK', 'LADE KEKSE.DLL ........
   'UPDATE VERFÜGBAR: Bald neue Programme (Baustelle)', 'TIPP: Grün oder Bernstein – oben umschalten', 'C:\\PX> DIR /W  ... 640 KB reichen für alle', '{name}.EXE läuft stabil', 'SPEICHER: 1 Pixelmonster, 0 Viren',
   'TIPP: „Monster tippt“ – {name} schreibt dir was', 'KAFFEE.SYS nicht gefunden – bitte nachfüllen', 'REM Gut gemacht heute!', 'NIBBLE 1010 0110 ... PIXEL OK', 'SUCHE EASTER-EGG ... noch nicht'];
 let _rpcCon = null;
-function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlog" id="rpcclog"></div><label class="rconin"><span>C:\\PX&gt;</span><input id="rpccin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" enterkeyhint="send" aria-label="Befehl eingeben"></label></div>`; }
+function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlog" id="rpcclog"></div><div class="rconver" aria-hidden="true">PX-OS 1.0</div><label class="rconin"><span>C:\\PX&gt;</span><input id="rpccin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" enterkeyhint="send" aria-label="Befehl eingeben"></label></div>`; }
 function rpcConPrint(t, cls) { const lg = document.getElementById('rpcclog'); if (!lg) return; const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; lg.appendChild(d); while (lg.children.length > 30) lg.firstChild.remove(); lg.scrollTop = lg.scrollHeight; }
 function rpcConStart(scr) {
   clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES).replace(/\{name\}/g, nm);
@@ -26126,6 +26707,7 @@ function pskyMoon(c, x, y) { c.fillStyle = '#fff3c4'; [[1, 0, 3], [0, 1, 5], [0,
 function pskySun(c, x, y, r, col, glow) { c.fillStyle = glow; for (let yy = -r - 2; yy <= r + 2; yy++) for (let xx = -r - 2; xx <= r + 2; xx++) if (xx * xx + yy * yy <= (r + 2) * (r + 2)) c.fillRect(x + xx, y + yy, 1, 1); c.fillStyle = col; for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r) c.fillRect(x + xx, y + yy, 1, 1); }
 function pskyCloud(c, x, y, s, col, sh) { const blobs = [[0, 2, 10, 3], [2, 0, 6, 3], [6, 1, 6, 3], [-2, 3, 14, 2]]; blobs.forEach(([dx, dy, ww, hh]) => { c.fillStyle = col; c.fillRect(Math.round(x + dx * s), Math.round(y + dy * s), Math.round(ww * s), Math.round(hh * s)); }); c.fillStyle = sh; c.fillRect(Math.round(x - 2 * s), Math.round(y + 4.5 * s), Math.round(14 * s), Math.max(1, Math.round(s))); }
 function pskyDraw() {
+  if ((typeof screenCovered === 'function' && screenCovered())) return;   // v3.305: Vollbild-Fenster offen → Seiten-Hintergrund steht still
   try { pskyPreview(); } catch (e) { logErr('72:163', e); }
   if (!pskyOn()) { if (PSKY.cv) PSKY.cv.style.display = 'none'; return; }
   pskyInit(); const cv = PSKY.cv; cv.style.display = 'block'; const c = cv.getContext('2d'), w = PSKY.w, h = PSKY.h, t = ++PSKY.t;
@@ -27541,7 +28123,10 @@ function pskyCycle() { const i = PSKY_LIST.findIndex(x => x[0] === (S.settings.p
   toast(`Seiten-Hintergrund: <b>${n[1]}</b> (${(i + 1) % PSKY_LIST.length + 1}/${PSKY_LIST.length}) · Doppeltipp neben das Gerät für den nächsten`, 2200); }
 { let _pt = {t: 0, x: 0, y: 0};
   document.addEventListener('pointerdown', e => { if (!S || S.ui.tab !== 'pet' || $('#mod') || document.body.classList.contains('stkedit')) return;
-    const t = e.target; if (!t.closest || !t.closest('#view, main, body') || t.closest('.device, button, a, input, textarea, select, label, .panel, .banner, .card, .needs, .catsec, .charpanel, .erlpanel, .devtop, #nav, #top, header, .toast')) { _pt.t = 0; return; }
+    // v3.305: NUR im Pixel-Reiter – Vollbild-Fenster (Retro-PC, PXY, 3DPX, Schoner), Polaroid, Kampf u. Ä. zählen nie
+    if ((typeof screenCovered === 'function' && screenCovered()) || document.getElementById('polov') || document.querySelector('#rpc, #pxy, #dpx, #czblock, .playv')) { _pt.t = 0; return; }
+    const vw = document.getElementById('view'); if (!vw || vw.dataset.tab !== 'pet') { _pt.t = 0; return; }
+    const t = e.target; if (!t.closest || !(t === vw || t.closest('#view') || t === document.body || t === document.documentElement || t.id === 'app' || t.closest('#app')) || t.closest('.device, button, a, input, textarea, select, label, .panel, .banner, .card, .needs, .catsec, .charpanel, .erlpanel, .devtop, #nav, #top, header, .toast')) { _pt.t = 0; return; }
     const n = now(); if (n - _pt.t < 380 && Math.hypot(e.clientX - _pt.x, e.clientY - _pt.y) < 30) { _pt.t = 0; pskyCycle(); return; } _pt = {t: n, x: e.clientX, y: e.clientY}; }); }
 FAQ.push(['Wie wechsle ich schnell den Seiten-Hintergrund?', 'Tippe im Pixel-Reiter zweimal schnell neben das Ei bzw. die Konsole. Jeder Doppeltipp zeigt den nächsten Seiten-Hintergrund: Standard, Sterne, Wetter, Synthwave, Ozean, Pixelwald, Retro-Stadt, Kirschblüten. Fest einstellen geht unter Einstellungen → Gerät & Display.']);
 
@@ -28298,7 +28883,8 @@ STORY_LINES.haufen = ['Plopp! Aus dem Ei kullert {name} – klein, braun und ers
    Der Zustand liegt nur flüchtig in q.tap (q = _toyP[id]) – nichts im Spielstand.
    Neues Spielzeug im Shop = neuer Eintrag hier (tests/toy-tap.test.js prüft, dass jedes Spielzeug eine Animation hat). */
 const TT_COL = {r: '#ff3d3d', y: '#ffe14f', b: '#3fa9ff', g: '#3fbf55', p: '#ff5ca8', w: '#ffffff', c: '#7ad3ff', l: '#c8ff3f', s: '#c9c9d9', o: '#ff9a3c', n: '#8a5a2a', u: '#9b6cff', G: '#9bbc0f', P: '#ffb3d9'};
-const ttPx = (c, x, y, col) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < W && y >= 9 && y < H) P(c, x, y, TT_COL[col] || col); };
+let TT_FREE = null; // v3.305: draußen (große Leinwand je Spielzeug) gilt ihr Rand statt des Zimmer-Displays – nichts wird mehr abgeschnitten
+const ttPx = (c, x, y, col) => { x = Math.round(x); y = Math.round(y); const mw = TT_FREE ? TT_FREE.w : W, mh = TT_FREE ? TT_FREE.h : H, y0 = TT_FREE ? 0 : 9; if (x >= 0 && x < mw && y >= y0 && y < mh) P(c, x, y, TT_COL[col] || col); };
 const ttRect = (c, x, y, w, h, col) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) ttPx(c, x + i, y + j, col); };
 const ttSpr = (c, rows, x, y, col) => { rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === '#') ttPx(c, x + i, y + j, col); }); };
 const ttArc = (k, a, b, h) => { const u = (k - a) / (b - a); return u <= 0 || u >= 1 ? 0 : 4 * h * u * (1 - u); }; // Sprungbogen 0…h, nur zwischen a und b
@@ -28370,6 +28956,7 @@ const TOYTAP = {
 
 function ttSound(n) {
   try {
+    if (typeof screenCovered === 'function' && screenCovered()) return;   // v3.305: hinter Vollbild-Fenstern bleibt es still
     if (typeof n === 'number') { if (!S.settings.sound || S.settings.mute || document.hidden || !audio()) return; tone(n, 0.14, 'triangle', 0, sfxGain, 0.22); return; }
     lifeSnd(n);
   } catch (e) { logErr('toytap:snd', e); }
@@ -28389,7 +28976,7 @@ function toyTapPose(q) {
   const k = ms / st.dur, o = st.d.pose ? st.d.pose(k, ms, q) : {}, red = typeof pfxReduced === 'function' && pfxReduced();
   return {dx: red ? 0 : (o.dx || 0), dy: red ? 0 : (o.dy || 0), flip: red ? null : (o.flip == null ? null : o.flip), st, k, ms};
 }
-function toyTapFx(c, tp, x, y) { if (tp.st && tp.st.d.fx) { try { tp.st.d.fx(c, tp.k, tp.ms, x, y); } catch (e) { logErr('toytap:fx', e); tp.st.dur = 0; } } }
+function toyTapFx(c, tp, x, y, free) { if (tp.st && tp.st.d.fx) { try { TT_FREE = free || null; tp.st.d.fx(c, tp.k, tp.ms, x, y); } catch (e) { logErr('toytap:fx', e); tp.st.dur = 0; } finally { TT_FREE = null; } } }
 
 FAQ.push(['Was passiert, wenn ich ein Spielzeug im Zimmer antippe?', 'Jedes Spielzeug reagiert auf seine Art – der Ball hüpft, die Ente quietscht, das Keyboard spielt Töne, die Rakete startet … Das dauert nur einen Moment. Ein Ton kommt nur, wenn er passt: Kreisel, Malkasten oder Schneekugel bleiben leise. Spielzeug liegt im Zimmer, nachdem du damit gespielt hast.']);
 /* ================= STICKER: SAMMELSETS, BELOHNUNGEN, REAKTIONEN, PIXEL-LOOK (v3.253) ================= */
@@ -35291,7 +35878,7 @@ function polFreeOutside() { // draußen: Figur steht ruhig auf einer breiten Fl�
 /* Automatik: jede Minute eine kleine Chance (nur im Pixel-Reiter, tagsüber, gute Laune, 1× pro Tag) → im Schnitt 2–3× pro Woche */
 function polTick() {
   try {
-    if (!S || !S.pet || !polOn() || !(S.walk ? polFreeOutside() : polFree())) return; S.pol = S.pol || {};
+    if (!S || !S.pet || !polOn() || (typeof screenCovered === 'function' && screenCovered()) || !(S.walk ? polFreeOutside() : polFree())) return; S.pol = S.pol || {};
     if (typeof vrMay === 'function' && !vrMay('polaroid')) return; // v3.189 Vorrang-Regel: nicht in Einführung, wartende Fenster, Morgenruhe, direkt nach Berührung
     const h = new Date().getHours(); if (S.pol.day === dkey() || h < POL_CFG.hours[0] || h >= POL_CFG.hours[1]) return;
     if ((S.pet.st.fun || 0) < POL_CFG.minFun || Math.random() > POL_CFG.chance) return;

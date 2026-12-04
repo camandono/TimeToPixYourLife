@@ -1,5 +1,5 @@
 'use strict';
-/* Arena-Kampf (Prototyp): Arena-Bild antippen → Auswahl → Vollbild-Kampf → Verlassen. Nur Optik: Spielstand bleibt unberührt. */
+/* Arena-Kampf (Prototyp): Arena-Bild antippen → Auswahl → Vollbild-Kampf → Verlassen. Update 5: rundenbasiert; Gewohnheits-HP und Clean-Tage bleiben unberührt. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { bootApp } = require('./helpers/app');
@@ -25,11 +25,16 @@ test('Arena-Bild antippen öffnet die Boss-Auswahl, Kampf startet, unsichtbare F
   assert.equal(a.ev('_ak.sel'), 'f2');
   click(a, '#akgo');
   assert.ok(a.w.document.querySelector('#akov.akfight #akcv'), 'Kampfbild offen');
-  assert.equal(a.w.document.querySelectorAll('#akov button').length, 1, 'nur ein Knopf (der unsichtbare)');
-  // alle Angriffe + K.O. durchspielen, ohne Fehler
-  a.ev(`(() => { const A = _ak; let ts = 1000; AK_KINDS.forEach(k => { ['pet', 'boss'].forEach(w => { A.turn = Object.assign({who: w, kind: k, t0: ts, hit: false}, AK_CFG[k]); for (let i = 0; i < 120; i++, ts += 16) { akStep(A, ts); akDraw(A, ts); } }); });
-    A.hp.boss = 0; A.over = {t0: ts, win: 'pet'}; for (let i = 0; i < 60; i++, ts += 16) { akStep(A, ts); akDraw(A, ts); }
-    A.over = {t0: ts, win: 'boss'}; for (let i = 0; i < 260; i++, ts += 16) { akStep(A, ts); akDraw(A, ts); } })()`);
+  assert.ok(a.w.document.querySelector('#akov #akexit'), 'unsichtbare Verlassen-Fläche bleibt');
+  assert.ok(a.w.document.querySelector('#akov #rkm'), 'Update 5: Kampf-Menü vorhanden');
+  // Runden-Kampf durchspielen: Intro → Menü → Angriff → Gegner → Ende der Runde; danach Finale (1 HP) und Sieg, ohne Fehler
+  a.ev(`(() => { const A = _ak; let ts = 1000; const run = n => { for (let i = 0; i < n; i++, ts += 16) { akStep(A, ts); akDraw(A, ts); } };
+    run(100); if (A.btl.ph !== 'menu') throw new Error('Menü erwartet: ' + A.btl.ph);
+    rkChoose(A, {who: 'pet', mv: rkPetMoves(S.pet)[0]}); run(400);
+    A.btl.hp.pet = 1; run(700);
+    if (!A.btl.finaleDone) throw new Error('Finale erwartet');
+    if (A.btl.hp.boss !== 0 || A.btl.ph !== 'over') throw new Error('Sieg erwartet: ' + A.btl.ph);
+    run(150); })()`);
   assert.deepEqual(a.jsErrors, []);
   assert.equal(a.ev('S.foes[1].hp'), 80, 'Spielstand unverändert');
   click(a, '#akexit');

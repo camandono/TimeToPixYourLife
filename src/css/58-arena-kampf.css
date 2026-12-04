@@ -19,3 +19,17 @@
 .akfight{touch-action:none}
 /* #akcv styling is handled by JS (akSize) for fixed 320×256 internal resolution with CSS scale */
 #akcv{display:block;image-rendering:pixelated;touch-action:none}
+
+/* ===== Update 5: Rundenkampf-Menü ===== */
+.rkm{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:6px;padding:28px 8px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(12,6,24,0),rgba(12,6,24,.94) 34%);pointer-events:none}
+.rkm>*{pointer-events:auto}
+.rkmsg{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;color:#fff;text-shadow:1px 1px #000;white-space:pre-line;min-height:32px}
+.rkbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:34vh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.rkb{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:8px 10px;min-height:44px;border:2px solid #6a94f0;border-radius:6px;background:#1c1040;color:#fff;font-family:'Press Start 2P',monospace;font-size:10px;cursor:pointer}
+.rkb b{font-weight:400}.rkb b i{font-style:normal;color:#ffd23f;font-size:8px}
+.rkb small{font-family:'VT323',monospace;font-size:15px;line-height:1;color:#bfe8ff}
+.rkb:active{background:#3a2478}
+.rkb:disabled{opacity:.45;cursor:default}
+.rkb.rkback,.rkb.rkinfo{border-color:#8a7aa8;background:#120a24}
+.rkb.rklock{border-style:dashed}
+.akfight .rkm{touch-action:manipulation}
