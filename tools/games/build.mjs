@@ -5,6 +5,7 @@
  *   cd tools/games && npm install && npm run build      alle Spiele + gemeinsame Bibliotheken
  *   node build.mjs pixel-racing                         nur ein Spiel
  *   node build.mjs --dev                                ohne Minify (lesbar, für die Fehlersuche)
+ *   node build.mjs pixel-hopper --skip-libs             nur das Spiel, Bibliotheken nicht neu bauen
  *
  * Aufbau (siehe tools/games/README.md):
  *   tools/games/<id>/game.json     Steckbrief: id, name, libs (z. B. ["three"]), entry (Standard src/pxy-main.ts)
@@ -60,7 +61,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const games = fs.readdirSync(HERE).filter(d => fs.existsSync(path.join(HERE, d, 'game.json')) && (!only.length || only.includes(d)));
 const libs = new Set(); games.forEach(g => (JSON.parse(fs.readFileSync(path.join(HERE, g, 'game.json'), 'utf8')).libs || []).forEach(l => libs.add(l)));
 console.log('PXY-Spiele bauen' + (dev ? ' (dev)' : ''));
-for (const l of libs) { if (!LIBS[l]) throw new Error('Unbekannte Bibliothek: ' + l); await buildLib(l); }
+for (const l of libs) { if (!LIBS[l]) throw new Error('Unbekannte Bibliothek: ' + l); if (!process.argv.includes('--skip-libs')) await buildLib(l); }   // --skip-libs: nur das Spiel bauen (Bibliothek ist schon gebaut/eingecheckt, kein npm-Paket nötig)
 for (const g of games) await buildGame(g);
 fs.copyFileSync(path.join(HERE, 'THIRD-PARTY.md'), path.join(OUT, 'THIRD-PARTY.md'));
 console.log('✔ fertig →', path.relative(process.cwd(), OUT));

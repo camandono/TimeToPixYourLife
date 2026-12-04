@@ -103,7 +103,24 @@ Kart-Rennen im Pixelmon-Universum auf dem **Pixelwald-Ring** (rund 860 m). Bild 
 - **Steuerung:** ✕ Gas, □ oder ▼ Bremse, Nub/Kreuz lenken (im Vollbild: Analog-Stick, nach unten = Bremse), L Blick zurück, △ zurücksetzen, SELECT Kamera, START Pause.
 - **Belohnung:** 8–30 Münzen je nach Platz (im Tageslimit der Minispiele), Bestzeit im Spiel-Speicher.
 
+### 6.2 Pixel Hopper (v3.307)
+
+Zweites Spiel: Endlos-Läufer in **drei Spuren** (Original „Super Hopper“ von Andi, auf Pixel You umgestellt). Quelle `tools/games/pixel-hopper/src/` (`pxy-main.ts` Ablauf, `hud.ts` Menüs/HUD mit Präfix `ph-`, `sfx.ts` Töne); Renderer, 3D-Figur und Typen kommen aus `tools/games/pixel-racing/src/…`.
+
+- **Figur:** dein Pixelmonster (`buildPixelmonRacer(api.petLine())`), blickt nach vorn; **Hindernisse:** deine Gegner (`api.rivals(8)` → Gesicht als Billboard, bei Treffer erscheint der Name); **Sterne** +25 m.
+- **Steuerung:** ◀ ▶ Spur (auch Nub/Stick, sie lösen Richtungstasten aus) · ✕ / ▲ Sprung · ▼ schnell landen · START/○ Pause.
+- **Welt:** fünf Themen (BONBON, NEON, ABENDROT, MINZE, MITTERNACHT), Bild in GROB (240 × 136) oder FEIN (480 × 272), Menüpunkt PIXEL.
+- **Belohnung/Speicher:** `api.reward({coins: 3 + m/50 (max 30)})` ab 30 m; `api.store` = `{ best, pixel }`.
+- Bauen: `cd tools/games && node build.mjs pixel-hopper --skip-libs` (oder normal mit `npm install && npm run build`).
+
 ## 7. Offen
 
 - Freischaltung an ein Pixel-Update koppeln (aktuell immer sichtbar).
 - Lautstärke-/Helligkeitstasten gibt es bewusst nicht.
+
+## 8. Änderungen v3.306
+
+- Symboltasten tiefer, Strom-LED darüber; HOME rund mit Haus-Symbol; Nub-Fläche größer (`nubR` 30, Ring `::before`); Nub und Vollbild-Stick (150 px) lösen zusätzlich Richtungstasten aus (`mkDirs`).
+- Vollbild: SELECT-Taste links neben START (`.pxyob.select`).
+- Wechsel Vollbild ↔ Normal: `#pxy.swap` (`pxySwap`), `#app`/`nav` bei `pxyopen` unsichtbar, Resize-Handler pausiert.
+- Startmenü: Cover-Kacheln 106 × 150, Pixel Racing mit eigenem Cover (`pxyCoverRacing`).

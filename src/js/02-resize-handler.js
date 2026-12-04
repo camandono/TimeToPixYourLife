@@ -126,6 +126,9 @@ function _handleResize() {
   const w = innerWidth;
   const h = innerHeight;
 
+  // v3.306: Solange die PXY offen ist, nichts im Hintergrund neu rechnen (Vollbild-Wechsel flackerte); _lastW/_lastH bleiben alt → beim Schließen wird nachgeholt (pxyClose)
+  if (document.body && document.body.classList.contains('pxyopen')) return;
+
   // Nur reagieren, wenn sich Größe wirklich geändert hat (nicht nur Tastatur)
   if (Math.abs(w - _lastW) < 4 && Math.abs(h - _lastH) < 4) return;
 

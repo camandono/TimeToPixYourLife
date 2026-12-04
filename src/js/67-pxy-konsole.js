@@ -27,7 +27,7 @@ const PXY_CFG = {
   eps: .002,                     // darunter wird nicht mehr nachgezeichnet
   glareMin: .05, glareMax: .16,  // Deckkraft des Reflexes (dezent)
   shiftX: 26, shiftY: 18,        // Weg des Reflexes in % der Displaygröße
-  nubR: 22, dead: .16            // Analog-Nub: Weg in Entwurfs-px, Totzone
+  nubR: 30, dead: .16            // Analog-Nub: Weg in Entwurfs-px, Totzone
 };
 /* Tasten: id → [Beschriftung, Bedeutung für Spiele] – die Belegung gilt für alle späteren PXY-Spiele (docs/21-pxy-konsole.md) */
 const PXY_KEYS = {
@@ -240,7 +240,7 @@ function pxyHtml() {
       </div>
       <div class="pxymid">
         <div class="pxybezel"><div class="pxyscr" style="width:${C.lcdCss}px;height:${lh}px"><canvas id="pxycv" width="${C.lcdW}" height="${C.lcdH}" aria-label="PXY-Display"></canvas><i class="pxygloss"></i><i class="pxyglare"></i></div></div>
-        <div class="pxyrow">${B('home', 'pxysys home', '<span>HOME</span>')}<span class="pxylogo">PXY</span>${B('select', 'pxysys', '<span>SELECT</span>')}${B('start', 'pxysys', '<span>START</span>')}</div>
+        <div class="pxyrow">${B('home', 'pxysys home', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 3.5l7 6M5 8.5V16h3.6v-4.2h2.8V16H15V8.5"/></svg>')}<span class="pxylogo">PXY</span>${B('select', 'pxysys', '<span>SELECT</span>')}${B('start', 'pxysys', '<span>START</span>')}</div>
       </div>
       <div class="pxyright">
         <div class="pxyface">${B('triangle', 'pf tri', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5 17 16H3z"/></svg>')}${B('circle', 'pf cir', '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.2"/></svg>')}${B('cross', 'pf crs', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5 15.5 15.5M15.5 4.5 4.5 15.5"/></svg>')}${B('square', 'pf sqr', '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.2" y="4.2" width="11.6" height="11.6"/></svg>')}</div>
@@ -248,7 +248,7 @@ function pxyHtml() {
       </div>
     </div>
     ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
-    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}<div class="pxyob pxyst" data-k="stick" role="group" aria-label="Analog-Stick"><i class="pxystk"></i></div></div>
+    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['select', 'SELECT'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}<div class="pxyob pxyst" data-k="stick" role="group" aria-label="Analog-Stick"><i class="pxystk"></i></div></div>
   </div>
   <button type="button" class="pxyfs" data-fs="1" aria-label="Vollbild" aria-pressed="false" title="Vollbild"><svg class="fsin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg><svg class="fsout" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg></button><button type="button" class="pxyfs mv" data-mv="1" aria-label="Tasten verschieben" aria-pressed="false" title="Tasten verschieben"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M10 2.5 7.5 5M10 2.5 12.5 5M10 17.5 7.5 15M10 17.5 12.5 15M2.5 10 5 7.5M2.5 10 5 12.5M17.5 10 15 7.5M17.5 10 15 12.5"/></svg></button><button type="button" class="pxyfs rs" data-rs="1" aria-label="Tasten zurücksetzen" title="Tasten zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3"/></svg></button>
   <div class="pxyedp" role="group" aria-label="Tasten anpassen"><span class="pxyedt" data-edt>ALLE</span><label>Größe<input type="range" min="60" max="180" step="5" value="100" data-sz aria-label="Größe der Taste"></label><label>Sichtbar<input type="range" min="30" max="100" step="5" value="100" data-op aria-label="Sichtbarkeit der Tasten"></label><button type="button" class="pxyedall" data-all="1">ALLE</button></div>`;
@@ -296,12 +296,17 @@ function pxyScaleFull(w, h, dpr = 1) {
   if (n < 1) return { k: +Math.min(w / C.lcdCss, h / lh).toFixed(4), n: 0 };
   return { k: +(n * C.gameW / dpr / C.lcdCss).toFixed(4), n };
 }
+/* v3.306: Wechsel Vollbild ↔ Normal ohne Flackern: Gehäuse kurz unsichtbar (#pxy.swap), bis die Fenstergröße sich beruhigt hat, dann einmal sauber neu anpassen */
+function pxySwap() {
+  const el = document.getElementById('pxy'); if (!el) return; el.classList.add('swap'); clearTimeout(_pxy.swapT);
+  _pxy.swapT = setTimeout(() => { const e2 = document.getElementById('pxy'); if (!e2) return; pxyFit(); requestAnimationFrame(() => requestAnimationFrame(() => { const e3 = document.getElementById('pxy'); if (e3) e3.classList.remove('swap'); })); }, 220);
+}
 function pxyFull(on) {
   const el = document.getElementById('pxy'); if (!el) return;
   if (on === undefined) on = !el.classList.contains('full');
   el.classList.toggle('full', !!on); if (!on) el.classList.remove('edit');
   const b = el.querySelector('[data-fs]'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild'); b.title = on ? 'Vollbild beenden' : 'Vollbild'; }
-  pxyReleaseAll(); pxyFit();
+  pxyReleaseAll(); pxySwap(); pxyFit();
   try {   // Browser/PC: zusätzlich echtes Vollbild (in der App sind die Android-Leisten schon aus)
     if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(e => logErr('pxy:fs', e));
     else if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e));
@@ -379,10 +384,12 @@ function pxyBind(el) {
     const q = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); pxyHomeTap((q.x / C.lcdCss + .5) * C.lcdW, (q.y / lh + .5) * C.lcdH);
   });
   // v3.304: Analog-Stick im Vollbild (nur Spiele mit stick: true): Achsen wie der Nub (pxyAxis), dazu ab halbem Ausschlag die Richtungstasten (Menüs, ▼ = Bremse)
+  /* v3.306: Stick/Nub lösen immer auch Richtungstasten aus (wie ein zweites Steuerkreuz) – gedrückt/losgelassen wird nur, was dieser Stick selbst gesetzt hat */
+  const mkDirs = () => { let cur = []; return L => { ['up', 'down', 'left', 'right'].forEach(k => { const on = L.includes(k), was = cur.includes(k); if (on !== was) pxyKey(k, on); }); cur = L.slice(); }; };
   const st = el.querySelector('.pxyst'), sk = st && st.querySelector('.pxystk');
   if (st) {
     let pid = null;
-    const dirs = L => ['up', 'down', 'left', 'right'].forEach(k => pxyKey(k, L.includes(k)));
+    const dirs = mkDirs();
     const mv = e => {
       const r = st.getBoundingClientRect(), c = pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)), h = pxyLocal(r.width / 2, 0), rad = Math.hypot(h.x, h.y) * .85;
       const a = pxyNubAxis(c.x, c.y, rad, .1); _pxy.ax = a.x; _pxy.ay = a.y; dirs(pxyDpadDir(c.x, c.y, rad * .5));
@@ -396,12 +403,12 @@ function pxyBind(el) {
   // Analog-Nub
   const nb = el.querySelector('[data-nub]'), kn = nb && nb.querySelector('.pxynubk');
   if (nb) {
-    let pid = null, ox = 0, oy = 0;
-    const mv = e => { const q = pxyLocal(e.clientX - ox, e.clientY - oy), a = pxyNubAxis(q.x, q.y); _pxy.ax = a.x; _pxy.ay = a.y;
+    let pid = null, ox = 0, oy = 0; const ndirs = mkDirs();
+    const mv = e => { const q = pxyLocal(e.clientX - ox, e.clientY - oy), a = pxyNubAxis(q.x, q.y); _pxy.ax = a.x; _pxy.ay = a.y; ndirs(pxyDpadDir(q.x, q.y, PXY_CFG.nubR * .5));
       const m = Math.min(1, Math.hypot(q.x, q.y) / PXY_CFG.nubR) * PXY_CFG.nubR * .45, ang = Math.atan2(q.y, q.x); kn.style.transform = Math.hypot(q.x, q.y) > 1 ? `translate(${(Math.cos(ang) * m).toFixed(1)}px,${(Math.sin(ang) * m).toFixed(1)}px)` : ''; };
     nb.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; ox = e.clientX; oy = e.clientY; try { nb.setPointerCapture(pid); } catch (x) { logErr('pxy:ncap', x); } nb.classList.add('dn'); });
     nb.addEventListener('pointermove', e => { if (e.pointerId === pid) mv(e); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => nb.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; _pxy.ax = _pxy.ay = 0; kn.style.transform = ''; nb.classList.remove('dn'); }));
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => nb.addEventListener(n, e => { if (e.pointerId !== pid) return; pid = null; _pxy.ax = _pxy.ay = 0; ndirs([]); kn.style.transform = ''; nb.classList.remove('dn'); }));
   }
 }
 function pxyLock(on) {
@@ -423,7 +430,7 @@ function pxyOpen() {
   if (document.fonts && document.fonts.load) document.fonts.load('48px "Press Start 2P"').then(() => { if (pxyActive() && !_pxy.game) pxyIdle(); }).catch(e => logErr('pxy:font', e));
   pxyTiltStart(); pxyGpStart();
   const on = (t, n, f, o) => { t.addEventListener(n, f, o); _pxy.off.push(() => t.removeEventListener(n, f, o)); };
-  on(window, 'resize', () => { pxyFit(); });
+  on(window, 'resize', () => { pxyFit(); const e = document.getElementById('pxy'); if (e && e.classList.contains('swap')) pxySwap(); });
   on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) { const e2 = document.getElementById('pxy'); if (e2 && e2.classList.contains('full')) pxyFull(false); } });
   on(window, 'gamepadconnected', () => pxyGpStart());
   on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
@@ -436,7 +443,8 @@ function pxyClose() {
   pxyStopGame(); pxyTiltStop(); pxyGpStop(); _pxy.off.splice(0).forEach(f => { try { f(); } catch (e) { logErr('pxy:off', e); } });
   _pxy.down.clear(); _pxy.ax = _pxy.ay = _pxy.pax = _pxy.pay = 0;
   try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e)); } catch (e) { logErr('pxy:fs', e); }
-  el.remove(); document.body.classList.remove('pxyopen');
+  clearTimeout(_pxy.swapT); el.remove(); document.body.classList.remove('pxyopen');
+  if (window.pyResize && window.pyResize.debounced) window.pyResize.debounced();   // v3.306: Größe/Drehung nach dem Schließen nachholen
   if (typeof saverSysBars === 'function') saverSysBars(false);
   pxyLock(false);
 }

@@ -38,6 +38,7 @@
 #pxy .pdc{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#2c2f36,#1b1d22);box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.06);pointer-events:none}
 #pxy .pd.dn{color:#c9d0dc;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.28),rgba(0,0,0,0) 75%)}
 #pxy .pxynub{position:absolute;left:50px;top:174px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#050506 0 60%,#1a1c21 64%,#0b0c0f 100%);box-shadow:inset 0 3px 6px rgba(0,0,0,.95)}
+#pxy .pxynub::before{content:'';position:absolute;inset:-20px;border-radius:50%;border:1px solid rgba(190,200,220,.09);background:radial-gradient(circle,rgba(255,255,255,.03) 0 66%,rgba(255,255,255,0) 68%);pointer-events:auto}
 #pxy .pxynubk{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8b919c 0%,#4a4f58 40%,#2a2d33 100%);box-shadow:inset 0 -3px 5px rgba(0,0,0,.55),inset 0 2px 2px rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.8);pointer-events:none;transition:transform .08s}
 #pxy .pxynub.dn .pxynubk{transition:none}
 
@@ -56,12 +57,13 @@
 #pxy.still .pxyglare{opacity:.07!important;transform:translate3d(-6%,-5%,0)!important}
 #pxy .pxyrow{display:flex;align-items:center;gap:14px}
 #pxy .pxysys{height:20px;padding:0 12px;border-radius:10px;background:linear-gradient(180deg,#2e323a,#17191e);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.8);color:#d5dae3;font-size:7px;letter-spacing:.5px;transition:transform .05s}
-#pxy .pxysys.home{color:#f1f3f7}
+#pxy .pxysys.home{width:28px;height:28px;padding:0;margin-right:6px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f1f3f7;background:radial-gradient(circle at 45% 30%,#5a606c 0%,#2a2d34 55%,#15171c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1.5px rgba(160,200,255,.35),0 2px 4px rgba(0,0,0,.85)}
+#pxy .pxysys.home svg{width:15px;height:15px;fill:none;stroke:#eaf2ff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #pxy .pxysys.dn{transform:translateY(1px);filter:brightness(.75)}
 #pxy .pxylogo{font-family:var(--pf);font-size:12px;letter-spacing:3px;color:#c7ccd6;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,255,255,.15)}
 
 /* Rechte Seite: Symboltasten (Raute) + Strom-LED */
-#pxy .pxyface{position:absolute;left:16px;top:38px;width:118px;height:118px}
+#pxy .pxyface{position:absolute;left:16px;top:62px;width:118px;height:118px}
 #pxy .pf{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 45% 35%,#3a3e47 0%,#191b20 60%,#0d0e11 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;transition:transform .05s}
 #pxy .pf svg{width:20px;height:20px;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #pxy .pf.tri{left:40px;top:0}#pxy .pf.tri svg{stroke:#5fd6a8}
@@ -69,7 +71,7 @@
 #pxy .pf.crs{left:40px;bottom:0}#pxy .pf.crs svg{stroke:#86b0ff}
 #pxy .pf.sqr{left:0;top:40px}#pxy .pf.sqr svg{stroke:#f2a0d6}
 #pxy .pf.dn{transform:scale(.93);filter:brightness(.7);box-shadow:inset 0 2px 4px rgba(0,0,0,.9)}
-#pxy .pxyled{position:absolute;right:40px;top:186px;width:6px;height:6px;border-radius:50%;background:#59ff9a;box-shadow:0 0 6px #2fe07a,0 0 2px #fff}
+#pxy .pxyled{position:absolute;left:72px;right:auto;top:40px;width:6px;height:6px;border-radius:50%;background:#59ff9a;box-shadow:0 0 6px #2fe07a,0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){#pxy .pxysh,#pxy .pd,#pxy .pdw,#pxy .pf,#pxy .pxysys,#pxy .pxynubk{transition:none}}
 body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Konsole */
 
@@ -95,14 +97,16 @@ body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Kons
 #pxy .pxyob.dn{background:rgba(255,255,255,.34);color:#fff}
 #pxy .pxyob.up{left:40px;bottom:78px}#pxy .pxyob.left{left:6px;bottom:42px}#pxy .pxyob.right{left:74px;bottom:42px}#pxy .pxyob.down{left:40px;bottom:6px}
 /* v3.304: Analog-Stick statt Steuerkreuz (nur Vollbild bei Spielen mit stick: true, z. B. Pixel Racing) */
-#pxy .pxyob.pxyst{display:none;left:8px;bottom:8px;width:100px;height:100px;touch-action:none;background:radial-gradient(circle,rgba(18,20,26,.22) 0 58%,rgba(18,20,26,.42) 60% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+#pxy .pxyob.pxyst{display:none;left:0;bottom:0;width:150px;height:150px;touch-action:none;background:radial-gradient(circle,rgba(255,255,255,.04) 0 66%,rgba(255,255,255,0) 68%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+#pxy .pxyob.pxyst::before{content:'';position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:radial-gradient(circle,rgba(18,20,26,.22) 0 58%,rgba(18,20,26,.42) 60% 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);pointer-events:none}
 #pxy.stick .pxyob.pxyst{display:block}
 #pxy.stick .pxyob.up,#pxy.stick .pxyob.left,#pxy.stick .pxyob.right,#pxy.stick .pxyob.down{display:none}
 #pxy .pxystk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 3px 8px rgba(0,0,0,.45);pointer-events:none}
-#pxy .pxyob.pxyst.dn{background:radial-gradient(circle,rgba(255,255,255,.12) 0 58%,rgba(255,255,255,.3) 60% 100%)}
+#pxy .pxyob.pxyst.dn::before{background:radial-gradient(circle,rgba(255,255,255,.12) 0 58%,rgba(255,255,255,.3) 60% 100%)}
 #pxy .pxyob.cross{right:8px;bottom:14px;width:56px;height:56px;font-size:20px}
 #pxy .pxyob.square{right:72px;bottom:8px;width:42px;height:42px;font-size:16px}
 #pxy .pxyob.triangle{right:20px;bottom:80px;width:30px;height:30px;font-size:11px}
+#pxy .pxyob.select{right:72px;top:8px;width:auto;height:20px;padding:0 9px;border-radius:10px;font-size:7px;letter-spacing:.5px}
 #pxy .pxyob.start{right:8px;top:8px;width:auto;height:20px;padding:0 9px;border-radius:10px;font-size:7px;letter-spacing:.5px}
 
 /* v3.300: Tasten verschieben (nur im Vollbild): Knopf neben dem Vollbild-Knopf, im Bearbeiten-Modus gestrichelte Rahmen; Zurücksetzen-Knopf */
@@ -123,3 +127,9 @@ body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Kons
 /* v3.301 Finger-Anzeige: Leuchtring unter jedem Finger + Punkte oben = Zahl der erkannten Finger */
 #pxy .pxyfd{position:fixed;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #ffd65a;background:rgba(255,214,90,.16);box-shadow:0 0 16px #ffd65a;pointer-events:none;z-index:9}
 #pxy .pxyfg{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);color:#ffd65a;font-size:15px;line-height:1;letter-spacing:5px;text-shadow:0 0 8px #ffd65a;pointer-events:none;z-index:9}
+
+/* v3.306: Flackern beim Vollbild-Wechsel – die App dahinter ist bei offener PXY nie sichtbar, das Gehäuse blendet beim Wechsel kurz aus */
+body.pxyopen #app,body.pxyopen nav{visibility:hidden}
+#pxy{isolation:isolate;background-color:#07080b}
+#pxy.full{background:#000}
+#pxy.swap .pxydev{visibility:hidden}

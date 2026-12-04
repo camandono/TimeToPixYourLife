@@ -70,3 +70,6 @@
 #view,.sheet,#mbody{overflow-anchor:none}
 .sheet{-webkit-overflow-scrolling:touch}
 .catbody .pickrow,.sqmini{touch-action:manipulation}
+
+/* v3.306: Zähler springt nicht (Breite kommt inline aus cntFix) */
+.qcard .counter{flex:none}.qcard .counter .cnt{flex:none;text-align:center;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}

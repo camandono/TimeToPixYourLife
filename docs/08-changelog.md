@@ -4,6 +4,33 @@
 
 ---
 
+## v3.307 – PXY-Spiel Nr. 2: Pixel Hopper (04.12.2026)
+
+- **Neues Spiel „Pixel Hopper“** (`tools/games/pixel-hopper/`, fertig gebaut in `src/games/pixel-hopper/game.js`, Eintrag in `PXY_GAME_LIST`): Endlos-Läufer in drei Spuren, aus Andis Jugend-Projekt „Super Hopper“ komplett auf Pixel You umgestellt (Name, Beschriftung, Design, Texte deutsch).
+- **Aus Pixel Racing übernommen:** dein Pixelmonster als 3D-Figur (`buildPixelmonRacer`, Linie über `api.petLine()`), Retro-Pixel-Renderer (`PxyRenderer`: GROB 240 × 136 / FEIN 480 × 272), Menü-Optik. Aus der App: Gegner-Gesichter (`api.rivals`) – die Hindernisse sind deine Gewohnheits-Bosse, bei einem Treffer steht ihr Name im Bild; Name des Pixelmonsters.
+- **Spielablauf:** ◀ ▶ (oder Nub/Stick) Spur wechseln, ✕ / ▲ springen, ▼ schnell landen, START Pause. Pixel-Sterne geben +25 m. Fünf Welten (Bonbon, Neon, Abendrot, Minze, Mitternacht) zufällig je Lauf. Tempo steigt bis zu einer Grenze. Titelbild mit hüpfendem Pixelmonster. Eigene kleine Töne (nur wenn Ton erlaubt).
+- **Belohnung:** ab 30 m, 3 + Strecke/50 Münzen (höchstens 30) im Tageslimit der Minispiele (`api.reward`); Bestwert in `api.store`.
+- **Cover:** eigenes Hochformat-Cover im PXY-Startmenü (`pxyCoverHopper`); drei Kacheln (Racing, Hopper, „BALD MEHR“).
+- `tools/games/build.mjs`: neuer Schalter `--skip-libs` (nur das Spiel bauen). Pixel Hopper importiert Renderer, Figuren und Typen direkt aus `tools/games/pixel-racing/src/…`.
+- Dateien: `tools/games/pixel-hopper/*`, `tools/games/build.mjs`, `src/games/pixel-hopper/game.js`, `src/js/67-pxy-spiele.js`, `src/js/01-runtime.js`, `docs/21-pxy-konsole.md`, `package.json`.
+- Nicht im Browser/auf dem Gerät getestet (Schnellmodus): Spiellogik per Rauchtest ohne Grafik, `pxy-spiele`/`pxy-konsole` laufen grün (25/25).
+
+`APP_VERSION` auf **3.307**, `package.json` auf **3.307**.
+
+## v3.306 – Quest-Zähler fest, PXY: kein Flackern, Tasten, Stick, Select, HOME, Pixel-Racing-Cover (04.12.2026)
+
+- **Quest mit Zähl-Ziel (z. B. Schritte):** Die Zählerbreite wird nach dem Ziel fest reserviert (`cntFix` in `44-view-quests.js`, Schrift stufenweise kleiner, `nowrap`) – die Karte wird beim Hochzählen (z. B. `0/10000` → `1000/10000`) nicht mehr höher.
+- **PXY, Vollbild-Wechsel ohne Flackern:** `#app` und `nav` sind bei `body.pxyopen` unsichtbar (nicht nur verdeckt); der Wechsel blendet das Gehäuse kurz aus (`#pxy.swap`, `pxySwap`) und passt danach einmal neu an; `_handleResize` (`02-resize-handler.js`) rechnet bei offener PXY nichts im Hintergrund und holt es beim Schließen nach.
+- **PXY-Tasten:** Symboltasten ca. 24 px weiter nach unten, grüne LED mittig darüber. HOME ist eine runde Taste mit Haus-Symbol und hellem Rand, abgesetzt von SELECT/START.
+- **Analogstick:** größere Tastfläche mit leichtem Andeutungsring (Normal: Nub `::before`, `nubR` 22 → 30; Vollbild: 150 statt 100 px, innen unverändert). Nub und Vollbild-Stick lösen immer auch Richtungstasten aus (`mkDirs`) – im Startmenü und in jedem Spiel wirkt er wie ein zweites Steuerkreuz.
+- **Vollbild:** neue SELECT-Taste links neben START (verschieb-, skalier- und rücksetzbar wie die anderen).
+- **Pixel-Racing-Cover:** Hochformat-Cover im Startmenü (`pxyCoverRacing` in `67-pxy-spiele.js`, im Code gezeichnet, zwischengespeichert); Kacheln 106 × 150. „BALD MEHR“ als dunkle Hülle.
+- Arena-Kampf: bewusst unverändert (Wunsch).
+- Dateien: `src/js/01-runtime.js`, `02-resize-handler.js`, `44-view-quests.js`, `67-pxy-konsole.js`, `67-pxy-spiele.js`, `src/css/67-pxy-konsole.css`, `73-quests-neu.css`, `docs/21-pxy-konsole.md`, `package.json`.
+- Nicht getestet (Schnellmodus); nur Syntaxprüfung (`node --check`). Betroffene Tests: `pxy-konsole`, `pxy-spiele`, `starterquests`, `habits`, `runtime`.
+
+`APP_VERSION` auf **3.306**, `package.json` auf **3.306**.
+
 ## v3.305 – Sammel-Korrekturen: Spielzeug, Start-Fenster, Doppeltipp, Quests, Retro-PC, Vollbild-Ruhe (04.12.2026)
 
 - **Spielzeug draußen wird nicht mehr abgeschnitten:** Die Leinwand je Spielzeug ist jetzt 96×96 statt 30×30 Pixel-Einheiten (`OT_SPAN`, `otDrawPixel`/`otPlace` in `65-welt-spielzeug.js`); `ttPx` kennt einen „freien Modus“ (`TT_FREE`, `79-toy-tap.js`) – Rakete, Frisbee, Herzen, Noten usw. laufen über den alten Rand hinaus. Im Zimmer unverändert.

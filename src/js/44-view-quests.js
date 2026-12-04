@@ -1,3 +1,8 @@
+/* v3.306: Zähler-Breite fest nach dem Ziel reserviert (Schrift stufenweise kleiner) – die Quest-Karte wird beim Hochzählen nicht mehr höher */
+function cntFix(v, target) {
+  const d = String(Math.max(+v || 0, +target || 0)).length, len = target ? d * 2 + 1 : Math.max(4, d), fs = len <= 7 ? 9 : len <= 9 ? 8 : len <= 11 ? 7 : 6, w = Math.ceil(len * fs + 4);
+  return `font-size:${fs}px;width:${w}px;min-width:${w}px;white-space:nowrap`;
+}
 /* ================= VIEW: QUESTS ================= */
 function viewQuests() {
   const k = dkey(), d = fromKey(k); const hard = !!S.hard[k]; const low = lowEnergy();
@@ -105,7 +110,7 @@ function qRow(h) {
   const meta = `${h.desc ? `<div class="qdesc">${esc(h.desc)}</div>` : ''}<div class="qmeta">${top}</div>${bot}`;
   const miniTxt = low && h.mini ? `<div class="mini">Mini: ${esc(h.mini)}</div>` : '';
   const cl = h.checklist && h.checklist.length ? `<div class="cklist">${h.checklist.map((c, i) => { const d = ckDone(h, i); return `<button class="${d ? 'on' : ''}" data-ck="${h.id}|${i}">${d ? '☑' : '☐'} ${esc(c.t)}</button>`; }).join('')}</div>` : '';
-  if (h.type === 'count') { const v = (h.log || {})[k] || 0; return `<div class="item q qcard ${done ? 'done' : ''} ${sch ? '' : 'free'}" data-hid="${h.id}" style="--cc:${(CAT[h.cat] || {}).col || '#888'}"><div class="grow" data-edit="${h.id}"><b class="qn">${esc(h.name)}</b>${favOf(h) ? '<span class="qfav" title="Favorit">⭐</span>' : ''}${!sch ? ` <span class="muted">· ${freeTxt(h)}</span>` : ''}${meta}${miniTxt}</div><div class="counter"><button data-dec="${h.id}">−</button><b class="px cnt">${h.target ? v + '/' + h.target : v}</b><button data-inc="${h.id}">+</button></div></div>`; }
+  if (h.type === 'count') { const v = (h.log || {})[k] || 0; return `<div class="item q qcard ${done ? 'done' : ''} ${sch ? '' : 'free'}" data-hid="${h.id}" style="--cc:${(CAT[h.cat] || {}).col || '#888'}"><div class="grow" data-edit="${h.id}"><b class="qn">${esc(h.name)}</b>${favOf(h) ? '<span class="qfav" title="Favorit">⭐</span>' : ''}${!sch ? ` <span class="muted">· ${freeTxt(h)}</span>` : ''}${meta}${miniTxt}</div><div class="counter"><button data-dec="${h.id}">−</button><b class="px cnt" style="${cntFix(v, h.target)}">${h.target ? v + '/' + h.target : v}</b><button data-inc="${h.id}">+</button></div></div>`; }
   return `<div class="item q qcard ${done ? 'done' : ''} ${sch ? '' : 'free'}" data-hid="${h.id}" style="--cc:${(CAT[h.cat] || {}).col || '#888'}"><div class="grow" data-edit="${h.id}"><b class="qn">${esc(h.name)}</b>${favOf(h) ? '<span class="qfav" title="Favorit">⭐</span>' : ''}${!sch ? ` <span class="muted">· ${freeTxt(h)}</span>` : ''}${meta}${miniTxt}${cl}</div><button class="chk qchk ${done ? 'on' : ''}" data-q="${h.id}" aria-label="${done ? 'Erledigt – antippen zum Zurücknehmen' : 'Abhaken' + (rw ? ` – bringt ${rw.xp} XP und ${rw.coins} Münzen` : '')}">${done ? '✓' : ''}</button></div>`;
 }
 function bindQuests() {
