@@ -60,8 +60,6 @@ function checkVersionNews() {
   if (_versionNewsShown) return; _versionNewsShown = true;
   const seen = S.settings && S.settings.seenVersion;
   if (seen === APP_VERSION) return;
-  // Nicht beim Erststart (onboarding) – da hat das Willkommens-Fenster Vorrang
-  if (!S.onboard && !S.pet) return;
   const body = openModal('Was ist neu in v' + APP_VERSION + '?', `<p>Pixel You wurde aktualisiert. Hier sind die wichtigsten Neuerungen:</p><ul style="text-align:left;margin:4px 0 8px 18px"><li><b>Du siehst, was du bekommst:</b> Jede offene Quest zeigt jetzt „+XP · +M“ – genau das bringt das Abhaken (mit Serien-Bonus).</li><li><b>Faire Münzen:</b> Das Freundschafts-Geschenk ist auf 60 Münzen gedeckelt, Minispiele bringen höchstens 40 Münzen am Tag (Spaß und Laune unbegrenzt). Quests bleiben die wichtigste Quelle.</li><li><b>Besser lesbar:</b> kräftigere Knopf-Farben, größere Tippflächen für kleine Knöpfe, „Animationen entfernen“ aus den Android-Bedienungshilfen wird beachtet.</li><li><b>Backups mit Passwort:</b> Unter Einstellungen → Backup kannst du deine Sicherungen jetzt verschlüsseln (AES-256). Das automatische Backup läuft weiter ohne Nachfrage – nur zum Wiederherstellen brauchst du dein Passwort oder den Wiederherstellungsschlüssel. Alte, unverschlüsselte Dateien kannst du danach aufräumen.</li><li><b>Urlaubsschutz:</b> Bist du bis zu 7 Tage weg, ist dein Pixelmonster danach höchstens geschwächt – nicht mehr nur 2 Tage. Die ganze Zeit wird jetzt sauber auf einmal nachgerechnet.</li><li><b>Privatsphäre:</b> Solange Tagebuch, Geld, Fotos oder Backup offen sind, zeigt Android im App-Umschalter keine Vorschau. Im Widget kannst du die Quest-Namen verbergen.</li><li><b>Sicherheit &amp; Stabilität:</b> Kaputte oder fremde Backup-Dateien werden strenger geprüft, ungültige Zahlen im Spielstand repariert, das Fehlerprotokoll enthält keine Zitate aus deinen Texten mehr.</li></ul><p class="muted">Alle Details unter Mehr → Hilfe & FAQ.</p><button class="btn pri bigbtn mt" id="vok">Verstanden!</button>`);
   S.settings = S.settings || {}; S.settings.seenVersion = APP_VERSION; save();
   $('#vok', body).onclick = () => closeModal();
@@ -70,7 +68,7 @@ function checkVersionNews() {
    sprang bisher alles. Jetzt: das angetippte Element wird am Neuaufbau wiedererkannt (data-hid / id / data-Attribut) und bleibt an seiner Bildschirm-Stelle. */
 let _vTap = null;
 if (typeof document !== 'undefined') document.addEventListener('pointerdown', e => { const t = e.target && e.target.closest && e.target.closest('#view [data-hid], #view [data-q], #view [data-inc], #view [data-dec], #view [data-ck], #view [id], #view [data-id]'); _vTap = t ? { el: t, t: Date.now() } : null; }, { capture: true, passive: true });
-function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
+function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-q', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
   const card = own.startsWith('data-') && el.closest ? el.closest('[data-hid]') : null; if (card && card.dataset.hid) return `[data-hid="${CSS.escape(card.dataset.hid)}"]`;
   return `[${own}="${CSS.escape(g(own))}"]`; }
 function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; const sel = viewAnchorSel(T.el); if (!sel) return null;

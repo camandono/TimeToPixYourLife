@@ -57,7 +57,7 @@ function viewQuests() {
     const openQ = hs.filter(x => isSched(x, k) && !doneOn(x, k));
     const folded = !foldGet('q_' + c.id, qMany ? c.id === qFirstOpen : openQ.length > 0); const dn = hs.filter(x => doneOn(x, k)).length; // v3.257: Klapp-Konzept (40-klappen.js)
     const catSum = folded ? `<span class="catsum">${openQ.length ? `${openQ.length} offen · als Nächstes: ${esc(openQ[0].name)}` : dn ? '✓ für heute erledigt' : 'heute nichts geplant'}</span>` : '';
-    h += `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-fold="${c.id}" data-folded="${folded ? 1 : 0}">${catIc(c, 24)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait}${p && p.stage > 0 ? ' · Lv ' + traitLv(p.traits[c.id]) : ''}</small></span><span class="cprog"><span class="cpips">${hs.slice(0, 8).map((_, i) => `<i class="${i < dn ? 'on' : ''}"></i>`).join('')}</span><b>${dn}/${hs.length}</b></span><em>${folded ? '▸' : '▾'}</em>${catSum}</button><div class="catbody">${hs.map(qRow).join('')}</div></div>`;
+    h += `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-fold="${c.id}" data-folded="${folded ? 1 : 0}">${catIc(c, 24)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait}${p && p.stage > 0 ? ' · Lv ' + traitLv(p.traits[c.id]) : ''}</small></span><span class="cprog"><span class="cpips">${hs.slice(0, 8).map((_, i) => `<i class="${i < dn ? 'on' : ''}"></i>`).join('')}</span><b>${dn}/${hs.length}</b></span><em>${folded ? '▸' : '▾'}</em>${catSum}</button>${folded ? '' : `<div class="catbody">${hs.map(qRow).join('')}</div>`}</div>`;
   });
   if (!hard) h += miniHtml; h += winsHtml;
   return '<div class="qneu">' + h + '</div>'; // v3.257: neues Aussehen (73-quests-neu.css)

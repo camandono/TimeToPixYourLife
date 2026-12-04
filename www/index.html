@@ -457,34 +457,6 @@ body.mopen #toasts{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .cathead em{font-style:normal;font-family:var(--pf);font-size:12px;width:18px;text-align:center}
 .cathead .pill{background:#fff;color:#000;border:2px solid #000}
 .catbody{padding:2px 10px 6px}
-
-/* FALT-REITER ANIMATION für Quest-Kategorien (.catsec) */
-.catsec{overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.catsec .cathead{position:relative;z-index:1}
-.catsec .catbody{
-  max-height:0;opacity:0;overflow:hidden;
-  transition:max-height .25s cubic-bezier(.25,.46,.45,.94),opacity .15s ease;
-  will-change:max-height,opacity
-}
-.catsec[data-folded="0"] .catbody{
-  max-height:3000px;opacity:1
-}
-.catsec .cathead em{transition:transform .15s ease;display:inline-block}
-.catsec[data-folded="0"] .cathead em{transform:rotate(180deg)}
-/* Reduzierte Bewegung: Animationen deaktivieren */
-@media (prefers-reduced-motion: reduce){
-  .catsec .catbody,.catsec .cathead em{transition:none!important}
-  .catsec .catbody{max-height:none;opacity:1}
-  .catsec[data-folded="1"] .catbody{display:none}
-}
-/* Animationsvarianten (F1=Standard, F2=Schnell, F3=Federnd) */
-.catsec.f1 .catbody{transition-duration:.25s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.catsec.f2 .catbody{transition-duration:.12s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.catsec.f3 .catbody{transition-duration:.35s;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-.catsec.f3[data-folded="0"] .catbody{transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-/* Auto-Trigger-Markierung */
-.catsec.auto-open .catbody{transition-duration:.35s}
-
 .item.q{border-left:0}
 .item.q.done b{text-decoration:line-through;opacity:.6}
 .rank{display:inline-block;font-family:var(--pf);font-size:8px;padding:2px 4px;border:2px solid #000;margin-right:4px;color:#000;vertical-align:middle}
@@ -778,40 +750,6 @@ body.mopen{overflow:hidden;overscroll-behavior:none}.modal{overscroll-behavior:c
 .charpanel .trait .tb i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.7) 9px 11px)}
 .charpanel .trait .tl{background:var(--cc);color:#fff;text-shadow:1px 1px 0 #1a1030;border:2px solid #1a1030;padding:4px 2px;text-align:center;font-size:7px}
 .charpanel .charstats span{background:#fff;box-shadow:2px 2px 0 #1a1030}
-
-/* ===== FALT-REITER ANIMATION (v3.283) =====
-   Sanftes Auf-/Zuklappen der .fsec-Bereiche per max-height/opacity.
-   Reduzierte Bewegung (prefers-reduced-motion) wird beachtet.
-   F1/F2/F3 = drei Animationsvarianten: standard, schnell, federnd.
-   Auto-Trigger: beim ersten Öffnen eines Bereichs mit vielen Einträgen.
-   Priorität: manuelle Interaktion > Auto-Trigger.
-*/
-.fsec{overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.fsec .fhead{position:relative;z-index:1}
-.fsec .fbody{
-  max-height:0;opacity:0;overflow:hidden;
-  transition:max-height .25s cubic-bezier(.25,.46,.45,.94),opacity .15s ease;
-  will-change:max-height,opacity
-}
-.fsec.open .fbody{
-  max-height:2000px;opacity:1
-}
-.fsec .fhead em{transition:transform .15s ease;display:inline-block}
-.fsec.open .fhead em{transform:rotate(180deg)}
-/* Reduzierte Bewegung: Animationen deaktivieren */
-@media (prefers-reduced-motion: reduce){
-  .fsec .fbody,.fsec .fhead em{transition:none!important}
-  .fsec .fbody{max-height:none;opacity:1}
-  .fsec:not(.open) .fbody{display:none}
-}
-/* Animationsvarianten (für DEV-Tests per Klasse auf .fsec) — F1=Standard, F2=Schnell, F3=Federnd */
-.fsec.f1 .fbody{transition-duration:.25s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.fsec.f2 .fbody{transition-duration:.12s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.fsec.f3 .fbody{transition-duration:.35s;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-.fsec.f3.open .fbody{transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-/* Auto-Trigger-Markierung (wird per JS gesetzt) */
-.fsec.auto-open .fbody{transition-duration:.35s}
-
 /* Kategorie-Köpfe: einheitlich dunkel, Farbe nur als Akzent */
 .catsec .cathead{background:#1d1238 repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px);border-bottom:4px solid var(--cc);box-shadow:inset 6px 0 0 var(--cc);padding:9px 10px 9px 14px;gap:10px}
 .catsec .cathead canvas{background:#fff;border:2px solid var(--cc);box-shadow:2px 2px 0 #000;width:30px;height:30px;padding:2px}
@@ -6513,7 +6451,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.305';
+const APP_VERSION = '3.304';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -10705,7 +10643,7 @@ function defaultState() {
     hard: {}, mini: {}, checkin: {}, wins: [], chestDay: '', ach: {}, moods: {}, money: [], fixed: [], fixedApplied: {}, budgets: {}, goals: [], seen: {}, tut: {},
     events: [], xpBoostUntil: 0, coinBoost: 0, focus: null, walk: null, pol: {day: '', n: 0, lastItch: ''}, fw: null, firewall: {on: true, log: []}, recapSeen: '', onboard: false, lastOpen: dkey(), dev: false,
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestPong: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
-    settings: {life: true, restless: false, saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto', showOnboarding: false,
+    settings: {life: true, restless: false, saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
     ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
@@ -12370,7 +12308,6 @@ function obNext(from) {
 const obOnClose = step => () => setTimeout(() => { if (!modalOpenNow()) obNext(step); }, 60);
 let _obShown = { step: null, t: 0 };
 function obResume() {
-  if (S.settings.devSkipOnboarding || !S.settings.showOnboarding) { obSet(null); if (typeof finishOnboarding === 'function') finishOnboarding(); return; }
   const st = S.ui.obStep; if (!st) return; _obShown = { step: st, t: Date.now() };
   if (st !== 'welcome' && st !== 'egg' && !S.pet) { obSet('egg'); return eggModal(true); }
   if (st === 'welcome') return obWelcome();
@@ -12385,7 +12322,6 @@ function obResume() {
 function popupTick() {
   try {
     if (typeof APP_READY === 'undefined' || !APP_READY || !S || !S.ui) return;
-    if (S.settings.devSkipPopups) return;
     const fast = !!(_popQ[0] && _popQ[0].fast);   // v3.267: Reiter-Hilfe kommt sofort nach dem Wechsel
     if (modalOpenNow() || Date.now() - _modClosedAt < (fast ? 250 : POPUP_QUIET)) return;
     { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('rpcopen'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind
@@ -12612,8 +12548,6 @@ function checkVersionNews() {
   if (_versionNewsShown) return; _versionNewsShown = true;
   const seen = S.settings && S.settings.seenVersion;
   if (seen === APP_VERSION) return;
-  // Nicht beim Erststart (onboarding) – da hat das Willkommens-Fenster Vorrang
-  if (!S.onboard && !S.pet) return;
   const body = openModal('Was ist neu in v' + APP_VERSION + '?', `<p>Pixel You wurde aktualisiert. Hier sind die wichtigsten Neuerungen:</p><ul style="text-align:left;margin:4px 0 8px 18px"><li><b>Du siehst, was du bekommst:</b> Jede offene Quest zeigt jetzt „+XP · +M“ – genau das bringt das Abhaken (mit Serien-Bonus).</li><li><b>Faire Münzen:</b> Das Freundschafts-Geschenk ist auf 60 Münzen gedeckelt, Minispiele bringen höchstens 40 Münzen am Tag (Spaß und Laune unbegrenzt). Quests bleiben die wichtigste Quelle.</li><li><b>Besser lesbar:</b> kräftigere Knopf-Farben, größere Tippflächen für kleine Knöpfe, „Animationen entfernen“ aus den Android-Bedienungshilfen wird beachtet.</li><li><b>Backups mit Passwort:</b> Unter Einstellungen → Backup kannst du deine Sicherungen jetzt verschlüsseln (AES-256). Das automatische Backup läuft weiter ohne Nachfrage – nur zum Wiederherstellen brauchst du dein Passwort oder den Wiederherstellungsschlüssel. Alte, unverschlüsselte Dateien kannst du danach aufräumen.</li><li><b>Urlaubsschutz:</b> Bist du bis zu 7 Tage weg, ist dein Pixelmonster danach höchstens geschwächt – nicht mehr nur 2 Tage. Die ganze Zeit wird jetzt sauber auf einmal nachgerechnet.</li><li><b>Privatsphäre:</b> Solange Tagebuch, Geld, Fotos oder Backup offen sind, zeigt Android im App-Umschalter keine Vorschau. Im Widget kannst du die Quest-Namen verbergen.</li><li><b>Sicherheit &amp; Stabilität:</b> Kaputte oder fremde Backup-Dateien werden strenger geprüft, ungültige Zahlen im Spielstand repariert, das Fehlerprotokoll enthält keine Zitate aus deinen Texten mehr.</li></ul><p class="muted">Alle Details unter Mehr → Hilfe & FAQ.</p><button class="btn pri bigbtn mt" id="vok">Verstanden!</button>`);
   S.settings = S.settings || {}; S.settings.seenVersion = APP_VERSION; save();
   $('#vok', body).onclick = () => closeModal();
@@ -12622,7 +12556,7 @@ function checkVersionNews() {
    sprang bisher alles. Jetzt: das angetippte Element wird am Neuaufbau wiedererkannt (data-hid / id / data-Attribut) und bleibt an seiner Bildschirm-Stelle. */
 let _vTap = null;
 if (typeof document !== 'undefined') document.addEventListener('pointerdown', e => { const t = e.target && e.target.closest && e.target.closest('#view [data-hid], #view [data-q], #view [data-inc], #view [data-dec], #view [data-ck], #view [id], #view [data-id]'); _vTap = t ? { el: t, t: Date.now() } : null; }, { capture: true, passive: true });
-function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
+function viewAnchorSel(el) { const g = n => el.getAttribute(n); const own = ['data-hid', 'data-q', 'data-inc', 'data-dec', 'data-ck', 'data-id', 'id'].find(n => g(n)); if (!own) return null;
   const card = own.startsWith('data-') && el.closest ? el.closest('[data-hid]') : null; if (card && card.dataset.hid) return `[data-hid="${CSS.escape(card.dataset.hid)}"]`;
   return `[${own}="${CSS.escape(g(own))}"]`; }
 function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 2500 || !T.el.isConnected || !v.contains(T.el)) return null; const sel = viewAnchorSel(T.el); if (!sel) return null;
@@ -12778,9 +12712,7 @@ function banners() {
 }
 function fmtLeft(ms) { ms = Math.max(0, ms); const m = Math.floor(ms / 6e4), s = Math.floor(ms % 6e4 / 1000); return pad(m) + ':' + pad(s); }
 function updateCleanBar() { const b = $('#cleanbar'); if (b && cleanState) b.style.width = Math.round(cleanState.prog * 100) + '%'; }
-let _actCd = 0;
 function doAction(id) {
-  const nowT = Date.now(); if (nowT - _actCd < 350) return; _actCd = nowT; // schnelle Mehrfachklicks deckeln
   audio(); if (S.petPause && !['light', 'saver', 'dpx'].includes(id)) { sfx('no'); return toast('Dein Pixelmonster ist pausiert. Beende die Pause oben, um es zu pflegen.'); }
   switch (id) {
     case 'feed': return feedModal(); case 'play': return gamesModal(); case 'clean': return startClean(); case 'poop': return startPoop();
@@ -12792,8 +12724,6 @@ function bindView(t) {
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = e => f(b, e));
   if (t === 'pet') {
     const slot = $('#lcdslot'); if (slot) slot.appendChild(lcd); mountBsod(); try { showBubble(); } catch (e) { logErr('43:116', e); }
-    // Doppelklick auf das Display = Aussehen & Outfit öffnen
-    if (slot) slot.ondblclick = (e) => { if (S.pet && S.pet.stage > 0 && !S.pet.dead) { e.stopPropagation(); sfx('sel'); lookModal(); } };
     on('[data-act]', b => doAction(b.dataset.act)); on('[data-updfn]', () => { foldSet('updfn', !foldGet('updfn', !!S.walk)); sfx('sel'); renderView(); });
     if (typeof devPultRefresh === 'function') devPultRefresh(); // DEV-Testpult: v3.185 schwebendes Fenster (95-dev-pixel-menu.js)
     on('[data-dp]', b => { audio(); const k = b.dataset.dp; const p = S.pet; if (p && p.stage === 0 && !p.dead) { onLcdDown({x: 40, y: 40}); return; }
@@ -12943,7 +12873,7 @@ function viewQuests() {
     const openQ = hs.filter(x => isSched(x, k) && !doneOn(x, k));
     const folded = !foldGet('q_' + c.id, qMany ? c.id === qFirstOpen : openQ.length > 0); const dn = hs.filter(x => doneOn(x, k)).length; // v3.257: Klapp-Konzept (40-klappen.js)
     const catSum = folded ? `<span class="catsum">${openQ.length ? `${openQ.length} offen · als Nächstes: ${esc(openQ[0].name)}` : dn ? '✓ für heute erledigt' : 'heute nichts geplant'}</span>` : '';
-    h += `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-fold="${c.id}" data-folded="${folded ? 1 : 0}">${catIc(c, 24)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait}${p && p.stage > 0 ? ' · Lv ' + traitLv(p.traits[c.id]) : ''}</small></span><span class="cprog"><span class="cpips">${hs.slice(0, 8).map((_, i) => `<i class="${i < dn ? 'on' : ''}"></i>`).join('')}</span><b>${dn}/${hs.length}</b></span><em>${folded ? '▸' : '▾'}</em>${catSum}</button><div class="catbody">${hs.map(qRow).join('')}</div></div>`;
+    h += `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-fold="${c.id}" data-folded="${folded ? 1 : 0}">${catIc(c, 24)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait}${p && p.stage > 0 ? ' · Lv ' + traitLv(p.traits[c.id]) : ''}</small></span><span class="cprog"><span class="cpips">${hs.slice(0, 8).map((_, i) => `<i class="${i < dn ? 'on' : ''}"></i>`).join('')}</span><b>${dn}/${hs.length}</b></span><em>${folded ? '▸' : '▾'}</em>${catSum}</button>${folded ? '' : `<div class="catbody">${hs.map(qRow).join('')}</div>`}</div>`;
   });
   if (!hard) h += miniHtml; h += winsHtml;
   return '<div class="qneu">' + h + '</div>'; // v3.257: neues Aussehen (73-quests-neu.css)
@@ -19597,7 +19527,7 @@ function otFrame(ts) {
 }
 /* Eigene Leinwand je Spielzeug zeichnen und hinstellen. Liegt es auf mitscrollendem Inhalt → im Dokument verankert (absolute). */
 function otPlace(q, ts, c) {
-  const k = otK(), B = Math.round(64 * k), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const k = otK(), B = Math.round(30 * k), dpr = Math.min(2, window.devicePixelRatio || 1);
   if (!q.cv || !q.cv.isConnected) { const e = document.createElement('canvas'); e.className = 'otoy'; e.width = Math.round(B * dpr); e.height = Math.round(B * dpr); e.style.width = B + 'px'; e.style.height = B + 'px'; document.body.appendChild(e); q.cv = e; }
   const cv = q.cv, x = cv.getContext('2d'); if (cv.width !== Math.round(B * dpr)) { cv.width = cv.height = Math.round(B * dpr); cv.style.width = cv.style.height = B + 'px'; }
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(dpr, 0, 0, dpr, B / 2 * dpr, B / 2 * dpr);
@@ -21843,7 +21773,6 @@ function fwTick() {
     if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1]) {
       F.due = n; F.dueAt = t; F.virusSince = 0; track('fw_due', { n }); save();
       if (S.ui && S.ui.tab === 'pet') setTimeout(() => petSay([pick(['Hm … mein System ist veraltet. Update?', 'Pling! Ein Pixel-Update ist da. Hilfst du mir?', 'Mein Gerät will ein Update. Tipp mal oben links!']), 'look'], true), 800);
-      if (!S.settings.devSkipUpdates) toast('💾 Pixel-Update fällig!', 3000);
     }
     if (F.due && !F.virusSince && t > F.dueAt + FW_GRACE_MS) { F.virusSince = t; track('virus_on', { n: F.due }); save(); }
     if (fwVirus() && S.ui && S.ui.tab === 'pet' && p && !p.dead && !p.sleeping && Math.random() < .05) { // bemerkt es selten
@@ -21870,7 +21799,7 @@ hooks.after('boot', () => setTimeout(fwTick, 1500));
 function fwBuy() {
   const F = fwState(), price = FW_PRICE[F.due - 1], M = fwMedium(); if (!F.due || F.blank || F.ready) return;
   if (S.coins < price) { sfx('no'); return toast(`Dafür fehlen dir ${price - S.coins} Münzen.`); }
-  S.coins -= price; F.blank = true; track('fw_buy', { n: F.due, price }); sfx('buy'); save(); renderTop(); if (!S.settings.devSkipUpdates) toast(`Leere ${M.n} gekauft.`); fwModal();
+  S.coins -= price; F.blank = true; track('fw_buy', { n: F.due, price }); sfx('buy'); save(); renderTop(); toast(`Leere ${M.n} gekauft.`); fwModal();
 }
 function fwBurn() {
   const F = fwState(), need = FW_NEED[F.due - 1]; if (!F.due || !F.blank || F.ready || F.code < need || _fwAnim) return;
@@ -21880,8 +21809,7 @@ function fwBurn() {
 function fwBurnDone() {
   const F = fwState(), need = FW_NEED[F.due - 1]; if (!F.due || !F.blank || F.ready || F.code < need) return;
   F.code -= need; F.blank = false; F.ready = F.due; track('fw_burn', { n: F.due }); sfx('quest'); save();
-  if (!S.settings.devSkipUpdates) toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} hat den Code gebrannt – jetzt einstecken!`);
-  if (S.pet && !S.pet.dead) petSay(['Fertig gebrannt! Steck es ein – oben links.', 'happy'], true);
+  toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} hat den Code gebrannt – jetzt einstecken!`); if (S.pet && !S.pet.dead) petSay(['Fertig gebrannt! Steck es ein – oben links.', 'happy'], true);
 }
 function fwInstall() {
   const F = fwState(); if (!F.ready || _fwAnim) return;
@@ -21894,7 +21822,7 @@ function fwInstallDone() {
   const F = fwState(); if (!F.ready) return; const n = F.ready, wasVirus = !!F.virusSince;
   F.ver = n; F.ready = 0; F.due = 0; F.dueAt = 0; F.virusSince = 0; track('fw_install', { n, virus: wasVirus ? 1 : 0 }); if (wasVirus) track('virus_off', { n });
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
-  sfx('evolve'); save(); closeModal(); if (!S.settings.devSkipUpdates) toast(`PIXEL-OS ${n}.0 installiert${wasVirus ? ' – das Flackern ist weg!' : '!'}`, 3500);
+  sfx('evolve'); save(); closeModal(); toast(`PIXEL-OS ${n}.0 installiert${wasVirus ? ' – das Flackern ist weg!' : '!'}`, 3500);
   if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay(['Ahh, viel besser! Danke fürs Update!', 'happy'], true), 900); }
   if (n === 1 && typeof portalUnlockShow === 'function') setTimeout(portalUnlockShow, 4200);   // v3.257: Update 1.0 schaltet das Magische Tor frei
   if (n === 2 && typeof saverUnlockShow === 'function') setTimeout(saverUnlockShow, 4200);   // v3.265: Update 2.0 schaltet den Bildschirmschoner frei
@@ -23898,10 +23826,7 @@ function pxyOpen() {
   on(window, 'resize', () => { pxyFit(); });
   on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) { const e2 = document.getElementById('pxy'); if (e2 && e2.classList.contains('full')) pxyFull(false); } });
   on(window, 'gamepadconnected', () => pxyGpStart());
-  on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); pxyStopGame(); } else { pxyTiltStart(); } });
-  // Focus/Blur: PXY pausieren, wenn Fenster den Fokus verliert
-  const pxyBlur = () => { pxyStopGame(); pxyTiltStop(); pxyReleaseAll(); };
-  on(window, 'blur', pxyBlur);
+  on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
   on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod') || (e.target && e.target.tagName === 'INPUT')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
   on(document, 'keyup', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (k) pxyKey(k, false, 'kbd'); });
   if (typeof sfx === 'function') sfx('sel');
@@ -24751,7 +24676,7 @@ function rpcBoot() {
   const red = rpcReduced(), T = (f, ms) => { _rpc.bootT.push(setTimeout(() => { if (rpcOn() && _rpc.booting) f(); }, ms)); };
   if (!red) gl.classList.add('boot');
   const name = S.pet && !S.pet.dead ? String(S.pet.name || 'PIXELMONSTER').toUpperCase() : 'KEINS';
-  const L = ['PX-BIOS 1.0', 'SPEICHERTEST 640K ... OK', 'TASTATUR ... OK', 'KUGELMAUS ... OK', 'PIXELMONSTER ... ' + name, '', 'STARTE Pixel VM'];
+  const L = ['PX-BIOS 1.0', 'SPEICHERTEST 640K ... OK', 'TASTATUR ... OK', 'KUGELMAUS ... OK', 'PIXELMONSTER ... ' + name, '', 'STARTE PX-OS'];
   T(() => { gl.classList.add('on'); rpcHumStart(); if (red) rpcBootDone(); }, red ? 0 : 500);
   if (!red) { L.forEach((t, i) => T(() => { scr.innerHTML += esc(t) + '\n'; if (!rpcQuiet()) RPC_KEYSETS[rpcKeysetId()].play('key', 1); }, 650 + i * 170)); T(rpcBootDone, 650 + L.length * 170 + 300); }
 }
@@ -24764,9 +24689,6 @@ function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt d
 }
 function rpcExit(instant) { // PX-OS beenden: zurück zur App
   const r = document.getElementById('rpc'); if (!r || _rpc.exiting) return; rpcStopAll(); rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
-  // Cleanup focus/blur + visibility handlers
-  if (_rpc._vis) { document.removeEventListener('visibilitychange', _rpc._vis); _rpc._vis = null; }
-  if (_rpc._blur) { window.removeEventListener('blur', _rpc._blur); _rpc._blur = null; }
   const done = () => { const e = document.getElementById('rpc'); if (e) e.remove(); document.body.classList.remove('rpcopen'); if (typeof saverSysBars === 'function' && !(typeof playOn === 'function' && playOn())) saverSysBars(false); _rpc.exiting = false; _rpc.app = null; _rpc.disk = null; _rpc.lines = ['']; };
   if (instant || rpcReduced()) return done(); _rpc.exiting = true; const gl = document.getElementById('rpcglass'); if (gl) { gl.classList.remove('on'); gl.classList.add('offa'); } setTimeout(done, 450);
 }
@@ -24774,7 +24696,7 @@ const RPC_HDR = {write: 'PX> SCHREIBEN', mon: 'PX> PIXELMONSTER TIPPT', klang: '
 const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS'};
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
-  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'Pixel VM'; b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
+  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'PX-OS 1.0'; b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
   const off = document.getElementById('rpcoff'); if (off) off.textContent = _rpc.power ? 'AUS' : 'EIN';   // v3.297
 }
 function rpcKbdShow(on) { const k = document.getElementById('rpckbd'); if (k) k.style.display = on ? '' : 'none'; }
@@ -24784,7 +24706,7 @@ function rpcGo(app) { // Programm wechseln (null = Desktop)
 }
 function rpcDeskHtml() {
   const p = S.pet && !S.pet.dead && S.pet.stage > 0 ? S.pet : null, g = (i, n, attr) => `<button class="rico" ${attr}><span class="rig">${i}</span><span>${esc(n)}</span></button>`;
-  return `<div class="rdsk"><div class="rlogo">Pixel VM</div><div class="rsub">${p ? esc(String(p.name || 'PIXELMONSTER').toUpperCase()) + ' IST ONLINE' : 'KEIN PIXELMONSTER GEFUNDEN'}</div>
+  return `<div class="rdsk"><div class="rlogo">PX-OS</div><div class="rsub">${p ? esc(String(p.name || 'PIXELMONSTER').toUpperCase()) + ' IST ONLINE' : 'KEIN PIXELMONSTER GEFUNDEN'}</div>
     <div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g(a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic), a.name, `data-app="${a.id}"`)).join('')}</div>
     <div class="rgrp">DISKETTEN</div><div class="rgrid">${RPC_DISKS.map(d => g(rpcIcon(d.id === 'kapsel' ? 'kapsel' : 'disk'), d.name, `data-disk="${d.id}"`)).join('')}</div></div>${rpcConHtml()}`;
 }
@@ -24908,18 +24830,13 @@ function rpcDiskRender() {
 /* ----- PX-OS-Bereich ----- */
 function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-Bereich statt eines Fensters
   const old = document.getElementById('rpc'); if (old) return old; track('rpc_open'); document.body.classList.add('rpcopen'); rpcQuietBehind(); _rpc.exiting = false; if (typeof saverSysBars === 'function') saverSysBars(true);   // v3.276: Android-Leisten weg (echtes Vollbild)
-  // Focus/Blur + Visibility: Retro-PC pausieren, wenn Fenster den Fokus verliert
-  const rpcVis = () => { if (document.hidden) { rpcPower(false); rpcStopAll(); } };
-  const rpcBlur = () => { rpcPower(false); rpcStopAll(); };
-  window.addEventListener('blur', rpcBlur); document.addEventListener('visibilitychange', rpcVis);
-  _rpc._vis = rpcVis; _rpc._blur = rpcBlur;
   const el = document.createElement('div'); el.id = 'rpc'; if (rpcReduced()) el.classList.add('rm');
   /* v3.297 (Andi): wie ein echter PC der 80er/90er – Fenster-Titelleiste mit X oben, beiger Röhrenmonitor (Knöpfe unten am Rahmen,
      dunkel mit heller Schrift, kein Weiß dahinter), darunter das Rechnergehäuse mit Laufwerk und rotem Netzschalter. Die alte Leiste hieß
      „.rbar“ und erbte von der gleichnamigen Fortschrittsbalken-Klasse (30-v2-components.css) einen weißen Hintergrund. */
-  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">Pixel VM</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
+  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">PX-OS 1.0</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
     <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
-      <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>Pixel VM</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
+      <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
     <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">PX 286</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
     <div id="rpckbd" style="display:none">${rpcKbdHtml()}<div id="rpcmon"><div class="rmi">${rpcPetHtml(34)}</div></div></div>`;
   document.body.appendChild(el); hydrate(el); _rpc.bx = 0; _rpc.by = 0; _rpc.ballOut = false; _rpc.diskBusy = false;
@@ -24974,7 +24891,7 @@ function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlo
 function rpcConPrint(t, cls) { const lg = document.getElementById('rpcclog'); if (!lg) return; const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; lg.appendChild(d); while (lg.children.length > 30) lg.firstChild.remove(); lg.scrollTop = lg.scrollHeight; }
 function rpcConStart(scr) {
   clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES).replace(/\{name\}/g, nm);
-  rpcConPrint('Pixel VM Console – tippe HILFE', 'rch');
+  rpcConPrint('PX-OS KONSOLE 1.0 – tippe HILFE', 'rch');
   const tick = () => { if (!document.getElementById('rpcclog') || !rpcOn() || _rpc.app || _rpc.disk) return; rpcConPrint(line()); _rpcCon = setTimeout(tick, 1600 + Math.random() * 2200); }; _rpcCon = setTimeout(tick, 900);
   const inp = scr.querySelector('#rpccin'); if (!inp) return;
   inp.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); const v = inp.value.trim(); inp.value = ''; if (!v) return; rpcConPrint('C:\\PX> ' + v, 'rcu'); rpcConCmd(v.toUpperCase(), nm); });
@@ -24982,7 +24899,7 @@ function rpcConStart(scr) {
 function rpcConCmd(c, nm) {
   const out = t => setTimeout(() => rpcConPrint(t, 'rca'), 180); rpcPlay(.4, true, 1, () => tone(1200, 0.02, 'square', 0, sfxGain, 0.15));
   if (c === 'HILFE' || c === 'HELP') return out('BEFEHLE: HILFE · VER · ZEIT · DATUM · NAME · CLS – mehr kommt mit späteren Updates');
-  if (c === 'VER') return out('Pixel VM · Pixel You ' + APP_VERSION);
+  if (c === 'VER') return out('PX-OS 1.0 · Pixel You ' + APP_VERSION);
   if (c === 'ZEIT') return out(new Date().toLocaleTimeString('de-DE'));
   if (c === 'DATUM') return out(new Date().toLocaleDateString('de-DE'));
   if (c === 'NAME') return out('Hier wohnt ' + nm + '.');
@@ -25965,7 +25882,7 @@ function viewQuestsByProject(k, filt) {
     const pct = P && P.tasks.length ? Math.round(P.tDone / P.tasks.length * 100) : null;
     h += `<div class="catsec pjsec" style="--cc:${col}"><div class="pjhd"><button class="cathead" data-fold="${esc(fk)}" data-folded="${folded ? 1 : 0}"><span class="qxic pjic"><i class="pjfold"></i></span><span class="grow"><b>${n ? esc(n).toUpperCase() : 'OHNE PROJEKT'}</b><small>${n ? esc(m && m.goal ? m.goal : projSub(n)) : 'Quests ohne Projekt'}</small>${n && m && m.due && !m.doneAt ? dueChip(m.due) : ''}</span><span class="cprog"><span class="cpips">${hs.slice(0, 8).map((_, i) => `<i class="${i < dn ? 'on' : ''}"></i>`).join('')}</span><b>${dn}/${hs.length}</b></span><em>${folded ? '▸' : '▾'}</em></button>${n ? `<button class="pjmore" data-pjd="${esc(n)}" aria-label="Projekt öffnen">⋯</button>` : ''}</div>
       ${pct !== null ? `<div class="pjprog"><b style="width:${pct}%"></b><span>${P.tDone}/${P.tasks.length} Aufgaben · ${pct} %${m && m.due ? ' · ' + projSub(n).split(' · ').pop() : ''}</span></div>` : ''}
-      <div class="catbody">${hs.length ? hs.map(qRow).join('') : '<p class="muted" style="margin:6px 4px">Keine Quests im aktuellen Filter.</p>'}${n ? `<button class="btn sm pjadd" data-pjnew="${esc(n)}">＋ Quest in „${esc(n)}“</button>` : ''}</div></div>`; });
+      ${folded ? '' : `<div class="catbody">${hs.length ? hs.map(qRow).join('') : '<p class="muted" style="margin:6px 4px">Keine Quests im aktuellen Filter.</p>'}${n ? `<button class="btn sm pjadd" data-pjnew="${esc(n)}">＋ Quest in „${esc(n)}“</button>` : ''}</div>`}</div>`; });
   if (!groups.some(([, a]) => a.length)) h += '<div class="panel center"><p class="muted">Keine Quests.</p></div>';
   return h;
 }
@@ -28856,7 +28773,7 @@ function lookModal(tab) {
 /* v3.282 (Andi): Farbauswahl einklappbar – Kopf zeigt die aktuelle Farbe; gleiche Optik wie die Outfit-Bereiche (.fsec) */
 function lookFoldSec(key, title, cur, inner) {
   const open = foldGet(key, false);
-  return `<div class="fsec lkfold ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><i class="lkdot" style="background:${esc(cur || '#1a1030')}"></i><em>${open ? '▾' : '▸'}</em></button><div class="fbody">${inner}</div></div>`;
+  return `<div class="fsec lkfold ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><i class="lkdot" style="background:${esc(cur || '#1a1030')}"></i><em>${open ? '▾' : '▸'}</em></button>${open ? `<div class="fbody">${inner}</div>` : ''}</div>`;
 }
 /* v3.282: Muster + Wangen in EINER Reihe (Schlüpfen und Aussehen gleich beschriftet) */
 function lookPatRow(look) {
@@ -28864,14 +28781,10 @@ function lookPatRow(look) {
 }
 function foldSec(key, title, count, inner, sub = '', defOpen = count <= FOLD_MANY_SHOP) {
   const open = foldGet(key, defOpen);
-  return `<div class="fsec ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><span class="fcnt">${count}</span>${sub ? `<small>${esc(sub)}</small>` : ''}<em>${open ? '▾' : '▸'}</em></button><div class="fbody">${inner}</div></div>`;
+  return `<div class="fsec ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><span class="fcnt">${count}</span>${sub ? `<small>${esc(sub)}</small>` : ''}<em>${open ? '▾' : '▸'}</em></button>${open ? `<div class="fbody">${inner}</div>` : ''}</div>`;
 }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fold]'); if (!b) return; // Quest-Kategorien haben data-folded und eigenen Handler in bindQuests() – überspringen
-  if (b.hasAttribute('data-folded')) return; const k = b.dataset.fold; const sec = b.closest('.fsec') || b.closest('.catsec'); if (!sec) return; const isFsec = sec.classList.contains('fsec'); const isCatsec = sec.classList.contains('catsec'); const now0 = isFsec ? sec.classList.contains('open') : sec.getAttribute('data-folded') === '0'; const next = !now0; const foldKey = isCatsec ? 'q_' + k : k; foldSet(foldKey, next); if (isFsec) sec.classList.toggle('open', next); if (isCatsec) { sec.setAttribute('data-folded', next ? '0' : '1'); sec.querySelector('.cathead em').textContent = next ? '▾' : '▸'; let body = sec.querySelector('.catbody'); if (next && !body) { body = document.createElement('div'); body.className = 'catbody'; sec.appendChild(body); } } sfx('sel');
-  // Auto-Trigger: ersten Bereich mit vielen Einträgen automatisch öffnen (nur einmal pro Sitzung)
-  if (next && !sec.dataset.autoTriggered) { const content = sec.querySelector(isFsec ? '.fbody' : '.catbody'); if (content && content.children.length > 8) { sec.dataset.autoTriggered = '1'; sec.classList.add('auto-open'); setTimeout(() => sec.classList.remove('auto-open'), 400); } }
-  // Nur noch Callback ausführen, kein vollständiger Neuaufbau
-  if (typeof b._re === 'function') b._re(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fold]'); if (!b) return; const k = b.dataset.fold; const sec = b.closest('.fsec'); if (!sec) return; const now0 = sec.classList.contains('open'); foldSet(k, !now0); sfx('sel');
+  if ($('#lookcv')) lookModal(); else if (S.ui.tab === 'shop' && !$('#mod')) renderView(); else if (typeof b._re === 'function') b._re(); });
 
 /* ================= STATISTIK & VERLAUF ================= */
 function evDetail(e) {
@@ -29033,7 +28946,7 @@ function settingsModal() {
      <div class="row mt" style="gap:6px"><button class="btn sm" id="ntest">🔔 Test senden</button><button class="btn sm" id="nnext">📋 Nächste anzeigen</button></div><div id="nlist"></div>`; })() : ''}
     ${tog('n_inapp', n.petInApp, 'Hinweise in der App')}
     <p class="hint">Push-Nachrichten bei geschlossener App funktionieren in der installierten APK.</p></div>
-   <div class="panel" style="margin:0 0 10px"><h3>PIXELMONSTER</h3>${stageLookPicker()}${tog('life', s.life !== false, '✨ Eigenleben', 'Dein Pixelmonster reagiert selbst, gähnt, schaut sich um und macht passend zu Tageszeit, Wetter und Laune kleine Alltagsszenen (Frühstück, Duschen, Lesen …) – mit Geräuschen')}${tog('showOnboarding', s.showOnboarding, '🎓 Einführungen anzeigen', 'Willkommens-Fenster und geführte Ersteinrichtung (Ei wählen, Profil, Quests, Gegner, Erinnerungen) beim ersten Start. Aus = direkt loslegen, Einstellungen sind sofort verfügbar.')}${s.life !== false ? tog('rndAnim', s.rndAnim !== false, '🎲 Zufällige Animationen', 'Etwa alle 15–30 Minuten spielt das Pixelmonster von selbst eine Animation – drinnen, im jeweiligen Reiter oder draußen. Längere lassen sich mit „■ Stopp“ beenden.') : ''}${s.life !== false ? tog('restless', s.restless === true, '⚡ Unruhig-Modus', 'Dein Pixelmonster ist aufgedreht: viel mehr Gesten, Reaktionen und Szenen, es läuft hektischer und schneller herum, plappert mehr und ist auch draußen flotter unterwegs. Große Display-Effekte bleiben gleich selten.') : ''}${s.life !== false ? `<div class="field"><label>Lebendigkeit (Display-Effekte im Spiel)</label><div class="optrow">${[['ruhig', '😌 Ruhig'], ['normal', '🙂 Normal'], ['wild', '🤪 Wild']].map(([v, n]) => `<button data-lifefx="${v}" class="opt ${(s.lifeFx || 'normal') === v ? 'on' : ''}${v === 'wild' ? ' wildbtn' : ''}">${n}</button>`).join('')}</div><p class="hint" style="margin-top:4px">${{ruhig: 'Keine großen Effekte – nur kleine Reaktionen und Alltagsszenen.', normal: 'Ab und zu ein passender Effekt: Gewitter bei echtem Gewitter, Sternschnuppen nach einem perfekten Tag, Fernsehabend am Ruhetag … höchstens einer pro Tag.', wild: '🔥 TEST „Kein Stillstand“: Dein Pixelmonster ist DURCHGEHEND beschäftigt – alle paar Sekunden eine Animation, mit freigeschaltetem Magischen Tor geht es von selbst hinaus und nimmt den Bildschirm komplett auseinander (Tippen macht alles heil). Dazu ganz selten Chaos-Effekte im Display.'}[s.lifeFx || 'normal']}</p></div>` : ''}${tog('talk', s.talk !== false, 'Sprechblasen', 'Dein Pixelmonster sagt ab und zu etwas – bei Hunger, Freude oder einfach so')}${s.talk !== false ? `<div class="field" style="margin:4px 0 6px"><label>Gesprächigkeit</label><select id="stalk">${Object.entries(TALK_LVL).map(([k, v]) => `<option value="${k}" ${(s.talkLvl || 'normal') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>` + tog('talkName', s.talkName !== false, 'Mit Namen ansprechen', S.profile && S.profile.name ? `Ab und zu sagt es „${esc(S.profile.name)}“ zu dir` : 'Trag im Profil deinen Namen ein, dann spricht es dich damit an') : ''}${tog('morning', s.morningCalm !== false, '☀️ Morgenruhe', 'Nach dem Aufwachen erinnert dich dein Pixelmonster, das Handy erst mal wegzulegen. Solange sinken seine Bedürfnisse nicht.')}${s.morningCalm !== false ? `<div class="field"><label>Dauer nach dem Aufwachen</label><div class="optrow">${[30, 60, 90].map(m => `<button data-mornm="${m}" class="opt ${(s.morningMin || 60) === m ? 'on' : ''}">${m} Min.</button>`).join('')}</div></div>` : ''}<h4 class="sub">🚪 DRAUSSEN (MAGISCHES TOR)</h4>${tog('magicDoor', s.magicDoor !== false, 'Magisches Tor', 'Ausflug-Karte „Magisches Tor“: dein Pixelmonster läuft eine Weile frei durch die App')}${tog('walkPeace', s.walkPeace !== false, 'Friedliche Animationen draußen', 'Beschäftigungen draußen: Schmetterling, Kaffee, Tanzen, Golf, Putzen, Münzen, Alltagsszenen und mehr – ohne sie läuft und hüpft dein Pixelmonster nur')}${tog('chaos', s.chaos !== false, 'Zerstörung draußen', 'Lässt du die App bei offenem Magischem Tor eine Weile liegen, nimmt dein Pixelmonster den Bildschirm auseinander – auch Bazooka, Laser und Knabbern gehören dazu. Nur Spaß, ein Tipp macht alles wieder heil')}${tog('polaroid', s.polaroid !== false, 'Polaroid-Überraschungen', 'Ab und zu macht dein Pixelmonster ein Sofortbild – mit Kamera-Freigabe von dir, sonst ein Strichmännchen. Manchmal juckt es auch …')}</div>
+   <div class="panel" style="margin:0 0 10px"><h3>PIXELMONSTER</h3>${stageLookPicker()}${tog('life', s.life !== false, '✨ Eigenleben', 'Dein Pixelmonster reagiert selbst, gähnt, schaut sich um und macht passend zu Tageszeit, Wetter und Laune kleine Alltagsszenen (Frühstück, Duschen, Lesen …) – mit Geräuschen')}${s.life !== false ? tog('rndAnim', s.rndAnim !== false, '🎲 Zufällige Animationen', 'Etwa alle 15–30 Minuten spielt das Pixelmonster von selbst eine Animation – drinnen, im jeweiligen Reiter oder draußen. Längere lassen sich mit „■ Stopp“ beenden.') : ''}${s.life !== false ? tog('restless', s.restless === true, '⚡ Unruhig-Modus', 'Dein Pixelmonster ist aufgedreht: viel mehr Gesten, Reaktionen und Szenen, es läuft hektischer und schneller herum, plappert mehr und ist auch draußen flotter unterwegs. Große Display-Effekte bleiben gleich selten.') : ''}${s.life !== false ? `<div class="field"><label>Lebendigkeit (Display-Effekte im Spiel)</label><div class="optrow">${[['ruhig', '😌 Ruhig'], ['normal', '🙂 Normal'], ['wild', '🤪 Wild']].map(([v, n]) => `<button data-lifefx="${v}" class="opt ${(s.lifeFx || 'normal') === v ? 'on' : ''}${v === 'wild' ? ' wildbtn' : ''}">${n}</button>`).join('')}</div><p class="hint" style="margin-top:4px">${{ruhig: 'Keine großen Effekte – nur kleine Reaktionen und Alltagsszenen.', normal: 'Ab und zu ein passender Effekt: Gewitter bei echtem Gewitter, Sternschnuppen nach einem perfekten Tag, Fernsehabend am Ruhetag … höchstens einer pro Tag.', wild: '🔥 TEST „Kein Stillstand“: Dein Pixelmonster ist DURCHGEHEND beschäftigt – alle paar Sekunden eine Animation, mit freigeschaltetem Magischen Tor geht es von selbst hinaus und nimmt den Bildschirm komplett auseinander (Tippen macht alles heil). Dazu ganz selten Chaos-Effekte im Display.'}[s.lifeFx || 'normal']}</p></div>` : ''}${tog('talk', s.talk !== false, 'Sprechblasen', 'Dein Pixelmonster sagt ab und zu etwas – bei Hunger, Freude oder einfach so')}${s.talk !== false ? `<div class="field" style="margin:4px 0 6px"><label>Gesprächigkeit</label><select id="stalk">${Object.entries(TALK_LVL).map(([k, v]) => `<option value="${k}" ${(s.talkLvl || 'normal') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>` + tog('talkName', s.talkName !== false, 'Mit Namen ansprechen', S.profile && S.profile.name ? `Ab und zu sagt es „${esc(S.profile.name)}“ zu dir` : 'Trag im Profil deinen Namen ein, dann spricht es dich damit an') : ''}${tog('morning', s.morningCalm !== false, '☀️ Morgenruhe', 'Nach dem Aufwachen erinnert dich dein Pixelmonster, das Handy erst mal wegzulegen. Solange sinken seine Bedürfnisse nicht.')}${s.morningCalm !== false ? `<div class="field"><label>Dauer nach dem Aufwachen</label><div class="optrow">${[30, 60, 90].map(m => `<button data-mornm="${m}" class="opt ${(s.morningMin || 60) === m ? 'on' : ''}">${m} Min.</button>`).join('')}</div></div>` : ''}<h4 class="sub">🚪 DRAUSSEN (MAGISCHES TOR)</h4>${tog('magicDoor', s.magicDoor !== false, 'Magisches Tor', 'Ausflug-Karte „Magisches Tor“: dein Pixelmonster läuft eine Weile frei durch die App')}${tog('walkPeace', s.walkPeace !== false, 'Friedliche Animationen draußen', 'Beschäftigungen draußen: Schmetterling, Kaffee, Tanzen, Golf, Putzen, Münzen, Alltagsszenen und mehr – ohne sie läuft und hüpft dein Pixelmonster nur')}${tog('chaos', s.chaos !== false, 'Zerstörung draußen', 'Lässt du die App bei offenem Magischem Tor eine Weile liegen, nimmt dein Pixelmonster den Bildschirm auseinander – auch Bazooka, Laser und Knabbern gehören dazu. Nur Spaß, ein Tipp macht alles wieder heil')}${tog('polaroid', s.polaroid !== false, 'Polaroid-Überraschungen', 'Ab und zu macht dein Pixelmonster ein Sofortbild – mit Kamera-Freigabe von dir, sonst ein Strichmännchen. Manchmal juckt es auch …')}</div>
    <div class="panel" style="margin:0 0 10px"><h3>SCHLAF & TAG</h3>${(() => { sleepCfg(); const pre = [['Frühaufsteher', 1290, 330], ['Standard', 1320, 420], ['Spät', 1410, 480], ['Nachteule', 30, 540]]; return `<div class="sleepbox"><label>😴 Schlafrhythmus deines Pixelmonsters</label><small class="muted">Es schläft, wenn du schläfst. Passe es an deinen Rhythmus an.</small>
       <div class="chips wrapchips" style="margin:6px 0">${pre.map(([n, b, w]) => `<button class="chip ${s.bedM === b && s.wakeM === w ? 'on' : ''}" data-slp="${b}|${w}">${n} ${toHM(b)}–${toHM(w)}</button>`).join('')}</div>
       <div class="row" style="gap:8px"><div class="field grow"><label>Schlafen</label><input type="time" step="900" id="sbedm" value="${toHM(s.bedM)}"></div><div class="field grow"><label>Aufwachen</label><input type="time" step="900" id="swakem" value="${toHM(s.wakeM)}"></div></div>
@@ -29935,15 +29848,7 @@ function devPixelAnimationMenuHtml() {
     <div class="dp-tabs" role="tablist">${tabs.map(g => `<button type="button" role="tab" class="dp-tab ${g === DEV_PULT.tab ? 'on' : ''}" data-dptab="${g}" aria-selected="${g === DEV_PULT.tab}">${tabName[g]} <b>${count(g)}</b></button>`).join('')}</div>
     ${DEV_PULT.tab === 'draussen' && typeof btOpen === 'function' ? `<div class="dp-sys"><b>⚔ Battle Controller · Steuerkreuz + Angriffe (Kampf, Magie, Aktion, Item)</b><div class="dp-ctrl"><button type="button" class="btn sm" data-dpdo="btopen">⚔ Battle Controller öffnen</button><button type="button" class="btn sm" data-dpdo="btheal">↺ Alles heil</button></div></div>` : ''}
     ${DEV_PULT.tab === 'draussen' ? `<div class="dp-grid">${wl.map(it => `<button type="button" class="dp-tile ${DEV_PULT.lastWalk === it.id ? 'last' : ''}" data-dpwalk="${esc(it.id)}" title="${esc(it.desc)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div>` : ''}
-    ${DEV_PULT.tab === 'reiter' ? `<div class="dp-grid">${rl.map(it => `<button type="button" class="dp-tile" data-dpra="${esc(it.id)}" title="Reiter: ${esc(it.tab)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div>
-    <div class="dp-sys"><b>🎨 Quest-Design</b><div class="dp-ctrl">
-      <select id="qdcat" class="devsel">${CATS.map(c => `<option value="${c.id}">${c.short} ${c.trait}</option>`).join('')}</select>
-      <select id="qdtype" class="devsel"><option value="daily">🔁 Täglich</option><option value="count">🔢 Zählen</option><option value="once">📌 Einmalig</option></select>
-      <select id="qdrank" class="devsel"><option value="C">C</option><option value="B">B</option><option value="A">A</option><option value="S">S</option></select>
-      <button type="button" class="btn sm" data-dpdo="qdadd">➕ Anlegen</button>
-      <button type="button" class="btn sm" data-dpdo="qdtpl">📋 Aus Vorlage</button>
-    </div></div>
-    <p class="dp-hint">Springt zum passenden Reiter und startet dort.</p>` : ''}
+    ${DEV_PULT.tab === 'reiter' ? `<div class="dp-grid">${rl.map(it => `<button type="button" class="dp-tile" data-dpra="${esc(it.id)}" title="Reiter: ${esc(it.tab)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div><p class="dp-hint">Springt zum passenden Reiter und startet dort.</p>` : ''}
     ${DEV_PULT.tab === 'system' ? devPultSystemHtml() : ''}
     <div class="dp-grid" ${own ? 'hidden' : ''}>${items.map(it => `<button type="button" class="dp-tile ${DEV_PULT.last === it.id ? 'last' : ''}" data-dpgo="${esc(it.id)}" title="${esc(it.description || it.title)}"><span class="dp-ico">${devPultEmoji(it.title)}</span><span class="dp-txt">${esc(devPultShort(it.title.replace(devPultEmoji(it.title), '').trim()))}</span>${it.runner === 'anim' ? '<i>Engine</i>' : it.runner === 'display' ? '<i>alt</i>' : ''}</button>`).join('')}</div>
     ${typeof vrWho === 'function' ? `<div class="dp-who" id="dpwho">Läuft gerade: <b>${esc(vrWho())}</b></div>` : ''}
@@ -29966,13 +29871,10 @@ function devPixelAnimationMenuHtml() {
 function devPultSystemHtml() {
   const g = (t, html) => `<div class="dp-sys"><b>${t}</b><div class="dp-ctrl">${html}</div></div>`, B = (a, t, c = 'sm') => `<button type="button" class="btn ${c}" data-dpdo="${a}">${t}</button>`;
   const F = typeof fwState === 'function' ? fwState() : null, wx = typeof WX !== 'undefined' ? WX : {};
-  const skipOb = S.settings.devSkipOnboarding ? '✓ ' : '', skipPop = S.settings.devSkipPopups ? '✓ ' : '', skipUpd = S.settings.devSkipUpdates ? '✓ ' : '';
   return (F ? g(`Pixel-Update · Gerät v${F.ver}.0${F.due ? ' · Update ' + F.due + '.0 fällig' : ''}${F.virusSince ? ' · VIRUS' : ''}`, B('fw:due', '💾 Fällig') + B('fw:code', '+10 Code') + B('fw:virus', '🦠 Virus') + B('fw:glitch', '⚡ Störer') + B('fw:worm', '🪱 Wurm') + B('fw:off', 'Virus aus') + B('fw:burnfx', '▶ Brennen') + B('fw:insfx', '▶ Einstecken') + B('fw:reset', '↺ v0')) : '')
     + (typeof polSnap === 'function' ? g('Polaroid', B('polsnap', '📸 Foto') + B('politch', '🍑 Mich juckt\'s')) : '')
     + g('Test-Wetter', `<select id="dpwx" class="devsel">${['<option value="">Echtes Wetter</option>'].concat(Object.entries(wx).map(([k, v]) => `<option value="${k}" ${S.ui.wxForce === k ? 'selected' : ''}>${v.i} ${v.n}</option>`)).join('')}</select>` + B('wxset', 'Setzen'))
     + g('Pult', B('ghost', (DEV_PULT.ghost !== false ? '✓ ' : '') + 'Durchsichtig beim Abspielen') + B('devmenu', '⚙️ Entwickler-Menü') + B('stopall', '■ Alles stoppen'))
-    + g('Test-Modus', B('skipob', skipOb + 'Onboarding überspringen') + B('skippop', skipPop + 'Info/Update-Popups aus') + B('skipupd', skipUpd + 'Update-Meldungen aus'))
-    + g('Falt-Animationen (Test)', B('fold:f1', '▶ F1 Standard') + B('fold:f2', '▶ F2 Schnell') + B('fold:f3', '▶ F3 Bounce') + B('fold:all', '▶ Alle testen'))
     + g('PXY-Konsole', B('pxy', '🎮 PXY öffnen'))
     + '<p class="dp-hint">Ein-/Ausschalten des Entwicklermodus nur im Reiter Mehr.</p>';
 }
@@ -30040,42 +29942,6 @@ function devPixelMenuBind() {
     if (a.startsWith('ra:')) return raDevGo(a.slice(3));
     if (a === 'polsnap') return polSnap(true);
     if (a === 'politch') return polItchAsk(true);
-    if (a === 'skipob') { S.settings.devSkipOnboarding = !S.settings.devSkipOnboarding; save(); devPultRefresh(); return toast(S.settings.devSkipOnboarding ? 'Onboarding wird übersprungen.' : 'Onboarding wieder aktiv.'); }
-    if (a === 'skippop') { S.settings.devSkipPopups = !S.settings.devSkipPopups; save(); devPultRefresh(); return toast(S.settings.devSkipPopups ? 'Info/Update-Popups deaktiviert.' : 'Info/Update-Popups wieder aktiv.'); }
-    if (a === 'skipupd') { S.settings.devSkipUpdates = !S.settings.devSkipUpdates; save(); devPultRefresh(); return toast(S.settings.devSkipUpdates ? 'Update-Meldungen deaktiviert.' : 'Update-Meldungen wieder aktiv.'); }
-    if (a.startsWith('fold:')) {
-      const sec = document.querySelector('.fsec, .catsec');
-      if (!sec) return toast('Kein faltbarer Bereich gefunden. Öffne Look-Editor, Shop oder Quest-Kategorien.');
-      const variant = a.slice(5);
-      sec.classList.remove('f1', 'f2', 'f3');
-      if (variant !== 'all') {
-        sec.classList.add(variant);
-        sec.classList.toggle('open');
-        return toast(`Falt-Animation ${variant.toUpperCase()} getestet.`);
-      }
-      // Alle 3 nacheinander testen
-      let i = 0; const variants = ['f1', 'f2', 'f3'];
-      const testNext = () => {
-        if (i >= variants.length) return toast('Alle 3 Falt-Varianten getestet.');
-        sec.classList.remove('f1', 'f2', 'f3');
-        sec.classList.add(variants[i]);
-        sec.classList.toggle('open');
-        i++;
-        setTimeout(testNext, 600);
-      };
-      testNext();
-      return;
-    }
-    if (a === 'qdadd') {
-      const cat = ($('#qdcat') || {}).value, type = ($('#qdtype') || {}).value, rank = ($('#qdrank') || {}).value;
-      const c = CAT[cat]; if (!c) return;
-      const h = {id: 'q_' + uid(), name: `Test: ${c.short}`, cat, type, rank, desc: 'DEV-Test-Quest', created: dkey()};
-      if (type === 'count') h.target = 10;
-      if (type === 'once') h.due = dkey(3);
-      S.habits = S.habits || []; S.habits.unshift(h); save(); renderView(); toast(`Quest „${h.name}“ (${type}, ${rank}) angelegt.`);
-      return;
-    }
-    if (a === 'qdtpl') { const favs = (S.shopFav || []).filter(f => ITEM[f] && ITEM[f].type === 'habit'); if (!favs.length) return toast('Keine Quest-Vorlagen in Favoriten.'); favModal(); return; }
     if (DEV_PULT.tab === 'draussen') { if (a === 'again' && DEV_PULT.lastWalk) return devPultWalk(DEV_PULT.lastWalk); if (a === 'rand') return devPultWalk(pick(walkDevList().filter(x => x.id !== 'door')).id); }
     if (a === 'again' && DEV_PULT.last) return devPultGo(DEV_PULT.last);
     if (a === 'rand') { const l = DEV_PIXEL_CONTENT.filter(it => it.group === DEV_PULT.tab); return devPultGo(pick(l).id); }

@@ -1,5 +1,0 @@
-/* v3.255: Backup-Verschlüsselung – Stärke-Anzeige und Wiederherstellungsschlüssel (54-backup-krypto.js) */
-.pwmeter{margin:-4px 0 10px}
-.pwmeter i{display:block;height:6px;border-radius:3px;width:0;background:#d23a4e;transition:width .2s,background .2s}
-.pwmeter small{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.3}
-.kxrk{font-family:ui-monospace,'Roboto Mono',monospace;font-size:19px;letter-spacing:1px;line-height:1.6;text-align:center;padding:12px 8px;border-radius:10px;background:#1a1030;color:#ffe14f;word-break:break-all;user-select:all;-webkit-user-select:all}

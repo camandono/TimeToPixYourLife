@@ -184,7 +184,6 @@ function obNext(from) {
 const obOnClose = step => () => setTimeout(() => { if (!modalOpenNow()) obNext(step); }, 60);
 let _obShown = { step: null, t: 0 };
 function obResume() {
-  if (S.settings.devSkipOnboarding || !S.settings.showOnboarding) { obSet(null); if (typeof finishOnboarding === 'function') finishOnboarding(); return; }
   const st = S.ui.obStep; if (!st) return; _obShown = { step: st, t: Date.now() };
   if (st !== 'welcome' && st !== 'egg' && !S.pet) { obSet('egg'); return eggModal(true); }
   if (st === 'welcome') return obWelcome();
@@ -199,7 +198,6 @@ function obResume() {
 function popupTick() {
   try {
     if (typeof APP_READY === 'undefined' || !APP_READY || !S || !S.ui) return;
-    if (S.settings.devSkipPopups) return;
     const fast = !!(_popQ[0] && _popQ[0].fast);   // v3.267: Reiter-Hilfe kommt sofort nach dem Wechsel
     if (modalOpenNow() || Date.now() - _modClosedAt < (fast ? 250 : POPUP_QUIET)) return;
     { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('rpcopen'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind

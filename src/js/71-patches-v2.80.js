@@ -280,7 +280,7 @@ function viewQuestsByProject(k, filt) {
     const pct = P && P.tasks.length ? Math.round(P.tDone / P.tasks.length * 100) : null;
     h += `<div class="catsec pjsec" style="--cc:${col}"><div class="pjhd"><button class="cathead" data-fold="${esc(fk)}" data-folded="${folded ? 1 : 0}"><span class="qxic pjic"><i class="pjfold"></i></span><span class="grow"><b>${n ? esc(n).toUpperCase() : 'OHNE PROJEKT'}</b><small>${n ? esc(m && m.goal ? m.goal : projSub(n)) : 'Quests ohne Projekt'}</small>${n && m && m.due && !m.doneAt ? dueChip(m.due) : ''}</span><span class="cprog"><span class="cpips">${hs.slice(0, 8).map((_, i) => `<i class="${i < dn ? 'on' : ''}"></i>`).join('')}</span><b>${dn}/${hs.length}</b></span><em>${folded ? '▸' : '▾'}</em></button>${n ? `<button class="pjmore" data-pjd="${esc(n)}" aria-label="Projekt öffnen">⋯</button>` : ''}</div>
       ${pct !== null ? `<div class="pjprog"><b style="width:${pct}%"></b><span>${P.tDone}/${P.tasks.length} Aufgaben · ${pct} %${m && m.due ? ' · ' + projSub(n).split(' · ').pop() : ''}</span></div>` : ''}
-      <div class="catbody">${hs.length ? hs.map(qRow).join('') : '<p class="muted" style="margin:6px 4px">Keine Quests im aktuellen Filter.</p>'}${n ? `<button class="btn sm pjadd" data-pjnew="${esc(n)}">＋ Quest in „${esc(n)}“</button>` : ''}</div></div>`; });
+      ${folded ? '' : `<div class="catbody">${hs.length ? hs.map(qRow).join('') : '<p class="muted" style="margin:6px 4px">Keine Quests im aktuellen Filter.</p>'}${n ? `<button class="btn sm pjadd" data-pjnew="${esc(n)}">＋ Quest in „${esc(n)}“</button>` : ''}</div>`}</div>`; });
   if (!groups.some(([, a]) => a.length)) h += '<div class="panel center"><p class="muted">Keine Quests.</p></div>';
   return h;
 }

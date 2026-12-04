@@ -26,34 +26,6 @@
 .cathead em{font-style:normal;font-family:var(--pf);font-size:12px;width:18px;text-align:center}
 .cathead .pill{background:#fff;color:#000;border:2px solid #000}
 .catbody{padding:2px 10px 6px}
-
-/* FALT-REITER ANIMATION für Quest-Kategorien (.catsec) */
-.catsec{overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.catsec .cathead{position:relative;z-index:1}
-.catsec .catbody{
-  max-height:0;opacity:0;overflow:hidden;
-  transition:max-height .25s cubic-bezier(.25,.46,.45,.94),opacity .15s ease;
-  will-change:max-height,opacity
-}
-.catsec[data-folded="0"] .catbody{
-  max-height:3000px;opacity:1
-}
-.catsec .cathead em{transition:transform .15s ease;display:inline-block}
-.catsec[data-folded="0"] .cathead em{transform:rotate(180deg)}
-/* Reduzierte Bewegung: Animationen deaktivieren */
-@media (prefers-reduced-motion: reduce){
-  .catsec .catbody,.catsec .cathead em{transition:none!important}
-  .catsec .catbody{max-height:none;opacity:1}
-  .catsec[data-folded="1"] .catbody{display:none}
-}
-/* Animationsvarianten (F1=Standard, F2=Schnell, F3=Federnd) */
-.catsec.f1 .catbody{transition-duration:.25s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.catsec.f2 .catbody{transition-duration:.12s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.catsec.f3 .catbody{transition-duration:.35s;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-.catsec.f3[data-folded="0"] .catbody{transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-/* Auto-Trigger-Markierung */
-.catsec.auto-open .catbody{transition-duration:.35s}
-
 .item.q{border-left:0}
 .item.q.done b{text-decoration:line-through;opacity:.6}
 .rank{display:inline-block;font-family:var(--pf);font-size:8px;padding:2px 4px;border:2px solid #000;margin-right:4px;color:#000;vertical-align:middle}
@@ -347,40 +319,6 @@ body.mopen{overflow:hidden;overscroll-behavior:none}.modal{overscroll-behavior:c
 .charpanel .trait .tb i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.7) 9px 11px)}
 .charpanel .trait .tl{background:var(--cc);color:#fff;text-shadow:1px 1px 0 #1a1030;border:2px solid #1a1030;padding:4px 2px;text-align:center;font-size:7px}
 .charpanel .charstats span{background:#fff;box-shadow:2px 2px 0 #1a1030}
-
-/* ===== FALT-REITER ANIMATION (v3.283) =====
-   Sanftes Auf-/Zuklappen der .fsec-Bereiche per max-height/opacity.
-   Reduzierte Bewegung (prefers-reduced-motion) wird beachtet.
-   F1/F2/F3 = drei Animationsvarianten: standard, schnell, federnd.
-   Auto-Trigger: beim ersten Öffnen eines Bereichs mit vielen Einträgen.
-   Priorität: manuelle Interaktion > Auto-Trigger.
-*/
-.fsec{overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.fsec .fhead{position:relative;z-index:1}
-.fsec .fbody{
-  max-height:0;opacity:0;overflow:hidden;
-  transition:max-height .25s cubic-bezier(.25,.46,.45,.94),opacity .15s ease;
-  will-change:max-height,opacity
-}
-.fsec.open .fbody{
-  max-height:2000px;opacity:1
-}
-.fsec .fhead em{transition:transform .15s ease;display:inline-block}
-.fsec.open .fhead em{transform:rotate(180deg)}
-/* Reduzierte Bewegung: Animationen deaktivieren */
-@media (prefers-reduced-motion: reduce){
-  .fsec .fbody,.fsec .fhead em{transition:none!important}
-  .fsec .fbody{max-height:none;opacity:1}
-  .fsec:not(.open) .fbody{display:none}
-}
-/* Animationsvarianten (für DEV-Tests per Klasse auf .fsec) — F1=Standard, F2=Schnell, F3=Federnd */
-.fsec.f1 .fbody{transition-duration:.25s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.fsec.f2 .fbody{transition-duration:.12s;transition-timing-function:cubic-bezier(.25,.46,.45,.94)}
-.fsec.f3 .fbody{transition-duration:.35s;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-.fsec.f3.open .fbody{transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
-/* Auto-Trigger-Markierung (wird per JS gesetzt) */
-.fsec.auto-open .fbody{transition-duration:.35s}
-
 /* Kategorie-Köpfe: einheitlich dunkel, Farbe nur als Akzent */
 .catsec .cathead{background:#1d1238 repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px);border-bottom:4px solid var(--cc);box-shadow:inset 6px 0 0 var(--cc);padding:9px 10px 9px 14px;gap:10px}
 .catsec .cathead canvas{background:#fff;border:2px solid var(--cc);box-shadow:2px 2px 0 #000;width:30px;height:30px;padding:2px}

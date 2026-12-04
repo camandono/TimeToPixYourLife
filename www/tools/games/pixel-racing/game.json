@@ -1,7 +1,0 @@
-{
-  "id": "pixel-racing",
-  "name": "Pixel Racing",
-  "author": "Andi (camandono)",
-  "libs": ["three"],
-  "entry": "src/pxy-main.ts"
-}

@@ -26,15 +26,7 @@ function devPixelAnimationMenuHtml() {
     <div class="dp-tabs" role="tablist">${tabs.map(g => `<button type="button" role="tab" class="dp-tab ${g === DEV_PULT.tab ? 'on' : ''}" data-dptab="${g}" aria-selected="${g === DEV_PULT.tab}">${tabName[g]} <b>${count(g)}</b></button>`).join('')}</div>
     ${DEV_PULT.tab === 'draussen' && typeof btOpen === 'function' ? `<div class="dp-sys"><b>⚔ Battle Controller · Steuerkreuz + Angriffe (Kampf, Magie, Aktion, Item)</b><div class="dp-ctrl"><button type="button" class="btn sm" data-dpdo="btopen">⚔ Battle Controller öffnen</button><button type="button" class="btn sm" data-dpdo="btheal">↺ Alles heil</button></div></div>` : ''}
     ${DEV_PULT.tab === 'draussen' ? `<div class="dp-grid">${wl.map(it => `<button type="button" class="dp-tile ${DEV_PULT.lastWalk === it.id ? 'last' : ''}" data-dpwalk="${esc(it.id)}" title="${esc(it.desc)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div>` : ''}
-    ${DEV_PULT.tab === 'reiter' ? `<div class="dp-grid">${rl.map(it => `<button type="button" class="dp-tile" data-dpra="${esc(it.id)}" title="Reiter: ${esc(it.tab)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div>
-    <div class="dp-sys"><b>🎨 Quest-Design</b><div class="dp-ctrl">
-      <select id="qdcat" class="devsel">${CATS.map(c => `<option value="${c.id}">${c.short} ${c.trait}</option>`).join('')}</select>
-      <select id="qdtype" class="devsel"><option value="daily">🔁 Täglich</option><option value="count">🔢 Zählen</option><option value="once">📌 Einmalig</option></select>
-      <select id="qdrank" class="devsel"><option value="C">C</option><option value="B">B</option><option value="A">A</option><option value="S">S</option></select>
-      <button type="button" class="btn sm" data-dpdo="qdadd">➕ Anlegen</button>
-      <button type="button" class="btn sm" data-dpdo="qdtpl">📋 Aus Vorlage</button>
-    </div></div>
-    <p class="dp-hint">Springt zum passenden Reiter und startet dort.</p>` : ''}
+    ${DEV_PULT.tab === 'reiter' ? `<div class="dp-grid">${rl.map(it => `<button type="button" class="dp-tile" data-dpra="${esc(it.id)}" title="Reiter: ${esc(it.tab)}"><span class="dp-ico">${it.ico}</span><span class="dp-txt">${esc(it.name)}</span></button>`).join('')}</div><p class="dp-hint">Springt zum passenden Reiter und startet dort.</p>` : ''}
     ${DEV_PULT.tab === 'system' ? devPultSystemHtml() : ''}
     <div class="dp-grid" ${own ? 'hidden' : ''}>${items.map(it => `<button type="button" class="dp-tile ${DEV_PULT.last === it.id ? 'last' : ''}" data-dpgo="${esc(it.id)}" title="${esc(it.description || it.title)}"><span class="dp-ico">${devPultEmoji(it.title)}</span><span class="dp-txt">${esc(devPultShort(it.title.replace(devPultEmoji(it.title), '').trim()))}</span>${it.runner === 'anim' ? '<i>Engine</i>' : it.runner === 'display' ? '<i>alt</i>' : ''}</button>`).join('')}</div>
     ${typeof vrWho === 'function' ? `<div class="dp-who" id="dpwho">Läuft gerade: <b>${esc(vrWho())}</b></div>` : ''}
@@ -57,13 +49,10 @@ function devPixelAnimationMenuHtml() {
 function devPultSystemHtml() {
   const g = (t, html) => `<div class="dp-sys"><b>${t}</b><div class="dp-ctrl">${html}</div></div>`, B = (a, t, c = 'sm') => `<button type="button" class="btn ${c}" data-dpdo="${a}">${t}</button>`;
   const F = typeof fwState === 'function' ? fwState() : null, wx = typeof WX !== 'undefined' ? WX : {};
-  const skipOb = S.settings.devSkipOnboarding ? '✓ ' : '', skipPop = S.settings.devSkipPopups ? '✓ ' : '', skipUpd = S.settings.devSkipUpdates ? '✓ ' : '';
   return (F ? g(`Pixel-Update · Gerät v${F.ver}.0${F.due ? ' · Update ' + F.due + '.0 fällig' : ''}${F.virusSince ? ' · VIRUS' : ''}`, B('fw:due', '💾 Fällig') + B('fw:code', '+10 Code') + B('fw:virus', '🦠 Virus') + B('fw:glitch', '⚡ Störer') + B('fw:worm', '🪱 Wurm') + B('fw:off', 'Virus aus') + B('fw:burnfx', '▶ Brennen') + B('fw:insfx', '▶ Einstecken') + B('fw:reset', '↺ v0')) : '')
     + (typeof polSnap === 'function' ? g('Polaroid', B('polsnap', '📸 Foto') + B('politch', '🍑 Mich juckt\'s')) : '')
     + g('Test-Wetter', `<select id="dpwx" class="devsel">${['<option value="">Echtes Wetter</option>'].concat(Object.entries(wx).map(([k, v]) => `<option value="${k}" ${S.ui.wxForce === k ? 'selected' : ''}>${v.i} ${v.n}</option>`)).join('')}</select>` + B('wxset', 'Setzen'))
     + g('Pult', B('ghost', (DEV_PULT.ghost !== false ? '✓ ' : '') + 'Durchsichtig beim Abspielen') + B('devmenu', '⚙️ Entwickler-Menü') + B('stopall', '■ Alles stoppen'))
-    + g('Test-Modus', B('skipob', skipOb + 'Onboarding überspringen') + B('skippop', skipPop + 'Info/Update-Popups aus') + B('skipupd', skipUpd + 'Update-Meldungen aus'))
-    + g('Falt-Animationen (Test)', B('fold:f1', '▶ F1 Standard') + B('fold:f2', '▶ F2 Schnell') + B('fold:f3', '▶ F3 Bounce') + B('fold:all', '▶ Alle testen'))
     + g('PXY-Konsole', B('pxy', '🎮 PXY öffnen'))
     + '<p class="dp-hint">Ein-/Ausschalten des Entwicklermodus nur im Reiter Mehr.</p>';
 }
@@ -131,42 +120,6 @@ function devPixelMenuBind() {
     if (a.startsWith('ra:')) return raDevGo(a.slice(3));
     if (a === 'polsnap') return polSnap(true);
     if (a === 'politch') return polItchAsk(true);
-    if (a === 'skipob') { S.settings.devSkipOnboarding = !S.settings.devSkipOnboarding; save(); devPultRefresh(); return toast(S.settings.devSkipOnboarding ? 'Onboarding wird übersprungen.' : 'Onboarding wieder aktiv.'); }
-    if (a === 'skippop') { S.settings.devSkipPopups = !S.settings.devSkipPopups; save(); devPultRefresh(); return toast(S.settings.devSkipPopups ? 'Info/Update-Popups deaktiviert.' : 'Info/Update-Popups wieder aktiv.'); }
-    if (a === 'skipupd') { S.settings.devSkipUpdates = !S.settings.devSkipUpdates; save(); devPultRefresh(); return toast(S.settings.devSkipUpdates ? 'Update-Meldungen deaktiviert.' : 'Update-Meldungen wieder aktiv.'); }
-    if (a.startsWith('fold:')) {
-      const sec = document.querySelector('.fsec, .catsec');
-      if (!sec) return toast('Kein faltbarer Bereich gefunden. Öffne Look-Editor, Shop oder Quest-Kategorien.');
-      const variant = a.slice(5);
-      sec.classList.remove('f1', 'f2', 'f3');
-      if (variant !== 'all') {
-        sec.classList.add(variant);
-        sec.classList.toggle('open');
-        return toast(`Falt-Animation ${variant.toUpperCase()} getestet.`);
-      }
-      // Alle 3 nacheinander testen
-      let i = 0; const variants = ['f1', 'f2', 'f3'];
-      const testNext = () => {
-        if (i >= variants.length) return toast('Alle 3 Falt-Varianten getestet.');
-        sec.classList.remove('f1', 'f2', 'f3');
-        sec.classList.add(variants[i]);
-        sec.classList.toggle('open');
-        i++;
-        setTimeout(testNext, 600);
-      };
-      testNext();
-      return;
-    }
-    if (a === 'qdadd') {
-      const cat = ($('#qdcat') || {}).value, type = ($('#qdtype') || {}).value, rank = ($('#qdrank') || {}).value;
-      const c = CAT[cat]; if (!c) return;
-      const h = {id: 'q_' + uid(), name: `Test: ${c.short}`, cat, type, rank, desc: 'DEV-Test-Quest', created: dkey()};
-      if (type === 'count') h.target = 10;
-      if (type === 'once') h.due = dkey(3);
-      S.habits = S.habits || []; S.habits.unshift(h); save(); renderView(); toast(`Quest „${h.name}“ (${type}, ${rank}) angelegt.`);
-      return;
-    }
-    if (a === 'qdtpl') { const favs = (S.shopFav || []).filter(f => ITEM[f] && ITEM[f].type === 'habit'); if (!favs.length) return toast('Keine Quest-Vorlagen in Favoriten.'); favModal(); return; }
     if (DEV_PULT.tab === 'draussen') { if (a === 'again' && DEV_PULT.lastWalk) return devPultWalk(DEV_PULT.lastWalk); if (a === 'rand') return devPultWalk(pick(walkDevList().filter(x => x.id !== 'door')).id); }
     if (a === 'again' && DEV_PULT.last) return devPultGo(DEV_PULT.last);
     if (a === 'rand') { const l = DEV_PIXEL_CONTENT.filter(it => it.group === DEV_PULT.tab); return devPultGo(pick(l).id); }

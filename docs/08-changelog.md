@@ -4,44 +4,13 @@
 
 ---
 
-## v3.306 – Onboarding-Einstellung & PXY-Vollbild-Schutz (04.12.2026)
-
-- **Einführung (Onboarding) standardmäßig aus:** Neue Einstellung `S.settings.showOnboarding` (Default `false`). In **Einstellungen → Pixelmonster** gibt es jetzt den Schalter **🎓 Einführungen anzeigen** – aus = direkt loslegen, ein = Willkommens-Fenster + geführte Ersteinrichtung (Ei, Profil, Quests, Gegner, Erinnerungen) beim ersten Start. Zweck: beim Entwickeln/Testen nicht jedes Mal alles wegklicken; Nutzer können es später gezielt aktivieren.
-- **PXY-Vollbild schützt vor Animationen:** Im PXY-Vollbild (`body.pxyopen`) wird jetzt `screenCovered()` `true` zurückgegeben (wie bei Retro-PC/3DPX). Dadurch:
-  - **Doppelklick auf das LCD** (öffnet sonst „Aussehen & Outfit“) wird blockiert.
-  - **Rucksack-Blase** (schwebende Luftblase beim Ausflug/Magisches Tor) wird ausgeblendet.
-  - Keine Pixelmon-Leben-Abläufe, Szenen, Sprechblasen, Display-Effekte im Hintergrund.
-- **Test-Fixes:** `v3275.test.js` setzt jetzt `S.onboard = false` im Setup; `popup-flow.test.js` und `starterquests.test.js` setzen `S.settings.showOnboarding = true` in ihren Fixtures, damit die Onboarding-Tests wieder laufen.
-- Dateien: `src/js/30-state.js`, `src/js/40-ui-helpers.js`, `src/js/42-render-shell.js`, `src/js/43-view-pet.js`, `src/js/65-welt-extras.js`, `src/js/84-view-settings.js`, `tests/v3275.test.js`, `tests/popup-flow.test.js`, `tests/starterquests.test.js`.
-
-`APP_VERSION` auf **3.306**, `package.json` auf **3.306**.
-
----
-
-## v3.305 – Falt-Reiter Animationen (04.12.2026)
+## v3.304 – PXY-Vollbild: Analog-Stick bei Pixel Racing (04.12.2026)
 
 - Im Vollbild ersetzt bei Pixel Racing ein **Analog-Stick** das Steuerkreuz (`.pxyst`, `#pxy.stick`, Eintrag `stick: true` in `PXY_GAME_LIST`). Er lenkt stufenlos über `pxyAxis()`; nach unten drücken bremst, in den Menüs wirken die Richtungen wie Tastendrücke. Verschieb- und skalierbar im Bearbeiten-Modus (✥), Zurücksetzen mit ↺. Andere Spiele und die normale Konsole behalten das Steuerkreuz.
 - Dateien: `src/js/67-pxy-konsole.js`, `src/js/67-pxy-spiele.js`, `src/css/67-pxy-konsole.css`, `docs/21-pxy-konsole.md`.
 - Nicht getestet (Schnellmodus); nur Syntaxprüfung und die PXY-Tests.
 
 `APP_VERSION` auf **3.304**, `package.json` auf **3.304**.
-
----
-
-## v3.305 – Falt-Reiter Animationen (04.12.2026)
-
-- **Sanfte Auf-/Zuklapp-Animationen** für alle einklappbaren Bereiche (`.fsec` und `.catsec`) via CSS `max-height` + `opacity` mit `cubic-bezier(.25,.46,.45,.94)`.
-- **Reduzierte Bewegung** (`prefers-reduced-motion: reduce`): Animationen deaktiviert, Inhalt sofort sichtbar/ausgeblendet.
-- **Drei Animationsvarianten** per Klasse auf dem Container:
-  - **F1** (Standard, 250 ms, ease-out)
-  - **F2** (Schnell, 120 ms)
-  - **F3** (Federnd/Bounce, 350 ms, `cubic-bezier(.34,1.56,.64,1)`)
-- **Auto-Trigger**: Bereich mit > 8 Einträgen öffnet sich beim ersten Aufklappen automatisch (`.auto-open` Klasse, einmal pro Sitzung).
-- **Dev-Pult Test-Buttons** im Reiter „System“ → „Falt-Animationen (Test)“: ▶ F1, ▶ F2, ▶ F3, ▶ Alle testen.
-- Betroffene Bereiche: Look-Editor (Monster/Zimmer), Shop-Kategorien, Album-Kategorien, Quest-Kategorien (inkl. Archiv, Siege, Projekte), Arena.
-- Dateien: `src/css/30-v2-components.css`, `src/js/82-look-editor.js`, `src/js/44-view-quests.js`, `src/js/71-patches-v2.80.js`, `src/js/95-dev-pixel-menu.js`, `src/css/50-v3-additions.css` (`.catsec` Varianten).
-
-`APP_VERSION` auf **3.305**, `package.json` auf **3.305**.
 
 ---
 

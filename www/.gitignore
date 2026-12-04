@@ -1,6 +1,0 @@
-node_modules/
-android/
-*.apk
-
-# v3.299: PXY-Spiele werden beim Bau aus src/games/ nach www/games/ kopiert (nicht doppelt einchecken)
-www/games/

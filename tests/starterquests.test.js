@@ -14,7 +14,7 @@ function app() {
   const a = bootApp(); cleanup.push(a);
   a.ev('Date.now = () => new Date(2026, 10, 26, 12).getTime()');
   // Gegner-Auswahl nur mitzählen, Verzögerung (300 ms) sofort ausführen
-  a.ev(`S.habits = []; S.foes = []; if (!S.pet) S.pet = newPet("glut"); S.settings.showOnboarding = true; window.__foes = 0; window.starterFoes = () => { window.__foes++; }; window.setTimeout = f => { f(); return 0; }; null`);
+  a.ev(`S.habits = []; S.foes = []; if (!S.pet) S.pet = newPet("glut"); window.__foes = 0; window.starterFoes = () => { window.__foes++; }; window.setTimeout = f => { f(); return 0; }; null`);
   return a;
 }
 const names = a => JSON.parse(a.ev('JSON.stringify(S.habits.map(h => h.name))'));
