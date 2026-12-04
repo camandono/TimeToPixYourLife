@@ -111,7 +111,9 @@ function banners() {
 }
 function fmtLeft(ms) { ms = Math.max(0, ms); const m = Math.floor(ms / 6e4), s = Math.floor(ms % 6e4 / 1000); return pad(m) + ':' + pad(s); }
 function updateCleanBar() { const b = $('#cleanbar'); if (b && cleanState) b.style.width = Math.round(cleanState.prog * 100) + '%'; }
+let _actCd = 0;
 function doAction(id) {
+  const nowT = Date.now(); if (nowT - _actCd < 350) return; _actCd = nowT; // schnelle Mehrfachklicks deckeln
   audio(); if (S.petPause && !['light', 'saver', 'dpx'].includes(id)) { sfx('no'); return toast('Dein Pixelmonster ist pausiert. Beende die Pause oben, um es zu pflegen.'); }
   switch (id) {
     case 'feed': return feedModal(); case 'play': return gamesModal(); case 'clean': return startClean(); case 'poop': return startPoop();
@@ -123,6 +125,8 @@ function bindView(t) {
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = e => f(b, e));
   if (t === 'pet') {
     const slot = $('#lcdslot'); if (slot) slot.appendChild(lcd); mountBsod(); try { showBubble(); } catch (e) { logErr('43:116', e); }
+    // Doppelklick auf das Display = Aussehen & Outfit öffnen
+    if (slot) slot.ondblclick = (e) => { if (S.pet && S.pet.stage > 0 && !S.pet.dead && !screenCovered()) { e.stopPropagation(); sfx('sel'); lookModal(); } };
     on('[data-act]', b => doAction(b.dataset.act)); on('[data-updfn]', () => { foldSet('updfn', !foldGet('updfn', !!S.walk)); sfx('sel'); renderView(); });
     if (typeof devPultRefresh === 'function') devPultRefresh(); // DEV-Testpult: v3.185 schwebendes Fenster (95-dev-pixel-menu.js)
     on('[data-dp]', b => { audio(); const k = b.dataset.dp; const p = S.pet; if (p && p.stage === 0 && !p.dead) { onLcdDown({x: 40, y: 40}); return; }

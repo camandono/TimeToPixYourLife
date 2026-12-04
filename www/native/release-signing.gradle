@@ -1,0 +1,17 @@
+// Release-Signierung für den Play Store (v3.255). Wird nur im Workflow release-aab.yml an android/app/build.gradle angehängt.
+// Alle Werte kommen aus Umgebungsvariablen (GitHub-Secrets) – im Repo liegt kein Schlüssel und kein Passwort.
+android {
+    signingConfigs {
+        pxRelease {
+            storeFile file(System.getenv("PX_KEYSTORE_FILE"))
+            storePassword System.getenv("PX_KEYSTORE_PASS")
+            keyAlias System.getenv("PX_KEY_ALIAS")
+            keyPassword System.getenv("PX_KEY_PASS")
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.pxRelease
+        }
+    }
+}

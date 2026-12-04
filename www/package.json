@@ -1,0 +1,31 @@
+{
+  "name": "pixel-you",
+  "version": "3.305",
+  "private": true,
+  "description": "Pixel You – Monster Habit Tracker",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "lint": "node scripts/lint.js",
+    "test": "node scripts/build.js && node --test \"tests/*.test.js\"",
+    "verify": "node scripts/build.js --check && node scripts/lint.js && npm test"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/geolocation": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/screen-orientation": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@capgo/capacitor-health": "^7.0.0",
+    "@capgo/capacitor-native-biometric": "^7.1.13"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@playwright/test": "^1.65.2",
+    "jsdom": "^31.0.1"
+  }
+}

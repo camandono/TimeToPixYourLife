@@ -47,6 +47,7 @@ function fwTick() {
     if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1]) {
       F.due = n; F.dueAt = t; F.virusSince = 0; track('fw_due', { n }); save();
       if (S.ui && S.ui.tab === 'pet') setTimeout(() => petSay([pick(['Hm … mein System ist veraltet. Update?', 'Pling! Ein Pixel-Update ist da. Hilfst du mir?', 'Mein Gerät will ein Update. Tipp mal oben links!']), 'look'], true), 800);
+      if (!S.settings.devSkipUpdates) toast('💾 Pixel-Update fällig!', 3000);
     }
     if (F.due && !F.virusSince && t > F.dueAt + FW_GRACE_MS) { F.virusSince = t; track('virus_on', { n: F.due }); save(); }
     if (fwVirus() && S.ui && S.ui.tab === 'pet' && p && !p.dead && !p.sleeping && Math.random() < .05) { // bemerkt es selten
@@ -73,7 +74,7 @@ hooks.after('boot', () => setTimeout(fwTick, 1500));
 function fwBuy() {
   const F = fwState(), price = FW_PRICE[F.due - 1], M = fwMedium(); if (!F.due || F.blank || F.ready) return;
   if (S.coins < price) { sfx('no'); return toast(`Dafür fehlen dir ${price - S.coins} Münzen.`); }
-  S.coins -= price; F.blank = true; track('fw_buy', { n: F.due, price }); sfx('buy'); save(); renderTop(); toast(`Leere ${M.n} gekauft.`); fwModal();
+  S.coins -= price; F.blank = true; track('fw_buy', { n: F.due, price }); sfx('buy'); save(); renderTop(); if (!S.settings.devSkipUpdates) toast(`Leere ${M.n} gekauft.`); fwModal();
 }
 function fwBurn() {
   const F = fwState(), need = FW_NEED[F.due - 1]; if (!F.due || !F.blank || F.ready || F.code < need || _fwAnim) return;
@@ -83,7 +84,8 @@ function fwBurn() {
 function fwBurnDone() {
   const F = fwState(), need = FW_NEED[F.due - 1]; if (!F.due || !F.blank || F.ready || F.code < need) return;
   F.code -= need; F.blank = false; F.ready = F.due; track('fw_burn', { n: F.due }); sfx('quest'); save();
-  toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} hat den Code gebrannt – jetzt einstecken!`); if (S.pet && !S.pet.dead) petSay(['Fertig gebrannt! Steck es ein – oben links.', 'happy'], true);
+  if (!S.settings.devSkipUpdates) toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} hat den Code gebrannt – jetzt einstecken!`);
+  if (S.pet && !S.pet.dead) petSay(['Fertig gebrannt! Steck es ein – oben links.', 'happy'], true);
 }
 function fwInstall() {
   const F = fwState(); if (!F.ready || _fwAnim) return;
@@ -96,7 +98,7 @@ function fwInstallDone() {
   const F = fwState(); if (!F.ready) return; const n = F.ready, wasVirus = !!F.virusSince;
   F.ver = n; F.ready = 0; F.due = 0; F.dueAt = 0; F.virusSince = 0; track('fw_install', { n, virus: wasVirus ? 1 : 0 }); if (wasVirus) track('virus_off', { n });
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
-  sfx('evolve'); save(); closeModal(); toast(`PIXEL-OS ${n}.0 installiert${wasVirus ? ' – das Flackern ist weg!' : '!'}`, 3500);
+  sfx('evolve'); save(); closeModal(); if (!S.settings.devSkipUpdates) toast(`PIXEL-OS ${n}.0 installiert${wasVirus ? ' – das Flackern ist weg!' : '!'}`, 3500);
   if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay(['Ahh, viel besser! Danke fürs Update!', 'happy'], true), 900); }
   if (n === 1 && typeof portalUnlockShow === 'function') setTimeout(portalUnlockShow, 4200);   // v3.257: Update 1.0 schaltet das Magische Tor frei
   if (n === 2 && typeof saverUnlockShow === 'function') setTimeout(saverUnlockShow, 4200);   // v3.265: Update 2.0 schaltet den Bildschirmschoner frei

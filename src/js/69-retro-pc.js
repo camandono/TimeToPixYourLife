@@ -105,7 +105,7 @@ function rpcBoot() {
   const red = rpcReduced(), T = (f, ms) => { _rpc.bootT.push(setTimeout(() => { if (rpcOn() && _rpc.booting) f(); }, ms)); };
   if (!red) gl.classList.add('boot');
   const name = S.pet && !S.pet.dead ? String(S.pet.name || 'PIXELMONSTER').toUpperCase() : 'KEINS';
-  const L = ['PX-BIOS 1.0', 'SPEICHERTEST 640K ... OK', 'TASTATUR ... OK', 'KUGELMAUS ... OK', 'PIXELMONSTER ... ' + name, '', 'STARTE PX-OS'];
+  const L = ['PX-BIOS 1.0', 'SPEICHERTEST 640K ... OK', 'TASTATUR ... OK', 'KUGELMAUS ... OK', 'PIXELMONSTER ... ' + name, '', 'STARTE Pixel VM'];
   T(() => { gl.classList.add('on'); rpcHumStart(); if (red) rpcBootDone(); }, red ? 0 : 500);
   if (!red) { L.forEach((t, i) => T(() => { scr.innerHTML += esc(t) + '\n'; if (!rpcQuiet()) RPC_KEYSETS[rpcKeysetId()].play('key', 1); }, 650 + i * 170)); T(rpcBootDone, 650 + L.length * 170 + 300); }
 }
@@ -118,6 +118,9 @@ function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt d
 }
 function rpcExit(instant) { // PX-OS beenden: zurück zur App
   const r = document.getElementById('rpc'); if (!r || _rpc.exiting) return; rpcStopAll(); rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
+  // Cleanup focus/blur + visibility handlers
+  if (_rpc._vis) { document.removeEventListener('visibilitychange', _rpc._vis); _rpc._vis = null; }
+  if (_rpc._blur) { window.removeEventListener('blur', _rpc._blur); _rpc._blur = null; }
   const done = () => { const e = document.getElementById('rpc'); if (e) e.remove(); document.body.classList.remove('rpcopen'); if (typeof saverSysBars === 'function' && !(typeof playOn === 'function' && playOn())) saverSysBars(false); _rpc.exiting = false; _rpc.app = null; _rpc.disk = null; _rpc.lines = ['']; };
   if (instant || rpcReduced()) return done(); _rpc.exiting = true; const gl = document.getElementById('rpcglass'); if (gl) { gl.classList.remove('on'); gl.classList.add('offa'); } setTimeout(done, 450);
 }
@@ -125,7 +128,7 @@ const RPC_HDR = {write: 'PX> SCHREIBEN', mon: 'PX> PIXELMONSTER TIPPT', klang: '
 const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS'};
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
-  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'PX-OS 1.0'; b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
+  t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'Pixel VM'; b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
   const off = document.getElementById('rpcoff'); if (off) off.textContent = _rpc.power ? 'AUS' : 'EIN';   // v3.297
 }
 function rpcKbdShow(on) { const k = document.getElementById('rpckbd'); if (k) k.style.display = on ? '' : 'none'; }
@@ -135,7 +138,7 @@ function rpcGo(app) { // Programm wechseln (null = Desktop)
 }
 function rpcDeskHtml() {
   const p = S.pet && !S.pet.dead && S.pet.stage > 0 ? S.pet : null, g = (i, n, attr) => `<button class="rico" ${attr}><span class="rig">${i}</span><span>${esc(n)}</span></button>`;
-  return `<div class="rdsk"><div class="rlogo">PX-OS</div><div class="rsub">${p ? esc(String(p.name || 'PIXELMONSTER').toUpperCase()) + ' IST ONLINE' : 'KEIN PIXELMONSTER GEFUNDEN'}</div>
+  return `<div class="rdsk"><div class="rlogo">Pixel VM</div><div class="rsub">${p ? esc(String(p.name || 'PIXELMONSTER').toUpperCase()) + ' IST ONLINE' : 'KEIN PIXELMONSTER GEFUNDEN'}</div>
     <div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g(a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic), a.name, `data-app="${a.id}"`)).join('')}</div>
     <div class="rgrp">DISKETTEN</div><div class="rgrid">${RPC_DISKS.map(d => g(rpcIcon(d.id === 'kapsel' ? 'kapsel' : 'disk'), d.name, `data-disk="${d.id}"`)).join('')}</div></div>${rpcConHtml()}`;
 }
@@ -259,13 +262,18 @@ function rpcDiskRender() {
 /* ----- PX-OS-Bereich ----- */
 function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-Bereich statt eines Fensters
   const old = document.getElementById('rpc'); if (old) return old; track('rpc_open'); document.body.classList.add('rpcopen'); rpcQuietBehind(); _rpc.exiting = false; if (typeof saverSysBars === 'function') saverSysBars(true);   // v3.276: Android-Leisten weg (echtes Vollbild)
+  // Focus/Blur + Visibility: Retro-PC pausieren, wenn Fenster den Fokus verliert
+  const rpcVis = () => { if (document.hidden) { rpcPower(false); rpcStopAll(); } };
+  const rpcBlur = () => { rpcPower(false); rpcStopAll(); };
+  window.addEventListener('blur', rpcBlur); document.addEventListener('visibilitychange', rpcVis);
+  _rpc._vis = rpcVis; _rpc._blur = rpcBlur;
   const el = document.createElement('div'); el.id = 'rpc'; if (rpcReduced()) el.classList.add('rm');
   /* v3.297 (Andi): wie ein echter PC der 80er/90er – Fenster-Titelleiste mit X oben, beiger Röhrenmonitor (Knöpfe unten am Rahmen,
      dunkel mit heller Schrift, kein Weiß dahinter), darunter das Rechnergehäuse mit Laufwerk und rotem Netzschalter. Die alte Leiste hieß
      „.rbar“ und erbte von der gleichnamigen Fortschrittsbalken-Klasse (30-v2-components.css) einen weißen Hintergrund. */
-  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">PX-OS 1.0</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
+  el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">Pixel VM</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
     <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
-      <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
+      <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>Pixel VM</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
     <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">PX 286</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
     <div id="rpckbd" style="display:none">${rpcKbdHtml()}<div id="rpcmon"><div class="rmi">${rpcPetHtml(34)}</div></div></div>`;
   document.body.appendChild(el); hydrate(el); _rpc.bx = 0; _rpc.by = 0; _rpc.ballOut = false; _rpc.diskBusy = false;
@@ -320,7 +328,7 @@ function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlo
 function rpcConPrint(t, cls) { const lg = document.getElementById('rpcclog'); if (!lg) return; const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; lg.appendChild(d); while (lg.children.length > 30) lg.firstChild.remove(); lg.scrollTop = lg.scrollHeight; }
 function rpcConStart(scr) {
   clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES).replace(/\{name\}/g, nm);
-  rpcConPrint('PX-OS KONSOLE 1.0 – tippe HILFE', 'rch');
+  rpcConPrint('Pixel VM Console – tippe HILFE', 'rch');
   const tick = () => { if (!document.getElementById('rpcclog') || !rpcOn() || _rpc.app || _rpc.disk) return; rpcConPrint(line()); _rpcCon = setTimeout(tick, 1600 + Math.random() * 2200); }; _rpcCon = setTimeout(tick, 900);
   const inp = scr.querySelector('#rpccin'); if (!inp) return;
   inp.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); const v = inp.value.trim(); inp.value = ''; if (!v) return; rpcConPrint('C:\\PX> ' + v, 'rcu'); rpcConCmd(v.toUpperCase(), nm); });
@@ -328,7 +336,7 @@ function rpcConStart(scr) {
 function rpcConCmd(c, nm) {
   const out = t => setTimeout(() => rpcConPrint(t, 'rca'), 180); rpcPlay(.4, true, 1, () => tone(1200, 0.02, 'square', 0, sfxGain, 0.15));
   if (c === 'HILFE' || c === 'HELP') return out('BEFEHLE: HILFE · VER · ZEIT · DATUM · NAME · CLS – mehr kommt mit späteren Updates');
-  if (c === 'VER') return out('PX-OS 1.0 · Pixel You ' + APP_VERSION);
+  if (c === 'VER') return out('Pixel VM · Pixel You ' + APP_VERSION);
   if (c === 'ZEIT') return out(new Date().toLocaleTimeString('de-DE'));
   if (c === 'DATUM') return out(new Date().toLocaleDateString('de-DE'));
   if (c === 'NAME') return out('Hier wohnt ' + nm + '.');

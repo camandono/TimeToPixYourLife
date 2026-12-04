@@ -10,7 +10,7 @@ const cleanup = [];
 test.after(() => cleanup.forEach(a => { try { a.close(); } catch (e) { /* schon zu */ } }));
 function app() {
   const a = bootApp(); cleanup.push(a);
-  a.ev(`APP_READY = true; S.onboard = true; S.pet = newPet('glut'); S.pet.stage = 4; S.habits = []; S.foes = []; closeModal(); window.__o = []; _modClosedAt = 0; _popQ.length = 0; delete S.ui.obStep; null`); // Start-Warteschlange leeren: Tipp/Profil/Wochenrückblick stehen nach dem Boot schon drin und würden bei gleicher Priorität vor den Test-Fenstern drankommen
+  a.ev(`APP_READY = true; S.onboard = true; S.pet = newPet('glut'); S.pet.stage = 4; S.habits = []; S.foes = []; S.settings.showOnboarding = true; closeModal(); window.__o = []; _modClosedAt = 0; _popQ.length = 0; delete S.ui.obStep; null`); // Start-Warteschlange leeren: Tipp/Profil/Wochenrückblick stehen nach dem Boot schon drin und würden bei gleicher Priorität vor den Test-Fenstern drankommen
   return a;
 }
 const J = (a, code) => JSON.parse(a.ev(`JSON.stringify(${code})`));

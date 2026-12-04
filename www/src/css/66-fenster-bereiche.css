@@ -1,0 +1,29 @@
+/* ================= FENSTER-BEREICHE (v3.243) =================
+   Jedes Fenster bekommt in openModal → modalPolish seinen Bereich (data-area). Nur CSS-Muster (Verläufe), keine Bilder.
+   Fenster mit eigenem Thema (data-nm, themeSheet) und das Tagebuch (.dsheet) behalten ihr Aussehen. */
+.sheet[data-area]:not([data-nm]):not(.dsheet){--arc:#9b6bff;--art:#f4efff}
+.sheet[data-area]:not([data-nm]):not(.dsheet)>h2{margin:-14px -14px 12px;padding:14px 14px 12px;border-bottom:4px solid #1a1030;position:relative;background-color:var(--art)}
+.sheet[data-area]:not([data-nm]):not(.dsheet)>h2>span{background:#fff;color:#1a1030;border:3px solid #1a1030;box-shadow:3px 3px 0 var(--arc);padding:5px 10px;display:inline-block;line-height:1.3}
+.sheet[data-area=quest]:not([data-nm]){--arc:#3fa9ff;--art:#e9f4ff}
+.sheet[data-area=quest]:not([data-nm])>h2{background-image:repeating-linear-gradient(0deg,transparent 0 11px,#bfdcff 11px 12px),linear-gradient(90deg,transparent 22px,#ff9fb0 22px 24px,transparent 24px)}
+.sheet[data-area=pixel]:not([data-nm]){--arc:#9b5cff;--art:#f1eaff}
+.sheet[data-area=pixel]:not([data-nm])>h2{background-image:radial-gradient(#cbb6ff 1.6px,transparent 1.8px);background-size:10px 10px}
+.sheet[data-area=sos]:not([data-nm]){--arc:#3fb6c9;--art:#e4f7fa;background:linear-gradient(180deg,#f3fbfc,#fff 160px)}
+.sheet[data-area=sos]:not([data-nm])>h2{background-image:radial-gradient(circle at 10px -4px,transparent 9px,#bfe9f1 10px 11px,transparent 12px);background-size:20px 14px;background-position:0 100%;background-repeat:repeat-x}
+.sheet[data-area=system]:not([data-nm]){--arc:#6a6a86;--art:#f2f2f7}
+.sheet[data-area=system]:not([data-nm])>h2{background-image:repeating-linear-gradient(90deg,#dcdce8 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,#dcdce8 0 1px,transparent 1px 12px)}
+.sheet[data-area=erfolg]:not([data-nm]){--arc:#ffb31a;--art:#fff6d6}
+.sheet[data-area=erfolg]:not([data-nm])>h2{background-image:repeating-linear-gradient(-45deg,#fff1b8 0 8px,#ffe28a 8px 16px)}
+.sheet[data-area=geld]:not([data-nm]){--arc:#2f9e44;--art:#e8f8ea}
+.sheet[data-area=geld]:not([data-nm])>h2{background-image:repeating-linear-gradient(90deg,transparent 0 18px,#c4eccb 18px 20px)}
+.sheet[data-area=info]:not([data-nm])>h2{background-image:linear-gradient(90deg,#efe8ff,#fff)}
+/* Knopf-Rollen: bestätigende Hauptknöpfe grün (Regel grün = bestätigen, rot = löschen, neutral = abbrechen) */
+.sheet .btn.pri.okrole{background:var(--ok);color:#1a1030}
+/* Leer-Zustände */
+.albempty{display:flex;justify-content:center;gap:10px;margin:8px 0 4px}.albempty i{display:block;width:56px;height:66px;background:#fff;border:3px solid #1a1030;box-shadow:3px 3px 0 rgba(26,16,48,.25);padding:5px 5px 14px;transform:rotate(-4deg)}
+.albempty i:before{content:"";display:block;height:100%;background:repeating-linear-gradient(45deg,#ece6f8 0 6px,#f6f2fd 6px 12px)}.albempty i:nth-child(2){transform:rotate(3deg) translateY(-4px)}.albempty i:nth-child(3){transform:rotate(-1deg)}
+.gbed.gempty canvas{background:linear-gradient(transparent 55%,#8a5a2a 55% 60%,#6b4220 60%),repeating-linear-gradient(90deg,transparent 0 5px,rgba(0,0,0,.12) 5px 6px)}
+.stempty{text-align:center;padding:18px 12px;background:repeating-linear-gradient(90deg,transparent 0 16px,#f1ecfa 16px 18px)}.stempty b{display:block;margin-bottom:4px}.stempty small{color:#6a5d86}
+/* v3.282 (Andi): Tagebuch & Notizen behalten ihre dunkle Kopfzeile – die Bereichs-Muster oben (background-image) galten auch für .dsheet → gelbe Schrift auf hellem Grund */
+.sheet.dsheet>h2{background:transparent!important;color:#ffe9b8}
+.sheet.dsheet>h2>span{background:transparent!important;color:#ffe9b8!important;border:0!important;box-shadow:none!important;padding:0!important}

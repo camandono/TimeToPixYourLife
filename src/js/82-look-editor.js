@@ -138,7 +138,7 @@ function lookModal(tab) {
 /* v3.282 (Andi): Farbauswahl einklappbar – Kopf zeigt die aktuelle Farbe; gleiche Optik wie die Outfit-Bereiche (.fsec) */
 function lookFoldSec(key, title, cur, inner) {
   const open = foldGet(key, false);
-  return `<div class="fsec lkfold ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><i class="lkdot" style="background:${esc(cur || '#1a1030')}"></i><em>${open ? '▾' : '▸'}</em></button>${open ? `<div class="fbody">${inner}</div>` : ''}</div>`;
+  return `<div class="fsec lkfold ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><i class="lkdot" style="background:${esc(cur || '#1a1030')}"></i><em>${open ? '▾' : '▸'}</em></button><div class="fbody">${inner}</div></div>`;
 }
 /* v3.282: Muster + Wangen in EINER Reihe (Schlüpfen und Aussehen gleich beschriftet) */
 function lookPatRow(look) {
@@ -146,8 +146,12 @@ function lookPatRow(look) {
 }
 function foldSec(key, title, count, inner, sub = '', defOpen = count <= FOLD_MANY_SHOP) {
   const open = foldGet(key, defOpen);
-  return `<div class="fsec ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><span class="fcnt">${count}</span>${sub ? `<small>${esc(sub)}</small>` : ''}<em>${open ? '▾' : '▸'}</em></button>${open ? `<div class="fbody">${inner}</div>` : ''}</div>`;
+  return `<div class="fsec ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><span class="fcnt">${count}</span>${sub ? `<small>${esc(sub)}</small>` : ''}<em>${open ? '▾' : '▸'}</em></button><div class="fbody">${inner}</div></div>`;
 }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fold]'); if (!b) return; const k = b.dataset.fold; const sec = b.closest('.fsec'); if (!sec) return; const now0 = sec.classList.contains('open'); foldSet(k, !now0); sfx('sel');
-  if ($('#lookcv')) lookModal(); else if (S.ui.tab === 'shop' && !$('#mod')) renderView(); else if (typeof b._re === 'function') b._re(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fold]'); if (!b) return; // Quest-Kategorien haben data-folded und eigenen Handler in bindQuests() – überspringen
+  if (b.hasAttribute('data-folded')) return; const k = b.dataset.fold; const sec = b.closest('.fsec') || b.closest('.catsec'); if (!sec) return; const isFsec = sec.classList.contains('fsec'); const isCatsec = sec.classList.contains('catsec'); const now0 = isFsec ? sec.classList.contains('open') : sec.getAttribute('data-folded') === '0'; const next = !now0; const foldKey = isCatsec ? 'q_' + k : k; foldSet(foldKey, next); if (isFsec) sec.classList.toggle('open', next); if (isCatsec) { sec.setAttribute('data-folded', next ? '0' : '1'); sec.querySelector('.cathead em').textContent = next ? '▾' : '▸'; let body = sec.querySelector('.catbody'); if (next && !body) { body = document.createElement('div'); body.className = 'catbody'; sec.appendChild(body); } } sfx('sel');
+  // Auto-Trigger: ersten Bereich mit vielen Einträgen automatisch öffnen (nur einmal pro Sitzung)
+  if (next && !sec.dataset.autoTriggered) { const content = sec.querySelector(isFsec ? '.fbody' : '.catbody'); if (content && content.children.length > 8) { sec.dataset.autoTriggered = '1'; sec.classList.add('auto-open'); setTimeout(() => sec.classList.remove('auto-open'), 400); } }
+  // Nur noch Callback ausführen, kein vollständiger Neuaufbau
+  if (typeof b._re === 'function') b._re(); });
 

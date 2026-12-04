@@ -1,0 +1,26 @@
+/* v3.184 Pixel-Update: Fenster */
+.fwver{font-family:'Press Start 2P',monospace;font-size:14px;margin:4px 0 2px}
+.fwwarn{color:#ff3d3d;font-weight:bold}
+.fwstep{border:3px solid #000;padding:8px 10px;margin:8px 0;background:var(--panel)}
+.fwstep.ok{border-color:#3fbf55}
+.fwstep b{display:block;margin-bottom:6px}
+.fwstep p{margin:0 0 6px}
+.fwbar{height:12px;border:2px solid #000;background:#2a1a40;margin:4px 0}
+.fwbar i{display:block;height:100%;background:#3fbf55}
+@keyframes fwshake{0%,100%{translate:0 0}20%{translate:-3px 1px}40%{translate:3px -1px}60%{translate:-2px 0}80%{translate:2px 1px}}
+.device.fwshake{animation:fwshake .36s steps(6)}
+.fwico{image-rendering:pixelated;width:42px;height:auto;flex:0 0 auto}
+.fwshop p{margin:0 0 6px}
+/* v3.257 (Andi: „kann man durch den Hintergrund gar nicht lesen“): Feld im Shop als kleiner Terminal-Bildschirm statt Text auf Holz */
+#view .panel.fwshop{background:#120a22 repeating-linear-gradient(0deg,rgba(124,255,160,.05) 0 2px,transparent 2px 4px)!important;border:3px solid #1a1030;box-shadow:4px 4px 0 #0c0618;color:#c8ffd0}
+#view .panel.fwshop h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+#view .panel.fwshop h3>span:first-child{background:#ffd23f;color:#1a1030;border:3px solid #1a1030;box-shadow:3px 3px 0 #000;padding:6px 9px;font-size:11px;text-shadow:none}
+#view .panel.fwshop .fwver{background:#1f3a26;color:#7cffa0;border:2px solid #7cffa0;box-shadow:none}
+#view .panel.fwshop .fwico{width:52px;height:52px;image-rendering:pixelated;background:#2a1a4a;border:2px solid #7cffa0;padding:4px;flex:none}
+#view .panel.fwshop p,#view .panel.fwshop .fwl{font-family:var(--tf);font-size:18px;line-height:1.2;color:#c8ffd0;margin:0 0 3px}
+#view .panel.fwshop .fwl b{color:#ffd23f}
+#view .panel.fwshop .fwl.ok{color:#7cffa0}
+#view .panel.fwshop .fwcur{font-style:normal;color:#7cffa0;animation:fwblink 1s steps(1) infinite}
+@keyframes fwblink{50%{opacity:0}}
+#view .panel.fwshop h3{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#view .panel.fwshop .fwver{font-size:9px!important;padding:5px 7px!important;line-height:1}

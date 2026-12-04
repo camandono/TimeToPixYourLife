@@ -196,7 +196,7 @@ function otFrame(ts) {
 }
 /* Eigene Leinwand je Spielzeug zeichnen und hinstellen. Liegt es auf mitscrollendem Inhalt → im Dokument verankert (absolute). */
 function otPlace(q, ts, c) {
-  const k = otK(), B = Math.round(30 * k), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const k = otK(), B = Math.round(64 * k), dpr = Math.min(2, window.devicePixelRatio || 1);
   if (!q.cv || !q.cv.isConnected) { const e = document.createElement('canvas'); e.className = 'otoy'; e.width = Math.round(B * dpr); e.height = Math.round(B * dpr); e.style.width = B + 'px'; e.style.height = B + 'px'; document.body.appendChild(e); q.cv = e; }
   const cv = q.cv, x = cv.getContext('2d'); if (cv.width !== Math.round(B * dpr)) { cv.width = cv.height = Math.round(B * dpr); cv.style.width = cv.style.height = B + 'px'; }
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(dpr, 0, 0, dpr, B / 2 * dpr, B / 2 * dpr);

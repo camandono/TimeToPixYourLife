@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ball",
+    "name": "Fußball",
+    "description": "Kicken, dribbeln, Tor!",
+    "png": "ball.png",
+    "svg": null,
+    "width": 192,
+    "height": 192,
+    "background": "transparent"
+  },
+  {
+    "id": "jojo",
+    "name": "Jo-Jo",
+    "description": "Auf und ab und auf und ab.",
+    "png": "jojo.png",
+    "svg": "jojo.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "kreisel",
+    "name": "Kreisel",
+    "description": "Dreht sich ewig.",
+    "png": "kreisel.png",
+    "svg": "kreisel.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "konsole",
+    "name": "Mini-Konsole",
+    "description": "Ein Handheld im Handheld!",
+    "png": "konsole.png",
+    "svg": "konsole.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "puzzle",
+    "name": "Puzzle",
+    "description": "Trainiert das Pixelmonster-Hirn.",
+    "png": "puzzle.png",
+    "svg": "puzzle.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "teddy",
+    "name": "Teddy",
+    "description": "Zum Kuscheln, tröstet bei Traurigkeit.",
+    "png": "teddy.png",
+    "svg": "teddy.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "blasen",
+    "name": "Seifenblasen",
+    "description": "Plopp, plopp, plopp.",
+    "png": "blasen.png",
+    "svg": "blasen.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "drachen",
+    "name": "Flugdrache",
+    "description": "Fliegt hoch am Himmel.",
+    "png": "drachen.png",
+    "svg": "drachen.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "skate",
+    "name": "Skateboard",
+    "description": "Kickflip!",
+    "png": "skate.png",
+    "svg": "skate.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "piano",
+    "name": "Mini-Keyboard",
+    "description": "Macht Musik.",
+    "png": "piano.png",
+    "svg": "piano.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "malkasten",
+    "name": "Malkasten",
+    "description": "Kunst kommt von Können.",
+    "png": "malkasten.png",
+    "svg": "malkasten.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "zauberwuerfel",
+    "name": "Zauberwürfel",
+    "description": "Bunt verdreht – wer schafft ihn?",
+    "png": "zauberwuerfel.png",
+    "svg": "zauberwuerfel.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "quietscheente",
+    "name": "Quietsche-Ente",
+    "description": "Quietsch! Ideal für Quallen.",
+    "png": "quietscheente.png",
+    "svg": "quietscheente.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "spielrakete",
+    "name": "Spielzeug-Rakete",
+    "description": "3 … 2 … 1 … Abflug!",
+    "png": "spielrakete.png",
+    "svg": "spielrakete.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "miniufo",
+    "name": "Mini-UFO",
+    "description": "Schwebt wirklich. Fast.",
+    "png": "miniufo.png",
+    "svg": "miniufo.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "blechroboter",
+    "name": "Blech-Roboter",
+    "description": "Piep. Bop. Freund.",
+    "png": "blechroboter.png",
+    "svg": "blechroboter.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "dinofigur",
+    "name": "Dino-Figur",
+    "description": "Rawr! Ein entfernter Verwandter der Drachen.",
+    "png": "dinofigur.png",
+    "svg": "dinofigur.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "trommel",
+    "name": "Trommel",
+    "description": "Bumm-bumm-tschak.",
+    "png": "trommel.png",
+    "svg": "trommel.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "frisbee",
+    "name": "Frisbee",
+    "description": "Fliegt weiter, als man denkt.",
+    "png": "frisbee.png",
+    "svg": "frisbee.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "springfeder",
+    "name": "Springfeder",
+    "description": "Läuft Treppen ganz allein runter.",
+    "png": "springfeder.png",
+    "svg": "springfeder.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "kristallkugel",
+    "name": "Kristallkugel",
+    "description": "Zeigt angeblich die Zukunft: lauter erledigte Quests.",
+    "png": "kristallkugel.png",
+    "svg": "kristallkugel.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "plueschgeist",
+    "name": "Plüsch-Geist",
+    "description": "Zum Einschlafen. Tröstet wie ein Teddy.",
+    "png": "plueschgeist.png",
+    "svg": "plueschgeist.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "schneekugel",
+    "name": "Schneekugel",
+    "description": "Schütteln und staunen.",
+    "png": "schneekugel.png",
+    "svg": "schneekugel.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "leuchtstab",
+    "name": "Leuchtstab",
+    "description": "Für Disco-Abende.",
+    "png": "leuchtstab.png",
+    "svg": "leuchtstab.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "huepfball",
+    "name": "Hüpfball",
+    "description": "Boing, boing, boing!",
+    "png": "huepfball.png",
+    "svg": "huepfball.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "spielfernrohr",
+    "name": "Fernrohr",
+    "description": "Sterne gucken, Aliens winken zurück.",
+    "png": "spielfernrohr.png",
+    "svg": "spielfernrohr.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "springseil",
+    "name": "Springseil",
+    "description": "Hüpfen hält fit: gibt auch Gesundheit.",
+    "png": "springseil.png",
+    "svg": "springseil.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "kartenspiel",
+    "name": "Kartenspiel",
+    "description": "Schummeln gilt nicht! Trainiert die Disziplin.",
+    "png": "kartenspiel.png",
+    "svg": "kartenspiel.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "kuscheldecke",
+    "name": "Kuscheldecke",
+    "description": "Gemütlich: gibt Energie statt sie zu kosten – und stärkt eure Bindung.",
+    "png": "kuscheldecke.png",
+    "svg": "kuscheldecke.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  },
+  {
+    "id": "xylophon",
+    "name": "Xylophon",
+    "description": "Pling-plong! Musik für kleine Pixel-Ohren.",
+    "png": "xylophon.png",
+    "svg": "xylophon.svg",
+    "width": 512,
+    "height": 512,
+    "background": "transparent"
+  }
+]

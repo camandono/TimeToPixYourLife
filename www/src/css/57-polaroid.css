@@ -1,0 +1,15 @@
+/* v3.182 Polaroid: Blitz über den ganzen Bildschirm (ohne Berührung) und Sofortbild-Karte (wegwischen) */
+.polflash{position:fixed;inset:0;background:#fff;z-index:95;pointer-events:none;opacity:1;transition:opacity .5s ease-out}
+.polflash.soft{opacity:.35;transition:opacity .9s ease-out}
+.polflash.go{opacity:0}
+.polov{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,4,20,0);transition:background .3s;touch-action:none}
+.polov.on{background:rgba(10,4,20,.6)}
+.polcard{background:#f6f1e6;padding:12px 12px 10px;width:min(78vw,330px);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 3px #000;transform:translateY(60dvh) rotate(var(--rot));transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:grab;user-select:none;-webkit-user-select:none}
+.polov.on .polcard{transform:rotate(var(--rot))}
+.polimg{aspect-ratio:1;background:#1a1030;overflow:hidden;border:2px solid #2a2030}
+.polimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;filter:brightness(.12) sepia(.8) contrast(.7) blur(1.5px);transition:filter 3.2s ease-out .4s}
+.polov.on .polimg img{filter:none}
+.polcap{font-family:'VT323',monospace;font-size:24px;color:#2a2030;text-align:center;min-height:34px;padding-top:8px;line-height:1.1}
+.polbtns{display:flex;gap:10px;opacity:0;transition:opacity .3s .9s}
+.polov.on .polbtns{opacity:1}
+.polhint{color:#e8e0ff;font-size:13px;margin:0;opacity:.8}

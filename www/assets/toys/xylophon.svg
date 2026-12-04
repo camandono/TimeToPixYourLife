@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe8f4"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8be4ff"/><stop offset="1" stop-color="#168de8"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff9bcf"/><stop offset="1" stop-color="#ec438f"/></linearGradient>
+ <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#fff28a"/><stop offset="1" stop-color="#ffb91e"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#d7b4ff"/><stop offset="1" stop-color="#8551d6"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#b7f47b"/><stop offset="1" stop-color="#4fb84a"/></linearGradient>
+ <linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffd07a"/><stop offset="1" stop-color="#f07825"/></linearGradient>
+</defs>
+<style>
+ .ol{stroke:#29324d;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+ .thin{stroke:#29324d;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+ .shine{fill:#fff;opacity:.72}
+ .shadow{fill:#27324b;opacity:.12}
+</style>
+
+<path d="M95 180 H417" stroke="#29324d" stroke-width="16" stroke-linecap="round"/>
+<rect x="110" y="190" width="45" height="150" rx="10" fill="#ff3d3d" class="thin"/><rect x="168" y="208" width="45" height="132" rx="10" fill="#ffcf3f" class="thin"/><rect x="226" y="190" width="45" height="150" rx="10" fill="#3fa9ff" class="thin"/><rect x="284" y="208" width="45" height="132" rx="10" fill="#3fb950" class="thin"/><rect x="342" y="190" width="45" height="150" rx="10" fill="#9b6bff" class="thin"/>
+<path d="M130 90 L370 420" stroke="#c98a4a" stroke-width="16" stroke-linecap="round"/>
+<circle cx="130" cy="90" r="23" fill="#e9c18a" class="thin"/>
+<path d="M365 410 L405 450" stroke="#c98a4a" stroke-width="16" stroke-linecap="round"/>
+<circle cx="405" cy="450" r="22" fill="#e9c18a" class="thin"/>
+</svg>

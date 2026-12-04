@@ -426,7 +426,10 @@ function pxyOpen() {
   on(window, 'resize', () => { pxyFit(); });
   on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) { const e2 = document.getElementById('pxy'); if (e2 && e2.classList.contains('full')) pxyFull(false); } });
   on(window, 'gamepadconnected', () => pxyGpStart());
-  on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
+  on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); pxyStopGame(); } else { pxyTiltStart(); } });
+  // Focus/Blur: PXY pausieren, wenn Fenster den Fokus verliert
+  const pxyBlur = () => { pxyStopGame(); pxyTiltStop(); pxyReleaseAll(); };
+  on(window, 'blur', pxyBlur);
   on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod') || (e.target && e.target.tagName === 'INPUT')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
   on(document, 'keyup', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (k) pxyKey(k, false, 'kbd'); });
   if (typeof sfx === 'function') sfx('sel');

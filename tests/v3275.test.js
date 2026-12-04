@@ -18,7 +18,7 @@ async function waitTitle(a, re, ms = 3000) { const t0 = Date.now(); while (Date.
 
 test('Erststart: Willkommen → Ei → Profil → Quests → Gegner → Erinnerungen, X überspringt, Profil kommt genau einmal', async () => {
   const a = bootApp(); cleanup.push(a); await a.ready();
-  a.ev(`if (!S.pet && !S.onboard && !document.querySelector('#mod')) welcome(); null`);
+  a.ev(`S.settings.showOnboarding = true; S.settings.seenVersion = APP_VERSION; S.onboard = false; if (!S.pet && !S.onboard && !document.querySelector('#mod')) welcome(); null`);
   const seen = [];
   seen.push(await waitTitle(a, /Willkommen/)); click(a, '#mx');
   seen.push(await waitTitle(a, /Ei/)); click(a, '[data-egg="glut"]');

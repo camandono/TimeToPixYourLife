@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pw_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/pw_bg">
+
+    <ImageView
+        android:id="@+id/pw_bgimg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="9dp"
+        android:scaleType="centerCrop"
+        android:contentDescription="" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="7dp"
+        android:paddingBottom="7dp">
+
+        <LinearLayout
+            android:id="@+id/pw_left"
+            android:layout_width="68dp"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/pw_img"
+                android:layout_width="68dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:contentDescription="Monster" />
+
+            <ImageView
+                android:id="@+id/pw_hud"
+                android:layout_width="68dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="2dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="Status" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/pw_head"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/pw_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="PIXEL YOU"
+                    android:textAllCaps="true"
+                    android:textColor="#FFFFE14F"
+                    android:shadowColor="#FFFF5CA8"
+                    android:shadowDx="2"
+                    android:shadowDy="2"
+                    android:shadowRadius="0.01"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/pw_lv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/pw_lv"
+                    android:fontFamily="monospace"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="7dp"
+                    android:paddingTop="1dp"
+                    android:paddingBottom="3dp"
+                    android:text="LV 1"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/pw_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="#FF5CE1E6"
+                android:textSize="9sp" />
+
+            <LinearLayout android:id="@+id/pw_row0" style="@style/PwRow"><TextView android:id="@+id/pw_dot0" style="@style/PwDot" /><TextView android:id="@+id/pw_txt0" style="@style/PwTxt" /><TextView android:id="@+id/pw_chk0" style="@style/PwChk" /></LinearLayout>
+            <LinearLayout android:id="@+id/pw_row1" style="@style/PwRow"><TextView android:id="@+id/pw_dot1" style="@style/PwDot" /><TextView android:id="@+id/pw_txt1" style="@style/PwTxt" /><TextView android:id="@+id/pw_chk1" style="@style/PwChk" /></LinearLayout>
+            <LinearLayout android:id="@+id/pw_row2" style="@style/PwRow"><TextView android:id="@+id/pw_dot2" style="@style/PwDot" /><TextView android:id="@+id/pw_txt2" style="@style/PwTxt" /><TextView android:id="@+id/pw_chk2" style="@style/PwChk" /></LinearLayout>
+            <LinearLayout android:id="@+id/pw_row3" style="@style/PwRow"><TextView android:id="@+id/pw_dot3" style="@style/PwDot" /><TextView android:id="@+id/pw_txt3" style="@style/PwTxt" /><TextView android:id="@+id/pw_chk3" style="@style/PwChk" /></LinearLayout>
+
+            <TextView
+                android:id="@+id/pw_need"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="#FFFF4D6D"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/pw_foot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:ellipsize="marquee"
+                android:textColor="#FFFF8FC7"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
