@@ -173,9 +173,13 @@ function rkStep(A, ts) {
   const B = A.btl; if (!B.t0) B.t0 = ts;
   A.hp.pet = Math.max(1, Math.round(B.hp.pet / B.max.pet * 100)); A.hp.boss = Math.max(B.hp.boss > 0 ? 1 : 0, Math.round(B.hp.boss / B.max.boss * 100));
   if (B.ph === 'intro') { if (ts - B.t0 > 1300) { B.ph = 'menu'; B.menu = 'main'; rkRender(A); } return; }
-  if (B.ph === 'act') return rkAdvance(A, ts);
   if (B.ph === 'finale') return rkFinaleStep(A, ts);
-  if (B.ph === 'over' && !B.endShown && ts > B.endAt) { B.endShown = true; rkRender(A); }
+  if (B.ph === 'over') { if (!B.endShown && ts > B.endAt) { B.endShown = true; rkRender(A); } return; }
+  // Das Finale muss auch aus dem Menü heraus starten können. Die bisherige Prüfung
+  // lag nur in rkAdvance() und wurde deshalb übersprungen, wenn gerade kein Zug lief.
+  if (B.hp.boss <= 0) return rkWin(A, ts);
+  if (B.hp.pet <= 1 && !B.finaleDone) return rkFinaleStart(A, ts);
+  if (B.ph === 'act') return rkAdvance(A, ts);
 }
 
 /* ---------- Finale: Freunde + Kamehameha ---------- */
