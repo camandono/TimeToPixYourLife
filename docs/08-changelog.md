@@ -4,6 +4,11 @@
 
 ---
 
+## v3.301 – 3DPX + Finger-Anzeige (04.12.2026)
+
+- **3DPX:** neuer Knopf bei den Bedürfnissen (neben PXY). Öffnet eine Vollbild-Ansicht mit allen 8 Pixelmon-Linien als 3D-Figuren auf schwarzem Hintergrund (`67-3dpx-viewer.js`, `67-3dpx-viewer.css`). Drehen mit dem Finger (mit Trägheit), Zwei-Finger-Zoom; Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen. Auch bei Monster-Pause nutzbar.
+- **PXY-Konsole:** Finger-Anzeige – jede erkannte Berührung bekommt einen Leuchtring, oben zählen Punkte die gleichzeitigen Finger (`pxyBind`, `.pxyfd`/`.pxyfg`).
+
 ## v3.300 – PXY: Vollbild-Knopf (03.12.2026)
 
 - **Vollbild-Knopf oben links** auf der PXY (`.pxyfs`, `pxyFull`): Ein Tipp blendet Gehäuse und Tasten aus, nur das Display füllt den Bildschirm (`pxyScaleFull`, Pixel der Pixel-Ebene weiter ganzzahlig, schwarzer Rand). Der Knopf bleibt halbtransparent oben links und beendet das Vollbild wieder. Im Browser/PC zusätzlich echtes Vollbild (`requestFullscreen`; Esc beendet es). Im Vollbild liegen nur die nötigsten Tasten halbtransparent über dem Display (`.pxyov`/`.pxyob`): Kreuz ▲◀▶▼, ✕ (Gas), □ (Bremse), △ (Zurücksetzen), START (Pause); dazu weiter Gamepad/Tastatur und Tippen ins Display. HOME/SELECT/L/R nur im Normalmodus.

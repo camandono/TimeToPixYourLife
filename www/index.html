@@ -2263,6 +2263,23 @@ body.mopen #btlpad{display:none}
 @keyframes fwblink{50%{opacity:0}}
 #view .panel.fwshop h3{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 #view .panel.fwshop .fwver{font-size:9px!important;padding:5px 7px!important;line-height:1}
+/* v3.301 – 3DPX-Vollbild (67-3dpx-viewer.js): schwarzer Hintergrund, Glas-Tasten mit Tiefe, Akzentfarbe der Linie in --ac */
+#dpx{--ac:#8a5bff;position:fixed;inset:0;z-index:47;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--pf,system-ui,sans-serif)}
+#dpx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#dpx button{background:none;border:0;padding:0;margin:0;min-height:0;min-width:0;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#fff;font-family:inherit}
+#dpx .dpxmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#a79bc9;pointer-events:none}
+#dpx .dpxhd{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none;text-shadow:0 0 14px var(--ac)}
+#dpx .dpxnm{display:block;font-size:15px;letter-spacing:1px}
+#dpx .dpxsub{display:block;margin-top:7px;font-size:8px;color:#b9b3d6;letter-spacing:1px}
+#dpx .dpxhint{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom,0px));text-align:center;font-size:8px;color:#8f8ab0;pointer-events:none;animation:dpxfade 5s forwards}
+@keyframes dpxfade{0%,70%{opacity:1}100%{opacity:0}}
+#dpx .dpxb{position:relative;min-width:50px;height:50px;border-radius:16px;font-size:24px;line-height:1;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 52%,rgba(0,0,0,.3));box-shadow:0 7px 14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,filter .08s}
+#dpx .dpxb:active{transform:translateY(3px) scale(.95);box-shadow:0 2px 5px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3);filter:brightness(1.3)}
+#dpx .dpxb.on{color:var(--ac);border-color:var(--ac);box-shadow:0 7px 14px rgba(0,0,0,.7),0 0 14px var(--ac),inset 0 1px 0 rgba(255,255,255,.45)}
+#dpx .dpxx{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));min-width:44px;height:44px;font-size:18px}
+#dpx .dpxbar{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.7)}
+#dpx .dpxsep{width:1px;height:30px;background:rgba(255,255,255,.18)}
+body.dpxopen .devfab{display:none}
 /* Bildschirmschoner (v3.265): Sperre fürs Scrollen dahinter + Auswahl-Chips im Einstellungsfenster */
 body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 /* Der 3D-Schoner-Canvas muss den GESAMTEN Viewport abdecken (inkl. Nav-Bar) */
@@ -2341,13 +2358,13 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 #pxy .pxydev{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
 
 /* Schultertasten (hinter dem Gehäuse, ragen oben heraus) */
-#pxy .pxysh{position:absolute;display:block;font-style:normal;top:0;width:156px;height:34px;border-radius:46px 46px 6px 6px;background:linear-gradient(180deg,#8d939e 0%,#4b5059 45%,#25282e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 4px rgba(0,0,0,.6);color:#e6e9ef;font-size:9px;text-align:center;transition:transform .05s}
-#pxy .pxysh span{position:absolute;top:7px;left:0;right:0}
-#pxy .pxysh.l{left:44px;transform-origin:0 100%}#pxy .pxysh.r{right:44px;transform-origin:100% 100%}
+#pxy .pxysh{position:absolute;display:block;font-style:normal;top:0;width:126px;height:26px;border-radius:20px 12px 0 0;background:linear-gradient(180deg,#4a4f59 0%,#2a2d34 38%,#13151a 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(255,255,255,.07),0 -1px 3px rgba(0,0,0,.6);color:#c9ced8;font-size:8px;text-align:center;transition:transform .05s}
+#pxy .pxysh span{position:absolute;top:4px;left:0;right:0}
+#pxy .pxysh.l{left:104px;transform-origin:0 100%}#pxy .pxysh.r{right:104px;border-radius:12px 20px 0 0;transform-origin:100% 100%}
 #pxy .pxysh.dn{transform:translateY(3px);filter:brightness(.8)}
 /* v3.299: Tastfläche der Schultern liegt ÜBER dem Gehäuse (vorher fing die Gehäuse-Spalte jeden Tipp ab) – reicht etwas über den Rand und in die Gehäuse-Ecke */
-#pxy .pxyshhit{position:absolute;top:-14px;width:176px;height:64px;z-index:5;background:none;border-radius:40px 40px 0 0}
-#pxy .pxyshhit.l{left:34px}#pxy .pxyshhit.r{right:34px}
+#pxy .pxyshhit{position:absolute;top:-8px;width:150px;height:56px;z-index:5;background:none;border-radius:40px 40px 0 0}
+#pxy .pxyshhit.l{left:92px}#pxy .pxyshhit.r{right:92px}
 
 /* Gehäuse */
 #pxy .pxyshell{position:absolute;left:0;right:0;top:16px;bottom:0;border-radius:150px/144px;display:grid;grid-template-columns:150px 1fr 150px;
@@ -2407,6 +2424,51 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 #pxy .pxyled{position:absolute;right:40px;top:186px;width:6px;height:6px;border-radius:50%;background:#59ff9a;box-shadow:0 0 6px #2fe07a,0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){#pxy .pxysh,#pxy .pd,#pxy .pdw,#pxy .pf,#pxy .pxysys,#pxy .pxynubk{transition:none}}
 body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Konsole */
+
+/* v3.300: Vollbild-Knopf oben links; im Vollbild bleibt nur das Display (ohne Gehäuse und Tasten) */
+#pxy .pxyfs{position:absolute;z-index:10;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(20,22,28,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.12),0 2px 5px rgba(0,0,0,.7)}
+#pxy .pxyfs svg{width:18px;height:18px;fill:none;stroke:#e6e9ef;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pxy .pxyfs .fsout{display:none}
+#pxy.full .pxyfs .fsin{display:none}#pxy.full .pxyfs .fsout{display:block}
+#pxy.full .pxyfs{opacity:.45}#pxy.full .pxyfs:active{opacity:1}
+#pxy.full{background:#000}
+#pxy.full .pxysh,#pxy.full .pxyshhit,#pxy.full .pxyleft,#pxy.full .pxyright,#pxy.full .pxyrow,#pxy.full .pxygrip{display:none}
+#pxy.full .pxydev{width:auto!important;height:auto!important}
+#pxy.full .pxyshell{position:static;display:block;border-radius:0;background:none;box-shadow:none}
+#pxy.full .pxyshell::before,#pxy.full .pxyshell::after{display:none}
+#pxy.full .pxymid{display:block;padding:0}
+#pxy.full .pxybezel{padding:0;border-radius:0;background:none;box-shadow:none}
+#pxy.full .pxyscr{border-radius:0;box-shadow:none}
+
+/* v3.300: Vollbild-Tasten – nur das Nötigste (Kreuz, Gas ✕, Bremse □, Zurücksetzen △, START), halbtransparent über dem Display */
+#pxy .pxyov{display:none}
+#pxy.full .pxyov{display:block;position:absolute;inset:0;z-index:6;pointer-events:none}
+#pxy .pxyob{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;border-radius:50%;width:34px;height:34px;font-size:13px;color:rgba(255,255,255,.8);background:rgba(18,20,26,.34);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+#pxy .pxyob.dn{background:rgba(255,255,255,.34);color:#fff}
+#pxy .pxyob.up{left:40px;bottom:78px}#pxy .pxyob.left{left:6px;bottom:42px}#pxy .pxyob.right{left:74px;bottom:42px}#pxy .pxyob.down{left:40px;bottom:6px}
+#pxy .pxyob.cross{right:8px;bottom:14px;width:56px;height:56px;font-size:20px}
+#pxy .pxyob.square{right:72px;bottom:8px;width:42px;height:42px;font-size:16px}
+#pxy .pxyob.triangle{right:20px;bottom:80px;width:30px;height:30px;font-size:11px}
+#pxy .pxyob.start{right:8px;top:8px;width:auto;height:20px;padding:0 9px;border-radius:10px;font-size:7px;letter-spacing:.5px}
+
+/* v3.300: Tasten verschieben (nur im Vollbild): Knopf neben dem Vollbild-Knopf, im Bearbeiten-Modus gestrichelte Rahmen; Zurücksetzen-Knopf */
+#pxy .pxyfs.mv,#pxy .pxyfs.rs{display:none}
+#pxy.full .pxyfs.mv{display:flex;left:calc(max(10px,env(safe-area-inset-left)) + 42px)}
+#pxy.full.edit .pxyfs.rs{display:flex;left:calc(max(10px,env(safe-area-inset-left)) + 84px)}
+#pxy.full.edit .pxyfs.mv{opacity:1;background:rgba(255,214,90,.35)}
+#pxy.edit .pxyob{outline:2px dashed rgba(255,226,120,.95);outline-offset:2px;background:rgba(18,20,26,.55);cursor:move}
+
+/* v3.300: Bearbeiten-Modus – Bedienfeld oben mittig (Größe, Sichtbarkeit), gewählte Taste mit durchgehendem Rahmen */
+#pxy .pxyedp{display:none}
+#pxy.full.edit .pxyedp{display:flex;position:absolute;z-index:10;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);align-items:center;gap:10px;padding:5px 10px;border-radius:12px;background:rgba(20,22,28,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.7);color:#e6e9ef;font-family:var(--pf);font-size:7px}
+#pxy .pxyedp label{display:flex;align-items:center;gap:6px}
+#pxy .pxyedp input[type=range]{width:96px;height:22px;margin:0;touch-action:pan-x;accent-color:#ffd65a}
+#pxy .pxyedt{min-width:36px;text-align:center;color:#ffd65a}
+#pxy .pxyedall{height:22px;padding:0 8px;border-radius:8px;background:rgba(255,255,255,.14);color:#e6e9ef;font-size:7px}
+#pxy.edit .pxyob.sel{outline-style:solid;outline-color:#ffd65a;background:rgba(255,214,90,.28)}
+/* v3.301 Finger-Anzeige: Leuchtring unter jedem Finger + Punkte oben = Zahl der erkannten Finger */
+#pxy .pxyfd{position:fixed;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #ffd65a;background:rgba(255,214,90,.16);box-shadow:0 0 16px #ffd65a;pointer-events:none;z-index:9}
+#pxy .pxyfg{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);color:#ffd65a;font-size:15px;line-height:1;letter-spacing:5px;text-shadow:0 0 8px #ffd65a;pointer-events:none;z-index:9}
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
 body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpc{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#0b0a08;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
@@ -6383,7 +6445,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.299';
+const APP_VERSION = '3.301';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -6783,6 +6845,7 @@ ball:["..kkkkkk..",".k112222k.","k1w122222k","k11222222k","k22222111k","k2222111
 yoyo:["....k.....","....k.....","..kkkkkk..",".k1w1111k.",".k111111k.","kkkkkkkkkk",".k222222k.",".k222222k.","..kkkkkk..",".........."],
 top:["....kk....","....kk....","..kkkkkk..",".k112211k.","k11222211k",".k112211k.","..kkkkkk..","...k22k...","....kk....",".........."],
 firewall:["...3..3...","..323.32..",".23232232.","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk","k1k11k11kk","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk"],
+dpx:["..........","....11....","...1221...","..122221..",".12222221.","1122222211","1333113331","1333113331",".13311331.","..111111.."], /* v3.301 3DPX: Würfel */
 pxy:["..........","..........",".11111111.","1112222111","1312ww2131","1332ww2331","1312222131","1112222111",".11111111.",".........."], /* v3.296 PXY-Konsole: Gehäuse (1), Display (2), Kreuz/Tasten (3) */
 retropc:[".kkkkkkkk.",".k111111k.",".k122221k.",".k122221k.",".k111111k.",".kkkkkkkk.","...k11k...","kkkkkkkkkk","k3k3k3k3kk","kkkkkkkkkk"],
 gamer:[".kkkkkkk..",".k11111k..",".k1kkk1k..",".k1k2k1k..",".k1kkk1k..",".k11111k..",".k3k1k3k..",".k11111k..",".kkkkkkk..",".........."],
@@ -11973,7 +12036,7 @@ const VR_INPUT_QUIET = 4000;
 const VR_MORNING_OFF = ['effect', 'polaroid'];
 let _vrInput = 0;
 /** v3.257: Ist die App gerade von einem Vollbild verdeckt (Retro-PC) oder verborgen? Dann braucht niemand Animationen im Hintergrund. */
-function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('pxyopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov')));   /* v3.261: auch hinter dem Arena-Kampf */ }
+function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov')));   /* v3.261: auch hinter dem Arena-Kampf */ }
 
 /* Welche Abläufe laufen gerade? → [{ who, rank }] (ohne Doppelte) */
 function vrActive() {
@@ -12255,7 +12318,7 @@ function popupTick() {
     if (typeof APP_READY === 'undefined' || !APP_READY || !S || !S.ui) return;
     const fast = !!(_popQ[0] && _popQ[0].fast);   // v3.267: Reiter-Hilfe kommt sofort nach dem Wechsel
     if (modalOpenNow() || Date.now() - _modClosedAt < (fast ? 250 : POPUP_QUIET)) return;
-    { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('rpcopen'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind
+    { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('rpcopen'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind
     if (!fast && typeof _vrInput !== 'undefined' && Date.now() - _vrInput < 2500) return; // v3.243: nicht mitten ins Tippen/Scrollen – erst kurz Ruhe abwarten
     if (typeof vrActive === 'function' && vrActive().some(a => ['system', 'dev', 'update', 'polaroid'].includes(a.who))) return; // v3.189 Vorrang-Regel: nie mitten in Update, Foto, Entwicklung
     if (S.ui.obStep) { obResume(); return; } // Einführung hat Vorrang vor allem anderen (v3.275: auch vor dem Ei – Willkommen/Ei)
@@ -12644,11 +12707,11 @@ function banners() {
 function fmtLeft(ms) { ms = Math.max(0, ms); const m = Math.floor(ms / 6e4), s = Math.floor(ms % 6e4 / 1000); return pad(m) + ':' + pad(s); }
 function updateCleanBar() { const b = $('#cleanbar'); if (b && cleanState) b.style.width = Math.round(cleanState.prog * 100) + '%'; }
 function doAction(id) {
-  audio(); if (S.petPause && !['light', 'saver'].includes(id)) { sfx('no'); return toast('Dein Pixelmonster ist pausiert. Beende die Pause oben, um es zu pflegen.'); }
+  audio(); if (S.petPause && !['light', 'saver', 'dpx'].includes(id)) { sfx('no'); return toast('Dein Pixelmonster ist pausiert. Beende die Pause oben, um es zu pflegen.'); }
   switch (id) {
     case 'feed': return feedModal(); case 'play': return gamesModal(); case 'clean': return startClean(); case 'poop': return startPoop();
     case 'med': return medModal(); case 'light': return toggleLight(); case 'pet': return cuddleModal(); case 'disc': return discModal();
-    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return pxyOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
+    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return pxyOpen(); case 'dpx': return dpxOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
   }
 }
 function bindView(t) {
@@ -12742,7 +12805,7 @@ function batt(level, sm) { const n = ENERGY[level] ? ENERGY[level][1] : 0; retur
 /* v3.258 (Andi): Funktionen aus den Pixel-Updates (bisher das Magische Tor) stehen NICHT zwischen den Bedürfnissen, sondern darunter
    in einem eigenen, einklappbaren Bereich – getrennt durch eine feine Linie. Standard: zu (die Bedürfnisse bleiben wie gewohnt).
    Klappzustand wie bei Quests/Shop nur für den laufenden Tag (40-klappen.js). */
-function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Tor zu' : 'Tor', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Tor; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
+function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Tor zu' : 'Tor', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Tor; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
 function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const open = foldGet('updfn', !!S.walk);
   return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span><em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }
 /* ================= VIEW: QUESTS ================= */
@@ -21981,6 +22044,1066 @@ ACHIEVEMENTS.push(['fw1', 'Erstes Update', 'Ein Pixel-Update selbst installiert'
   ['fwclean', 'Virenfrei', 'Ein Update installiert, bevor ein Virus kam', s => (s.stats.fwClean || 0) >= 1],
   ['fwcure', 'Antivirus', 'Einen Virus mit einem Update besiegt', s => (s.stats.fwCured || 0) >= 1]);
 FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', 'Dein Gerät (Ei oder Konsole) braucht 5 Updates, fällig bei Stufe 2, 4, 6, 8 und 9. Oben links im Zimmer blinkt dann ein Symbol (Diskette beim Ei, Kassette bei der Konsole). Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und einen leeren Datenträger (Update-Fenster oder Shop → Gerät). Dein Pixelmonster brennt den Code darauf, du steckst ihn ein, und es wird installiert. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.']);
+/* v3.301 – 3DPX: Vollbild-3D-Ansicht aller 8 Pixelmon-Linien (Knopf „3DPX“ bei den Bedürfnissen, `updFnList` in 43-view-pet.js).
+   Schwarzer Hintergrund, Drehen mit dem Finger (Trägheit), Zwei-Finger-Zoom, Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen.
+   three.js kommt lazy aus games/lib/three.js (wie bei PXY); die Figuren sind die Bauteile aus pixelmonDrivers.ts (Typen entfernt, in dpxMakeDriver gekapselt). */
+const DPX_LINES = [['glut', 'DRACHE'], ['welle', 'QUALLE'], ['spross', 'PILZWESEN'], ['funke', 'ALIEN'], ['schatten', 'GEIST'], ['kristall', 'KRISTALLWESEN'], ['fuchs', 'MONDFUCHS'], ['robo', 'MEGA-ROBOTER']];
+const DPX_COL = { glut: ['#e8503a', '#ffd9a0', '#ffcf3f'], welle: ['#ff8fd0', '#ffe6f5', '#7ae0ff'], spross: ['#e8d8b8', '#fff6e6', '#e83a3a'], funke: ['#6fe0a0', '#e6fff2', '#ff4fd8'],
+  schatten: ['#6b4a9e', '#8c70c4', '#7ae0ff'], kristall: ['#a98cff', '#e6dcff', '#5ce1e6'], fuchs: ['#ff9a4a', '#fff3e0', '#7ae0ff'], robo: ['#e8403a', '#f4f6fa', '#ffd23f'] };
+const _dpx = { lib: null, drv: null, st: null };
+
+function dpxMakeDriver(THREE) {
+  const NEUTRAL_PALETTE                  = {
+    base: 0xd9d9de,
+    belly: 0xf4f4f6,
+    accent: 0xa8a8b0,
+  };
+
+  const INK = 0x1a1030;
+  const LINES                          = [
+    'glut',
+    'welle',
+    'spross',
+    'funke',
+    'schatten',
+    'kristall',
+    'fuchs',
+    'robo',
+  ];
+
+  const materialCache = new Map                                    ();
+
+  function clampByte(value        )         {
+    return Math.max(0, Math.min(255, Math.round(value)));
+  }
+
+  function shade(color        , amount        )         {
+    const r = (color >> 16) & 255;
+    const g = (color >> 8) & 255;
+    const b = color & 255;
+
+    const shift = (channel        )         =>
+      amount < 0
+        ? clampByte(channel * (1 + amount))
+        : clampByte(channel + (255 - channel) * amount);
+
+    return (shift(r) << 16) | (shift(g) << 8) | shift(b);
+  }
+
+  function parseHex(value        )         {
+    let hex = value.trim().replace(/^#/, '');
+
+    if (hex.length === 3) {
+      hex = hex
+        .split('')
+        .map((part) => part + part)
+        .join('');
+    }
+
+    if (!/^[0-9a-fA-F]{6}$/.test(hex)) {
+      throw new Error(`Ungültige Farbe: "${value}"`);
+    }
+
+    return Number.parseInt(hex, 16);
+  }
+
+  function paletteFromHex(
+    base        ,
+    belly         ,
+    accent         ,
+    eye         ,
+  )                  {
+    const baseColor = parseHex(base);
+
+    return {
+      base: baseColor,
+      belly: belly ? parseHex(belly) : shade(baseColor, 0.58),
+      accent: accent ? parseHex(accent) : shade(baseColor, -0.34),
+      eye: eye ? parseHex(eye) : undefined,
+    };
+  }
+
+  function colorForSlot(
+    slot              ,
+    palette                 ,
+  )         {
+    switch (slot) {
+      case 'base':
+        return palette.base;
+      case 'belly':
+        return palette.belly;
+      case 'accent':
+        return palette.accent;
+      case 'dark':
+        return shade(palette.base, -0.26);
+      case 'ink':
+        return INK;
+      case 'glow':
+        return palette.eye ?? palette.accent;
+    }
+  }
+
+  function materialFor(
+    slot              ,
+    palette                 ,
+  )                             {
+    const color = colorForSlot(slot, palette);
+    const key = `${slot}:${color}`;
+
+    const cached = materialCache.get(key);
+    if (cached) return cached;
+
+    const glowing = slot === 'glow';
+    const material = new THREE.MeshStandardMaterial({
+      color,
+      flatShading: true,
+      roughness: glowing ? 0.28 : 0.72,
+      metalness: 0,
+      emissive: glowing ? color : 0x000000,
+      emissiveIntensity: glowing ? 1.25 : 0,
+    });
+
+    material.name = `pixelmon-${slot}-${color.toString(16)}`;
+    materialCache.set(key, material);
+    return material;
+  }
+
+  function createGroup(name        )              {
+    const result = new THREE.Group();
+    result.name = name;
+    return result;
+  }
+
+  function createMesh(
+    name        ,
+    slot              ,
+    geometry                      ,
+    palette                 ,
+  )             {
+    const result = new THREE.Mesh(geometry, materialFor(slot, palette));
+    result.name = name;
+    result.userData.slot = slot;
+    result.castShadow = true;
+    result.receiveShadow = true;
+    return result;
+  }
+
+  function place                          (
+    object   ,
+    x        ,
+    y        ,
+    z        ,
+  )    {
+    object.position.set(x, y, z);
+    return object;
+  }
+
+  function scale                          (
+    object   ,
+    x        ,
+    y        ,
+    z        ,
+  )    {
+    object.scale.set(x, y, z);
+    return object;
+  }
+
+  function rotate                          (
+    object   ,
+    x        ,
+    y        ,
+    z        ,
+  )    {
+    object.rotation.set(x, y, z);
+    return object;
+  }
+
+  function box(
+    name        ,
+    slot              ,
+    palette                 ,
+    width        ,
+    height        ,
+    depth        ,
+  )             {
+    return createMesh(
+      name,
+      slot,
+      new THREE.BoxGeometry(width, height, depth),
+      palette,
+    );
+  }
+
+  function sphere(
+    name        ,
+    slot              ,
+    palette                 ,
+    radius = 0.5,
+    widthSegments = 10,
+    heightSegments = 7,
+  )             {
+    return createMesh(
+      name,
+      slot,
+      new THREE.SphereGeometry(
+        radius,
+        widthSegments,
+        heightSegments,
+      ),
+      palette,
+    );
+  }
+
+  function cylinder(
+    name        ,
+    slot              ,
+    palette                 ,
+    topRadius        ,
+    bottomRadius        ,
+    height        ,
+    segments = 8,
+  )             {
+    return createMesh(
+      name,
+      slot,
+      new THREE.CylinderGeometry(
+        topRadius,
+        bottomRadius,
+        height,
+        segments,
+        1,
+        false,
+      ),
+      palette,
+    );
+  }
+
+  function cone(
+    name        ,
+    slot              ,
+    palette                 ,
+    radius        ,
+    height        ,
+    segments = 6,
+  )             {
+    return createMesh(
+      name,
+      slot,
+      new THREE.ConeGeometry(radius, height, segments),
+      palette,
+    );
+  }
+
+  function torus(
+    name        ,
+    slot              ,
+    palette                 ,
+    radius        ,
+    tube        ,
+    arc = Math.PI * 2,
+  )             {
+    return createMesh(
+      name,
+      slot,
+      new THREE.TorusGeometry(radius, tube, 5, 14, arc),
+      palette,
+    );
+  }
+
+  function octahedron(
+    name        ,
+    slot              ,
+    palette                 ,
+    radius        ,
+  )             {
+    return createMesh(
+      name,
+      slot,
+      new THREE.OctahedronGeometry(radius, 0),
+      palette,
+    );
+  }
+
+  function faceSlot(
+    head                ,
+    x        ,
+    y        ,
+    z        ,
+  )       {
+    const result = new THREE.Object3D();
+    result.name = 'face-slot';
+    result.position.set(x, y, z);
+    head.add(result);
+  }
+
+  function eye(
+    parent                ,
+    palette                 ,
+    name        ,
+    x        ,
+    y        ,
+    z        ,
+    width        ,
+    height        ,
+    glowing = false,
+  )       {
+    const main = scale(
+      sphere(
+        name,
+        glowing ? 'glow' : 'ink',
+        palette,
+        0.5,
+        8,
+        6,
+      ),
+      width,
+      height,
+      0.025,
+    );
+
+    main.position.set(x, y, z);
+    parent.add(main);
+
+    const glint = scale(
+      sphere(`${name}-glint`, 'belly', palette, 0.5, 6, 4),
+      width * 0.25,
+      height * 0.25,
+      0.012,
+    );
+
+    glint.position.set(
+      x - width * 0.18,
+      y + height * 0.2,
+      z + 0.018,
+    );
+    parent.add(glint);
+  }
+
+  function cheek(
+    parent                ,
+    palette                 ,
+    x        ,
+    y        ,
+    z        ,
+  )       {
+    parent.add(
+      place(
+        scale(
+          sphere('cheek', 'accent', palette, 0.5, 7, 5),
+          0.045,
+          0.025,
+          0.014,
+        ),
+        x,
+        y,
+        z,
+      ),
+    );
+  }
+
+  function arm(
+    palette                 ,
+    name                          ,
+    side        ,
+    shoulderX        ,
+    shoulderY        ,
+    shoulderZ        ,
+    length        ,
+    slot               = 'base',
+    handSlot               = 'belly',
+  )              {
+    const result = createGroup(name);
+    result.position.set(
+      side * shoulderX,
+      shoulderY,
+      shoulderZ,
+    );
+    result.rotation.set(-0.72, 0, side * -0.18);
+
+    const upper = place(
+      cylinder('upper-arm', slot, palette, 0.035, 0.045, length, 7),
+      0,
+      -length * 0.48,
+      0,
+    );
+
+    const hand = place(
+      scale(
+        sphere('hand', handSlot, palette, 0.5, 8, 6),
+        0.085,
+        0.07,
+        0.075,
+      ),
+      0,
+      -length,
+      0,
+    );
+
+    result.add(upper, hand);
+    return result;
+  }
+
+  function foot(
+    palette                 ,
+    side        ,
+    x        ,
+    y        ,
+    z        ,
+    slot              ,
+  )             {
+    return place(
+      scale(
+        sphere(
+          side < 0 ? 'foot-left' : 'foot-right',
+          slot,
+          palette,
+          0.5,
+          9,
+          6,
+        ),
+        0.095,
+        0.065,
+        0.13,
+      ),
+      side * x,
+      y,
+      z,
+    );
+  }
+
+  function triangularWing(
+    palette                 ,
+    name        ,
+    side        ,
+  )              {
+    const result = createGroup(name);
+
+    const bone = rotate(
+      cylinder('wing-bone', 'dark', palette, 0.016, 0.022, 0.31, 6),
+      0,
+      0,
+      side * -0.78,
+    );
+
+    const upper = rotate(
+      scale(
+        cone('wing-upper', 'dark', palette, 0.5, 1, 3),
+        0.15,
+        0.25,
+        0.035,
+      ),
+      0,
+      0,
+      side * -0.92,
+    );
+
+    upper.position.set(side * 0.09, -0.08, 0);
+
+    const lower = rotate(
+      scale(
+        cone('wing-lower', 'dark', palette, 0.5, 1, 3),
+        0.12,
+        0.2,
+        0.03,
+      ),
+      0,
+      0,
+      side * -0.45,
+    );
+
+    lower.position.set(side * 0.12, -0.19, 0);
+
+    result.add(bone, upper, lower);
+    return result;
+  }
+
+  // ===== Gemeinsame Bausteine (Chibi: runder Körper, großer aufsitzender Kopf) =====
+
+  // Ellipsoid mit Maßen (Breite, Höhe, Tiefe) in Metern
+  function blob(
+    name        ,
+    slot              ,
+    palette                 ,
+    w        ,
+    h        ,
+    d        ,
+    x = 0,
+    y = 0,
+    z = 0,
+    seg = 12,
+    rows = 8,
+  )             {
+    return place(scale(sphere(name, slot, palette, 0.5, seg, rows), w, h, d), x, y, z);
+  }
+
+  // Halbkugel (Hut, Glocke), Maße = fertige Breite/Höhe/Tiefe
+  function dome(
+    name        ,
+    slot              ,
+    palette                 ,
+    w        ,
+    h        ,
+    d        ,
+    x = 0,
+    y = 0,
+    z = 0,
+    seg = 14,
+  )             {
+    const mesh = createMesh(
+      name,
+      slot,
+      new THREE.SphereGeometry(0.5, seg, 7, 0, Math.PI * 2, 0, Math.PI / 2),
+      palette,
+    );
+    return place(scale(mesh, w, h * 2, d), x, y, z);
+  }
+
+  // Kopf-Gruppe mit rundem Schädel
+  function makeHead(
+    palette                 ,
+    y        ,
+    w        ,
+    h        ,
+    d        ,
+    slot               = 'base',
+  )              {
+    const head = createGroup('head');
+    head.position.set(0, y, 0);
+    head.add(blob('head-shell', slot, palette, w, h, d, 0, 0, 0, 14, 9));
+    return head;
+  }
+
+  // Höhe der Kopfoberfläche (z) an Stelle (x, y) – damit Augen aufliegen
+  function surfaceZ(w        , h        , d        , x        , y        )         {
+    const t = 1 - (x / (w / 2)) ** 2 - (y / (h / 2)) ** 2;
+    return (d / 2) * Math.sqrt(Math.max(0.04, t));
+  }
+
+                       
+               
+               
+               
+               
+                 
+                  
+                   
+ 
+
+  // Gesicht aus eigenen Teilen (Augen, Mund, Wangen) + face-slot
+  function face(
+    head             ,
+    palette                 ,
+    w        ,
+    h        ,
+    d        ,
+    o             ,
+  )       {
+    const ez = surfaceZ(w, h, d, o.eyeX, o.eyeY) + 0.004;
+    eye(head, palette, 'eye-left', o.eyeX, o.eyeY, ez, o.eyeW, o.eyeH, o.glow);
+    eye(head, palette, 'eye-right', -o.eyeX, o.eyeY, ez, o.eyeW, o.eyeH, o.glow);
+
+    if (o.mouthY !== undefined) {
+      const mz = surfaceZ(w, h, d, 0, o.mouthY) + 0.004;
+      head.add(
+        place(scale(sphere('mouth', 'ink', palette, 0.5, 6, 4), 0.06, 0.028, 0.02), 0, o.mouthY, mz),
+      );
+      if (o.cheeks) {
+        const cx = o.eyeX + 0.075;
+        const cy = o.mouthY + 0.03;
+        const cz = surfaceZ(w, h, d, cx, cy) + 0.002;
+        cheek(head, palette, cx, cy, cz);
+        cheek(head, palette, -cx, cy, cz);
+      }
+    }
+
+    faceSlot(head, 0, o.eyeY, surfaceZ(w, h, d, 0, o.eyeY) + 0.01);
+  }
+
+  // Zwei Füße
+  function feet(
+    root             ,
+    palette                 ,
+    x        ,
+    z        ,
+    slot              ,
+  )       {
+    root.add(foot(palette, 1, x, 0.06, z, slot), foot(palette, -1, x, 0.06, z, slot));
+  }
+
+  // Zwei Arme, direkt an der Körperflanke
+  function arms(
+    root             ,
+    palette                 ,
+    x        ,
+    y        ,
+    length        ,
+    slot              ,
+    handSlot              ,
+  )       {
+    root.add(
+      arm(palette, 'arm-left', 1, x, y, 0.07, length, slot, handSlot),
+      arm(palette, 'arm-right', -1, x, y, 0.07, length, slot, handSlot),
+    );
+  }
+
+  // ===== Glut (Drache) =====
+  function buildGlut(palette                 )              {
+    const root = createGroup('pixelmon-glut');
+
+    root.add(blob('body', 'base', palette, 0.58, 0.48, 0.46, 0, 0.3, 0));
+    [0.43, 0.35, 0.27, 0.19].forEach((y, i) => {
+      root.add(blob(`belly-plate-${i}`, 'belly', palette, 0.33 - i * 0.015, 0.065, 0.12, 0, y, 0.19, 10, 6));
+    });
+    feet(root, palette, 0.15, 0.13, 'base');
+    arms(root, palette, 0.28, 0.38, 0.14, 'base', 'belly');
+
+    // Fledermausflügel am Rücken
+    for (const side of [-1, 1]         ) {
+      const wing = triangularWing(palette, side < 0 ? 'wing-right' : 'wing-left', side);
+      wing.position.set(side * 0.22, 0.46, -0.14);
+      wing.rotation.y = side * 0.5;
+      wing.scale.setScalar(1.15);
+      root.add(wing);
+    }
+
+    // Schwanz mit Flamme
+    const tail = place(rotate(cone('tail', 'base', palette, 0.1, 0.34, 7), -1.2, 0, 0), 0, 0.22, -0.36);
+    root.add(tail);
+    root.add(place(rotate(cone('flame', 'glow', palette, 0.09, 0.22, 6), -0.5, 0, 0), 0, 0.46, -0.52));
+
+    const head = makeHead(palette, 0.68, 0.58, 0.5, 0.5);
+    face(head, palette, 0.58, 0.5, 0.5, { eyeX: 0.13, eyeY: 0.0, eyeW: 0.085, eyeH: 0.1, mouthY: -0.13, cheeks: true });
+    head.add(blob('snout', 'belly', palette, 0.22, 0.12, 0.1, 0, -0.085, surfaceZ(0.58, 0.5, 0.5, 0, -0.085) - 0.02, 10, 6));
+    for (const side of [-1, 1]         ) {
+      head.add(
+        place(rotate(cone('horn', 'accent', palette, 0.05, 0.2, 6), -0.15, 0, side * -0.35), side * 0.17, 0.3, -0.02),
+      );
+    }
+    root.add(head);
+    return root;
+  }
+
+  // ===== Welle (Qualle) =====
+  function buildWelle(palette                 )              {
+    const root = createGroup('pixelmon-welle');
+
+    // Glocke ist der Kopf
+    const head = makeHead(palette, 0.68, 0.64, 0.5, 0.56);
+    face(head, palette, 0.64, 0.5, 0.56, { eyeX: 0.14, eyeY: -0.04, eyeW: 0.085, eyeH: 0.11, mouthY: -0.14, cheeks: true });
+
+    // Sternkern auf der Glocke
+    const star = place(
+      rotate(scale(octahedron('core-star', 'accent', palette, 0.09), 1, 1.25, 0.5), 0, 0, 0),
+      0,
+      0.13,
+      surfaceZ(0.64, 0.5, 0.56, 0, 0.13),
+    );
+    head.add(star);
+
+    // Rüschenrand
+    const rim = place(rotate(torus('rim', 'belly', palette, 0.29, 0.04), Math.PI / 2, 0, 0), 0, -0.22, 0);
+    head.add(rim);
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      head.add(blob(`frill-${i}`, 'belly', palette, 0.09, 0.06, 0.09, Math.cos(a) * 0.29, -0.24, Math.sin(a) * 0.26, 6, 4));
+    }
+    // Leuchtpunkte
+    [[-0.2, 0.18, 0.2], [0.22, 0.1, 0.2], [0.05, 0.22, -0.1]].forEach(([x, y, z], i) => {
+      head.add(blob(`glow-dot-${i}`, 'glow', palette, 0.04, 0.04, 0.04, x, y, z, 6, 4));
+    });
+    root.add(head);
+
+    // Neun Tentakel + zwei lange Mundarme
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2;
+      const len = 0.26 + (i % 3) * 0.06;
+      const t = cylinder(`tentacle-${i}`, 'belly', palette, 0.026, 0.042, len, 6);
+      t.position.set(Math.cos(a) * 0.24, 0.46 - len / 2, Math.sin(a) * 0.2);
+      t.rotation.z = Math.cos(a) * 0.12;
+      root.add(t);
+      root.add(blob(`tentacle-tip-${i}`, 'accent', palette, 0.035, 0.035, 0.035, Math.cos(a) * 0.24, 0.46 - len, Math.sin(a) * 0.2, 6, 4));
+    }
+    for (const side of [-1, 1]         ) {
+      const oral = createGroup(side < 0 ? 'arm-right' : 'arm-left');
+      oral.position.set(side * 0.07, 0, 0.1);
+      oral.add(
+        place(cylinder('oral-arm', 'base', palette, 0.03, 0.05, 0.42, 6), 0, 0.25, 0),
+        blob('oral-arm-tip', 'belly', palette, 0.08, 0.06, 0.08, 0, 0.04, 0, 7, 5),
+      );
+      root.add(oral);
+    }
+    return root;
+  }
+
+  // ===== Spross (Pilzwesen) =====
+  function buildSpross(palette                 )              {
+    const root = createGroup('pixelmon-spross');
+
+    root.add(blob('body', 'base', palette, 0.46, 0.44, 0.38, 0, 0.26, 0));
+    root.add(blob('belly', 'belly', palette, 0.3, 0.3, 0.16, 0, 0.25, 0.15, 10, 6));
+    root.add(blob('moss-patch-a', 'dark', palette, 0.1, 0.06, 0.06, 0.12, 0.12, 0.17, 6, 4));
+    root.add(blob('moss-patch-b', 'dark', palette, 0.08, 0.05, 0.05, -0.14, 0.34, 0.15, 6, 4));
+    feet(root, palette, 0.13, 0.12, 'belly');
+    arms(root, palette, 0.25, 0.36, 0.14, 'base', 'dark');
+
+    const head = makeHead(palette, 0.55, 0.5, 0.38, 0.44);
+    face(head, palette, 0.5, 0.38, 0.44, { eyeX: 0.11, eyeY: -0.03, eyeW: 0.075, eyeH: 0.1, mouthY: -0.12, cheeks: true });
+
+    // Hut: Halbkugel, darunter Lamellenring
+    head.add(dome('cap', 'accent', palette, 0.62, 0.28, 0.58, 0, 0.09, 0, 16));
+    head.add(place(cylinder('gills', 'dark', palette, 0.3, 0.3, 0.025, 16), 0, 0.09, 0));
+    [[0.0, 0.33, 0.1], [-0.2, 0.25, 0.1], [0.2, 0.22, 0.14], [0.1, 0.26, -0.18], [-0.12, 0.3, -0.12]].forEach(([x, y, z], i) => {
+      head.add(blob(`cap-spot-${i}`, 'belly', palette, 0.1, 0.045, 0.1, x, y, z, 8, 5));
+    });
+    root.add(head);
+    return root;
+  }
+
+  // ===== Funke (Alien) =====
+  function buildFunke(palette                 )              {
+    const root = createGroup('pixelmon-funke');
+
+    root.add(blob('body', 'base', palette, 0.34, 0.38, 0.28, 0, 0.25, 0));
+    root.add(blob('belly', 'belly', palette, 0.2, 0.22, 0.1, 0, 0.24, 0.1, 8, 5));
+    root.add(box('chest-stripe', 'accent', palette, 0.07, 0.03, 0.02));
+    root.children[root.children.length - 1].position.set(0, 0.27, 0.15);
+    feet(root, palette, 0.1, 0.1, 'base');
+    arms(root, palette, 0.19, 0.34, 0.12, 'base', 'belly');
+
+    const head = makeHead(palette, 0.66, 0.6, 0.54, 0.52);
+    face(head, palette, 0.6, 0.54, 0.52, { eyeX: 0.13, eyeY: -0.03, eyeW: 0.12, eyeH: 0.15, mouthY: -0.16 });
+
+    // Glashelm-Rand als heller Ring
+    head.add(place(rotate(torus('helmet-ring', 'belly', palette, 0.3, 0.022), Math.PI / 2 - 0.25, 0, 0), 0, 0.02, 0));
+    // Antennen mit Kugeln
+    for (const side of [-1, 1]         ) {
+      const stalk = place(rotate(cylinder('antenna', 'dark', palette, 0.018, 0.026, 0.2, 6), 0, 0, side * -0.4), side * 0.19, 0.38, 0);
+      head.add(stalk);
+      head.add(blob('antenna-ball', 'belly', palette, 0.11, 0.11, 0.11, side * 0.26, 0.46, 0, 8, 6));
+    }
+    head.add(blob('brow-spot', 'accent', palette, 0.07, 0.04, 0.02, 0, 0.14, surfaceZ(0.6, 0.54, 0.52, 0, 0.14), 6, 4));
+    root.add(head);
+    return root;
+  }
+
+  // ===== Schatten (Geist im Kapuzen-Umhang) =====
+  function buildSchatten(palette                 )              {
+    const root = createGroup('pixelmon-schatten');
+
+    root.add(place(cylinder('cloak', 'base', palette, 0.17, 0.3, 0.6, 12), 0, 0.32, 0));
+    root.add(place(cylinder('cloak-hem', 'dark', palette, 0.3, 0.31, 0.05, 12), 0, 0.045, 0));
+    // Ausgefranste Zipfel
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      root.add(
+        place(rotate(cone(`fringe-${i}`, 'dark', palette, 0.04, 0.1, 4), Math.PI, 0, 0), Math.cos(a) * 0.29, 0.0, Math.sin(a) * 0.29),
+      );
+    }
+    // Ärmel-Stummel
+    for (const side of [-1, 1]         ) {
+      root.add(blob(side < 0 ? 'arm-right' : 'arm-left', 'dark', palette, 0.11, 0.15, 0.11, side * 0.25, 0.33, 0.05, 8, 6));
+    }
+    // Irrlichter auf dem Umhang
+    [[-0.1, 0.25, 0.2], [0.12, 0.17, 0.22], [0.0, 0.4, 0.14]].forEach(([x, y, z], i) => {
+      root.add(blob(`wisp-${i}`, 'glow', palette, 0.04, 0.04, 0.04, x, y, z, 6, 4));
+    });
+
+    const head = makeHead(palette, 0.68, 0.54, 0.5, 0.5);
+    head.add(place(rotate(cone('hood-tip', 'base', palette, 0.17, 0.26, 8), -0.3, 0, 0), 0, 0.33, -0.05));
+    // Gesicht-Loch und leuchtende Augen
+    const hz = surfaceZ(0.54, 0.5, 0.5, 0, -0.02);
+    head.add(blob('face-hole', 'ink', palette, 0.34, 0.3, 0.1, 0, -0.02, hz - 0.03, 12, 8));
+    const ez = surfaceZ(0.54, 0.5, 0.5, 0.08, -0.02) + 0.014;
+    eye(head, palette, 'eye-left', 0.08, -0.02, ez, 0.075, 0.095, true);
+    eye(head, palette, 'eye-right', -0.08, -0.02, ez, 0.075, 0.095, true);
+    faceSlot(head, 0, -0.02, hz + 0.01);
+    root.add(head);
+    return root;
+  }
+
+  // ===== Kristall (Kristallwesen) =====
+  function buildKristall(palette                 )              {
+    const root = createGroup('pixelmon-kristall');
+
+    root.add(blob('body', 'base', palette, 0.54, 0.46, 0.4, 0, 0.27, 0, 8, 6));
+    root.add(blob('belly', 'belly', palette, 0.32, 0.3, 0.12, 0, 0.25, 0.15, 7, 5));
+    // leuchtender Kern in der Brust
+    root.add(place(scale(octahedron('core', 'glow', palette, 0.09), 1, 1.5, 0.8), 0, 0.28, 0.2));
+    feet(root, palette, 0.14, 0.12, 'dark');
+    arms(root, palette, 0.28, 0.36, 0.13, 'base', 'dark');
+
+    const head = makeHead(palette, 0.67, 0.5, 0.44, 0.46);
+    face(head, palette, 0.5, 0.44, 0.46, { eyeX: 0.11, eyeY: -0.04, eyeW: 0.07, eyeH: 0.09, mouthY: -0.13, cheeks: true });
+
+    // Kristall-Helm aus Facetten
+    head.add(place(cone('helm-center', 'belly', palette, 0.08, 0.24, 5), 0, 0.34, -0.02));
+    [-1, 1].forEach((side, i) => {
+      head.add(place(rotate(cone(`helm-side-${i}`, 'accent', palette, 0.065, 0.2, 5), 0, 0, side * -0.55), side * 0.14, 0.29, -0.02));
+      head.add(place(rotate(cone(`helm-back-${i}`, 'belly', palette, 0.06, 0.2, 5), -0.5, 0, side * -0.9), side * 0.2, 0.22, -0.1));
+    });
+    head.add(place(cone('helm-front', 'accent', palette, 0.06, 0.2, 5), 0, 0.3, 0.1));
+    head.add(place(scale(octahedron('brow-facet', 'belly', palette, 0.07), 1, 1.3, 0.6), 0, 0.15, surfaceZ(0.5, 0.44, 0.46, 0, 0.15)));
+    root.add(head);
+    return root;
+  }
+
+  // ===== Fuchs (Mondfuchs) =====
+  function buildFuchs(palette                 )              {
+    const root = createGroup('pixelmon-fuchs');
+
+    root.add(blob('body', 'base', palette, 0.54, 0.46, 0.44, 0, 0.3, 0));
+    root.add(blob('belly', 'belly', palette, 0.34, 0.34, 0.2, 0, 0.28, 0.15, 10, 6));
+    feet(root, palette, 0.14, 0.13, 'dark');
+    arms(root, palette, 0.27, 0.38, 0.14, 'base', 'belly');
+
+    // Buschiger Schwanz mit heller Spitze
+    root.add(
+      blob('tail-base', 'base', palette, 0.24, 0.26, 0.24, 0.17, 0.2, -0.26, 9, 6),
+      blob('tail-mid', 'base', palette, 0.3, 0.36, 0.3, 0.26, 0.38, -0.3, 10, 7),
+      blob('tail-tip', 'belly', palette, 0.24, 0.24, 0.22, 0.29, 0.6, -0.3, 9, 6),
+    );
+
+    const head = makeHead(palette, 0.66, 0.6, 0.5, 0.5);
+    face(head, palette, 0.6, 0.5, 0.5, { eyeX: 0.14, eyeY: 0.0, eyeW: 0.085, eyeH: 0.105, mouthY: -0.15, cheeks: true });
+    const mz = surfaceZ(0.6, 0.5, 0.5, 0, -0.1);
+    head.add(blob('muzzle', 'belly', palette, 0.26, 0.17, 0.12, 0, -0.1, mz - 0.03, 10, 6));
+    head.add(blob('nose', 'ink', palette, 0.05, 0.035, 0.03, 0, -0.07, mz + 0.035, 6, 4));
+    // Wangenfell
+    for (const side of [-1, 1]         ) {
+      head.add(place(rotate(cone('cheek-fur', 'base', palette, 0.06, 0.13, 4), 0, 0, side * -Math.PI / 2), side * 0.3, -0.07, 0.05));
+      head.add(place(rotate(cone('ear', 'base', palette, 0.12, 0.28, 4), 0, 0, side * -0.28), side * 0.2, 0.34, -0.02));
+      head.add(place(rotate(cone('ear-inner', 'belly', palette, 0.075, 0.19, 4), 0, 0, side * -0.28), side * 0.2, 0.31, 0.03));
+    }
+    // Mondsichel an der Stirn
+    head.add(place(rotate(torus('moon', 'accent', palette, 0.055, 0.014, Math.PI * 1.4), 0, 0, 0.9), 0, 0.17, surfaceZ(0.6, 0.5, 0.5, 0, 0.17)));
+    root.add(head);
+    return root;
+  }
+
+  // ===== Robo (Mega-Roboter) =====
+  function buildRobo(palette                 )              {
+    const root = createGroup('pixelmon-robo');
+
+    root.add(place(cylinder('torso', 'base', palette, 0.27, 0.19, 0.38, 8), 0, 0.3, 0));
+    root.add(place(cylinder('belt', 'accent', palette, 0.195, 0.2, 0.05, 8), 0, 0.12, 0));
+    const emblem = place(cylinder('chest-emblem', 'belly', palette, 0.09, 0.09, 0.025, 10), 0, 0.34, 0.205);
+    emblem.rotation.x = Math.PI / 2;
+    root.add(emblem);
+    root.add(
+      place(rotate(box('chest-bolt-top', 'accent', palette, 0.035, 0.075, 0.018), 0, 0, -0.3), 0.015, 0.355, 0.222),
+      place(rotate(box('chest-bolt-bottom', 'accent', palette, 0.035, 0.075, 0.018), 0, 0, -0.3), -0.015, 0.31, 0.222),
+    );
+    // Beine und Stiefel
+    for (const side of [-1, 1]         ) {
+      root.add(place(cylinder('leg', 'dark', palette, 0.06, 0.07, 0.1, 7), side * 0.1, 0.09, 0.03));
+    }
+    feet(root, palette, 0.1, 0.1, 'accent');
+    // Schulterplatten
+    for (const side of [-1, 1]         ) {
+      root.add(blob('shoulder', 'belly', palette, 0.22, 0.17, 0.2, side * 0.27, 0.45, 0, 10, 7));
+    }
+    arms(root, palette, 0.27, 0.4, 0.14, 'base', 'accent');
+
+    const head = makeHead(palette, 0.7, 0.52, 0.46, 0.46);
+    head.add(blob('visor', 'ink', palette, 0.36, 0.15, 0.1, 0, -0.01, 0.185, 12, 6));
+    for (const side of [-1, 1]         ) {
+      head.add(place(blob(side < 0 ? 'visor-eye-right' : 'visor-eye-left', 'glow', palette, 0.09, 0.05, 0.03), side * 0.09, -0.01, 0.228));
+      head.add(place(rotate(box('v-crest', 'accent', palette, 0.04, 0.17, 0.05), 0, 0, side * -0.5), side * 0.1, 0.27, 0));
+      head.add(place(rotate(cylinder('ear-cap', 'belly', palette, 0.07, 0.07, 0.05, 8), 0, 0, Math.PI / 2), side * 0.26, -0.01, 0));
+    }
+    head.add(blob('crest-center', 'accent', palette, 0.06, 0.06, 0.06, 0, 0.2, 0.02, 7, 5));
+    faceSlot(head, 0, -0.01, 0.235);
+    root.add(head);
+    return root;
+  }
+
+  const BUILDERS         
+               
+                                           
+    = {
+    glut: buildGlut,
+    welle: buildWelle,
+    spross: buildSpross,
+    funke: buildFunke,
+    schatten: buildSchatten,
+    kristall: buildKristall,
+    fuchs: buildFuchs,
+    robo: buildRobo,
+  };
+
+  // Auf Cockpit-Höhe begrenzen (Kopfoberkante höchstens 1,0 m)
+  const MAX_HEIGHT = 1.0;
+
+  function fitHeight(root             )       {
+    const bounds = new THREE.Box3().setFromObject(root);
+    const height = bounds.max.y - bounds.min.y;
+    if (height > MAX_HEIGHT) root.scale.multiplyScalar(MAX_HEIGHT / height);
+  }
+
+  function applyStageScale(
+    root             ,
+    stage                    ,
+  )       {
+    if (stage === undefined || stage === 6) return;
+
+    const safeStage = Math.max(1, Math.min(10, Math.round(stage)));
+    const factor = THREE.MathUtils.lerp(
+      0.82,
+      1.1,
+      (safeStage - 1) / 9,
+    );
+
+    root.scale.multiplyScalar(factor);
+    root.userData.stageScale = factor;
+  }
+
+  function buildPixelmonDriver(
+    line              ,
+    palette                  = NEUTRAL_PALETTE,
+    options                        = {},
+  )              {
+    const builder = BUILDERS[line];
+
+    if (!builder) {
+      throw new Error(`Unbekannte Pixelmon-Linie: "${String(line)}"`);
+    }
+
+    const result = builder(palette);
+    fitHeight(result);
+    result.userData.pixelmonLine = line;
+    result.userData.stage = options.stage ?? 6;
+    result.userData.palette = { ...palette };
+
+    applyStageScale(result, options.stage);
+    return result;
+  }
+
+  function retintPixelmon(
+    root                ,
+    palette                 ,
+  )       {
+    root.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return;
+
+      const slot = object.userData.slot                            ;
+      if (!slot) return;
+
+      object.material = materialFor(slot, palette);
+    });
+
+    root.userData.palette = { ...palette };
+  }
+
+  function buildPixelmonLineup(
+    palette                  = NEUTRAL_PALETTE,
+  )              {
+    const result = createGroup('pixelmon-lineup');
+
+    LINES.forEach((line, index) => {
+      const driver = buildPixelmonDriver(line, palette, { stage: 6 });
+      driver.position.x = (index - (LINES.length - 1) / 2) * 1.2;
+      result.add(driver);
+    });
+
+    return result;
+  }
+
+  function disposePixelmonDriver(root                )       {
+    root.traverse((object) => {
+      if (object instanceof THREE.Mesh) {
+        object.geometry.dispose();
+      }
+    });
+
+    root.removeFromParent();
+  }
+
+  function disposePixelmonMaterials()       {
+    for (const material of materialCache.values()) {
+      material.dispose();
+    }
+
+    materialCache.clear();
+  }
+  return { buildPixelmonDriver, paletteFromHex };
+}
+function dpxActive() { return !!document.getElementById('dpx'); }
+function dpxLoad() {
+  if (!_dpx.lib) _dpx.lib = pxyScript(PXY_GAME_BASE + 'lib/three.js').then(() => { const T = window.PXY_LIB && window.PXY_LIB.three; if (!T) throw new Error('three fehlt'); _dpx.drv = dpxMakeDriver(T); return T; }).catch(e => { _dpx.lib = null; throw e; });
+  return _dpx.lib;
+}
+function dpxPd(m) { if (m.size < 2) return 0; const a = [...m.values()]; return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+function dpxFree(m) { m.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(x => x.dispose()); }); }
+async function dpxOpen() {
+  if (dpxActive()) return;
+  if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal();
+  if (typeof track === 'function') track('dpx_open');
+  document.body.classList.add('dpxopen');
+  if (typeof rpcQuietBehind === 'function') rpcQuietBehind();
+  if (typeof saverSysBars === 'function') saverSysBars(true);
+  const el = document.createElement('div'); el.id = 'dpx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '3DPX');
+  el.innerHTML = '<canvas></canvas><div class="dpxmsg">3D wird geladen …</div><button class="dpxb dpxx" data-a="x" aria-label="Schließen">✕</button>';
+  el.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'x') return dpxClose(); if (_dpx.st) _dpx.st.act(b.dataset.a, b); if (typeof sfx === 'function') sfx('sel'); });
+  document.body.appendChild(el);
+  let T; try { T = await dpxLoad(); } catch (e) { logErr('dpx:lib', e); const m = el.querySelector('.dpxmsg'); if (m) m.textContent = '3D konnte nicht geladen werden.'; return; }
+  if (dpxActive()) dpxStart(el, T);
+}
+function dpxStart(el, T) {
+  const D = _dpx.drv, cv = el.querySelector('canvas'), DEF = { yaw: .6, pitch: .14, dist: 2.4 };
+  const r = new T.WebGLRenderer({ canvas: cv, antialias: true }); r.setClearColor(0x000000, 1);
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .05, 40), piv = new T.Group(); sc.add(piv);
+  sc.add(new T.HemisphereLight(0xffffff, 0x554477, 1.5));
+  const d1 = new T.DirectionalLight(0xffffff, 2.2); d1.position.set(1.5, 2.5, 3); sc.add(d1);
+  const d2 = new T.DirectionalLight(0x88aaff, .9); d2.position.set(-3, 1, -3); sc.add(d2);
+  const k0 = DPX_LINES.findIndex(l => typeof S === 'object' && S && S.pet && l[0] === S.pet.line);
+  const st = _dpx.st = { i: Math.max(0, k0), stage: 6, yaw: DEF.yaw, pitch: DEF.pitch, dist: DEF.dist, vy: .55, spin: true, model: null, ptr: new Map(), pd: 0, raf: 0, off: [], r };
+  el.querySelector('.dpxmsg').remove();
+  el.insertAdjacentHTML('beforeend', '<div class="dpxhd"><b class="dpxnm"></b><span class="dpxsub"></span></div><div class="dpxhint">Ziehen = drehen · Zwei Finger = zoomen</div>'
+    + '<div class="dpxbar"><button class="dpxb" data-a="prev" aria-label="Vorherige Linie">‹</button><button class="dpxb" data-a="next" aria-label="Nächste Linie">›</button><i class="dpxsep"></i>'
+    + '<button class="dpxb" data-a="dn" aria-label="Stufe niedriger">−</button><button class="dpxb" data-a="up" aria-label="Stufe höher">+</button><i class="dpxsep"></i>'
+    + '<button class="dpxb on" data-a="spin" aria-label="Automatisch drehen">⟳</button><button class="dpxb" data-a="reset" aria-label="Blick zurücksetzen">◎</button></div>');
+  const build = () => {
+    if (st.model) { piv.remove(st.model); dpxFree(st.model); }
+    const [key, name] = DPX_LINES[st.i], c = DPX_COL[key];
+    const m = D.buildPixelmonDriver(key, D.paletteFromHex(c[0], c[1], c[2]), { stage: st.stage });
+    const b = new T.Box3().setFromObject(m), sz = b.getSize(new T.Vector3()); m.position.sub(b.getCenter(new T.Vector3()));
+    piv.add(m); st.model = m; st.sz = sz;
+    el.style.setProperty('--ac', c[2]); el.querySelector('.dpxnm').textContent = name; el.querySelector('.dpxsub').textContent = 'STUFE ' + st.stage + ' / 10  ·  ' + (st.i + 1) + ' / 8';
+  };
+  st.act = (a, b) => {
+    if (a === 'prev' || a === 'next') { st.i = (st.i + (a === 'next' ? 1 : 7)) % 8; build(); }
+    else if (a === 'up' || a === 'dn') { st.stage = Math.max(1, Math.min(10, st.stage + (a === 'up' ? 1 : -1))); build(); }
+    else if (a === 'spin') { st.spin = !st.spin; b.classList.toggle('on', st.spin); }
+    else if (a === 'reset') { st.yaw = DEF.yaw; st.pitch = DEF.pitch; st.dist = DEF.dist; st.vy = st.spin ? .55 : 0; }
+  };
+  const sz0 = () => st.sz || { x: 1, y: 1 };
+  const fit = () => { const w = el.clientWidth || 1, h = el.clientHeight || 1; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const on = (t, n, f, o) => { t.addEventListener(n, f, o); st.off.push(() => t.removeEventListener(n, f, o)); };
+  on(window, 'resize', fit);
+  on(document, 'keydown', e => { if (e.key === 'Escape') dpxClose(); else if (e.key === 'ArrowRight') st.act('next'); else if (e.key === 'ArrowLeft') st.act('prev'); });
+  cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (x) { logErr('dpx:cap', x); } st.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); st.pd = dpxPd(st.ptr); st.vy = 0; });
+  cv.addEventListener('pointermove', e => {
+    const p = st.ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (st.ptr.size >= 2) { const d = dpxPd(st.ptr); if (st.pd && d) st.dist = Math.max(.9, Math.min(4.5, st.dist * st.pd / d)); st.pd = d; return; }
+    st.yaw += dx * .011; st.pitch = Math.max(-1.1, Math.min(1.1, st.pitch + dy * .008)); st.vy = Math.max(-6, Math.min(6, dx * .55));
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => cv.addEventListener(n, e => { st.ptr.delete(e.pointerId); st.pd = dpxPd(st.ptr); }));
+  cv.addEventListener('wheel', e => { e.preventDefault(); st.dist = Math.max(.9, Math.min(4.5, st.dist * (1 + e.deltaY * .001))); }, { passive: false });
+  let last = performance.now();
+  const tick = t => {
+    st.raf = requestAnimationFrame(tick); const dt = Math.min(.05, (t - last) / 1000); last = t;
+    if (!st.ptr.size) { st.yaw += st.vy * dt; st.vy += ((st.spin ? .55 : 0) - st.vy) * Math.min(1, dt * 1.6); }
+    piv.rotation.set(st.pitch, st.yaw, 0); cam.position.set(0, 0, st.dist * Math.max(.8, sz0().y * .8, sz0().x * .8 / cam.aspect)); cam.lookAt(0, 0, 0); r.render(sc, cam);
+  };
+  build(); fit(); st.raf = requestAnimationFrame(tick);
+}
+function dpxClose() {
+  const el = document.getElementById('dpx'), st = _dpx.st; _dpx.st = null;
+  if (st) { cancelAnimationFrame(st.raf); st.off.splice(0).forEach(f => f()); if (st.model) dpxFree(st.model); try { st.r.dispose(); st.r.forceContextLoss(); } catch (e) { logErr('dpx:free', e); } }
+  if (el) el.remove();
+  document.body.classList.remove('dpxopen');
+  if (typeof saverSysBars === 'function') saverSysBars(false);
+}
 /* ================= BILDSCHIRMSCHONER (v3.265, Wunsch von Andi) =================
    3D-Text-Schoner mit Chrom-Schrift („Send Pix“ als Standardtext) – Teil von Update 2.0 (PIXEL-OS 2.0).
    - Knopf „Schoner“ im Bereich UPDATE-FUNKTIONEN (unter den Bedürfnissen), direkt neben „Tor“ (updFnList in 43-view-pet.js).
@@ -22364,18 +23487,113 @@ function pxyHtml() {
       </div>
     </div>
     ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
-  </div>`;
+    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}</div>
+  </div>
+  <button type="button" class="pxyfs" data-fs="1" aria-label="Vollbild" aria-pressed="false" title="Vollbild"><svg class="fsin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg><svg class="fsout" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg></button><button type="button" class="pxyfs mv" data-mv="1" aria-label="Tasten verschieben" aria-pressed="false" title="Tasten verschieben"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M10 2.5 7.5 5M10 2.5 12.5 5M10 17.5 7.5 15M10 17.5 12.5 15M2.5 10 5 7.5M2.5 10 5 12.5M17.5 10 15 7.5M17.5 10 15 12.5"/></svg></button><button type="button" class="pxyfs rs" data-rs="1" aria-label="Tasten zurücksetzen" title="Tasten zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3"/></svg></button>
+  <div class="pxyedp" role="group" aria-label="Tasten anpassen"><span class="pxyedt" data-edt>ALLE</span><label>Größe<input type="range" min="60" max="180" step="5" value="100" data-sz aria-label="Größe der Taste"></label><label>Sichtbar<input type="range" min="30" max="100" step="5" value="100" data-op aria-label="Sichtbarkeit der Tasten"></label><button type="button" class="pxyedall" data-all="1">ALLE</button></div>`;
+}
+/* v3.300: Vollbild-Tasten verschieb- und skalierbar – je Taste { x, y (Mitte als Bruchteil 0..1 des Displays), s (Größe 0,6..1,8) }, dazu S.pxy.padOp (Sichtbarkeit 0,3..1);
+   gespeichert in S.pxy (wird bei Bedarf angelegt, kein Schema-Sprung, wie S.pxy.games) */
+function pxyPadClamp(fx, fy) { const c = v => Math.min(.96, Math.max(.04, +v || 0)); return [+c(fx).toFixed(4), +c(fy).toFixed(4)]; }
+function pxyPadScale(v) { return +Math.min(1.8, Math.max(.6, +v || 1)).toFixed(2); }
+function pxyPadOpacity(v) { return +Math.min(1, Math.max(.3, +v || 1)).toFixed(2); }
+function pxyPadPlace(b, fx, fy) { b.style.left = (fx * 100).toFixed(2) + '%'; b.style.top = (fy * 100).toFixed(2) + '%'; b.style.right = 'auto'; b.style.bottom = 'auto'; b.style.transform = 'translate(-50%,-50%)'; }
+function pxyPadGet(k) { const p = typeof S !== 'undefined' && S && S.pxy && S.pxy.pad; return (p && p[k] && typeof p[k] === 'object') ? p[k] : {}; }
+function pxyPadSet(k, patch) {
+  try { if (typeof pxyState !== 'function') return; const st = pxyState(); st.pad = st.pad && typeof st.pad === 'object' ? st.pad : {}; st.pad[k] = Object.assign({}, st.pad[k], patch); if (typeof save === 'function') save(); } catch (e) { logErr('pxy:padsave', e); }
+}
+function pxyPadApply(el) {
+  el.querySelectorAll('.pxyob').forEach(b => {
+    const e = pxyPadGet(b.dataset.k);
+    if (e.x != null && e.y != null) { const q = pxyPadClamp(e.x, e.y); pxyPadPlace(b, q[0], q[1]); }
+    if (e.s != null) b.style.scale = String(pxyPadScale(e.s));
+  });
+  const ov = el.querySelector('.pxyov'), op = typeof S !== 'undefined' && S && S.pxy && S.pxy.padOp; if (ov) ov.style.opacity = op ? String(pxyPadOpacity(op)) : '';
+}
+function pxyPadReset(el) {
+  el.querySelectorAll('.pxyob').forEach(b => { b.style.left = b.style.top = b.style.right = b.style.bottom = b.style.transform = b.style.scale = ''; });
+  const ov = el.querySelector('.pxyov'); if (ov) ov.style.opacity = '';
+  try { if (typeof pxyState === 'function') { const st = pxyState(); delete st.pad; delete st.padOp; if (typeof save === 'function') save(); } } catch (e) { logErr('pxy:padreset', e); }
+  pxyPadSel(el, '');
+}
+/* Auswahl im Bearbeiten-Modus: Größe gilt für die gewählte Taste, ohne Auswahl für alle */
+function pxyPadSel(el, k) {
+  el._pxySel = k || ''; el.querySelectorAll('.pxyob').forEach(b => b.classList.toggle('sel', !!k && b.dataset.k === k));
+  const lab = el.querySelector('[data-edt]'), sz = el.querySelector('[data-sz]'), op = el.querySelector('[data-op]');
+  if (lab) lab.textContent = k ? PXY_KEYS[k][0] : 'ALLE';
+  if (sz) sz.value = String(Math.round((k ? pxyPadScale(pxyPadGet(k).s) : pxyPadScale(pxyPadGet('cross').s)) * 100));
+  if (op) op.value = String(Math.round(pxyPadOpacity(typeof S !== 'undefined' && S && S.pxy && S.pxy.padOp) * 100));
+}
+function pxyEdit(on) {
+  const el = document.getElementById('pxy'); if (!el) return; if (on === undefined) on = !el.classList.contains('edit');
+  el.classList.toggle('edit', !!on); const b = el.querySelector('[data-mv]'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); pxyReleaseAll(); pxyPadSel(el, '');
+}
+/* v3.300: Vollbild – nur das Display füllt den Bildschirm, Pixel der Pixel-Ebene ganzzahlig (sonst so groß wie möglich) */
+function pxyScaleFull(w, h, dpr = 1) {
+  const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW); if (!(w > 0 && h > 0)) return { k: 1, n: 0 };
+  const n = Math.floor(Math.min(w * dpr / C.gameW, h * dpr / C.gameH));
+  if (n < 1) return { k: +Math.min(w / C.lcdCss, h / lh).toFixed(4), n: 0 };
+  return { k: +(n * C.gameW / dpr / C.lcdCss).toFixed(4), n };
+}
+function pxyFull(on) {
+  const el = document.getElementById('pxy'); if (!el) return;
+  if (on === undefined) on = !el.classList.contains('full');
+  el.classList.toggle('full', !!on); if (!on) el.classList.remove('edit');
+  const b = el.querySelector('[data-fs]'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild'); b.title = on ? 'Vollbild beenden' : 'Vollbild'; }
+  pxyReleaseAll(); pxyFit();
+  try {   // Browser/PC: zusätzlich echtes Vollbild (in der App sind die Android-Leisten schon aus)
+    if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(e => logErr('pxy:fs', e));
+    else if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e));
+  } catch (e) { logErr('pxy:fs', e); }
 }
 /* Größe/Drehung: im Hochformat ohne Querformat-Sperre wird das Gehäuse gedreht; Display ganzzahlig (pxyScale) */
 function pxyFit() {
   const el = document.getElementById('pxy'); if (!el) return; const d = el.querySelector('.pxydev'); if (!d) return;
   const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight; _pxy.rot = h > w * 1.05;
-  const sc = pxyScale(_pxy.rot ? h : w, _pxy.rot ? w : h, window.devicePixelRatio || 1); _pxy.k = sc.k;
+  const dpr = window.devicePixelRatio || 1;
+  const sc = el.classList.contains('full') ? pxyScaleFull(_pxy.rot ? h : w, _pxy.rot ? w : h, dpr) : pxyScale(_pxy.rot ? h : w, _pxy.rot ? w : h, dpr); _pxy.k = sc.k;
   d.style.transform = `translate(-50%,-50%)${_pxy.rot ? ' rotate(90deg)' : ''} scale(${sc.k})`; el.classList.toggle('rot', _pxy.rot);
 }
 /* Bildschirm-Weg (Finger) → Weg im Gehäuse (gedreht und skaliert) */
 function pxyLocal(dx, dy) { const k = _pxy.k || 1; return _pxy.rot ? { x: dy / k, y: -dx / k } : { x: dx / k, y: dy / k }; }
 function pxyBind(el) {
+  // v3.301: Finger-Anzeige – jede erkannte Berührung bekommt einen Leuchtring, oben zählen Punkte die Finger (man sieht, wie viele gleichzeitig ankommen)
+  { const fd = new Map(), fg = document.createElement('div'); fg.className = 'pxyfg'; el.appendChild(fg);
+    const cnt = () => { fg.textContent = '●'.repeat(fd.size); };
+    const mv = e => { const d = fd.get(e.pointerId); if (d) { d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; } };
+    const rm = e => { const d = fd.get(e.pointerId); if (d) { d.remove(); fd.delete(e.pointerId); cnt(); } };
+    el.addEventListener('pointerdown', e => { const d = document.createElement('i'); d.className = 'pxyfd'; el.appendChild(d); fd.set(e.pointerId, d); mv(e); cnt(); }, true);
+    el.addEventListener('pointermove', mv, true); ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, rm, true)); }
+  const fs = el.querySelector('[data-fs]');   // v3.300: Vollbild-Knopf oben links
+  const mv = el.querySelector('[data-mv]'), rs = el.querySelector('[data-rs]'), ov = el.querySelector('.pxyov');
+  [mv, rs].forEach(x => { if (x) ['pointerdown', 'pointerup'].forEach(n => x.addEventListener(n, e => e.stopPropagation())); });
+  if (mv) mv.addEventListener('click', e => { e.preventDefault(); pxyEdit(); });
+  if (rs) rs.addEventListener('click', e => { e.preventDefault(); pxyPadReset(el); });
+  const sz = el.querySelector('[data-sz]'), op = el.querySelector('[data-op]'), all = el.querySelector('[data-all]');
+  [sz, op, all].forEach(x => { if (x) ['pointerdown', 'pointerup'].forEach(n => x.addEventListener(n, e => e.stopPropagation())); });
+  if (sz) sz.addEventListener('input', () => {
+    const v = pxyPadScale(+sz.value / 100), k = el._pxySel;
+    (k ? [k] : [...el.querySelectorAll('.pxyob')].map(b => b.dataset.k)).forEach(kk => { pxyPadSet(kk, { s: v }); const b = el.querySelector('.pxyob.' + kk); if (b) b.style.scale = String(v); });
+  });
+  if (op) op.addEventListener('input', () => { const v = pxyPadOpacity(+op.value / 100); if (ov) ov.style.opacity = String(v); try { if (typeof pxyState === 'function') { pxyState().padOp = v; if (typeof save === 'function') save(); } } catch (x) { logErr('pxy:padop', x); } });
+  if (all) all.addEventListener('click', e => { e.preventDefault(); pxyPadSel(el, ''); });
+  if (ov) {   // Verschieben: nur im Bearbeiten-Modus; die Erfassungs-Phase fängt den Tipp ab, bevor die Taste ihn als Eingabe zählt
+    let dr = null; const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW);
+    const pt = e => { const r = ov.getBoundingClientRect(); return pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); };
+    ov.addEventListener('pointerdown', e => {
+      const b = e.target.closest && e.target.closest('.pxyob'); if (!b || !el.classList.contains('edit')) return;
+      e.preventDefault(); e.stopPropagation(); pxyPadSel(el, b.dataset.k); const q = pt(e), br = b.getBoundingClientRect(), r = ov.getBoundingClientRect(), c = pxyLocal(br.left + br.width / 2 - (r.left + r.width / 2), br.top + br.height / 2 - (r.top + r.height / 2));
+      dr = { b, pid: e.pointerId, gx: q.x, gy: q.y, fx: c.x / C.lcdCss + .5, fy: c.y / lh + .5, nx: null, ny: null }; try { b.setPointerCapture(e.pointerId); } catch (x) { logErr('pxy:pcap', x); }
+    }, true);
+    ov.addEventListener('pointermove', e => { if (!dr || e.pointerId !== dr.pid) return; const q = pt(e), p = pxyPadClamp(dr.fx + (q.x - dr.gx) / C.lcdCss, dr.fy + (q.y - dr.gy) / lh); dr.nx = p[0]; dr.ny = p[1]; pxyPadPlace(dr.b, p[0], p[1]); });
+    ['pointerup', 'pointercancel'].forEach(n => ov.addEventListener(n, e => {
+      if (!dr || e.pointerId !== dr.pid) return; const d = dr; dr = null;
+      if (d.nx == null) return;
+      pxyPadSet(d.b.dataset.k, { x: d.nx, y: d.ny });
+    }));
+    pxyPadApply(el);
+  }
+  if (fs) { ['pointerdown', 'pointerup'].forEach(n => fs.addEventListener(n, e => e.stopPropagation())); fs.addEventListener('click', e => { e.preventDefault(); pxyFull(); if (typeof sfx === 'function') sfx('sel'); }); }
   // Einzeltasten: jede Taste hält ihren Finger selbst (mehrere Finger gleichzeitig möglich)
   el.querySelectorAll('button[data-k]').forEach(b => {
     const k = b.dataset.k, up = e => { if (e && e.pointerId != null && b._pid !== e.pointerId) return; b._pid = null; pxyKey(k, false); };
@@ -22430,9 +23648,10 @@ function pxyOpen() {
   pxyTiltStart(); pxyGpStart();
   const on = (t, n, f, o) => { t.addEventListener(n, f, o); _pxy.off.push(() => t.removeEventListener(n, f, o)); };
   on(window, 'resize', () => { pxyFit(); });
+  on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) { const e2 = document.getElementById('pxy'); if (e2 && e2.classList.contains('full')) pxyFull(false); } });
   on(window, 'gamepadconnected', () => pxyGpStart());
   on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
-  on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
+  on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod') || (e.target && e.target.tagName === 'INPUT')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
   on(document, 'keyup', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (k) pxyKey(k, false, 'kbd'); });
   if (typeof sfx === 'function') sfx('sel');
 }
@@ -22440,6 +23659,7 @@ function pxyClose() {
   const el = document.getElementById('pxy'); if (!el) return;
   pxyStopGame(); pxyTiltStop(); pxyGpStop(); _pxy.off.splice(0).forEach(f => { try { f(); } catch (e) { logErr('pxy:off', e); } });
   _pxy.down.clear(); _pxy.ax = _pxy.ay = _pxy.pax = _pxy.pay = 0;
+  try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e)); } catch (e) { logErr('pxy:fs', e); }
   el.remove(); document.body.classList.remove('pxyopen');
   if (typeof saverSysBars === 'function') saverSysBars(false);
   pxyLock(false);
@@ -26115,7 +27335,7 @@ function designSheet() {
 }
 { let lpT = 0, lpXY = null;
   document.addEventListener('pointerdown', e => { const dv = e.target.closest && e.target.closest('#view .device'); if (!dv || e.target.closest('canvas, button, .stk, #toytidy, #discooff') || document.body.classList.contains('stkedit') || (S && S.focus)) return;
-    if (!S || !S.ui || S.ui.tab !== 'pet' || document.getElementById('mod') || (typeof screenCovered === 'function' && screenCovered()) || /\b(pxyopen|rpcopen)\b/.test(document.body.className)) return;   // v3.299: nur im Pixel-Reiter, nie hinter PXY/Retro-PC/Fenstern
+    if (!S || !S.ui || S.ui.tab !== 'pet' || document.getElementById('mod') || (typeof screenCovered === 'function' && screenCovered()) || /\b(pxyopen|rpcopen|dpxopen)\b/.test(document.body.className)) return;   // v3.299: nur im Pixel-Reiter, nie hinter PXY/Retro-PC/Fenstern
     lpXY = [e.clientX, e.clientY]; clearTimeout(lpT); lpT = setTimeout(() => { lpXY = null; if ((typeof screenCovered === 'function' && screenCovered()) || document.getElementById('mod') || S.ui.tab !== 'pet') return; if (S.settings.vib && navigator.vibrate) try { navigator.vibrate(25); } catch (er) { logErr('74:207', er); } designSheet(); }, 600); });
   const cancel = e => { if (!lpXY) return; if (e.type === 'pointermove' && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) < 10) return; clearTimeout(lpT); lpXY = null; };
   ['pointermove', 'pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, cancel, {passive: true})); }

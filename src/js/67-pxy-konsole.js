@@ -316,6 +316,13 @@ function pxyFit() {
 /* Bildschirm-Weg (Finger) → Weg im Gehäuse (gedreht und skaliert) */
 function pxyLocal(dx, dy) { const k = _pxy.k || 1; return _pxy.rot ? { x: dy / k, y: -dx / k } : { x: dx / k, y: dy / k }; }
 function pxyBind(el) {
+  // v3.301: Finger-Anzeige – jede erkannte Berührung bekommt einen Leuchtring, oben zählen Punkte die Finger (man sieht, wie viele gleichzeitig ankommen)
+  { const fd = new Map(), fg = document.createElement('div'); fg.className = 'pxyfg'; el.appendChild(fg);
+    const cnt = () => { fg.textContent = '●'.repeat(fd.size); };
+    const mv = e => { const d = fd.get(e.pointerId); if (d) { d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; } };
+    const rm = e => { const d = fd.get(e.pointerId); if (d) { d.remove(); fd.delete(e.pointerId); cnt(); } };
+    el.addEventListener('pointerdown', e => { const d = document.createElement('i'); d.className = 'pxyfd'; el.appendChild(d); fd.set(e.pointerId, d); mv(e); cnt(); }, true);
+    el.addEventListener('pointermove', mv, true); ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, rm, true)); }
   const fs = el.querySelector('[data-fs]');   // v3.300: Vollbild-Knopf oben links
   const mv = el.querySelector('[data-mv]'), rs = el.querySelector('[data-rs]'), ov = el.querySelector('.pxyov');
   [mv, rs].forEach(x => { if (x) ['pointerdown', 'pointerup'].forEach(n => x.addEventListener(n, e => e.stopPropagation())); });

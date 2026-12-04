@@ -114,3 +114,6 @@ body.pxyopen .devfab{display:none}   /* v3.299: DEV-Knopf lag über der PXY-Kons
 #pxy .pxyedt{min-width:36px;text-align:center;color:#ffd65a}
 #pxy .pxyedall{height:22px;padding:0 8px;border-radius:8px;background:rgba(255,255,255,.14);color:#e6e9ef;font-size:7px}
 #pxy.edit .pxyob.sel{outline-style:solid;outline-color:#ffd65a;background:rgba(255,214,90,.28)}
+/* v3.301 Finger-Anzeige: Leuchtring unter jedem Finger + Punkte oben = Zahl der erkannten Finger */
+#pxy .pxyfd{position:fixed;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #ffd65a;background:rgba(255,214,90,.16);box-shadow:0 0 16px #ffd65a;pointer-events:none;z-index:9}
+#pxy .pxyfg{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);color:#ffd65a;font-size:15px;line-height:1;letter-spacing:5px;text-shadow:0 0 8px #ffd65a;pointer-events:none;z-index:9}

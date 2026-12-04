@@ -1,0 +1,17 @@
+/* v3.301 – 3DPX-Vollbild (67-3dpx-viewer.js): schwarzer Hintergrund, Glas-Tasten mit Tiefe, Akzentfarbe der Linie in --ac */
+#dpx{--ac:#8a5bff;position:fixed;inset:0;z-index:47;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--pf,system-ui,sans-serif)}
+#dpx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#dpx button{background:none;border:0;padding:0;margin:0;min-height:0;min-width:0;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:#fff;font-family:inherit}
+#dpx .dpxmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#a79bc9;pointer-events:none}
+#dpx .dpxhd{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none;text-shadow:0 0 14px var(--ac)}
+#dpx .dpxnm{display:block;font-size:15px;letter-spacing:1px}
+#dpx .dpxsub{display:block;margin-top:7px;font-size:8px;color:#b9b3d6;letter-spacing:1px}
+#dpx .dpxhint{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom,0px));text-align:center;font-size:8px;color:#8f8ab0;pointer-events:none;animation:dpxfade 5s forwards}
+@keyframes dpxfade{0%,70%{opacity:1}100%{opacity:0}}
+#dpx .dpxb{position:relative;min-width:50px;height:50px;border-radius:16px;font-size:24px;line-height:1;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 52%,rgba(0,0,0,.3));box-shadow:0 7px 14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,filter .08s}
+#dpx .dpxb:active{transform:translateY(3px) scale(.95);box-shadow:0 2px 5px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3);filter:brightness(1.3)}
+#dpx .dpxb.on{color:var(--ac);border-color:var(--ac);box-shadow:0 7px 14px rgba(0,0,0,.7),0 0 14px var(--ac),inset 0 1px 0 rgba(255,255,255,.45)}
+#dpx .dpxx{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));min-width:44px;height:44px;font-size:18px}
+#dpx .dpxbar{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.7)}
+#dpx .dpxsep{width:1px;height:30px;background:rgba(255,255,255,.18)}
+body.dpxopen .devfab{display:none}

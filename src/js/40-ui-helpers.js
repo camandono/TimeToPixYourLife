@@ -200,7 +200,7 @@ function popupTick() {
     if (typeof APP_READY === 'undefined' || !APP_READY || !S || !S.ui) return;
     const fast = !!(_popQ[0] && _popQ[0].fast);   // v3.267: Reiter-Hilfe kommt sofort nach dem Wechsel
     if (modalOpenNow() || Date.now() - _modClosedAt < (fast ? 250 : POPUP_QUIET)) return;
-    { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('rpcopen'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind
+    { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('rpcopen'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind
     if (!fast && typeof _vrInput !== 'undefined' && Date.now() - _vrInput < 2500) return; // v3.243: nicht mitten ins Tippen/Scrollen – erst kurz Ruhe abwarten
     if (typeof vrActive === 'function' && vrActive().some(a => ['system', 'dev', 'update', 'polaroid'].includes(a.who))) return; // v3.189 Vorrang-Regel: nie mitten in Update, Foto, Entwicklung
     if (S.ui.obStep) { obResume(); return; } // Einführung hat Vorrang vor allem anderen (v3.275: auch vor dem Ei – Willkommen/Ei)
