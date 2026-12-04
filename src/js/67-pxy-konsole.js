@@ -246,106 +246,18 @@ function pxyHtml() {
       </div>
     </div>
     ${B('l', 'pxyshhit l')}${B('r', 'pxyshhit r')}
-    <div class="pxyov">${[['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼'], ['cross', '✕'], ['square', '□'], ['triangle', '△'], ['start', 'START']].map(([k, t]) => B(k, 'pxyob ' + k, esc(t))).join('')}</div>
-  </div>
-  <button type="button" class="pxyfs" data-fs="1" aria-label="Vollbild" aria-pressed="false" title="Vollbild"><svg class="fsin" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></svg><svg class="fsout" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3v4.5H3M17 7.5h-4.5V3M12.5 17v-4.5H17M3 12.5h4.5V17"/></svg></button><button type="button" class="pxyfs mv" data-mv="1" aria-label="Tasten verschieben" aria-pressed="false" title="Tasten verschieben"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v15M2.5 10h15M10 2.5 7.5 5M10 2.5 12.5 5M10 17.5 7.5 15M10 17.5 12.5 15M2.5 10 5 7.5M2.5 10 5 12.5M17.5 10 15 7.5M17.5 10 15 12.5"/></svg></button><button type="button" class="pxyfs rs" data-rs="1" aria-label="Tasten zurücksetzen" title="Tasten zurücksetzen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3.5v3h3"/></svg></button>
-  <div class="pxyedp" role="group" aria-label="Tasten anpassen"><span class="pxyedt" data-edt>ALLE</span><label>Größe<input type="range" min="60" max="180" step="5" value="100" data-sz aria-label="Größe der Taste"></label><label>Sichtbar<input type="range" min="30" max="100" step="5" value="100" data-op aria-label="Sichtbarkeit der Tasten"></label><button type="button" class="pxyedall" data-all="1">ALLE</button></div>`;
-}
-/* v3.300: Vollbild-Tasten verschieb- und skalierbar – je Taste { x, y (Mitte als Bruchteil 0..1 des Displays), s (Größe 0,6..1,8) }, dazu S.pxy.padOp (Sichtbarkeit 0,3..1);
-   gespeichert in S.pxy (wird bei Bedarf angelegt, kein Schema-Sprung, wie S.pxy.games) */
-function pxyPadClamp(fx, fy) { const c = v => Math.min(.96, Math.max(.04, +v || 0)); return [+c(fx).toFixed(4), +c(fy).toFixed(4)]; }
-function pxyPadScale(v) { return +Math.min(1.8, Math.max(.6, +v || 1)).toFixed(2); }
-function pxyPadOpacity(v) { return +Math.min(1, Math.max(.3, +v || 1)).toFixed(2); }
-function pxyPadPlace(b, fx, fy) { b.style.left = (fx * 100).toFixed(2) + '%'; b.style.top = (fy * 100).toFixed(2) + '%'; b.style.right = 'auto'; b.style.bottom = 'auto'; b.style.transform = 'translate(-50%,-50%)'; }
-function pxyPadGet(k) { const p = typeof S !== 'undefined' && S && S.pxy && S.pxy.pad; return (p && p[k] && typeof p[k] === 'object') ? p[k] : {}; }
-function pxyPadSet(k, patch) {
-  try { if (typeof pxyState !== 'function') return; const st = pxyState(); st.pad = st.pad && typeof st.pad === 'object' ? st.pad : {}; st.pad[k] = Object.assign({}, st.pad[k], patch); if (typeof save === 'function') save(); } catch (e) { logErr('pxy:padsave', e); }
-}
-function pxyPadApply(el) {
-  el.querySelectorAll('.pxyob').forEach(b => {
-    const e = pxyPadGet(b.dataset.k);
-    if (e.x != null && e.y != null) { const q = pxyPadClamp(e.x, e.y); pxyPadPlace(b, q[0], q[1]); }
-    if (e.s != null) b.style.scale = String(pxyPadScale(e.s));
-  });
-  const ov = el.querySelector('.pxyov'), op = typeof S !== 'undefined' && S && S.pxy && S.pxy.padOp; if (ov) ov.style.opacity = op ? String(pxyPadOpacity(op)) : '';
-}
-function pxyPadReset(el) {
-  el.querySelectorAll('.pxyob').forEach(b => { b.style.left = b.style.top = b.style.right = b.style.bottom = b.style.transform = b.style.scale = ''; });
-  const ov = el.querySelector('.pxyov'); if (ov) ov.style.opacity = '';
-  try { if (typeof pxyState === 'function') { const st = pxyState(); delete st.pad; delete st.padOp; if (typeof save === 'function') save(); } } catch (e) { logErr('pxy:padreset', e); }
-  pxyPadSel(el, '');
-}
-/* Auswahl im Bearbeiten-Modus: Größe gilt für die gewählte Taste, ohne Auswahl für alle */
-function pxyPadSel(el, k) {
-  el._pxySel = k || ''; el.querySelectorAll('.pxyob').forEach(b => b.classList.toggle('sel', !!k && b.dataset.k === k));
-  const lab = el.querySelector('[data-edt]'), sz = el.querySelector('[data-sz]'), op = el.querySelector('[data-op]');
-  if (lab) lab.textContent = k ? PXY_KEYS[k][0] : 'ALLE';
-  if (sz) sz.value = String(Math.round((k ? pxyPadScale(pxyPadGet(k).s) : pxyPadScale(pxyPadGet('cross').s)) * 100));
-  if (op) op.value = String(Math.round(pxyPadOpacity(typeof S !== 'undefined' && S && S.pxy && S.pxy.padOp) * 100));
-}
-function pxyEdit(on) {
-  const el = document.getElementById('pxy'); if (!el) return; if (on === undefined) on = !el.classList.contains('edit');
-  el.classList.toggle('edit', !!on); const b = el.querySelector('[data-mv]'); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); pxyReleaseAll(); pxyPadSel(el, '');
-}
-/* v3.300: Vollbild – nur das Display füllt den Bildschirm, Pixel der Pixel-Ebene ganzzahlig (sonst so groß wie möglich) */
-function pxyScaleFull(w, h, dpr = 1) {
-  const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW); if (!(w > 0 && h > 0)) return { k: 1, n: 0 };
-  const n = Math.floor(Math.min(w * dpr / C.gameW, h * dpr / C.gameH));
-  if (n < 1) return { k: +Math.min(w / C.lcdCss, h / lh).toFixed(4), n: 0 };
-  return { k: +(n * C.gameW / dpr / C.lcdCss).toFixed(4), n };
-}
-function pxyFull(on) {
-  const el = document.getElementById('pxy'); if (!el) return;
-  if (on === undefined) on = !el.classList.contains('full');
-  el.classList.toggle('full', !!on); if (!on) el.classList.remove('edit');
-  const b = el.querySelector('[data-fs]'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Vollbild beenden' : 'Vollbild'); b.title = on ? 'Vollbild beenden' : 'Vollbild'; }
-  pxyReleaseAll(); pxyFit();
-  try {   // Browser/PC: zusätzlich echtes Vollbild (in der App sind die Android-Leisten schon aus)
-    if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(e => logErr('pxy:fs', e));
-    else if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e));
-  } catch (e) { logErr('pxy:fs', e); }
+  </div>`;
 }
 /* Größe/Drehung: im Hochformat ohne Querformat-Sperre wird das Gehäuse gedreht; Display ganzzahlig (pxyScale) */
 function pxyFit() {
   const el = document.getElementById('pxy'); if (!el) return; const d = el.querySelector('.pxydev'); if (!d) return;
   const w = el.clientWidth || innerWidth, h = el.clientHeight || innerHeight; _pxy.rot = h > w * 1.05;
-  const dpr = window.devicePixelRatio || 1;
-  const sc = el.classList.contains('full') ? pxyScaleFull(_pxy.rot ? h : w, _pxy.rot ? w : h, dpr) : pxyScale(_pxy.rot ? h : w, _pxy.rot ? w : h, dpr); _pxy.k = sc.k;
+  const sc = pxyScale(_pxy.rot ? h : w, _pxy.rot ? w : h, window.devicePixelRatio || 1); _pxy.k = sc.k;
   d.style.transform = `translate(-50%,-50%)${_pxy.rot ? ' rotate(90deg)' : ''} scale(${sc.k})`; el.classList.toggle('rot', _pxy.rot);
 }
 /* Bildschirm-Weg (Finger) → Weg im Gehäuse (gedreht und skaliert) */
 function pxyLocal(dx, dy) { const k = _pxy.k || 1; return _pxy.rot ? { x: dy / k, y: -dx / k } : { x: dx / k, y: dy / k }; }
 function pxyBind(el) {
-  const fs = el.querySelector('[data-fs]');   // v3.300: Vollbild-Knopf oben links
-  const mv = el.querySelector('[data-mv]'), rs = el.querySelector('[data-rs]'), ov = el.querySelector('.pxyov');
-  [mv, rs].forEach(x => { if (x) ['pointerdown', 'pointerup'].forEach(n => x.addEventListener(n, e => e.stopPropagation())); });
-  if (mv) mv.addEventListener('click', e => { e.preventDefault(); pxyEdit(); });
-  if (rs) rs.addEventListener('click', e => { e.preventDefault(); pxyPadReset(el); });
-  const sz = el.querySelector('[data-sz]'), op = el.querySelector('[data-op]'), all = el.querySelector('[data-all]');
-  [sz, op, all].forEach(x => { if (x) ['pointerdown', 'pointerup'].forEach(n => x.addEventListener(n, e => e.stopPropagation())); });
-  if (sz) sz.addEventListener('input', () => {
-    const v = pxyPadScale(+sz.value / 100), k = el._pxySel;
-    (k ? [k] : [...el.querySelectorAll('.pxyob')].map(b => b.dataset.k)).forEach(kk => { pxyPadSet(kk, { s: v }); const b = el.querySelector('.pxyob.' + kk); if (b) b.style.scale = String(v); });
-  });
-  if (op) op.addEventListener('input', () => { const v = pxyPadOpacity(+op.value / 100); if (ov) ov.style.opacity = String(v); try { if (typeof pxyState === 'function') { pxyState().padOp = v; if (typeof save === 'function') save(); } } catch (x) { logErr('pxy:padop', x); } });
-  if (all) all.addEventListener('click', e => { e.preventDefault(); pxyPadSel(el, ''); });
-  if (ov) {   // Verschieben: nur im Bearbeiten-Modus; die Erfassungs-Phase fängt den Tipp ab, bevor die Taste ihn als Eingabe zählt
-    let dr = null; const C = PXY_CFG, lh = Math.round(C.lcdCss * C.lcdH / C.lcdW);
-    const pt = e => { const r = ov.getBoundingClientRect(); return pxyLocal(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); };
-    ov.addEventListener('pointerdown', e => {
-      const b = e.target.closest && e.target.closest('.pxyob'); if (!b || !el.classList.contains('edit')) return;
-      e.preventDefault(); e.stopPropagation(); pxyPadSel(el, b.dataset.k); const q = pt(e), br = b.getBoundingClientRect(), r = ov.getBoundingClientRect(), c = pxyLocal(br.left + br.width / 2 - (r.left + r.width / 2), br.top + br.height / 2 - (r.top + r.height / 2));
-      dr = { b, pid: e.pointerId, gx: q.x, gy: q.y, fx: c.x / C.lcdCss + .5, fy: c.y / lh + .5, nx: null, ny: null }; try { b.setPointerCapture(e.pointerId); } catch (x) { logErr('pxy:pcap', x); }
-    }, true);
-    ov.addEventListener('pointermove', e => { if (!dr || e.pointerId !== dr.pid) return; const q = pt(e), p = pxyPadClamp(dr.fx + (q.x - dr.gx) / C.lcdCss, dr.fy + (q.y - dr.gy) / lh); dr.nx = p[0]; dr.ny = p[1]; pxyPadPlace(dr.b, p[0], p[1]); });
-    ['pointerup', 'pointercancel'].forEach(n => ov.addEventListener(n, e => {
-      if (!dr || e.pointerId !== dr.pid) return; const d = dr; dr = null;
-      if (d.nx == null) return;
-      pxyPadSet(d.b.dataset.k, { x: d.nx, y: d.ny });
-    }));
-    pxyPadApply(el);
-  }
-  if (fs) { ['pointerdown', 'pointerup'].forEach(n => fs.addEventListener(n, e => e.stopPropagation())); fs.addEventListener('click', e => { e.preventDefault(); pxyFull(); if (typeof sfx === 'function') sfx('sel'); }); }
   // Einzeltasten: jede Taste hält ihren Finger selbst (mehrere Finger gleichzeitig möglich)
   el.querySelectorAll('button[data-k]').forEach(b => {
     const k = b.dataset.k, up = e => { if (e && e.pointerId != null && b._pid !== e.pointerId) return; b._pid = null; pxyKey(k, false); };
@@ -400,10 +312,9 @@ function pxyOpen() {
   pxyTiltStart(); pxyGpStart();
   const on = (t, n, f, o) => { t.addEventListener(n, f, o); _pxy.off.push(() => t.removeEventListener(n, f, o)); };
   on(window, 'resize', () => { pxyFit(); });
-  on(document, 'fullscreenchange', () => { if (!document.fullscreenElement) { const e2 = document.getElementById('pxy'); if (e2 && e2.classList.contains('full')) pxyFull(false); } });
   on(window, 'gamepadconnected', () => pxyGpStart());
   on(document, 'visibilitychange', () => { if (document.hidden) { pxyTiltStop(); pxyReleaseAll(); } else pxyTiltStart(); });
-  on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod') || (e.target && e.target.tagName === 'INPUT')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
+  on(document, 'keydown', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (!k || e.ctrlKey || e.metaKey || e.altKey || document.getElementById('mod')) return; e.preventDefault(); if (!e.repeat) pxyKey(k, true, 'kbd'); });
   on(document, 'keyup', e => { const k = PXY_KBD[e.key] || PXY_KBD[(e.key || '').toLowerCase()]; if (k) pxyKey(k, false, 'kbd'); });
   if (typeof sfx === 'function') sfx('sel');
 }
@@ -411,7 +322,6 @@ function pxyClose() {
   const el = document.getElementById('pxy'); if (!el) return;
   pxyStopGame(); pxyTiltStop(); pxyGpStop(); _pxy.off.splice(0).forEach(f => { try { f(); } catch (e) { logErr('pxy:off', e); } });
   _pxy.down.clear(); _pxy.ax = _pxy.ay = _pxy.pax = _pxy.pay = 0;
-  try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(e => logErr('pxy:fs', e)); } catch (e) { logErr('pxy:fs', e); }
   el.remove(); document.body.classList.remove('pxyopen');
   if (typeof saverSysBars === 'function') saverSysBars(false);
   pxyLock(false);

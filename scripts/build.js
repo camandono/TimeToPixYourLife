@@ -90,4 +90,13 @@ if (fs.existsSync(GAMES)) {
   if (fs.existsSync(TG)) for (const id of fs.readdirSync(TG)) { const a = path.join(TG, id, 'assets'); if (fs.existsSync(path.join(TG, id, 'game.json')) && fs.existsSync(a)) cp(a, path.join(GOUT, id, 'assets')); }
   console.log('  PXY-Spiele: ' + n + ' Dateien, ' + (bytes / 1048576).toFixed(1) + ' MB → www/games/');
 }
+// v3.300 3DPX: Gitter-Daten für 3D-Viewer nach www/daten/ kopieren
+const DATEN_SRC = path.join(__dirname, '..', 'pixelmon-briefing', 'pixelmon-briefing', 'daten');
+const DATEN_OUT = path.join(path.dirname(OUT), 'daten');
+if (fs.existsSync(DATEN_SRC)) {
+  fs.rmSync(DATEN_OUT, { recursive: true, force: true });
+  const cp2 = (a, b) => { fs.mkdirSync(b, { recursive: true }); for (const f of fs.readdirSync(a)) { const x = path.join(a, f), y = path.join(b, f); if (fs.statSync(x).isDirectory()) cp2(x, y); else fs.copyFileSync(x, y); } };
+  cp2(DATEN_SRC, DATEN_OUT);
+  console.log('  3DPX Gitter: ' + fs.readdirSync(DATEN_SRC).length + ' Dateien → www/daten/');
+}
 console.log('✔ www/index.html gebaut –', jsFiles.length, 'JS-Dateien,', (html.length / 1024).toFixed(0), 'KB' + (release ? ' · RELEASE (ohne Entwicklermodus)' : ''));

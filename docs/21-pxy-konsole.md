@@ -18,14 +18,12 @@
 
 Klavierlack-Schwarz nach dem klassischer Breitbild-Handheld, Entwurf in 700 × 304 Einheiten (`PXY_CFG.baseW/baseH`), skaliert per `transform`:
 
-- oben **L/R**-Schultertasten (v3.300: flache, abgerundete Leisten in Gehäusefarbe, auf dem geraden Teil der Oberkante – nicht mehr silbern und über die Gehäuse-Rundung hinaus),
+- oben **L/R**-Schultertasten (silbern),
 - links **Steuerkreuz** (ein Finger, Daumen kann rollen, Diagonalen) und darunter der **Analog-Nub**, Lautsprecher-Gitter,
 - Mitte **Display** im schwarzen Rahmen, darunter **HOME · PXY · SELECT · START**,
 - rechts die vier **Symboltasten** △ ○ ✕ □ (als SVG, gedämpfte Farben), grüne Strom-LED.
 
 Alle Beschriftungen hell auf dunkel (Kontrast deutlich über WCAG AA). Gedrückte Tasten bekommen `.dn` (eingedrückt, dunkler). Bei „Animationen entfernen“ ohne Übergänge.
-
-**Vollbild (v3.300):** Knopf oben links (`.pxyfs`) → `pxyFull()` setzt `#pxy.full`: Gehäuse, Schultertasten und Systemtasten verschwinden, nur das Display füllt den Bildschirm (`pxyScaleFull`, ganzzahlig, sonst so groß wie möglich). Der Knopf bleibt (halbtransparent) und beendet das Vollbild. Im Browser zusätzlich `requestFullscreen`. Im Vollbild liegt eine halbtransparente Tastenauswahl (`.pxyov`) über dem Display: ▲◀▶▼, ✕, □, △, START (gleiche Tasten-IDs wie sonst, daher kein Spiel-Umbau nötig). Die Tasten sind verschiebbar: Knopf ✥ (`pxyEdit`) → ziehen → Position und Größe in `S.pxy.pad[taste] = { x, y, s }` (x/y Bruchteile 0..1 des Displays, `pxyPadClamp`; Größe 0,6–1,8 per `scale`, `pxyPadScale`), Sichtbarkeit aller Tasten in `S.pxy.padOp` (0,3–1, `pxyPadOpacity`); Bedienfeld oben mittig mit zwei Reglern; ↺ (`pxyPadReset`) setzt zurück. HOME/SELECT/L/R gibt es nur im Normalmodus; zusätzlich Gamepad/Tastatur und Tippen ins Display.
 
 ## 3. Display (Zeichenfläche)
 
@@ -99,7 +97,6 @@ Kart-Rennen im Pixelmon-Universum auf dem **Pixelwald-Ring** (rund 860 m). Bild 
 - **Welt:** eigener Himmel (zwei Monde, Polarlicht, Sterne, vier Stimmungen: Sternendämmerung, Glutnacht, Bonbon-Morgen, Zauberhimmel), Sternen-Asphalt, Regenbogen-Randsteine und -Bogen, Riesenpilze, Zauber- und Kristallbäume, schwebende Inseln mit Wasserfällen nach oben, Geisterschiffe, Riesen-Würfeltiere am Horizont, hüpfende Fans, Sternensee mit Piratenbucht, Pilz-Kathedrale, Glühwürmchen (`track/scenery.ts`, `render/environment.ts`).
 - **Leistung:** Modelle werden beim Laden „gebacken“ (`world/bake.ts`): einfarbige Teile wandern als Eckfarbe in einen gemeinsamen Topf, Wiederholtes wird instanziert, Einzelstücke verschmolzen. Richtwert im Rennen: ca. 200–300 Zeichenaufrufe inkl. Schatten.
 - **Menü:** PIXELPOKAL (Rennen), ZEITJAGD (gegen die Uhr und deinen Geist), OPTIONEN (Runden, Gegner, Stärke, Himmel, Kamera, Pixel GROB/FEIN, Auto-Gas), ZUR PXY.
-- **Kamera „Kostüm-Blick“:** Blick aus dem Kostüm (Kostüm unsichtbar, auch beim Zurückschauen); die Kamera nutzt `body.updateWorldMatrix(true, false)`, weil das Kart-Modell erst beim Rendern seine Weltmatrix bekommt.
 - **Steuerung:** ✕ Gas, □ oder ▼ Bremse, Nub/Kreuz lenken, L Blick zurück, △ zurücksetzen, SELECT Kamera, START Pause.
 - **Belohnung:** 8–30 Münzen je nach Platz (im Tageslimit der Minispiele), Bestzeit im Spiel-Speicher.
 
