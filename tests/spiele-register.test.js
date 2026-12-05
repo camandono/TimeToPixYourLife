@@ -76,3 +76,20 @@ test('Auswertung: Rekord je Wertungsart, Verlauf, Skalen-Version, Fallback auf a
   a.ev('delete GAME_META.catch.scoreVer; null');
   const r1 = a.ev('JSON.stringify(gameBoardData())'), r2 = a.ev('JSON.stringify(gameBoardData())'); assert.equal(r1, r2, 'deterministisch');
 });
+
+test('G2 Gameboard im Statistik-Fenster: Rekord, Verlauf, Gesamtzahl, Archiv eingeklappt', async () => {
+  const a = await app();
+  a.ev(`S.gameStats = {}; S.stats.bestCatch = 0; S.events = [
+    {k: 'game', t: 1, d: dkey(), name: 'Pixel-Regen', score: 12}, {k: 'game', t: 2, d: dkey(), id: 'catch', score: 30, ver: 1},
+    {k: 'game', t: 3, d: dkey(), name: 'Pixel-Pong', score: 7}, {k: 'game', t: 4, d: dkey(), id: 'pixel-racing', score: 2}]; closeModal(); statsModal('games'); null`);
+  const txt = a.ev(`document.querySelector('.stwrap').textContent`);
+  assert.match(txt, /Gameboard[\s\S]*4\s*Spiele gespielt/);
+  assert.match(txt, /Pixel-Regen[\s\S]*30 Punkte[\s\S]*2× gespielt · zuletzt 30 Punkte/);
+  assert.match(txt, /Pixel Racing[\s\S]*Platz 2/);
+  assert.equal(J(a, `document.querySelectorAll('.gboard .gbrow').length`) >= 8, true, 'alle aktiven Spiele, auch ungespielte');
+  assert.equal(J(a, `document.querySelector('.gbarch').open`), false, 'Archiv eingeklappt');
+  assert.match(a.ev(`document.querySelector('.gbarch').textContent`), /Pixel-Pong[\s\S]*7 Punkte/);
+  assert.equal(J(a, `document.querySelectorAll('[data-st="games"].on').length`), 1);
+  assert.equal(J(a, `document.querySelectorAll('.gbspark i').length`), 4, 'Säulen je Ergebnis (2 + 1 + Archiv 1)');
+  a.ev('closeModal(); null');
+});

@@ -100,7 +100,7 @@ function paintSelfie(cv, img, pose, side) {
 // Aufbau: Zeitraum + Vergleich oben · Bereiche als Reiter · Dashboard frei anpassbar (Widgets & Kennzahlen)
 const ST_RANGES = [[7, '7 T'], [30, '30 T'], [90, '90 T'], [365, '1 J'], [0, 'Alles']];
 const ST_PERIODS = [['day', 'Heute'], ['week', 'Woche'], ['month', 'Monat'], ['all', 'Gesamt']]; // v3.139: Zeitraum = Kalender-Abschnitt (mit ◀ ▶ blättern)
-const ST_TABS = [['over', 'Überblick'], ['dash', 'Mein Board'], ['time', 'Verlauf'], ['rhythm', 'Rhythmus'], ['quests', 'Quests'], ['proj', 'Projekte'], ['char', 'Charakter'], ['mind', 'Stimmung'], ['arena', 'Arena'], ['care', 'Pflege'], ['log', 'Protokoll'], ['export', 'Export']];
+const ST_TABS = [['over', 'Überblick'], ['dash', 'Mein Board'], ['time', 'Verlauf'], ['rhythm', 'Rhythmus'], ['quests', 'Quests'], ['proj', 'Projekte'], ['char', 'Charakter'], ['mind', 'Stimmung'], ['arena', 'Arena'], ['care', 'Pflege'], ['games', 'Spiele'], ['log', 'Protokoll'], ['export', 'Export']];
 const ST_WIDGETS = {
   kpis: ['Kennzahlen', 'Kacheln mit Vergleich zur Vorperiode'],
   insights: ['Erkenntnisse', 'Automatische Auswertung deiner Daten'],
@@ -499,6 +499,7 @@ function stSection(tab, A, B, draws, R) {
       return `<div class="qrow" data-hst="${x.h.id}" style="--cc:${c.col}"><div class="row"><b class="grow">${esc(x.h.name)}${x.h.project ? ` <small class="muted">📁 ${esc(x.h.project)}</small>` : ''}${x.h.desc ? `<small class="muted qsdesc">${esc(x.h.desc)}</small>` : ''}</b>${rankBadge(x.h.rank || 'C')}</div><div class="strip">${strip}</div><div class="qnums"><span><b>${Math.round(x.rate)} %</b>Quote</span><span><b>${x.done}/${x.sched}</b>erledigt</span><span><b>${x.streak}</b>Serie</span><span><b>${x.best}</b>Rekord</span><span><b class="${x.trend >= 0 ? 'up' : 'dn'}">${x.trend >= 0 ? '▲' : '▼'}${Math.abs(Math.round(x.trend))}</b>Trend</span></div></div>`; }).join('');
     return w('top') + stCard('qlist', 'Alle Quests', 'Antippen für Details · Streifen = letzte 28 Tage', head + (rows || '<p class="muted">Noch keine Quests.</p>'));
   }
+  if (tab === 'games') return typeof gameBoardHtml === 'function' ? gameBoardHtml() : '';   // v3.328: Gameboard (85-spiele-register.js)
   if (tab === 'proj') return stCard('projs', 'Projekte', 'Quote, erledigte Quests und XP je Projekt im gewählten Zeitraum · Streifen = letzte 28 Tage', projSection(A));
   if (tab === 'log') {
     const groups = ['Alle', 'Quests', 'Pflege', 'Arena', 'Spiele', 'Shop', 'Tagebuch', 'Geld', 'Pixelmonster']; const set = new Set(A.days);
@@ -517,7 +518,7 @@ function habitsCSV() { const days = stDays(0); const hs = S.habits.filter(h => h
 const ST_TIPS = {day: 'Nur heute', week: 'Diese Woche (Mo–So) – mit ◀ ▶ blättern', month: 'Dieser Monat – mit ◀ ▶ blättern', all: 'Alles seit Beginn',
   cmp: 'Vergleich mit dem Zeitraum davor (gestrichelt)', smooth: 'Glättet Zacken in den Kurven – zeigt den Trend', edit: 'Kacheln im Board hinzufügen, verschieben oder entfernen', now: 'Zurück zum aktuellen Zeitraum',
   over: 'Das Wichtigste auf einen Blick', dash: 'Deine eigene Zusammenstellung', time: 'Entwicklung über die Zeit', rhythm: 'Wann am Tag und in der Woche du aktiv bist', quests: 'Jede Quest einzeln', proj: 'Fortschritt deiner Projekte',
-  char: 'Eigenschaften deines Pixelmonsters', mind: 'Stimmung und Tagebuch', arena: 'Kämpfe und Gegner', care: 'Füttern, Baden, Spielen …', log: 'Jeder Eintrag einzeln', export: 'Daten als Datei sichern'};
+  char: 'Eigenschaften deines Pixelmonsters', mind: 'Stimmung und Tagebuch', arena: 'Kämpfe und Gegner', care: 'Füttern, Baden, Spielen …', games: 'Gameboard: Rekorde und letzte Ergebnisse aller Spiele', log: 'Jeder Eintrag einzeln', export: 'Daten als Datei sichern'};
 const stTip = t => t ? ` title="${esc(t)}" data-tip="${esc(t)}"` : '';
 { let lpT = 0, lpB = null;
   document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#mbody [data-tip]'); if (!b) return; lpB = null; clearTimeout(lpT); lpT = setTimeout(() => { lpB = b; toast(b.dataset.tip, 2200); if (S.settings.vib && navigator.vibrate) try { navigator.vibrate(15); } catch (er) { logErr('50:tip', er); } }, 480); });

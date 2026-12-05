@@ -103,3 +103,9 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### G2 – Gameboard (v3.328, ~19:20)
+1. G2 · 2. 05.12.2026 · 3. geändert `85-spiele-register.js` (Gameboard-Baustein), `50-quest-calendar-diary-stats.js` (Bereich „Spiele“); neu `src/css/85-gameboard.css`
+4. Spiele-Ergebnisse nur im Spielen-Fenster und als Zähler „Minispiele“ unter Pflege. 7. Eigener Bereich mit Rekord, Verlauf, Runden, Archiv.
+9. Neuer Knopf „Spiele“ in der Statistik. Nichts fällt weg.
+10. Playwright 390×844 und 844×390 (Kopf, Gruppen, Archiv offen) angesehen. Medaillen vorläufig gezeigt (O4).
+

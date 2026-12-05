@@ -4,6 +4,17 @@
 
 ---
 
+## v3.328 – Gameboard G2: Bereich „Spiele“ im Statistik-Fenster (05.12.2026)
+
+- Neuer Bereich **„Spiele“** in der Statistik (`ST_TABS`), Inhalt aus `gameBoardHtml()` (`85-spiele-register.js`, CSS `85-gameboard.css`) im Stil der Statistik-Karten.
+- Kopfkarte **Gameboard**: Gesamtzahl gespielter Spiele, getrennt nach Minispielen und PXY-Konsole.
+- Je Spiel: **Rekord** (mit Einheit, Pixel Racing als „Platz“), **Verlauf** der letzten 10 Ergebnisse als kleine Säulen (älteste links, Rekord dunkler, Werte einer alten Skala schraffiert), Anzahl Runden und letztes Ergebnis. Medaillen bei den Minispielen. Ungespielte Spiele stehen blass mit „noch nicht gespielt“ dabei.
+- **Archiv** (eingeklappt): Ergebnisse entfernter Spiele wie Pixel-Pong und nicht zuordenbarer alter Namen.
+- Rekorde gelten für alle Zeiten, unabhängig vom gewählten Zeitraum. Alles lokal.
+- Tests: `tests/spiele-register.test.js` +1 (Gameboard), `stats.test.js` läuft über den neuen Bereich mit.
+
+---
+
 ## v3.327 – Gameboard G1: Spiele-Register, stabile IDs, Altdaten (05.12.2026)
 
 - **Spiele-Register** (neu `85-spiele-register.js`): `gameRegistry()` baut aus `GAME_META` (Minispiele), `PXY_GAME_LIST` (PXY) und `GAME_RETIRED` (entfernte Spiele, z. B. Pixel-Pong) ein gemeinsames Verzeichnis mit `id`, `name`, `group`, `scoreKind`, `unit`, `retired`, `scoreVer`. Kein zweites Register: ein neues Spiel ist weiterhin genau ein Eintrag in `GAME_META` bzw. `PXY_GAME_LIST`.

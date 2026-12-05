@@ -247,7 +247,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `84-view-settings.js` | EINSTELLUNGEN |
 | `85-view-games.js` | SPIELE: `startGame`, `gameResult`, `setupGameCanvas` (Pixel-Regen liegt seit v3.316 in `85-spiele-regen.js`) |
 | `85-spiele-kern.js` | v3.315: SPIEL-KERN für alle Minispiele: Sitzung (`gkBegin`/`gkEnd`, `gkNext` statt `requestAnimationFrame`, Doppelstart-Sperre), Bereit-/Pause-Schicht (`gkPause`/`gkResume`, Auto-Pause im Hintergrund), Statistik `S.gameStats` und Medaillen Bronze/Silber/Gold (`GAME_META`, `gkRecord`) |
-| `85-spiele-register.js` | v3.327 (G1): SPIELE-REGISTER aus `GAME_META` + `PXY_GAME_LIST` + `GAME_RETIRED` (`gameRegistry`, `gameReg`), Altdaten-Zuordnung (`GAME_ALIAS`, `gameIdOf`), Auswertung (`gameEvents`, `gameBest`, `gameHistory`, `gamePlays`, `gameBoardData`) |
+| `85-spiele-register.js` | v3.327 (G1) + v3.328 (G2): SPIELE-REGISTER und GAMEBOARD (`gameBoardHtml`, `gameRowHtml`, `gameSpark`, Bereich „Spiele“ der Statistik); aus `GAME_META` + `PXY_GAME_LIST` + `GAME_RETIRED` (`gameRegistry`, `gameReg`), Altdaten-Zuordnung (`GAME_ALIAS`, `gameIdOf`), Auswertung (`gameEvents`, `gameBest`, `gameHistory`, `gamePlays`, `gameBoardData`) |
 | `85-spiele-regen.js` | v3.316: PIXEL-REGEN (`gameCatch`, vorher in `85-view-games.js`): Fangen entlang des Fallwegs (`catchHit`), Tempo-Deckel, Serie mit ×2/×3 (`catchMult`/`catchGain`), Herz als Extraleben |
 | `85-spiele-schnitt-hopser.js` | MINISPIELE (Andis Prototypen, v3.263): Pixel-Schnitt (Fruit-Slice, `gameSlice`) und Pixel-Hopser (Doodle-Hüpfen mit Neigung, `gameDoodle`); Rekorde `S.stats.bestSlice`/`bestDoodle` |
 | `85-spiele-stick-bridge.js` | v3.309: STICK BRIDGE (`gameStickBridge`, ersetzt Pixel-Pong): Stock wachsen lassen, Brücke über den Abgrund, Pixelmon als Läufer mit Camping-Rucksack (`sbPack`/`sbRunner`), Inseln (`sbIsland`), roter „Perfekt“-Punkt; Rekord `S.stats.bestBridge` |
@@ -307,6 +307,7 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `67-pxy-konsole.css` | PXY-Konsole (v3.296): Vollbild `#pxy`, Gehäuse, Steuerkreuz aus einem Stück, Nub, Symboltasten, Display mit Glas-Reflex; v3.300: Schultertasten, Vollbild-Knopf und Vollbild-Tasten |
 | `69-retro-pc-intro.css` | Intro Kapitel 0 (v3.324): `#rpc.intro`, VM-Fenster `.ivm` (seit v3.325 auch vom Updater genutzt), Segment-Balken, Start-Knopf, Zoom `.izoom`, Phosphor-Blitz `#introflash`, Kurzfassung `.ifade` |
 | `69-retro-pc-updater.css` | Updater + Update-Szenen (v3.325): `#rpc.updbusy`, `#updskip`, rotes `!` (`.rdue`), Updater-Schirm `.updm`, Diskette am Laufwerk `.upddisk`, Laufwerkslampe, Schoner-Szene `.updsv`, Wiedergabe `.reprow`, Kopf-Hinweis `.updfndue` |
+| `85-gameboard.css` | Gameboard (v3.328): Kopfkarte `.gbsum`, Zeilen `.gbrow`, Säulen-Verlauf `.gbspark`, Archiv `.gbarch` |
 | `70-firewall.css` | Firewall-Minispiel |
 | `71-krypto.css` | Privat-Fenster / Verschlüsselung (v3.255) |
 | `72-kontrast.css` | v3.256: Kontrast der Knöpfe (WCAG), größere Tippflächen, reduzierte Bewegung |

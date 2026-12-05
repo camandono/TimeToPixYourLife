@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.328 (G2): Gameboard im Statistik-Fenster (Bereich „Spiele“): Rekord, letzte Ergebnisse, Runden je Spiel, Gesamtzahl, Archiv eingeklappt.
 - v3.327 (G1): Spiele-Register mit stabilen IDs für alle Spiele (Minispiele, PXY, entfernte), einheitliches Spiel-Ereignis, alte Ergebnisse werden zugeordnet.
 - v3.326 (S4): Kapitel 2 – Update 2 scheitert bei 99 %, der Trojaner (Holzpferd) springt heraus, der Magische Port bleibt offen. Trojaner galoppiert ab und zu durchs Display, eigene Konsolen- und Logbuch-Texte.
 - v3.325 (S3): Updates laufen am Retro-PC – Programm „Updater“ mit Brenn- und Installationsszene, Freischalt-Szene „Schoner“, Programm „Wiedergabe“, Knopf „Update“ im Pixel-Reiter.

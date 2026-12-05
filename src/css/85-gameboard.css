@@ -1,0 +1,26 @@
+/* ===== v3.328 Gameboard im Statistik-Fenster (Bereich „Spiele“, 85-spiele-register.js) – im Stil der Statistik-Karten ===== */
+.gboard .gbsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.gboard .gbsum div{text-align:center;background:#f4f1f9;border:2px solid #1a1030;border-radius:10px;padding:6px 4px}
+.gboard .gbsum b{display:block;font:700 14px/1.4 var(--pf);color:#7a4fd9}
+.gboard .gbsum small{font-size:14px;color:#5a4a7a}
+.gboard .gbrow{border-top:1px dashed #d9d0ea;padding:8px 0 6px}
+.gboard .gbrow:first-of-type{border-top:0}
+.gboard .gbrow.none{opacity:.6}
+.gboard .gbtop{display:flex;align-items:center;gap:8px}
+.gboard .gbname{flex:1;font-size:17px}
+.gboard .gbmed{display:inline-flex;gap:3px}
+.gboard .gbmid{display:flex;align-items:flex-end;gap:12px;margin:4px 0 2px}
+.gboard .gbrec{flex:none;min-width:84px}
+.gboard .gbrec small{display:block;font:700 7px/1.6 var(--pf);color:#8a7aa8;letter-spacing:.5px}
+.gboard .gbrec b{font:700 13px/1.3 var(--pf);color:#1a1030}
+.gboard .gbspark{flex:1;display:flex;align-items:flex-end;gap:3px;height:34px;padding-bottom:2px;border-bottom:2px solid #ece6f5}
+.gboard .gbspark i{flex:1;max-width:16px;min-height:3px;background:#b9a3e8;border-radius:2px 2px 0 0}
+.gboard .gbspark i.top{background:#7a4fd9}
+.gboard .gbspark i.old{background:repeating-linear-gradient(45deg,#d9d0ea 0 3px,#f4f1f9 3px 6px)}
+.gboard .gbnone{flex:1;font-size:15px;color:#8a7aa8}
+.gboard .gbsub{color:#5a4a7a;font-size:14px}
+.gbarch summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}
+.gbarch summary::-webkit-details-marker{display:none}
+.gbarch summary b::before{content:'▸ ';color:#7a4fd9}
+.gbarch[open] summary b::before{content:'▾ '}
+.gbarch summary small{color:#8a7aa8;font-size:14px}

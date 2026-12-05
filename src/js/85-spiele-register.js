@@ -66,3 +66,35 @@ function gameBoardData() {
   const archive = reg.filter(g => g.retired).concat(extra).map(row).filter(g => g.plays > 0 || g.best != null);
   return { active, archive, total: active.concat(archive).reduce((n, g) => n + g.plays, 0) };
 }
+
+/* ================= GAMEBOARD (v3.328, Etappe G2) – Abschnitt „Spiele“ im Statistik-Fenster =================
+   Rekord je Spiel, Verlauf der letzten Ergebnisse (kleine Säulen, älteste links), Anzahl Runden, Gesamtzahl. Alles lokal.
+   Archiv (entfernte oder unbekannte Spiele) als eingeklapptes <details>. Medaillen nur bei Minispielen (gibt es nur dort).
+   Unabhängig vom gewählten Zeitraum: Rekorde gelten für immer. gameBoardHtml() ist ein Baustein – später auch im Spiele-Menü,
+   am Retro-PC oder in der PXY nutzbar. */
+const GB_GROUPS = [['app', 'Minispiele'], ['pxy', 'PXY-Konsole']];
+function gameScoreTxt(g, v) {
+  if (v == null) return '–'; if (g.unit === 'Platz') return `Platz ${v}`; if (g.unit === 'm') return `${v} m`; if (g.unit === 's') return `${v} s`;
+  return `${v}${g.unit ? ' ' + esc(g.unit) : ''}`;
+}
+function gameSpark(g) {
+  const H = g.hist.slice().reverse().filter(h => h.score != null); if (!H.length) return '<span class="gbnone">noch kein Ergebnis</span>';
+  const vals = H.map(h => h.score), lo = Math.min(...vals), hi = Math.max(...vals), low = g.scoreKind === 'low' || g.scoreKind === 'time';
+  const pct = v => hi === lo ? 70 : Math.round(18 + (low ? (hi - v) / (hi - lo) : (v - lo) / (hi - lo)) * 82);   // weniger ist besser → höhere Säule
+  return `<span class="gbspark" aria-label="Letzte ${H.length} Ergebnisse">${H.map(h => `<i class="${h.old ? 'old' : ''}${h.score === g.best && !h.old ? ' top' : ''}" style="height:${pct(h.score)}%" title="${esc(gameScoreTxt(g, h.score))}"></i>`).join('')}</span>`;
+}
+function gameRowHtml(g) {
+  const med = g.group === 'app' && GAME_META[g.id] && typeof gkMedalRow === 'function' ? `<span class="gbmed">${gkMedalRow(g.id)}</span>` : '';
+  const last = g.hist[0] && g.hist[0].score != null ? `zuletzt ${gameScoreTxt(g, g.hist[0].score)}` : '';
+  return `<div class="gbrow${g.plays ? '' : ' none'}"><div class="gbtop"><b class="gbname">${esc(g.name)}</b>${med}</div>
+    <div class="gbmid"><div class="gbrec"><small>REKORD</small><b>${gameScoreTxt(g, g.best)}</b></div>${gameSpark(g)}</div>
+    <small class="gbsub">${g.plays ? `${g.plays}× gespielt` : 'noch nicht gespielt'}${last ? ' · ' + last : ''}</small></div>`;
+}
+function gameBoardHtml() {
+  const B = gameBoardData();
+  const sum = `<div class="gbsum"><div><b>${B.total}</b><small>Spiele gespielt</small></div>${GB_GROUPS.map(([k, n]) => `<div><b>${B.active.filter(g => g.group === k).reduce((a, g) => a + g.plays, 0)}</b><small>${n}</small></div>`).join('')}</div>`;
+  let h = `<div class="stcard gboard"><div class="sthead"><div><b>Gameboard</b><small>Rekord, letzte Ergebnisse und Runden je Spiel · gilt für alle Zeiten</small></div></div>${sum}</div>`;
+  GB_GROUPS.forEach(([k, n]) => { const L = B.active.filter(g => g.group === k); if (L.length) h += `<div class="stcard gboard"><div class="sthead"><div><b>${n}</b></div></div>${L.map(gameRowHtml).join('')}</div>`; });
+  if (B.archive.length) h += `<details class="stcard gboard gbarch"><summary><b>Archiv</b><small>Ergebnisse von Spielen, die es nicht mehr gibt (${B.archive.length})</small></summary>${B.archive.map(gameRowHtml).join('')}</details>`;
+  return h;
+}
