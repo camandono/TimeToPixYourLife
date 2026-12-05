@@ -46,6 +46,11 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-010 – Updates nur noch über den Updater am Retro-PC (v3.325)
+- **Problem:** Die Story (Kapitel 1) verlangt Brennen und Installieren am Retro-PC. Es gab aber vier Einstiege (Symbol im Zimmer, Shop, Rucksack, Mehr) ins kleine Update-Fenster und die Animationen liefen im Geräte-LCD.
+- **Lösung:** `fwModal()` bleibt der eine Einstieg und öffnet jetzt `updOpen()` (Programm „Updater“). `fwBurn`/`fwInstall` fragen zuerst `updBurnScene`/`updInstallScene`; nur wenn es die nicht gibt (Einzeltest lädt nur `66-pixel-update.js`), laufen die alten LCD-Animationen. Logik, Preise und Schonfrist bleiben in `66-pixel-update.js`. Freischalt-Szenen hängen über `STORY_STEPS[].scene` an `UPD_SCENES`.
+- **Folge:** Datenträger immer 5¼″-Diskette. Während einer Szene ist der Retro-PC nicht verlassbar, nur überspringbar – so bleibt nie ein halber Zustand.
+
 ## D-009 – Story-Tabelle und eigenes Objekt `S.saga` (v3.323)
 - **Problem:** Stufen, Preise und Freischaltungen der Pixel-Updates standen verstreut (`FW_STAGES` usw., `ver >= 1/2` in drei Dateien, PXY/3DPX immer an). Die Story „Retro-PC bis 3D“ braucht eine Stelle, an der Zwischenupdates und neue Zuordnungen ohne Umbau gehen.
 - **Lösung:** `STORY_STEPS` in `66-pixel-update.js` (dort, weil die alten Konstanten daraus abgeleitet werden und der Test `pixel-update` die Datei allein lädt). Freischaltung nur über `storyUnlocked(key)` (`66-saga.js`). Story-Zustand in `S.saga`, weil `S.story` schon das Story-Buch ist.

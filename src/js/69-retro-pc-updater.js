@@ -1,0 +1,239 @@
+/* ================= RETRO-PC: UPDATER + WIEDERGABE (v3.325, Story-Etappe S3 · B3) =================
+   Pixel-Updates laufen jetzt am Retro-PC „Consuetudo IA 13“ statt im kleinen Gerät (docs/26-story-konzept.md, §3 Kapitel 1, §4 B3):
+     Programm „Updater“ auf dem PX-OS-Desktop (rotes ! wenn ein Update fällig ist). Alle Wege zum Update führen hierher:
+     Symbol im Zimmer (fwLcdTap), Knopf „Update“ unter UPDATE-FUNKTIONEN im Pixel-Reiter, Shop → Gerät, Rucksack (alle über fwModal).
+   Ablauf (Logik, Preise, Schonfrist bleiben in 66-pixel-update.js):
+     1. Code sammeln (Quests) + leere 5¼″-Diskette kaufen – wie bisher.
+     2. Brennen (updBurn): Diskette rutscht ins Laufwerk A, das Pixelmonster hüpft über die Tastatur und tippt Programmcode
+        (rpcMon mit eigener Liste), Balken in 20 Stufen, Laufwerk knattert, gebrannte Diskette kommt wieder heraus → fwBurnDone.
+     3. Einlegen & Installieren (updInstall): Diskette ins Laufwerk B, im Schirm öffnet sich die PIXEL-VM mit dem Installer,
+        das Pixelmonster schaut nervös zu, Neustart → fwInstallDone(true).
+     4. Freischalt-Szene (nur beim ersten Mal, UPD_SCENES): Update 1 → die Röhre „schläft ein“, der Schoner-Text schwebt über den
+        Schirm, dann „JETZT ANSEHEN“ (startet den echten Bildschirmschoner) oder „WEITER“.
+   - Überspringen: Knopf „ÜBERSPRINGEN ›“ (alle Szenen > 5 s) und Android-Zurück (appBack → updSkip). Ergebnis ist dasselbe.
+   - Während einer Szene sind X/DESKTOP/AUS ausgeblendet (#rpc.updbusy), damit nichts halb gebrannt liegen bleibt.
+   - Bewegung reduzieren (rpcReduced): keine Diskettenfahrt, kein Hüpfen, kein Schweben – jede Szene springt sofort ans Ende.
+   - Wiedergabe (Programm „Wiedergabe“): Kapitel 0 (Intro) und Kapitel 1 (ganze Update-Szene) nur ansehen – der Spielstand bleibt
+     (_upd.replay: kein fwBurnDone/fwInstallDone, kein S.ui.saverShown). Gesperrte Kapitel zeigen „???“.
+   - Vorrang: läuft im Vollbild-Retro-PC (body.rpcopen → Rang „cover“), dahinter ruht alles.
+   - Tests: tests/updater.test.js. Diese Datei kommt beim Verkleben vor 69-retro-pc.js: oben keine Konstanten von dort benutzen. */
+const UPD_MS = { insert: 900, burn: 7200, eject: 700, install: 5200, reboot: 1400, sleep: 1700, float: 5200 };
+const UPD_CODE = ['LOAD PIXEL-OS', 'COPY SCHONER.SYS', 'SET CHROM 100', 'POKE 53280,0', 'CALL TEXT.DREHEN', 'WENN MÜDE, DANN SCHONER', 'GOTO 10'];
+const UPD_DRV = {
+  1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
+  0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
+};
+const UPD_SCENES = { upd_saver: updSaverScene };   // Freischalt-Szenen je Story-Schritt (STORY_STEPS[].scene); weitere ab S4
+const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float'];
+const _upd = { phase: '', T: [], n: 0, replay: false, chain: false, show: null, after: '' };
+
+function updBusy() { return UPD_BUSY.includes(_upd.phase); }
+function updTyping() { return _upd.phase === 'burn'; }
+function updT(f, ms) { _upd.T.push(setTimeout(() => { if (rpcOn() && _upd.phase) { try { f(); } catch (e) { logErr('69u:step', e); } } }, ms)); }
+function updClear() { _upd.T.forEach(clearTimeout); _upd.T = []; }
+const updScr = () => document.getElementById('rpcscr');
+const updSegs = n => '<i></i>'.repeat(n);
+
+/* Updater öffnen (aus fwModal): Retro-PC an, nach dem Einschalten direkt das Programm; then läuft danach (z. B. Brennen) */
+function updOpen(then) {
+  if (typeof introActive === 'function' && introActive()) return null;
+  if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal();
+  if (rpcOn() && !_rpc.exiting) {
+    if (_rpc.booting || !_rpc.power) { _rpc.after = { app: 'upd', then }; if (!_rpc.power) rpcBoot(); return document.getElementById('rpc'); }
+    rpcGo('upd'); if (then) then(); return document.getElementById('rpc');
+  }
+  _rpc.after = { app: 'upd', then }; track('upd_open'); return rpcModal();
+}
+/* Szene läuft: Steuerknöpfe weg, Überspringen-Knopf in die Röhre */
+function updBusyUi(on) {
+  const el = document.getElementById('rpc'), gl = document.getElementById('rpcglass'); if (!el) return;
+  el.classList.toggle('updbusy', !!on); const old = document.getElementById('updskip');
+  if (!on) { if (old) old.remove(); return; }
+  if (old || !gl) return; const b = document.createElement('button'); b.type = 'button'; b.id = 'updskip'; b.textContent = 'ÜBERSPRINGEN ›';
+  b.onclick = e => { e.stopPropagation(); sfx('sel'); updSkip(); }; gl.appendChild(b);
+}
+/* Diskette am Gehäuse: rein ins Laufwerk (a = Brenner, b = PIXEL-VM) oder heraus */
+function updDisk(slot, dir, burned) {
+  const base = document.querySelector('#rpc .rpcbase'), sl = base && base.querySelectorAll('.rpcslot')[slot === 'b' ? 1 : 0]; if (!sl) return;
+  let d = sl.querySelector('.upddisk'); if (!d) { d = document.createElement('i'); d.className = 'upddisk'; d.setAttribute('aria-hidden', 'true'); sl.appendChild(d); }
+  d.classList.toggle('burned', !!burned); d.classList.remove('in', 'out', 'gone'); void d.offsetWidth; d.classList.add(dir);
+  if (dir === 'in') rpcPlay(.6, false, 1, () => { rpcNoise(0.02, 0.45, 0.35, 400); tone(160, 0.05, 'square', 0.45, sfxGain, 0.2, -40); });   // Klack, wenn sie einrastet
+  else rpcPlay(.55, false, 1, () => { tone(500, 0.03, 'square', 0, sfxGain, 0.18, 200); rpcNoise(0.03, 0, 0.2, 900); });                     // Auswurf
+}
+function updSlot(slot, busy) { const sl = document.querySelectorAll('#rpc .rpcslot')[slot === 'b' ? 1 : 0]; if (sl) sl.classList.toggle('busy', !!busy); }
+function updDiskGone() { document.querySelectorAll('#rpc .upddisk').forEach(d => d.remove()); document.querySelectorAll('#rpc .rpcslot.busy').forEach(s => s.classList.remove('busy')); }
+const updRattle = () => rpcPlay(.45, false, 1, () => { for (let i = 0; i < 6; i++) { rpcNoise(0.012, i * 0.05, 0.12, 700); if (i % 3 === 0) tone(110, 0.03, 'square', i * 0.05, sfxGain, 0.08); } });
+
+/* ---------- Programm „Updater“ ---------- */
+function updRender(scr) {
+  if (updBusy()) return; scr = scr || updScr(); if (!scr) return;
+  const F = fwState(), M = fwMedium(), n = F.due, total = STORY_STEPS.length, next = FW_STAGES[F.ver];
+  const bar = (v, max) => { const k = Math.round(Math.min(1, v / Math.max(1, max)) * 10); return `<span class="updseg">${'<i class="on"></i>'.repeat(k)}${updSegs(10 - k)}</span>`; };
+  const row = (ok, t, body) => `<div class="updrow${ok ? ' ok' : ''}"><b>${ok ? '[✓]' : '[ ]'} ${t}</b>${body}</div>`;
+  const btn = (id, t, on = true, cls = '') => `<button type="button" class="updbtn ${cls}" data-upd="${id}"${on ? '' : ' disabled'}>${t}</button>`;
+  let h = `<div class="updm"><span class="rhdr">PX> PIXEL-UPDATER</span><div class="updos">PIXEL-OS ${fwOs(F.ver)} · PIXEL-VM</div>`;
+  if (_upd.phase === 'done' && _upd.n) h += `<p class="updok">UPDATE ${_upd.n} INSTALLIERT · PIXEL-OS ${fwOs(_upd.n)} ✓</p>${btn('exit', 'ZURÜCK ZUM PIXELMONSTER', true, 'pri')}`;
+  else if (F.ver >= total) h += `<p class="updok">ALLE ${total} UPDATES INSTALLIERT.<br>PIXEL-OS IST TOPAKTUELL ✓</p>`;
+  else if (!n) h += `<p>KEIN UPDATE FÄLLIG.</p><p>NÄCHSTES BEI STUFE ${next} (${esc(STAGE_NAMES[next] || '')}).</p><p>CODE IM VORRAT: ${F.code} ZEILEN</p><p class="updhint">Quests erledigen bringt Programmcode.</p>`;
+  else {
+    const need = FW_NEED[n - 1], price = FW_PRICE[n - 1];
+    h += F.virusSince ? `<p class="updwarn">! VIRUS – DAS DISPLAY FLACKERT, BIS UPDATE ${n} DRAUF IST</p>` : `<p>UPDATE ${n} IST FÄLLIG. OHNE UPDATE KOMMT IN ${esc(fwFmt(fwLeft()).toUpperCase())} EIN VIRUS.${S.petPause ? ' (PAUSE: ZEIT RUHT)' : ''}</p>`;
+    if (F.ready) h += row(true, 'CODE GEBRANNT', `<span>${esc(M.n.toUpperCase())} MIT UPDATE ${n} LIEGT BEREIT.</span>${btn('ins', 'EINLEGEN &amp; INSTALLIEREN', true, 'pri')}`);
+    else {
+      h += row(F.code >= need, `CODE ${Math.min(F.code, need)}/${need} ZEILEN`, `${bar(F.code, need)}<small class="updhint">Quests: leicht 1 · mittel 2 · schwer 3 · Gegner widerstanden 1 · Boss 5</small>`);
+      h += row(F.blank, `LEERE ${esc(M.n.toUpperCase())}`, F.blank ? '<span>LIEGT BEREIT.</span>' : btn('buy', `KAUFEN · ${price} MÜNZEN`, S.coins >= price));
+      h += row(false, 'BRENNEN', btn('burn', `${esc(String((S.pet && S.pet.name) || 'PIXELMONSTER').toUpperCase())} BRENNT DEN CODE`, F.code >= need && F.blank, 'pri'));
+    }
+  }
+  if (F.ver < total && !(_upd.phase === 'done' && _upd.n)) { const st = STORY_STEPS[(n || F.ver + 1) - 1]; if (st && st.teaser) h += `<p class="updtease">&gt; UPDATE ${st.ver} SCHALTET FREI: ${esc(st.teaser)}<span class="rcur"></span></p>`; }
+  scr.innerHTML = h + '</div>';
+}
+function updAct(a, n) {
+  if (updBusy()) return; sfx('sel');
+  if (a === 'buy') { fwBuy(); return updRender(); }
+  if (a === 'burn') return fwBurn();
+  if (a === 'ins') return fwInstall();
+  if (a === 'exit') { const sh = _upd.show; _upd.show = null; _upd.phase = ''; rpcExit(); if (sh) setTimeout(sh, 520); return; }
+  if (a === 'desk') { updEnd(); return rpcGo(_upd.after || 'upd'); }
+  if (a === 'saver') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof saverStart === 'function') saverStart(); }, 160); }
+  if (a === 'rep') return updReplay(+n);
+}
+/* Szene beenden (Ende, X oder Ausschalten) */
+function updEnd() {
+  updClear(); if (_rpc.monTok && _upd.phase === 'burn') rpcMon(false); updBusyUi(false); updDiskGone();
+  const gl = document.getElementById('rpcglass'); if (gl) gl.classList.remove('updsleep'); _upd.phase = ''; _upd.chain = false;
+}
+function updStop() {   // rpcExit: laufende Szene sauber beenden; eine ausstehende Freischaltung (Fenster) danach zeigen
+  const sh = _upd.show; _upd.show = null; if (_upd.phase) updEnd(); _upd.replay = false; if (sh) setTimeout(sh, 520);
+}
+
+/* ---------- B3 Teil 1: Brennen ---------- */
+function updBurnScene() { return !!updOpen(() => updBurn(false)); }
+function updBurn(replay) {
+  const scr = updScr(); if (!scr) return; updClear(); const F = fwState();
+  _upd.replay = !!replay; _upd.n = replay ? _upd.n : F.due; _upd.phase = 'insert'; updBusyUi(true); track('upd_burn', { n: _upd.n, replay: replay ? 1 : 0 });
+  scr.innerHTML = `<div class="updm"><span class="rhdr">PX> UPDATER · BRENNEN</span><div class="updmsg"><span class="updfl" aria-hidden="true"></span><p>LEERE DISKETTE<br>→ LAUFWERK A</p></div></div>`;
+  if (rpcReduced()) return updBurnEnd();
+  updDisk('a', 'in', false); updT(updBurnRun, UPD_MS.insert);
+}
+function updBurnRun() {
+  const scr = updScr(); if (!scr) return; _upd.phase = 'burn'; const n = _upd.n;
+  scr.innerHTML = `<div class="rcol updburn"><div class="rtop"><span class="rhdr">PX> BRENNE UPDATE ${n} AUF LAUFWERK A</span></div><div class="rtext"><pre id="rpctxt"></pre></div><div class="updprog"><span class="updseg big" id="updbar">${updSegs(20)}</span><b id="updpct">0 %</b></div></div>`;
+  _rpc.lines = ['']; rpcTextRender(); rpcKbdShow(true); updSlot('a', true);
+  rpcMon(true, { list: [...UPD_CODE, `SAVE UPDATE${n}.PX`], alive: () => _upd.phase === 'burn' && _rpc.app === 'upd' });
+  const bar = document.getElementById('updbar'), pct = document.getElementById('updpct');
+  for (let i = 1; i <= 20; i++) updT(() => { if (bar && bar.children[i - 1]) bar.children[i - 1].className = 'on'; if (pct) pct.textContent = i * 5 + ' %'; if (i % 2 === 0) updRattle(); }, i * UPD_MS.burn / 20);
+  updT(updBurnEnd, UPD_MS.burn + 300);
+}
+function updBurnEnd() {
+  updClear(); rpcMon(false); rpcKbdShow(false); updSlot('a', false); _upd.phase = 'eject';
+  if (!_upd.replay) fwBurnDone();
+  const scr = updScr(); if (scr) scr.innerHTML = `<div class="updm"><span class="rhdr">PX> UPDATER · BRENNEN</span><div class="updmsg"><span class="updfl burned" aria-hidden="true"></span><p class="updok">GEBRANNT ✓<br>UPDATE ${_upd.n} AUF DISKETTE</p></div></div>`;
+  sfx('quest');
+  const next = () => { updDiskGone(); updBusyUi(false); _upd.phase = ''; if (_upd.chain) return updInstall(true); updRender(); };
+  if (rpcReduced()) return next();
+  updDisk('a', 'out', true); updT(next, UPD_MS.eject + 600);
+}
+
+/* ---------- B3 Teil 2: Einlegen & Installieren ---------- */
+function updInstallScene() { return !!updOpen(() => updInstall(false)); }
+function updInstall(replay) {
+  const scr = updScr(); if (!scr) return; updClear(); const F = fwState();
+  _upd.replay = !!replay; _upd.n = replay ? _upd.n : F.ready; _upd.phase = 'insert2'; updBusyUi(true); track('upd_install', { n: _upd.n, replay: replay ? 1 : 0 });
+  scr.innerHTML = `<div class="updm"><span class="rhdr">PX> UPDATER · INSTALLIEREN</span><div class="updmsg"><span class="updfl burned" aria-hidden="true"></span><p>UPDATE ${_upd.n}<br>→ LAUFWERK B (PIXEL-VM)</p></div></div>`;
+  if (rpcReduced()) return updInstallEnd();
+  updDisk('b', 'in', true); updT(updInstallRun, UPD_MS.insert);
+}
+function updInstallRun() {
+  const scr = updScr(); if (!scr) return; _upd.phase = 'install'; const n = _upd.n, os = fwOs(n), drv = UPD_DRV[n] || UPD_DRV[0];
+  scr.innerHTML = `<div class="updinst"><div class="ivm pop" id="updvm"><div class="ivmbar"><i></i><span>PIXEL-VM</span><b>▢</b></div><div class="ivmscr" id="updvms"><div class="ivset"><b>PIXEL OS ${os}<br>UPDATE ${n}</b><div class="ivbar" id="updibar">${updSegs(20)}</div><div class="ivpct" id="updipct">0 %</div><div class="ivdrv" id="updidrv"></div></div></div></div><div class="updpet" aria-hidden="true">${rpcPetHtml(34)}<i class="updsweat"></i></div></div>`;
+  hydrate(scr); updSlot('b', true);
+  rpcPlay(.4, true, 1, () => { tone(660, 0.06, 'square', 0, sfxGain, 0.12); tone(880, 0.08, 'square', 0.07, sfxGain, 0.12); });
+  const bar = document.getElementById('updibar'), pct = document.getElementById('updipct'), dv = document.getElementById('updidrv');
+  for (let i = 1; i <= 20; i++) updT(() => {
+    if (bar.children[i - 1]) bar.children[i - 1].className = 'on'; pct.textContent = i * 5 + ' %';
+    const d = drv[Math.min(drv.length - 1, Math.floor((i - 1) / 20 * drv.length))]; if (dv.textContent !== d) { dv.textContent = d; if (typeof introKey === 'function') introKey(); }
+    if (i % 3 === 0) updRattle();
+  }, 400 + i * UPD_MS.install / 20);
+  updT(updReboot, 400 + UPD_MS.install + 300);
+}
+function updReboot() {
+  const vs = document.getElementById('updvms'); if (!vs) return updInstallEnd(); _upd.phase = 'reboot'; updSlot('b', false);
+  vs.innerHTML = '<div class="ivboot" id="updboot"></div>'; const b = vs.querySelector('#updboot'), st = STORY_STEPS[_upd.n - 1];
+  const L = [`PIXEL OS ${fwOs(_upd.n)}`, `UPDATE ${_upd.n} ... OK`, st && st.unlock === 'saver' ? 'SCHONER.SYS ... NEU' : 'DATEIEN ... OK', 'BEREIT.'];
+  L.forEach((l, i) => updT(() => { b.insertAdjacentText('beforeend', l + '\n'); if (typeof introKey === 'function') introKey(); }, 200 + i * UPD_MS.reboot / L.length));
+  updT(updInstallEnd, 200 + UPD_MS.reboot + 300);
+}
+function updInstallEnd() {
+  updClear(); updDiskGone(); updBusyUi(false); const n = _upd.n, replay = _upd.replay;
+  const step = replay ? STORY_STEPS[n - 1] : fwInstallDone(true);
+  _upd.phase = 'done';
+  const sc = step && UPD_SCENES[step.scene];
+  if (sc && sc(replay)) return;
+  if (!replay && step && step.show && typeof globalThis[step.show] === 'function') _upd.show = globalThis[step.show];   // ohne eigene Szene: Fenster nach dem Verlassen
+  if (replay) { _upd.phase = ''; return rpcGo('rep'); }
+  updRender();
+}
+function updSkip() {
+  if (!updBusy()) return false; track('upd_skip', { phase: _upd.phase });
+  const p = _upd.phase;
+  if (p === 'insert' || p === 'burn') { updClear(); updBurnEnd(); }
+  else if (p === 'eject') { updClear(); updDiskGone(); updBusyUi(false); _upd.phase = ''; if (_upd.chain) updInstall(true); else updRender(); }
+  else if (p === 'insert2' || p === 'install' || p === 'reboot') updInstallEnd();
+  else if (p === 'sleep' || p === 'float') updSaverEnd();
+  return true;
+}
+
+/* ---------- Freischalt-Szene Update 1: die Röhre schläft ein, der Schoner-Text schwebt ---------- */
+function updSaverScene(replay) {
+  if (!replay && S.ui && S.ui.saverShown) return false;
+  const scr = updScr(), gl = document.getElementById('rpcglass'); if (!scr || !gl) return false;
+  updClear(); _upd.phase = 'sleep'; updBusyUi(true); track('upd_scene', { id: 'saver', replay: replay ? 1 : 0 });
+  const txt = esc((typeof saverCfg === 'function' && saverCfg().text) || 'Send Pix');
+  scr.querySelectorAll('.updsv').forEach(x => x.remove());   // legt sich über den letzten Schirm (VM „BEREIT.“), der dann einschläft
+  scr.insertAdjacentHTML('beforeend', `<div class="updsv"><span class="updzz" aria-hidden="true">z<small>z</small><small>z</small></span><span class="updsvt" id="updsvt">${txt}</span></div>`);
+  if (rpcReduced()) { updSaverEnd(); return true; }
+  gl.classList.add('updsleep'); rpcPlay(.5, true, 1, () => { tone(440, 0.35, 'triangle', 0, sfxGain, 0.12, -220); tone(330, 0.5, 'triangle', 0.35, sfxGain, 0.1, -160); });
+  updT(() => { _upd.phase = 'float'; const sv = scr.querySelector('.updsv'); if (sv) sv.classList.add('float'); rpcPlay(.4, true, 1, () => [392, 523, 659].forEach((f, i) => tone(f, 0.5, 'sine', i * 0.4, sfxGain, 0.06))); }, UPD_MS.sleep);
+  updT(updSaverEnd, UPD_MS.sleep + UPD_MS.float);
+  scr.querySelector('.updsv').addEventListener('pointerdown', () => { if (_upd.phase === 'float') updSaverEnd(); });   // Antippen: gleich zum Ende
+  return true;
+}
+function updSaverEnd() {
+  updClear(); updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
+  if (!replay && S.ui) { S.ui.saverShown = 1; save(); }
+  sfx('fanfare');
+  const scr = updScr(); if (!scr) return; let sv = scr.querySelector('.updsv');
+  if (!sv) { scr.innerHTML = '<div class="updsv"></div>'; sv = scr.querySelector('.updsv'); }
+  sv.classList.add('float', 'end');
+  const card = document.createElement('div'); card.className = 'updunl';
+  card.innerHTML = `<b>✦ BILDSCHIRMSCHONER ✦</b><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text dreht sich in Chrom über dem ganzen Handy.</p><button type="button" class="updbtn pri" data-upd="saver">JETZT ANSEHEN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
+  sv.appendChild(card); _upd.after = replay ? 'rep' : 'upd';
+  const b = card.querySelector('[data-upd="saver"]'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
+}
+
+/* ---------- Programm „Wiedergabe“: Story-Szenen nochmal ansehen (Spielstand bleibt) ---------- */
+const REP_CHAPTERS = [{ n: 0, t: 'DAS LEERE GERÄT', ok: () => true }, ...STORY_STEPS.map(s => ({ n: s.ver, t: s.name.toUpperCase(), ok: () => !!(S.dev || (S.fw && S.fw.ver >= s.ver)), scene: s.scene }))];
+function repHasScene(c) { return c.n === 0 || !!UPD_SCENES[c.scene]; }
+function repRender(scr) {
+  scr = scr || updScr(); if (!scr) return;
+  const L = REP_CHAPTERS.map(c => { const open = c.ok(), has = repHasScene(c);
+    if (!open) return `<div class="reprow off">KAPITEL ${c.n} · ???</div>`;
+    return has ? `<button type="button" class="reprow" data-upd="rep" data-n="${c.n}">▶ KAPITEL ${c.n} · ${esc(c.t)}</button>` : `<div class="reprow off">KAPITEL ${c.n} · ${esc(c.t)} <small>(SZENE FOLGT)</small></div>`; }).join('');
+  scr.innerHTML = `<div class="updm"><span class="rhdr">PX> WIEDERGABE</span><p class="updhint">Szenen nochmal ansehen – dein Spielstand bleibt, wie er ist.</p>${L}</div>`;
+}
+function updReplay(n) {
+  if (n === 0) { rpcExit(true); if (typeof introStart === 'function') introStart({ replay: true }); return; }
+  const c = REP_CHAPTERS.find(x => x.n === n); if (!c || !c.ok() || !repHasScene(c)) return;
+  _upd.n = n; _upd.chain = true; _rpc.app = 'upd'; rpcBar(); updBurn(true);
+}
+
+/* DEV-Pult (Retro-PC): Szenen einzeln als Wiedergabe */
+function updDev(a) {
+  const go = f => { if (!rpcOn()) { _rpc.after = { app: 'upd', then: f }; rpcModal(); } else { rpcSkipBoot(); rpcGo('upd'); f(); } };
+  if (a === 'updburn') go(() => { _upd.n = Math.max(1, fwState().due || 1); updBurn(true); });
+  else if (a === 'updins') go(() => { _upd.n = Math.max(1, fwState().due || fwState().ver || 1); updInstall(true); });
+  else if (a === 'updsaver') go(() => { _upd.n = 1; _upd.replay = true; updSaverScene(true); });
+  else if (a === 'updopen') updOpen();
+  return true;
+}

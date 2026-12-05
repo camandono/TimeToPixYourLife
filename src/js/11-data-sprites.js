@@ -41,6 +41,7 @@ top:["....kk....","....kk....","..kkkkkk..",".k112211k.","k11222211k",".k112211k
 firewall:["...3..3...","..323.32..",".23232232.","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk","k1k11k11kk","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk"],
 dpx:["..........","....11....","...1221...","..122221..",".12222221.","1122222211","1333113331","1333113331",".13311331.","..111111.."], /* v3.301 3DPX: Würfel */
 pxy:["..........","..........",".11111111.","1112222111","1312ww2131","1332ww2331","1312222131","1112222111",".11111111.",".........."], /* v3.296 PXY-Konsole: Gehäuse (1), Display (2), Kreuz/Tasten (3) */
+floppy:["kkkkkkkkkk","k22222222k","k23333332k","k22222222k","k11111111k","k111kk111k","k11k11k11k","k111kk111k","k11111111k","kkkkkkkkkk"],   /* v3.325: 5¼″-Diskette (Knopf „Update“) */
 retropc:[".kkkkkkkk.",".k111111k.",".k122221k.",".k122221k.",".k111111k.",".kkkkkkkk.","...k11k...","kkkkkkkkkk","k3k3k3k3kk","kkkkkkkkkk"],
 gamer:[".kkkkkkk..",".k11111k..",".k1kkk1k..",".k1k2k1k..",".k1kkk1k..",".k11111k..",".k3k1k3k..",".k11111k..",".kkkkkkk..",".........."],
 puzzle:[".kkkkkkkk.", "k1w11k333k", "k11111k33k", "k11111k33k", "kkkkkkkkkk", "k4w44k111k", "k4444k111k", "k44444k11k", "k44444k11k", ".kkkkkkkk."],

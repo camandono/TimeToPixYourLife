@@ -7,7 +7,7 @@
    Klangprofile: RPC_KEYSETS {id: {name, unlock, play(kind, row)}}; kind = key|space|enter|back (+ …up beim Loslassen) | bell.
    Einstellungen: S.settings.keyset ('klack'), S.settings.keysetGlobal (false) – siehe MIGRATIONS v4 und docs/18-retro-pc.md. */
 const RPC_COLS = 30, RPC_ROWS = 9, RPC_ROWF = [1.06, 1.03, 1, .97, .94];
-const _rpc = {power: true, app: null, lines: [''], disk: null, diskBusy: false, booting: false, bootT: [], exiting: false, hum: null, monT: null, monTok: null, mediT: null, ballOut: false, bx: 0, by: 0, lastRoll: 0, held: new Set(), phos: 'g', intro: false};   // intro (v3.324): Kapitel 0 läuft (86-intro-vm.js)
+const _rpc = {power: true, app: null, lines: [''], disk: null, diskBusy: false, booting: false, bootT: [], exiting: false, hum: null, monT: null, monTok: null, mediT: null, ballOut: false, bx: 0, by: 0, lastRoll: 0, held: new Set(), phos: 'g', intro: false, after: null};   // after (v3.325): Programm, das nach dem Einschalten startet ({app, then}, 69-retro-pc-updater.js)   // intro (v3.324): Kapitel 0 läuft (86-intro-vm.js)
 /* v3.257 (Andi: „im Retro-PC kam im Hintergrund eine Animation mit Tönen und Stopp-Knopf“): beim Öffnen läuft hinter dem PC nichts weiter.
    Laufende Display-Effekte/Szenen/Tänze werden beendet; neue starten nicht, solange body.rpcopen (screenCovered in 39-vorrang.js). */
 function rpcQuietBehind() {
@@ -85,11 +85,13 @@ function rpcKeyGlobal() { if (!S.settings.keysetGlobal || !rpcCanSound()) return
 
 /* ----- Röhre & PX-OS (eigener Vollbild-Bereich) ----- */
 const RPC_TYPING = ['write', 'mon', 'klang']; // Programme, in denen die Tastatur unten erscheint
-const RPC_APPS = [{id: 'spiel', name: 'Spielwiese', ic: 'spiel'}, {id: 'write', name: 'Schreiben', ic: 'doc'}, {id: 'mon', name: 'Monster tippt', ic: 'pet'}, {id: 'klang', name: 'Klang', ic: 'spk'}, {id: 'maus', name: 'Kugelmaus', ic: 'mouse'}];
+const RPC_APPS = [{id: 'spiel', name: 'Spielwiese', ic: 'spiel'}, {id: 'write', name: 'Schreiben', ic: 'doc'}, {id: 'mon', name: 'Monster tippt', ic: 'pet'}, {id: 'klang', name: 'Klang', ic: 'spk'}, {id: 'maus', name: 'Kugelmaus', ic: 'mouse'}, {id: 'upd', name: 'Updater', ic: 'upd'}, {id: 'rep', name: 'Wiedergabe', ic: 'rep'}];   // v3.325: Updater + Wiedergabe (69-retro-pc-updater.js)
 const RPC_ICONS = {doc: '<path d="M7 3h14l5 5v21H7z M21 3v5h5 M11 14h11 M11 18h11 M11 22h8"/>', lotus: '<path d="M16 27c-6-1-10-5-11-10 5 0 9 2 11 6 2-4 6-6 11-6-1 5-5 9-11 10z M16 23c-3-3-3-9 0-15 3 6 3 12 0 15z"/>',
   spk: '<path d="M5 12h6l7-6v20l-7-6H5z M22 11c3 3 3 7 0 10 M25 8c5 5 5 11 0 16"/>', mouse: '<rect x="9" y="4" width="14" height="24" rx="7"/><path d="M16 4v10 M9 14h14"/>',
   disk: '<path d="M5 4h20l3 3v21H5z M10 4v8h12V4 M18 6v4 M8 28v-9h16v9 M11 22h10 M11 25h7"/><path d="M6 6h1" stroke-width="2"/>',   /* v3.282: 3½"-Diskette mit Schieber, Etikett-Zeilen, Schreibschutz */
-  spiel: '<path d="M4 28h24 M7 28V10h5v18 M12 12l13 16 M7 10h5"/><path d="M22 6a3 3 0 1 0 0.1 0"/><path d="M20 14l2-2 2 2"/>',   /* v3.282: Spielwiese – Rutsche mit Ball */ kapsel: '<rect x="5" y="11" width="22" height="10" rx="5"/><path d="M16 11v10"/>'};
+  spiel: '<path d="M4 28h24 M7 28V10h5v18 M12 12l13 16 M7 10h5"/><path d="M22 6a3 3 0 1 0 0.1 0"/><path d="M20 14l2-2 2 2"/>',   /* v3.282: Spielwiese – Rutsche mit Ball */ kapsel: '<rect x="5" y="11" width="22" height="10" rx="5"/><path d="M16 11v10"/>',
+  upd: '<path d="M4 4h24v24H4z"/><path d="M14 13a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M15 22h2v4h-2z"/><path d="M9 7h14 M16 7v2"/>',   /* v3.325: 5¼″-Diskette (Updater) */
+  rep: '<rect x="4" y="7" width="24" height="18"/><path d="M13 11v10l8-5z M4 11h3 M4 21h3 M25 11h3 M25 21h3"/>'};   /* Wiedergabe: Film mit Play */
 const rpcIcon = k => `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges">${RPC_ICONS[k] || ''}</svg>`;
 function rpcStopAll() { rpcHumStop(); clearTimeout(_rpc.monT); _rpc.monT = null; _rpc.monTok = null;  (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; _rpc.booting = false; _rpc.held.clear(); }
 function rpcHumStart() { if (_rpc.hum || !_rpc.power || !rpcOn() || S.settings.rpcHum === false || !rpcCanSound() || rpcQuiet()) return;
@@ -109,7 +111,7 @@ function rpcBoot() {
   T(() => { gl.classList.add('on'); rpcHumStart(); if (red) rpcBootDone(); }, red ? 0 : 500);
   if (!red) { L.forEach((t, i) => T(() => { scr.innerHTML += esc(t) + '\n'; if (!rpcQuiet()) RPC_KEYSETS[rpcKeysetId()].play('key', 1); }, 650 + i * 170)); T(rpcBootDone, 650 + L.length * 170 + 300); }
 }
-function rpcBootDone() { if (!_rpc.booting) return; _rpc.booting = false; (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; const gl = document.getElementById('rpcglass'); if (gl) gl.classList.add('on'); if (_rpc.intro && typeof introRun === 'function') return introRun(); rpcGo(null); }
+function rpcBootDone() { if (!_rpc.booting) return; _rpc.booting = false; (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; const gl = document.getElementById('rpcglass'); if (gl) gl.classList.add('on'); if (_rpc.intro && typeof introRun === 'function') return introRun(); const a = _rpc.after; _rpc.after = null; rpcGo(a ? a.app : null); if (a && a.then) a.then(); }
 function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt den Punkt zusammenfallen
   const r = document.getElementById('rpc'), gl = document.getElementById('rpcglass'); if (!r || !gl) return;
   if (on) return rpcBoot();
@@ -117,12 +119,12 @@ function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt d
   rpcKbdShow(false); rpcBar(); rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
 }
 function rpcExit(instant) { // PX-OS beenden: zurück zur App
-  const r = document.getElementById('rpc'); if (!r || _rpc.exiting || _rpc.intro) return; rpcStopAll();   // v3.324: im Intro (Kapitel 0) nicht verlassbar rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
+  const r = document.getElementById('rpc'); if (!r || _rpc.exiting || _rpc.intro || (typeof updBusy === 'function' && updBusy())) return; if (typeof updStop === 'function') updStop();   // v3.325: während einer Update-Szene nicht verlassbar (Überspringen geht) rpcStopAll();   // v3.324: im Intro (Kapitel 0) nicht verlassbar rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
   const done = () => { const e = document.getElementById('rpc'); if (e) e.remove(); document.body.classList.remove('rpcopen'); if (typeof saverSysBars === 'function' && !(typeof playOn === 'function' && playOn())) saverSysBars(false); _rpc.exiting = false; _rpc.app = null; _rpc.disk = null; _rpc.lines = ['']; };
   if (instant || rpcReduced()) return done(); _rpc.exiting = true; const gl = document.getElementById('rpcglass'); if (gl) { gl.classList.remove('on'); gl.classList.add('offa'); } setTimeout(done, 450);
 }
 const RPC_HDR = {write: 'PX> SCHREIBEN', mon: 'PX> PIXELMONSTER TIPPT', klang: 'PX> KLANG\nWähle einen Klang und probiere die Tasten'};
-const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS'};
+const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS', upd: 'UPDATER', rep: 'WIEDERGABE'};
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
   t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'VIRTUAL PIXEL MACHINE';   // v3.305: oben der Rechner, „PX-OS 1.0“ steht unten im grünen Bildschirm b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
@@ -136,13 +138,14 @@ function rpcGo(app) { // Programm wechseln (null = Desktop)
 function rpcDeskHtml() {
   const p = S.pet && !S.pet.dead && S.pet.stage > 0 ? S.pet : null, g = (i, n, attr) => `<button class="rico" ${attr}><span class="rig">${i}</span><span>${esc(n)}</span></button>`;
   return `<div class="rdsk"><div class="rlogo">PX-OS</div><div class="rsub">${p ? esc(String(p.name || 'PIXELMONSTER').toUpperCase()) + ' IST ONLINE' : 'KEIN PIXELMONSTER GEFUNDEN'}</div>
-    <div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g(a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic), a.name, `data-app="${a.id}"`)).join('')}</div>
+    <div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g((a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic)) + (a.id === 'upd' && typeof fwShowBtn === 'function' && fwShowBtn() ? '<i class="rdue" aria-label="Update bereit">!</i>' : ''), a.name, `data-app="${a.id}"`)).join('')}</div>
     <div class="rgrp">DISKETTEN</div><div class="rgrid">${RPC_DISKS.map(d => g(rpcIcon(d.id === 'kapsel' ? 'kapsel' : 'disk'), d.name, `data-disk="${d.id}"`)).join('')}</div></div>${rpcConHtml()}`;
 }
 function rpcRender() {
   const scr = document.getElementById('rpcscr'); if (!scr || !_rpc.power || _rpc.booting) return;
   if (_rpc.disk) return rpcDiskRender(); const app = _rpc.app;
   if (!app) { scr.innerHTML = rpcDeskHtml(); hydrate(scr); rpcConStart(scr); return; }
+  if (app === 'upd') return updRender(scr); if (app === 'rep') return repRender(scr);   // v3.325 (69-retro-pc-updater.js)
   if (app === 'maus') { scr.innerHTML = `<span class="rhdr">PX> KUGELMAUS\nRoll die Kugel, klick die Tasten</span><div class="rmw"><div class="rtb"><i class="rcab"></i><div class="rtbb"><button data-mb="l" aria-label="Linke Taste"></button><button data-mb="r" aria-label="Rechte Taste"></button></div><div id="rpcsock"><div id="rpcfluff"></div><div id="rpcball"></div></div><i class="rscr s1"></i><i class="rscr s2"></i></div><div class="rside"><button class="btn" id="rpcout">Kugel rausnehmen</button></div></div>`; rpcBall(scr); const o = scr.querySelector('#rpcout'); if (o) o.onclick = () => rpcFluff(); return; }
   if (app === 'klang') { const ks = rpcKeysetId(); scr.innerHTML = `<div class="rcol"><div class="rtop"><span class="rhdr">${esc(RPC_HDR.klang)}</span>\n\n` + Object.entries(RPC_KEYSETS).map(([id, k]) => `<span class="rfit${id === ks ? ' hv' : ''}" data-ks="${id}">${id === ks ? '> ' : '  '}${esc(k.name.toUpperCase())}</span>`).join('') + `</div><div class="rtext"><pre id="rpctxt"></pre></div></div>`; rpcTextRender(); return; }
   scr.innerHTML = `<div class="rcol"><div class="rtop"><span class="rhdr">${esc(RPC_HDR[app])}</span>\n</div><div class="rtext"><pre id="rpctxt"></pre></div></div>`; rpcTextRender();
@@ -154,8 +157,9 @@ function rpcType(ch) {
 }
 function rpcNewline() { _rpc.lines.push(''); if (_rpc.lines.length > 60) _rpc.lines.splice(0, _rpc.lines.length - 60); }
 function rpcBack() { const L = _rpc.lines, l = L[L.length - 1]; if (l.length) L[L.length - 1] = l.slice(0, -1); else if (L.length > 1) L.pop(); }
+function rpcTyping() { return RPC_TYPING.includes(_rpc.app) || (_rpc.app === 'upd' && typeof updTyping === 'function' && updTyping()); }   // v3.325: beim Brennen tippt das Pixelmonster Code
 function rpcInput(kind, ch, row) {
-  rpcKey(kind, row); if (!_rpc.power || !RPC_TYPING.includes(_rpc.app)) return;
+  rpcKey(kind, row); if (!_rpc.power || !rpcTyping()) return;
   if (kind === 'key') rpcType(ch); else if (kind === 'space') rpcType(' '); else if (kind === 'enter') rpcNewline(); else if (kind === 'back') rpcBack();
   rpcTextRender();
 }
@@ -169,7 +173,7 @@ function rpcKbdHtml() {
 function rpcKeyUp(b) { if (!b || !b.classList.contains('dn')) return; b.classList.remove('dn'); rpcKey(b.dataset.rk + 'up', +b.dataset.row); }
 function rpcPress(b, hold) { b.classList.add('dn'); if (hold) setTimeout(() => rpcKeyUp(b), hold === true ? 110 : hold); rpcInput(b.dataset.rk, b.dataset.ch, +b.dataset.row); }
 function rpcKeyEl(code) { const kb = document.getElementById('rpckbd'); return kb && [...kb.querySelectorAll('[data-code]')].find(b => b.dataset.code === code); }
-document.addEventListener('keydown', e => { if (!rpcOn() || !_rpc.power || _rpc.booting || !RPC_TYPING.includes(_rpc.app) || document.getElementById('mod') || e.ctrlKey || e.metaKey || e.altKey) return; const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+document.addEventListener('keydown', e => { if (!rpcOn() || !_rpc.power || _rpc.booting || !rpcTyping() || document.getElementById('mod') || e.ctrlKey || e.metaKey || e.altKey) return; const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
   const code = e.key === ' ' ? ' ' : String(e.key).toLowerCase(), b = rpcKeyEl(code); if (!b) return; e.preventDefault(); if (_rpc.held.has(code)) return; _rpc.held.add(code); b.classList.add('dn'); rpcInput(b.dataset.rk, b.dataset.ch, +b.dataset.row); });
 document.addEventListener('keyup', e => { const code = e.key === ' ' ? ' ' : String(e.key).toLowerCase(); _rpc.held.delete(code); if (rpcOn()) rpcKeyUp(rpcKeyEl(code)); });
 
@@ -185,7 +189,8 @@ function rpcMonNext(st, rnd = Math.random) {
   const R = (a, b) => a + rnd() * (b - a);
   if (st.run-- <= 0) { const r = rnd(); st.gear = r < .34 ? 'flow' : r < .78 ? 'steady' : 'careful'; st.run = 4 + Math.floor(rnd() * 9); } // Tempo-Gang wechselt alle paar Tasten
   if (st.queue.length) return st.queue.shift();
-  if (st.i >= st.txt.length) { let n = Math.floor(rnd() * RPC_MON_TEXT.length); if (RPC_MON_TEXT[n] === st.txt) n = (n + 1) % RPC_MON_TEXT.length; const first = !st.txt; st.txt = RPC_MON_TEXT[n]; st.i = 0;
+  const TX = st.list || RPC_MON_TEXT;   // v3.325: eigene Sätze (Updater: Programmcode)
+  if (st.i >= st.txt.length) { let n = st.list ? (st.n = (st.n || 0) + 1) - 1 : Math.floor(rnd() * TX.length); n %= TX.length; if (!st.list && TX[n] === st.txt) n = (n + 1) % TX.length; const first = !st.txt; st.txt = TX[n]; st.i = 0;
     return first ? {k: 'key', ch: '', gap: R(300, 600), skip: true} : {k: 'enter', ch: '', gap: R(900, 1600)}; } // Satz fertig: Enter, dann Denkpause
   const c = st.txt[st.i], nx = st.txt[st.i + 1], [lo, hi] = RPC_GEARS[st.gear];
   if (st.gear !== 'flow' && /[A-Z]/.test(c) && rnd() < .035) { const p = rpcKeyPos(c), row = RPC_LAYOUT[p[0]], nb = row[p[1] + (rnd() < .5 ? -1 : 1)]; // Vertipper: Nachbartaste, Stocken, Backspace, richtig
@@ -197,11 +202,11 @@ function rpcMonNext(st, rnd = Math.random) {
   return c === ' ' ? {k: 'space', ch: '', gap: Math.max(70, gap)} : {k: 'key', ch: c, gap: Math.max(70, gap)};
 }
 function rpcPetHtml(size) { const p = S.pet; return p && !p.dead && p.stage > 0 ? icPet(p, size, 'happy') : `<canvas width="${size}" height="${size}" data-spr="smile" data-c="#9b6bff"></canvas>`; }
-function rpcMon(on) {
+function rpcMon(on, opt) {   // opt (v3.325): {list: Sätze der Reihe nach, alive: () => bool} – sonst „Monster tippt“
   clearTimeout(_rpc.monT); _rpc.monT = null; _rpc.monTok = null; const m = document.getElementById('rpcmon'); if (!m) return;
   m.style.display = on ? 'block' : 'none'; if (!on) return;
-  track('rpc_mon'); const kbd = document.getElementById('rpckbd'), by = {}; kbd.querySelectorAll('[data-rk]').forEach(b => { by[b.dataset.rk === 'key' ? b.dataset.ch : '#' + b.dataset.rk] = b; });
-  const tok = _rpc.monTok = {}, st = {gear: 'steady', run: 0, txt: '', i: 0, queue: []}, alive = () => _rpc.monTok === tok && rpcOn() && _rpc.app === 'mon' && _rpc.power;
+  if (!opt) track('rpc_mon'); const kbd = document.getElementById('rpckbd'), by = {}; kbd.querySelectorAll('[data-rk]').forEach(b => { by[b.dataset.rk === 'key' ? b.dataset.ch : '#' + b.dataset.rk] = b; });
+  const tok = _rpc.monTok = {}, st = {gear: 'steady', run: 0, txt: '', i: 0, queue: [], list: opt && opt.list}, alive = () => _rpc.monTok === tok && rpcOn() && _rpc.power && (opt && opt.alive ? opt.alive() : _rpc.app === 'mon');
   const tick = () => { if (!alive()) return; const ev = rpcMonNext(st); _rpc.monT = setTimeout(tick, ev.gap); if (ev.skip) return;
     const b = ev.k === 'key' ? by[ev.ch] : by['#' + ev.k]; if (!b) return; const red = rpcReduced(), travel = red ? 0 : clamp(ev.gap * .6, 55, 150), kr = kbd.getBoundingClientRect(), r = b.getBoundingClientRect(); // Sprungzeit passt zum Tempo
     m.style.transitionDuration = travel + 'ms'; m.style.left = (r.left - kr.left + r.width / 2 - 17) + 'px'; m.style.top = (r.top - kr.top - 22) + 'px';
@@ -282,8 +287,9 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => kb.addEventListener(ev, e => { const p = pts.get(e.pointerId); if (!p) return; lift(e.pointerId, p); pts.delete(e.pointerId); }));
   }
   const scr = el.querySelector('#rpcscr');
-  scr.addEventListener('click', e => { const a = e.target.closest('[data-app]'), d = e.target.closest('[data-disk]'), k = e.target.closest('[data-ks]');
-    if (a) { sfx('sel'); if (a.dataset.app === 'spiel') { rpcExit(true); return playOpen(); } rpcGo(a.dataset.app); }   /* v3.276: Spielwiese (Prototyp, 98-spielwiese.js) · v3.282: Disketten-Zweig stand hinter // und lief nie */
+  scr.addEventListener('click', e => { const a = e.target.closest('[data-app]'), d = e.target.closest('[data-disk]'), k = e.target.closest('[data-ks]'), u = e.target.closest('[data-upd]');
+    if (u) { if (!u.disabled) updAct(u.dataset.upd, u.dataset.n); }   // v3.325: Knöpfe im Updater und in der Wiedergabe
+    else if (a) { sfx('sel'); if (a.dataset.app === 'spiel') { rpcExit(true); return playOpen(); } rpcGo(a.dataset.app); }   /* v3.276: Spielwiese (Prototyp, 98-spielwiese.js) · v3.282: Disketten-Zweig stand hinter // und lief nie */
     else if (d) { sfx('sel'); rpcDiskIn(d.dataset.disk); }
     else if (k) { S.settings.keyset = k.dataset.ks; save(); track('rpc_keyset', {id: k.dataset.ks}); rpcKey('key', 2); setTimeout(() => rpcKey('keyup', 2), 80); rpcRender(); } });
   el.querySelector('#rpcglass').addEventListener('pointerdown', () => { if (_rpc.booting) rpcBootDone(); });
@@ -298,10 +304,11 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
 document.addEventListener('visibilitychange', () => { if (document.hidden) rpcHumStop(); else if (rpcOn() && _rpc.power && !_rpc.booting) rpcHumStart(); });
 
 /* ----- DEV-Pult: jede Animation einzeln startbar ----- */
-function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)')); }
+function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)')); }
 function rpcSkipBoot() { if (_rpc.booting) rpcBootDone(); else if (!_rpc.power) { rpcBoot(); rpcBootDone(); } }
 function rpcDev(a) {
   if (a === 'intro') { if (rpcOn()) { _rpc.intro = false; rpcExit(true); } if (typeof introStart === 'function') introStart({replay: true}); return true; }   // v3.324: nur abspielen, Spielstand bleibt
+  if (a.startsWith('upd')) { if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal(); return updDev(a); }   // v3.325 (69-retro-pc-updater.js)
   if (!rpcOn()) { if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal(); rpcModal(); }
   if (a === 'boot') rpcBoot(); else if (a === 'off') rpcPower(false);
   else if (a === 'mon') { rpcSkipBoot(); rpcGo('mon'); }

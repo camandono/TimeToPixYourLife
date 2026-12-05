@@ -16,7 +16,7 @@
 | K | Konzeptdatei (diese Datei), Verlinkung, Regel in `docs/01` | fertig | – | reine Doku, keine Versionsänderung |
 | S1 | Story-Tabelle, Freischaltungen, Migration, Umbenennungen (Magischer Port, Consuetudo IA 13, Pixel Runner) | fertig | v3.323 | `STORY_STEPS`, `66-saga.js`, Migration v8, `tests/saga.test.js` |
 | S2 | Intro Kapitel 0 (B1, B2) | fertig | v3.324 | `86-intro-vm.js`, `69-retro-pc-intro.css`, `tests/intro.test.js` |
-| S3 | Updates am Retro-PC, Updater, Wiedergabe (B3) | offen | | |
+| S3 | Updates am Retro-PC, Updater, Wiedergabe (B3) | fertig | v3.325 | `69-retro-pc-updater.js`, `69-retro-pc-updater.css`, `tests/updater.test.js` |
 | S4 | Trojaner, Fehl-Update, Port (B4) | offen | | |
 | G1 | Spiele-Register, stabile IDs, einheitliches Ereignis, Altdaten | offen | | baut auf `GAME_META` / `S.gameStats` auf (siehe 7.1) |
 | G2 | Gameboard im Statistik-Reiter | offen | | |
@@ -339,6 +339,9 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 |---|---|---|---|---|---|---|---|
 | B1 | `86-intro-vm.js`, `69-retro-pc-intro.css` | erster Start (`welcome` → `introNeeded`) | cover (Retro-PC, `rpcopen`) | ~12 s, überspringbar | 390×844, 844×390, 360×640 zu 0,25 / 0,9 / 2,6 / 5,2 / 7 / 9,5 / 12 / 14,5 s und Fertig-Bild; reduziert 0,3 / 1,5 s | Treiber-Absturz beim Fertig-Bild (Ei-Sprite ohne Farben) behoben; Balken als 20 Segmente statt Streifen (keine halben Blöcke); „SETUP“ auf eigene Zeile (brach bei 360 px mitten im Wort); VM-Fenster lässt unten Platz für „Überspringen“ (quer) | echtes Handy nicht geprüft; Töne nur am Rechner nicht hörbar geprüft |
 | B2 | `86-intro-vm.js` (`introGo`), `69-retro-pc-intro.css` | „JETZT STARTEN“ | cover | 1,15 s Zoom + 0,16 s Blitz + 0,42 s Aufdecken | 390×844 zu 0,2 / 0,3 / 0,4 / 0,6 / 0,7 / 0,8 / 0,9 / 1,0 / 1,05 / 1,2 / 1,25 / 1,4 / 1,7 s; 844×390 bei 0,9 s; reduziert 0,12 / 0,6 s | Überblenden von Schrift über die App ersetzt durch eigene Phosphor-Schicht über allem; Zoom-Kurve gleichmäßiger und Blitz später, damit man das Hineinfahren sieht | echtes Handy (Leistung beim Skalieren) nicht geprüft |
+| B3a | `69-retro-pc-updater.js` (`updBurn`), CSS dazu | Updater → „… BRENNT DEN CODE“ | cover | 0,9 s Einlegen + 7,2 s Brennen + 0,7 s Auswurf, überspringbar | 390×844 zu 0,15 / 0,45 / 0,8 / 1,5 / 3,5 / 6 / 8,3 / 8,7 / 9,1 s; 844×390 und 360×640 gleiche Zeiten; reduziert 0,2 / 0,9 s; Gehäuse-Ausschnitt einzeln vergrößert | Überspringen lag über der Prozentanzeige (Platz unten, quer oben); Code-Zeilen nur mit Zeichen, die die Tastatur hat | quer: Code-Fläche sehr flach (Tastatur nimmt die Höhe), Balken und Kopf sichtbar |
+| B3b | `69-retro-pc-updater.js` (`updInstall`, `updReboot`) | „EINLEGEN & INSTALLIEREN“ | cover | 0,9 s + 5,6 s Installer + 1,9 s Neustart, überspringbar | 390×844, 844×390, 360×640 zu 0,3 / 0,8 / 1,5 / 3,5 / 6,2 / 7 / 7,6 / 8,2 / 9 s; reduziert 0,2 / 0,9 s | VM-Fenster nutzt die Intro-Stile (`.ivm` statt `#introvm`) | Pixelmonster unten links ist klein (34 px) |
+| B3c | `69-retro-pc-updater.js` (`updSaverScene`) | erstes Update 1 / Wiedergabe Kapitel 1 | cover | 1,7 s Einschlafen + 5,2 s Schweben, Antippen oder Überspringen kürzt | 390×844, 844×390, 360×640 zu 10,5 / 12 / 14,2 / 15,5 s und Endkarte; reduziert Endkarte | Kurzfassung zeigte die Karte nicht (Rückgabewert) – behoben; Wortbruch in der Karte behoben | – |
 
 ---
 
@@ -356,4 +359,5 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | O8 | Übergang bis S4: Update 2 installiert vorerst normal und öffnet dabei den Port (Text „Update 2 hat eine Lücke ins System gerissen“). Das Scheitern bei 99 % mit Trojaner-Szene kommt in S4. | Hinweis (S1) |
 | O9 | Schreibweise: Die App zeigt „PIXEL-OS“ (mit Bindestrich, Pixelschrift), das Konzept sagt „Pixel OS“. Vorschlag: in der Oberfläche „PIXEL-OS“ lassen und nur das Konzept angleichen. | offen |
 | O10 | Spieler mit Update 1 hatten den Port schon. Bei ihrem Update 2 läuft später (S4) trotzdem die Trojaner-Szene, der Port ist dann schon offen. | Hinweis (S1) |
-| O11 | Retro-PC im Querformat: Die untere Leiste mit der Plakette liegt außerhalb des Bildes (war schon vor v3.323 so). | offen |
+| O11 | Retro-PC im Querformat: Die untere Leiste mit der Plakette ist ausgeblendet (war schon vor v3.323 so). Seit v3.325 wird sie während einer Update-Szene schmal gezeigt, damit man die Laufwerke sieht. | teilweise |
+| O12 | Seit v3.325 ist der Datenträger immer eine 5¼″-Diskette (das Update läuft am Retro-PC). Die Pixel-Kassette der Konsole entfällt dafür. | Hinweis (S3) |

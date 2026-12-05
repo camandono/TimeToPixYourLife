@@ -82,3 +82,10 @@
 4. Erster Start = Willkommen-Fenster. 7. Intro im Retro-PC vor dem Onboarding (B1, B2). 9. Neue Spieler sehen ~12 s Intro (überspringbar); bestehende nie.
 10. `npm run verify` 611/611; Playwright-Frames in drei Größen und mit „Bewegung reduzieren“ (Protokoll in `docs/26` §9). Gefunden und behoben: Start-Knopf ohne Funktion (Ei-Sprite ohne Farben warf beim Zeichnen), Intro startete während des Boots vor dem Laden späterer Module (jetzt per setTimeout), halbe Balken-Blöcke, Wortbruch bei 360 px, Text-Überblendung beim Aufdecken.
 12. Echtes Handy nicht geprüft (Zoom-Leistung, Töne, Zurück-Taste nativ).
+
+### S3 – Updates am Retro-PC (v3.325, ~17:30)
+1. S3 · 2. 05.12.2026 · 3. neu `src/js/69-retro-pc-updater.js`, `src/css/69-retro-pc-updater.css`, `tests/updater.test.js`; geändert `66-pixel-update.js` (`fwModal`, `fwBurn`, `fwInstall`, `fwInstallDone(viaRpc)`, `fwMedium`, Diskette), `69-retro-pc.js` (`_rpc.after`, Programme, `rpcMon(on, opt)`, `rpcTyping`, `rpcExit`, DEV), `43-view-pet.js` (Knopf „Update“), `11-data-sprites.js` (`floppy`), `74-patches-v3.33-v3.50.js` (`appBack`), `69-retro-pc-intro.css` (`.ivm`), `66-pixel-update.css` (altes Fenster entfernt)
+4. Update-Fenster + LCD-Animationen. 7. Updater-Programm mit Szenen B3 und Wiedergabe. 8. D-010.
+9. Update-Wege führen in den Retro-PC; nach Update 1 kommt statt Fenster die Schoner-Szene. Spieler, die Update 1 schon haben, können sie in der Wiedergabe ansehen.
+10. Playwright-Frames hoch/quer/klein/reduziert (Protokoll `docs/26` §9). Gefunden und behoben: Kurzfassung der Schoner-Szene wurde überschrieben, Überspringen über der Prozentzahl, Wortbruch in Karte und Updater bei 360 px.
+12. Echtes Handy nicht geprüft (Töne der Laufwerke, Zurück-Taste nativ).

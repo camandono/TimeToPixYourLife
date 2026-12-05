@@ -119,3 +119,14 @@ Weitere offene Punkte:
 - **Überspringen** (Knopf unten rechts) springt zu „JETZT STARTEN“; starten muss man selbst. **Bewegung reduzieren:** alle Zeilen sofort, kein Aufspringen, kein Zoom – kurzes Ausblenden.
 - Dauer ohne Überspringen etwa 12 Sekunden (BIOS ~2,5 s, Konsole ~4 s, Setup ~4 s, Neustart ~1,5 s) plus Zoom 1,3 s.
 - DEV: Retro-PC-Pult → „Intro … abspielen“ (`rpcDev('intro')` → `introStart({replay: true})`, ändert den Spielstand nicht).
+
+## v3.325 – Updater und Wiedergabe (Story S3, `69-retro-pc-updater.js`)
+
+- Zwei neue Programme auf dem Desktop: **Updater** (`upd`, Symbol 5¼″-Diskette, rotes „!“ wenn `fwShowBtn()`) und **Wiedergabe** (`rep`, Film mit Play). `rpcRender` gibt sie an `updRender`/`repRender` weiter, Knöpfe tragen `data-upd` (Klick-Verteilung in `rpcModal`).
+- `_rpc.after = {app, then}`: Programm, das nach dem Einschalten statt des Desktops startet (`rpcBootDone`). So öffnet `updOpen()` den PC direkt im Updater; `fwModal()` ruft nur noch `updOpen()`.
+- **Brennen:** `fwBurn` → `updBurnScene` → Diskette ins Laufwerk A (`.upddisk` im ersten `.rpcslot`, CSS-Fahrt in 9 Stufen), Tastatur an, `rpcMon(true, {list, alive})` tippt Programmcode (eigene Satzliste der Reihe nach, sonst wie „Monster tippt“), Balken 20 Stufen über 7,2 s, Laufwerkslampe (`.rpcslot.busy`) + Knattern, Auswurf mit grünem Etikett → `fwBurnDone`.
+- **Installieren:** `fwInstall` → `updInstallScene` → Diskette ins Laufwerk B, PIXEL-VM-Fenster (gleiche Klassen `.ivm` wie das Intro), nervöses Pixelmonster unten links, Neustart-Zeilen → `fwInstallDone(true)` (zeigt dann kein Fenster, gibt den Story-Schritt zurück).
+- **Freischalt-Szenen** stehen in `UPD_SCENES` (Schlüssel = `STORY_STEPS[].scene`). Bisher `upd_saver`: Röhre dunkelt ab (Zzz), Schoner-Text schwebt 5,2 s drehend über den Schirm, dann Karte mit „JETZT ANSEHEN“/„WEITER“. Schritte ohne eigene Szene zeigen ihr altes Fenster nach dem Verlassen.
+- Während einer Szene: `#rpc.updbusy` blendet X/DESKTOP/AUS aus, `rpcExit` geht nicht, „ÜBERSPRINGEN ›“ und Android-Zurück (`appBack` → `updSkip`) springen ans Ende des Abschnitts. Querformat: Gehäuse wird für die Szene schmal eingeblendet, Überspringen sitzt oben.
+- `rpcTyping()` ersetzt die Abfrage `RPC_TYPING.includes(app)`: beim Brennen tippt die Tastatur auch im Updater.
+- DEV-Pult Retro-PC: Updater öffnen, Szene Brennen/Installieren/Schoner (alle als Wiedergabe, ändern nichts).

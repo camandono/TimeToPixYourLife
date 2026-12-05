@@ -4,6 +4,20 @@
 
 ---
 
+## v3.325 – Story S3: Updates am Retro-PC, Updater, Wiedergabe (05.12.2026)
+
+- **Programm „Updater“** am Retro-PC (neu `69-retro-pc-updater.js`, `69-retro-pc-updater.css`): Code-Stand, Diskette kaufen, Brennen, Einlegen & Installieren. Rotes „!“ am Desktop-Symbol, wenn ein Update fällig ist. Alle Wege zum Update führen hierher (`fwModal` öffnet den Updater): Symbol im Zimmer, Shop → Gerät, Rucksack und neuer Knopf **„Update“** unter UPDATE-FUNKTIONEN im Pixel-Reiter (Kopf zeigt „UPDATE BEREIT“).
+- **B3 Brennen:** Leere 5¼″-Diskette rutscht ins Laufwerk A am Gehäuse, das Pixelmonster hüpft über die Tastatur und tippt Programmcode, Balken in 20 Stufen, rote Laufwerkslampe, Knattern, gebrannte Diskette kommt heraus.
+- **B3 Installieren:** Diskette ins Laufwerk B, im Schirm öffnet sich die PIXEL-VM mit dem Installer (Treiber-Sprüche), das Pixelmonster schaut nervös zu, Neustart „PIXEL OS 1.0“.
+- **Freischalt-Szene Schoner** (nur beim ersten Mal): Die Röhre schläft ein, dein Schoner-Text schwebt drehend über den Schirm, dann „JETZT ANSEHEN“ (startet den Bildschirmschoner) oder „WEITER“. Ersetzt das Fenster „Neu freigeschaltet!“ nach Update 1.
+- **Programm „Wiedergabe“:** Kapitel 0 (Intro) und Kapitel 1 (ganze Update-Szene) nochmal ansehen, Spielstand bleibt. Gesperrte Kapitel zeigen „???“.
+- Überspringen-Knopf in jeder Szene, Android-Zurück überspringt ebenfalls; X/DESKTOP/AUS während der Szene ausgeblendet. Kurzfassung bei „Bewegung reduzieren“.
+- Datenträger ist jetzt immer die 5¼″-Diskette (vorher Kassette/Mini-Diskette je Gehäuse). Preise, Code-Bedarf und Schonfrist unverändert. Die alten LCD-Animationen bleiben nur als Rückfall.
+- DEV: Retro-PC-Pult → Updater öffnen, Szenen Brennen/Installieren/Schoner als Wiedergabe.
+- Tests: neu `tests/updater.test.js` (6), `pixel-update.test.js` angepasst (Datenträger).
+
+---
+
 ## v3.324 – Story S2: Intro „Das leere Gerät“ (Kapitel 0) (05.12.2026)
 
 - **Erster Start im Retro-PC** (neu `86-intro-vm.js`, `69-retro-pc-intro.css`): BIOS, Konsole findet keine VM und legt die PIXEL-VM an, Pixel OS 0.9 wird installiert (Balken, Treiber-Sprüche, Neustart), dann „Pixel OS wurde installiert – JETZT STARTEN“. Der Knopf zoomt in die Röhre, ein Phosphor-Blitz deckt das Spiel auf, danach folgt das bestehende Onboarding.

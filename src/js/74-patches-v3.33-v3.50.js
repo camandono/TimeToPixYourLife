@@ -396,6 +396,7 @@ function modalStepBack() {
 }
 function appBack() {
   if (typeof introActive === 'function' && introActive()) return;   // v3.324: Intro (Kapitel 0) – Zurück ist gesperrt
+  if (typeof updSkip === 'function' && rpcOn() && updSkip()) return;   // v3.325: Update-Szene am Retro-PC – Zurück überspringt sie (Ergebnis bleibt gleich)
   if (typeof snkBack === 'function' && snkBack()) return;   // v3.313: Snake auf dem Gerät – Zurück beendet es
   if (typeof _cz !== 'undefined' && _cz && !_cz.restore && typeof czRestore === 'function') { czRestore('user'); return; } // v3.256: Zerstörung draußen – Zurück räumt auf (wie Antippen)
   if (typeof saverActive === 'function' && saverActive()) { saverStop(); return; }   // v3.265: Bildschirmschoner läuft – Zurück beendet ihn
