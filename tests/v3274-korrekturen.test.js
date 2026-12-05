@@ -46,7 +46,7 @@ test('Einstellungen: Übersicht nur Menü, Unterseiten zeigen genau ihre Panels'
   assert.equal(vis(), '');
   assert.ok(a.ev(`document.querySelectorAll('#modalRoot .setrow').length`) >= 10);
   a.ev(`settingsSec = 'PIXELMONSTER'; settingsModal(); null`); assert.equal(vis(), 'PIXELMONSTER');
-  a.ev(`settingsSec = 'BACKUP'; settingsModal(); null`); assert.equal(vis(), 'SPEICHER & SICHERUNG|VERSCHLÜSSELUNG|BACKUP|SICHERUNGS-VERSIONEN');
+  a.ev(`settingsSec = 'BACKUP'; settingsModal(); null`); assert.equal(vis(), 'SPEICHER & SICHERUNG|VERSCHLÜSSELUNG|SICHERUNGS-VERSIONEN|BACKUP');
   a.ev(`settingsSec = 'KLANG'; settingsModal(); null`); assert.equal(vis(), 'KLANG');
   a.ev(`settingsSec = 'GIBTS NICHT'; settingsModal(); null`); assert.equal(vis(), '', 'unbekannte Unterseite → Übersicht');
 });

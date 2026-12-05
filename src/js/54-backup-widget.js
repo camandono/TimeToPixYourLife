@@ -122,18 +122,18 @@ async function fillStorageInfo(body) {
 function backupPanelHTML() {
   const B = bkCfg(); const nat = isNativeApp(); const last = B.last ? new Date(B.last) : null;
   const lastTxt = last ? `${deDate(fmtD(last))}, ${pad(last.getHours())}:${pad(last.getMinutes())} Uhr` : 'noch nie';
-  return storagePanelHTML() + bkCryptPanelHTML() + `<div class="panel" style="margin:0 0 10px"><h3>BACKUP</h3>
+  return storagePanelHTML() + bkCryptPanelHTML() + `<div class="panel" style="margin:0 0 10px"><h3>SICHERUNGS-VERSIONEN</h3>
+    <div id="rotCore"><small class="muted">Lädt …</small></div>
+    <div id="rotExtra"><small class="muted">Lädt …</small></div>
+    </div>
+    <div class="panel" style="margin:0 0 10px"><h3>BACKUP</h3>
     <div class="bkstat ${B.err && nat ? 'bad' : ''}"><b>${nat ? (B.auto === 'off' ? '⏸ Auto-Backup aus' : '✅ Auto-Backup aktiv') : 'ℹ️ Auto-Backup nur in der Handy-App'}</b>
       <small>Letztes Backup: ${lastTxt}${B.where ? ' · ' + esc(B.where) : ''}${B.err && nat ? '<br>Problem: ' + esc(B.err) : ''}</small></div>
     ${nat ? `<div class="field"><label>Automatisch sichern</label><div class="optrow">${[['daily', 'Täglich'], ['weekly', 'Wöchentlich'], ['off', 'Aus']].map(([v, n]) => `<button data-bka="${v}" class="opt ${B.auto === v ? 'on' : ''}">${n}</button>`).join('')}</div></div>
       <p class="hint">Die Dateien landen im Handy-Ordner <b>Dokumente/PixelYou</b> und bleiben auch erhalten, wenn die App gelöscht wird${bkEncOn() ? ' – verschlüsselt' : ' – <b>unverschlüsselt</b> (siehe Verschlüsselung)'}. Die ${B.keep} neuesten werden behalten.</p>` : ''}
     <div class="devgrid">${nat ? '<button class="btn pri" id="bknow">💾 Jetzt sichern</button>' : ''}<button class="btn" id="bkshare">${nat ? '📤 Teilen (Drive, Mail…)' : '📋 Backup-Code kopieren'}</button><button class="btn" id="bkfile">📂 Aus Datei laden</button><button class="btn" id="simp">⌨️ Code einfügen</button></div>
     <div class="devgrid mt"><button class="btn sm" id="errlog">🪲 Fehlerprotokoll kopieren</button>${hasRescued() ? '<button class="btn sm" id="rescued">🛟 Geretteten Stand kopieren</button>' : ''}</div>
-    <div id="bk"></div></div>
-    <div class="panel" style="margin:0 0 10px"><h3>SICHERUNGS-VERSIONEN</h3>
-      <div id="rotCore"><small class="muted">Lädt …</small></div>
-      <div id="rotExtra"><small class="muted">Lädt …</small></div>
-    </div>`;
+    <div id="bk"></div></div>`;
 }
 function bindBackupPanel(body, rerender) {
   fillStorageInfo(body); bindBkCryptPanel(body, rerender);

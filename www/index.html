@@ -11000,7 +11000,7 @@ function rotatePrev() {
     const nowMs = now();
     // Bestehende Rotation laden
     let rotation = [];
-    try { rotation = JSON.parse(localStorage.getItem(KEY + '_rotation') || '[]'); } catch (e) {}
+    try { rotation = JSON.parse(localStorage.getItem(KEY + '_rotation') || '[]'); } catch (e) { logErr('rotatePrev:load', e); }
     // Neue Version hinzufügen
     rotation.unshift({ data: cur, at: nowMs });
     // Auf Maximum beschränken
@@ -11009,7 +11009,7 @@ function rotatePrev() {
     localStorage.setItem(KEY + '_rotation', JSON.stringify(rotation));
     localStorage.setItem(KEY + '_prev', cur); // Kompatibilität: _prev = neueste Version
     localStorage.setItem(KEY + '_prevat', String(nowMs));
-  } catch (e) { /* defekt oder Speicher voll: Kopie bleibt wie sie ist */ }
+  } catch (e) { logErr('rotatePrev:save', e); }
 }
 
 /* Liste aller rotierten Backups für die UI */
@@ -17033,18 +17033,18 @@ async function fillStorageInfo(body) {
 function backupPanelHTML() {
   const B = bkCfg(); const nat = isNativeApp(); const last = B.last ? new Date(B.last) : null;
   const lastTxt = last ? `${deDate(fmtD(last))}, ${pad(last.getHours())}:${pad(last.getMinutes())} Uhr` : 'noch nie';
-  return storagePanelHTML() + bkCryptPanelHTML() + `<div class="panel" style="margin:0 0 10px"><h3>BACKUP</h3>
+  return storagePanelHTML() + bkCryptPanelHTML() + `<div class="panel" style="margin:0 0 10px"><h3>SICHERUNGS-VERSIONEN</h3>
+    <div id="rotCore"><small class="muted">Lädt …</small></div>
+    <div id="rotExtra"><small class="muted">Lädt …</small></div>
+    </div>
+    <div class="panel" style="margin:0 0 10px"><h3>BACKUP</h3>
     <div class="bkstat ${B.err && nat ? 'bad' : ''}"><b>${nat ? (B.auto === 'off' ? '⏸ Auto-Backup aus' : '✅ Auto-Backup aktiv') : 'ℹ️ Auto-Backup nur in der Handy-App'}</b>
       <small>Letztes Backup: ${lastTxt}${B.where ? ' · ' + esc(B.where) : ''}${B.err && nat ? '<br>Problem: ' + esc(B.err) : ''}</small></div>
     ${nat ? `<div class="field"><label>Automatisch sichern</label><div class="optrow">${[['daily', 'Täglich'], ['weekly', 'Wöchentlich'], ['off', 'Aus']].map(([v, n]) => `<button data-bka="${v}" class="opt ${B.auto === v ? 'on' : ''}">${n}</button>`).join('')}</div></div>
       <p class="hint">Die Dateien landen im Handy-Ordner <b>Dokumente/PixelYou</b> und bleiben auch erhalten, wenn die App gelöscht wird${bkEncOn() ? ' – verschlüsselt' : ' – <b>unverschlüsselt</b> (siehe Verschlüsselung)'}. Die ${B.keep} neuesten werden behalten.</p>` : ''}
     <div class="devgrid">${nat ? '<button class="btn pri" id="bknow">💾 Jetzt sichern</button>' : ''}<button class="btn" id="bkshare">${nat ? '📤 Teilen (Drive, Mail…)' : '📋 Backup-Code kopieren'}</button><button class="btn" id="bkfile">📂 Aus Datei laden</button><button class="btn" id="simp">⌨️ Code einfügen</button></div>
     <div class="devgrid mt"><button class="btn sm" id="errlog">🪲 Fehlerprotokoll kopieren</button>${hasRescued() ? '<button class="btn sm" id="rescued">🛟 Geretteten Stand kopieren</button>' : ''}</div>
-    <div id="bk"></div></div>
-    <div class="panel" style="margin:0 0 10px"><h3>SICHERUNGS-VERSIONEN</h3>
-      <div id="rotCore"><small class="muted">Lädt …</small></div>
-      <div id="rotExtra"><small class="muted">Lädt …</small></div>
-    </div>`;
+    <div id="bk"></div></div>`;
 }
 function bindBackupPanel(body, rerender) {
   fillStorageInfo(body); bindBkCryptPanel(body, rerender);
@@ -31110,7 +31110,7 @@ function graveyardModal() {
 /* ================= EINSTELLUNGEN ================= */
 let verTaps = 0;
 let settingsSec = null;
-const SET_SECS = {'GERÄT': ['🎮', 'Gerät & Display', 'Rahmen, Gehäuse, Display-Farbe'], 'BEWEGUNG': ['🎞️', 'Animationen & Effekte', 'Feingranulare Steuerung für Bewegungen und Partikel'], 'KLANG': ['🔊', 'Klang, Musik & Geräusche', 'Allgemein, Musik, Tasten, Pixelmonster-Geräusche'], 'ERINNERUNGEN': ['🔔', 'Erinnerungen', 'Quest- und Pixelmonster-Benachrichtigungen'], 'PIXELMONSTER': ['👾', 'Pixelmonster', 'Aussehen, Eigenleben, Sprechblasen, Morgenruhe, Draußen'], 'SCHLAF & TAG': ['😴', 'Schlaf & Tagesbeginn', 'Schlafenszeiten, Wochenende, wann ein neuer Tag beginnt'], 'PAUSE & SCHONUNG': ['🛟', 'Pause & Schonung', 'Normal, Schonmodus, Ruhemodus, Pause · Magische Bohne'], 'SENSOREN': ['📡', 'Sensoren & Daten', 'Schrittzähler, Health Connect, Wetter'], 'DATENSCHUTZ': ['🔒', 'Datenschutz', 'Tagebuch, Finanzen & Fotos mit Fingerabdruck schützen'], 'WIDGET': ['📱', 'Handy-Widget', 'Pixelmonster & Quests auf dem Startbildschirm'], 'BACKUP': ['💾', 'Backup', 'Automatisch sichern & wiederherstellen'], 'SICHERUNGS-VERSIONEN': ['🕘', 'Sicherungs-Versionen', 'Automatische Rotation der letzten 5 Stände (Kern & Extras)'], 'GEFAHRENZONE': ['⚠️', 'Zurücksetzen', 'Alles löschen und neu starten']};
+const SET_SECS = {'GERÄT': ['🎮', 'Gerät & Display', 'Rahmen, Gehäuse, Display-Farbe'], 'BEWEGUNG': ['🎞️', 'Animationen & Effekte', 'Feingranulare Steuerung für Bewegungen und Partikel'], 'KLANG': ['🔊', 'Klang, Musik & Geräusche', 'Allgemein, Musik, Tasten, Pixelmonster-Geräusche'], 'ERINNERUNGEN': ['🔔', 'Erinnerungen', 'Quest- und Pixelmonster-Benachrichtigungen'], 'PIXELMONSTER': ['👾', 'Pixelmonster', 'Aussehen, Eigenleben, Sprechblasen, Morgenruhe, Draußen'], 'SCHLAF & TAG': ['😴', 'Schlaf & Tagesbeginn', 'Schlafenszeiten, Wochenende, wann ein neuer Tag beginnt'], 'PAUSE & SCHONUNG': ['🛟', 'Pause & Schonung', 'Normal, Schonmodus, Ruhemodus, Pause · Magische Bohne'], 'SENSOREN': ['📡', 'Sensoren & Daten', 'Schrittzähler, Health Connect, Wetter'], 'DATENSCHUTZ': ['🔒', 'Datenschutz', 'Tagebuch, Finanzen & Fotos mit Fingerabdruck schützen'], 'WIDGET': ['📱', 'Handy-Widget', 'Pixelmonster & Quests auf dem Startbildschirm'], 'BACKUP': ['💾', 'Backup', 'Automatisch sichern & wiederherstellen'], 'GEFAHRENZONE': ['⚠️', 'Zurücksetzen', 'Alles löschen und neu starten']};
 function devicePreview(box) {
   try { lcdPalette(); const cv = lcdSnapshot(); const url = cv.toDataURL();
     box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><img src="${url}" alt="" style="width:100%;height:100%;image-rendering:pixelated;display:block"></div>`)}</div><small>VORSCHAU</small>`;
