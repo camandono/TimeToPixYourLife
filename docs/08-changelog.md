@@ -4,6 +4,23 @@
 
 ---
 
+## v3.311 – Ausbruch: spannendes Auftauchen aus dem Loch (05.12.2026, nur Entwicklermodus)
+
+- **Auftauchen in vier Schritten** (`src/js/65-welt-ausbruch.js`, Zeiten `AUSB.eCrouch/eBlast/eImpact`, `emergeDur` 1,4 s → 2,3 s): ① **Spähen** – die Figur schaut winzig und neugierig aus dem leeren Loch, schaut sich um, Augen groß, Lichtstrahlen flackern. ② **Ducken** – Loch bebt, Figur quetscht sich zusammen und zittert, das Licht steigt. ③ **Absprung** – Salto aus dem Loch, gestreckt, größer als später (1,35×), Blitz, doppelter Druckring, Funken und ein **Funkenschweif** in den Farben des Pixelmons; Arme zappeln, Mund schreit. ④ **Landung** – Aufprall mit zwei Federhüpfern (Quetschen bei jedem Bodenkontakt), Staubwolken am Boden, kleiner Blitz.
+- Neue Töne und Vibration je Schritt (Rumpeln beim Spähen, „evolve“ beim Absprung, „boing“ bei der Landung). Das Loch wackelt beim Ducken (`a.hj`/`a.hjy`), Lichtstrahlen werden stärker (`a.rays`).
+- Die Szenen danach (Staunen, Umschauen, Winken, Tanzen …) laufen unverändert, nur später.
+
+---
+
+## v3.310 – Ausbruch: die 3D-Figur lebt (05.12.2026, nur Entwicklermodus)
+
+- **Szenen statt Dauerwackeln** (`ausbLife`, `AUSB_ACT` in `src/js/65-welt-ausbruch.js`): Nach dem Landen staunt das Pixelmon (Schreck-Hüpfer, Hände vor dem Gesicht, großer Mund), schaut sich um (Kopf und Körper drehen, Hand über den Augen, Hand auf der Hüfte), winkt Hallo (Kopf geneigt, fröhlich zugekniffene Augen, Schwanz wedelt), zeigt auf dich und redet (Lehnen zur Kamera, Mund klappt), tanzt im Takt (Hüpfer mit Quetschen/Strecken, Arme wechseln, Wiegen, Flügel/Ohren), verbeugt sich, zwinkert und winkt Tschüss.
+- **Mimik:** Mund (`mouth`) öffnet/schließt/grinst, Augen weiten sich, kneifen fröhlich, blinzeln (manchmal doppelt) und zwinkern; Ohren, Flügel und Schwanz reagieren je Szene.
+- **Pixel-Emotes und Sprechblasen** (`ausbEmote`, `ausbBubble`, `AUSB_EMO`, `AUSB_SAY`) folgen dem Kopf der Figur: „!“, „?“, Herz, Note; Blasen „Wow … echt?!“, „Hallo!“, „Du bist echt!“, „Bis bald!“. Dazu leise Pixelmon-Sounds je Szene und Tanz-Takt.
+- Verweildauer `AUSB.stay` von 7 s auf 10,4 s. Der Ganzkörper-Dreher ist entfallen (Drehungen kommen aus den Szenen); beim Verabschieden dreht sich die Figur weiterhin einmal beim Wegfliegen.
+
+---
+
 ## v3.309 – Stick Bridge ersetzt Pixel-Pong (05.12.2026)
 
 - **Neues Minispiel „Stick Bridge“** (`src/js/85-spiele-stick-bridge.js`): Finger gedrückt halten, der Stock wächst; loslassen, er kippt als Brücke zur nächsten Insel. Zu kurz oder zu lang = Absturz. Roter Punkt in der Inselmitte = „PERFEKT“ (+2 Punkte).

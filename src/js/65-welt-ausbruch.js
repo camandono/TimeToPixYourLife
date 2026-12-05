@@ -11,9 +11,13 @@
      (3D-Figur, durchsichtig) · Vorder-Leinwand (Scherben, Funken, Blitze). Dazu ein kleiner ■-Knopf oben rechts (Esc geht auch).
    - Die 2D-Figur draußen ist währenddessen unsichtbar (`o.hidden`) und wird danach per `walkPoof` zurückgesetzt. Endet der
      Ausflug (Tor zu, Zeit um), räumt die Animation sofort auf.
-   - Zeiten (Sekunden) stehen in AUSB; die Verweildauer der 3D-Figur ist AUSB.stay. */
-const AUSB = { crouch: .6, hit1: 1.45, rec1: 2.25, crouch2: 2.85, hit2: 3.4, brk: 3.75, shrink: 4.3, emerge: 4.55, emergeDur: 1.4, stay: 7, leaveDur: .85, closeDur: .8 };
+   - Zeiten (Sekunden) stehen in AUSB; die Verweildauer der 3D-Figur ist AUSB.stay (v3.310: 10,4 s). Auftauchen (v3.311, 2,3 s): Spähen → Ducken → Absprung mit Salto → Landung (AUSB.eCrouch/eBlast/eImpact). Szenen der Figur: AUSB_ACT, Sprechblasen AUSB_SAY, Emotes AUSB_EMO. */
+const AUSB = { crouch: .6, hit1: 1.45, rec1: 2.25, crouch2: 2.85, hit2: 3.4, brk: 3.75, shrink: 4.3, emerge: 4.55, emergeDur: 2.3, eCrouch: .6, eBlast: 1.0, eImpact: 1.75, stay: 10.4, leaveDur: .85, closeDur: .8 };
 let _ausb = null;
+/* v3.310: Szenen der 3D-Figur nach dem Landen (Sekunden ab AUSB.settle). Jede Szene hat eigene Gesten, Mimik, Emotes und Sprechblase. */
+const AUSB_ACT = { amaze: [.35, 1.95], look: [2.0, 3.6], hello: [3.7, 5.2], point: [5.3, 6.8], dance: [6.9, 8.8], bye: [8.9, 10.4] };
+const AUSB_SAY = [[.45, 1.9, 'Wow … echt?!'], [3.8, 5.1, 'Hallo!'], [5.4, 6.8, 'Du bist echt!'], [9.0, 10.3, 'Bis bald!']];
+const AUSB_EMO = [['!', .35, 1.15], ['?', 2.1, 3.4], ['H', 3.8, 5.1], ['N', 6.9, 8.8], ['H', 9.55, 10.3]];   // Emote: ! ? H=Herz N=Note
 
 const ausbE3 = u => 1 - Math.pow(1 - u, 3);
 const ausbI3 = u => u * u * u;
@@ -146,12 +150,12 @@ function ausbHolePoly(rnd, R) {
 }
 function ausbHole(c, a, u, t) {
   if (u <= 0) return;
-  const v = a.holePoly, x0 = a.hole.x, y0 = a.hole.y, R = a.holeR;
+  const v = a.holePoly, x0 = a.hole.x + (a.hj || 0), y0 = a.hole.y + (a.hjy || 0), R = a.holeR;
   const path = () => { c.beginPath(); v.forEach((q, i) => { const x = x0 + q[0] * u, y = y0 + q[1] * u; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   c.save(); path();
   const g = c.createRadialGradient(x0, y0, 0, x0, y0, R * 1.25 * u + 1); g.addColorStop(0, '#04020a'); g.addColorStop(.6, '#120a22'); g.addColorStop(1, '#40306a');
   c.fillStyle = g; c.fill(); c.clip();
-  c.globalAlpha = .12 * u; c.fillStyle = '#ffe6a8';   // warmes Licht der echten Welt
+  c.globalAlpha = Math.min(.6, .12 * u * (1 + 3.5 * (a.rays || 0))); c.fillStyle = '#ffe6a8';   // warmes Licht der echten Welt
   for (let i = 0; i < 7; i++) { const an = t * .35 + i * .8976, wd = .16; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + Math.cos(an - wd) * R * 1.6, y0 + Math.sin(an - wd) * R * 1.6); c.lineTo(x0 + Math.cos(an + wd) * R * 1.6, y0 + Math.sin(an + wd) * R * 1.6); c.closePath(); c.fill(); }
   c.restore();
   c.save(); path(); c.lineJoin = 'round'; c.strokeStyle = 'rgba(0,0,0,.65)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = 'rgba(255,236,190,.95)'; c.lineWidth = 2.5; c.stroke(); c.restore();
@@ -172,43 +176,96 @@ function ausbSparks(a) {
 
 /* ---------- Leben in der 3D-Figur: Körperteile per Name bewegen (arm-left/right, foot-left/right, head, eye-left/right, wing-*, tail, ear) ---------- */
 function ausbBones(m) {
-  const B = { arms: [], feet: [], wings: [], tails: [], eyes: [], ears: [], head: null }, sv = (o, side) => ({ o, r: o.rotation.clone(), p: o.position.clone(), s: o.scale.clone(), side: side || 0 });
+  const B = { arms: [], feet: [], wings: [], tails: [], eyes: [], ears: [], mouths: [], head: null }, sv = (o, side) => ({ o, r: o.rotation.clone(), p: o.position.clone(), s: o.scale.clone(), side: side || 0 });
   m.traverse(o => {
     const n = o.name || '';
     if (n === 'head') B.head = sv(o);
     else if (n === 'arm-left' || n === 'arm-right') B.arms.push(sv(o, n === 'arm-left' ? 1 : -1));
     else if (n === 'foot-left' || n === 'foot-right') B.feet.push(sv(o, n === 'foot-left' ? 1 : -1));
     else if (n === 'wing-left' || n === 'wing-right') B.wings.push(sv(o, n === 'wing-left' ? 1 : -1));
-    else if (n === 'eye-left' || n === 'eye-right') B.eyes.push(sv(o));
+    else if (n === 'eye-left' || n === 'eye-right') B.eyes.push(sv(o, n === 'eye-left' ? 1 : -1));
+    else if (n === 'mouth') B.mouths.push(sv(o));
     else if (n === 'ear') B.ears.push(sv(o, B.ears.length % 2 ? -1 : 1));
     else if (n === 'tail') B.tails.push(sv(o));
   });
   return B;
 }
-/* Liefert { sq: Quetschen/Strecken des Körpers, hop: Hüpfhöhe in Pixel } und stellt die Körperteile für Zeit t ein. */
+/* v3.310: Die 3D-Figur lebt – Szenen (AUSB_ACT): staunen (Hände ansehen) → umschauen → Hallo winken → auf dich zeigen und reden →
+   tanzen → verbeugen, zwinkern, Tschüss. Körperteile werden über ihre Namen bewegt (Arme, Füße, Kopf, Augen, Mund, Flügel, Schwanz, Ohren).
+   Liefert { sq, hop, dx, dyaw, dpit, droll, zs }: Quetschen/Strecken, Hüpfhöhe (Pixel), seitliches Wiegen (Pixel), Körper-Drehung/-Neigung/-Rolle, Größenzuschlag. */
 function ausbLife(a, t) {
-  const T = a.T, B = a.bones, vh = a.vh; if (!B) return { sq: 0, hop: 0 };
-  const win = (t0, t1) => Math.sin(Math.PI * clamp((t - t0) / (t1 - t0), 0, 1));
-  const emerging = t < T.settle, em = emerging ? 1 - ausbIO(clamp((t - T.emerge - .7) / .7, 0, 1)) : 0;   // wildes Zappeln beim Herauskommen, klingt ab
-  const wv = Math.max(win(T.settle + .4, T.settle + 2.6), win(T.leave0 - 1.8, T.leave0 + .3)), ca = t - T.settle;   // Winken: Hallo und Tschüss
+  const T = a.T, B = a.bones, vh = a.vh, vw = a.vw, R0 = { sq: 0, hop: 0, dx: 0, dyaw: 0, dpit: 0, droll: 0, zs: 1 }; if (!B) return R0;
+  const ca = t - T.settle, sm = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const emerging = t < T.settle, eE = t - T.emerge, em = emerging ? (eE < T.eBlast ? .25 : 1 - ausbIO(clamp((eE - T.eBlast - .45) / (T.emergeDur - T.eBlast - .5), 0, 1))) : 0;   // Zappeln: leise beim Spähen, wild beim Absprung, klingt bei der Landung ab
+  const act = k => { const [a0, a1] = AUSB_ACT[k], u = (ca - a0) / (a1 - a0); return u <= 0 || u >= 1 ? 0 : sm(u / .18) * sm((1 - u) / .18); };
+  const prog = k => { const [a0, a1] = AUSB_ACT[k]; return clamp((ca - a0) / (a1 - a0), 0, 1); };
+  const wA = act('amaze'), wL = act('look'), wH = act('hello'), wP = act('point'), wD = act('dance'), wB = act('bye'), idle = 1 - Math.min(1, wA + wL + wH + wP + wD + wB);
+  const sw = Math.sin(prog('look') * 6.2832), beat = ca * 2, ph = beat * 3.1416, hb = Math.abs(Math.sin(ph)), ts = Math.sin(ph * .5), wave = Math.max(wH, wB);
+  const bow = Math.sin(Math.PI * clamp((ca - AUSB_ACT.bye[0]) / .7, 0, 1));
+  /* Arme */
   B.arms.forEach(b => {
-    let x = b.r.x + Math.sin(t * 2.3 + b.side) * .06, z = b.r.z + b.side * .05 * Math.sin(t * 2.1);
-    x += em * Math.sin(t * 13 + b.side) * .5; z += b.side * em * (1.3 + Math.sin(t * 16 + b.side * 2) * .8);
-    if (b.side > 0 && wv > 0) { x = ausbLerp(x, -.15, wv); z = ausbLerp(z, b.r.z + 1.9 + Math.sin(t * 14) * .35, wv); }
+    const s = b.side; let x = b.r.x + Math.sin(t * 2.3 + s) * .06 * idle, z = b.r.z + s * .05 * Math.sin(t * 2.1) * idle;
+    x += em * Math.sin(t * 13 + s) * .5; z += s * em * (1.3 + Math.sin(t * 16 + s * 2) * .8);
+    x -= wA * (1.1 + .12 * Math.sin(t * 9)); z += s * wA * .35;                                   // staunen: Hände vor das Gesicht halten, zittern
+    if (s < 0) { x -= wL * 1.7; z += s * wL * .45; } else z += s * wL * .5;                       // umschauen: rechte Hand über die Augen, linke auf die Hüfte
+    if (s < 0) { x -= wP * 1.5; z += s * wP * .1; } else z += s * wP * .55;                       // zeigen: rechter Arm auf dich, linke Hand an die Hüfte
+    if (s < 0) { x -= wH * .5; z += s * wH * .2; }                                                // Hallo: rechte Hand an die Brust
+    z += s * wD * (1.25 + .95 * Math.sin(ph * .5 + (s > 0 ? 0 : Math.PI))); x += wD * Math.sin(ph) * .25;   // tanzen: Arme wechseln hoch/runter
+    if (s > 0 && wave > 0) { x = ausbLerp(x, -.15, wave); z = ausbLerp(z, b.r.z + 1.9 + Math.sin(t * 14) * .35, wave); }   // winken
+    if (s < 0) x += wB * .35;                                                                      // Tschüss: rechter Arm hinter den Rücken
     b.o.rotation.set(x, b.r.y, z);
   });
-  B.feet.forEach(b => { const k = Math.max(0, Math.sin(t * (emerging ? 12 : 4) + (b.side > 0 ? 0 : Math.PI))) * (.04 * em + .008); b.o.position.set(b.p.x, b.p.y + k, b.p.z + k * .6); });
-  if (B.head) { const h = B.head, nod = win(T.settle + .4, T.settle + 2.6) * Math.sin(t * 7) * .12; h.o.rotation.set(h.r.x + Math.sin(t * 2.1) * .08 + nod + em * Math.sin(t * 9) * .15, h.r.y + Math.sin(t * 1.1) * .45 * (1 - em * .6), h.r.z + Math.sin(t * 1.7) * .07 + em * Math.sin(t * 8) * .12); }
-  const bl = (t % 2.7) < .13 ? 1 : 0, wide = em * .18;   // Blinzeln, beim Herauskommen große Augen
-  B.eyes.forEach(b => b.o.scale.set(b.s.x * (1 + wide), b.s.y * (1 + wide) * (1 - .9 * bl), b.s.z));
-  B.wings.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * Math.sin(t * 18) * .5 * (em + .1)); });
-  B.tails.forEach(b => { b.o.rotation.set(b.r.x, b.r.y + Math.sin(t * 7) * .5 * (.45 + em), b.r.z); });
-  B.ears.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * Math.sin(t * 3 + 1) * .12); });
-  /* Körper: Strecken beim Herausschießen, federndes Landen, Atmen, kleine Hüpfer */
-  let sq = -.1 * (emerging ? (1 - ausbE3(clamp((t - T.emerge) / T.emergeDur, 0, 1))) : 0) + .02 * Math.sin(t * 2.6), hop = 0;
-  if (ca >= 0) sq += .18 * Math.exp(-6 * ca) * Math.cos(24 * ca);
-  if (ca > 2.9 && t < T.leave0) { const hu = ((ca - 2.9) % 2.6) / .55; if (hu < 1) { hop = Math.sin(Math.PI * hu) * vh * .035; sq -= .04 * Math.sin(Math.PI * hu); } }
-  return { sq, hop };
+  B.feet.forEach(b => { const k = Math.max(0, Math.sin(t * (emerging ? 12 : wD > 0 ? 8 : 4) + (b.side > 0 ? 0 : Math.PI))) * (.04 * em + .008 + .05 * wD + .02 * wL); b.o.position.set(b.p.x, b.p.y + k, b.p.z + k * .6); });
+  /* Kopf: Blickrichtung, Nicken, Neigen */
+  if (B.head) {
+    const h = B.head, yaw = Math.sin(t * 1.1) * .22 * idle + .9 * wL * sw + .12 * wP * Math.sin(t * 2) - .18 * wH;
+    const pit = Math.sin(t * 2.1) * .08 * idle + em * Math.sin(t * 9) * .15 + .4 * wA - .1 * wL + wP * (.08 + .12 * Math.sin(t * 7)) + wH * .05 * Math.sin(t * 7) + wD * .18 * Math.sin(ph) + .15 * wB + .25 * bow;
+    const rol = Math.sin(t * 1.7) * .07 * idle + em * Math.sin(t * 8) * .12 + .2 * wH + .1 * wP * Math.sin(t * 3) + .15 * wD * ts + .15 * wB;
+    h.o.rotation.set(h.r.x + pit, h.r.y + yaw, h.r.z + rol);
+  }
+  /* Augen: Blinzeln (manchmal doppelt), groß vor Schreck, fröhliches Kneifen, Zwinkern */
+  const bl = (t % 2.7) < .13 || ((t + 1.3) % 5.1) < .11 ? 1 : 0, wide = em * .18 + wA * .3 + wL * .15, hap = Math.max(wH * .85, wD * .85, wB * .5), wk = ca > 9.45 && ca < 9.8 ? 1 : 0;
+  B.eyes.forEach(b => { const ky = (1 + wide) * (1 - .62 * hap) * (1 - .9 * bl) * (b.side < 0 && wk ? .12 : 1); b.o.scale.set(b.s.x * (1 + wide * .8), b.s.y * ky, b.s.z); });
+  /* Mund: Schrei beim Herauskommen, staunendes „O“, Reden, Grinsen */
+  const talk = Math.abs(Math.sin(t * 11)), my = 1 + em * 2.8 + wA * 2.2 + wL * .8 + wH * (.2 + .8 * talk) + wP * 2.2 * Math.abs(Math.sin(t * 9.5)) + wD * 1.2 + wB * .6, mx = 1 + wH * .5 + wD * .9 + wB * .5 - wA * .1 + em * .1;
+  B.mouths.forEach(b => b.o.scale.set(b.s.x * mx, b.s.y * my, b.s.z));
+  B.wings.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * Math.sin(t * 18) * .5 * (em + .1 + wD * .6 + wH * .3)); });
+  B.tails.forEach(b => { b.o.rotation.set(b.r.x, b.r.y + Math.sin(t * (wH + wD > 0 ? 11 : 7)) * .5 * (.45 + em + wD * .8 + wH * .5), b.r.z); });
+  B.ears.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * (Math.sin(t * 3 + 1) * .12 + wA * .3 + wD * .2 * Math.sin(ph))); });
+  /* Körper: Strecken beim Herausschießen, federndes Landen, Atmen, Schreck-Hüpfer, Tanz-Hüpfer mit Quetschen */
+  let sq = .02 * Math.sin(t * 2.6), hop = 0;
+  if (emerging && eE >= 0) {   // Ducken = quetschen, Absprung = strecken, Aufprall = quetschen bei jedem Bodenkontakt
+    if (eE < T.eBlast) sq += .32 * clamp((eE - T.eCrouch) / (T.eBlast - T.eCrouch), 0, 1);
+    else if (eE < T.eImpact) sq -= .24 * (1 - (eE - T.eBlast) / (T.eImpact - T.eBlast));
+    else { const u = (eE - T.eImpact) / (T.emergeDur - T.eImpact); sq += .26 * Math.pow(1 - Math.abs(Math.cos(u * 7)), 3) * Math.exp(-5 * u); }
+  }
+  if (ca >= 0) sq += .06 * Math.exp(-6 * ca) * Math.cos(24 * ca);
+  if (ca > .4 && ca < .9) { const u = (ca - .4) / .5; hop += Math.sin(Math.PI * u) * vh * .05; sq -= .05 * Math.sin(Math.PI * u); }       // Schreck-Hüpfer beim Staunen
+  if (wD > 0) { hop += hb * vh * .045 * wD; sq += wD * (.09 * Math.pow(1 - hb, 4) - .05 * hb); }                                         // Tanzen im Takt (120 bpm)
+  if (wH > 0) hop += Math.abs(Math.sin(t * 7)) * vh * .008 * wH;
+  const dx = vw * (.04 * wL * sw + .025 * wD * ts), dyaw = .5 * wL * sw + .5 * wD * ts - .15 * wP + .2 * wH * Math.sin(t * 3);
+  const dpit = .2 * wP + .07 * wA - .1 * wL + .45 * bow * .6, droll = .12 * wD * ts + .07 * wH * Math.sin(t * 2.4), zs = 1 + .12 * wP + .05 * wA;
+  return { sq, hop, dx, dyaw, dpit, droll, zs };
+}
+
+/* ---------- Emotes (!, ?, Herz, Note) und Sprechblasen im Pixelstil auf der Vorder-Leinwand ---------- */
+const AUSB_GLYPH = { '!': ['.#.', '.#.', '.#.', '...', '.#.'], '?': ['###', '..#', '.##', '...', '.#.'], H: ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'], N: ['.###', '.#..', '.#..', '##..', '##..'] };
+const AUSB_GCOL = { '!': '#ffe14f', '?': '#ffe14f', H: '#ff3d6e', N: '#5ce1e6' };
+function ausbEmote(c, g, x, y, z, u) {   // u 0..1 Lebensdauer: aufpoppen (mit Überschwingen), schweben, ausblenden
+  const rows = AUSB_GLYPH[g], pop = u < .15 ? ausbE3(u / .15) * 1.2 : 1 + .2 * Math.max(0, 1 - (u - .15) / .1), zz = Math.max(2, Math.round(z * pop)), w = rows[0].length * zz, h = rows.length * zz, ox = Math.round(x - w / 2), oy = Math.round(y - h / 2 - u * z * 5);
+  c.save(); c.globalAlpha = clamp((1 - u) / .2, 0, 1);
+  for (let pass = 0; pass < 2; pass++) rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '#') { c.fillStyle = pass ? AUSB_GCOL[g] : '#1a1030'; if (pass) c.fillRect(ox + i * zz, oy + j * zz, zz, zz); else c.fillRect(ox + i * zz - 1, oy + j * zz - 1, zz + 2, zz + 2); } });
+  c.restore();
+}
+function ausbBubble(c, txt, cx, by, vw, u) {
+  const fs = Math.round(clamp(vw / 30, 9, 15)); c.save(); c.font = `${fs}px "Press Start 2P", monospace`; c.textBaseline = 'top';
+  const tw = Math.ceil(c.measureText(txt).width), pad = Math.round(fs * .8), w = tw + pad * 2, h = fs + pad * 2, x = Math.round(clamp(cx - w / 2, 8, vw - w - 8)), y = Math.round(by - h - 12), pop = ausbE3(clamp(u * 6, 0, 1));
+  c.globalAlpha = clamp((1 - u) / .12, 0, 1); c.translate(cx, by); c.scale(pop, pop); c.translate(-cx, -by);
+  const box = (bx, bY, bw, bh, k, col) => { c.fillStyle = col; c.fillRect(bx + k, bY, bw - 2 * k, bh); c.fillRect(bx, bY + k, bw, bh - 2 * k); };
+  box(x - 3, y - 3, w + 6, h + 6, 5, '#1a1030'); box(x, y, w, h, 3, '#fffdf2');
+  const tx = clamp(cx, x + 12, x + w - 12); c.fillStyle = '#1a1030'; c.fillRect(tx - 6, y + h, 12, 3); c.fillRect(tx - 4, y + h + 3, 8, 3); c.fillRect(tx - 2, y + h + 6, 4, 3);
+  c.fillStyle = '#fffdf2'; c.fillRect(tx - 4, y + h - 1, 8, 3); c.fillRect(tx - 2, y + h + 2, 4, 3);
+  c.fillStyle = '#1a1030'; c.fillText(txt, x + pad, y + pad + 1); c.restore();
 }
 
 /* ---------- Pose der Pixel-Figur (reine Funktion der Zeit) ---------- */
@@ -245,7 +302,14 @@ function ausbDraw(a, t) {
   if (!a.e1 && t >= T.hit1) { a.e1 = 1; a.crk1 = ausbCracks(hl.x, hl.y, Math.min(vw, vh) * .3, ausbRng(11)); sfx('crack'); ausbBuzz(30); }
   if (!a.e2 && t >= T.hit2) { a.e2 = 1; a.crk2 = ausbCracks(hl.x, hl.y, Math.hypot(vw, vh) * .62, ausbRng(23)); sfx('shatter'); ausbBuzz([40, 30, 90]); }
   if (!a.e3 && t >= T.brk) { a.e3 = 1; a.shards = ausbShards(a); }
-  if (!a.e4 && t >= T.emerge) { a.e4 = 1; a.spk = ausbSparks(a); sfx('evolve'); ausbBuzz(50); toast(`🌍 ${esc(name)}: „Endlich – die echte Welt!“`, 3200); }
+  /* v3.310 Auftauchen in 4 Schritten: Spähen (Figur schaut winzig aus dem Loch, Licht flackert) → Ducken (Loch bebt, Staub, Licht steigt) →
+     Absprung (Salto aus dem Loch, Funkenschweif, Blitz, Druckring, Figur größer als später) → Landung (Aufprall, 2 Federhüpfer, Staubwolken). */
+  const eT = t - T.emerge, eB = T.eBlast, eL = T.eImpact + .22;
+  if (!a.e4 && eT >= 0) { a.e4 = 1; sfx('hmm'); ausbBuzz([20, 40, 20]); }
+  if (!a.e6 && eT >= eB) { a.e6 = 1; a.spk = ausbSparks(a); a.trail = []; sfx('evolve'); ausbBuzz(60); toast(`🌍 ${esc(name)}: „Endlich – die echte Welt!“`, 3200); }
+  if (!a.e7 && eT >= eL) { a.e7 = 1; a.dust = []; const rr = a.rnd; for (let i = 0; i < 14; i++) a.dust.push({ dx: (rr() - .5) * 2, vy: -(10 + rr() * 30), sz: 6 + rr() * 10, l: .45 + rr() * .3 }); sfx('boing'); ausbBuzz(35); }
+  { const cr = T.eCrouch, ru = eT < 0 ? 0 : eT < cr ? .25 : eT < eB ? .25 + .75 * clamp((eT - cr) / (eB - cr), 0, 1) : 1 - clamp((eT - eB) / 1.4, 0, 1);
+    a.rays = ru; const sh = eT >= cr && eT < eB ? clamp((eT - cr) / (eB - cr), 0, 1) : eT >= 0 && eT < cr ? .2 : 0; a.hj = Math.sin(t * 61) * 4 * sh; a.hjy = Math.cos(t * 47) * 3 * sh; }
   if (!a.e5 && t >= T.leave0) { a.e5 = 1; sfx('swoosh'); }
   const closeU = ausbIO(clamp((t - T.close0) / (T.end - T.close0), 0, 1)), fade = 1 - closeU, holeU = ausbE3(clamp((t - T.brk) / .6, 0, 1)) * (1 - closeU);
   /* Rück-Leinwand: Loch → Sprite (Schweif) → Risse (das Glas liegt davor) */
@@ -266,14 +330,30 @@ function ausbDraw(a, t) {
   const piv = a.piv, sz = a.sz;
   if (t >= T.emerge && t < T.leave1) {
     let s, px, py, z, yaw, pit;
-    const stayYaw = tt => Math.sin((tt - T.settle) * .9) * .5 + ausbIO(clamp((tt - T.settle - .3) / 1.3, 0, 1)) * 6.2832;
-    if (t < T.settle) { const q = ausbE3(clamp((t - T.emerge) / T.emergeDur, 0, 1)); s = ausbLerp(.04, 1, q) * (1 + .08 * Math.sin(q * Math.PI)); px = ausbLerp(hl.x, a.fin.x, q); py = ausbLerp(hl.y, a.fin.y, q); z = ausbLerp(-3.2 * sz.y, 0, q); yaw = -(1 - q) * Math.PI * 3; pit = .12 * (1 - q) + .06; }
-    else if (t < T.leave0) { s = 1 + .025 * Math.sin(t * 2.2); px = a.fin.x; py = a.fin.y + Math.sin(t * 1.8) * 6; z = 0; yaw = stayYaw(t); pit = .08; }
-    else { const q = ausbI3(clamp((t - T.leave0) / (T.leave1 - T.leave0), 0, 1)); s = ausbLerp(1, .04, q); px = ausbLerp(a.fin.x, hl.x, q); py = ausbLerp(a.fin.y, hl.y, q); z = ausbLerp(0, -3.2 * sz.y, q); yaw = stayYaw(T.leave0) + q * 6.2832; pit = .08; }
-    const lf = ausbLife(a, t); py -= lf.hop;
-    piv.visible = true; piv.scale.set(s * (1 + lf.sq * .6), s * (1 - lf.sq), s * (1 + lf.sq * .6)); piv.position.set((px - vw / 2) * a.upp, -(py - vh / 2) * a.upp, z); piv.rotation.set(pit, yaw, 0);
-  } else piv.visible = false;
+    if (t < T.settle) {
+      const e = t - T.emerge, cr = T.eCrouch, bl = T.eBlast, im = T.eImpact, dur = T.emergeDur, fy = a.fin.y - vh * .07;
+      if (e < cr) { const u = ausbE3(e / cr); s = ausbLerp(.05, .3, u); px = hl.x + Math.sin(e * 17) * 3 * u; py = hl.y - u * vh * .03; z = -1.6 * sz.y; yaw = Math.sin(e * 8) * .55; pit = .3; }   // Spähen
+      else if (e < bl) { const u = (e - cr) / (bl - cr); s = ausbLerp(.3, .21, u); px = hl.x + Math.sin(e * 70) * 4 * u; py = hl.y - vh * .03 + u * vh * .014; z = -1.6 * sz.y; yaw = Math.sin(e * 8) * .25 * (1 - u); pit = ausbLerp(.3, .05, u); }   // Ducken
+      else if (e < im) { const u = (e - bl) / (im - bl), q = ausbE3(u); s = ausbLerp(.21, 1.35, q); px = ausbLerp(hl.x, a.fin.x, q); py = ausbLerp(hl.y - vh * .016, fy, q) - Math.sin(Math.PI * u) * vh * .06; z = ausbLerp(-1.6 * sz.y, .15 * sz.y, q); yaw = -(1 - q) * Math.PI * 2; pit = .08 + (1 - q) * Math.PI * 2; if (a.trail) a.trail.push({ x: px, y: py, t, s }); }   // Absprung mit Salto
+      else { const u = (e - im) / (dur - im), dk = Math.exp(-5 * u), bn = Math.abs(Math.cos(u * 7)); s = 1 + .35 * dk * Math.cos(u * 11); px = a.fin.x; py = a.fin.y - vh * .07 * dk * bn; z = .15 * sz.y * dk; yaw = 0; pit = .08; }   // Landung, Federhüpfer
+    }
+    else if (t < T.leave0) { s = 1 + .025 * Math.sin(t * 2.2); px = a.fin.x; py = a.fin.y + Math.sin(t * 1.8) * 4; z = 0; yaw = 0; pit = .08; }
+    else { const q = ausbI3(clamp((t - T.leave0) / (T.leave1 - T.leave0), 0, 1)); s = ausbLerp(1, .04, q); px = ausbLerp(a.fin.x, hl.x, q); py = ausbLerp(a.fin.y, hl.y, q); z = ausbLerp(0, -3.2 * sz.y, q); yaw = q * 6.2832; pit = .08; }
+    const lf = ausbLife(a, t); py -= lf.hop; px += lf.dx * (t >= T.settle ? 1 - (t >= T.leave0 ? ausbI3(clamp((t - T.leave0) / (T.leave1 - T.leave0), 0, 1)) : 0) : 0); yaw += lf.dyaw; pit += lf.dpit; s *= lf.zs;
+    piv.visible = true; piv.scale.set(s * (1 + lf.sq * .6), s * (1 - lf.sq), s * (1 + lf.sq * .6)); piv.position.set((px - vw / 2) * a.upp, -(py - vh / 2) * a.upp, z); piv.rotation.set(pit, yaw, lf.droll);
+    const hh = sz.y / a.upp * s * (1 - lf.sq); a.anc = { x: px, y: py - hh / 2, h: hh };
+  } else { piv.visible = false; a.anc = null; }
   a.r.render(a.sc, a.cam);
+  /* Emotes und Sprechblase folgen dem Kopf der 3D-Figur */
+  if (a.anc && t >= T.settle - .2 && t < T.leave0) {
+    const ca = t - T.settle, an = a.anc, z = Math.max(3, Math.round(an.h / 55));
+    AUSB_EMO.forEach(([g, t0, t1]) => { if (ca >= t0 && ca < t1) ausbEmote(fc, g, an.x + an.h * .30, an.y + an.h * .04, z, (ca - t0) / (t1 - t0)); });
+    AUSB_SAY.forEach(([t0, t1, txt]) => { if (ca >= t0 && ca < t1) ausbBubble(fc, txt, an.x - an.h * .08, an.y - an.h * .02, vw, (ca - t0) / (t1 - t0)); });
+    const ev = a.ev || (a.ev = {}), fire = (k, t0, fn) => { if (!ev[k] && ca >= t0) { ev[k] = 1; fn(); } };
+    fire('a', AUSB_ACT.amaze[0], () => { sfx('hmm'); ausbBuzz(25); }); fire('l', AUSB_ACT.look[0], () => sfx('hmm')); fire('h', AUSB_ACT.hello[0], () => sfx('hi'));
+    fire('p', AUSB_ACT.point[0], () => sfx('yes')); fire('d', AUSB_ACT.dance[0], () => sfx('happy')); fire('b', AUSB_ACT.bye[0], () => sfx('hi'));
+    if (ca >= AUSB_ACT.dance[0] && ca < AUSB_ACT.dance[1]) { const bt = Math.floor(ca * 2); if (a.bt !== bt) { a.bt = bt; if (bt % 2 === 0) sfx('pong'); } }
+  }
   /* Vorder-Leinwand: Scherben, Funken, Ring, Blitze */
   if (a.shards) {
     const age = t - T.brk;
@@ -285,13 +365,23 @@ function ausbDraw(a, t) {
     });
   }
   if (a.spk) {
-    const age = t - T.emerge;
+    const age = t - (T.emerge + T.eBlast);
     if (age >= 0) {
       a.spk.forEach(sp => { if (age > sp.life) return; fc.globalAlpha = clamp(1 - age / sp.life, 0, 1); fc.fillStyle = sp.c; fc.fillRect(Math.round(hl.x + sp.vx * age), Math.round(hl.y + sp.vy * age + 140 * age * age), sp.sz, sp.sz); });
       fc.globalAlpha = 1;
-      if (age < .9) { fc.save(); fc.globalAlpha = (1 - age / .9) * .7; fc.strokeStyle = '#ffffff'; fc.lineWidth = 6 * (1 - age / .9) + 1; fc.beginPath(); fc.arc(hl.x, hl.y, age * vw * 1.1, 0, 6.2832); fc.stroke(); fc.restore(); }
+      for (let k = 0; k < 2; k++) { const ag = age - k * .12; if (ag > 0 && ag < .9) { fc.save(); fc.globalAlpha = (1 - ag / .9) * (k ? .4 : .7); fc.strokeStyle = k ? a.col[0] : '#ffffff'; fc.lineWidth = 6 * (1 - ag / .9) + 1; fc.beginPath(); fc.arc(hl.x, hl.y, ag * vw * 1.1, 0, 6.2832); fc.stroke(); fc.restore(); } }
     }
   }
-  const fl = (t0, dur, mx) => t >= t0 && t < t0 + dur ? mx * (1 - (t - t0) / dur) : 0, fa = Math.max(fl(T.hit1, .22, .5), fl(T.hit2, .45, .95), fl(T.emerge, .3, .5));
+  if (a.trail && a.trail.length) {   // Funkenschweif hinter der springenden Figur (Pixel-Sterne in den Farben des Pixelmons)
+    a.trail = a.trail.filter(q => t - q.t < .5); const cs = ['#ffffff', a.col[0], a.col[1], '#ffe14f'];
+    a.trail.forEach((q, i) => { const ag = (t - q.t) / .5, z = Math.max(3, Math.round(q.s * 7 * (1 - ag))), jx = Math.sin(i * 12.9) * 14 * q.s, jy = Math.cos(i * 7.7) * 14 * q.s + ag * 30; fc.globalAlpha = 1 - ag; fc.fillStyle = cs[i % 4]; fc.fillRect(Math.round(q.x + jx - z / 2), Math.round(q.y + jy - z / 2), z, z); });
+    fc.globalAlpha = 1;
+  }
+  if (a.dust && a.anc) {   // Staubwolken beim Aufprall
+    const age = t - (T.emerge + T.eImpact + .22), an = a.anc;
+    if (age >= 0) a.dust.forEach(d => { if (age > d.l) return; const u = age / d.l, sz = Math.round(d.sz * (1 + u * 2) * an.h / 300 + 3); fc.globalAlpha = .75 * (1 - u); fc.fillStyle = '#f2ecff'; fc.fillRect(Math.round(an.x + d.dx * an.h * .32 * (.4 + u) - sz / 2), Math.round(an.y + an.h * .98 + d.vy * age - sz / 2), sz, sz); fc.fillStyle = '#b9b0d6'; fc.fillRect(Math.round(an.x + d.dx * an.h * .32 * (.4 + u) - sz / 2), Math.round(an.y + an.h * .98 + d.vy * age + sz / 2 - 2), sz, 2); });
+    fc.globalAlpha = 1;
+  }
+  const fl = (t0, dur, mx) => t >= t0 && t < t0 + dur ? mx * (1 - (t - t0) / dur) : 0, fa = Math.max(fl(T.hit1, .22, .5), fl(T.hit2, .45, .95), fl(T.emerge + T.eBlast, .35, .75), fl(T.emerge + T.eImpact + .22, .2, .22));
   if (fa > 0) { fc.fillStyle = `rgba(255,255,255,${fa.toFixed(3)})`; fc.fillRect(0, 0, vw, vh); }
 }
