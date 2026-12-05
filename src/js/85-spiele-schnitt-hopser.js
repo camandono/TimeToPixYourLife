@@ -1,5 +1,5 @@
 /* ================= MINISPIELE (Prototypen): PIXEL-SCHNITT + PIXEL-HOPSER =================
- * Beide laufen im Spiele-Fenster wie Pixel-Regen/Pong (setupGameCanvas, 80×100, gameResult für Belohnung; startGame zieht 10 Energie).
+ * Beide laufen im Spiele-Fenster wie Pixel-Regen/Stick Bridge (setupGameCanvas, 80×100, gameResult für Belohnung; startGame zieht 10 Energie).
  *  - PIXEL-SCHNITT (Fruit-Slice): durch fliegendes Futter wischen, Bomben meiden, 3 Leben, Wisch-Combo ab 3 Treffern.
  *  - PIXEL-HOPSER (Doodle-Hüpfen): Pixelmonster hüpft automatisch von Plattform zu Plattform; gesteuert per Handy-Neigung
  *    (deviceorientation) – ohne Neigungssensor oder bei Fingerberührung folgt es dem Finger. Rekorde in S.stats.bestSlice / bestDoodle.

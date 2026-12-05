@@ -1,5 +1,5 @@
 'use strict';
-/* Minispiele Pixel-Schnitt und Pixel-Hopser (Prototypen): starten, ein paar Bilder laufen lassen, Eingaben, Verlassen – ohne Fehler. */
+/* Minispiele Pixel-Schnitt, Pixel-Hopser und Stick Bridge: starten, ein paar Bilder laufen lassen, Eingaben, Verlassen – ohne Fehler. */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { bootApp, sleep } = require('./helpers/app');
@@ -35,4 +35,34 @@ test('Pixel-Hopser: startet, Neigung und Finger, Absturz zeigt Ergebnis', async 
   await sleep(2500); // ohne Plattform unter sich fällt es irgendwann – spätestens hier ist das Ergebnis-Fenster da
   assert.deepEqual(a.jsErrors, []);
   a.ev(`closeModal()`);
+});
+
+test('Stick Bridge: startet, Stock wächst, Loslassen, Absturz zeigt Ergebnis und Rekord', async () => {
+  const a = await app();
+  a.ev(`startGame('bridge')`);
+  assert.ok(a.w.document.getElementById('gcv'));
+  assert.equal(a.ev('S.pet.st.energy'), 90, 'kostet 10 Energie');
+  const cv = a.w.document.getElementById('gcv');
+  cv.dispatchEvent(new a.w.MouseEvent('mousedown', { bubbles: true }));   // Stock wächst bis zur Maximallänge und kippt von selbst
+  await sleep(300);
+  a.w.dispatchEvent(new a.w.MouseEvent('mouseup'));                       // früh loslassen: zu kurz, Absturz
+  for (let i = 0; i < 80 && !a.w.document.getElementById('again'); i++) await sleep(100);
+  assert.ok(a.w.document.getElementById('again'), 'Ergebnis-Fenster erscheint nach dem Absturz');
+  assert.match(a.w.document.body.textContent, /Stick Bridge/);
+  assert.equal(a.ev('S.stats.games'), 1);
+  assert.equal(a.ev('typeof S.stats.bestBridge'), 'number');
+  assert.deepEqual(a.jsErrors, []);
+  a.ev(`closeModal()`);
+});
+
+test('Stick Bridge: Tastatur und Schließen mitten im Spiel ohne Fehler', async () => {
+  const a = await app();
+  a.ev(`startGame('bridge')`);
+  a.w.dispatchEvent(new a.w.KeyboardEvent('keydown', { code: 'Space' }));
+  await sleep(200);
+  a.w.dispatchEvent(new a.w.KeyboardEvent('keyup', { code: 'Space' }));
+  await sleep(200);
+  a.ev(`closeModal()`);                                                   // Fenster zu, während das Spiel läuft
+  await sleep(300);
+  assert.deepEqual(a.jsErrors, []);
 });

@@ -50,3 +50,10 @@
 .stkset b{display:block;font-size:13px}.stkset small{display:block;color:#6b5a8a;font-size:11px}
 .stkset i{position:absolute;left:8px;right:8px;bottom:4px;height:3px;background:linear-gradient(90deg,#9b6bff var(--p),#e6dcf6 var(--p))}
 .stkset.done{background:#f0fff2}.stkset.done i{background:#3fb950}
+
+/* ---------- v3.313: Snake auf dem Gerät – durchsichtige Schicht auf dem Display, alles außerhalb des Geräts gesperrt ---------- */
+.lcdbox canvas.snkcv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;image-rendering:pixelated;touch-action:none}
+body.snakeplay{overflow:hidden;touch-action:none}
+body.snakeplay nav,body.snakeplay #topbar,body.snakeplay header,body.snakeplay .devtop,body.snakeplay #view>*:not(.devwrap),body.snakeplay .device .dbtns,body.snakeplay .device .ssbtns,body.snakeplay .device .stklayer{pointer-events:none}
+body.snakeplay .device .dpad,body.snakeplay .device .dpad .dp{touch-action:manipulation}
+body.snakeplay .petbub,body.snakeplay .petdock{display:none!important}

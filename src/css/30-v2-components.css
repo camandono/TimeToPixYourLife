@@ -213,7 +213,6 @@ nav button.on canvas{filter:none;opacity:1;transform:translateY(-2px) scale(1.08
 .foepick b,.foepick small{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 .kt small{white-space:normal;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
 .sthead b{overflow-wrap:anywhere;hyphens:auto}
-.snpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,48px);gap:4px;justify-content:center;margin-top:8px}.snpad button{background:#2a1a4a;color:#ffcf3f;border:3px solid #000;box-shadow:0 3px 0 #000;font-size:20px;border-radius:10px;touch-action:manipulation}.snpad button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}.snpad b{background:#1a1030;border-radius:50%;margin:10px}
 .gseed{cursor:pointer}.gseed.none canvas{opacity:.45;filter:grayscale(.6)}.gcount{font-size:12px;background:#e6f7e6;border:1.5px solid #1a1030;padding:1px 5px;color:#1f6a2a;white-space:nowrap}.gcount.zero{background:#ffe9e9;color:#a02a2a}
 .gbuybtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:#ffcf3f;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 8px;color:#1a1030;min-width:70px}.gbuybtn small{font-family:var(--pf);font-size:7px}.gbuybtn b{font-size:14px;white-space:nowrap}.gbuybtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}.gbuybtn:disabled{background:#ddd;opacity:.6}
 .gbuybtn.nudge{animation:nudge .5s 2}@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}

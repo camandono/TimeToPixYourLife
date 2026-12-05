@@ -11,11 +11,13 @@ src/                    ← HIER wird entwickelt
   index.template.html   Seitengerüst
   css/                  Stylesheets (Dateien + Schriften-Einbindung)
   js/                   App-Logik in gut 80 Modulen (Dateikarte: Abschnitt 10) (Daten, Zeichnen, Kern, Ansichten, Patches, Boot)
+  data/                 große Daten als JSON (Base64-Bilder: Sticker, Polaroid-Obst, Spielzeug, Effekte) – im JS per `/*@include data/NAME.json*/`, `build.js` setzt sie ein
   fonts/                Pixel-Schriften
   vendor/               fertig gebautes 3D-Schoner-Bündel `sstext3d.min.js` (three.js + Schrift + Texturen, ~1 MB) – von `build.js` UNAUSGEFÜHRT eingebettet
 tools/sstext3d/         ← Quelle des Schoner-Bündels (`saver.js`); nur nach Änderungen: `cd tools/sstext3d && npm install && npm run build`
 scripts/build.js        ← baut aus src/ die eine Datei www/index.html
-scripts/lint.js         ← Qualitäts-Check (doppelte Funktionen, leere catch, neue Wrapper)
+scripts/lint.js         ← Qualitäts-Check (doppelte Funktionen, leere catch, neue Wrapper, Versionsnummern)
+scripts/patch-inventar.js ← Arbeitsliste zum Abbau der Patch-Wrapper (siehe docs/23-patch-abbau.md)
 tests/                  ← automatische Tests (node --test), starten die App in jsdom
 www/index.html          ← GENERIERT (nicht von Hand ändern)
 ```
@@ -73,7 +75,7 @@ Die Zahl am Dateianfang bestimmt die Ladereihenfolge. Spätere Dateien dürfen f
 |---|---|
 | `node scripts/build.js` | baut `www/index.html` (generiert – **nie von Hand ändern**) |
 | `node scripts/build.js --check` | nur Syntaxprüfung |
-| `npm run lint` | `scripts/lint.js`: Dateinamen, neue Doppeldefinitionen/leere `catch`/Wrapper, Dokumentation vollständig |
+| `npm run lint` | `scripts/lint.js`: Dateinamen, neue Doppeldefinitionen/leere `catch`/Wrapper, Dokumentation vollständig, Versionsnummern (package.json, package-lock.json, `APP_VERSION`, Changelog) einheitlich |
 | `npm test` | baut und führt alle `tests/*.test.js` aus (jsdom startet die komplette App) – vor jeder Abgabe Pflicht (über `npm run verify`) |
 | `node --test tests/x.test.js …` | nur die betroffenen Tests (vorher `node scripts/build.js`) – **nach jeder Änderung anbieten**, nach Ja ausführen |
 | `npm run verify` | alles zusammen (Syntax, Lint, alle Tests) – **Pflicht vor jeder Abgabe** (ZIP oder Push auf `main`), ohne Rückfrage; GitHub bricht sonst beim APK-Bau ab |
@@ -186,8 +188,8 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `54-backup-krypto.js` | BACKUP-VERSCHLÜSSELUNG – Oberfläche (v3.255): Einrichten, Schlüssel bestätigen, Passwort ändern/vergessen, Entsperren (`bkOpenText`), Klartext-Dateien aufräumen |
 | `54-backup-widget.js` | AUTO-BACKUP & HANDY-WIDGET (v3.255: `bkPayload` verschlüsselt Datei/Teilen/Code, Import-Grenzen) |
 | `55-photo-pixelfx.js` | PIXEL-STIL FÜR FOTOS (Tagebuch) |
-| `56-polaroid-data.js` | v3.182 Polaroid „Mich juckt's“: Obst-Fotos von Andi (Banane, Pfirsich, Birne – je mit einem Haar). Zugeschnitten auf den Fotoinhalt, |
-| `60-focus-snake.js` | FOKUS-MODUS: DAS MONSTER LERNT |
+| `56-polaroid-data.js` | (Bilddaten seit v3.312 in `src/data/polaroid-obst.json`) v3.182 Polaroid „Mich juckt's“: Obst-Fotos von Andi (Banane, Pfirsich, Birne – je mit einem Haar). Zugeschnitten auf den Fotoinhalt, |
+| `60-focus-snake.js` | FOKUS-MODUS: DAS MONSTER LERNT (Snake ist seit v3.313 in `85-spiele-snake-lcd.js`) |
 | `61-training-cuddle.js` | ERZIEHEN: ALLTAG (v3.286) & TRICK-SCHULE, KUSCHELN mit Lieblingsstelle |
 | `62-speech-daily-scenes.js` | SPRECHBLASEN: DAS MONSTER REDET |
 | `62-sprueche.js` | SPRÜCHE: zusätzliche Sprüche je Anlass und Wesen, Auswahl mit Gedächtnis (`sayPick`, `S.sayMem`), Platzhalter `{name}`/`{pet}` (`sayFill`), Gesprächigkeit (`TALK_LVL`), neue Anlässe (`sayContexts`, `sayQuestKey`) |
@@ -208,7 +210,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `65-welt-zerstoerung-actions.js` | ZERSTÖRUNG: die 19 Aktionen `CZ_DO` (`messer` … `splitter`, je `{ dur, start, step, draw? }`), Zauber-Strahl `czCast`, WILD-Extraknall `czExtraBoom`, Explosion `czBoom` |
 | `65-welt-zerstoerung-draw.js` | ZERSTÖRUNG: Zeichnen & Beben – `czDraw` (Ebenen `under`/`over`), Werkzeuge (`czKnife`, `czBlade`, `czBucket`, `czOrb`, `czBeam`, `czBolt`, `czFlame`, `czVine`, `czWhirlDraw`), Materialseite/Glut `czDepthDraw`, Laser-Spuren `#czburn` (`czBurnDraw`), Glas-Sprünge `#czglass` (`czGlassDraw`, `czStarDraw`), `czPieceShadow`, `czPetFilter`, Beben `czQuakeInit/Flash/Update`, `czRewindFx`; v3.276 Eis (`czIceAdd/Frost/Burst/Step/Draw`), Ranken-Lebenszyklus (`CZ_VINE`, `czVineStep`), Wasser-Zeichnung auf schräger Kante |
 | `65-welt-zerstoerung-physik.js` | v3.270: BRUCHSTÜCK-PHYSIK – Starrkörper mit echter Form: `czPiecePhys` (bewegtes Stück: Schwerpunkt/Trägheit aus dem Polygon, Ecken und Auflage-Kanten stoßen auf Boden, Stehflächen, Elemente, liegende Stücke; Aufprall mit Drehimpuls, Reibung, Abprall nach Material, Wände), `czRestCheck` (liegendes Stück: Auflage weg → fällt wieder), Material `czMaterial`/`CZ_MTL`, Schwerkraft `CZ_G`; Aufruf aus `czWorld` |
-| `65-welt-spielzeug-art.js` | v3.257: Spielzeug-Grafiken (`OT_ART`, data-URLs) – erzeugt von `scripts/spielzeug-bilder.js` aus `assets/toys/*.svg` (Fußball als PNG) und `assets/fx/*.png` (`FX_ART`, z. B. Fallschirm), nicht von Hand ändern |
+| `65-welt-spielzeug-art.js` | (seit v3.312 nur noch die Hülle, Daten in `src/data/spielzeug-art.json` und `fx-art.json`) v3.257: Spielzeug-Grafiken (`OT_ART`, data-URLs) – erzeugt von `scripts/spielzeug-bilder.js` aus `assets/toys/*.svg` (Fußball als PNG) und `assets/fx/*.png` (`FX_ART`, z. B. Fallschirm), nicht von Hand ändern |
 | `65-welt-portal.js` | v3.257: MAGISCHES TOR – Pixel-Tor im Display (`walkPortalDraw`), echtes Tor draußen (`walkPortalOverlay`), Einsaugen/Herausfallen, Freischaltung mit PIXEL-OS 1.0 (`portalUnlocked`), Freischalt-Fenster |
 | `65-welt-zerstoerung.js` | ZERSTÖRUNG DRAUSSEN „PIXEL-CHAOS“ (v3.242, modular seit v3.274): Ablauf – nach Leerlauf nimmt das Pixelmonster den Bildschirm auseinander, Tippen spult alles zurück (`_cz`, `czStart`, `czTick`, `czNextAct`, `czWorld`, `czFx`, `czIgnite`, `czImpulse`, `czRestore`, `czHold`); Mini-Fassung `chaosmini`, DEV-Einträge `cz_*`. Bausteine: -config, -geometry, -dom, -targets, -parts, -physik, -actions, -draw |
 | `66-pixel-update.js` | PIXEL-UPDATE (v3.184 · Konzept A, Schritt 1: Logik, Fenster, Virus-Flackern) |
@@ -224,7 +226,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `69-firewall.js` | FIREWALL (v3.238, Prototyp): Fehlversuch an Tagebuch/Finanzen/Fotoalbum → heimliches Frontkamera-Foto (`firewallFail` aus 63/84, `firewallCapture`, `firewallShot`), Alarm-Liste „Mehr → Firewall“ hinter der Geräte-Sperre (`firewallModal`, `firewallOk`), Hinweis an den Besitzer erst nach dem Entsperren (`firewallOwnerNote`). Daten `S.firewall`. Test `tests/firewall.test.js` |
 | `69-papierkorb-entwuerfe.js` | PAPIERKORB, ENTWÜRFE & FENSTER-SCHUTZ (v3.221): `trashPut`/`trashRestore`/`trashModal`, `delAsk`, `draftSave`/`draftGet`/`draftDrop`, `modalDismiss`, `modalParentSet`, `modalGuard` |
 | `70-patches-v2.60-v2.83.js` | v2.60: Rettung, Comeback, Tageszeiten, Wochenrückblick |
-| `71-patches-v2.80.js` | v2.80: Sticker für Ei und Konsole |
+| `71-patches-v2.80.js` | v2.80: Sticker für Ei und Konsole (Bilddaten seit v3.312 in `src/data/sticker-images.json`, eingesetzt per `@include`) |
 | `72-patches-v3.13-v3.23.js` | v3.13: Kampfring-Hintergrund für Gegner-Fenster |
 | `73-patches-v3.24-v3.38.js` | v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baumwesen (Jahreszeiten) |
 | `74-patches-v3.33-v3.50.js` | v3.33: Eigene Foto-Hintergründe „Bei dir“ – max. 3, von Anfang an frei |
@@ -243,6 +245,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `85-view-games.js` | SPIELE |
 | `85-spiele-schnitt-hopser.js` | MINISPIELE (Andis Prototypen, v3.263): Pixel-Schnitt (Fruit-Slice, `gameSlice`) und Pixel-Hopser (Doodle-Hüpfen mit Neigung, `gameDoodle`); Rekorde `S.stats.bestSlice`/`bestDoodle` |
 | `85-spiele-stick-bridge.js` | v3.309: STICK BRIDGE (`gameStickBridge`, ersetzt Pixel-Pong): Stock wachsen lassen, Brücke über den Abgrund, Pixelmon als Läufer mit Camping-Rucksack (`sbPack`/`sbRunner`), Inseln (`sbIsland`), roter „Perfekt“-Punkt; Rekord `S.stats.bestBridge` |
+| `85-spiele-snake-lcd.js` | v3.313: SNAKE auf dem Gerätedisplay (`gameSnake`, durchsichtige Schicht über dem LCD von Ei/Konsole, Wischen/Steuerkreuz, `snkNew/snkStep`, Sperre außerhalb via `body.snakeplay`); Rekord `S.stats.bestSnake` |
 | `86-lifecycle-onboarding.js` | LEBENSZYKLUS & ONBOARDING |
 | `87-dev-testprofile.js` | ENTWICKLER / TESTKONTO |
 | `89-dev-aurora.js` | DEV: gemeinsame LCD-Geometrie (innere Glasfläche + Rundungen) für die noch nicht umgebauten Overlay-Effekte. |

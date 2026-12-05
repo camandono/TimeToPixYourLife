@@ -4,6 +4,25 @@
 
 ---
 
+## v3.313 – Snake direkt auf dem Display von Ei und Konsole (05.12.2026)
+
+- **Neues Pixel-Snake** (`src/js/85-spiele-snake-lcd.js`) ersetzt das alte Fenster-Spiel: es läuft **durchsichtig auf dem LCD** des zuletzt gewählten Geräts (Ei oder Konsole), das Pixelmonster lebt dahinter weiter. Steuerung per Wischen, Steuerkreuz am Gerät oder Pfeiltasten; Menü (START/ENDE) per Tippen.
+- Aus dem Spiel von Andi übernommen: Raster, Level alle 4 Snacks mit mehr Tempo, Combo, Spezial-Snack jeder 8., Zerfall am Ende. Meteore, Katze, Story, Terminal, Logos und Fremdtöne entfallen.
+- Im Spiel keine Meldungen und Animationen: Vorrang-Rang `snake` (105), keine Toasts/Auto-Fenster, alle Tasten außer dem Steuerkreuz und alles außerhalb des Geräts ohne Funktion (`body.snakeplay`). Android-Zurück beendet das Spiel.
+- Altes `gameSnake` und `.snpad` entfernt. Tests nicht ausgeführt.
+
+---
+
+## v3.312 – Aufräumen: Bilddaten ausgelagert, Versions-Check, Patch-Inventar (05.12.2026)
+
+- **Große Base64-Bilder liegen jetzt in `src/data/*.json`** statt in einzelnen Riesenzeilen im Code: `sticker-images.json` (vorher eine Zeile mit 680.000 Zeichen in `71-patches-v2.80.js`, die Datei sank von 729 KB auf 48 KB), `polaroid-obst.json` (`56-polaroid-data.js`), `spielzeug-art.json` und `fx-art.json` (`65-welt-spielzeug-art.js`). Im JS steht nur eine Marke `/*@include data/NAME.json*/`; `scripts/build.js` setzt den Dateiinhalt beim Bau ein (fehlende Datei oder `</script` in den Daten bricht den Bau ab). Die gebaute App enthält dieselben Werte wie vorher (alle 4 Datenblöcke einzeln verglichen, Bundle nur 139 Byte anders durch die Schreibweise der Polaroid-Daten).
+- `scripts/spielzeug-bilder.js` schreibt jetzt die beiden JSON-Dateien und die kleine Code-Datei `65-welt-spielzeug-art.js`.
+- **Versions-Check im Lint** (`scripts/lint.js`): `package.json`, `package-lock.json`, `APP_VERSION` und der oberste Changelog-Eintrag müssen dieselbe Version nennen. Der Check fand sofort einen alten Fehler: `package-lock.json` stand noch auf 3.300 (jetzt 3.312).
+- **Patch-Inventar** (`scripts/patch-inventar.js`, `docs/23-patch-abbau.md`): listet alle 29 Funktions-Wrapper mit Ursprung, Schichten und Länge – die Arbeitsliste, um die Patch-Dateien `70–75` Schritt für Schritt in die Fachmodule zurückzufalten. Am Spielverhalten ändert sich nichts.
+- Tests: neue Stick-Bridge-Tests in `tests/minispiele.test.js`; Kommentar in `85-spiele-schnitt-hopser.js` korrigiert.
+
+---
+
 ## v3.311 – Ausbruch: spannendes Auftauchen aus dem Loch (05.12.2026, nur Entwicklermodus)
 
 - **Auftauchen in vier Schritten** (`src/js/65-welt-ausbruch.js`, Zeiten `AUSB.eCrouch/eBlast/eImpact`, `emergeDur` 1,4 s → 2,3 s): ① **Spähen** – die Figur schaut winzig und neugierig aus dem leeren Loch, schaut sich um, Augen groß, Lichtstrahlen flackern. ② **Ducken** – Loch bebt, Figur quetscht sich zusammen und zittert, das Licht steigt. ③ **Absprung** – Salto aus dem Loch, gestreckt, größer als später (1,35×), Blitz, doppelter Druckring, Funken und ein **Funkenschweif** in den Farben des Pixelmons; Arme zappeln, Mund schreit. ④ **Landung** – Aufprall mit zwei Federhüpfern (Quetschen bei jedem Bodenkontakt), Staubwolken am Boden, kleiner Blitz.

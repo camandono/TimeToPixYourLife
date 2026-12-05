@@ -26,7 +26,7 @@
    Quests haben Vorrang: der Quest-Reiter ist Ruhezone (soundQuiet in 31-audio.js); Pixelmon-Abläufe laufen dort ohnehin nicht (pfxCanRun).
    Toasts sind keine Abläufe: sie dürfen immer, liegen aber nie über dem Display (CSS).
    Doku: docs/16-register.md. Test: tests/vorrang.test.js (ohne jsdom). */
-const VR_RANK = { cover: 110, system: 100, window: 90, intro: 85, dev: 80, update: 70, polaroid: 60, walk: 50, effect: 40, scene: 30, reaction: 20, idle: 10, bubble: 5 };
+const VR_RANK = { cover: 110, snake: 105, system: 100, window: 90, intro: 85, dev: 80, update: 70, polaroid: 60, walk: 50, effect: 40, scene: 30, reaction: 20, idle: 10, bubble: 5 };
 const VR_INPUT_QUIET = 4000;
 const VR_MORNING_OFF = ['effect', 'polaroid'];
 let _vrInput = 0;
@@ -39,6 +39,7 @@ function vrActive() {
   try {
     // System-Ablauf zählt nur, solange er sichtbar läuft (Pixel-Reiter) – eine Entwicklung „wartet“ sonst im anim, bis man zurückkommt
     if (screenCovered()) add('cover');
+    if (typeof snkActive === 'function' && snkActive()) add('snake');   // v3.313: Snake auf dem Gerät – keine Szenen, Reaktionen, Blasen
     if (typeof anim !== 'undefined' && anim && typeof LIFE_SYSTEM !== 'undefined' && LIFE_SYSTEM.includes(anim.type) && S && S.ui && S.ui.tab === 'pet') add('system');
     if (typeof modalOpenNow === 'function' ? modalOpenNow() : !!document.querySelector('#modalRoot .modal, #mornov')) add('window');
     if (S && S.ui && S.ui.obStep) add('intro');

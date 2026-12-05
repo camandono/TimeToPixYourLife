@@ -400,6 +400,7 @@ function modalStepBack() {
   return false;
 }
 function appBack() {
+  if (typeof snkBack === 'function' && snkBack()) return;   // v3.313: Snake auf dem Gerät – Zurück beendet es
   if (typeof _cz !== 'undefined' && _cz && !_cz.restore && typeof czRestore === 'function') { czRestore('user'); return; } // v3.256: Zerstörung draußen – Zurück räumt auf (wie Antippen)
   if (typeof saverActive === 'function' && saverActive()) { saverStop(); return; }   // v3.265: Bildschirmschoner läuft – Zurück beendet ihn
   const pop = document.getElementById('pjpop'); if (pop) { pop.remove(); return; }                       // 1. Aufklapp-Menü zu

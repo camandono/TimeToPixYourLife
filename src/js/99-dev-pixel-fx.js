@@ -185,7 +185,7 @@ function pfxLie(g, ox, k) {
 function pfxActive() { return !!_pfx; }
 function pfxCanRun() {
   const p = S.pet;
-  return !!(p && !p.dead && p.stage > 0 && S.ui.tab === 'pet' && !(p.sleeping || p.lightOff) && mode === 'normal' && !S.petPause && !S.trip && !S.walk && !S.focus);
+  return !!(p && !p.dead && p.stage > 0 && S.ui.tab === 'pet' && !(p.sleeping || p.lightOff) && mode === 'normal' && !S.petPause && !S.trip && !S.walk && !S.focus && !(typeof snkActive === 'function' && snkActive()));
 }
 /* opts.source: 'dev' = manueller Test (Standard) · 'game' = automatischer Auslöser (später; hier bewusst nicht verdrahtet) */
 function pfxStart(id, opts = {}) {
