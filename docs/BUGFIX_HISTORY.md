@@ -36,6 +36,12 @@
 - **Korrektur:** `akFight` meldet den alten `A.rs` vor dem neuen ab. Datei: `src/js/45-arena-kampf.js`.
 - **Test:** `tests/arena-kampf.test.js` „Mehrere Kämpfe … keine weiteren resize-Listener“ – ohne Korrektur rot (3 statt 1), mit Korrektur grün.
 
+## B-008 – Kuscheln: mouseup-Listener sammeln sich an (v3.322)
+- **Reproduktion:** Kuscheln mehrmals öffnen und schließen. Pro Runde bleibt ein `mouseup`-Listener an `window` hängen (mit Verweis auf Canvas und Runden-Zustand).
+- **Ursache:** `cuddleRun` meldete `window.addEventListener('mouseup', up)` an, aber nie ab.
+- **Korrektur:** Listener prüft `cv.isConnected` und meldet sich nach dem Schließen selbst ab. Datei: `src/js/61-training-cuddle.js`.
+- **Test:** `tests/listener-lecks.test.js` – ohne Korrektur rot (3 statt 0), mit Korrektur grün.
+
 ## B-006 – Test-Fehlschläge während der Arbeit (dokumentiert, keine Spielfehler)
 - v3.315: `tests/minispiele.test.js` „Stick Bridge … Absturz zeigt Ergebnis“ rot – das Spiel wartete jetzt im Bereit-Bildschirm. Test angepasst: tippt zuerst die Bereit-Schicht an (prüft weiter Absturz, Ergebnis, Rekord).
 - v3.316: eigener Test erwartete noch „Silber ab 25“ nach der Schwellen-Änderung auf 35 → angepasst. Ein Vergleich von Objekten aus dem jsdom-Fenster schlug mit `deepEqual` fehl (anderes Realm) → Vergleich über `JSON.stringify`.

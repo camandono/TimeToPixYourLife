@@ -16,7 +16,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 
 ## 2. Bestand
 
-- **83 Testdateien** in `tests/` (Stand v3.321), **593 Tests**.
+- **84 Testdateien** in `tests/` (Stand v3.322), **594 Tests** (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
 - Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
 - Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
 
@@ -29,6 +29,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | `tests/minispiele.test.js` (angepasst v3.315) | 4 | tippt erst „Bereit“ an, prüft dann wie vorher |
 | `tests/arena-kampf.test.js` (+1, v3.321) | 1 | kein Ansammeln von resize-Listenern |
 | `tests/spiele-kern.test.js` (+1, v3.321) | 1 | „Nochmal“ mit Kosten, gesperrt ohne Energie |
+| `tests/listener-lecks.test.js` (v3.322) | 1 | Kuscheln hinterlässt keine Listener |
 
 ## 4. Ausgeführte Läufe (alle lokal, Node 22, jsdom)
 
@@ -44,6 +45,8 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 12:36 | v3.320 | `npm run verify` | 591/591 grün |
 | 05.12. 12:48 | v3.321 | Arena-Test ohne Korrektur (Reproduktion) | 1 rot (3 statt 1 Listener) – erwartet |
 | 05.12. 12:50 | v3.321 | `npm run verify` | 593/593 grün |
+| 05.12. 12:58 | v3.322 | Kuschel-Test ohne Korrektur (Reproduktion) | 1 rot (3 statt 0 Listener) – erwartet |
+| 05.12. 13:00 | v3.322 | `npm run verify` | 594/594 grün |
 
 Zusätzlich Sichtprüfung in Chromium (Playwright, 400×800): Bereit-Schicht, Pause, Ergebnis-Fenster, Spielkarten, Pixel-Regen, Pixel-Hopser – keine JS-Fehler.
 

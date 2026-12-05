@@ -18,6 +18,8 @@
 | S-10 | Architektur | ~1 MB Patch-Dateien `70–76` (davon ~700 KB Sticker-Bilder in `71`) | mittel | – | Wartung, Ladezeit | 4 | L | 🔜 |
 | S-11 | Performance | `checkAch()` prüft alle Erfolge bei jeder Änderung | gering | – | CPU | 5 | M | 🔜 |
 | S-12 | Doku | viele Module ohne Doku (`docs/99-todo.md` §2) | mittel | – | Einarbeitung | 3 | M | 🔜 teilweise (Minispiele ✅) |
+| S-14 | Arena | resize-Listener sammeln sich je Kampf an (B-007) | gering | – | Speicher | 3 | S | ✅ v3.321 |
+| S-15 | Kuscheln | mouseup-Listener je Runde bleibt hängen (B-008) | gering | – | Speicher | 3 | S | ✅ v3.322 |
 | S-13 | Minispiele | Ergebnis kommt auch, wenn man in den 0,5 s nach Spielende schließt | gering | kaum | – | 6 | S | ❌ bewusst so (Belohnung bleibt) |
 
 ## 2. Eigene Vorschläge

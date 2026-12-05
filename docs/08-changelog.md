@@ -4,6 +4,14 @@
 
 ---
 
+## v3.322 – Zweite Prüfrunde: Listener-Leck beim Kuscheln behoben (05.12.2026)
+
+- **Fehler behoben – Kuscheln** (`61-training-cuddle.js`, `cuddleRun`): Jede Kuschel-Runde hängte einen `mouseup`-Listener an `window`, der nie entfernt wurde. Er meldet sich jetzt beim ersten `mouseup` nach dem Schließen des Fensters ab. Neuer Test `tests/listener-lecks.test.js` (ohne Korrektur: 3 Listener nach 3 Runden, mit Korrektur: 0).
+- Abschlussbericht `docs/25-bericht-minispiele-2026-12.md` auf den Gesamtstand v3.314 → v3.322 erweitert (16 Punkte nach Andis Vorgabe).
+- Geprüft ohne Befund: alle `setInterval` in Funktionen (beenden sich, sobald ihr Fenster weg ist), Listener in Konsole, Battle-Pad, Ausflug, Zerstörung, Snake (werden paarweise ab- bzw. nur einmal angemeldet), `setupLCD` (nur einmal beim Start).
+
+---
+
 ## v3.321 – Arena: Listener-Leck behoben; Ergebnis-Fenster und Bereit-Schicht besser lesbar (05.12.2026)
 
 - **Fehler behoben – Arena** (`45-arena-kampf.js`, `akFight`): Jeder neue Kampf („NOCHMAL“ oder Zurück → KAMPF!) hängte einen weiteren `resize`-Listener an, nur der letzte wurde beim Verlassen entfernt. Jetzt wird der alte vorher abgemeldet. Test in `tests/arena-kampf.test.js` (schlug ohne die Korrektur fehl).

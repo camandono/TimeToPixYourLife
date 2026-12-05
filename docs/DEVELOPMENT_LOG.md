@@ -59,3 +59,7 @@
 4. Arena: Auswahl → Rundenkampf → Ergebnis; Ergebnis-Fenster mit „Nochmal“ ohne Kostenhinweis. 5. resize-Listener-Leck (B-007); „Nochmal“ führte bei leerer Energie nur zu einer Fehlermeldung.
 7. Listener vor dem Neuanlegen abmelden; „Nochmal (−10 Energie)“, gesperrt mit Hinweis; Bereit-Schicht lesbarer. 8. D-008.
 10. Neuer Arena-Test (vorher rot reproduziert, danach grün), neuer Ergebnis-Test, Screenshot 360×640. 11. 593/593 grün.
+
+### C-008 – Zweite Prüfrunde: Timer und Listener (v3.322)
+**Untersucht:** alle `setInterval` und alle `window`/`document`-Listener, die innerhalb von Funktionen angemeldet werden (39 Stellen). **Befund:** ein echtes Leck (Kuscheln, B-008), alle anderen beenden sich selbst oder werden paarweise abgemeldet.
+1. C-008 · 3. `61-training-cuddle.js`, neu `tests/listener-lecks.test.js` · 7. Listener meldet sich nach dem Schließen ab · 10./11. Test vorher rot reproduziert, danach grün; volle Suite siehe TESTING.

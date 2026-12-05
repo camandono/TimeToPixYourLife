@@ -6521,7 +6521,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.321';
+const APP_VERSION = '3.322';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -16478,7 +16478,8 @@ function cuddleRun(mid) {
     C0.last = q; e.preventDefault && e.cancelable && e.preventDefault(); };
   const up = () => { C0.last = null; };
   cv.addEventListener('touchstart', e => { C0.last = pos(e); }, {passive: true}); cv.addEventListener('touchmove', move, {passive: false}); cv.addEventListener('touchend', up);
-  cv.addEventListener('mousedown', e => { C0.last = pos(e); }); cv.addEventListener('mousemove', e => { if (e.buttons) move(e); }); window.addEventListener('mouseup', up);
+  cv.addEventListener('mousedown', e => { C0.last = pos(e); }); cv.addEventListener('mousemove', e => { if (e.buttons) move(e); });
+  { const upW = () => { if (!cv.isConnected) { window.removeEventListener('mouseup', upW); return; } up(); }; window.addEventListener('mouseup', upW); }   // v3.322: meldet sich ab, sobald das Kuschel-Fenster zu ist (vorher blieb pro Kuscheln ein Listener hängen)
   const finish = () => { C0.done = true; if (p.cudDay !== dkey()) { p.cudDay = dkey(); p.cudN = 0; p.cudModes = []; } p.cudN = (p.cudN || 0) + 1; const first = !(p.cudModes || (p.cudModes = [])).includes(mid); if (first) p.cudModes.push(mid); const rew = true;
     const L = cudLevel(C0); const kk = upgUse('kuschelkissen') ? 1.5 : 1; const fun = Math.round(L.fun * MD.fun * kk), bond = Math.max(1, Math.round((L.bond + (C0.found ? 2 : 0)) * MD.bond * kk)) + (first ? 1 : 0); const hr = new Date().getHours(), en = MD.en > 0 && (hr >= 18 || hr < 5) ? MD.en + (MD.eve || 0) : MD.en;
     p.st.fun = clamp(p.st.fun + fun, 0, 100); if (en) p.st.energy = clamp((p.st.energy || 0) + en, 0, 100); if (rew) { careXP(L.lv >= 4 ? 3 : 2); addBond(bond); } if (S.hard[dkey()]) markMini('m4');
