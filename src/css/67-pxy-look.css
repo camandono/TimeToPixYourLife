@@ -76,3 +76,73 @@ body.pxypet #view .dtile .dts{font-size:12px!important}
 body.pxypet #view .trait .tn{font-size:14px!important;font-weight:600}
 body.pxypet #view .trait .tn small{font-size:12px!important;font-weight:400}
 body.pxypet #view .charstats > *{font-size:13px!important;background:var(--pk-card2)!important;color:var(--pk-ink)!important;border:1px solid var(--pk-line)!important;border-radius:14px!important;box-shadow:none!important}
+
+/* ===== v3.345 (Andi): digitale Anzeigen und PXY-Tasten im Pixel-Reiter (PXY-Modus) ===== */
+body.pxypet{--pk-dig:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;--pk-well:#07090d}
+
+/* Bedürfnisse zugeklappt: LED-Säulen mit Zahl */
+body.pxypet #view .needmini{gap:6px;margin:4px 0 10px}
+body.pxypet #view .needmini span{gap:5px}
+body.pxypet #view .needmini span::before{content:attr(data-v);font:600 12px/1 var(--pk-dig);font-variant-numeric:tabular-nums;color:var(--c);text-shadow:0 0 6px color-mix(in srgb,var(--c) 70%,transparent)}
+body.pxypet #view .needmini i{width:100%;max-width:30px;height:46px;border:1px solid #262b38!important;border-radius:8px;background:var(--pk-well)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)!important;overflow:hidden;padding:3px}
+body.pxypet #view .needmini b{left:3px;right:3px;bottom:3px;border-radius:3px;background:var(--c);box-shadow:0 0 8px var(--c);
+  -webkit-mask:repeating-linear-gradient(to top,#000 0 4px,transparent 4px 6px);mask:repeating-linear-gradient(to top,#000 0 4px,transparent 4px 6px)}
+
+/* Bedürfnisse aufgeklappt: Zeilen mit LED-Leiste, Zahl digital, Hinweis-Kasten dunkel */
+body.pxypet #view .needpanel .stats{gap:6px}
+body.pxypet #view .needpanel .stat{font-size:14px!important;padding:6px 8px!important;margin:0!important;border-radius:12px!important}
+body.pxypet #view .needpanel .stat.ndon{background:var(--pk-card2)!important;box-shadow:inset 0 0 0 1px var(--pk-line)}
+body.pxypet #view .needpanel .stat .lbl span:last-child{font:600 13px var(--pk-dig)!important;font-variant-numeric:tabular-nums;color:var(--pk-ink)!important}
+body.pxypet #view .needpanel .hearts{gap:3px;margin-top:5px;padding:3px;border-radius:7px;background:var(--pk-well);border:1px solid #262b38;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+body.pxypet #view .needpanel .hearts i{height:8px;border:0!important;border-radius:2px;background:#1a1e29!important}
+body.pxypet #view .needpanel .hearts i.on{background:var(--c,#5b8cff)!important;box-shadow:0 0 6px var(--c,#5b8cff)}
+body.pxypet #view .needtip{background:var(--pk-card2)!important;border:1px solid var(--pk-line)!important;border-radius:14px!important;color:var(--pk-ink)!important;box-shadow:none!important;font-size:14px!important}
+body.pxypet #view .needtip b{color:var(--pk-acc)!important}
+body.pxypet #view .needtip *{color:inherit}
+
+/* Pflege-Knöpfe wie Tasten einer PXY: kräftiger Rahmen, Kante, Druck – Symbole bleiben */
+body.pxypet #view .actions .act{background:linear-gradient(180deg,#30343f,#1a1d25)!important;border:2px solid #444b5c!important;border-bottom-color:#14161c!important;border-radius:18px!important;
+  box-shadow:0 4px 0 #05060a,0 6px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -3px 0 color-mix(in srgb,var(--ac,#5b8cff) 70%,transparent)!important;transition:transform .06s,box-shadow .06s}
+body.pxypet #view .actions .act:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #05060a,inset 0 1px 0 rgba(255,255,255,.1),inset 0 -2px 0 var(--ac,#5b8cff)!important}
+body.pxypet #view .actions .act.hot{border-color:var(--ac,#5b8cff)!important;box-shadow:0 4px 0 #05060a,0 0 14px color-mix(in srgb,var(--ac,#5b8cff) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.16)!important}
+body.pxypet #view .actions .act span{font-size:12px!important;font-weight:600;color:var(--pk-ink)!important}
+
+/* Erleben: moderne Symbole in Farbkreisen */
+body.pxypet #view .xpbtn{border-top:0!important;padding:12px!important;gap:6px}
+body.pxypet #view .xpbtn::before,body.pxypet #view .xpbtn::after{display:none!important}
+body.pxypet #view .pxib{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--pi);background:color-mix(in srgb,var(--pi) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pi) 40%,transparent)}
+
+/* Entwicklung: LED-Punkte, Segment-Leiste, digitale Anzeige */
+body.pxypet #view .stagedots i{height:6px;border:0!important;border-radius:3px;background:#1a1e29!important}
+body.pxypet #view .stagedots i.on{background:var(--c)!important;box-shadow:0 0 6px var(--c)}
+body.pxypet #view .stagedots i.cur{outline:1px solid #fff;outline-offset:1px}
+body.pxypet #view .rbbar{height:16px!important;padding:3px!important;gap:2px!important;border-radius:8px!important;background:var(--pk-well)!important;border:1px solid #262b38!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)!important}
+body.pxypet #view .rbbar i{border-radius:2px;background:#1a1e29}
+body.pxypet #view .rbbar i[style*="background"]{box-shadow:0 0 5px rgba(255,255,255,.25)}
+body.pxypet #view .pxdig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
+body.pxypet #view .pxdig span{display:flex;flex-direction:column;gap:3px;padding:7px 8px;border-radius:10px;background:var(--pk-well);border:1px solid #262b38;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+body.pxypet #view .pxdig small{font:600 9px/1 var(--pk-font)!important;letter-spacing:.12em;color:var(--pk-mut)!important}
+body.pxypet #view .pxdig b{font:600 17px/1 var(--pk-dig)!important;font-variant-numeric:tabular-nums;color:var(--pk-acc);text-shadow:0 0 8px color-mix(in srgb,var(--pk-acc) 60%,transparent);letter-spacing:.04em!important}
+body.pxypet #view .nextsil{background:var(--pk-card2)!important;border:1px solid var(--pk-line)!important;border-radius:12px!important;box-shadow:none!important}
+body.pxypet #view .dtile{border-top:0!important}
+body.pxypet #view .dtile::before,body.pxypet #view .dtile::after{display:none!important}
+body.pxypet #view .dtile .dti{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--pk-well);border:1px solid #262b38}
+body.pxypet #view .dtile .dtv{font-family:var(--pk-dig)!important;font-variant-numeric:tabular-nums}
+body.pxypet #view .dtflames i{border-radius:3px;border:0!important;background:#1a1e29}
+body.pxypet #view .dtflames i.on{background:#ff8a3d;box-shadow:0 0 6px #ff8a3d}
+
+/* Charakter: moderne Symbole, LED-Leiste, digitale Stufe */
+body.pxypet #view .trait{grid-template-columns:auto 1fr 1.1fr auto;align-items:center}
+body.pxypet #view .trait .tic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--pk-well)!important;border:1px solid #262b38;box-shadow:none!important}
+body.pxypet #view .charpanel .trait .tb{height:12px!important;padding:2px;border-radius:6px!important;background:var(--pk-well)!important;border:1px solid #262b38!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)!important;overflow:hidden}
+body.pxypet #view .charpanel .trait .tb b{border-radius:3px;box-shadow:0 0 7px var(--cc);-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px)}
+body.pxypet #view .charpanel .trait .tb i{display:none}
+body.pxypet #view .trait .tl{background:var(--pk-well)!important;border:1px solid #262b38!important;border-radius:8px!important;padding:4px 7px!important;font:600 12px/1 var(--pk-dig)!important;font-variant-numeric:tabular-nums;
+  color:var(--cc)!important;text-shadow:0 0 6px var(--cc)!important;box-shadow:none!important}
+body.pxypet #view .charstats > * :is(b){font-family:var(--pk-dig)!important;font-variant-numeric:tabular-nums}
+body.pxypet #view .charstats .pxi{vertical-align:-3px;color:var(--pk-acc)}
+@media (prefers-reduced-motion:reduce){body.pxypet #view .actions .act{transition:none}}
+body.pxypet #view .xpbtn{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;grid-template-rows:auto auto;column-gap:10px!important;row-gap:2px!important;align-items:center!important;text-align:left!important}
+body.pxypet #view .xpbtn > .pxib{grid-row:1/3;grid-column:1}
+body.pxypet #view .xpbtn > b{grid-column:2;align-self:end}
+body.pxypet #view .xpbtn > small{grid-column:2;align-self:start;line-height:1.25}

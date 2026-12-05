@@ -114,7 +114,7 @@ test('Name: „PSP“ ist geschützt – kommt in Code, Stil und Oberflächen-Te
 
 test('Verdrahtung: Knopf neben dem Schoner, Vollbild verdeckt, Zurück schließt, Einstellung, kein DEV-Farbschema mehr', () => {
   const pet = R('js/43-view-pet.js');
-  assert.match(pet, /L\.push\(\['saver', 'Schoner'[^;]*\]\); if \(typeof pxyUnlocked === 'function' && pxyUnlocked\(\)\) L\.push\(\['pxy', typeof pxyModeOn === 'function' && pxyModeOn\(\) \? 'Spiele' : 'PXY', 'pxy'/);   // v3.336: im PXY-Modus heißt der Knopf „Spiele“
+  assert.match(pet, /L\.push\(\['saver', 'Schoner'[^;]*\]\); if \(typeof portalOn === 'function' && portalOn\(\)\) L\.push\(\['portal'[^;]*\]\); if \(typeof pxyUnlocked === 'function' && pxyUnlocked\(\)\) L\.push\(\['pxy', 'PXY', 'pxy'/);   // v3.345 (Andi): Schoner, Port, PXY; Knopf heißt immer „PXY“
   assert.match(pet, /case 'pxy': return typeof pxyModeOn === 'function' && !pxyModeOn\(\) \? pxyModeSet\(true\) : pxyOpen\(\);/);
   assert.match(R('js/11-data-sprites.js'), /\npxy:\["/);
   assert.match(R('js/39-vorrang.js'), /function screenCovered\(\) \{[^\n]*pxyopen/);

@@ -35,11 +35,11 @@ test('Knopf „Schoner“ steht im Bereich Update-Funktionen direkt neben „Por
   const next = (l, id) => l[l.indexOf(id) + 1];
   let l = ids();
   assert.equal(l[0], 'pxos', 'PX-OS ist der erste Knopf');
-  assert.equal(next(l, 'portal'), 'saver', 'Schoner direkt hinter dem Port');
+  assert.equal(next(l, 'saver'), 'portal', 'v3.345 (Andi): Story-Reihenfolge – Port direkt hinter dem Schoner');
   assert.equal(J(a, `updFnList()[${l.indexOf('saver')}][1]`), 'Schoner');
   a.ev(`foldSet('updfn', true); null`);
   const acts = J(a, `(() => { const d = document.createElement('div'); d.innerHTML = updFnHtml(); return [...d.querySelectorAll('[data-act]')].map(b => b.dataset.act); })()`);
-  assert.deepEqual(acts.slice(0, 3), ['pxos', 'portal', 'saver'], 'die gezeigten Knöpfe folgen der Liste');
+  assert.deepEqual(acts.slice(0, 3), ['pxos', 'saver', 'portal'], 'die gezeigten Knöpfe folgen der Liste');
   assert.deepEqual(acts, l, 'Anzeige und Liste stimmen überein');
   a.ev(`fwState().ver = 0; null`); l = ids();
   assert.ok(!l.includes('saver'), 'vor Update 1 kein Schoner-Knopf');
