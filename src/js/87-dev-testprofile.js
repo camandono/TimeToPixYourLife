@@ -134,7 +134,7 @@ function devFill90() {
       evAt(d, 'quest', {hid: h.id, name: h.name, cat: h.cat, rank: h.rank, xp: r.xp, coins: r.c, low: low ? 1 : 0});
     });
     for (let j = 0, m = rint(1, 4); j < m; j++) { const k = pick(['feed', 'feed', 'pet', 'clean', 'poop', 'toy']); evAt(d, k, {}); if (k === 'feed') S.stats.feeds++; if (k === 'clean') S.stats.cleans++; if (k === 'poop') S.stats.poops++; }
-    if (Math.random() < 0.3) { evAt(d, 'game', {name: pick(['Pixel-Regen', 'Pixel-Pong', 'Pixel-Snake']), score: rint(3, 30), coins: rint(10, 50)}); S.stats.games++; }
+    if (Math.random() < 0.3) { evAt(d, 'game', {name: pick(['Pixel-Regen', 'Stick Bridge', 'Pixel-Snake']), score: rint(3, 30), coins: rint(10, 50)}); S.stats.games++; }
     habitFoes.forEach(f => { if (Math.random() < 0.55) { evAt(d, 'resist', {foe: f.name}); S.stats.resists++; } else if (Math.random() < 0.15) { evAt(d, 'relapse', {foe: f.name}); S.stats.relapses++; } });
     if (Math.random() < 0.08) { S.wins.push({d, t: pick(['Wäsche gewaschen', 'Arzt angerufen', 'Keller aufgeräumt', 'Früh aufgestanden']), ts: fromKey(d).getTime() + 18 * 36e5}); n++; }
   }
@@ -172,7 +172,7 @@ function buildTestAccount() {
     {id: uid(), fid: 'phone', name: 'Doomscroll-Dämon', look: 'phone', addict: false, cat: 'mind', maxHp: 150, hp: 0, lvl: 1, defeated: true, wonAt: kAdd(today, -6), lastHit: '', created: now(), d: 'Weniger am Handy hängen'},
   ];
   T.trophies = [{name: 'Rauch-Dämon (7 Tage)', d: kAdd(today, -32)}, {name: 'Doomscroll-Dämon', d: kAdd(today, -6)}];
-  T.stats = Object.assign(T.stats, {feeds: 64, cleans: 31, poops: 58, games: 14, bestCatch: 27, bestPong: 3, focusMin: 125, bosses: 2, resists: 23, relapses: 4, cravings: 6, bought: 26, bestStreak: 12, deaths: 1, comebacks: 1, rewards: 2});
+  T.stats = Object.assign(T.stats, {feeds: 64, cleans: 31, poops: 58, games: 14, bestCatch: 27, bestBridge: 3, focusMin: 125, bosses: 2, resists: 23, relapses: 4, cravings: 6, bought: 26, bestStreak: 12, deaths: 1, comebacks: 1, rewards: 2});
   const ghost = newPet('welle'); Object.assign(ghost, {name: 'Blubbi', stage: 4, xp: 300, dead: true, cause: 'Hunger', died: now() - 62 * 864e5, born: now() - 80 * 864e5}); T.graves.push(ghost);
   const guest = newPet('spross'); Object.assign(guest, {name: 'Moosi', stage: 3, xp: 150, born: now() - 20 * 864e5}); T.hotel.push(guest);
   T.gen = 2; p.gen = 2; T.chestDay = ''; p.bdayY = petYears(p);

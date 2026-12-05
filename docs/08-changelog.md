@@ -4,6 +4,15 @@
 
 ---
 
+## v3.309 – Stick Bridge ersetzt Pixel-Pong (05.12.2026)
+
+- **Neues Minispiel „Stick Bridge“** (`src/js/85-spiele-stick-bridge.js`): Finger gedrückt halten, der Stock wächst; loslassen, er kippt als Brücke zur nächsten Insel. Zu kurz oder zu lang = Absturz. Roter Punkt in der Inselmitte = „PERFEKT“ (+2 Punkte).
+- **Läufer ist dein gewähltes Pixelmon** und trägt einen auffälligen Camping-Rucksack (orange Korpus, rote Klappe, blaue Schlafrolle, gelbe Tasche, pendelnder Anhänger, Träger über dem Körper); Maße aus der echten Pixelmon-Geometrie.
+- **Pixelwelt-Stil:** Welt-Hintergrund der App, LCD-Palette, Umriss `OUT`, Gras-/Ziegel-Inseln, Bambus-Stock, Funken; Kachel im Spiele-Menü mit eigenem Brücken-Symbol (`SPR.bridge`: Stock zwischen zwei Inseln); den Rucksack trägt nur das Pixelmon im Spiel.
+- **Pixel-Pong entfernt** (Funktionen, Kachel, Dev-Testprofil). Rekord jetzt `S.stats.bestBridge` (`defaultState`); alte `bestPong`-Werte in Spielständen bleiben unberührt und werden nicht mehr gelesen. Der Ton `pong` bleibt (Spielzeug-Animation, Hopser).
+
+---
+
 ## v3.308 – Ausbruch in die echte Welt (05.12.2026, nur Entwicklermodus)
 
 - **Neue Außen-Animation** (`src/js/65-welt-ausbruch.js`, DEV-Pult → Reiter „Draußen“ → „Ausbruch in die echte Welt (3D)“): Das Pixelmonster ist draußen, springt nach oben und dann auf dich zu (wird immer größer), prallt beim ersten Mal benommen am echten Glas ab (kleine Risse, Sterne), nimmt Anlauf, und beim zweiten Sprung zerspringt das Glas: Risse über den ganzen Bildschirm, Scherben fliegen dir entgegen, ein Loch entsteht. Das Pixelmonster rutscht durchs Loch und kommt als **3D-Figur** heraus (gleiche Bauteile und Farben wie 3DPX, `_dpx.drv.buildPixelmonDriver`, `DPX_COL`).

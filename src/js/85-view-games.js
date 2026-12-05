@@ -2,7 +2,7 @@
 function startGame(id) {
   audio(); if (!needAlive() || asleepBlock()) return; if (S.pet.st.energy < 10) { sfx('no'); return toast('Zu müde! Lass es schlafen oder gib ihm einen Power-Drink.'); }
   S.pet.st.energy -= 10; save();
-  if (id === 'catch') gameCatch(); else if (id === 'pong') gamePong(); else if (id === 'snake') gameSnake(); else if (id === 'slice') gameSlice(); else if (id === 'doodle') gameDoodle(); /* v3.282: „Links oder Rechts?“ entfernt */
+  if (id === 'catch') gameCatch(); else if (id === 'bridge') gameStickBridge(); else if (id === 'snake') gameSnake(); else if (id === 'slice') gameSlice(); else if (id === 'doodle') gameDoodle(); /* v3.282: „Links oder Rechts?“ entfernt */
 }
 let gameRAF = 0;
 function endGameMusic() { cancelAnimationFrame(gameRAF); bgMusic(); }
@@ -44,50 +44,7 @@ function gameCatch() {
   };
   gameRAF = requestAnimationFrame(loop);
 }
-/* v3.282 (Andi): Pixel-Pong als Skateboard-Duell. Oben ein zufälliger Boss/Sucht-Monster (aus allen Gegner-Figuren) auf einem Skateboard –
-   das Brett unter seinen Füßen ist sein Schläger. Unten fährt dein Pixelmonster Skateboard und hält eine Bratpfanne über den Kopf = dein Schläger. */
-const PONG_PANW = 18, PONG_BOARDW = 18;
-function pongPan(ctx, x, y, f, hit) {   // Bratpfanne (Schläger) mit Stiel nach links, Glanz, bei Treffer kurz hell
-  const L = Math.round(x - PONG_PANW / 2); R(ctx, L, y, PONG_PANW, 3, '#1a1030'); R(ctx, L + 1, y, PONG_PANW - 2, 2, hit ? '#ffe14f' : '#6a6a7a'); R(ctx, L + 2, y, 4, 1, '#c9c9d9');
-  R(ctx, L - 6, y + 1, 6, 1, '#8a5a2a'); void f;
-}
-function pongBoard(ctx, x, y, deck, f) {   // Skateboard: Deck + zwei Rollen (drehen sich)
-  const L = Math.round(x - PONG_BOARDW / 2); R(ctx, L + 1, y, PONG_BOARDW - 2, 2, '#1a1030'); R(ctx, L + 2, y, PONG_BOARDW - 4, 1, deck); P(ctx, L, y - 1, '#1a1030'); P(ctx, L + PONG_BOARDW - 1, y - 1, '#1a1030');
-  const wc = f % 4 < 2 ? '#ffd23f' : '#c99700'; R(ctx, L + 3, y + 2, 2, 2, wc); R(ctx, L + PONG_BOARDW - 5, y + 2, 2, 2, wc);
-}
-function gamePong() {
-  const {ctx, st} = setupGameCanvas('Pixel-Pong', 'Steuere dein Pixelmonster mit dem Finger. Halte die Pfanne unter den Ball – erster bei 5 gewinnt.'); lcdPalette();
-  const pool = FOES.filter(x => x && x.look && x.id !== 'custom'), foe = pool.length ? pick(pool) : {look: 'blob', name: 'Boss'}, fcv = document.createElement('canvas'); fcv.width = fcv.height = 48; const fctx = fcv.getContext('2d');
-  const p = S.pet, mBase = buildMonster(p.line, Math.min(p.stage, 3), {mood: 'idle', look: p.look}), petH = Math.max(8, Math.min(30, (mBase.geo.bottom || 0) - (mBase.geo.top || -14)));
-  const PET_FEET = 95, PAN_Y = clamp(PET_FEET - petH - 5, 62, 84), CPU_Y = 18;   // Pfanne knapp über dem Kopf, Boss-Brett oben
-  let px = 40, cx = 40, b = {x: 40, y: 50, vx: 0.7, vy: 1}, me = 0, cpu = 0, f = 0, last = performance.now(), wait = 40, over = false, hitMe = 0, hitCpu = 0, tilt = 0;
-  const reset = dir => { b = {x: 40, y: (PAN_Y + CPU_Y) / 2, vx: rnd(-0.9, 0.9) || 0.5, vy: dir * 1}; wait = 40; };
-  const loop = ts => {
-    const dt = Math.min(50, ts - last) / 16.67; last = ts; f++;
-    const opx = px; px += (st.x - px) * 0.4 * dt; px = clamp(px, 10, 70); tilt = clamp((px - opx) * 2, -2, 2); cx += clamp(b.x - cx, -0.75 - me * 0.08, 0.75 + me * 0.08) * dt; cx = clamp(cx, 9, 71);
-    if (wait > 0) wait -= dt; else { b.x += b.vx * dt; b.y += b.vy * dt; }
-    if (b.x < 2 || b.x > 78) { b.vx *= -1; b.x = clamp(b.x, 2, 78); sfx('pong'); }
-    if (b.vy > 0 && b.y >= PAN_Y - 2 && b.y <= PAN_Y + 4 && Math.abs(b.x - px) < PONG_PANW / 2 + 1) { b.vy = -Math.min(2.6, Math.abs(b.vy) * 1.07); b.vx = (b.x - px) / 6; b.y = PAN_Y - 2; hitMe = 6; sfx('pong'); }
-    if (b.vy < 0 && b.y <= CPU_Y + 3 && b.y >= CPU_Y - 2 && Math.abs(b.x - cx) < PONG_BOARDW / 2) { b.vy = Math.min(2.6, Math.abs(b.vy) * 1.05); b.vx += rnd(-0.3, 0.3); b.y = CPU_Y + 3; hitCpu = 6; sfx('pong'); }
-    if (b.y > 100) { cpu++; sfx('no'); reset(-1); } if (b.y < 0) { me++; sfx('coin'); reset(1); }
-    hitMe = Math.max(0, hitMe - dt); hitCpu = Math.max(0, hitCpu - dt);
-    R(ctx, 0, 0, 80, 100, '#1a1040'); for (let y = 0; y < 100; y += 4) P(ctx, 40, y, '#3a3a7a'); R(ctx, 0, 50, 80, 1, '#3a3a7a');
-    R(ctx, 0, 99, 80, 1, '#2a2a5a'); for (let x = (f * 2) % 8; x < 80; x += 8) P(ctx, x, 99, '#4a4a8a');   // fahrende Straße unten
-    // Boss oben: steht auf dem Skateboard (Brett = Schläger), wackelt bei Treffer
-    fctx.clearRect(0, 0, 48, 48); { const old = LCD_MODE; LCD_MODE = false; const {b: fb, face} = buildFoe(foe.look, f >> 2, false); fb.draw(fctx, 24, 24); face.draw(fctx, 24, 24); LCD_MODE = old; }
-    const bob = hitCpu > 0 ? -1 : (f >> 3) % 2; ctx.drawImage(fcv, 4, 4, 40, 40, Math.round(cx) - 10, CPU_Y - 20 + bob, 20, 20);
-    pongBoard(ctx, cx, CPU_Y, hitCpu > 0 ? '#ffe14f' : '#ff3d6d', f);
-    R(ctx, Math.round(b.x) - 1, Math.round(b.y) - 1, 3, 3, '#ffe14f'); P(ctx, Math.round(b.x) - 1, Math.round(b.y) - 1, '#fff8c8');
-    // Pixelmonster unten: auf dem Skateboard, Arme hoch, Pfanne über dem Kopf
-    const by = PET_FEET + (Math.abs(tilt) > 1 ? 1 : 0); pongBoard(ctx, px, by + 1, '#5ce1e6', f); miniPet(ctx, px, by, hitMe > 0 ? 'happy' : 'idle', f);
-    R(ctx, Math.round(px) - 5, PAN_Y + 3, 1, Math.max(1, by - petH - PAN_Y - 1), '#1a1030'); R(ctx, Math.round(px) + 4, PAN_Y + 3, 1, Math.max(1, by - petH - PAN_Y - 1), '#1a1030');   // Ärmchen zur Pfanne
-    pongPan(ctx, px, PAN_Y, f, hitMe > 0);
-    const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'DU ' + me; if (h2) h2.textContent = String(foe.name || 'BOSS').toUpperCase().slice(0, 12) + ' ' + cpu;
-    if ((me >= 5 || cpu >= 5) && !over) { over = true; cancelAnimationFrame(gameRAF); const win = me >= 5; if (win) S.stats.bestPong++; setTimeout(() => { bgMusic(); gameResult('pong', 'Pixel-Pong', win ? `Gewonnen ${me}:${cpu} gegen ${esc(foe.name || 'den Boss')}!` : `Verloren ${me}:${cpu} gegen ${esc(foe.name || 'den Boss')}`, win ? 40 : 12, win ? 25 : 12, win ? 12 : 4, {score: me}); }, 400); return; }
-    gameRAF = requestAnimationFrame(loop);
-  };
-  gameRAF = requestAnimationFrame(loop);
-}
+/* v3.309 (Andi): Pixel-Pong ist entfernt – an seiner Stelle läuft Stick Bridge (js/85-spiele-stick-bridge.js, gameStickBridge). */
 function focusModal() {
   if (S.focus) { const body = openModal('Fokus-Timer', `<div class="center">${ic('clock', ['#fff'], 80)}<p class="bigtxt" id="fl2">${fmtLeft(S.focus.start + S.focus.dur * 6e4 - now())}</p><p>${S.pet && S.pet.stage > 0 && !S.trip ? esc(S.pet.name) + ' sitzt am Schreibtisch und lernt mit – schau mal aufs Display!' : ''}</p><p class="hint">Während des Fokus sind Pixel-Pflege, Spiele, Erleben und Shop gesperrt. Quests, Arena und Statistik gehen weiter.</p><button class="btn bad" id="fstop">Fokus beenden</button></div>`); $('#fstop', body).onclick = () => { const b = $('#fstop'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich beenden? Nochmal tippen'; return; } const m = Math.floor((now() - S.focus.start) / 6e4); if (m > 0) S.stats.focusMin += m; track('focus_stop', {min: m}); S.focus = null; document.body.classList.remove('focuslock'); save(); closeModal(); renderView(); toast(m > 0 ? `Fokus beendet – ${m} Min. zählen trotzdem.` : 'Fokus beendet. Nächstes Mal!'); }; return; }
   focusSetupModal();

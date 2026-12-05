@@ -242,6 +242,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `84-view-settings.js` | EINSTELLUNGEN |
 | `85-view-games.js` | SPIELE |
 | `85-spiele-schnitt-hopser.js` | MINISPIELE (Andis Prototypen, v3.263): Pixel-Schnitt (Fruit-Slice, `gameSlice`) und Pixel-Hopser (Doodle-Hüpfen mit Neigung, `gameDoodle`); Rekorde `S.stats.bestSlice`/`bestDoodle` |
+| `85-spiele-stick-bridge.js` | v3.309: STICK BRIDGE (`gameStickBridge`, ersetzt Pixel-Pong): Stock wachsen lassen, Brücke über den Abgrund, Pixelmon als Läufer mit Camping-Rucksack (`sbPack`/`sbRunner`), Inseln (`sbIsland`), roter „Perfekt“-Punkt; Rekord `S.stats.bestBridge` |
 | `86-lifecycle-onboarding.js` | LEBENSZYKLUS & ONBOARDING |
 | `87-dev-testprofile.js` | ENTWICKLER / TESTKONTO |
 | `89-dev-aurora.js` | DEV: gemeinsame LCD-Geometrie (innere Glasfläche + Rundungen) für die noch nicht umgebauten Overlay-Effekte. |

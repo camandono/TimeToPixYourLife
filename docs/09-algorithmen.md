@@ -608,7 +608,7 @@ Alle Pflege-Aktionen prüfen zuerst `needAlive()` (Monster lebt, nicht tot, kein
 | Spiel | Steuerung | Belohnung |
 |---|---|---|
 | Pixel-Regen (`catch`) | Links/rechts bewegen, Futter fangen, Kacke/Steine ausweichen | `min(80, score×2)` Münzen, `min(30, 8+score)` Laune, `min(20, 3+floor(score/2))` XP |
-| Pixel-Pong (`pong`) | Pixelmonster mit Bratpfanne auf dem Skateboard gegen zufälligen Boss bewegen, Erster bei 5 gewinnt | Sieg: 40 Münzen, 25 Laune, 12 XP; Niederlage: 12 Münzen, 12 Laune, 4 XP |
+| Stick Bridge (`bridge`) | Gedrückt halten = Stock wächst (max. 74 px), loslassen = kippt um; trifft die Spitze die nächste Insel, läuft das Pixelmonster (mit Rucksack) hinüber, sonst stürzt es ab. Roter Punkt in der Inselmitte = perfekt (+2 statt +1). Inseln werden schmaler, Lücken größer (Stufe nach 30 Punkten) | `min(70, score×2 + perfekt)` Münzen, `min(30, 6+score)` Laune, `min(20, 3+floor(score/2))` XP |
 | Pixel-Snake (`snake`) | Wischen/Pfeile, Snacks fressen, nicht beißen | `min(80, score×3)` Münzen, `min(30, 8+score×2)` Laune, `min(20, 3+score)` XP |
 
 - `gameResult(game, title, lines, coins, fun, xp, extra)`: `addCoins(coins)`, `p.st.fun = clamp(...)`, `xp = playXP(xp)` (Tageslimit!), `addBond(2)`, `S.stats.games++`, Track `game`, `checkAch()`.

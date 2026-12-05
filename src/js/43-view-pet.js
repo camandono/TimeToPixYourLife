@@ -180,7 +180,7 @@ function gamesModal() {
   const toys = ITEMS.filter(i => i.type === 'toy' && S.owned[i.id]);
   const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie.</p>
    ${card('catch', 'PIXEL-REGEN', 'Fang mit deinem Pixelmonster das Essen vom Himmel. Weich Häufchen und Steinen aus!', 'apple', ['#ff3d3d', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestCatch}</span>`)}
-   ${card('pong', 'PIXEL-PONG', 'Skateboard-Duell gegen einen zufälligen Boss – dein Pixelmonster hält die Bratpfanne. Wer zuerst 5 Punkte hat, gewinnt.', 'ball', ['#fff', '#ff5a36'], `<br><span class="muted">Siege: ${S.stats.bestPong}</span>`)}
+   ${card('bridge', 'STICK BRIDGE', 'Halte gedrückt, bis der Stock lang genug ist, und lass los: Dein Pixelmonster läuft mit Rucksack über die Brücke. Roter Punkt = perfekt!', 'bridge', ['#8a5a2a', '#e0a85a', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestBridge || 0}</span>`)}
    ${card('snake', 'PIXEL-SNAKE', 'Dein Pixelmonster wird zur Schlange: Snacks futtern, länger werden, nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestSnake || 0}</span>`)}
     ${card('slice', 'PIXEL-SCHNITT', 'Wische durch fliegendes Futter, aber Vorsicht vor Bomben! Mehrere auf einmal = Combo.', 'sword', ['#c9c9d9', '#ff3d6e', '#ffd23f'], `<br><span class="muted">Rekord: ${S.stats.bestSlice || 0}</span>`)}
     ${card('doodle', 'PIXEL-HOPSER', 'Neige dein Handy und hüpfe von Wolke zu Wolke, immer höher bis ins Weltall!', 'star', ['#ffd23f', '#ffe14f', '#fff'], `<br><span class="muted">Rekord: ${S.stats.bestDoodle || 0} m</span>`)}
