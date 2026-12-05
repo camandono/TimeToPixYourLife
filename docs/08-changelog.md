@@ -4,6 +4,13 @@
 
 ---
 
+## v3.335 – Ideen-Runde 1: Verstecktes Holzpferd (05.12.2026)
+
+- Neu `66-holzpferd.js` + `66-holzpferd.css`: Ab Kapitel 2 versteckt sich das Holzpferd **höchstens 1× pro Tag** (die ersten 3 Tage nach dem Trojaner täglich, danach alle 2–3 Tage) an einem von **12 Orten**: Pixel-Reiter (Rand), Shop, Mehr, Statistik, Gameboard, Tagebuch, Erfolge, Einstellungen, Hotel, Fotoalbum, Retro-PC-Desktop, Update-Fenster. Neue Orte werden bevorzugt.
+- Klein, sanftes Wippen, ~8 s sichtbar, dann hüpft es verschmitzt weg (bei „Bewegung reduzieren“ still). Verschwindet leise, wenn ein Fenster aufgeht oder der Ort wechselt.
+- Antippen: **+5 Münzen** (erstes Pferd **+10**), höchstens **2 Belohnungen pro Tag**, kein XP. Logbuch-Eintrag je neuem Fundort, Zähler „HOLZPFERDE x/12“, bei 12/12 Logbuch-Eintrag und Erfolg **„Pferdeflüsterer“**.
+- Nie im Quest-Reiter, in Spielen, Fokus, Snake, Intro, PXY oder anderen Fenstern. DEV-Pult (System): „Jetzt zeigen“, „Fundorte leeren“.
+
 ## v3.334 – Ideen-Runde 1: Build-Log (Wochenbericht) (05.12.2026)
 
 - Neu `66-build-log.js`: Jeden **Sonntag ab 18:00** (oder beim ersten Öffnen danach) entsteht ein Bericht für Mo–So aus `weekStats`: **BUILD ERFOLGREICH** (≥ 80 % der geplanten Tage vollständig), **BUILD TEILWEISE** (50–79 %), **BUILD MIT WARNUNGEN** (< 50 %), in Wochen mit Schonmodus/Ruhetag statt Fehler **WARTUNGSFENSTER**. Zeile „x/7 Tage · n Warnungen“ (verpasster Tag oder überfällige einmalige Quest), immer ein motivierender Schlusssatz.

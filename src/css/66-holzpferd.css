@@ -1,0 +1,12 @@
+/* v3.335: verstecktes Holzpferd – klein, sanftes Wippen, hüpft weg; bei „Bewegung reduzieren“ still */
+.hrs{position:fixed;z-index:9000;width:48px;height:44px;padding:2px;background:transparent;border:0;cursor:pointer;animation:hrsIn .35s ease-out,hrsBob 1.6s ease-in-out .35s infinite;-webkit-tap-highlight-color:transparent}
+.hrs img{width:42px;height:auto;image-rendering:pixelated;display:block;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+.hrs.hop{animation:hrsHop .7s ease-in forwards}
+.hrs.hl.hop{animation-name:hrsHopL}
+.hrs.got{animation:hrsGot .4s ease-out forwards}
+@keyframes hrsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hrsBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes hrsHop{0%{transform:none}30%{transform:translate(8px,-14px)}60%{transform:translate(20px,0)}100%{transform:translate(48px,-10px);opacity:0}}
+@keyframes hrsHopL{0%{transform:none}30%{transform:translate(-8px,-14px)}60%{transform:translate(-20px,0)}100%{transform:translate(-48px,-10px);opacity:0}}
+@keyframes hrsGot{to{transform:scale(1.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hrs,.hrs.hop,.hrs.got{animation:none}}

@@ -46,6 +46,10 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-014 – Holzpferd: „nie in Fenstern“ heißt „in keinem Fenster außer den genannten Orten“ (v3.335)
+- **Problem:** §6.3 nennt 12 Orte, darunter Statistik, Tagebuch, Erfolge, Einstellungen, Hotel, Fotoalbum und Gameboard – das sind in der App Fenster. Gleichzeitig steht dort „nie in … Fenstern“.
+- **Lösung:** Die genannten Orte sind ausdrücklich erlaubt, jedes andere Fenster (Quest anlegen, Spiele, Bestätigungen, Tutor …) nicht. Erkannt wird der Ort über den Fenstertitel (`modalTitle`), die Reiter (`S.ui.tab`) und den Retro-PC-Zustand (`_rpc`). Öffnet sich über dem Pferd ein anderes Fenster, verschwindet es beim nächsten Takt leise (ohne Belohnung, zählt als Tageserscheinung).
+
 ## D-013 – Clean-Quests: eine Quelle für Filter und Sortierung (v3.329)
 - **Problem:** Die Clean-Ansicht muss dieselben Quests in derselben Reihenfolge zeigen. Filter (`qf`) und Sortierung standen inline in `viewQuests`; eine Kopie würde irgendwann abweichen.
 - **Lösung:** `questFilter(k)` und `questSort(k, 'cat'|'list')` in `44-view-quests.js`; `viewQuests` und `viewQuestsClean` rufen beide auf. Die Clean-Karten nutzen dieselben `data-q`/`data-inc`/`data-dec`/`data-edit`-Attribute, darum bindet `bindQuests` beide Ansichten ohne zweite Logik. Die Weiche sitzt nur in `renderView`. Akzent = Linienfarbe, schrittweise um 8 % abgedunkelt, bis der Kontrast zu `QC_BG` ≥ 4,5 : 1 ist (damit auch weiße Schrift auf dem Akzent).

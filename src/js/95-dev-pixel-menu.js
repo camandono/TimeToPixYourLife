@@ -54,6 +54,7 @@ function devPultSystemHtml() {
     + g('Test-Wetter', `<select id="dpwx" class="devsel">${['<option value="">Echtes Wetter</option>'].concat(Object.entries(wx).map(([k, v]) => `<option value="${k}" ${S.ui.wxForce === k ? 'selected' : ''}>${v.i} ${v.n}</option>`)).join('')}</select>` + B('wxset', 'Setzen'))
     + g('Pult', B('ghost', (DEV_PULT.ghost !== false ? '✓ ' : '') + 'Durchsichtig beim Abspielen') + B('devmenu', '⚙️ Entwickler-Menü') + B('stopall', '■ Alles stoppen'))
     + g('PXY-Konsole', B('pxy', '🎮 PXY öffnen'))
+    + (typeof horseDev === 'function' ? g('Holzpferd (Ideen-Runde 1)', B('horse', 'Jetzt zeigen') + B('horsereset', 'Fundorte leeren')) : '')
     + (typeof qcOn === 'function' ? g('Quest-Design (Clean, Etappe Q1)', B('qcdesign', (qcOn() ? '✓ Clean' : 'Pixel') + ' · umschalten')) : '')
     + '<p class="dp-hint">Ein-/Ausschalten des Entwicklermodus nur im Reiter Mehr.</p>';
 }
@@ -115,6 +116,8 @@ function devPixelMenuBind() {
     if (a === 'btheal') { if (typeof _cz !== 'undefined' && _cz && typeof czRestore === 'function') czRestore('user'); if (typeof walkDevStop === 'function') walkDevStop(); return; }
     if (a === 'devmenu') { DEV_PULT.open = false; devPultRefresh(); return devModal(); }
     if (a === 'wxset') { const v = ($('#dpwx') || {}).value || null; S.ui.wxForce = v; if (typeof _wxLastKind !== 'undefined') _wxLastKind = null; save(); if (typeof wxReact === 'function') wxReact(); renderView(); return toast(v ? 'Test-Wetter: ' + WX[v].n : 'Echtes Wetter aktiv.'); }
+    if (a === 'horse') { DEV_PULT.open = false; devPultRefresh(); return setTimeout(horseDev, 250); }   // v3.335
+    if (a === 'horsereset') { S.saga.horses = []; S.saga.flags.horseDay = ''; S.saga.flags.horseNext = ''; save(); return toast('Holzpferd: Fundorte geleert'); }
     if (a === 'qcdesign') { qcToggle(); toast('Quest-Design: ' + (qcOn() ? 'Clean' : 'Pixel')); return devPultRefresh(); }   // v3.329 (Q1)
     if (a === 'pxy') { DEV_PULT.open = false; devPultRefresh(); return pxyOpen(); }   // v3.296: echte PXY-Konsole statt des alten DEV-Farbschemas
     if (a.startsWith('fw:') || a === 'polsnap' || a === 'politch') DEV_PULT.runAt = Date.now();

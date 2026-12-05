@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### R1c – Holzpferd (v3.335, ~20:15)
+1. Ideen-Runde 1 · 2. 05.12.2026 · 3. neu `66-holzpferd.js`, `66-holzpferd.css`, `tests/holzpferd.test.js`; geändert `95-dev-pixel-menu.js` (DEV-Knöpfe)
+4. Trojaner nur im Display und Logbuch. 7. Kleine Suche über 12 Orte mit Mini-Belohnung, ohne XP.
+9. Ab Kapitel 2 taucht gelegentlich ein Holzpferd auf. Nichts fällt weg.
+10. Playwright 390×844 (Shop, Gameboard, Pixel-Reiter, Fund, Wegspringen) und 844×390 (reduzierte Bewegung) angesehen; Lage über der Reiter-Leiste behoben. Auslegung „nie in Fenstern“: siehe D-014.
+
 ### R1b – Build-Log (v3.334, ~19:45)
 1. Ideen-Runde 1 · 2. 05.12.2026 · 3. neu `66-build-log.js`, `tests/build-log.test.js`; geändert `66-pixel-update.js` (`buildTick` in `fwTick`), `69-retro-pc.js` (Desktop-Karte), `69-retro-pc-logbuch.js` (gelesen-Markierung), CSS
 4. Kein Wochenbericht außer dem Wochenrückblick-Fenster. 7. Bericht im Retro-PC-Ton, gleiche Datenquelle `weekStats`.
