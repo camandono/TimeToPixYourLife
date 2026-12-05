@@ -135,3 +135,34 @@ test('Q2: Projekte, Fristen, Favoriten und Einklappen wie in der Pixel-Ansicht',
   assert.equal(a.ev(`!!S.habits.find(h => h.id === 'h8').archived`), false);
   assert.doesNotMatch(a.ev(`document.querySelector('#view .qc').outerHTML`), /\p{Extended_Pictographic}/u);
 });
+
+test('Q3: Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus und Schnellknöpfe in Clean', async () => {
+  const a = await app();
+  a.ev(`const h = S.habits.find(x => x.id === 'h4'); h.checklist = [{t: 'Kapitel 1'}, {t: 'Notizen'}]; h.mini = '1 Seite';
+    S.wins = [{d: dkey(), t: '<b>Anruf</b> erledigt', ts: now()}]; S.ui.miniOpen = true;
+    S.settings.questDesign = 'clean'; S.ui.tab = 'quests'; S.ui.questCat = 'all'; S.ui.qGroup = 'list'; renderView(); null`);
+  // Schnellknöpfe mit denselben IDs wie die Pixel-Ansicht
+  for (const id of ['focusq', 'winq', 'calq', 'hardday', 'winq2', 'minifold', 'miniadd', 'miniedit']) assert.ok(a.ev(`!!document.querySelector('#view .qc #${id}')`), id);
+  // Checkliste über toggleCheckItem
+  a.ev(`document.querySelector('#view .qc [data-ck="h4|1"]').click(); null`); await sleep(20);
+  assert.equal(a.ev(`ckDone(S.habits.find(x => x.id === 'h4'), 1)`), true);
+  assert.match(a.ev(`document.querySelector('#view .qc-card[data-hid="h4"] .qc-info').textContent`), /1 von 2 Punkten/);
+  // Wischen: dieselbe Bindung wie die Pixel-Karten (bindQuestSwipe)
+  assert.equal(a.ev(`document.querySelector('#view .qc-card[data-hid="h4"]')._sw`), 1);
+  // Mini-Quest abhaken (markMini)
+  const mid = a.ev(`allMini()[0].id`);
+  a.ev(`document.querySelector('#view .qc [data-mini="${mid}"]').click(); null`); await sleep(20);
+  assert.ok(a.ev(`(S.mini[dkey()] || []).includes('${mid}')`));
+  // Kleine Siege: Text maskiert
+  const wins = a.ev(`document.querySelector('#view .qc-wins').innerHTML`);
+  assert.match(wins, /&lt;b&gt;Anruf&lt;\/b&gt; erledigt/);
+  // Schonmodus + wenig Energie: Hinweis, Mini-Quests oben, Mini-Version an der Karte
+  a.ev(`S.hard[dkey()] = true; S.checkin[dkey()] = {energy: 'low'}; renderView(); null`);
+  const html = a.ev(`document.querySelector('#view .qc').outerHTML`);
+  assert.match(html, /Schonmodus ist an/); assert.ok(a.ev(`!!document.querySelector('#view .qc #hardend')`));
+  assert.ok(html.indexOf('qc-minis') < html.indexOf('qc-filter'), 'Mini-Quests im Schonmodus oben');
+  assert.match(html, /Mini-Version: 1 Seite/);
+  assert.match(html, /Wenig Energie heute/);
+  assert.doesNotMatch(html, /\p{Extended_Pictographic}/u);
+  assert.doesNotMatch(html, /<img|<canvas/);
+});

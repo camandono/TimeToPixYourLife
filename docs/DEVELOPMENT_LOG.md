@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### Q3 – Clean-Quest Rest-Funktionen (v3.331, ~18:20)
+1. Q3 · 2. 05.12.2026 · 3. geändert `44-view-quests-clean.js`, `44-quests-clean.css`, `77-repeat-skip.js` (Wisch-Bindung auch für `.qc-card`), `tests/quests-clean.test.js`
+4. Clean ohne Checkliste, Wischen, Mini-Quests, Siege, Schonmodus. 7. Alles über die bestehenden IDs/`data-*` und `bindQuests` – keine zweite Logik.
+9. Clean hat jetzt den Funktionsumfang des Pixel-Reiters. Pixel-Ansicht unverändert.
+10. Playwright 390×844, 844×390, 360×640 (reduzierte Bewegung), Schonmodus + wenig Energie, Wischen vor/nach dem Loslassen angesehen.
+
 ### Q2 – Clean-Quest Filter und Gruppen (v3.330, ~17:50)
 1. Q2 · 2. 05.12.2026 · 3. geändert `44-view-quests-clean.js`, `44-quests-clean.css`, `44-view-quests.js` (`questSort` 'proj', `#qcfilt` in `bindQuests`), `71-patches-v2.80.js` (`viewQuestsByProject` nutzt `questSort`), `tests/quests-clean.test.js`
 4. Clean zeigte nur Kategorien/Liste ohne Filter. 7. Filter, Projekte, Fristen, Archiv, Einklappen – alles über die vorhandenen `S.ui`-Felder und `bindQuests`.

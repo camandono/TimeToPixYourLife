@@ -4,6 +4,14 @@
 
 ---
 
+## v3.331 – Clean-Quest Q3: Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus, Schnellknöpfe (05.12.2026)
+
+- **Schnellknöpfe** unter dem Kopf: Fokus, Sieg, Kalender, Ruhetag (gefüllt, solange der Schonmodus läuft) – gleiche IDs wie die Pixel-Ansicht.
+- **Schonmodus**: ruhige Karte „Schonmodus ist an“ mit den drei Regeln und „Schonmodus beenden“, sanftere Motivationssätze, Mini-Quests rücken nach oben. Hinweis bei wenig Energie bzw. Ruhemodus; bei wenig Energie zeigt die Karte die Mini-Version.
+- **Checkliste** an der Karte (Kästchen, ≥ 44 px hoch, „x von y Punkten“ in der Infozeile); bei erledigter Quest ausgeblendet.
+- **Wischen nach links** = heute überspringen: `bindQuestSwipe` bindet jetzt auch `.qc-card`, Hinweis „Überspringen“ rechts.
+- **Mini-Quests** (aufklappbar, Bearbeiten, eigene hinzufügen) und **Kleine Siege heute** (Liste, „Sieg eintragen“, Archiv) als ruhige Abschnitte.
+
 ## v3.330 – Clean-Quest Q2: Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv (05.12.2026)
 
 - Ruhiges **Segment-Menü** Alle / Offen / Erledigt plus Knopf **Filter**: Feld mit Fristen, Favoriten, Kategorien, Archiv, Projekt und Gruppierung (Kategorien / Liste / Projekte), Link „Projekte verwalten“. Aktive Zusatzfilter stehen als entfernbare Pille unter dem Menü.

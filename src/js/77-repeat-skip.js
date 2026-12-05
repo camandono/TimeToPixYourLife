@@ -95,7 +95,7 @@ function skipBox(h) {
 
 // --- Wischen nach links auf einer Quest-Karte = überspringen / verschieben ---
 function bindQuestSwipe(root = document) {
-  root.querySelectorAll('.qcard[data-hid]').forEach(card => {
+  root.querySelectorAll('.qcard[data-hid], .qc-card[data-hid]').forEach(card => { // v3.331: auch Clean-Karten
     if (card._sw) return; card._sw = 1; let x0 = 0, y0 = 0, dx = 0, on = false, lock = '';
     card.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; x0 = e.clientX; y0 = e.clientY; dx = 0; on = true; lock = ''; }, {passive: true});
     card.addEventListener('pointermove', e => { if (!on) return; const mx = e.clientX - x0, my = e.clientY - y0;
