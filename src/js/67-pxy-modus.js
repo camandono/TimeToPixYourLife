@@ -17,14 +17,14 @@ function pxyModeSet(on) {
   if (!on && !G.flags.pxyFirstOff) { G.flags.pxyFirstOff = now(); sagaLog('pxy_off'); }
   track('pxy_mode', {on: on ? 1 : 0}); sfx('sel'); save(); pxyModeSync();
   if (typeof renderNav === 'function') renderNav(); if (typeof renderView === 'function') renderView();
-  if (on) setTimeout(pxyBootPlay, 30); else if (_pxyBoot) pxyBootEnd(false);
+  if (on) setTimeout(pxyBootPlay, 30); else { if (_pxyBoot) pxyBootEnd(false); if (typeof _pxr !== 'undefined') _pxr.on = false; }   // v3.338: Gaming-Room endet mit dem Modus
   toast(on ? 'PXY-Modus an. Bedürfnisse sinken weiter, aber dein Pixelmon wird hier nicht krank und verliert nichts.' : 'PXY-Modus aus. Zurück im gewohnten Gerät.', 4200);
   return on;
 }
 /* Leiste im Pixel-Reiter (nur im Modus) */
 function pxyModeBar() {
   if (!pxyModeOn()) return '';
-  return `<div class="pxybar" role="region" aria-label="PXY-Modus"><div class="pxybt"><b>PXY-MODUS</b><span>Bedürfnisse sinken weiter. Dein Pixelmon wird hier nicht krank und verliert nichts.</span></div><div class="pxybb"><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>`;
+  return `<div class="pxybar" role="region" aria-label="PXY-Modus"><div class="pxybt"><b>PXY-MODUS</b><span>Bedürfnisse sinken weiter. Dein Pixelmon wird hier nicht krank und verliert nichts.</span></div><div class="pxybb"><button type="button" class="pxyb${typeof pxyRoomOn === 'function' && pxyRoomOn() ? ' on' : ''}" data-act="pxyroom" aria-pressed="${typeof pxyRoomOn === 'function' && pxyRoomOn() ? 'true' : 'false'}">Gaming-Room</button><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>`;
 }
 
 /* ---------- v3.337 (S5b): B6 Umbau · B7 Hochfahren · B8 Pixelmon baut sich pixelig auf ----------

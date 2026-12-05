@@ -99,3 +99,24 @@ test('B5: nach Update 3 baut das Pixelmon ein CD-Laufwerk an (einmal), Laufwerk 
   assert.equal(a.ev(`!!document.querySelector('#rpc .rpccd')`), true, 'Laufwerk bleibt am Retro-PC');
   assert.equal(J(a, `STORY_STEPS[2].scene`), 'upd_pxy'); assert.equal(a.ev(`typeof UPD_SCENES.upd_pxy`), 'function');
 });
+
+/* v3.338 (S5c): Gaming-Room (67-pxy-gaming-room.js) */
+test('Gaming-Room: Knopf in der PXY-Leiste schaltet die Szene im Display, Bildschirm öffnet das Spielemenü (Racing, Runner), Posen', async () => {
+  const a = await app(3);
+  a.ev(`pxyModeSet(true); pxyBootEnd(true); null`);
+  assert.equal(a.ev(`!!document.querySelector('#lcdslot .pxyroom')`), false);
+  a.ev(`document.querySelector('[data-act="pxyroom"]').click(); null`);
+  assert.equal(a.ev(`!!document.querySelector('#lcdslot .pxyroom')`), true, 'Szene im Display');
+  assert.equal(a.ev(`document.querySelector('[data-act="pxyroom"]').getAttribute('aria-pressed')`), 'true');
+  a.ev(`renderView(); null`); assert.equal(a.ev(`!!document.querySelector('#lcdslot .pxyroom')`), true, 'bleibt nach neuem Zeichnen');
+  assert.deepEqual(J(a, `[1000, 6500, 15500, 24500, 8000].map(pxyRoomPose)`), ['play', 'cheer', 'cheer', 'grr', 'play']);
+  assert.deepEqual(J(a, `PXY_GAME_LIST.map(g => g.name)`).slice(0, 2), ['PIXEL RACING', 'PIXEL RUNNER']);
+  a.ev(`document.querySelector('#lcdslot .pxyroomscr').click(); null`);
+  assert.equal(a.ev(`pxyActive()`), true, 'Bildschirm antippen öffnet die PXY-Spiele');
+  a.ev(`pxyClose ? pxyClose() : document.getElementById('pxy').remove(); null`);
+  a.ev(`S.ui.tab = 'shop'; renderView(); null`); assert.equal(a.ev(`!!document.querySelector('.pxyroom')`), false);
+  a.ev(`S.ui.tab = 'pet'; renderView(); document.querySelector('[data-act="pxyroom"]').click(); null`);
+  assert.equal(a.ev(`!!document.querySelector('.pxyroom')`), false, 'nochmal tippen schließt');
+  a.ev(`pxyRoomToggle(true); pxyModeSet(false); null`);
+  assert.equal(a.ev(`!!document.querySelector('.pxyroom')`), false, 'nur im PXY-Modus');
+});

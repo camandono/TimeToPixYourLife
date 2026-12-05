@@ -117,13 +117,13 @@ function doAction(id) {
   switch (id) {
     case 'feed': return feedModal(); case 'play': return gamesModal(); case 'clean': return startClean(); case 'poop': return startPoop();
     case 'med': return medModal(); case 'light': return toggleLight(); case 'pet': return cuddleModal(); case 'disc': return discModal();
-    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'upd': return fwModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return typeof pxyModeOn === 'function' && !pxyModeOn() ? pxyModeSet(true) : pxyOpen(); case 'pxyend': return pxyModeSet(false); case 'dpx': return dpxOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
+    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'upd': return fwModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return typeof pxyModeOn === 'function' && !pxyModeOn() ? pxyModeSet(true) : pxyOpen(); case 'pxyend': return pxyModeSet(false); case 'pxyroom': return pxyRoomToggle(); case 'dpx': return dpxOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
   }
 }
 function bindView(t) {
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = e => f(b, e));
   if (t === 'pet') {
-    const slot = $('#lcdslot'); if (slot) { slot.appendChild(lcd); if (typeof snkAttach === 'function') snkAttach(slot); } mountBsod(); try { showBubble(); } catch (e) { logErr('43:116', e); }
+    const slot = $('#lcdslot'); if (slot) { slot.appendChild(lcd); if (typeof snkAttach === 'function') snkAttach(slot); } mountBsod(); if (typeof pxyRoomMount === 'function') pxyRoomMount(); try { showBubble(); } catch (e) { logErr('43:116', e); }
     on('[data-act]', b => doAction(b.dataset.act)); on('[data-updfn]', () => { foldSet('updfn', !foldGet('updfn', !!S.walk)); sfx('sel'); renderView(); });
     if (typeof devPultRefresh === 'function') devPultRefresh(); // DEV-Testpult: v3.185 schwebendes Fenster (95-dev-pixel-menu.js)
     on('[data-dp]', b => { audio(); const k = b.dataset.dp; if (typeof snkKey === 'function' && snkKey(k)) return; const p = S.pet; if (p && p.stage === 0 && !p.dead) { onLcdDown({x: 40, y: 40}); return; }

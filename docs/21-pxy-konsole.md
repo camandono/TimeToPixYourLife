@@ -5,7 +5,7 @@
 > Stand v3.296. Code: `src/js/67-pxy-konsole.js`, Stil: `src/css/67-pxy-konsole.css`, Test: `tests/pxy-konsole.test.js` (ohne jsdom).
 > Die PXY ist die **Vorbereitung für ein späteres Update**: Darauf laufen später Jump-and-Run-Spiele und ein Kart-Spiel mit eigener, größerer Grafik.
 
-> **PXY-Modus (v3.336/v3.337, Story S5):** Seit Update 3 schaltet der Knopf „PXY“ zuerst den **PXY-Modus** ein (`67-pxy-modus.js`): modernes Gerät im Pixel-Reiter, Reiter-Leiste als CD-Regal mit echten, schillernden CDs, Schutzregel (nicht krank, kein Verlust). Im Modus heißt der Knopf „Spiele“ und öffnet diese Vollbild-Konsole wie bisher.
+> **PXY-Modus (v3.336/v3.337, Story S5):** Seit Update 3 schaltet der Knopf „PXY“ zuerst den **PXY-Modus** ein (`67-pxy-modus.js`): modernes Gerät im Pixel-Reiter, Reiter-Leiste als CD-Regal mit echten, schillernden CDs, Schutzregel (nicht krank, kein Verlust). Im Modus heißt der Knopf „Spiele“ und öffnet diese Vollbild-Konsole wie bisher. Ab v3.338 gibt es im Modus den **Gaming-Room** (`67-pxy-gaming-room.js`): Szene im Display, Antippen des Bildschirms öffnet ebenfalls diese Konsole.
 
 ## 1. Was es ist
 

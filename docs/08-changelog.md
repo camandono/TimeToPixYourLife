@@ -4,6 +4,11 @@
 
 ---
 
+## v3.338 – Story S5c: Gaming-Room (05.12.2026)
+
+- Neu `67-pxy-gaming-room.js`: Im PXY-Modus hat die Leiste den Knopf **Gaming-Room**. Im Display sitzt das Pixelmon dann auf einem Gaming-Stuhl vor einem Bildschirm (LED-Leiste, Poster, Regal) und zockt ein kleines Rennspiel; es **jubelt** ab und zu (Sterne, Siegerleiste im Spiel) oder **ärgert sich** (Wolke mit Blitz). **Bildschirm antippen** öffnet das PXY-Spielemenü mit **Pixel Racing** und **Pixel Runner**. Nochmal „Gaming-Room“ schließt ihn, mit dem Modus endet er auch.
+- 8 Bilder pro Sekunde, nur sichtbar im Pixel-Reiter; bei „Bewegung reduzieren“ ein ruhiges Standbild. Der Bildschirm ist ein echter, beschrifteter Knopf (mindestens 44 px).
+
 ## v3.337 – Story S5b: echte CDs, PXY fährt hoch, CD-Laufwerk am Retro-PC (05.12.2026)
 
 - **CD-Regal wie echte CDs** (Andis Wunsch): silberne Datenseite mit Regenbogen-Schimmer, feine Rillen, klarer Innenring mit Loch, das Reiter-Bild als runder Aufdruck, ein wandernder Lichtglanz und kleine Glitzerpunkte. Name unter der CD, aktiver Reiter mit blauem Leuchtring. Bei „Bewegung reduzieren“ steht der Glanz still.

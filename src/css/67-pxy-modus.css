@@ -76,3 +76,11 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(4) .cshell{animation-delay:.21s
 body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s}
 @keyframes pxycdin{0%{transform:translate(-50%,70px) rotate(-200deg);opacity:0}100%{transform:translate(-50%,0) rotate(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyfold,body.pxyin #nav.cartnav > button.cartb .cshell{animation:none}}
+
+/* v3.338 (S5c): Gaming-Room im Display (67-pxy-gaming-room.js) */
+#lcdslot .pxyroom{position:absolute;inset:0;z-index:5;background:#15142a}
+#lcdslot .pxyroom canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#lcdslot .pxyroomscr{position:absolute;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:4px}
+#lcdslot .pxyroomscr:focus-visible{outline:3px solid #9fb8ff;outline-offset:1px}
+#lcdslot .pxyroomhint{position:absolute;right:6px;bottom:4px;padding:1px 6px;border-radius:6px;background:rgba(10,11,16,.75);color:#cfe0ff;font:600 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none}
+.pxyb.on{background:#2c3a66;border-color:#9fb8ff}

@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### S5c – Gaming-Room (v3.338, ~22:40)
+1. S5c · 2. 05.12.2026 · 3. neu `67-pxy-gaming-room.js`; geändert `67-pxy-modus.js` (Knopf in der Leiste, Ende mit dem Modus), `43-view-pet.js` (`pxyroom`, Einhängen in `bindView`), CSS
+4. Spiele nur über das Vollbild. 7. Kleine Szene im Display, echter Knopf über dem gemalten Bildschirm.
+9. Neuer Knopf im PXY-Modus, nichts fällt weg. Kein Speicherfeld.
+10. Playwright 390×844, 844×390, 360×640 (reduziert); Klick auf den Bildschirm öffnet die PXY im Hochformat und klein geprüft.
+
 ### S5b – Echte CDs, Hochfahren, CD-Laufwerk (v3.337, ~22:00)
 1. S5b · 2. 05.12.2026 · 3. geändert `67-pxy-modus.js` (B6–B8), `67-pxy-modus.css` (CDs, Umbau), `69-retro-pc-updater.js` (B5, `UPD_SCENES.upd_pxy`), `69-retro-pc.js` (Laufwerk im Gehäuse, DEV-Knopf), `39-vorrang.js` (Rang „scene“ beim Hochfahren), `docs/21-pxy-konsole.md`
 4. CDs waren flache graue Scheiben; Update 3 hatte keine eigene Szene. 7. Andis Wunsch „CDs richtig realistisch mit Glitzer“ umgesetzt; Szenen nach §4 B5–B8.
