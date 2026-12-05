@@ -4,6 +4,14 @@
 
 ---
 
+## v3.319 – Doku-Dateien nach Andis Vorgabe (05.12.2026)
+
+- `README.md`: Spielkonzept, Voraussetzungen, Installation, Start, Test, Android-Bau, Tabelle der Überblicks-Dokumente.
+- Neu: `CHANGELOG.md` (Zusammenfassung, vollständiges Archiv bleibt diese Datei), `docs/PROJECT_ARCHITECTURE.md`, `docs/GAMEPLAY_SYSTEMS.md`, `docs/TECHNICAL_DECISIONS.md`, `docs/BUGFIX_HISTORY.md`, `docs/TESTING.md`, `docs/IMPROVEMENTS.md`, `docs/DEVELOPMENT_LOG.md`. Sie fassen zusammen und verweisen auf die nummerierten Detail-Dateien (Entscheidung D-006), damit nichts doppelt gepflegt wird.
+- Am Spiel ändert sich nichts.
+
+---
+
 ## v3.318 – Patch-Abbau: 11 Funktions-Wrapper in die Originalfunktionen gefaltet (05.12.2026)
 
 - Die Wrapper `window.x = function` aus den Patch-Dateien sind für diese Funktionen aufgelöst; das Verhalten steht jetzt direkt in der Originalfunktion (Lint: Wrapper 29 → 18, Baseline verkleinert):

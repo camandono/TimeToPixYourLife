@@ -31,7 +31,8 @@ Ein Offline-Habit-Tracker mit einem Pixelmonster als Begleiter. Quests abhaken, 
 | **nur Code einbauen lassen, ohne zu testen** (oder Test-Modus wählen) willst | `docs/20-arbeitsmodus.md` |
 | **historische Versionshinweise** suchst | `docs/08-changelog.md` |
 | **die geplanten nächsten Features** (Pixel-Update, Sounds, Polaroid, Golf) suchst | `docs/13-konzept-naechste-features.md` |
-| **offene Aufgaben, Schwachstellen, ToDos** suchst | `docs/99-todo.md` |
+| **offene Aufgaben, Schwachstellen, ToDos** suchst | `docs/99-todo.md`, `docs/IMPROVEMENTS.md` |
+| **einen schnellen Gesamtüberblick** (Architektur, Spielsysteme, Entscheidungen, Fehler, Tests, Protokoll) suchst | `docs/PROJECT_ARCHITECTURE.md`, `docs/GAMEPLAY_SYSTEMS.md`, `docs/TECHNICAL_DECISIONS.md`, `docs/BUGFIX_HISTORY.md`, `docs/TESTING.md`, `docs/DEVELOPMENT_LOG.md` |
 
 ## Lese-Reihenfolge für KI
 

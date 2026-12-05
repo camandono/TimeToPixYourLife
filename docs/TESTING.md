@@ -1,0 +1,47 @@
+# TESTING – Tests, Befehle, Ergebnisse
+
+> Verbindliche Testregeln: `docs/01-regeln.md` Abschnitt 0 (Tabelle „Welche Tests sind betroffen?“) und `docs/20-arbeitsmodus.md`.
+
+## 1. Testverfahren
+
+| Befehl | Was passiert | Dauer |
+|---|---|---|
+| `npm install` | einmalig, holt jsdom & Co. | ~1 Min |
+| `node scripts/build.js --check` | Syntax aller Dateien | Sekunden |
+| `node scripts/lint.js` | doppelte Funktionen, leere `catch`, Wrapper, Versionsgleichheit, Dateikarte | Sekunden |
+| `node scripts/build.js && node --test tests/NAME.test.js` | einzelne Testdatei (vorher bauen, Tests lesen `www/index.html`) | Sekunden bis 1 Min |
+| `npm run verify` | alles: Syntax, Lint, Build, alle Tests | ~2,5 Min |
+
+Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests/helpers/app.js`: `bootApp()`, `a.ev(code)`, `a.jsErrors`), andere laden nur einzelne Quelldateien in eine VM (ohne jsdom). `tests/landscape-screenshots.spec.js` ist ein Playwright-Test und läuft nicht in `npm run verify`.
+
+## 2. Bestand
+
+- **83 Testdateien** in `tests/` (Stand v3.319), **590 Tests**.
+- Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
+- Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
+
+## 3. Neue Tests dieser Überarbeitung
+
+| Datei | Tests | Prüft |
+|---|---|---|
+| `tests/spiele-kern.test.js` (v3.315/316) | 8 | Fangen ohne Durchfliegen, Doppelstart, Bereit/Pause/Auto-Pause/Tasten, Statistik + Medaillen + Bonus + Erfolge, Ergebnis-Fenster, Snake-Pause, Serie/Perfekt-Serie/Medaillen-Summe, Pixel-Regen läuft |
+| `tests/patch-abbau.test.js` (v3.318) | 5 | keine Wrapper mehr für 11 Funktionen; Besuch weckt bei Licht an; kein Besuch bei Licht aus; Nutzer-Geburtstag ohne Pixelmonster; Spielzeug-Abklingzeit, Medizin |
+| `tests/minispiele.test.js` (angepasst v3.315) | 4 | tippt erst „Bereit“ an, prüft dann wie vorher |
+
+## 4. Ausgeführte Läufe (alle lokal, Node 22, jsdom)
+
+| Zeitpunkt (UTC, ca.) | Stand | Befehl | Ergebnis |
+|---|---|---|---|
+| 05.12. 11:55 | v3.314 (PR 1, Ausgangsstand) | `npm run verify` | 577/577 grün, 2 min 25 s |
+| 05.12. 12:00 | v3.315 | `npm run verify` | 583/583 grün |
+| 05.12. 12:05 | v3.316 | `npm run verify` | 585/585 grün |
+| 05.12. 12:10 | v3.317 | `npm run verify` | 585/585 grün |
+| 05.12. 12:18 | v3.318 | `npm run verify` | 590/590 grün |
+| 05.12. 12:20 | v3.318 | GitHub-Workflow „APK bauen“ auf dem Branch gestartet | Ergebnis siehe DEVELOPMENT_LOG |
+
+Zusätzlich Sichtprüfung in Chromium (Playwright, 400×800): Bereit-Schicht, Pause, Ergebnis-Fenster, Spielkarten, Pixel-Regen, Pixel-Hopser – keine JS-Fehler.
+
+## 5. Bekannte Einschränkungen
+
+- Kein echtes Android-Gerät in der Arbeitsumgebung: Neigungssensor, Vibration, Hintergrund-Pause unter Capacitor und echte Bildraten sind nicht auf Hardware geprüft.
+- jsdom zeichnet kein Canvas; Grafik wird nur per Screenshot in Chromium geprüft.

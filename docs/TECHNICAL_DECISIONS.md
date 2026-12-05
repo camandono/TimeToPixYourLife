@@ -1,0 +1,36 @@
+# TECHNICAL_DECISIONS – Wichtige technische Entscheidungen
+
+> Jede Entscheidung mit Ausgangsproblem, Lösung, Begründung, Alternativen und Auswirkungen. Neue Einträge unten anhängen, alte nicht löschen.
+> Ältere Grundsatzentscheidungen (ein Skript ohne Module, Spielstand-Migrationen, Release-Schalter, Vorrang-Regel) stehen in `docs/02-architektur.md` und `docs/01-regeln.md`.
+
+## D-001 – Gemeinsamer Spiel-Kern statt Einzellösungen (v3.315)
+- **Ausgangsproblem:** Fünf Minispiele mit je eigener Bildschleife (`requestAnimationFrame`), ohne Pause, ohne „Bereit“, mit nur einem Bestwert. Eine Schleife (Pixel-Regen) prüfte nicht, ob ihr Fenster noch offen ist.
+- **Lösung:** `src/js/85-spiele-kern.js`. Sitzungen (`GK.tok`), Bildplanung über `gkNext(loop)`, Bereit-/Pause-Schicht als DOM-Element über dem Canvas, Zeitversatz `GK.off`, Statistik `S.gameStats` und Medaillen.
+- **Begründung:** Ein Ort für Zustandswechsel macht Pause/Neustart/Schließen für alle Spiele gleich zuverlässig. Die Spielregeln (Andis Prototypen) bleiben unangetastet.
+- **Alternativen:** (a) Pause in jedes Spiel einzeln einbauen – fünffacher Code, gleiche Fehler fünfmal. (b) Spiele komplett neu schreiben mit Zustandsmaschine – großes Risiko, verliert das bestehende Spielgefühl. Beide verworfen.
+- **Auswirkungen:** Spiele rufen `gkNext` statt `requestAnimationFrame`. `startGame` und `gameResult` öffnen bzw. beenden die Sitzung. Tests müssen erst die Bereit-Schicht antippen.
+
+## D-002 – Pause über DOM-Schicht und Zeitversatz (v3.315)
+- **Problem:** Die Spiele rechnen `dt = ts - last`. Eine Pause würde danach einen Zeitsprung erzeugen.
+- **Lösung:** Während Bereit/Pause ruft `gkNext` die Schleife nicht auf; danach bekommt sie `ts - GK.off`, wobei `GK.off` die Pausendauer aufsummiert. Das erste Bild wird immer gezeichnet, damit hinter „Bereit?“ das Spielfeld zu sehen ist.
+- **Alternative:** Text auf das Canvas malen (80×100 Pixel) – schlecht lesbar, keine Tippfläche. Verworfen.
+
+## D-003 – Medaillen-Bonus einmalig und außerhalb des Tagesdeckels (v3.315)
+- **Problem:** Die Ökonomie (`docs/09` §18) deckelt Spiel-Münzen auf 40 am Tag; neue Belohnungen dürfen das nicht aushebeln.
+- **Lösung:** Bonus 5/10/20 Münzen nur beim ersten Erreichen einer Medaille je Spiel. Insgesamt höchstens 5 × 35 = 175 Münzen.
+- **Alternative:** Bonus bei jedem Rekord – unbegrenzt ausnutzbar. Verworfen.
+
+## D-004 – Patch-Abbau durch Falten der Wrapper in die Originalfunktion (v3.318)
+- **Problem:** 29 `window.x = function`-Wrapper in `70–76` ändern Funktionen „von außen“. Wer die Originalfunktion liest, sieht das Verhalten nicht.
+- **Lösung:** Den Nachtrag in die Originalfunktion schreiben und den Wrapper löschen. Wo die Originalfunktion früh endet, aber der Wrapper trotzdem lief, sichert `try … finally` dasselbe Verhalten.
+- **Begründung:** Kleine, einzeln prüfbare Schritte mit eigenem Test (`tests/patch-abbau.test.js`) statt eines großen Umbaus der Patch-Dateien.
+- **Verworfen:** Ganze Patch-Dateien auf einmal zurückfalten (hohe Regressionsgefahr wegen versteckter Abhängigkeiten über die Ladereihenfolge).
+- **Bewusst offen gelassen:** Wrapper um `render`, `openModal`, `closeModal`, `scrollTo`, `renderNav`, `petSay`, Spielzeug-Physik, Dev-Menü – zentrale Funktionen mit Ketten aus mehreren Wrappern; erst mit eigenen Tests angehen.
+
+## D-005 – Ein Branch, ein PR, ein Commit je Version (05.12.2026)
+- **Problem:** Der Auftrag verlangt Zwischenstände; die Arbeitsumgebung erlaubt nur einen Arbeitsbranch.
+- **Lösung:** PR 2 sammelt alle Etappen, jede als eigener Commit mit eigener Versionsnummer und Changelog-Eintrag. So bleibt jeder Schritt einzeln nachvollziehbar und rückgängig zu machen.
+
+## D-006 – Neue Doku-Dateien als Einstieg, bestehende Doku bleibt Quelle (v3.319)
+- **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
+- **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
