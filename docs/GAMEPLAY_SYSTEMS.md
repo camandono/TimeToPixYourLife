@@ -1,6 +1,6 @@
 # GAMEPLAY_SYSTEMS – Spielmechaniken von Pixel You
 
-> Stand v3.319. Übersicht aller Spielsysteme. Formeln im Detail: `docs/09-algorithmen.md`; Minispiele im Detail: `docs/24-minispiele.md`;
+> Stand v3.343. Übersicht aller Spielsysteme. Formeln im Detail: `docs/09-algorithmen.md`; Minispiele im Detail: `docs/24-minispiele.md`;
 > Quests: `docs/17-quests.md`; Arena: `docs/22-arena-rundenkampf.md`; Ausflug: `docs/12-welt-ausflug.md`.
 
 ## 1. Kernschleife
@@ -46,3 +46,13 @@ Der Spieler erledigt **Quests** (echte Gewohnheiten) → bekommt Münzen und XP 
 - Fokus-Modus sperrt Spiele.
 - Doppelter Start innerhalb 450 ms wird ignoriert.
 - App im Hintergrund: Fenster-Spiele und Snake pausieren automatisch.
+
+## Story, PXY-Modus und Clean-Quests (v3.323–v3.343)
+
+Zielbild und Status aller Etappen: `docs/26-story-konzept.md`, Audit: `docs/27-abschluss-audit.md`.
+
+- **Story am Retro-PC:** fünf Updates (Disketten 80/120/130/150/170 Münzen) schalten Pixel OS, PXY, 3DPX und das Finale frei. Jedes Update braucht zusätzlich Mindest-Spieltage 3/12/35/70/90 (D-015). Szenen: Updater, Trojaner, B5 (PXY), B10 (3DPX-Scan), Finale.
+- **PXY-Modus:** das Pixelmon verhält sich normal (Pflege-Knöpfe bleiben). Nur das PXY-Querformat-Vollbild pausiert die Simulation (D-016). Boot-Animation, Gaming-Room und CD-Regal.
+- **Clean-Quests:** schlichte Quest-Ansicht (Filter, Fristen, Checklisten, Schonmodus), Schalter in den Einstellungen.
+- **Gameboard:** Bereich „Spiele“ im Statistik-Fenster auf Basis von `gameRegistry()` und `S.gameStats`.
+- **Fokus-XP:** Minuten ÷ 3, höchstens 40 je Tag (mit Fokuslampe 60).
