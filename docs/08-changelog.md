@@ -4,6 +4,12 @@
 
 ---
 
+## v3.314 – Test „Bildschirmschoner“ wieder grün (05.12.2026)
+
+- `tests/bildschirmschoner.test.js`: Der Bau-Test prüfte, dass `appBack()` in `74-patches-v3.33-v3.50.js` mit der Zerstörungs-Zeile (`_cz`) **beginnt**. Seit v3.313 steht davor die Snake-Zeile (`snkBack`), der Test war rot und brach den APK-Bau ab. Jetzt dürfen vor der `_cz`-Zeile weitere Zeilen stehen; die Reihenfolge Zerstörung → Bildschirmschoner wird weiter geprüft. Am Spiel ändert sich nichts.
+
+---
+
 ## v3.313 – Snake direkt auf dem Display von Ei und Konsole (05.12.2026)
 
 - **Neues Pixel-Snake** (`src/js/85-spiele-snake-lcd.js`) ersetzt das alte Fenster-Spiel: es läuft **durchsichtig auf dem LCD** des zuletzt gewählten Geräts (Ei oder Konsole), das Pixelmonster lebt dahinter weiter. Steuerung per Wischen, Steuerkreuz am Gerät oder Pfeiltasten; Menü (START/ENDE) per Tippen.

@@ -644,7 +644,6 @@ nav button.on canvas{filter:none;opacity:1;transform:translateY(-2px) scale(1.08
 .foepick b,.foepick small{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 .kt small{white-space:normal;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
 .sthead b{overflow-wrap:anywhere;hyphens:auto}
-.snpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,48px);gap:4px;justify-content:center;margin-top:8px}.snpad button{background:#2a1a4a;color:#ffcf3f;border:3px solid #000;box-shadow:0 3px 0 #000;font-size:20px;border-radius:10px;touch-action:manipulation}.snpad button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}.snpad b{background:#1a1030;border-radius:50%;margin:10px}
 .gseed{cursor:pointer}.gseed.none canvas{opacity:.45;filter:grayscale(.6)}.gcount{font-size:12px;background:#e6f7e6;border:1.5px solid #1a1030;padding:1px 5px;color:#1f6a2a;white-space:nowrap}.gcount.zero{background:#ffe9e9;color:#a02a2a}
 .gbuybtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:#ffcf3f;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 8px;color:#1a1030;min-width:70px}.gbuybtn small{font-family:var(--pf);font-size:7px}.gbuybtn b{font-size:14px;white-space:nowrap}.gbuybtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}.gbuybtn:disabled{background:#ddd;opacity:.6}
 .gbuybtn.nudge{animation:nudge .5s 2}@keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(4px) rotate(3deg)}}
@@ -2367,6 +2366,13 @@ body.SS3dTextActive{overflow:hidden;overscroll-behavior:none}
 .stkset b{display:block;font-size:13px}.stkset small{display:block;color:#6b5a8a;font-size:11px}
 .stkset i{position:absolute;left:8px;right:8px;bottom:4px;height:3px;background:linear-gradient(90deg,#9b6bff var(--p),#e6dcf6 var(--p))}
 .stkset.done{background:#f0fff2}.stkset.done i{background:#3fb950}
+
+/* ---------- v3.313: Snake auf dem Gerät – durchsichtige Schicht auf dem Display, alles außerhalb des Geräts gesperrt ---------- */
+.lcdbox canvas.snkcv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:6;image-rendering:pixelated;touch-action:none}
+body.snakeplay{overflow:hidden;touch-action:none}
+body.snakeplay nav,body.snakeplay #topbar,body.snakeplay header,body.snakeplay .devtop,body.snakeplay #view>*:not(.devwrap),body.snakeplay .device .dbtns,body.snakeplay .device .ssbtns,body.snakeplay .device .stklayer{pointer-events:none}
+body.snakeplay .device .dpad,body.snakeplay .device .dpad .dp{touch-action:manipulation}
+body.snakeplay .petbub,body.snakeplay .petdock{display:none!important}
 /* ===== v3.296 PXY-Konsole (67-pxy-konsole.js) – eigene Vollbild-Ansicht, alles unter #pxy =====
    Gehäuse in Entwurfs-Einheiten 700 × 304 (PXY_CFG.baseW/baseH), pxyFit() skaliert/dreht per transform.
    Klavierlack-Schwarz im Stil klassischer Breitbild-Handhelds: Schultertasten oben, links Kreuz + Nub, Mitte Display + Systemtasten, rechts Symboltasten. */
@@ -6491,7 +6497,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.308';
+const APP_VERSION = '3.314';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -6861,6 +6867,7 @@ const ADDICT_TIERS = [7, 30, 90, 180, 365];
 
 /* ================= SPRITES (10x10) ================= */
 const SPR = {
+bridge:["..........","..........","..........","kkkkkkkkkk","k22w22222k","kkkkkkkkkk","k33k..k33k","k11k..k11k","k11k..k11k","kkkk..kkkk"], /* v3.309 Stick Bridge: Stock als Brücke zwischen zwei Inseln (1 Erde, 2 Stock, 3 Gras) */
 rucksack:["....kkkk....","...k....k...",".kkkkkkkkkk.","k11w1111111k","k1w11111112k","k2222332222k","k1111331111k","k1kkkkkkkk1k","k1k232322k1k","k1k223222k1k","k1kkkkkkkk1k","k1111111111k",".kkkkkkkkkk."], /* v3.262 Rucksack (Andi): Griff, Klappe mit Schnalle (3), Vordertasche mit Herz – 1 Stoff, 2 Schatten, 3 Akzent */
 saver:["1111111111","1222222221","12w2222321","1222222221","1223w22221","1222222w21","1222222221","1111111111","...1111...","..111111.."], /* v3.265 Bildschirmschoner: Monitor (1) mit dunklem Schirm (2), Glitzer (3/w) */
 portal:["...1331...",".13222231.",".32222223.","1222332221","3223ww3223","3223ww3223","1222332221",".32222223.",".13222231.","...1331..."], /* v3.257 Magisches Tor: Funkenring (1/3) um dunklen Wirbel (2) */
@@ -10690,7 +10697,7 @@ function defaultState() {
     habits: [], foes: [], trophies: [], rewards: [{id: uid(), title: 'Eine Folge meiner Serie schauen', cost: 40}, {id: uid(), title: 'Lieblingssnack', cost: 60}, {id: uid(), title: 'Freier Gaming-Abend', cost: 150}],
     hard: {}, mini: {}, checkin: {}, wins: [], chestDay: '', ach: {}, moods: {}, money: [], fixed: [], fixedApplied: {}, budgets: {}, goals: [], seen: {}, tut: {},
     events: [], xpBoostUntil: 0, coinBoost: 0, focus: null, walk: null, pol: {day: '', n: 0, lastItch: ''}, fw: null, firewall: {on: true, log: []}, recapSeen: '', onboard: false, lastOpen: dkey(), dev: false,
-    stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestPong: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
+    stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
     ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
@@ -12085,7 +12092,7 @@ function motionAcc(min) { if (performance.now() - _mot.t > 250 || _mot.m < min) 
    Quests haben Vorrang: der Quest-Reiter ist Ruhezone (soundQuiet in 31-audio.js); Pixelmon-Abläufe laufen dort ohnehin nicht (pfxCanRun).
    Toasts sind keine Abläufe: sie dürfen immer, liegen aber nie über dem Display (CSS).
    Doku: docs/16-register.md. Test: tests/vorrang.test.js (ohne jsdom). */
-const VR_RANK = { cover: 110, system: 100, window: 90, intro: 85, dev: 80, update: 70, polaroid: 60, walk: 50, effect: 40, scene: 30, reaction: 20, idle: 10, bubble: 5 };
+const VR_RANK = { cover: 110, snake: 105, system: 100, window: 90, intro: 85, dev: 80, update: 70, polaroid: 60, walk: 50, effect: 40, scene: 30, reaction: 20, idle: 10, bubble: 5 };
 const VR_INPUT_QUIET = 4000;
 const VR_MORNING_OFF = ['effect', 'polaroid'];
 let _vrInput = 0;
@@ -12098,6 +12105,7 @@ function vrActive() {
   try {
     // System-Ablauf zählt nur, solange er sichtbar läuft (Pixel-Reiter) – eine Entwicklung „wartet“ sonst im anim, bis man zurückkommt
     if (screenCovered()) add('cover');
+    if (typeof snkActive === 'function' && snkActive()) add('snake');   // v3.313: Snake auf dem Gerät – keine Szenen, Reaktionen, Blasen
     if (typeof anim !== 'undefined' && anim && typeof LIFE_SYSTEM !== 'undefined' && LIFE_SYSTEM.includes(anim.type) && S && S.ui && S.ui.tab === 'pet') add('system');
     if (typeof modalOpenNow === 'function' ? modalOpenNow() : !!document.querySelector('#modalRoot .modal, #mornov')) add('window');
     if (S && S.ui && S.ui.obStep) add('intro');
@@ -12171,7 +12179,7 @@ function foldMem() { const k = dkey(); if (_fold.d !== k) _fold = { d: k, m: {} 
 function foldGet(key, def) { const m = foldMem(); return m[key] !== undefined ? m[key] : !!def; }
 function foldSet(key, open) { foldMem()[key] = !!open; }
 /* ================= UI HELPERS ================= */
-function toast(msg, ms = 2600) { const tw = $('#toasts'); { const hd = document.querySelector('#modalRoot .sheet h2'), tb = hd || document.getElementById('topbar'), r = tb && tb.getBoundingClientRect(); tw.style.top = r && r.height ? Math.round(Math.max(44, r.bottom + 4)) + 'px' : '44px'; } /* v3.207: unter der Kopfleiste, nie darüber · v3.256: bei offenem Fenster unter dessen Kopfzeile (Titel und X bleiben frei) */ while (tw.children.length >= 1) tw.firstChild.remove();   /* v3.266: immer nur EINE Meldung (schnelles Antippen stapelt nicht), nie ganz oben bei der Kamera */ const el = document.createElement('div'); el.className = 'toast'; el.innerHTML = msg; el.onclick = () => el.remove(); tw.appendChild(el); setTimeout(() => el.remove(), ms); } // v3.69: Antippen schließt die Meldung
+function toast(msg, ms = 2600) { if (document.body.classList.contains('snakeplay')) return; /* v3.313: keine Meldungen im Snake */ const tw = $('#toasts'); { const hd = document.querySelector('#modalRoot .sheet h2'), tb = hd || document.getElementById('topbar'), r = tb && tb.getBoundingClientRect(); tw.style.top = r && r.height ? Math.round(Math.max(44, r.bottom + 4)) + 'px' : '44px'; } /* v3.207: unter der Kopfleiste, nie darüber · v3.256: bei offenem Fenster unter dessen Kopfzeile (Titel und X bleiben frei) */ while (tw.children.length >= 1) tw.firstChild.remove();   /* v3.266: immer nur EINE Meldung (schnelles Antippen stapelt nicht), nie ganz oben bei der Kamera */ const el = document.createElement('div'); el.className = 'toast'; el.innerHTML = msg; el.onclick = () => el.remove(); tw.appendChild(el); setTimeout(() => el.remove(), ms); } // v3.69: Antippen schließt die Meldung
 function ic(name, cols = [], size = 30, ctr = 0) { return `<canvas width="${size}" height="${size}" data-spr="${name}" data-c="${cols.join('|')}"${ctr ? ' data-ctr="1"' : ''}></canvas>`; }
 // v3.90: Icon optisch mittig – schneidet leere Ränder des Sprites ab und zentriert den sichtbaren Teil (Maßstab bleibt gleich)
 const _trimCache = new Map();
@@ -12372,7 +12380,7 @@ function popupTick() {
     if (typeof APP_READY === 'undefined' || !APP_READY || !S || !S.ui) return;
     const fast = !!(_popQ[0] && _popQ[0].fast);   // v3.267: Reiter-Hilfe kommt sofort nach dem Wechsel
     if (modalOpenNow() || Date.now() - _modClosedAt < (fast ? 250 : POPUP_QUIET)) return;
-    { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('rpcopen'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind
+    { const b = document.body; if (b && (b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('rpcopen') || b.classList.contains('snakeplay'))) return; }   // v3.296: kein Fenster über PXY/Retro-PC (Vollbild) – wartet, bis sie zu sind
     if (!fast && typeof _vrInput !== 'undefined' && Date.now() - _vrInput < 2500) return; // v3.243: nicht mitten ins Tippen/Scrollen – erst kurz Ruhe abwarten
     if (typeof vrActive === 'function' && vrActive().some(a => ['system', 'dev', 'update', 'polaroid'].includes(a.who))) return; // v3.189 Vorrang-Regel: nie mitten in Update, Foto, Entwicklung
     if (S.ui.obStep) { obResume(); return; } // Einführung hat Vorrang vor allem anderen (v3.275: auch vor dem Ei – Willkommen/Ei)
@@ -12774,10 +12782,10 @@ function doAction(id) {
 function bindView(t) {
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = e => f(b, e));
   if (t === 'pet') {
-    const slot = $('#lcdslot'); if (slot) slot.appendChild(lcd); mountBsod(); try { showBubble(); } catch (e) { logErr('43:116', e); }
+    const slot = $('#lcdslot'); if (slot) { slot.appendChild(lcd); if (typeof snkAttach === 'function') snkAttach(slot); } mountBsod(); try { showBubble(); } catch (e) { logErr('43:116', e); }
     on('[data-act]', b => doAction(b.dataset.act)); on('[data-updfn]', () => { foldSet('updfn', !foldGet('updfn', !!S.walk)); sfx('sel'); renderView(); });
     if (typeof devPultRefresh === 'function') devPultRefresh(); // DEV-Testpult: v3.185 schwebendes Fenster (95-dev-pixel-menu.js)
-    on('[data-dp]', b => { audio(); const k = b.dataset.dp; const p = S.pet; if (p && p.stage === 0 && !p.dead) { onLcdDown({x: 40, y: 40}); return; }
+    on('[data-dp]', b => { audio(); const k = b.dataset.dp; if (typeof snkKey === 'function' && snkKey(k)) return; const p = S.pet; if (p && p.stage === 0 && !p.dead) { onLcdDown({x: 40, y: 40}); return; }
       if (k === 'up') { menuSel = (menuSel + 1) % MENU.length; sfx('sel'); return; }
       if (!p || p.stage === 0 || p.dead || mode !== 'normal' || p.sleeping || p.lightOff) { sfx('sel'); return; }
       const g = speciesGeo(p.stage, p.line); p.ctrlUntil = now() + 5000;
@@ -12785,9 +12793,9 @@ function bindView(t) {
       if (k === 'left' || k === 'right') { const d = k === 'left' ? -1 : 1; p.vx = d; p.x = clamp(p.x + d * 3, g.brx + 5, (p.poops.length ? 54 : 76) - g.brx - 2); sfx('sel'); }
       if (k === 'down') questSignPress(); // v3.143: „Was steht an?“ (vorher nur Ducken)
     });
-    on('[data-db]', b => { audio(); const k = b.dataset.db; if (typeof lifeSoon === 'function' && Math.random() < .06) lifeSoon('button_press', 1200); /* v3.205 selten: hüpft beim Knopfdruck */ if (S.pet && S.pet.stage === 0 && !S.pet.dead) { onLcdDown({x: 40, y: 40}); return; } if (S.pet && (S.pet.sleeping || S.pet.lightOff) && k !== 'C' && menuSel < 0) { tryWake(); return; } if (k === 'A') { menuSel = (menuSel + 1) % MENU.length; sfx('sel'); } else if (k === 'B') { if (menuSel < 0 || !S.pet) { if (!S.pet || S.pet.stage === 0) onLcdDown({x: 40, y: 40}); return; } sfx('ok'); doAction(MENU[menuSel].id); } else { menuSel = -1; if (mode !== 'normal') { mode = 'normal'; cleanState = null; renderView(); } sfx('sel'); } });
+    on('[data-db]', b => { audio(); const k = b.dataset.db; if (typeof snkActive === 'function' && snkActive()) return; if (typeof lifeSoon === 'function' && Math.random() < .06) lifeSoon('button_press', 1200); /* v3.205 selten: hüpft beim Knopfdruck */ if (S.pet && S.pet.stage === 0 && !S.pet.dead) { onLcdDown({x: 40, y: 40}); return; } if (S.pet && (S.pet.sleeping || S.pet.lightOff) && k !== 'C' && menuSel < 0) { tryWake(); return; } if (k === 'A') { menuSel = (menuSel + 1) % MENU.length; sfx('sel'); } else if (k === 'B') { if (menuSel < 0 || !S.pet) { if (!S.pet || S.pet.stage === 0) onLcdDown({x: 40, y: 40}); return; } sfx('ok'); doAction(MENU[menuSel].id); } else { menuSel = -1; if (mode !== 'normal') { mode = 'normal'; cleanState = null; renderView(); } sfx('sel'); } });
     on('#cancelmode', () => { mode = 'normal'; cleanState = null; renderView(); }); on('#flush', flush); on('#newegg', buryAndNewEgg); on('#rescue', rescuePet);
-    on('[data-ss]', b => { audio(); const p = S.pet; if (!p || p.stage === 0 || p.dead) return sfx('sel'); if (S.petPause || p.sleeping || p.lightOff) { sfx('no'); return toast('Pssst … dein Pixelmonster schläft gerade.'); }
+    on('[data-ss]', b => { audio(); if (typeof snkActive === 'function' && snkActive()) return; const p = S.pet; if (!p || p.stage === 0 || p.dead) return sfx('sel'); if (S.petPause || p.sleeping || p.lightOff) { sfx('no'); return toast('Pssst … dein Pixelmonster schläft gerade.'); }
       if (b.dataset.ss === 'select') { anim = {type: 'rage', t0: now(), idle: true}; let n = 0; const iv = setInterval(() => { if (++n > 14 || !anim || anim.type !== 'rage') return clearInterval(iv); tone(300 + Math.random() * 900, .06, 'p25', 0, sfxGain, .2, (Math.random() - .5) * 600); }, 280); if (S.settings.vib && navigator.vibrate) try { navigator.vibrate([60, 40, 60, 40, 120]); } catch (e) { logErr('43:128', e); } track('rage', {}); if (Math.random() < .3) toast(pick(['AAAAAHHH!!! 🤪', 'Zu viel Zucker?!', 'Dein Pixelmonster dreht völlig durch!', 'WUSCHWUSCHWUSCH!'])); }
       else discoNext(); });
     on('#stepchip', stepsModal); bindWxChip(); on('#pickegg', () => eggModal(!S.onboard)); on('#eggq', () => { S.ui.tab = 'quests'; renderNav(); renderView(); window.scrollTo(0, 0); habitModal(); }); on('#eggf', () => { S.ui.tab = 'arena'; renderNav(); renderView(); window.scrollTo(0, 0); });
@@ -12832,8 +12840,8 @@ function gamesModal() {
   const toys = ITEMS.filter(i => i.type === 'toy' && S.owned[i.id]);
   const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie.</p>
    ${card('catch', 'PIXEL-REGEN', 'Fang mit deinem Pixelmonster das Essen vom Himmel. Weich Häufchen und Steinen aus!', 'apple', ['#ff3d3d', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestCatch}</span>`)}
-   ${card('pong', 'PIXEL-PONG', 'Skateboard-Duell gegen einen zufälligen Boss – dein Pixelmonster hält die Bratpfanne. Wer zuerst 5 Punkte hat, gewinnt.', 'ball', ['#fff', '#ff5a36'], `<br><span class="muted">Siege: ${S.stats.bestPong}</span>`)}
-   ${card('snake', 'PIXEL-SNAKE', 'Dein Pixelmonster wird zur Schlange: Snacks futtern, länger werden, nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestSnake || 0}</span>`)}
+   ${card('bridge', 'STICK BRIDGE', 'Halte gedrückt, bis der Stock lang genug ist, und lass los: Dein Pixelmonster läuft mit Rucksack über die Brücke. Roter Punkt = perfekt!', 'bridge', ['#8a5a2a', '#e0a85a', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestBridge || 0}</span>`)}
+   ${card('snake', 'PIXEL-SNAKE', 'Snake direkt auf dem Display von Ei oder Konsole: wischen oder Steuerkreuz, Snacks futtern, wachsen – und nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestSnake || 0}</span>`)}
     ${card('slice', 'PIXEL-SCHNITT', 'Wische durch fliegendes Futter, aber Vorsicht vor Bomben! Mehrere auf einmal = Combo.', 'sword', ['#c9c9d9', '#ff3d6e', '#ffd23f'], `<br><span class="muted">Rekord: ${S.stats.bestSlice || 0}</span>`)}
     ${card('doodle', 'PIXEL-HOPSER', 'Neige dein Handy und hüpfe von Wolke zu Wolke, immer höher bis ins Weltall!', 'star', ['#ffd23f', '#ffe14f', '#fff'], `<br><span class="muted">Rekord: ${S.stats.bestDoodle || 0} m</span>`)}
    <div class="minigames"><button class="gamecard mg" data-mg="coin"><canvas class="mgcoin" width="40" height="40"></canvas><b class="px">MÜNZWURF</b><small>Kopf oder Zahl?</small></button><button class="gamecard mg" data-mg="dice"><canvas class="mgdice" width="21" height="21"></canvas><b class="px">WÜRFELN</b><small>1 oder 2 Würfel</small></button></div>
@@ -16130,57 +16138,6 @@ function focusDone(m, fx, coins, lp) {
     <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (60) ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
   readable($('#mbody'));
 }
-
-/* ================= MINISPIEL: PIXEL-SNAKE ================= */
-function gameSnake() {
-  const {ctx} = setupGameCanvas('Pixel-Snake', 'Wischen oder Pfeile tippen. Friss Snacks, wachse – und beiß dich nicht selbst!'); lcdPalette();
-  const wrap = $('.gamewrap'); if (wrap) wrap.insertAdjacentHTML('beforeend', `<div class="snpad"><i></i><button data-sd="0,-1">▲</button><i></i><button data-sd="-1,0">◀</button><b></b><button data-sd="1,0">▶</button><i></i><button data-sd="0,1">▼</button><i></i></div>`);
-  const p = S.pet; const K = petColors(p.line, {look: p.look, shiny: p.shiny}, Math.max(4, p.stage));
-  const CW = 5, COLS = 16, ROWS = 20, TOP = 0; // 80 x 100 Pixel: Spielfeld ohne Extra-Rand, rundum gleich
-  const heads = (() => { try { const src = monsterThumb(p.line, Math.max(2, p.stage), p.shiny, 44, 'happy'); const mk = flip => { const c = document.createElement('canvas'); c.width = c.height = 11; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; const k = Math.min(11 / src.width, 11 / src.height); const w = Math.max(1, Math.round(src.width * k)), hh = Math.max(1, Math.round(src.height * k)); if (flip) { x.translate(11, 0); x.scale(-1, 1); } x.drawImage(src, Math.floor((11 - w) / 2), 11 - hh, w, hh); return c; }; return [mk(false), mk(true)]; } catch (e) { return null; } })();
-  let snake = [{x: 8, y: 10}, {x: 7, y: 10}, {x: 6, y: 10}], dir = {x: 1, y: 0}, queue = [], food = null, score = 0, over = false, tick = 0, acc = 0, last = performance.now(), f = 0, chomp = 0, golden = false;
-  const turn = (dx, dy) => { const ref = queue.length ? queue[queue.length - 1] : dir; if (dx === -ref.x && dy === -ref.y) return; if (dx === ref.x && dy === ref.y) return; if (queue.length < 3) queue.push({x: dx, y: dy}); sfx('sel'); };
-  const place = () => { let c; do c = {x: rint(0, COLS - 1), y: rint(0, ROWS - 1)}; while (snake.some(s => s.x === c.x && s.y === c.y)); golden = Math.random() < 0.12; food = c; };
-  place();
-  document.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => { const [x, y] = b.dataset.sd.split(',').map(Number); turn(x, y); });
-  const cv = $('#gcv'); let sx = 0, sy = 0;
-  cv.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
-  cv.addEventListener('touchmove', e => { const t = e.touches[0]; const dx = t.clientX - sx, dy = t.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) > 22) { if (Math.abs(dx) > Math.abs(dy)) turn(Math.sign(dx), 0); else turn(0, Math.sign(dy)); sx = t.clientX; sy = t.clientY; } }, {passive: true});
-  const key = e => { const m = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]}[e.key]; if (m) { e.preventDefault(); turn(...m); } };
-  window.addEventListener('keydown', key);
-  const finish = () => { over = true; window.removeEventListener('keydown', key); cancelAnimationFrame(gameRAF); const rec = score > (S.stats.bestSnake || 0); S.stats.bestSnake = Math.max(S.stats.bestSnake || 0, score); sfx('hit');
-    setTimeout(() => { bgMusic(); gameResult('snake', 'Pixel-Snake', `${score} Snacks${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, score * 3), Math.min(30, 8 + score * 2), Math.min(20, 3 + score), {hunger: Math.min(15, score * 2), score}); }, 600); };
-  const step = () => {
-    if (queue.length) dir = queue.shift();
-    const h = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
-    if (h.x < 0 || h.y < 0 || h.x >= COLS || h.y >= ROWS || snake.slice(0, -1).some(s => s.x === h.x && s.y === h.y)) return finish();
-    snake.unshift(h);
-    if (h.x === food.x && h.y === food.y) { score += golden ? 3 : 1; chomp = 6; sfx(golden ? 'coin' : 'eat'); if (golden) { snake.push({...snake[snake.length - 1]}); } place(); } else snake.pop();
-  };
-  const cell = (x, y) => [x * CW, TOP + y * CW];
-  const loop = ts => {
-    const dt = Math.min(100, ts - last); last = ts; f++; acc += dt; const speed = Math.max(80, 210 - score * 5);
-    while (acc >= speed && !over) { acc -= speed; step(); tick++; } if (over) return;
-    // Spielfeld
-    R(ctx, 0, 0, 80, 100, '#2a1a4a'); R(ctx, 0, TOP, 80, ROWS * CW, '#9bbc8f');
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if ((x + y) % 2) R(ctx, x * CW, TOP + y * CW, CW, CW, '#93b487');
-    // Snack
-    const [fx, fy] = cell(food.x, food.y); const bob = f % 20 < 10 ? 0 : 1;
-    { const top = golden ? '#ffcf3f' : '#ff8a5c', hi = golden ? '#fff6c8' : '#ffc0a0'; // Sushi-Snack (wie beim Füttern)
-      R(ctx, fx, fy + 2 + bob, 5, 3, '#ffffff'); R(ctx, fx, fy + 1 + bob, 5, 2, top); P(ctx, fx + 1, fy + 1 + bob, hi); R(ctx, fx + 2, fy + 1 + bob, 1, 4, '#1a1030'); P(ctx, fx, fy + 4 + bob, '#d9d9e6'); P(ctx, fx + 4, fy + 4 + bob, '#d9d9e6');
-      if (golden && f % 8 < 4) { P(ctx, fx - 1, fy, '#ffffff'); P(ctx, fx + 5, fy + 4, '#ffffff'); } }
-    // Körper (vom Schwanz zum Kopf)
-    for (let i = snake.length - 1; i >= 1; i--) { const [x, y] = cell(snake[i].x, snake[i].y); R(ctx, x, y, CW, CW, OUT); R(ctx, x + 1, y + 1, CW - 2, CW - 2, i % 2 ? K.base : K.dark); if (i % 3 === 0) P(ctx, x + 2, y + 2, K.belly); }
-    // Kopf = Monstergesicht
-    const [hx, hy] = cell(snake[0].x, snake[0].y); const ex = dir.x, ey = dir.y;
-    if (heads) { const hb = chomp > 0 ? -1 : 0; ctx.drawImage(heads[ex < 0 ? 1 : 0], hx - 3, hy - 3 + hb); if (chomp > 0) { chomp--; P(ctx, hx + 2 + ex * 4, hy - 1, '#ffffff'); P(ctx, hx + 3 + ex * 4, hy - 2, '#ffe14f'); } }
-    else { R(ctx, hx - 1, hy - 1, CW + 2, CW + 2, OUT); R(ctx, hx, hy, CW, CW, K.base); P(ctx, hx, hy, K.light); const eyes = ex ? [[2 + ex, 1], [2 + ex, 3]] : [[1, 2 + ey], [3, 2 + ey]]; eyes.forEach(([a, b]) => P(ctx, hx + a, hy + b, K.eye)); if (chomp > 0) chomp--; }
-    R(ctx, 0, TOP + ROWS * CW, 80, 100 - TOP - ROWS * CW, '#2a1a4a');
-    const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'SNACKS ' + score; if (h2) h2.textContent = 'REKORD ' + (S.stats.bestSnake || 0);
-    gameRAF = requestAnimationFrame(loop);
-  };
-  gameRAF = requestAnimationFrame(loop);
-}
 /* ================= ERZIEHEN: BENIMM-MOMENTE & TRICK-SCHULE (v3.92) ================= */
 // Dein Pixelmonster lernt Kommandos. Jedes richtig ausgeführte Kommando bringt Übung – bei 100 % sitzt der Trick.
 const TRICKS = [
@@ -17775,9 +17732,13 @@ function walkActAllowed(n) { return walkKindOn(walkKindOf(n)); }
      (3D-Figur, durchsichtig) · Vorder-Leinwand (Scherben, Funken, Blitze). Dazu ein kleiner ■-Knopf oben rechts (Esc geht auch).
    - Die 2D-Figur draußen ist währenddessen unsichtbar (`o.hidden`) und wird danach per `walkPoof` zurückgesetzt. Endet der
      Ausflug (Tor zu, Zeit um), räumt die Animation sofort auf.
-   - Zeiten (Sekunden) stehen in AUSB; die Verweildauer der 3D-Figur ist AUSB.stay. */
-const AUSB = { crouch: .6, hit1: 1.45, rec1: 2.25, crouch2: 2.85, hit2: 3.4, brk: 3.75, shrink: 4.3, emerge: 4.55, emergeDur: 1.4, stay: 7, leaveDur: .85, closeDur: .8 };
+   - Zeiten (Sekunden) stehen in AUSB; die Verweildauer der 3D-Figur ist AUSB.stay (v3.310: 10,4 s). Auftauchen (v3.311, 2,3 s): Spähen → Ducken → Absprung mit Salto → Landung (AUSB.eCrouch/eBlast/eImpact). Szenen der Figur: AUSB_ACT, Sprechblasen AUSB_SAY, Emotes AUSB_EMO. */
+const AUSB = { crouch: .6, hit1: 1.45, rec1: 2.25, crouch2: 2.85, hit2: 3.4, brk: 3.75, shrink: 4.3, emerge: 4.55, emergeDur: 2.3, eCrouch: .6, eBlast: 1.0, eImpact: 1.75, stay: 10.4, leaveDur: .85, closeDur: .8 };
 let _ausb = null;
+/* v3.310: Szenen der 3D-Figur nach dem Landen (Sekunden ab AUSB.settle). Jede Szene hat eigene Gesten, Mimik, Emotes und Sprechblase. */
+const AUSB_ACT = { amaze: [.35, 1.95], look: [2.0, 3.6], hello: [3.7, 5.2], point: [5.3, 6.8], dance: [6.9, 8.8], bye: [8.9, 10.4] };
+const AUSB_SAY = [[.45, 1.9, 'Wow … echt?!'], [3.8, 5.1, 'Hallo!'], [5.4, 6.8, 'Du bist echt!'], [9.0, 10.3, 'Bis bald!']];
+const AUSB_EMO = [['!', .35, 1.15], ['?', 2.1, 3.4], ['H', 3.8, 5.1], ['N', 6.9, 8.8], ['H', 9.55, 10.3]];   // Emote: ! ? H=Herz N=Note
 
 const ausbE3 = u => 1 - Math.pow(1 - u, 3);
 const ausbI3 = u => u * u * u;
@@ -17910,12 +17871,12 @@ function ausbHolePoly(rnd, R) {
 }
 function ausbHole(c, a, u, t) {
   if (u <= 0) return;
-  const v = a.holePoly, x0 = a.hole.x, y0 = a.hole.y, R = a.holeR;
+  const v = a.holePoly, x0 = a.hole.x + (a.hj || 0), y0 = a.hole.y + (a.hjy || 0), R = a.holeR;
   const path = () => { c.beginPath(); v.forEach((q, i) => { const x = x0 + q[0] * u, y = y0 + q[1] * u; if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); };
   c.save(); path();
   const g = c.createRadialGradient(x0, y0, 0, x0, y0, R * 1.25 * u + 1); g.addColorStop(0, '#04020a'); g.addColorStop(.6, '#120a22'); g.addColorStop(1, '#40306a');
   c.fillStyle = g; c.fill(); c.clip();
-  c.globalAlpha = .12 * u; c.fillStyle = '#ffe6a8';   // warmes Licht der echten Welt
+  c.globalAlpha = Math.min(.6, .12 * u * (1 + 3.5 * (a.rays || 0))); c.fillStyle = '#ffe6a8';   // warmes Licht der echten Welt
   for (let i = 0; i < 7; i++) { const an = t * .35 + i * .8976, wd = .16; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + Math.cos(an - wd) * R * 1.6, y0 + Math.sin(an - wd) * R * 1.6); c.lineTo(x0 + Math.cos(an + wd) * R * 1.6, y0 + Math.sin(an + wd) * R * 1.6); c.closePath(); c.fill(); }
   c.restore();
   c.save(); path(); c.lineJoin = 'round'; c.strokeStyle = 'rgba(0,0,0,.65)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = 'rgba(255,236,190,.95)'; c.lineWidth = 2.5; c.stroke(); c.restore();
@@ -17936,43 +17897,96 @@ function ausbSparks(a) {
 
 /* ---------- Leben in der 3D-Figur: Körperteile per Name bewegen (arm-left/right, foot-left/right, head, eye-left/right, wing-*, tail, ear) ---------- */
 function ausbBones(m) {
-  const B = { arms: [], feet: [], wings: [], tails: [], eyes: [], ears: [], head: null }, sv = (o, side) => ({ o, r: o.rotation.clone(), p: o.position.clone(), s: o.scale.clone(), side: side || 0 });
+  const B = { arms: [], feet: [], wings: [], tails: [], eyes: [], ears: [], mouths: [], head: null }, sv = (o, side) => ({ o, r: o.rotation.clone(), p: o.position.clone(), s: o.scale.clone(), side: side || 0 });
   m.traverse(o => {
     const n = o.name || '';
     if (n === 'head') B.head = sv(o);
     else if (n === 'arm-left' || n === 'arm-right') B.arms.push(sv(o, n === 'arm-left' ? 1 : -1));
     else if (n === 'foot-left' || n === 'foot-right') B.feet.push(sv(o, n === 'foot-left' ? 1 : -1));
     else if (n === 'wing-left' || n === 'wing-right') B.wings.push(sv(o, n === 'wing-left' ? 1 : -1));
-    else if (n === 'eye-left' || n === 'eye-right') B.eyes.push(sv(o));
+    else if (n === 'eye-left' || n === 'eye-right') B.eyes.push(sv(o, n === 'eye-left' ? 1 : -1));
+    else if (n === 'mouth') B.mouths.push(sv(o));
     else if (n === 'ear') B.ears.push(sv(o, B.ears.length % 2 ? -1 : 1));
     else if (n === 'tail') B.tails.push(sv(o));
   });
   return B;
 }
-/* Liefert { sq: Quetschen/Strecken des Körpers, hop: Hüpfhöhe in Pixel } und stellt die Körperteile für Zeit t ein. */
+/* v3.310: Die 3D-Figur lebt – Szenen (AUSB_ACT): staunen (Hände ansehen) → umschauen → Hallo winken → auf dich zeigen und reden →
+   tanzen → verbeugen, zwinkern, Tschüss. Körperteile werden über ihre Namen bewegt (Arme, Füße, Kopf, Augen, Mund, Flügel, Schwanz, Ohren).
+   Liefert { sq, hop, dx, dyaw, dpit, droll, zs }: Quetschen/Strecken, Hüpfhöhe (Pixel), seitliches Wiegen (Pixel), Körper-Drehung/-Neigung/-Rolle, Größenzuschlag. */
 function ausbLife(a, t) {
-  const T = a.T, B = a.bones, vh = a.vh; if (!B) return { sq: 0, hop: 0 };
-  const win = (t0, t1) => Math.sin(Math.PI * clamp((t - t0) / (t1 - t0), 0, 1));
-  const emerging = t < T.settle, em = emerging ? 1 - ausbIO(clamp((t - T.emerge - .7) / .7, 0, 1)) : 0;   // wildes Zappeln beim Herauskommen, klingt ab
-  const wv = Math.max(win(T.settle + .4, T.settle + 2.6), win(T.leave0 - 1.8, T.leave0 + .3)), ca = t - T.settle;   // Winken: Hallo und Tschüss
+  const T = a.T, B = a.bones, vh = a.vh, vw = a.vw, R0 = { sq: 0, hop: 0, dx: 0, dyaw: 0, dpit: 0, droll: 0, zs: 1 }; if (!B) return R0;
+  const ca = t - T.settle, sm = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const emerging = t < T.settle, eE = t - T.emerge, em = emerging ? (eE < T.eBlast ? .25 : 1 - ausbIO(clamp((eE - T.eBlast - .45) / (T.emergeDur - T.eBlast - .5), 0, 1))) : 0;   // Zappeln: leise beim Spähen, wild beim Absprung, klingt bei der Landung ab
+  const act = k => { const [a0, a1] = AUSB_ACT[k], u = (ca - a0) / (a1 - a0); return u <= 0 || u >= 1 ? 0 : sm(u / .18) * sm((1 - u) / .18); };
+  const prog = k => { const [a0, a1] = AUSB_ACT[k]; return clamp((ca - a0) / (a1 - a0), 0, 1); };
+  const wA = act('amaze'), wL = act('look'), wH = act('hello'), wP = act('point'), wD = act('dance'), wB = act('bye'), idle = 1 - Math.min(1, wA + wL + wH + wP + wD + wB);
+  const sw = Math.sin(prog('look') * 6.2832), beat = ca * 2, ph = beat * 3.1416, hb = Math.abs(Math.sin(ph)), ts = Math.sin(ph * .5), wave = Math.max(wH, wB);
+  const bow = Math.sin(Math.PI * clamp((ca - AUSB_ACT.bye[0]) / .7, 0, 1));
+  /* Arme */
   B.arms.forEach(b => {
-    let x = b.r.x + Math.sin(t * 2.3 + b.side) * .06, z = b.r.z + b.side * .05 * Math.sin(t * 2.1);
-    x += em * Math.sin(t * 13 + b.side) * .5; z += b.side * em * (1.3 + Math.sin(t * 16 + b.side * 2) * .8);
-    if (b.side > 0 && wv > 0) { x = ausbLerp(x, -.15, wv); z = ausbLerp(z, b.r.z + 1.9 + Math.sin(t * 14) * .35, wv); }
+    const s = b.side; let x = b.r.x + Math.sin(t * 2.3 + s) * .06 * idle, z = b.r.z + s * .05 * Math.sin(t * 2.1) * idle;
+    x += em * Math.sin(t * 13 + s) * .5; z += s * em * (1.3 + Math.sin(t * 16 + s * 2) * .8);
+    x -= wA * (1.1 + .12 * Math.sin(t * 9)); z += s * wA * .35;                                   // staunen: Hände vor das Gesicht halten, zittern
+    if (s < 0) { x -= wL * 1.7; z += s * wL * .45; } else z += s * wL * .5;                       // umschauen: rechte Hand über die Augen, linke auf die Hüfte
+    if (s < 0) { x -= wP * 1.5; z += s * wP * .1; } else z += s * wP * .55;                       // zeigen: rechter Arm auf dich, linke Hand an die Hüfte
+    if (s < 0) { x -= wH * .5; z += s * wH * .2; }                                                // Hallo: rechte Hand an die Brust
+    z += s * wD * (1.25 + .95 * Math.sin(ph * .5 + (s > 0 ? 0 : Math.PI))); x += wD * Math.sin(ph) * .25;   // tanzen: Arme wechseln hoch/runter
+    if (s > 0 && wave > 0) { x = ausbLerp(x, -.15, wave); z = ausbLerp(z, b.r.z + 1.9 + Math.sin(t * 14) * .35, wave); }   // winken
+    if (s < 0) x += wB * .35;                                                                      // Tschüss: rechter Arm hinter den Rücken
     b.o.rotation.set(x, b.r.y, z);
   });
-  B.feet.forEach(b => { const k = Math.max(0, Math.sin(t * (emerging ? 12 : 4) + (b.side > 0 ? 0 : Math.PI))) * (.04 * em + .008); b.o.position.set(b.p.x, b.p.y + k, b.p.z + k * .6); });
-  if (B.head) { const h = B.head, nod = win(T.settle + .4, T.settle + 2.6) * Math.sin(t * 7) * .12; h.o.rotation.set(h.r.x + Math.sin(t * 2.1) * .08 + nod + em * Math.sin(t * 9) * .15, h.r.y + Math.sin(t * 1.1) * .45 * (1 - em * .6), h.r.z + Math.sin(t * 1.7) * .07 + em * Math.sin(t * 8) * .12); }
-  const bl = (t % 2.7) < .13 ? 1 : 0, wide = em * .18;   // Blinzeln, beim Herauskommen große Augen
-  B.eyes.forEach(b => b.o.scale.set(b.s.x * (1 + wide), b.s.y * (1 + wide) * (1 - .9 * bl), b.s.z));
-  B.wings.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * Math.sin(t * 18) * .5 * (em + .1)); });
-  B.tails.forEach(b => { b.o.rotation.set(b.r.x, b.r.y + Math.sin(t * 7) * .5 * (.45 + em), b.r.z); });
-  B.ears.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * Math.sin(t * 3 + 1) * .12); });
-  /* Körper: Strecken beim Herausschießen, federndes Landen, Atmen, kleine Hüpfer */
-  let sq = -.1 * (emerging ? (1 - ausbE3(clamp((t - T.emerge) / T.emergeDur, 0, 1))) : 0) + .02 * Math.sin(t * 2.6), hop = 0;
-  if (ca >= 0) sq += .18 * Math.exp(-6 * ca) * Math.cos(24 * ca);
-  if (ca > 2.9 && t < T.leave0) { const hu = ((ca - 2.9) % 2.6) / .55; if (hu < 1) { hop = Math.sin(Math.PI * hu) * vh * .035; sq -= .04 * Math.sin(Math.PI * hu); } }
-  return { sq, hop };
+  B.feet.forEach(b => { const k = Math.max(0, Math.sin(t * (emerging ? 12 : wD > 0 ? 8 : 4) + (b.side > 0 ? 0 : Math.PI))) * (.04 * em + .008 + .05 * wD + .02 * wL); b.o.position.set(b.p.x, b.p.y + k, b.p.z + k * .6); });
+  /* Kopf: Blickrichtung, Nicken, Neigen */
+  if (B.head) {
+    const h = B.head, yaw = Math.sin(t * 1.1) * .22 * idle + .9 * wL * sw + .12 * wP * Math.sin(t * 2) - .18 * wH;
+    const pit = Math.sin(t * 2.1) * .08 * idle + em * Math.sin(t * 9) * .15 + .4 * wA - .1 * wL + wP * (.08 + .12 * Math.sin(t * 7)) + wH * .05 * Math.sin(t * 7) + wD * .18 * Math.sin(ph) + .15 * wB + .25 * bow;
+    const rol = Math.sin(t * 1.7) * .07 * idle + em * Math.sin(t * 8) * .12 + .2 * wH + .1 * wP * Math.sin(t * 3) + .15 * wD * ts + .15 * wB;
+    h.o.rotation.set(h.r.x + pit, h.r.y + yaw, h.r.z + rol);
+  }
+  /* Augen: Blinzeln (manchmal doppelt), groß vor Schreck, fröhliches Kneifen, Zwinkern */
+  const bl = (t % 2.7) < .13 || ((t + 1.3) % 5.1) < .11 ? 1 : 0, wide = em * .18 + wA * .3 + wL * .15, hap = Math.max(wH * .85, wD * .85, wB * .5), wk = ca > 9.45 && ca < 9.8 ? 1 : 0;
+  B.eyes.forEach(b => { const ky = (1 + wide) * (1 - .62 * hap) * (1 - .9 * bl) * (b.side < 0 && wk ? .12 : 1); b.o.scale.set(b.s.x * (1 + wide * .8), b.s.y * ky, b.s.z); });
+  /* Mund: Schrei beim Herauskommen, staunendes „O“, Reden, Grinsen */
+  const talk = Math.abs(Math.sin(t * 11)), my = 1 + em * 2.8 + wA * 2.2 + wL * .8 + wH * (.2 + .8 * talk) + wP * 2.2 * Math.abs(Math.sin(t * 9.5)) + wD * 1.2 + wB * .6, mx = 1 + wH * .5 + wD * .9 + wB * .5 - wA * .1 + em * .1;
+  B.mouths.forEach(b => b.o.scale.set(b.s.x * mx, b.s.y * my, b.s.z));
+  B.wings.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * Math.sin(t * 18) * .5 * (em + .1 + wD * .6 + wH * .3)); });
+  B.tails.forEach(b => { b.o.rotation.set(b.r.x, b.r.y + Math.sin(t * (wH + wD > 0 ? 11 : 7)) * .5 * (.45 + em + wD * .8 + wH * .5), b.r.z); });
+  B.ears.forEach(b => { b.o.rotation.set(b.r.x, b.r.y, b.r.z + b.side * (Math.sin(t * 3 + 1) * .12 + wA * .3 + wD * .2 * Math.sin(ph))); });
+  /* Körper: Strecken beim Herausschießen, federndes Landen, Atmen, Schreck-Hüpfer, Tanz-Hüpfer mit Quetschen */
+  let sq = .02 * Math.sin(t * 2.6), hop = 0;
+  if (emerging && eE >= 0) {   // Ducken = quetschen, Absprung = strecken, Aufprall = quetschen bei jedem Bodenkontakt
+    if (eE < T.eBlast) sq += .32 * clamp((eE - T.eCrouch) / (T.eBlast - T.eCrouch), 0, 1);
+    else if (eE < T.eImpact) sq -= .24 * (1 - (eE - T.eBlast) / (T.eImpact - T.eBlast));
+    else { const u = (eE - T.eImpact) / (T.emergeDur - T.eImpact); sq += .26 * Math.pow(1 - Math.abs(Math.cos(u * 7)), 3) * Math.exp(-5 * u); }
+  }
+  if (ca >= 0) sq += .06 * Math.exp(-6 * ca) * Math.cos(24 * ca);
+  if (ca > .4 && ca < .9) { const u = (ca - .4) / .5; hop += Math.sin(Math.PI * u) * vh * .05; sq -= .05 * Math.sin(Math.PI * u); }       // Schreck-Hüpfer beim Staunen
+  if (wD > 0) { hop += hb * vh * .045 * wD; sq += wD * (.09 * Math.pow(1 - hb, 4) - .05 * hb); }                                         // Tanzen im Takt (120 bpm)
+  if (wH > 0) hop += Math.abs(Math.sin(t * 7)) * vh * .008 * wH;
+  const dx = vw * (.04 * wL * sw + .025 * wD * ts), dyaw = .5 * wL * sw + .5 * wD * ts - .15 * wP + .2 * wH * Math.sin(t * 3);
+  const dpit = .2 * wP + .07 * wA - .1 * wL + .45 * bow * .6, droll = .12 * wD * ts + .07 * wH * Math.sin(t * 2.4), zs = 1 + .12 * wP + .05 * wA;
+  return { sq, hop, dx, dyaw, dpit, droll, zs };
+}
+
+/* ---------- Emotes (!, ?, Herz, Note) und Sprechblasen im Pixelstil auf der Vorder-Leinwand ---------- */
+const AUSB_GLYPH = { '!': ['.#.', '.#.', '.#.', '...', '.#.'], '?': ['###', '..#', '.##', '...', '.#.'], H: ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'], N: ['.###', '.#..', '.#..', '##..', '##..'] };
+const AUSB_GCOL = { '!': '#ffe14f', '?': '#ffe14f', H: '#ff3d6e', N: '#5ce1e6' };
+function ausbEmote(c, g, x, y, z, u) {   // u 0..1 Lebensdauer: aufpoppen (mit Überschwingen), schweben, ausblenden
+  const rows = AUSB_GLYPH[g], pop = u < .15 ? ausbE3(u / .15) * 1.2 : 1 + .2 * Math.max(0, 1 - (u - .15) / .1), zz = Math.max(2, Math.round(z * pop)), w = rows[0].length * zz, h = rows.length * zz, ox = Math.round(x - w / 2), oy = Math.round(y - h / 2 - u * z * 5);
+  c.save(); c.globalAlpha = clamp((1 - u) / .2, 0, 1);
+  for (let pass = 0; pass < 2; pass++) rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '#') { c.fillStyle = pass ? AUSB_GCOL[g] : '#1a1030'; if (pass) c.fillRect(ox + i * zz, oy + j * zz, zz, zz); else c.fillRect(ox + i * zz - 1, oy + j * zz - 1, zz + 2, zz + 2); } });
+  c.restore();
+}
+function ausbBubble(c, txt, cx, by, vw, u) {
+  const fs = Math.round(clamp(vw / 30, 9, 15)); c.save(); c.font = `${fs}px "Press Start 2P", monospace`; c.textBaseline = 'top';
+  const tw = Math.ceil(c.measureText(txt).width), pad = Math.round(fs * .8), w = tw + pad * 2, h = fs + pad * 2, x = Math.round(clamp(cx - w / 2, 8, vw - w - 8)), y = Math.round(by - h - 12), pop = ausbE3(clamp(u * 6, 0, 1));
+  c.globalAlpha = clamp((1 - u) / .12, 0, 1); c.translate(cx, by); c.scale(pop, pop); c.translate(-cx, -by);
+  const box = (bx, bY, bw, bh, k, col) => { c.fillStyle = col; c.fillRect(bx + k, bY, bw - 2 * k, bh); c.fillRect(bx, bY + k, bw, bh - 2 * k); };
+  box(x - 3, y - 3, w + 6, h + 6, 5, '#1a1030'); box(x, y, w, h, 3, '#fffdf2');
+  const tx = clamp(cx, x + 12, x + w - 12); c.fillStyle = '#1a1030'; c.fillRect(tx - 6, y + h, 12, 3); c.fillRect(tx - 4, y + h + 3, 8, 3); c.fillRect(tx - 2, y + h + 6, 4, 3);
+  c.fillStyle = '#fffdf2'; c.fillRect(tx - 4, y + h - 1, 8, 3); c.fillRect(tx - 2, y + h + 2, 4, 3);
+  c.fillStyle = '#1a1030'; c.fillText(txt, x + pad, y + pad + 1); c.restore();
 }
 
 /* ---------- Pose der Pixel-Figur (reine Funktion der Zeit) ---------- */
@@ -18009,7 +18023,14 @@ function ausbDraw(a, t) {
   if (!a.e1 && t >= T.hit1) { a.e1 = 1; a.crk1 = ausbCracks(hl.x, hl.y, Math.min(vw, vh) * .3, ausbRng(11)); sfx('crack'); ausbBuzz(30); }
   if (!a.e2 && t >= T.hit2) { a.e2 = 1; a.crk2 = ausbCracks(hl.x, hl.y, Math.hypot(vw, vh) * .62, ausbRng(23)); sfx('shatter'); ausbBuzz([40, 30, 90]); }
   if (!a.e3 && t >= T.brk) { a.e3 = 1; a.shards = ausbShards(a); }
-  if (!a.e4 && t >= T.emerge) { a.e4 = 1; a.spk = ausbSparks(a); sfx('evolve'); ausbBuzz(50); toast(`🌍 ${esc(name)}: „Endlich – die echte Welt!“`, 3200); }
+  /* v3.310 Auftauchen in 4 Schritten: Spähen (Figur schaut winzig aus dem Loch, Licht flackert) → Ducken (Loch bebt, Staub, Licht steigt) →
+     Absprung (Salto aus dem Loch, Funkenschweif, Blitz, Druckring, Figur größer als später) → Landung (Aufprall, 2 Federhüpfer, Staubwolken). */
+  const eT = t - T.emerge, eB = T.eBlast, eL = T.eImpact + .22;
+  if (!a.e4 && eT >= 0) { a.e4 = 1; sfx('hmm'); ausbBuzz([20, 40, 20]); }
+  if (!a.e6 && eT >= eB) { a.e6 = 1; a.spk = ausbSparks(a); a.trail = []; sfx('evolve'); ausbBuzz(60); toast(`🌍 ${esc(name)}: „Endlich – die echte Welt!“`, 3200); }
+  if (!a.e7 && eT >= eL) { a.e7 = 1; a.dust = []; const rr = a.rnd; for (let i = 0; i < 14; i++) a.dust.push({ dx: (rr() - .5) * 2, vy: -(10 + rr() * 30), sz: 6 + rr() * 10, l: .45 + rr() * .3 }); sfx('boing'); ausbBuzz(35); }
+  { const cr = T.eCrouch, ru = eT < 0 ? 0 : eT < cr ? .25 : eT < eB ? .25 + .75 * clamp((eT - cr) / (eB - cr), 0, 1) : 1 - clamp((eT - eB) / 1.4, 0, 1);
+    a.rays = ru; const sh = eT >= cr && eT < eB ? clamp((eT - cr) / (eB - cr), 0, 1) : eT >= 0 && eT < cr ? .2 : 0; a.hj = Math.sin(t * 61) * 4 * sh; a.hjy = Math.cos(t * 47) * 3 * sh; }
   if (!a.e5 && t >= T.leave0) { a.e5 = 1; sfx('swoosh'); }
   const closeU = ausbIO(clamp((t - T.close0) / (T.end - T.close0), 0, 1)), fade = 1 - closeU, holeU = ausbE3(clamp((t - T.brk) / .6, 0, 1)) * (1 - closeU);
   /* Rück-Leinwand: Loch → Sprite (Schweif) → Risse (das Glas liegt davor) */
@@ -18030,14 +18051,30 @@ function ausbDraw(a, t) {
   const piv = a.piv, sz = a.sz;
   if (t >= T.emerge && t < T.leave1) {
     let s, px, py, z, yaw, pit;
-    const stayYaw = tt => Math.sin((tt - T.settle) * .9) * .5 + ausbIO(clamp((tt - T.settle - .3) / 1.3, 0, 1)) * 6.2832;
-    if (t < T.settle) { const q = ausbE3(clamp((t - T.emerge) / T.emergeDur, 0, 1)); s = ausbLerp(.04, 1, q) * (1 + .08 * Math.sin(q * Math.PI)); px = ausbLerp(hl.x, a.fin.x, q); py = ausbLerp(hl.y, a.fin.y, q); z = ausbLerp(-3.2 * sz.y, 0, q); yaw = -(1 - q) * Math.PI * 3; pit = .12 * (1 - q) + .06; }
-    else if (t < T.leave0) { s = 1 + .025 * Math.sin(t * 2.2); px = a.fin.x; py = a.fin.y + Math.sin(t * 1.8) * 6; z = 0; yaw = stayYaw(t); pit = .08; }
-    else { const q = ausbI3(clamp((t - T.leave0) / (T.leave1 - T.leave0), 0, 1)); s = ausbLerp(1, .04, q); px = ausbLerp(a.fin.x, hl.x, q); py = ausbLerp(a.fin.y, hl.y, q); z = ausbLerp(0, -3.2 * sz.y, q); yaw = stayYaw(T.leave0) + q * 6.2832; pit = .08; }
-    const lf = ausbLife(a, t); py -= lf.hop;
-    piv.visible = true; piv.scale.set(s * (1 + lf.sq * .6), s * (1 - lf.sq), s * (1 + lf.sq * .6)); piv.position.set((px - vw / 2) * a.upp, -(py - vh / 2) * a.upp, z); piv.rotation.set(pit, yaw, 0);
-  } else piv.visible = false;
+    if (t < T.settle) {
+      const e = t - T.emerge, cr = T.eCrouch, bl = T.eBlast, im = T.eImpact, dur = T.emergeDur, fy = a.fin.y - vh * .07;
+      if (e < cr) { const u = ausbE3(e / cr); s = ausbLerp(.05, .3, u); px = hl.x + Math.sin(e * 17) * 3 * u; py = hl.y - u * vh * .03; z = -1.6 * sz.y; yaw = Math.sin(e * 8) * .55; pit = .3; }   // Spähen
+      else if (e < bl) { const u = (e - cr) / (bl - cr); s = ausbLerp(.3, .21, u); px = hl.x + Math.sin(e * 70) * 4 * u; py = hl.y - vh * .03 + u * vh * .014; z = -1.6 * sz.y; yaw = Math.sin(e * 8) * .25 * (1 - u); pit = ausbLerp(.3, .05, u); }   // Ducken
+      else if (e < im) { const u = (e - bl) / (im - bl), q = ausbE3(u); s = ausbLerp(.21, 1.35, q); px = ausbLerp(hl.x, a.fin.x, q); py = ausbLerp(hl.y - vh * .016, fy, q) - Math.sin(Math.PI * u) * vh * .06; z = ausbLerp(-1.6 * sz.y, .15 * sz.y, q); yaw = -(1 - q) * Math.PI * 2; pit = .08 + (1 - q) * Math.PI * 2; if (a.trail) a.trail.push({ x: px, y: py, t, s }); }   // Absprung mit Salto
+      else { const u = (e - im) / (dur - im), dk = Math.exp(-5 * u), bn = Math.abs(Math.cos(u * 7)); s = 1 + .35 * dk * Math.cos(u * 11); px = a.fin.x; py = a.fin.y - vh * .07 * dk * bn; z = .15 * sz.y * dk; yaw = 0; pit = .08; }   // Landung, Federhüpfer
+    }
+    else if (t < T.leave0) { s = 1 + .025 * Math.sin(t * 2.2); px = a.fin.x; py = a.fin.y + Math.sin(t * 1.8) * 4; z = 0; yaw = 0; pit = .08; }
+    else { const q = ausbI3(clamp((t - T.leave0) / (T.leave1 - T.leave0), 0, 1)); s = ausbLerp(1, .04, q); px = ausbLerp(a.fin.x, hl.x, q); py = ausbLerp(a.fin.y, hl.y, q); z = ausbLerp(0, -3.2 * sz.y, q); yaw = q * 6.2832; pit = .08; }
+    const lf = ausbLife(a, t); py -= lf.hop; px += lf.dx * (t >= T.settle ? 1 - (t >= T.leave0 ? ausbI3(clamp((t - T.leave0) / (T.leave1 - T.leave0), 0, 1)) : 0) : 0); yaw += lf.dyaw; pit += lf.dpit; s *= lf.zs;
+    piv.visible = true; piv.scale.set(s * (1 + lf.sq * .6), s * (1 - lf.sq), s * (1 + lf.sq * .6)); piv.position.set((px - vw / 2) * a.upp, -(py - vh / 2) * a.upp, z); piv.rotation.set(pit, yaw, lf.droll);
+    const hh = sz.y / a.upp * s * (1 - lf.sq); a.anc = { x: px, y: py - hh / 2, h: hh };
+  } else { piv.visible = false; a.anc = null; }
   a.r.render(a.sc, a.cam);
+  /* Emotes und Sprechblase folgen dem Kopf der 3D-Figur */
+  if (a.anc && t >= T.settle - .2 && t < T.leave0) {
+    const ca = t - T.settle, an = a.anc, z = Math.max(3, Math.round(an.h / 55));
+    AUSB_EMO.forEach(([g, t0, t1]) => { if (ca >= t0 && ca < t1) ausbEmote(fc, g, an.x + an.h * .30, an.y + an.h * .04, z, (ca - t0) / (t1 - t0)); });
+    AUSB_SAY.forEach(([t0, t1, txt]) => { if (ca >= t0 && ca < t1) ausbBubble(fc, txt, an.x - an.h * .08, an.y - an.h * .02, vw, (ca - t0) / (t1 - t0)); });
+    const ev = a.ev || (a.ev = {}), fire = (k, t0, fn) => { if (!ev[k] && ca >= t0) { ev[k] = 1; fn(); } };
+    fire('a', AUSB_ACT.amaze[0], () => { sfx('hmm'); ausbBuzz(25); }); fire('l', AUSB_ACT.look[0], () => sfx('hmm')); fire('h', AUSB_ACT.hello[0], () => sfx('hi'));
+    fire('p', AUSB_ACT.point[0], () => sfx('yes')); fire('d', AUSB_ACT.dance[0], () => sfx('happy')); fire('b', AUSB_ACT.bye[0], () => sfx('hi'));
+    if (ca >= AUSB_ACT.dance[0] && ca < AUSB_ACT.dance[1]) { const bt = Math.floor(ca * 2); if (a.bt !== bt) { a.bt = bt; if (bt % 2 === 0) sfx('pong'); } }
+  }
   /* Vorder-Leinwand: Scherben, Funken, Ring, Blitze */
   if (a.shards) {
     const age = t - T.brk;
@@ -18049,14 +18086,24 @@ function ausbDraw(a, t) {
     });
   }
   if (a.spk) {
-    const age = t - T.emerge;
+    const age = t - (T.emerge + T.eBlast);
     if (age >= 0) {
       a.spk.forEach(sp => { if (age > sp.life) return; fc.globalAlpha = clamp(1 - age / sp.life, 0, 1); fc.fillStyle = sp.c; fc.fillRect(Math.round(hl.x + sp.vx * age), Math.round(hl.y + sp.vy * age + 140 * age * age), sp.sz, sp.sz); });
       fc.globalAlpha = 1;
-      if (age < .9) { fc.save(); fc.globalAlpha = (1 - age / .9) * .7; fc.strokeStyle = '#ffffff'; fc.lineWidth = 6 * (1 - age / .9) + 1; fc.beginPath(); fc.arc(hl.x, hl.y, age * vw * 1.1, 0, 6.2832); fc.stroke(); fc.restore(); }
+      for (let k = 0; k < 2; k++) { const ag = age - k * .12; if (ag > 0 && ag < .9) { fc.save(); fc.globalAlpha = (1 - ag / .9) * (k ? .4 : .7); fc.strokeStyle = k ? a.col[0] : '#ffffff'; fc.lineWidth = 6 * (1 - ag / .9) + 1; fc.beginPath(); fc.arc(hl.x, hl.y, ag * vw * 1.1, 0, 6.2832); fc.stroke(); fc.restore(); } }
     }
   }
-  const fl = (t0, dur, mx) => t >= t0 && t < t0 + dur ? mx * (1 - (t - t0) / dur) : 0, fa = Math.max(fl(T.hit1, .22, .5), fl(T.hit2, .45, .95), fl(T.emerge, .3, .5));
+  if (a.trail && a.trail.length) {   // Funkenschweif hinter der springenden Figur (Pixel-Sterne in den Farben des Pixelmons)
+    a.trail = a.trail.filter(q => t - q.t < .5); const cs = ['#ffffff', a.col[0], a.col[1], '#ffe14f'];
+    a.trail.forEach((q, i) => { const ag = (t - q.t) / .5, z = Math.max(3, Math.round(q.s * 7 * (1 - ag))), jx = Math.sin(i * 12.9) * 14 * q.s, jy = Math.cos(i * 7.7) * 14 * q.s + ag * 30; fc.globalAlpha = 1 - ag; fc.fillStyle = cs[i % 4]; fc.fillRect(Math.round(q.x + jx - z / 2), Math.round(q.y + jy - z / 2), z, z); });
+    fc.globalAlpha = 1;
+  }
+  if (a.dust && a.anc) {   // Staubwolken beim Aufprall
+    const age = t - (T.emerge + T.eImpact + .22), an = a.anc;
+    if (age >= 0) a.dust.forEach(d => { if (age > d.l) return; const u = age / d.l, sz = Math.round(d.sz * (1 + u * 2) * an.h / 300 + 3); fc.globalAlpha = .75 * (1 - u); fc.fillStyle = '#f2ecff'; fc.fillRect(Math.round(an.x + d.dx * an.h * .32 * (.4 + u) - sz / 2), Math.round(an.y + an.h * .98 + d.vy * age - sz / 2), sz, sz); fc.fillStyle = '#b9b0d6'; fc.fillRect(Math.round(an.x + d.dx * an.h * .32 * (.4 + u) - sz / 2), Math.round(an.y + an.h * .98 + d.vy * age + sz / 2 - 2), sz, 2); });
+    fc.globalAlpha = 1;
+  }
+  const fl = (t0, dur, mx) => t >= t0 && t < t0 + dur ? mx * (1 - (t - t0) / dur) : 0, fa = Math.max(fl(T.hit1, .22, .5), fl(T.hit2, .45, .95), fl(T.emerge + T.eBlast, .35, .75), fl(T.emerge + T.eImpact + .22, .2, .22));
   if (fa > 0) { fc.fillStyle = `rgba(255,255,255,${fa.toFixed(3)})`; fc.fillRect(0, 0, vw, vh); }
 }
 /* ================= WELT-AUSFLUG „MAGISCHE TÜR“ (v3.172 Prototyp, v3.177 „Leben draußen“) =================
@@ -28549,6 +28596,7 @@ function modalStepBack() {
   return false;
 }
 function appBack() {
+  if (typeof snkBack === 'function' && snkBack()) return;   // v3.313: Snake auf dem Gerät – Zurück beendet es
   if (typeof _cz !== 'undefined' && _cz && !_cz.restore && typeof czRestore === 'function') { czRestore('user'); return; } // v3.256: Zerstörung draußen – Zurück räumt auf (wie Antippen)
   if (typeof saverActive === 'function' && saverActive()) { saverStop(); return; }   // v3.265: Bildschirmschoner läuft – Zurück beendet ihn
   const pop = document.getElementById('pjpop'); if (pop) { pop.remove(); return; }                       // 1. Aufklapp-Menü zu
@@ -29971,7 +30019,7 @@ function stageLookBind(body) {
   body.querySelectorAll('[data-lookst]').forEach(b => b.onclick = () => { const p = S.pet; if (!p) return; const k = +b.dataset.lookst; p.lookStage = k > 0 && k < p.stage ? k : 0; save(); sfx('sel'); renderTop(); renderView(); settingsModal(); toast(p.lookStage ? `🪞 ${esc(p.name)} zeigt sich als Stufe ${p.lookStage}.` : `🪞 ${esc(p.name)} zeigt wieder die Live-Form.`); });
 }
 /* ================= MINISPIELE (Prototypen): PIXEL-SCHNITT + PIXEL-HOPSER =================
- * Beide laufen im Spiele-Fenster wie Pixel-Regen/Pong (setupGameCanvas, 80×100, gameResult für Belohnung; startGame zieht 10 Energie).
+ * Beide laufen im Spiele-Fenster wie Pixel-Regen/Stick Bridge (setupGameCanvas, 80×100, gameResult für Belohnung; startGame zieht 10 Energie).
  *  - PIXEL-SCHNITT (Fruit-Slice): durch fliegendes Futter wischen, Bomben meiden, 3 Leben, Wisch-Combo ab 3 Treffern.
  *  - PIXEL-HOPSER (Doodle-Hüpfen): Pixelmonster hüpft automatisch von Plattform zu Plattform; gesteuert per Handy-Neigung
  *    (deviceorientation) – ohne Neigungssensor oder bei Fingerberührung folgt es dem Finger. Rekorde in S.stats.bestSlice / bestDoodle.
@@ -30074,11 +30122,282 @@ function gameDoodle() {
   };
   gameRAF = requestAnimationFrame(loop);
 }
+/* ================= SNAKE AUF DEM GERÄT (v3.313, Wunsch von Andi) – ersetzt das alte Pixel-Snake im Fenster =================
+ * Läuft DURCHSICHTIG direkt auf dem Display des zuletzt gewählten Geräts (Ei oder Konsole, #lcdslot). Das Pixelmonster lebt dahinter weiter.
+ * Steuern: Wischen aufs Display, Steuerkreuz am Gerät, Pfeiltasten/WASD. Menü (START / ENDE) per Tippen.
+ * Aus dem Spiel von Andi übernommen: Raster, Richtungs-Warteschlange (keine 180°-Wende), Level alle 4 Snacks mit mehr Tempo,
+ * Combo-Fenster 3 s, Spezial-Snack jeder 8., Zerfall der Schlange am Ende. NICHT übernommen: Meteore, Katze, Story, Terminal, Logos, Fremdtöne.
+ * Während des Spiels: body.snakeplay (CSS sperrt alles außerhalb des Geräts), Vorrang-Rang „snake“ (keine Szenen/Reaktionen/Blasen),
+ * keine Toasts, keine Auto-Fenster. Alle Gerätetasten außer dem Steuerkreuz sind ohne Funktion. Belohnung wie bisher über gameResult('snake'). */
+const SNK = {CS: 4, COLS: 20, ROWS: 16, BASE_MS: 150, MIN_MS: 60, EVERY: 4, SPEED: .12, COMBO_MS: 3000, SWIPE: 20, SPECIAL: 8};
+const SNK_FOOD = ['#ffff00', '#40e0d0', '#ffffff', '#ff69b4', '#32cd32'];
+let _snk = null;
+const SNK_FONT = (() => { const o = {}; const d = {
+  0: '###|#.#|#.#|#.#|###', 1: '.#.|##.|.#.|.#.|###', 2: '###|..#|###|#..|###', 3: '###|..#|.##|..#|###', 4: '#.#|#.#|###|..#|..#', 5: '###|#..|###|..#|###', 6: '###|#..|###|#.#|###', 7: '###|..#|.#.|.#.|.#.', 8: '###|#.#|###|#.#|###', 9: '###|#.#|###|..#|###',
+  A: '.#.|#.#|###|#.#|#.#', B: '##.|#.#|##.|#.#|##.', C: '.##|#..|#..|#..|.##', D: '##.|#.#|#.#|#.#|##.', E: '###|#..|##.|#..|###', F: '###|#..|##.|#..|#..', G: '.##|#..|#.#|#.#|.##', H: '#.#|#.#|###|#.#|#.#', I: '###|.#.|.#.|.#.|###', K: '#.#|#.#|##.|#.#|#.#', L: '#..|#..|#..|#..|###',
+  M: '#.#|###|###|#.#|#.#', N: '##.|#.#|#.#|#.#|#.#', O: '.#.|#.#|#.#|#.#|.#.', P: '##.|#.#|##.|#..|#..', R: '##.|#.#|##.|#.#|#.#', S: '.##|#..|.#.|..#|##.', T: '###|.#.|.#.|.#.|.#.', U: '#.#|#.#|#.#|#.#|###', V: '#.#|#.#|#.#|#.#|.#.', W: '#.#|#.#|###|###|#.#', X: '#.#|#.#|.#.|#.#|#.#', Y: '#.#|#.#|.#.|.#.|.#.', Z: '###|..#|.#.|#..|###',
+  '/': '..#|..#|.#.|#..|#..', '-': '...|...|###|...|...', '!': '#|#|#|.|#'}; Object.keys(d).forEach(k => { o[k] = d[k].split('|'); }); return o; })();
+function snkTW(s, sc = 1) { let w = 0; for (const ch of String(s)) { const g = SNK_FONT[ch]; w += (g ? g[0].length + 1 : 2) * sc; } return Math.max(0, w - sc); }
+function snkText(c, s, x, y, col, sc = 1, sh = null) {
+  for (let pass = sh ? 0 : 1; pass < 2; pass++) { let cx = x + (pass === 0 ? sc : 0); const cy = y + (pass === 0 ? sc : 0), cc = pass === 0 ? sh : col;
+    for (const ch of String(s)) { const g = SNK_FONT[ch]; if (!g) { cx += 2 * sc; continue; } g.forEach((row, j) => [...row].forEach((v, k) => { if (v === '#') R(c, cx + k * sc, cy + j * sc, sc, sc, cc); })); cx += (g[0].length + 1) * sc; } }
+}
+function snkPat(c, rows, x, y, map) { rows.forEach((row, j) => [...row].forEach((ch, k) => { if (map[ch]) R(c, x + k, y + j, 1, 1, map[ch]); })); }
+
+/* ---------- Spiellogik (rein, ohne Anzeige) ---------- */
+function snkNew(rnd = Math.random) {
+  const g = {snake: [{x: 8, y: 8}, {x: 7, y: 8}, {x: 6, y: 8}], dir: {x: 1, y: 0}, queue: [], food: null, foodCol: SNK_FOOD[0], special: false, score: 0, eaten: 0, level: 1, combo: 0, lastEat: 0, ate: null, over: false};
+  snkPlace(g, rnd); return g;
+}
+function snkPlace(g, rnd = Math.random) {
+  let c, n = 0; do { c = {x: Math.floor(rnd() * SNK.COLS), y: Math.floor(rnd() * SNK.ROWS)}; n++; } while (g.snake.some(s => s.x === c.x && s.y === c.y) && n < 500);
+  g.food = c; g.special = (g.eaten + 1) % SNK.SPECIAL === 0; g.foodCol = SNK_FOOD[Math.floor(rnd() * SNK_FOOD.length)];
+}
+function snkTurn(g, dx, dy) {
+  const ref = g.queue.length ? g.queue[g.queue.length - 1] : g.dir;
+  if ((dx === -ref.x && dy === -ref.y) || (dx === ref.x && dy === ref.y) || g.queue.length >= 3) return false;
+  g.queue.push({x: dx, y: dy}); return true;
+}
+function snkInterval(level) { return Math.max(SNK.MIN_MS, Math.round(SNK.BASE_MS / (1 + (level - 1) * SNK.SPEED))); }
+/* ein Schritt → 'move' | 'eat' | 'dead' */
+function snkStep(g, t, rnd = Math.random) {
+  if (g.queue.length) g.dir = g.queue.shift();
+  const h = {x: g.snake[0].x + g.dir.x, y: g.snake[0].y + g.dir.y}; g.ate = null;
+  if (h.x < 0 || h.y < 0 || h.x >= SNK.COLS || h.y >= SNK.ROWS || g.snake.slice(0, -1).some(s => s.x === h.x && s.y === h.y)) { g.over = true; return 'dead'; }
+  g.snake.unshift(h);
+  if (h.x === g.food.x && h.y === g.food.y) {
+    const sp = g.special, lv = g.level; g.combo = g.lastEat && t - g.lastEat < SNK.COMBO_MS ? g.combo + 1 : 1; g.lastEat = t;
+    g.score += (sp ? 3 : 1) + (g.combo >= 3 ? 1 : 0); g.eaten++; if (sp) g.snake.push({...g.snake[g.snake.length - 1]});
+    if (g.eaten % SNK.EVERY === 0) g.level++;
+    g.ate = {special: sp, levelUp: g.level > lv}; snkPlace(g, rnd); return 'eat';
+  }
+  g.snake.pop(); return 'move';
+}
+
+/* ---------- Anzeige und Bedienung ---------- */
+const SNK_BTN = {start: [22, 28, 36, 11], end: [22, 42, 36, 11]};
+function snkActive() { return !!_snk; }
+function gameSnake() {
+  if (_snk) return;
+  closeModal();
+  if (S.ui.tab !== 'pet') { S.ui.tab = 'pet'; if (typeof renderNav === 'function') renderNav(); renderView(); }
+  mode = 'normal'; menuSel = -1; window.scrollTo(0, 0);
+  if (typeof rpcQuietBehind === 'function') rpcQuietBehind();
+  const slot = $('#lcdslot'); if (!slot) { S.pet.st.energy = Math.min(100, S.pet.st.energy + 10); save(); return; }
+  lcdPalette();
+  const p = S.pet, cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'snkcv';
+  const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
+  const s = _snk = {g: snkNew(), phase: 'menu', cv, c, last: 0, acc: 0, wait: 0, deadT: 0, f: 0, played: false, chomp: 0, parts: [], down: false, sx: 0, sy: 0, K: petColors(p.line, {look: p.look, shiny: p.shiny}, Math.max(4, p.stage))};
+  document.body.classList.add('snakeplay'); document.querySelectorAll('.petbub,.petdock').forEach(e => e.remove());
+  const pt = e => { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H}; };
+  const hit = (q, b) => q.x >= b[0] && q.x < b[0] + b[2] && q.y >= b[1] && q.y < b[1] + b[3];
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!_snk) return;
+    if (s.phase === 'menu') { const q = pt(e); if (hit(q, SNK_BTN.start)) snkStart(); else if (hit(q, SNK_BTN.end)) snkQuit(); return; }
+    s.down = true; s.sx = e.clientX; s.sy = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (er) { logErr('snk:cap', er); } });
+  cv.addEventListener('pointermove', e => { if (!s.down || (s.phase !== 'play' && s.phase !== 'ready')) return; e.preventDefault();
+    const dx = e.clientX - s.sx, dy = e.clientY - s.sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < SNK.SWIPE) return;
+    if (Math.abs(dx) > Math.abs(dy)) snkTurn(s.g, Math.sign(dx), 0); else snkTurn(s.g, 0, Math.sign(dy)); s.sx = e.clientX; s.sy = e.clientY; });
+  const up = () => { s.down = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  s.keyFn = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, m = {ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0]}[k];
+    if (m) { e.preventDefault(); if (s.phase === 'play' || s.phase === 'ready') snkTurn(s.g, m[0], m[1]); }
+    else if ((k === 'Enter' || k === ' ') && s.phase === 'menu') { e.preventDefault(); snkStart(); } else if (k === 'Escape') snkBack(); };
+  window.addEventListener('keydown', s.keyFn);
+  slot.appendChild(cv); taktAdd('snake', snkFrame); snkDraw();
+}
+function snkAttach(slot) { if (_snk && slot && _snk.cv.parentNode !== slot) slot.appendChild(_snk.cv); }
+function snkStart() { const s = _snk; if (!s || s.phase !== 'menu') return; s.phase = 'ready'; s.wait = 0; s.played = true; sfx('ok'); playMusic('game'); }
+function snkKey(k) { const s = _snk; if (!s) return false; const m = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[k]; if (m && (s.phase === 'play' || s.phase === 'ready')) snkTurn(s.g, m[0], m[1]); return true; }
+function snkBack() { if (!_snk) return false; snkQuit(); return true; }
+function snkQuit() { const s = _snk; if (!s) return; if (s.phase === 'dead') return; if (s.g.score > 0) snkFinish(); else snkEnd(); }
+function snkEnd() {
+  const s = _snk; if (!s) return; _snk = null; taktDel('snake'); window.removeEventListener('keydown', s.keyFn);
+  document.body.classList.remove('snakeplay'); if (s.cv.parentNode) s.cv.remove();
+  if (!s.played && S.pet) { S.pet.st.energy = Math.min(100, S.pet.st.energy + 10); save(); }   // nur Menü angesehen → Energie zurück
+  bgMusic();
+}
+function snkFinish() {
+  const s = _snk; if (!s) return; const score = s.g.score; snkEnd();
+  const rec = score > (S.stats.bestSnake || 0); S.stats.bestSnake = Math.max(S.stats.bestSnake || 0, score);
+  setTimeout(() => gameResult('snake', 'Pixel-Snake', `${score} Snacks${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, score * 3), Math.min(30, 8 + score * 2), Math.min(20, 3 + score), {hunger: Math.min(15, score * 2), score}), 150);
+}
+function snkDie() {
+  const s = _snk, CS = SNK.CS; s.phase = 'dead'; s.deadT = 0; sfx('hit');
+  s.parts = s.g.snake.map((q, i) => ({x: q.x * CS + 1, y: q.y * CS + 1, vx: (Math.random() - .5) * 1.2, vy: -Math.random() * 1.4 - .3, col: i % 2 ? s.K.base : s.K.dark}));
+}
+function snkFrame(ts) {
+  const s = _snk; if (!s) return; const dt = s.last ? Math.min(100, ts - s.last) : 16; s.last = ts; s.f++;
+  if (s.phase === 'ready') { s.wait += dt; if (s.wait >= 700) { s.phase = 'play'; s.acc = 0; } }
+  else if (s.phase === 'play') {
+    s.acc += dt; let iv = snkInterval(s.g.level);
+    while (s.acc >= iv && s.phase === 'play') { s.acc -= iv; const r = snkStep(s.g, Date.now());
+      if (r === 'eat') { s.chomp = 4; sfx(s.g.ate.special ? 'coin' : 'eat'); if (s.g.ate.levelUp) sfx('ok'); } else if (r === 'dead') snkDie(); iv = snkInterval(s.g.level); }
+  } else if (s.phase === 'dead') {
+    s.deadT += dt; s.parts.forEach(q => { q.vy += .07 * dt / 16.7; q.x += q.vx * dt / 16.7; q.y += q.vy * dt / 16.7; });
+    if (s.deadT >= 1100) return snkFinish();
+  }
+  if (s.f % 30 === 0 && typeof _say !== 'undefined' && _say) _say.until = 0;   // Pixelmonster bleibt stumm
+  snkDraw();
+}
+function snkDraw() {
+  const s = _snk; if (!s) return; const c = s.c, g = s.g, CS = SNK.CS, K = s.K, O = OUT;
+  c.clearRect(0, 0, W, H); c.fillStyle = 'rgba(20,10,40,.14)'; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(0,0,0,.14)';
+  for (let y = 0; y < H; y += CS) for (let x = 0; x < W; x += CS) c.fillRect(x, y, 1, 1);
+  if (s.phase !== 'menu' || true) { // Snack
+    const fx = g.food.x * CS, fy = g.food.y * CS;
+    if (g.special) snkPat(c, ['..OO..', '.OGGO.', 'OGWGGO', 'OGGGGO', '.OGGO.', '..OO..'], fx - 1, fy - 1, {O, G: '#ffcf3f', W: s.f % 24 < 12 ? '#fff6c8' : '#ff9f1a'});
+    else snkPat(c, ['OOOO', 'OWBO', 'OBBO', 'OOOO'], fx, fy, {O, W: '#ffffff', B: g.foodCol});
+  }
+  const n = g.snake.length, col = i => i % 2 ? K.base : K.dark;
+  for (let i = n - 1; i >= 1; i--) { const q = g.snake[i]; R(c, q.x * CS, q.y * CS, CS, CS, O); R(c, q.x * CS + 1, q.y * CS + 1, CS - 2, CS - 2, col(i)); }
+  for (let i = 0; i < n - 1; i++) { const a = g.snake[i], b = g.snake[i + 1], cc = i === 0 ? K.base : col(i);
+    if (a.y === b.y && a.x !== b.x) R(c, Math.min(a.x, b.x) * CS + CS - 1, a.y * CS + 1, 2, CS - 2, cc); else if (a.x === b.x && a.y !== b.y) R(c, a.x * CS + 1, Math.min(a.y, b.y) * CS + CS - 1, CS - 2, 2, cc); }
+  if (s.phase !== 'dead') { // Kopf 6×6 mit Augen
+    const h = g.snake[0], hx = h.x * CS - 1, hy = h.y * CS - 1, d = g.dir; R(c, hx, hy, 6, 6, O); R(c, hx + 1, hy + 1, 4, 4, K.base); P(c, hx + 1, hy + 1, K.light);
+    const eyes = d.x > 0 ? [[2, 0, 3, 0], [2, 3, 3, 3]] : d.x < 0 ? [[1, 0, 0, 0], [1, 3, 0, 3]] : d.y < 0 ? [[0, 1, 0, 0], [3, 1, 3, 0]] : [[0, 2, 0, 3], [3, 2, 3, 3]];
+    eyes.forEach(([a, b, e, f]) => { P(c, hx + 1 + a, hy + 1 + b, '#ffffff'); P(c, hx + 1 + e, hy + 1 + f, '#1a1030'); });
+    if (s.chomp > 0) { s.chomp--; P(c, hx + 2 + d.x * 4, hy + 2 + d.y * 4, '#ff3d6d'); P(c, hx + 3 + d.x * 4, hy + 3 + d.y * 4, '#ff3d6d'); }
+  } else s.parts.forEach(q => R(c, q.x, q.y, 2, 2, q.col));
+  snkText(c, String(g.score), 2, 2, '#ffffff', 1, O); const lv = 'L' + g.level; snkText(c, lv.replace('L', 'L'), W - snkTW(lv) - 2, 2, '#ffe14f', 1, O);
+  if (g.combo >= 3 && Date.now() - g.lastEat < SNK.COMBO_MS && s.phase === 'play') snkText(c, 'X' + g.combo, 2, 9, '#ff8fc7', 1, O);
+  if (s.phase === 'dead') snkText(c, 'GAME OVER', Math.round((W - snkTW('GAME OVER')) / 2), 29, '#ffffff', 1, O);
+  if (s.phase === 'menu') {
+    c.fillStyle = 'rgba(26,16,48,.72)'; c.fillRect(4, 3, 72, 58); R(c, 4, 3, 72, 1, '#ffcf3f'); R(c, 4, 60, 72, 1, '#ffcf3f'); R(c, 4, 3, 1, 58, '#ffcf3f'); R(c, 75, 3, 1, 58, '#ffcf3f');
+    snkText(c, 'SNAKE', Math.round((W - snkTW('SNAKE', 2)) / 2), 7, '#58d26b', 2, O);
+    const rk = 'REKORD ' + (S.stats.bestSnake || 0); snkText(c, rk, Math.round((W - snkTW(rk)) / 2), 20, '#ffe14f', 1, O);
+    [['start', 'START', '#58d26b'], ['end', 'ENDE', '#ff8fc7']].forEach(([k, t, cl]) => { const b = SNK_BTN[k]; R(c, b[0], b[1], b[2], b[3], O); R(c, b[0] + 1, b[1] + 1, b[2] - 2, b[3] - 2, cl); snkText(c, t, b[0] + Math.round((b[2] - snkTW(t)) / 2), b[1] + 3, O); });
+    const hn = 'WISCHEN / KREUZ'; snkText(c, hn, Math.round((W - snkTW(hn)) / 2), 55, '#ffffff', 1, O);
+  }
+}
+/* ================= STICK BRIDGE (v3.309, Wunsch von Andi) – ersetzt Pixel-Pong =================
+ * Finger gedrückt halten: Ein Stock wächst. Loslassen: er kippt um und wird zur Brücke zur nächsten Insel.
+ * Dein aktuelles Pixelmonster ist der Läufer und trägt einen auffälligen Camping-Rucksack (orange, rote Klappe,
+ * blaue Schlafrolle, gelbe Tasche, baumelnder Anhänger). Zu kurz oder zu lang = es fällt in den Abgrund.
+ * Der rote Punkt in der Mitte jeder Insel gibt „PERFEKT“ (+2 statt +1).
+ * Läuft im Spiele-Fenster (setupGameCanvas, 80×100, Pixel-Stil wie Regen/Hopser: Welt-Hintergrund, LCD-Palette,
+ * Umriss OUT). Belohnung über gameResult(‘bridge’), Rekord in S.stats.bestBridge. */
+const SB = {PY: 76, ANCHOR: 34, MAXL: 74, GROW: 1.25, WALK: 1.9};
+
+/* Rucksack: front=false → hinter dem Körper (Korpus, Deckel, Schlafrolle, Tasche, Anhänger), front=true → Träger über dem Körper.
+   Maße kommen aus der echten Pixelmon-Geometrie (g), damit er bei jeder Art und Stufe am Rücken (links) sitzt. */
+function sbPack(ctx, g, ox, oy, f, jig, front) {
+  const brx = g.brx || g.rx || 8, top = g.blob ? -(g.ry || 8) : -(g.bry || 8), bot = (g.bottom || 10) - (g.legs || 0);
+  const pw = 8, ph = clamp(Math.round((bot - top) * 0.62), 10, 16), x0 = -brx - pw + 3, y0 = Math.round((top + bot) / 2 - ph / 2) + 1 + jig;
+  const b = new PixBuf();
+  if (front) {   // Träger über der Schulter
+    b.rect(-brx + 2, y0 + 1, 2, ph - 3, '#c4500a'); b.rect(-brx + 2, y0 + 1, 1, ph - 3, '#ff9a3a'); b.set(-brx + 3, y0 + ph - 3, '#ffe14f');
+    b.draw(ctx, ox, oy); return;
+  }
+  b.rect(x0, y0, pw, ph, '#ff7a1a'); b.rect(x0, y0, 2, ph, '#c4500a'); b.rect(x0 + 3, y0 + 4, 2, 1, '#ffb04a');          // Korpus, Schatten, Glanz
+  b.rect(x0, y0, pw, 3, '#e8352e'); b.rect(x0 + 2, y0, pw - 2, 1, '#ff6a5a'); b.set(x0 + pw - 3, y0 + 3, '#ffe14f');       // Deckel + Schnalle
+  b.rect(x0 + 1, y0 + ph - 5, pw - 2, 4, '#ffcf3f'); b.rect(x0 + 1, y0 + ph - 5, pw - 2, 1, '#c99700');                    // Tasche
+  b.rect(x0 - 1, y0 - 3, pw + 2, 3, '#3a8cff'); b.rect(x0 - 1, y0 - 1, pw + 2, 1, '#1f5fb0'); b.rect(x0 + 2, y0 - 3, 1, 3, '#ffe14f');   // Schlafrolle mit Gurt
+  const sw = (f >> 3) % 2; b.set(x0 + 1 - sw, y0 + ph, '#ffe14f'); b.set(x0 + 1 - sw, y0 + ph + 1, '#ffe14f'); b.set(x0 - sw, y0 + ph + 1, '#ff3d6e');   // Anhänger pendelt
+  b.outline(OUT); b.draw(ctx, ox, oy);
+}
+function sbRunner(ctx, x, y, mood, f, step, jig) {
+  const p = S.pet, m = buildMonster(p.line, Math.min(p.stage, 3), {mood, shiny: p.shiny, frame: f, step, look: p.look});
+  const ox = Math.round(x), oy = Math.round(y - m.geo.bottom);
+  sbPack(ctx, m.geo, ox, oy, f, jig, false);
+  drawPet(ctx, m, ox, oy, {head: p.equip.head, face: p.equip.face}, f);
+  sbPack(ctx, m.geo, ox, oy, f, jig, true);
+}
+/* Stock als Bambus: Drehpunkt (x0, y0), Länge L, Winkel a (0 = senkrecht, π/2 = waagerecht), 2 Pixel dick, Knoten alle 7 Pixel, goldene Spitze */
+function sbStick(ctx, x0, y0, L, a) {
+  const s = Math.sin(a), c = Math.cos(a), n = Math.max(1, Math.round(L));
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + i * s, y = y0 - i * c, node = i % 7 === 0, tip = i > n - 2;
+    P(ctx, x, y, tip ? '#ffd23f' : node ? '#6a3a1a' : '#e0a85a');
+    if (s < 0.7) P(ctx, x - 1, y, tip ? '#c99700' : node ? '#4a2a10' : '#a9774a'); else P(ctx, x, y + 1, tip ? '#c99700' : node ? '#4a2a10' : '#a9774a');
+  }
+}
+/* Insel: Umriss, Erde mit Ziegelmuster, Grasdecke mit Glanz und Fransen; zone = roter „Perfekt“-Punkt (nur auf der nächsten Insel) */
+function sbIsland(ctx, x, w, seed, zl, zw) {
+  const PY = SB.PY, h = 100 - PY;
+  R(ctx, x - 1, PY - 1, w + 2, h + 1, OUT); R(ctx, x, PY, w, h, '#8a5a2a');
+  for (let y = PY + 8; y < 100; y += 6) { R(ctx, x, y, w, 1, '#6a3a1a'); const off = (((y - PY) / 6) | 0) % 2 ? 4 : 0; for (let bx = x + off + 3; bx < x + w - 1; bx += 8) R(ctx, bx, y - 5, 1, 5, '#6a3a1a'); }
+  for (let i = 0; i < 4; i++) P(ctx, x + 2 + ((seed * 7 + i * 11) % Math.max(1, w - 4)), PY + 5 + ((seed + i * 5) % 12), '#a9774a');
+  R(ctx, x, PY, w, 3, '#3fb950'); R(ctx, x, PY, w, 1, '#9af59a'); R(ctx, x, PY + 3, w, 1, '#2e8a3a');
+  for (let gx = x + 1; gx < x + w - 1; gx += 3) { P(ctx, gx, PY + 4, '#2e8a3a'); if ((gx + seed) % 2) P(ctx, gx, PY + 5, '#2e8a3a'); }
+  if (zw) { R(ctx, zl, PY, zw, 2, '#ff3d6e'); P(ctx, zl + (zw >> 1), PY, '#ffffff'); P(ctx, zl + (zw >> 1), PY - 1, '#ff3d6e'); }
+}
+
+function gameStickBridge() {
+  const {ctx} = setupGameCanvas('Stick Bridge', 'Finger gedrückt halten: Der Stock wächst. Loslassen – er kippt um. Triff die nächste Insel, am besten den roten Punkt!'); lcdPalette();
+  const cv = $('#gcv'), p = S.pet, PY = SB.PY, FEET = PY - 1;
+  const m0 = buildMonster(p.line, Math.min(p.stage, 3), {mood: 'idle', look: p.look}), BRX = Math.max(5, m0.geo.brx || 8);
+  const bgId = S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg, best = S.stats.bestBridge || 0, wMin = BRX * 2 + 8;
+  let score = 0, perfects = 0, f = 0, t = 0, over = false, last = performance.now(), msg = '', msgT = 0;
+  let phase = 'idle', L = 0, ang = 0, av = 0, stkI = 0, cur = 0, petDY = 0, vy = 0, walkTo = 0, ok = false, perfect = false, mood = 'idle', camX = 0, camT = 0, fx = [];
+  const plats = [{x: 0, w: wMin + 14, zc: 0, zw: 0}];
+  const addPlat = () => {
+    const q = plats[plats.length - 1], k = Math.min(1, score / 30), gap = Math.round(rnd(9, 22 + k * 20)), w = Math.round(rnd(wMin, wMin + 18 - k * 12)), x = q.x + q.w + gap;
+    plats.push({x, w, zc: x + (w >> 1), zw: score < 10 ? 4 : 3});
+  };
+  addPlat(); addPlat(); addPlat();
+  camX = camT = plats[0].x + plats[0].w - SB.ANCHOR;
+  let petX = plats[0].x + plats[0].w - BRX - 3;
+  const burst = (x, y, n, cols, sp = 1.2) => { for (let i = 0; i < n; i++) fx.push({x, y, vx: rnd(-sp, sp), vy: rnd(-sp * 1.6, -0.2), l: rnd(18, 34), c: pick(cols)}); };
+  const say = s => { msg = s; msgT = 70; };
+
+  // ---- Eingabe: gedrückt halten (Finger, Maus, Leertaste) ----
+  const press = e => { if (e && e.cancelable) e.preventDefault(); if (phase !== 'idle' || over) return; phase = 'grow'; L = 2; ang = 0; stkI = cur; sfx('sel'); };
+  const release = () => { if (phase !== 'grow') return; phase = 'fall'; av = 0; sfx('swoosh'); };
+  const onWin = (type, fn) => { const h = e => { if (!cv.isConnected) { window.removeEventListener(type, h); return; } fn(e); }; window.addEventListener(type, h); };
+  cv.addEventListener('touchstart', press, {passive: false}); cv.addEventListener('touchend', release, {passive: false}); cv.addEventListener('touchcancel', release, {passive: false});
+  cv.addEventListener('mousedown', press); onWin('mouseup', release);
+  const isKey = e => e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowDown';
+  onWin('keydown', e => { if (isKey(e)) { e.preventDefault(); if (!e.repeat) press(); } }); onWin('keyup', e => { if (isKey(e)) release(); });
+
+  // ---- Spielablauf ----
+  const land = () => {   // Stock liegt: trifft er die nächste Insel? Perfekt = roter Punkt
+    const a = plats[stkI], nx = plats[cur + 1], tip = a.x + a.w + L, zl = nx.zc - (nx.zw >> 1);
+    ok = tip >= nx.x && tip <= nx.x + nx.w - 1; perfect = ok && tip >= zl && tip < zl + nx.zw;
+    walkTo = ok ? nx.x + nx.w - BRX - 3 : tip; phase = 'walk'; mood = ok ? 'happy' : 'idle';
+    burst(a.x + a.w + L * 0.5, PY, 5, ['#e0a85a', '#a9774a', '#ffffff'], 0.8);
+    if (perfect) { burst(nx.zc, PY - 2, 18, ['#ffd23f', '#ffffff', '#ff3d6e'], 1.6); say('PERFEKT! +2'); sfx('chest'); } else sfx('pong');
+  };
+  const arrive = () => {   // Läufer am Ziel: Punkt, Kamera zur neuen Insel – oder Absturz
+    if (ok) {
+      score += perfect ? 2 : 1; if (perfect) perfects++; sfx('coin'); burst(petX, FEET - 6, 8, ['#ffd23f', '#ffffff'], 1.2);
+      cur++; while (plats.length < cur + 3) addPlat(); camT = plats[cur].x + plats[cur].w - SB.ANCHOR; phase = 'scroll';
+    } else { phase = 'drop'; vy = 0.3; petDY = 0; mood = 'sad'; sfx('no'); say(L < 6 ? 'ZU KURZ!' : 'DANEBEN!'); }
+  };
+  const finish = () => {
+    over = true; cancelAnimationFrame(gameRAF); const rec = score > best; S.stats.bestBridge = Math.max(best, score);
+    setTimeout(() => { bgMusic(); gameResult('bridge', 'Stick Bridge', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}${perfects ? ` · ${perfects}× perfekt` : ''}`, Math.min(70, score * 2 + perfects), Math.min(30, 6 + score), Math.min(20, 3 + Math.floor(score / 2)), {score}); }, 400);
+  };
+
+  const loop = ts => {
+    if (!cv.isConnected || over) return;
+    const dt = Math.min(50, ts - last) / 16.67; last = ts; f++; t += dt;
+    if (phase === 'grow') { L = Math.min(SB.MAXL, L + SB.GROW * dt); if (L >= SB.MAXL) release(); }
+    else if (phase === 'fall') { av += 0.02 * dt; ang += av * dt; if (ang >= Math.PI / 2) { ang = Math.PI / 2; land(); } }
+    else if (phase === 'walk') { petX += Math.min(SB.WALK * dt, walkTo - petX); if (walkTo - petX < 0.01) arrive(); }
+    else if (phase === 'scroll') { camX += (camT - camX) * Math.min(1, 0.14 * dt); if (Math.abs(camT - camX) < 0.5) { camX = camT; L = 0; ang = 0; phase = 'idle'; mood = 'idle'; } }
+    else if (phase === 'drop') { vy += 0.2 * dt; petDY += vy * dt; if (petDY > 120) { finish(); return; } }
+    fx.forEach(q => { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 0.08 * dt; q.l -= dt; }); fx = fx.filter(q => q.l > 0); if (msgT > 0) msgT -= dt;
+
+    // ---- Zeichnen: Welt-Hintergrund, Wolken, Abgrund, Inseln, Stock, Läufer mit Rucksack, Funken ----
+    const sx = wx => Math.round(wx - camX);
+    gameBG(ctx, bgId, f >> 2);
+    ctx.globalAlpha = 0.55; for (let i = 0; i < 3; i++) { const cx = Math.round(((i * 53 - camX * 0.2 + t * 0.04) % 110 + 110) % 110) - 16, cy = 6 + (i * 17) % 28; R(ctx, cx, cy, 13, 3, '#ffffff'); R(ctx, cx + 3, cy - 2, 7, 2, '#ffffff'); }
+    ctx.globalAlpha = 0.3; R(ctx, 0, PY + 2, 80, 100 - PY, OUT); ctx.globalAlpha = 1;
+    const walking = phase === 'walk', up = walking && f % 8 < 4;
+    if (phase === 'drop') sbRunner(ctx, petX - camX, FEET + petDY, mood, f, f % 6 < 3, 0);   // fällt hinter den Inseln in den Abgrund
+    plats.forEach((q, i) => { const x = sx(q.x); if (x > 82 || x + q.w < -2) return; const nx = i === cur + 1 && phase !== 'scroll'; const zl = q.zc - (q.zw >> 1); sbIsland(ctx, x, q.w, i * 3 + 1, nx ? sx(zl) : 0, nx ? q.zw : 0); });
+    if (phase === 'grow' || phase === 'fall' || phase === 'walk' || phase === 'drop' || phase === 'scroll') { const a = plats[stkI]; if (L > 0) sbStick(ctx, sx(a.x + a.w), PY, L, phase === 'grow' ? 0 : ang); }
+    if (phase !== 'drop') sbRunner(ctx, petX - camX, FEET - (up ? 1 : 0), mood, f, walking && f % 8 < 4, walking ? (up ? 1 : 0) : 0);
+    fx.forEach(q => { R(ctx, sx(q.x), q.y, q.l > 12 ? 2 : 1, q.l > 12 ? 2 : 1, q.c); });
+    const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = msgT > 0 ? msg : 'REKORD ' + Math.max(best, score);
+    gameRAF = requestAnimationFrame(loop);
+  };
+  gameRAF = requestAnimationFrame(loop);
+}
 /* ================= SPIELE ================= */
 function startGame(id) {
   audio(); if (!needAlive() || asleepBlock()) return; if (S.pet.st.energy < 10) { sfx('no'); return toast('Zu müde! Lass es schlafen oder gib ihm einen Power-Drink.'); }
   S.pet.st.energy -= 10; save();
-  if (id === 'catch') gameCatch(); else if (id === 'pong') gamePong(); else if (id === 'snake') gameSnake(); else if (id === 'slice') gameSlice(); else if (id === 'doodle') gameDoodle(); /* v3.282: „Links oder Rechts?“ entfernt */
+  if (id === 'catch') gameCatch(); else if (id === 'bridge') gameStickBridge(); else if (id === 'snake') gameSnake(); else if (id === 'slice') gameSlice(); else if (id === 'doodle') gameDoodle(); /* v3.282: „Links oder Rechts?“ entfernt */
 }
 let gameRAF = 0;
 function endGameMusic() { cancelAnimationFrame(gameRAF); bgMusic(); }
@@ -30120,50 +30439,7 @@ function gameCatch() {
   };
   gameRAF = requestAnimationFrame(loop);
 }
-/* v3.282 (Andi): Pixel-Pong als Skateboard-Duell. Oben ein zufälliger Boss/Sucht-Monster (aus allen Gegner-Figuren) auf einem Skateboard –
-   das Brett unter seinen Füßen ist sein Schläger. Unten fährt dein Pixelmonster Skateboard und hält eine Bratpfanne über den Kopf = dein Schläger. */
-const PONG_PANW = 18, PONG_BOARDW = 18;
-function pongPan(ctx, x, y, f, hit) {   // Bratpfanne (Schläger) mit Stiel nach links, Glanz, bei Treffer kurz hell
-  const L = Math.round(x - PONG_PANW / 2); R(ctx, L, y, PONG_PANW, 3, '#1a1030'); R(ctx, L + 1, y, PONG_PANW - 2, 2, hit ? '#ffe14f' : '#6a6a7a'); R(ctx, L + 2, y, 4, 1, '#c9c9d9');
-  R(ctx, L - 6, y + 1, 6, 1, '#8a5a2a'); void f;
-}
-function pongBoard(ctx, x, y, deck, f) {   // Skateboard: Deck + zwei Rollen (drehen sich)
-  const L = Math.round(x - PONG_BOARDW / 2); R(ctx, L + 1, y, PONG_BOARDW - 2, 2, '#1a1030'); R(ctx, L + 2, y, PONG_BOARDW - 4, 1, deck); P(ctx, L, y - 1, '#1a1030'); P(ctx, L + PONG_BOARDW - 1, y - 1, '#1a1030');
-  const wc = f % 4 < 2 ? '#ffd23f' : '#c99700'; R(ctx, L + 3, y + 2, 2, 2, wc); R(ctx, L + PONG_BOARDW - 5, y + 2, 2, 2, wc);
-}
-function gamePong() {
-  const {ctx, st} = setupGameCanvas('Pixel-Pong', 'Steuere dein Pixelmonster mit dem Finger. Halte die Pfanne unter den Ball – erster bei 5 gewinnt.'); lcdPalette();
-  const pool = FOES.filter(x => x && x.look && x.id !== 'custom'), foe = pool.length ? pick(pool) : {look: 'blob', name: 'Boss'}, fcv = document.createElement('canvas'); fcv.width = fcv.height = 48; const fctx = fcv.getContext('2d');
-  const p = S.pet, mBase = buildMonster(p.line, Math.min(p.stage, 3), {mood: 'idle', look: p.look}), petH = Math.max(8, Math.min(30, (mBase.geo.bottom || 0) - (mBase.geo.top || -14)));
-  const PET_FEET = 95, PAN_Y = clamp(PET_FEET - petH - 5, 62, 84), CPU_Y = 18;   // Pfanne knapp über dem Kopf, Boss-Brett oben
-  let px = 40, cx = 40, b = {x: 40, y: 50, vx: 0.7, vy: 1}, me = 0, cpu = 0, f = 0, last = performance.now(), wait = 40, over = false, hitMe = 0, hitCpu = 0, tilt = 0;
-  const reset = dir => { b = {x: 40, y: (PAN_Y + CPU_Y) / 2, vx: rnd(-0.9, 0.9) || 0.5, vy: dir * 1}; wait = 40; };
-  const loop = ts => {
-    const dt = Math.min(50, ts - last) / 16.67; last = ts; f++;
-    const opx = px; px += (st.x - px) * 0.4 * dt; px = clamp(px, 10, 70); tilt = clamp((px - opx) * 2, -2, 2); cx += clamp(b.x - cx, -0.75 - me * 0.08, 0.75 + me * 0.08) * dt; cx = clamp(cx, 9, 71);
-    if (wait > 0) wait -= dt; else { b.x += b.vx * dt; b.y += b.vy * dt; }
-    if (b.x < 2 || b.x > 78) { b.vx *= -1; b.x = clamp(b.x, 2, 78); sfx('pong'); }
-    if (b.vy > 0 && b.y >= PAN_Y - 2 && b.y <= PAN_Y + 4 && Math.abs(b.x - px) < PONG_PANW / 2 + 1) { b.vy = -Math.min(2.6, Math.abs(b.vy) * 1.07); b.vx = (b.x - px) / 6; b.y = PAN_Y - 2; hitMe = 6; sfx('pong'); }
-    if (b.vy < 0 && b.y <= CPU_Y + 3 && b.y >= CPU_Y - 2 && Math.abs(b.x - cx) < PONG_BOARDW / 2) { b.vy = Math.min(2.6, Math.abs(b.vy) * 1.05); b.vx += rnd(-0.3, 0.3); b.y = CPU_Y + 3; hitCpu = 6; sfx('pong'); }
-    if (b.y > 100) { cpu++; sfx('no'); reset(-1); } if (b.y < 0) { me++; sfx('coin'); reset(1); }
-    hitMe = Math.max(0, hitMe - dt); hitCpu = Math.max(0, hitCpu - dt);
-    R(ctx, 0, 0, 80, 100, '#1a1040'); for (let y = 0; y < 100; y += 4) P(ctx, 40, y, '#3a3a7a'); R(ctx, 0, 50, 80, 1, '#3a3a7a');
-    R(ctx, 0, 99, 80, 1, '#2a2a5a'); for (let x = (f * 2) % 8; x < 80; x += 8) P(ctx, x, 99, '#4a4a8a');   // fahrende Straße unten
-    // Boss oben: steht auf dem Skateboard (Brett = Schläger), wackelt bei Treffer
-    fctx.clearRect(0, 0, 48, 48); { const old = LCD_MODE; LCD_MODE = false; const {b: fb, face} = buildFoe(foe.look, f >> 2, false); fb.draw(fctx, 24, 24); face.draw(fctx, 24, 24); LCD_MODE = old; }
-    const bob = hitCpu > 0 ? -1 : (f >> 3) % 2; ctx.drawImage(fcv, 4, 4, 40, 40, Math.round(cx) - 10, CPU_Y - 20 + bob, 20, 20);
-    pongBoard(ctx, cx, CPU_Y, hitCpu > 0 ? '#ffe14f' : '#ff3d6d', f);
-    R(ctx, Math.round(b.x) - 1, Math.round(b.y) - 1, 3, 3, '#ffe14f'); P(ctx, Math.round(b.x) - 1, Math.round(b.y) - 1, '#fff8c8');
-    // Pixelmonster unten: auf dem Skateboard, Arme hoch, Pfanne über dem Kopf
-    const by = PET_FEET + (Math.abs(tilt) > 1 ? 1 : 0); pongBoard(ctx, px, by + 1, '#5ce1e6', f); miniPet(ctx, px, by, hitMe > 0 ? 'happy' : 'idle', f);
-    R(ctx, Math.round(px) - 5, PAN_Y + 3, 1, Math.max(1, by - petH - PAN_Y - 1), '#1a1030'); R(ctx, Math.round(px) + 4, PAN_Y + 3, 1, Math.max(1, by - petH - PAN_Y - 1), '#1a1030');   // Ärmchen zur Pfanne
-    pongPan(ctx, px, PAN_Y, f, hitMe > 0);
-    const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'DU ' + me; if (h2) h2.textContent = String(foe.name || 'BOSS').toUpperCase().slice(0, 12) + ' ' + cpu;
-    if ((me >= 5 || cpu >= 5) && !over) { over = true; cancelAnimationFrame(gameRAF); const win = me >= 5; if (win) S.stats.bestPong++; setTimeout(() => { bgMusic(); gameResult('pong', 'Pixel-Pong', win ? `Gewonnen ${me}:${cpu} gegen ${esc(foe.name || 'den Boss')}!` : `Verloren ${me}:${cpu} gegen ${esc(foe.name || 'den Boss')}`, win ? 40 : 12, win ? 25 : 12, win ? 12 : 4, {score: me}); }, 400); return; }
-    gameRAF = requestAnimationFrame(loop);
-  };
-  gameRAF = requestAnimationFrame(loop);
-}
+/* v3.309 (Andi): Pixel-Pong ist entfernt – an seiner Stelle läuft Stick Bridge (js/85-spiele-stick-bridge.js, gameStickBridge). */
 function focusModal() {
   if (S.focus) { const body = openModal('Fokus-Timer', `<div class="center">${ic('clock', ['#fff'], 80)}<p class="bigtxt" id="fl2">${fmtLeft(S.focus.start + S.focus.dur * 6e4 - now())}</p><p>${S.pet && S.pet.stage > 0 && !S.trip ? esc(S.pet.name) + ' sitzt am Schreibtisch und lernt mit – schau mal aufs Display!' : ''}</p><p class="hint">Während des Fokus sind Pixel-Pflege, Spiele, Erleben und Shop gesperrt. Quests, Arena und Statistik gehen weiter.</p><button class="btn bad" id="fstop">Fokus beenden</button></div>`); $('#fstop', body).onclick = () => { const b = $('#fstop'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich beenden? Nochmal tippen'; return; } const m = Math.floor((now() - S.focus.start) / 6e4); if (m > 0) S.stats.focusMin += m; track('focus_stop', {min: m}); S.focus = null; document.body.classList.remove('focuslock'); save(); closeModal(); renderView(); toast(m > 0 ? `Fokus beendet – ${m} Min. zählen trotzdem.` : 'Fokus beendet. Nächstes Mal!'); }; return; }
   focusSetupModal();
@@ -30397,7 +30673,7 @@ function devFill90() {
       evAt(d, 'quest', {hid: h.id, name: h.name, cat: h.cat, rank: h.rank, xp: r.xp, coins: r.c, low: low ? 1 : 0});
     });
     for (let j = 0, m = rint(1, 4); j < m; j++) { const k = pick(['feed', 'feed', 'pet', 'clean', 'poop', 'toy']); evAt(d, k, {}); if (k === 'feed') S.stats.feeds++; if (k === 'clean') S.stats.cleans++; if (k === 'poop') S.stats.poops++; }
-    if (Math.random() < 0.3) { evAt(d, 'game', {name: pick(['Pixel-Regen', 'Pixel-Pong', 'Pixel-Snake']), score: rint(3, 30), coins: rint(10, 50)}); S.stats.games++; }
+    if (Math.random() < 0.3) { evAt(d, 'game', {name: pick(['Pixel-Regen', 'Stick Bridge', 'Pixel-Snake']), score: rint(3, 30), coins: rint(10, 50)}); S.stats.games++; }
     habitFoes.forEach(f => { if (Math.random() < 0.55) { evAt(d, 'resist', {foe: f.name}); S.stats.resists++; } else if (Math.random() < 0.15) { evAt(d, 'relapse', {foe: f.name}); S.stats.relapses++; } });
     if (Math.random() < 0.08) { S.wins.push({d, t: pick(['Wäsche gewaschen', 'Arzt angerufen', 'Keller aufgeräumt', 'Früh aufgestanden']), ts: fromKey(d).getTime() + 18 * 36e5}); n++; }
   }
@@ -30435,7 +30711,7 @@ function buildTestAccount() {
     {id: uid(), fid: 'phone', name: 'Doomscroll-Dämon', look: 'phone', addict: false, cat: 'mind', maxHp: 150, hp: 0, lvl: 1, defeated: true, wonAt: kAdd(today, -6), lastHit: '', created: now(), d: 'Weniger am Handy hängen'},
   ];
   T.trophies = [{name: 'Rauch-Dämon (7 Tage)', d: kAdd(today, -32)}, {name: 'Doomscroll-Dämon', d: kAdd(today, -6)}];
-  T.stats = Object.assign(T.stats, {feeds: 64, cleans: 31, poops: 58, games: 14, bestCatch: 27, bestPong: 3, focusMin: 125, bosses: 2, resists: 23, relapses: 4, cravings: 6, bought: 26, bestStreak: 12, deaths: 1, comebacks: 1, rewards: 2});
+  T.stats = Object.assign(T.stats, {feeds: 64, cleans: 31, poops: 58, games: 14, bestCatch: 27, bestBridge: 3, focusMin: 125, bosses: 2, resists: 23, relapses: 4, cravings: 6, bought: 26, bestStreak: 12, deaths: 1, comebacks: 1, rewards: 2});
   const ghost = newPet('welle'); Object.assign(ghost, {name: 'Blubbi', stage: 4, xp: 300, dead: true, cause: 'Hunger', died: now() - 62 * 864e5, born: now() - 80 * 864e5}); T.graves.push(ghost);
   const guest = newPet('spross'); Object.assign(guest, {name: 'Moosi', stage: 3, xp: 150, born: now() - 20 * 864e5}); T.hotel.push(guest);
   T.gen = 2; p.gen = 2; T.chestDay = ''; p.bdayY = petYears(p);
@@ -31190,7 +31466,7 @@ function pfxLie(g, ox, k) {
 function pfxActive() { return !!_pfx; }
 function pfxCanRun() {
   const p = S.pet;
-  return !!(p && !p.dead && p.stage > 0 && S.ui.tab === 'pet' && !(p.sleeping || p.lightOff) && mode === 'normal' && !S.petPause && !S.trip && !S.walk && !S.focus);
+  return !!(p && !p.dead && p.stage > 0 && S.ui.tab === 'pet' && !(p.sleeping || p.lightOff) && mode === 'normal' && !S.petPause && !S.trip && !S.walk && !S.focus && !(typeof snkActive === 'function' && snkActive()));
 }
 /* opts.source: 'dev' = manueller Test (Standard) · 'game' = automatischer Auslöser (später; hier bewusst nicht verdrahtet) */
 function pfxStart(id, opts = {}) {
