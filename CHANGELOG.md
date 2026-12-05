@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.339 (S6): Update 4 scannt dein Pixelmon – Laser, Pixel werden zu Würfeln, die 3D-Figur dreht sich; danach 3DPX öffnen.
 - v3.338 (S5c): Gaming-Room im PXY-Modus – das Pixelmon zockt, jubelt oder ärgert sich; Bildschirm antippen öffnet Pixel Racing und Pixel Runner.
 - v3.337 (S5b): CDs im Regal sehen aus wie echte CDs (Regenbogen-Schimmer, Glitzer); PXY fährt beim Einschalten hoch und das Pixelmon baut sich aus Pixeln auf; nach Update 3 baut das Pixelmon ein CD-Laufwerk an den Retro-PC.
 - v3.336 (S5a): PXY-Modus – modernes Gerät, CD-Regal als Reiter-Leiste; im Modus wird das Pixelmon nicht krank und verliert nichts.

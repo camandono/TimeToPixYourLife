@@ -145,3 +145,8 @@
 @keyframes updscrew{50%{transform:translateY(-2px)}}
 @keyframes updtool{50%{transform:rotate(-45deg)}}
 @media (prefers-reduced-motion:reduce){#rpc .rpccd.build,#rpc .updcdbig .updcdbay,#rpc .updcdbay i,#rpc .updcdpet canvas,#rpc .updcdpet .updtool,#rpc .updcdpet .updspark{animation:none}}
+
+/* v3.339 (S6) B10: 3D-Scan im Schirm */
+#rpc .upddpx{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-bottom:40px}
+#rpc .upddpx canvas{width:min(76%,46vh,300px);aspect-ratio:1;height:auto;image-rendering:pixelated;border:1px solid var(--ph);box-shadow:0 0 10px var(--phg)}
+@media (max-height:520px){#rpc .upddpx{padding-bottom:6px}#rpc .upddpx canvas{width:min(60%,52vh)}}

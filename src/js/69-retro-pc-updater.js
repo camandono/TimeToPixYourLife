@@ -23,9 +23,9 @@ const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
 };
-const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
+const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene, upd_dpx: updDpxScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
 const UPD_FAIL_MS = { stall: 1800, horse: 1300, error: 1600, port: 1700 };   // v3.326 Kapitel 2: 99 % → Holzpferd → Fehler → Port
-const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray'];
+const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray', 'scan', 'spin'];
 const _upd = { phase: '', T: [], n: 0, replay: false, chain: false, show: null, after: '' };
 
 function updBusy() { return UPD_BUSY.includes(_upd.phase); }
@@ -98,6 +98,7 @@ function updAct(a, n) {
   if (a === 'desk') { updEnd(); return rpcGo(_upd.after || 'upd'); }
   if (a === 'saver') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof saverStart === 'function') saverStart(); }, 160); }
   if (a === 'pxy') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof pxyModeSet !== 'function') return; S.ui.tab = 'pet'; pxyModeSet(true); }, 260); }   // v3.337: B5-Karte → PXY-Modus
+  if (a === 'dpx') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof dpxOpen === 'function') dpxOpen(); }, 260); }   // v3.339: B10-Karte → 3DPX
   if (a === 'rep') return updReplay(+n);
   if (a === 'port') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof walkStart === 'function' && typeof portalOn === 'function' && portalOn()) walkStart(); }, 200); }
 }
@@ -188,6 +189,7 @@ function updSkip() {
   else if (p === 'insert2' || p === 'install' || p === 'reboot') updInstallEnd();
   else if (p === 'sleep' || p === 'float') updSaverEnd();
   else if (p === 'cd' || p === 'tray') updPxyEnd();
+  else if (p === 'scan' || p === 'spin') updDpxEnd();
   else if (p === 'stall' || p === 'horse' || p === 'error' || p === 'port') updPortEnd();
   return true;
 }
@@ -256,6 +258,68 @@ function updPxyEnd() {
   sfx('fanfare'); const scr = updScr(); if (!scr) return;
   const go = !replay && typeof pxyUnlocked === 'function' && pxyUnlocked();
   scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PXY ✦</b><p>PIXEL OS 3.0 bringt die PXY: modernes Gerät, CDs als Reiter. Dort wird dein Pixelmon nicht krank.</p>${go ? '<button type="button" class="updbtn pri" data-upd="pxy">PXY STARTEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
+  _upd.after = replay ? 'rep' : 'upd';
+  const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
+}
+
+/* ---------- B10 Kapitel 4 (v3.339): Scan zu 3D – Laserraster läuft über das Pixelmon, Pixel werden zu Würfeln, dann dreht es sich ----------
+   Nach der Installation von Update 4 (einmal, S.saga.flags.dpxScene; Wiedergabe jederzeit). Pixel-Ebene 96 × 96 im Schirm:
+   1. Scan (2,4 s): Laserlinie von oben nach unten, darüber sind die Pixel schon kleine Würfel (Licht oben links, Schatten rechts unten).
+   2. Drehung (2,8 s): die Figur wird zur Voxel-Figur (4 Würfel tief) und dreht sich einmal um sich selbst.
+   Danach Karte „3DPX“ mit „3DPX ÖFFNEN“ (Viewer) oder „WEITER“. ÜBERSPRINGEN wie alle Szenen; Bewegung reduzieren: gleich die Karte. */
+const UPD_DPX_MS = { scan: 2400, spin: 2800 }, UPD_DPX_N = 96;
+const _updDpx = { raf: 0, px: null, t0: 0 };
+function updDpxPixels() {
+  const p = S.pet, n = 44; let cv = null;
+  try { cv = p && !p.dead && p.stage > 0 && typeof monsterThumb === 'function' ? monsterThumb(p.line, p.stage, p.shiny, n, 'happy', p.equip, p.look) : null; } catch (e) { logErr('69u:dpxspr', e); }
+  const ctx = cv && cv.getContext && cv.getContext('2d'), L = [];
+  if (ctx) { try { const d = ctx.getImageData(0, 0, n, n).data; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (d[i + 3] > 60) L.push({ x: x - n / 2, y: y - n / 2, r: d[i], g: d[i + 1], b: d[i + 2] }); } } catch (e) { logErr('69u:dpxpx', e); } }
+  if (!L.length) for (let y = -8; y < 8; y++) for (let x = -8; x < 8; x++) if (x * x + y * y < 56) L.push({ x, y, r: 155, g: 107, b: 255 });
+  return L;
+}
+const updShade = (q, k) => `rgb(${Math.min(255, q.r * k) | 0},${Math.min(255, q.g * k) | 0},${Math.min(255, q.b * k) | 0})`;
+function updDpxDraw(c, t) {
+  const N = UPD_DPX_N, cx = N / 2 - 1, cy = N / 2 - 2, P = _updDpx.px || [];
+  c.fillStyle = '#020803'; c.fillRect(0, 0, N, N);
+  c.fillStyle = 'rgba(63,220,106,.14)'; for (let i = 0; i < N; i += 8) { c.fillRect(i, 0, 1, N); c.fillRect(0, i, N, 1); }   // Scanner-Raster
+  if (t < UPD_DPX_MS.scan) {
+    const ly = -24 + (t / UPD_DPX_MS.scan) * 52;   // Laser in Figur-Koordinaten (Pixel des Sprites)
+    for (const q of P) { const X = Math.round(cx + q.x * 2), Y = Math.round(cy + q.y * 2);
+      if (q.y < ly) { c.fillStyle = updShade(q, 1); c.fillRect(X, Y, 2, 2); c.fillStyle = updShade(q, 1.3); c.fillRect(X, Y, 1, 1); c.fillStyle = updShade(q, .5); c.fillRect(X + 1, Y + 1, 1, 1); }   // Würfel: Licht oben links, Schatten unten rechts
+      else { c.fillStyle = updShade(q, 1); c.fillRect(X, Y, 2, 2); } }
+    const Y = Math.round(cy + ly * 2); c.fillStyle = 'rgba(255,60,60,.35)'; c.fillRect(0, Y - 2, N, 5); c.fillStyle = '#ff5a5a'; c.fillRect(0, Y, N, 1); c.fillStyle = '#fff'; c.fillRect(Math.round((t / 90) % N), Y, 3, 1);
+    return;
+  }
+  const a = ((t - UPD_DPX_MS.scan) / UPD_DPX_MS.spin) * Math.PI * 2, co = Math.cos(a), si = Math.sin(a), V = [];
+  for (const q of P) for (let z = -2; z < 2; z++) V.push({ X: (q.x * co - (z + .5) * si) * 2, D: q.x * si + (z + .5) * co, y: q.y * 2, q, z });
+  V.sort((u, v) => v.D - u.D);
+  const w = Math.max(1, Math.ceil(Math.abs(co) * 2.2));
+  for (const v of V) { const X = Math.round(cx + v.X), Yy = Math.round(cy + v.y), side = Math.abs(co) < .45; c.fillStyle = updShade(v.q, side ? .62 : (co > 0 ? 1.05 : .8) - (v.z === -2 || v.z === 1 ? .12 : 0)); c.fillRect(X, Yy, w, 2); }
+  c.fillStyle = 'rgba(63,220,106,.5)'; const sh = Math.round(30 * (.6 + .4 * Math.abs(co))); c.fillRect(Math.round(cx - sh), Math.round(cy + 44), sh * 2, 1);   // Boden-Schatten
+}
+function updDpxScene(replay) {
+  const G = typeof sagaState === 'function' ? sagaState() : null;
+  if (!replay && G && G.flags.dpxScene) return false;
+  const scr = updScr(); if (!scr) return false;
+  updClear(); _upd.phase = 'scan'; updBusyUi(true); track('upd_scene', { id: 'dpx', replay: replay ? 1 : 0 });
+  const nm = esc(((S.pet && S.pet.name) || 'DEIN PIXELMON').toUpperCase());
+  scr.innerHTML = `<div class="updm updcdm"><span class="rhdr">PX> SCANNER · 3D</span><p class="updcdtx" id="upddpxt">SCANNE ${nm} …</p><div class="upddpx"><canvas width="${UPD_DPX_N}" height="${UPD_DPX_N}" id="upddpxcv" aria-hidden="true"></canvas></div></div>`;
+  const cv = document.getElementById('upddpxcv'), c = cv && cv.getContext && cv.getContext('2d');
+  if (!c || rpcReduced()) return (updDpxEnd(), true);
+  c.imageSmoothingEnabled = false; _updDpx.px = updDpxPixels(); _updDpx.t0 = performance.now();
+  rpcPlay(.4, true, 1, () => tone(220, UPD_DPX_MS.scan / 1000, 'sine', 0, sfxGain, 0.05, 440));
+  const step = now2 => { if (!cv.isConnected || !['scan', 'spin'].includes(_upd.phase)) return; const t = now2 - _updDpx.t0; updDpxDraw(c, Math.min(t, UPD_DPX_MS.scan + UPD_DPX_MS.spin)); _updDpx.raf = requestAnimationFrame(step); };
+  _updDpx.raf = requestAnimationFrame(step);
+  updT(() => { _upd.phase = 'spin'; const tx = document.getElementById('upddpxt'); if (tx) tx.textContent = 'PIXEL → WÜRFEL … 3D!'; rpcPlay(.4, true, 1, () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.12, 'square', i * 0.1, sfxGain, 0.06))); }, UPD_DPX_MS.scan);
+  updT(updDpxEnd, UPD_DPX_MS.scan + UPD_DPX_MS.spin + 200);
+  return true;
+}
+function updDpxEnd() {
+  updClear(); cancelAnimationFrame(_updDpx.raf); _updDpx.raf = 0; _updDpx.px = null; updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
+  if (!replay && typeof sagaState === 'function') { sagaState().flags.dpxScene = now(); save(); }
+  sfx('fanfare'); const scr = updScr(); if (!scr) return;
+  const go = !replay && typeof storyUnlocked === 'function' && storyUnlocked('dpx');
+  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ 3DPX ✦</b><p>PIXEL OS 4.0 bringt 3DPX: Dein Pixelmon und alle Linien als 3D-Figuren zum Drehen.</p>${go ? '<button type="button" class="updbtn pri" data-upd="dpx">3DPX ÖFFNEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
   _upd.after = replay ? 'rep' : 'upd';
   const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
@@ -341,6 +405,7 @@ function updDev(a) {
   else if (a === 'updsaver') go(() => { _upd.n = 1; _upd.replay = true; updSaverScene(true); });
   else if (a === 'updtrojan') go(() => { _upd.n = 2; _upd.replay = true; updInstall(true); });
   else if (a === 'updpxy') go(() => { _upd.n = 3; _upd.replay = true; updPxyScene(true); });   // v3.337 B5
+  else if (a === 'upddpx') go(() => { _upd.n = 4; _upd.replay = true; updDpxScene(true); });   // v3.339 B10
   else if (a === 'updopen') updOpen();
   return true;
 }

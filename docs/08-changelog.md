@@ -4,6 +4,11 @@
 
 ---
 
+## v3.339 – Story S6: 3D-Scan bei Update 4 (05.12.2026)
+
+- **B10 Scan zu 3D:** Nach der Installation von Update 4 (einmal, Wiedergabe jederzeit) zeigt der Retro-PC „SCANNER · 3D“: Ein Laser läuft über dein Pixelmon, darüber werden die Pixel zu kleinen Würfeln, dann dreht sich die Figur als Voxel-Figur (4 Würfel tief) einmal um sich selbst. Etwa 5 s, überspringbar, bei „Bewegung reduzieren“ gleich die Karte.
+- Karte **„3DPX“** mit **3DPX ÖFFNEN** (öffnet den Viewer) oder **WEITER**. Der 3DPX-Knopf erscheint weiterhin erst ab Update 4. DEV: „3D-Scan-Szene (Wiedergabe)“.
+
 ## v3.338 – Story S5c: Gaming-Room (05.12.2026)
 
 - Neu `67-pxy-gaming-room.js`: Im PXY-Modus hat die Leiste den Knopf **Gaming-Room**. Im Display sitzt das Pixelmon dann auf einem Gaming-Stuhl vor einem Bildschirm (LED-Leiste, Poster, Regal) und zockt ein kleines Rennspiel; es **jubelt** ab und zu (Sterne, Siegerleiste im Spiel) oder **ärgert sich** (Wolke mit Blitz). **Bildschirm antippen** öffnet das PXY-Spielemenü mit **Pixel Racing** und **Pixel Runner**. Nochmal „Gaming-Room“ schließt ihn, mit dem Modus endet er auch.

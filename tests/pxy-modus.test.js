@@ -120,3 +120,24 @@ test('Gaming-Room: Knopf in der PXY-Leiste schaltet die Szene im Display, Bildsc
   a.ev(`pxyRoomToggle(true); pxyModeSet(false); null`);
   assert.equal(a.ev(`!!document.querySelector('.pxyroom')`), false, 'nur im PXY-Modus');
 });
+
+/* v3.339 (S6): 3DPX an Update 4, Scan-Szene B10 (69-retro-pc-updater.js) */
+test('S6: 3DPX-Knopf erst ab Update 4; nach Update 4 Scan-Szene (einmal, überspringbar), Karte öffnet 3DPX', async () => {
+  const a = await app(3);
+  assert.equal(J(a, `updFnList().some(x => x[0] === 'dpx')`), false, 'vor Update 4 kein 3DPX');
+  a.ev(`S.fw.ver = 4; S.saga.chapter = 4; null`);
+  assert.equal(J(a, `updFnList().some(x => x[0] === 'dpx')`), true, 'ab Update 4');
+  assert.equal(J(a, `STORY_STEPS[3].scene`), 'upd_dpx'); assert.equal(a.ev(`typeof UPD_SCENES.upd_dpx`), 'function');
+  a.ev(`rpcModal(); rpcBootDone(); rpcGo('upd'); _upd.n = 4; _upd.replay = false; null`); await sleep(20);
+  assert.equal(a.ev(`updDpxScene(false)`), true);
+  assert.equal(a.ev(`_upd.phase`), 'scan');
+  assert.match(a.ev(`document.getElementById('rpcscr').textContent`), /SCANNER · 3D[\s\S]*SCANNE/);
+  assert.ok(J(a, 'updDpxPixels().length') > 0, 'Voxel aus den Pixeln des Pixelmons');
+  assert.equal(a.ev(`updSkip()`), true, 'überspringbar');
+  assert.ok(J(a, 'S.saga.flags.dpxScene') > 0);
+  assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="dpx"]')`), true, 'Knopf 3DPX ÖFFNEN');
+  assert.equal(a.ev(`updDpxScene(false)`), false, 'nur einmal');
+  assert.equal(a.ev(`(_upd.replay = true, updDpxScene(true))`), true, 'Wiedergabe geht immer');
+  a.ev(`updSkip(); null`);
+  assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="dpx"]')`), false, 'Wiedergabe: nur WEITER');
+});
