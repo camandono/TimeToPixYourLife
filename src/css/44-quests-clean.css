@@ -163,3 +163,40 @@
   #view .qc-title h2{font-size:22px}
   #view .qc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 }
+
+/* ===== v3.344 (Andi): Fenster „Neue Quest“, „Favoriten“, „Favorit“ im Clean-Stil (.sheet.qcm, qcModalMark) =====
+   Hell, Systemschrift, feine Linien statt Pixel-Rahmen und harter Schatten. Akzent --qc-acc setzt qcModalMark. */
+#modalRoot .sheet.qcm{--qc-bg:#f6f7fb;--qc-card:#fff;--qc-ink:#1d2130;--qc-sub:#5a6072;--qc-line:#e3e6ee;
+  background:var(--qc-bg)!important;border:0!important;border-radius:22px 22px 0 0!important;box-shadow:0 -10px 40px rgba(20,24,40,.25)!important;color:var(--qc-ink)}
+#modalRoot .sheet.qcm,#modalRoot .sheet.qcm *:not(canvas){font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;text-shadow:none!important;letter-spacing:normal!important}
+#modalRoot .sheet.qcm h2{background:var(--qc-bg)!important;border:0!important;box-shadow:none!important;background-image:none!important;padding:16px 16px 6px!important}
+#modalRoot .sheet.qcm h2 span{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-size:20px!important;font-weight:700!important;color:var(--qc-ink)!important;text-transform:none!important}
+#modalRoot .sheet.qcm h2 .x{width:40px;height:40px;border-radius:50%!important;border:0!important;background:#e9ebf2!important;color:var(--qc-sub)!important;box-shadow:none!important;font-size:14px!important;font-weight:700}
+#modalRoot .sheet.qcm h2::before,#modalRoot .sheet.qcm h2::after{display:none!important}
+#modalRoot .sheet.qcm :is(.qintro,.field,.qsteps>div,.catcol,.row.wrap.mt,.qfrow,.favrow){background:var(--qc-card)!important;border:1px solid var(--qc-line)!important;border-radius:16px!important;box-shadow:none!important}
+#modalRoot .sheet.qcm .qintro{border-left:3px solid var(--qc-acc)!important}
+#modalRoot .sheet.qcm :is(.qintroic,.qsteps i){background:color-mix(in srgb,var(--qc-acc) 14%,#fff)!important;border:0!important;border-radius:12px!important;box-shadow:none!important;color:var(--qc-acc)!important;font-style:normal;font-weight:700}
+#modalRoot .sheet.qcm .qintroic canvas{opacity:.85}
+#modalRoot .sheet.qcm :is(label,.favcat){color:var(--qc-ink)!important;font-weight:600!important}
+#modalRoot .sheet.qcm :is(label,.favcat)::before{border-radius:50%!important}
+#modalRoot .sheet.qcm :is(small,.hint,.muted,summary){color:var(--qc-sub)!important}
+#modalRoot .sheet.qcm :is(input,textarea,select){border:1px solid #cfd4df!important;border-radius:12px!important;box-shadow:none!important;background:#fff!important;color:var(--qc-ink)!important;font-size:16px!important}
+#modalRoot .sheet.qcm :is(input,textarea,select):focus{outline:2px solid var(--qc-acc)!important;outline-offset:0;border-color:var(--qc-acc)!important}
+#modalRoot .sheet.qcm .seg{background:#e9ebf2!important;border:0!important;border-radius:12px!important;padding:3px!important;gap:2px;box-shadow:none!important}
+#modalRoot .sheet.qcm .seg button{background:transparent!important;border:0!important;border-radius:10px!important;color:var(--qc-sub)!important;box-shadow:none!important;font-weight:600}
+#modalRoot .sheet.qcm .seg button.on{background:#fff!important;color:var(--qc-ink)!important;box-shadow:0 1px 3px rgba(20,24,40,.15)!important}
+#modalRoot .sheet.qcm .repseg button,#modalRoot .sheet.qcm .catnew,#modalRoot .sheet.qcm .qmorebtn,#modalRoot .sheet.qcm .qfromfav,#modalRoot .sheet.qcm .fvmore,#modalRoot .sheet.qcm .btn:not(.ok):not(.pri){
+  background:#fff!important;border:1px solid var(--qc-line)!important;border-radius:12px!important;box-shadow:none!important;color:var(--qc-ink)!important;font-weight:600!important;font-size:14px!important;text-transform:none!important}
+#modalRoot .sheet.qcm .repseg button.on,#modalRoot .sheet.qcm .repseg .on{background:var(--qc-acc)!important;border-color:var(--qc-acc)!important;color:#fff!important}
+#modalRoot .sheet.qcm :is(.btn.ok,.btn.pri){background:var(--qc-acc)!important;border:0!important;border-radius:14px!important;box-shadow:none!important;color:#fff!important;font-weight:700!important;text-transform:none!important}
+#modalRoot .sheet.qcm .chip{border:1px solid var(--qc-line)!important;border-radius:999px!important;background:#fff!important;box-shadow:none!important;color:var(--qc-ink)!important}
+#modalRoot .sheet.qcm .chip.on{background:var(--qc-acc)!important;border-color:var(--qc-acc)!important;color:#fff!important}
+#modalRoot .sheet.qcm .swatch{border:0!important;border-radius:50%!important;box-shadow:none!important}
+#modalRoot .sheet.qcm .swatch.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--qc-ink)!important}
+#modalRoot .sheet.qcm :is(.chk,.tgl){border:2px solid #b9bfce!important;border-radius:50%!important;box-shadow:none!important;background:#fff!important}
+#modalRoot .sheet.qcm .chk.on{background:var(--qc-acc)!important;border-color:var(--qc-acc)!important;color:#fff!important}
+#modalRoot .sheet.qcm .qfrow.qfon{opacity:.7}
+#modalRoot .sheet.qcm .favtag{background:#e9ebf2!important;color:var(--qc-sub)!important;border:0!important;border-radius:999px!important}
+#modalRoot .sheet.qcm .dsfoot,#modalRoot .sheet.qcm .qsave{background:var(--qc-bg)!important}
+#modalRoot .sheet.qcm .catgrid button{border-width:1px!important;border-radius:12px!important;box-shadow:none!important;font-size:14px!important}
+#modalRoot .sheet.qcm .tgl{width:44px!important;height:26px!important;border-radius:13px!important;background:#e3e6ee!important;border:0!important}

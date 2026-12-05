@@ -1,0 +1,78 @@
+/* ===== v3.344 (Andi): Pixel-Reiter im PXY-Modus komplett im modernen, dunklen, eleganten PXY-Look =====
+   Hängt an body.pxypet (pxyModeSync, 67-pxy-modus.js: PXY-Modus an UND Pixel-Reiter offen). Das Gerät selbst (.device)
+   gestaltet 67-pxy-modus.css bzw. das gewählte PXY-Design (pxyLookApply). Ohne die Klasse ändert sich nichts. */
+body.pxypet{--pk-bg:#0f1117;--pk-card:#181b23;--pk-card2:#20242f;--pk-line:#2b3040;--pk-ink:#e9ecf5;--pk-mut:#98a1b6;--pk-acc:var(--pxy-acc,#5b8cff);
+  --pk-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  background:var(--pxy-pagebg,radial-gradient(120% 70% at 50% 0%,#1d2130 0%,#0f1117 60%))!important;background-attachment:fixed!important;background-color:var(--pk-bg)!important}
+body.pxypet :is(.top,#view){color:var(--pk-ink)}
+body.pxypet #app,body.pxypet #view{background:transparent!important}
+
+/* Schrift: modern statt Pixel – nur außerhalb des Geräts */
+body.pxypet :is(.top,#view) :is(div,span,b,strong,small,p,em,label,button,h1,h2,h3,h4,a,li):not(.device,.device *){font-family:var(--pk-font)!important;letter-spacing:normal;text-shadow:none!important}
+body.pxypet #view :is(h2,h3,h4,.ph,.ptitle,.sub):not(.device *){font-weight:650;letter-spacing:.02em}
+
+/* Kopfzeile */
+body.pxypet .top{background:linear-gradient(#1a1d27,#12141b)!important;border-bottom:1px solid var(--pk-line)!important;box-shadow:none!important}
+body.pxypet .top :is(button,.stepchip,.wxchip,.mutebtn,.coinsbtn){background:var(--pk-card2)!important;color:var(--pk-ink)!important;border:1px solid var(--pk-line)!important;border-radius:12px!important;box-shadow:none!important}
+
+/* Flächen: Panels, Hinweise, Leisten */
+body.pxypet #view :is(.panel,.banner,.card,.framesw):not(.device,.device *){background:var(--pk-card)!important;background-image:none!important;color:var(--pk-ink)!important;
+  border:1px solid var(--pk-line)!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)!important}
+body.pxypet #view :is(.panel,.banner,.card) :is(h2,h3,h4,b,strong):not(.device *){color:var(--pk-ink)!important}
+body.pxypet #view :is(.muted,small,.hint,.sub small):not(.device *){color:var(--pk-mut)!important}
+
+/* Kacheln und Knöpfe */
+body.pxypet #view :is(.dtile,.trait,.act,.xpbtn,.viewsw,.btn,.tb,.chip,.seg button):not(.device *,.pxyb){background:var(--pk-card2)!important;background-image:none!important;color:var(--pk-ink)!important;
+  border:1px solid var(--pk-line)!important;border-radius:14px!important;box-shadow:none!important}
+body.pxypet #view :is(.btn.pri,.btn.ok,.seg button.on,.framesw .on):not(.device *){background:var(--pk-acc)!important;border-color:transparent!important;color:#fff!important}
+body.pxypet #view .btn.warn:not(.device *){background:#3a3220!important;color:#ffd77a!important;border-color:#5a4a26!important}
+body.pxypet #view :is(.btn,.act,.dtile,.trait,.xpbtn):not(.device *):active{transform:translateY(1px)}
+body.pxypet #view .pill:not(.device *){border-radius:999px!important;box-shadow:none!important;border:0!important}
+
+/* Balken: schlanke, runde Leisten statt Pixel-Rahmen */
+body.pxypet #view :is(.rbbar,.bar,.xpbar,.tbar):not(.device *){background:#0b0d12!important;border:1px solid var(--pk-line)!important;border-radius:999px!important;box-shadow:none!important;overflow:hidden}
+
+/* Bedürfnisse */
+body.pxypet #view .needpanel :is(.need,.nd):not(.device *){color:var(--pk-mut)!important}
+
+/* Leiste des Modus passt sich der Akzentfarbe an */
+body.pxypet .pxyb.pri{background:var(--pk-acc);border-color:var(--pk-acc)}
+body.pxypet .pxybt b{color:var(--pk-acc)}
+
+/* Vorschau und Kacheln im PXY-Bereich von „Gerät & Design“ (67-pxy-design.js) */
+.pxydsprev{display:flex;justify-content:center;align-items:center;height:150px;margin:-4px -4px 8px;border-radius:14px;overflow:hidden}
+.pxydsdev{width:118px;height:124px;border-radius:20px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 #05060a,0 10px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.pxydsscr{display:block;width:100%;height:76px;border-radius:9px;background:radial-gradient(circle at 50% 60%,#5a6aa8 0 14%,transparent 15%),linear-gradient(#2b3150,#0b0c10);box-shadow:inset 0 0 0 2px #000}
+.pxydsdev b{font:700 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.45em}
+.dsit.pxyds .pxysw{display:block;width:34px;height:34px;border-radius:10px}
+.dsframe.dsf3{grid-template-columns:1fr 1fr 1fr!important;gap:6px!important}
+.dsframe.dsf3 button{gap:6px!important;padding:10px 4px!important;min-width:0}
+.dsframe button[data-dsf="pxy"]::before{width:22px!important;height:18px!important;border-radius:5px!important;background:linear-gradient(165deg,#3a3e4a,#121318)!important}
+
+/* Schriftgrößen: Pixelschriften sind optisch kleiner/größer als die Systemschrift – je Element angepasst */
+body.pxypet .top .logo{font-size:15px!important;font-weight:700}
+body.pxypet .top .logo small{font-size:12px!important;font-weight:400;color:var(--pk-mut)!important}
+body.pxypet .top .coinsbtn{font-size:14px!important;font-weight:600}
+body.pxypet .top :is(.scv,.wxchip) b{font-size:12px!important}
+body.pxypet .top :is(.scv,.wxchip) small{font-size:10px!important;color:var(--pk-mut)!important}
+body.pxypet #view .banner .grow{font-size:15px!important}
+body.pxypet #view .banner b.px{font-size:11px!important;letter-spacing:.1em!important;color:var(--pk-acc)!important}
+body.pxypet #view .banner .btn.sm{font-size:12px!important;font-weight:600;min-height:36px}
+body.pxypet #view .sechead > b,body.pxypet #view .updfnhead > span{font-size:12px!important;letter-spacing:.12em!important;color:var(--pk-mut)!important;font-weight:650}
+body.pxypet #view .sechead :is(.nstat,em.fold),body.pxypet #view .updfnhead :is(em,i){font-size:11px!important}
+body.pxypet #view .needpanel small{font-size:11px!important;color:var(--pk-mut)!important}
+body.pxypet #view .needpanel::before{display:none!important}
+body.pxypet #view .act span{font-size:12px!important}
+body.pxypet #view .xpbtn b{font-size:11px!important;letter-spacing:.08em!important;color:var(--pk-mut)!important}
+body.pxypet #view .xpbtn small{font-size:14px!important;color:var(--pk-ink)!important}
+body.pxypet #view .lvpill,body.pxypet #view .trait .tl{font-size:11px!important;font-weight:700;color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.45)!important;border-radius:8px!important}
+body.pxypet #view .devname{font-size:17px!important;font-weight:650}
+body.pxypet #view :is(.row .muted,.grow .hint,.hint b){font-size:13px!important}
+body.pxypet #view .nextsil span{font-size:22px!important}
+body.pxypet #view .nextsil small{font-size:9px!important;color:var(--pk-mut)!important}
+body.pxypet #view .dtile .dtv{font-size:18px!important;font-weight:700}
+body.pxypet #view .dtile .dtl{font-size:10px!important;letter-spacing:.06em;color:var(--pk-mut)!important}
+body.pxypet #view .dtile .dts{font-size:12px!important}
+body.pxypet #view .trait .tn{font-size:14px!important;font-weight:600}
+body.pxypet #view .trait .tn small{font-size:12px!important;font-weight:400}
+body.pxypet #view .charstats > *{font-size:13px!important;background:var(--pk-card2)!important;color:var(--pk-ink)!important;border:1px solid var(--pk-line)!important;border-radius:14px!important;box-shadow:none!important}

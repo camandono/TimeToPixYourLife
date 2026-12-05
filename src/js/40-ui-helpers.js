@@ -104,8 +104,11 @@ function openModal(title, html, onClose) {
   const sheet = $('#modalRoot .sheet');
   if (sheet) {
     // Fenster ist schon offen: nur Inhalt tauschen – keine Animation, kein Flackern
-    sheet.classList.remove('rd', 'dsheet'); if (sheet.dataset.nmt !== title) { delete sheet.dataset.nm; delete sheet.dataset.nmt; } const _h2 = sheet.querySelector('h2'); if (_h2) delete _h2.dataset.ic;
+    /* v3.344 (Andi: „Fenster springen beim Antippen“): Lage des angetippten Elements und Scroll-Stand ZUERST messen – vorher wurde
+       erst die Klasse „rd“ (lesbare Schrift, andere Zeilenhöhen) entfernt und dann gemessen; danach setzte readable() sie wieder,
+       das Fenster sprang um genau diesen Unterschied (z. B. Einstellungen → Schalter). */
     const same = title === modalTitle; const top = sheet.scrollTop, anc = modalAnchorGet(sheet);   // v3.259: angetipptes Element merken
+    sheet.classList.remove('rd', 'dsheet', 'qcm'); if (sheet.dataset.nmt !== title) { delete sheet.dataset.nm; delete sheet.dataset.nmt; } const _h2 = sheet.querySelector('h2'); if (_h2) delete _h2.dataset.ic;
     if (!same && modalOnClose) { const f = modalOnClose; modalOnClose = null; f(); }
     modalOnClose = onClose || null; modalTitle = title;
     const body = $('#mbody'); const fresh = document.createElement('div'); fresh.id = 'mbody'; fresh.innerHTML = html; hydrate(fresh);

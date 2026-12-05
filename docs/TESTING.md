@@ -16,7 +16,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 
 ## 2. Bestand
 
-- **95 Testdateien** in `tests/` (Stand v3.341), **656 Tests** (v3.342: 657; zwei PXY-Schutz-Tests durch einen Pause-Test ersetzt) (v3.341: 656) (v3.340: 654) (v3.339: 653) (v3.338: 652) (v3.337: 651) (v3.336: 649 Tests) (v3.335: 93 Dateien, 646 Tests) (v3.328: 89 Dateien, 629 Tests) (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
+- **95 Testdateien** in `tests/` (Stand v3.341), **662 Tests** (v3.344: 96 Dateien, +6 `pxy-design.test.js`) (v3.343: 656) (v3.342: 657; zwei PXY-Schutz-Tests durch einen Pause-Test ersetzt) (v3.341: 656) (v3.340: 654) (v3.339: 653) (v3.338: 652) (v3.337: 651) (v3.336: 649 Tests) (v3.335: 93 Dateien, 646 Tests) (v3.328: 89 Dateien, 629 Tests) (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
 - Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
 - Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
 
@@ -65,6 +65,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 22:40 | v3.338 | `npm run verify` | 652/652 grün (+1 `pxy-modus.test.js`: Gaming-Room) |
 | 05.12. 23:10 | v3.339 | `npm run verify` | 653/653 grün (+1 `pxy-modus.test.js`: 3D-Scan) |
 | 05.12. 23:40 | v3.340 | `npm run verify` | 654/654 grün (+1 `pxy-modus.test.js`: Finale) |
+| 05.12. 20:10 | v3.344 | `npm run verify` | 662/662 grün (+6 `pxy-design.test.js`: introwait, pxypet, PXY-Design, Migration v10, Clean-Fenster) |
 | 05.12. 19:40 | v3.343 | `npm run verify` | 656/656 grün (PXY: normal + Vollbild-Pause statt Schutz; Kurve mit neuen Diskettenpreisen) |
 | 05.12. 19:20 | v3.342 | `npm run verify` | 657/657 grün (+1 `pxy-modus.test.js`: Mindest-Tage; `audit-kurve` prüft Update-Tage) |
 | 06.12. 00:10 | v3.341 | `npm run verify` | 656/656 grün (+1 `audit-kurve.test.js`, +1 `pxy-modus.test.js`: Schutz nur bei sichtbarem Modus) |

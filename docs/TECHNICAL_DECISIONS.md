@@ -46,6 +46,11 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-017 – Fenster-Anker vor dem Klassenwechsel messen (v3.344)
+- **Problem:** Beim Neuzeichnen eines offenen Fensters entfernte `openModal` zuerst die Klasse `rd` (lesbare Schrift) und maß dann die Lage des angetippten Elements. Danach setzte `readable()` die Klasse wieder – das Fenster sprang um den Höhenunterschied (Einstellungen: 44–93 px).
+- **Lösung:** Scroll-Stand und Anker (`modalAnchorGet`) werden gemessen, bevor Klassen am Blatt geändert werden.
+- **Folge:** Sprünge bleiben nur, wo Inhalt wirklich weg- oder dazukommt (Seitenende, Schalter blendet Bereich aus).
+
 ## D-016 – PXY: Pause im Vollbild statt Schutz im Modus (v3.343)
 - **Problem:** Der Schutz „im PXY-Modus nie krank, kein Verlust“ erlaubte ein Dauer-PXY ohne Folgen (Audit, Vorschlag 3).
 - **Lösung (Andi, 05.12.2026):** Im Modus gilt die normale Simulation, Pflege-Knöpfe bleiben. `simulate` hält an, solange `pxyActive()` (Querformat-Vollbild offen) – wie `S.petPause`; `pxyOpen` rechnet vorher bis jetzt. `pxySafeAt` und `flags.pxySince` entfallen.

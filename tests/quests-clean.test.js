@@ -91,7 +91,7 @@ test('Kontrast ≥ 4,5 : 1 für den Akzent jeder Pixelmon-Linie (auch weiße Sch
 test('Speicherfeld questDesign: Standard pixel, Migration v9, Weiche nur über den Schalter', async () => {
   const a = await app();
   assert.equal(a.ev('defaultState().settings.questDesign'), 'pixel');
-  assert.equal(a.ev('SCHEMA_V'), 9);
+  assert.ok(a.ev('SCHEMA_V') >= 9);   // v3.344: Schema 10 (PXY-Design)
   assert.equal(a.ev(`(() => { const st = {settings: {}}; runMigrations(st, 8); return st.settings.questDesign; })()`), 'pixel');
   assert.equal(a.ev(`(() => { const st = {settings: {questDesign: 'clean'}}; runMigrations(st, 8); return st.settings.questDesign; })()`), 'clean');
   assert.equal(a.ev(`(() => { const st = {settings: {questDesign: '<x>'}}; runMigrations(st, 8); return st.settings.questDesign; })()`), 'pixel');
