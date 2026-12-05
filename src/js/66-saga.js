@@ -42,16 +42,36 @@ const SAGA_LOG_TXT = {
   upd: ['Update {n} installiert. PIXEL OS läuft jetzt mit Version {os}.'],
   trojan_in: ['Update 2 abgebrochen bei 99 %. Unbekanntes Paket HOLZPFERD.EXE im System.'],
   port: ['Neuer Anschluss gefunden: MAGISCHER PORT. Er lässt sich nicht schließen. {name} findet das spannend.'],
+  upd_start: ['Update {n} wird eingespielt. Laufwerk B dreht. Bitte nicht am Stecker wackeln.', 'Starte Installation von Update {n}. Kaffee wäre jetzt gut.'],
+  stage: ['{name} hat Stufe {stage} erreicht ({sn}). Speicher reicht noch. Knapp.', 'Meilenstein: {name} ist jetzt {sn} (Stufe {stage}).', 'Stufe {stage}: {name} braucht ein größeres Fenster. Wird gemacht.'],
+  horse: ['Holzpferd gefunden ({n}/12). Es hatte sich {ort} versteckt.', 'Holzpferd {n}/12 {ort} entdeckt. Es tat so, als wäre es ein Möbelstück.'],
+  horse_all: ['Alle 12 Holzpferde gefunden. HOLZPFERD.EXE ist beeindruckt und ein bisschen beleidigt.'],
+  build: ['{txt}'],
+  pxy_on: ['PXY-Modus erstmals aktiviert. Der Retro-PC tut so, als wäre er nicht eifersüchtig.'],
+  pxy_off: ['PXY-Modus beendet. Zurück zur Hardware-Hülle.'],
+  dpx: ['3DPX freigeschaltet. Pixel haben jetzt Tiefe. Der Staub auch.'],
+  finale: ['PIXEL OS 5.0 installiert. Alles, was als Ei begann, ist jetzt eine Sage.'],
+  trojan_say: ['HOLZPFERD.EXE: Hab ich gesehen. Nicht schlecht.', 'HOLZPFERD.EXE: Ich hätt\'s schneller gekonnt. Wahrscheinlich.', 'HOLZPFERD.EXE: Notiert. Mit Hufabdruck.', 'HOLZPFERD.EXE: Wieher. Das heißt Bravo.'],
   trojan: ['HOLZPFERD.EXE: Hallo! Ich wohn jetzt hier. Nett hier.', 'Der Trojaner ist durchs Display galoppiert. Nichts kaputt, nur Spuren im Staub.',
     'HOLZPFERD.EXE hat {name} zugewunken.', 'Im Speicher wiehert es leise. Der Trojaner sagt: nur kurz zu Besuch.',
     'HOLZPFERD.EXE hat ein Pixel verschoben und wieder zurückgelegt.', 'Trojaner war da. Hat {name} einen Gruß dagelassen.']
 };
+/* v3.333 (Ideen-Runde 1, Logbuch): Kapitel-Einträge bleiben immer, sonst fallen die ältesten heraus (höchstens SAGA_LOG_MAX). */
+const SAGA_LOG_KEEP = ['intro', 'upd', 'trojan_in', 'port', 'pxy_on', 'dpx', 'finale', 'horse_all'];
+const SAGA_LOG_TEASE = ['upd', 'stage', 'build', 'horse'];
+function sagaLogTrim(L) {
+  let over = L.length - SAGA_LOG_MAX; if (over <= 0) return L;
+  for (let i = 0; i < L.length && over > 0;) { if (!SAGA_LOG_KEEP.includes(L[i] && L[i].k)) { L.splice(i, 1); over--; } else i++; }
+  if (over > 0) L.splice(0, over);   // nur noch Kapitel übrig (praktisch nie)
+  return L;
+}
 function sagaLog(k, vars = {}) {
   try {
     const L = SAGA_LOG_TXT[k]; if (!L) return null; const G = sagaState();
     const nm = String((S.pet && S.pet.name) || 'Dein Pixelmonster').slice(0, 24);
     const txt = pick(L).replace(/\{(\w+)\}/g, (m, v) => v === 'name' ? nm : vars[v] != null ? String(vars[v]) : '').slice(0, SAGA_LOG_LEN);
-    G.log.push({ t: now(), k, txt }); if (G.log.length > SAGA_LOG_MAX) G.log.splice(0, G.log.length - SAGA_LOG_MAX);
+    G.log.push({ t: now(), k, txt }); sagaLogTrim(G.log);
+    if (G.trojan && SAGA_LOG_TEASE.includes(k) && Math.random() < .4) { G.log.push({ t: now() + 1, k: 'trojan_say', txt: pick(SAGA_LOG_TXT.trojan_say) }); sagaLogTrim(G.log); }   // v3.333: der Trojaner kommentiert frech
     return txt;
   } catch (e) { logErr('saga:log', e); return null; }
 }

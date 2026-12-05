@@ -114,7 +114,7 @@ function evolve(p) {
   let shinyNow = false; if (p.stage >= 3 && !p.shiny && p.careSinceEvo === 0 && Math.random() < 0.35) { p.shiny = true; shinyNow = true; S.stats.shiny++; }
   p.evoMemo[p.stage] = {sh: shinyNow, d: dkey()};
   p.careSinceEvo = 0; p.weight = Math.max(p.weight, baseWeight(p.stage));
-  evoQueue.push({stage: p.stage, shiny: shinyNow}); anim = {type: 'evolve', t0: now()}; track('evolve', {pet: p.name, stage: p.stage});
+  evoQueue.push({stage: p.stage, shiny: shinyNow}); anim = {type: 'evolve', t0: now()}; track('evolve', {pet: p.name, stage: p.stage}); if (typeof sagaLog === 'function' && p.stage >= 2) sagaLog('stage', {stage: p.stage, sn: STAGE_NAMES[p.stage] || ''}); // v3.333: Logbuch
   if (typeof lifeSoon === 'function') lifeSoon('level_up', 12000); // v3.159: nach der Entwicklung ein Freudensprung
 }
 function devolve(p) {

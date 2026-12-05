@@ -2730,6 +2730,18 @@ body.pxyopen #app,body.pxyopen nav{visibility:hidden}
 #rpc.ifade{opacity:0;transition:opacity .25s}
 @media (prefers-reduced-motion:reduce){#rpc .ivm.pop,#rpc .ivm .ivgo,#rpc .ivm .ivegg{animation:none}}
 #rpc.rm .ivm.pop,#rpc.rm .ivm .ivgo,#rpc.rm .ivm .ivegg{animation:none}
+/* v3.333: Retro-PC-Programm „Logbuch“ (LOGBUCH.TXT) – Phosphor-Text, ruhig, scrollbar */
+#rpc .logm-wrap{word-break:normal;display:flex;flex-direction:column;height:100%;min-height:0;gap:6px;text-align:left}
+#rpc .loginfo{margin:0;opacity:.8;font-size:.9em}
+#rpc .loglist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;-webkit-overflow-scrolling:touch}
+#rpc .logrow{display:grid;grid-template-columns:auto 1.2em 1fr;gap:6px;padding:3px 0;border-bottom:1px dashed currentColor;border-bottom-color:rgba(255,255,255,.14);line-height:1.3}
+#rpc .logt{opacity:.65;white-space:nowrap;font-size:.85em}
+#rpc .logm{text-align:center;opacity:.8}
+#rpc .logx{word-break:normal;overflow-wrap:break-word;hyphens:manual}
+#rpc .logrow.lk-trojan,#rpc .logrow.lk-trojan_say{font-style:italic;opacity:.9}
+#rpc .logempty{opacity:.75}
+#rpc .logbuild{display:flex;flex-direction:column;gap:2px;border:1px solid currentColor;padding:6px 8px}
+#rpc .logbuild small{opacity:.8}
 /* ===== v3.325 Retro-PC: Updater + Wiedergabe + Update-Szenen B3 (69-retro-pc-updater.js) ===== */
 /* Szene läuft: Steuerknöpfe weg, nur Überspringen */
 #rpc.updbusy #rpcx,#rpc.updbusy #rpcback,#rpc.updbusy #rpcoff{visibility:hidden}
@@ -6858,7 +6870,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.332';
+const APP_VERSION = '3.333';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -11691,7 +11703,7 @@ function evolve(p) {
   let shinyNow = false; if (p.stage >= 3 && !p.shiny && p.careSinceEvo === 0 && Math.random() < 0.35) { p.shiny = true; shinyNow = true; S.stats.shiny++; }
   p.evoMemo[p.stage] = {sh: shinyNow, d: dkey()};
   p.careSinceEvo = 0; p.weight = Math.max(p.weight, baseWeight(p.stage));
-  evoQueue.push({stage: p.stage, shiny: shinyNow}); anim = {type: 'evolve', t0: now()}; track('evolve', {pet: p.name, stage: p.stage});
+  evoQueue.push({stage: p.stage, shiny: shinyNow}); anim = {type: 'evolve', t0: now()}; track('evolve', {pet: p.name, stage: p.stage}); if (typeof sagaLog === 'function' && p.stage >= 2) sagaLog('stage', {stage: p.stage, sn: STAGE_NAMES[p.stage] || ''}); // v3.333: Logbuch
   if (typeof lifeSoon === 'function') lifeSoon('level_up', 12000); // v3.159: nach der Entwicklung ein Freudensprung
 }
 function devolve(p) {
@@ -23540,16 +23552,36 @@ const SAGA_LOG_TXT = {
   upd: ['Update {n} installiert. PIXEL OS läuft jetzt mit Version {os}.'],
   trojan_in: ['Update 2 abgebrochen bei 99 %. Unbekanntes Paket HOLZPFERD.EXE im System.'],
   port: ['Neuer Anschluss gefunden: MAGISCHER PORT. Er lässt sich nicht schließen. {name} findet das spannend.'],
+  upd_start: ['Update {n} wird eingespielt. Laufwerk B dreht. Bitte nicht am Stecker wackeln.', 'Starte Installation von Update {n}. Kaffee wäre jetzt gut.'],
+  stage: ['{name} hat Stufe {stage} erreicht ({sn}). Speicher reicht noch. Knapp.', 'Meilenstein: {name} ist jetzt {sn} (Stufe {stage}).', 'Stufe {stage}: {name} braucht ein größeres Fenster. Wird gemacht.'],
+  horse: ['Holzpferd gefunden ({n}/12). Es hatte sich {ort} versteckt.', 'Holzpferd {n}/12 {ort} entdeckt. Es tat so, als wäre es ein Möbelstück.'],
+  horse_all: ['Alle 12 Holzpferde gefunden. HOLZPFERD.EXE ist beeindruckt und ein bisschen beleidigt.'],
+  build: ['{txt}'],
+  pxy_on: ['PXY-Modus erstmals aktiviert. Der Retro-PC tut so, als wäre er nicht eifersüchtig.'],
+  pxy_off: ['PXY-Modus beendet. Zurück zur Hardware-Hülle.'],
+  dpx: ['3DPX freigeschaltet. Pixel haben jetzt Tiefe. Der Staub auch.'],
+  finale: ['PIXEL OS 5.0 installiert. Alles, was als Ei begann, ist jetzt eine Sage.'],
+  trojan_say: ['HOLZPFERD.EXE: Hab ich gesehen. Nicht schlecht.', 'HOLZPFERD.EXE: Ich hätt\'s schneller gekonnt. Wahrscheinlich.', 'HOLZPFERD.EXE: Notiert. Mit Hufabdruck.', 'HOLZPFERD.EXE: Wieher. Das heißt Bravo.'],
   trojan: ['HOLZPFERD.EXE: Hallo! Ich wohn jetzt hier. Nett hier.', 'Der Trojaner ist durchs Display galoppiert. Nichts kaputt, nur Spuren im Staub.',
     'HOLZPFERD.EXE hat {name} zugewunken.', 'Im Speicher wiehert es leise. Der Trojaner sagt: nur kurz zu Besuch.',
     'HOLZPFERD.EXE hat ein Pixel verschoben und wieder zurückgelegt.', 'Trojaner war da. Hat {name} einen Gruß dagelassen.']
 };
+/* v3.333 (Ideen-Runde 1, Logbuch): Kapitel-Einträge bleiben immer, sonst fallen die ältesten heraus (höchstens SAGA_LOG_MAX). */
+const SAGA_LOG_KEEP = ['intro', 'upd', 'trojan_in', 'port', 'pxy_on', 'dpx', 'finale', 'horse_all'];
+const SAGA_LOG_TEASE = ['upd', 'stage', 'build', 'horse'];
+function sagaLogTrim(L) {
+  let over = L.length - SAGA_LOG_MAX; if (over <= 0) return L;
+  for (let i = 0; i < L.length && over > 0;) { if (!SAGA_LOG_KEEP.includes(L[i] && L[i].k)) { L.splice(i, 1); over--; } else i++; }
+  if (over > 0) L.splice(0, over);   // nur noch Kapitel übrig (praktisch nie)
+  return L;
+}
 function sagaLog(k, vars = {}) {
   try {
     const L = SAGA_LOG_TXT[k]; if (!L) return null; const G = sagaState();
     const nm = String((S.pet && S.pet.name) || 'Dein Pixelmonster').slice(0, 24);
     const txt = pick(L).replace(/\{(\w+)\}/g, (m, v) => v === 'name' ? nm : vars[v] != null ? String(vars[v]) : '').slice(0, SAGA_LOG_LEN);
-    G.log.push({ t: now(), k, txt }); if (G.log.length > SAGA_LOG_MAX) G.log.splice(0, G.log.length - SAGA_LOG_MAX);
+    G.log.push({ t: now(), k, txt }); sagaLogTrim(G.log);
+    if (G.trojan && SAGA_LOG_TEASE.includes(k) && Math.random() < .4) { G.log.push({ t: now() + 1, k: 'trojan_say', txt: pick(SAGA_LOG_TXT.trojan_say) }); sagaLogTrim(G.log); }   // v3.333: der Trojaner kommentiert frech
     return txt;
   } catch (e) { logErr('saga:log', e); return null; }
 }
@@ -26251,6 +26283,24 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
   setInterval(() => flushAll('takt'), 30000);
   try { const CA = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (CA && CA.addListener) { CA.addListener('pause', () => flushAll('pause')); CA.addListener('appStateChange', st => { if (st && !st.isActive) flushAll('state'); }); } } catch (e) { logErr('flush:cap', e); }
 }
+/* ================= RETRO-PC: LOGBUCH (v3.333, Ideen-Runde 1 · D1.3) =================
+   docs/26-story-konzept.md §6.3. Programm „Logbuch“ auf dem Retro-PC-Desktop zeigt LOGBUCH.TXT = S.saga.log.
+   Einträge schreibt sagaLog (66-saga.js) aus festen Katalogen; hier wird nur gelesen. Ruhig: kein Popup, kein Ton.
+   Lädt VOR 69-retro-pc.js – oben keine Konstanten von dort benutzen (TDZ). */
+const LOG_HORSES = 12;
+const LOG_MARK = {intro: '*', upd: '*', trojan_in: '!', port: '*', pxy_on: '*', dpx: '*', finale: '*', horse_all: '*', trojan: '~', trojan_say: '~', horse: '+', build: '#'};
+function logStamp(t) { const d = new Date(+t || 0), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${String(d.getFullYear()).slice(2)} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function logHorseN() { const G = sagaState(); return Math.min(LOG_HORSES, new Set((G.horses || []).map(h => h && h.id)).size); }
+function logEntries() { const G = sagaState(); return (Array.isArray(G.log) ? G.log : []).filter(e => e && typeof e.txt === 'string').slice().sort((a, b) => (+b.t || 0) - (+a.t || 0)); }
+function logRender(scr) {
+  scr = scr || document.getElementById('rpcscr'); if (!scr) return;
+  const G = sagaState(), L = logEntries(), hn = logHorseN(), bl = typeof buildLast === 'function' ? buildLast() : null;
+  const head = `<span class="rhdr">PX> TYPE LOGBUCH.TXT</span><p class="loginfo">${L.length} ${L.length === 1 ? 'Eintrag' : 'Einträge'}${G.trojan || hn ? ` · HOLZPFERDE ${hn}/${LOG_HORSES}` : ''}</p>`;
+  const card = bl ? `<div class="logbuild ${esc(bl.cls)}"><b>${esc(bl.title)}</b><span>${esc(bl.line)}</span><small>${esc(bl.end)}</small></div>` : '';
+  const rows = L.length ? L.map(e => `<div class="logrow lk-${esc(String(e.k || '').replace(/[^a-z_]/g, ''))}"><span class="logt">${logStamp(e.t)}</span><span class="logm">${esc(LOG_MARK[e.k] || '>')}</span><span class="logx">${esc(e.txt)}</span></div>`).join('')
+    : '<p class="logempty">LOGBUCH.TXT ist leer. Hier landet, was am Rechner passiert.</p>';
+  scr.innerHTML = `<div class="logm-wrap">${head}${card}<div class="loglist" role="log" aria-label="Logbuch, neueste zuerst">${rows}</div></div>`;
+}
 /* ================= RETRO-PC: UPDATER + WIEDERGABE (v3.325, Story-Etappe S3 · B3) =================
    Pixel-Updates laufen jetzt am Retro-PC „Consuetudo IA 13“ statt im kleinen Gerät (docs/26-story-konzept.md, §3 Kapitel 1, §4 B3):
      Programm „Updater“ auf dem PX-OS-Desktop (rotes ! wenn ein Update fällig ist). Alle Wege zum Update führen hierher:
@@ -26394,7 +26444,7 @@ function updBurnEnd() {
 function updInstallScene() { return !!updOpen(() => updInstall(false)); }
 function updInstall(replay) {
   const scr = updScr(); if (!scr) return; updClear(); const F = fwState();
-  _upd.replay = !!replay; _upd.n = replay ? _upd.n : F.ready; _upd.phase = 'insert2'; updBusyUi(true); track('upd_install', { n: _upd.n, replay: replay ? 1 : 0 });
+  _upd.replay = !!replay; _upd.n = replay ? _upd.n : F.ready; _upd.phase = 'insert2'; updBusyUi(true); track('upd_install', { n: _upd.n, replay: replay ? 1 : 0 }); if (!replay && typeof sagaLog === 'function') sagaLog('upd_start', { n: _upd.n });
   scr.innerHTML = `<div class="updm"><span class="rhdr">PX> UPDATER · INSTALLIEREN</span><div class="updmsg"><span class="updfl burned" aria-hidden="true"></span><p>UPDATE ${_upd.n}<br>→ LAUFWERK B (PIXEL-VM)</p></div></div>`;
   if (rpcReduced()) return updInstallEnd();
   updDisk('b', 'in', true); updT(updInstallRun, UPD_MS.insert);
@@ -26641,12 +26691,13 @@ function rpcKeyGlobal() { if (!S.settings.keysetGlobal || !rpcCanSound()) return
 
 /* ----- Röhre & PX-OS (eigener Vollbild-Bereich) ----- */
 const RPC_TYPING = ['write', 'mon', 'klang']; // Programme, in denen die Tastatur unten erscheint
-const RPC_APPS = [{id: 'spiel', name: 'Spielwiese', ic: 'spiel'}, {id: 'write', name: 'Schreiben', ic: 'doc'}, {id: 'mon', name: 'Monster tippt', ic: 'pet'}, {id: 'klang', name: 'Klang', ic: 'spk'}, {id: 'maus', name: 'Kugelmaus', ic: 'mouse'}, {id: 'upd', name: 'Updater', ic: 'upd'}, {id: 'rep', name: 'Wiedergabe', ic: 'rep'}];   // v3.325: Updater + Wiedergabe (69-retro-pc-updater.js)
+const RPC_APPS = [{id: 'spiel', name: 'Spielwiese', ic: 'spiel'}, {id: 'write', name: 'Schreiben', ic: 'doc'}, {id: 'mon', name: 'Monster tippt', ic: 'pet'}, {id: 'klang', name: 'Klang', ic: 'spk'}, {id: 'maus', name: 'Kugelmaus', ic: 'mouse'}, {id: 'upd', name: 'Updater', ic: 'upd'}, {id: 'rep', name: 'Wiedergabe', ic: 'rep'}, {id: 'log', name: 'Logbuch', ic: 'log'}];   // v3.333: Logbuch (69-retro-pc-logbuch.js)   // v3.325: Updater + Wiedergabe (69-retro-pc-updater.js)
 const RPC_ICONS = {doc: '<path d="M7 3h14l5 5v21H7z M21 3v5h5 M11 14h11 M11 18h11 M11 22h8"/>', lotus: '<path d="M16 27c-6-1-10-5-11-10 5 0 9 2 11 6 2-4 6-6 11-6-1 5-5 9-11 10z M16 23c-3-3-3-9 0-15 3 6 3 12 0 15z"/>',
   spk: '<path d="M5 12h6l7-6v20l-7-6H5z M22 11c3 3 3 7 0 10 M25 8c5 5 5 11 0 16"/>', mouse: '<rect x="9" y="4" width="14" height="24" rx="7"/><path d="M16 4v10 M9 14h14"/>',
   disk: '<path d="M5 4h20l3 3v21H5z M10 4v8h12V4 M18 6v4 M8 28v-9h16v9 M11 22h10 M11 25h7"/><path d="M6 6h1" stroke-width="2"/>',   /* v3.282: 3½"-Diskette mit Schieber, Etikett-Zeilen, Schreibschutz */
   spiel: '<path d="M4 28h24 M7 28V10h5v18 M12 12l13 16 M7 10h5"/><path d="M22 6a3 3 0 1 0 0.1 0"/><path d="M20 14l2-2 2 2"/>',   /* v3.282: Spielwiese – Rutsche mit Ball */ kapsel: '<rect x="5" y="11" width="22" height="10" rx="5"/><path d="M16 11v10"/>',
   upd: '<path d="M4 4h24v24H4z"/><path d="M14 13a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M15 22h2v4h-2z"/><path d="M9 7h14 M16 7v2"/>',   /* v3.325: 5¼″-Diskette (Updater) */
+  log: '<path d="M8 3h12l5 5v21H8z M20 3v5h5 M12 13h9 M12 17h9 M12 21h6"/><path d="M4 9h4 M4 15h4 M4 21h4"/>',   /* v3.333: Logbuch (Textdatei mit Ringbindung) */
   rep: '<rect x="4" y="7" width="24" height="18"/><path d="M13 11v10l8-5z M4 11h3 M4 21h3 M25 11h3 M25 21h3"/>'};   /* Wiedergabe: Film mit Play */
 const rpcIcon = k => `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges">${RPC_ICONS[k] || ''}</svg>`;
 function rpcStopAll() { rpcHumStop(); clearTimeout(_rpc.monT); _rpc.monT = null; _rpc.monTok = null;  (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; _rpc.booting = false; _rpc.held.clear(); }
@@ -26680,7 +26731,7 @@ function rpcExit(instant) { // PX-OS beenden: zurück zur App
   if (instant || rpcReduced()) return done(); _rpc.exiting = true; const gl = document.getElementById('rpcglass'); if (gl) { gl.classList.remove('on'); gl.classList.add('offa'); } setTimeout(done, 450);
 }
 const RPC_HDR = {write: 'PX> SCHREIBEN', mon: 'PX> PIXELMONSTER TIPPT', klang: 'PX> KLANG\nWähle einen Klang und probiere die Tasten'};
-const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS', upd: 'UPDATER', rep: 'WIEDERGABE'};
+const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS', upd: 'UPDATER', rep: 'WIEDERGABE', log: 'LOGBUCH.TXT'};
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
   t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'VIRTUAL PIXEL MACHINE';   // v3.305: oben der Rechner, „PX-OS 1.0“ steht unten im grünen Bildschirm b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
@@ -26701,7 +26752,7 @@ function rpcRender() {
   const scr = document.getElementById('rpcscr'); if (!scr || !_rpc.power || _rpc.booting) return;
   if (_rpc.disk) return rpcDiskRender(); const app = _rpc.app;
   if (!app) { scr.innerHTML = rpcDeskHtml(); hydrate(scr); rpcConStart(scr); return; }
-  if (app === 'upd') return updRender(scr); if (app === 'rep') return repRender(scr);   // v3.325 (69-retro-pc-updater.js)
+  if (app === 'upd') return updRender(scr); if (app === 'rep') return repRender(scr); if (app === 'log') return logRender(scr);   // v3.333   // v3.325 (69-retro-pc-updater.js)
   if (app === 'maus') { scr.innerHTML = `<span class="rhdr">PX> KUGELMAUS\nRoll die Kugel, klick die Tasten</span><div class="rmw"><div class="rtb"><i class="rcab"></i><div class="rtbb"><button data-mb="l" aria-label="Linke Taste"></button><button data-mb="r" aria-label="Rechte Taste"></button></div><div id="rpcsock"><div id="rpcfluff"></div><div id="rpcball"></div></div><i class="rscr s1"></i><i class="rscr s2"></i></div><div class="rside"><button class="btn" id="rpcout">Kugel rausnehmen</button></div></div>`; rpcBall(scr); const o = scr.querySelector('#rpcout'); if (o) o.onclick = () => rpcFluff(); return; }
   if (app === 'klang') { const ks = rpcKeysetId(); scr.innerHTML = `<div class="rcol"><div class="rtop"><span class="rhdr">${esc(RPC_HDR.klang)}</span>\n\n` + Object.entries(RPC_KEYSETS).map(([id, k]) => `<span class="rfit${id === ks ? ' hv' : ''}" data-ks="${id}">${id === ks ? '> ' : '  '}${esc(k.name.toUpperCase())}</span>`).join('') + `</div><div class="rtext"><pre id="rpctxt"></pre></div></div>`; rpcTextRender(); return; }
   scr.innerHTML = `<div class="rcol"><div class="rtop"><span class="rhdr">${esc(RPC_HDR[app])}</span>\n</div><div class="rtext"><pre id="rpctxt"></pre></div></div>`; rpcTextRender();

@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### R1a – System-Logbuch (v3.333, ~19:20)
+1. Ideen-Runde 1 · 2. 05.12.2026 · 3. neu `69-retro-pc-logbuch.js`, `69-retro-pc-logbuch.css`, `tests/logbuch.test.js`; geändert `66-saga.js` (Kataloge, `sagaLogTrim`), `69-retro-pc.js` (Programm `log`), `69-retro-pc-updater.js` (Update-Start), `33-simulation-xp.js` (Meilenstein)
+4. `S.saga.log` wurde seit S4 geschrieben, aber nirgends angezeigt. 7. Programm „Logbuch“ am Retro-PC, Kapitel-Schutz beim Kürzen.
+9. Neues Symbol „Logbuch“ auf dem Retro-PC-Desktop. Nichts fällt weg.
+10. Playwright 390×844 und 844×390 angesehen; Wörter brachen mitten im Wort um (geerbtes `word-break`) – behoben.
+
 ### Q4 – Clean-Quest Feinschliff (v3.332, ~18:50)
 1. Q4 · 2. 05.12.2026 · 3. geändert `44-view-quests-clean.js` (Fokus-Rückgabe), `44-quests-clean.css` (44-px-Ziele), `84-view-settings.js` (Schalter), `tests/quests-clean.test.js`
 4. Clean nur im DEV-Pult. 7. Schalter für alle in den Einstellungen; Zugänglichkeit gemessen statt geschätzt (Playwright misst alle Knöpfe, Test prüft Kontraste aus dem CSS).

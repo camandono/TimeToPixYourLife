@@ -141,7 +141,7 @@ function updBurnEnd() {
 function updInstallScene() { return !!updOpen(() => updInstall(false)); }
 function updInstall(replay) {
   const scr = updScr(); if (!scr) return; updClear(); const F = fwState();
-  _upd.replay = !!replay; _upd.n = replay ? _upd.n : F.ready; _upd.phase = 'insert2'; updBusyUi(true); track('upd_install', { n: _upd.n, replay: replay ? 1 : 0 });
+  _upd.replay = !!replay; _upd.n = replay ? _upd.n : F.ready; _upd.phase = 'insert2'; updBusyUi(true); track('upd_install', { n: _upd.n, replay: replay ? 1 : 0 }); if (!replay && typeof sagaLog === 'function') sagaLog('upd_start', { n: _upd.n });
   scr.innerHTML = `<div class="updm"><span class="rhdr">PX> UPDATER · INSTALLIEREN</span><div class="updmsg"><span class="updfl burned" aria-hidden="true"></span><p>UPDATE ${_upd.n}<br>→ LAUFWERK B (PIXEL-VM)</p></div></div>`;
   if (rpcReduced()) return updInstallEnd();
   updDisk('b', 'in', true); updT(updInstallRun, UPD_MS.insert);

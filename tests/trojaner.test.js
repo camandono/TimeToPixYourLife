@@ -31,7 +31,8 @@ test('Update 2 scheitert: Port offen, Trojaner da, Update zählt als erledigt, L
   assert.equal(J(a, 'S.ui.portalShown'), 1);
   assert.match(scr(a), /MAGISCHER PORT[\s\S]*BESCHÄDIGT/);
   assert.match(a.ev(`document.getElementById('toasts').textContent`), /fehlgeschlagen/);
-  assert.deepEqual(J(a, 'S.saga.log.map(l => l.k)'), ['trojan_in', 'port']);
+  assert.deepEqual(J(a, "S.saga.log.map(l => l.k).filter(k => k !== 'upd_start')"), ['trojan_in', 'port']); // v3.333: Update-Start steht davor im Logbuch
+  assert.equal(J(a, "S.saga.log[0].k"), 'upd_start');
   assert.equal(J(a, `!!document.getElementById('mod')`), false);
   assert.match(J(a, 'fwOsTag(S.fw.ver)'), /BESCHÄDIGT/);
   click(a, '[data-upd="desk"]');

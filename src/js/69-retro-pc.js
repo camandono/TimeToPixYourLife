@@ -85,12 +85,13 @@ function rpcKeyGlobal() { if (!S.settings.keysetGlobal || !rpcCanSound()) return
 
 /* ----- Röhre & PX-OS (eigener Vollbild-Bereich) ----- */
 const RPC_TYPING = ['write', 'mon', 'klang']; // Programme, in denen die Tastatur unten erscheint
-const RPC_APPS = [{id: 'spiel', name: 'Spielwiese', ic: 'spiel'}, {id: 'write', name: 'Schreiben', ic: 'doc'}, {id: 'mon', name: 'Monster tippt', ic: 'pet'}, {id: 'klang', name: 'Klang', ic: 'spk'}, {id: 'maus', name: 'Kugelmaus', ic: 'mouse'}, {id: 'upd', name: 'Updater', ic: 'upd'}, {id: 'rep', name: 'Wiedergabe', ic: 'rep'}];   // v3.325: Updater + Wiedergabe (69-retro-pc-updater.js)
+const RPC_APPS = [{id: 'spiel', name: 'Spielwiese', ic: 'spiel'}, {id: 'write', name: 'Schreiben', ic: 'doc'}, {id: 'mon', name: 'Monster tippt', ic: 'pet'}, {id: 'klang', name: 'Klang', ic: 'spk'}, {id: 'maus', name: 'Kugelmaus', ic: 'mouse'}, {id: 'upd', name: 'Updater', ic: 'upd'}, {id: 'rep', name: 'Wiedergabe', ic: 'rep'}, {id: 'log', name: 'Logbuch', ic: 'log'}];   // v3.333: Logbuch (69-retro-pc-logbuch.js)   // v3.325: Updater + Wiedergabe (69-retro-pc-updater.js)
 const RPC_ICONS = {doc: '<path d="M7 3h14l5 5v21H7z M21 3v5h5 M11 14h11 M11 18h11 M11 22h8"/>', lotus: '<path d="M16 27c-6-1-10-5-11-10 5 0 9 2 11 6 2-4 6-6 11-6-1 5-5 9-11 10z M16 23c-3-3-3-9 0-15 3 6 3 12 0 15z"/>',
   spk: '<path d="M5 12h6l7-6v20l-7-6H5z M22 11c3 3 3 7 0 10 M25 8c5 5 5 11 0 16"/>', mouse: '<rect x="9" y="4" width="14" height="24" rx="7"/><path d="M16 4v10 M9 14h14"/>',
   disk: '<path d="M5 4h20l3 3v21H5z M10 4v8h12V4 M18 6v4 M8 28v-9h16v9 M11 22h10 M11 25h7"/><path d="M6 6h1" stroke-width="2"/>',   /* v3.282: 3½"-Diskette mit Schieber, Etikett-Zeilen, Schreibschutz */
   spiel: '<path d="M4 28h24 M7 28V10h5v18 M12 12l13 16 M7 10h5"/><path d="M22 6a3 3 0 1 0 0.1 0"/><path d="M20 14l2-2 2 2"/>',   /* v3.282: Spielwiese – Rutsche mit Ball */ kapsel: '<rect x="5" y="11" width="22" height="10" rx="5"/><path d="M16 11v10"/>',
   upd: '<path d="M4 4h24v24H4z"/><path d="M14 13a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M15 22h2v4h-2z"/><path d="M9 7h14 M16 7v2"/>',   /* v3.325: 5¼″-Diskette (Updater) */
+  log: '<path d="M8 3h12l5 5v21H8z M20 3v5h5 M12 13h9 M12 17h9 M12 21h6"/><path d="M4 9h4 M4 15h4 M4 21h4"/>',   /* v3.333: Logbuch (Textdatei mit Ringbindung) */
   rep: '<rect x="4" y="7" width="24" height="18"/><path d="M13 11v10l8-5z M4 11h3 M4 21h3 M25 11h3 M25 21h3"/>'};   /* Wiedergabe: Film mit Play */
 const rpcIcon = k => `<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges">${RPC_ICONS[k] || ''}</svg>`;
 function rpcStopAll() { rpcHumStop(); clearTimeout(_rpc.monT); _rpc.monT = null; _rpc.monTok = null;  (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; _rpc.booting = false; _rpc.held.clear(); }
@@ -124,7 +125,7 @@ function rpcExit(instant) { // PX-OS beenden: zurück zur App
   if (instant || rpcReduced()) return done(); _rpc.exiting = true; const gl = document.getElementById('rpcglass'); if (gl) { gl.classList.remove('on'); gl.classList.add('offa'); } setTimeout(done, 450);
 }
 const RPC_HDR = {write: 'PX> SCHREIBEN', mon: 'PX> PIXELMONSTER TIPPT', klang: 'PX> KLANG\nWähle einen Klang und probiere die Tasten'};
-const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS', upd: 'UPDATER', rep: 'WIEDERGABE'};
+const RPC_TITLE = {write: 'SCHREIBEN', mon: 'MONSTER TIPPT', klang: 'KLANG', maus: 'KUGELMAUS', upd: 'UPDATER', rep: 'WIEDERGABE', log: 'LOGBUCH.TXT'};
 function rpcBar() {
   const t = document.getElementById('rpctitle'), b = document.getElementById('rpcback'), ph = document.getElementById('rpcphos'); if (!t) return;
   t.textContent = _rpc.app ? 'PX> ' + RPC_TITLE[_rpc.app] : 'VIRTUAL PIXEL MACHINE';   // v3.305: oben der Rechner, „PX-OS 1.0“ steht unten im grünen Bildschirm b.style.visibility = _rpc.app || _rpc.disk ? 'visible' : 'hidden'; ph.textContent = _rpc.phos === 'g' ? 'GRÜN' : 'BERNSTEIN';
@@ -145,7 +146,7 @@ function rpcRender() {
   const scr = document.getElementById('rpcscr'); if (!scr || !_rpc.power || _rpc.booting) return;
   if (_rpc.disk) return rpcDiskRender(); const app = _rpc.app;
   if (!app) { scr.innerHTML = rpcDeskHtml(); hydrate(scr); rpcConStart(scr); return; }
-  if (app === 'upd') return updRender(scr); if (app === 'rep') return repRender(scr);   // v3.325 (69-retro-pc-updater.js)
+  if (app === 'upd') return updRender(scr); if (app === 'rep') return repRender(scr); if (app === 'log') return logRender(scr);   // v3.333   // v3.325 (69-retro-pc-updater.js)
   if (app === 'maus') { scr.innerHTML = `<span class="rhdr">PX> KUGELMAUS\nRoll die Kugel, klick die Tasten</span><div class="rmw"><div class="rtb"><i class="rcab"></i><div class="rtbb"><button data-mb="l" aria-label="Linke Taste"></button><button data-mb="r" aria-label="Rechte Taste"></button></div><div id="rpcsock"><div id="rpcfluff"></div><div id="rpcball"></div></div><i class="rscr s1"></i><i class="rscr s2"></i></div><div class="rside"><button class="btn" id="rpcout">Kugel rausnehmen</button></div></div>`; rpcBall(scr); const o = scr.querySelector('#rpcout'); if (o) o.onclick = () => rpcFluff(); return; }
   if (app === 'klang') { const ks = rpcKeysetId(); scr.innerHTML = `<div class="rcol"><div class="rtop"><span class="rhdr">${esc(RPC_HDR.klang)}</span>\n\n` + Object.entries(RPC_KEYSETS).map(([id, k]) => `<span class="rfit${id === ks ? ' hv' : ''}" data-ks="${id}">${id === ks ? '> ' : '  '}${esc(k.name.toUpperCase())}</span>`).join('') + `</div><div class="rtext"><pre id="rpctxt"></pre></div></div>`; rpcTextRender(); return; }
   scr.innerHTML = `<div class="rcol"><div class="rtop"><span class="rhdr">${esc(RPC_HDR[app])}</span>\n</div><div class="rtext"><pre id="rpctxt"></pre></div></div>`; rpcTextRender();

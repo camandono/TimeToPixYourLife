@@ -4,6 +4,12 @@
 
 ---
 
+## v3.333 – Ideen-Runde 1: System-Logbuch LOGBUCH.TXT am Retro-PC (05.12.2026)
+
+- Neues Retro-PC-Programm **„Logbuch“** (`69-retro-pc-logbuch.js`, CSS `69-retro-pc-logbuch.css`): zeigt `S.saga.log` als LOGBUCH.TXT, neueste zuerst, mit Datum/Uhrzeit und Zeichen je Art (`*` Kapitel, `!` Fehler, `~` Trojaner, `+` Holzpferd, `#` Bericht). Zähler „HOLZPFERDE x/12“, sobald der Trojaner da ist. Ruhig: kein Popup, kein Ton.
+- `sagaLog` (66-saga.js): neue Kataloge `upd_start`, `stage`, `horse`, `horse_all`, `build`, `pxy_on`, `pxy_off`, `dpx`, `finale`, `trojan_say`. Höchstens 200 Einträge, **Kapitel-Einträge bleiben immer** (`sagaLogTrim`, `SAGA_LOG_KEEP`). Nach Update, Meilenstein, Bericht oder Holzpferd kommentiert der Trojaner manchmal frech (40 %).
+- Eingetragen werden jetzt auch der **Start jedes Updates** (`updInstall`) und **Stufen-Meilensteine** ab Stufe 2 (`evolve`, nur beim ersten Erreichen).
+
 ## v3.332 – Clean-Quest Q4: Feinschliff, Zugänglichkeit, Schalter in den Einstellungen (05.12.2026)
 
 - **Einstellungen → Gerät & Display → „Quest-Ansicht“**: Pixel oder Clean, für alle Spieler (vorher nur DEV-Pult). Ereignis `quest_design`.
