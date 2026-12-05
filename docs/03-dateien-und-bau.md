@@ -243,6 +243,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `83-views-stats-diary-money-trophies.js` | STATISTIK & VERLAUF |
 | `84-view-settings.js` | EINSTELLUNGEN |
 | `85-view-games.js` | SPIELE |
+| `85-spiele-kern.js` | v3.315: SPIEL-KERN für alle Minispiele: Sitzung (`gkBegin`/`gkEnd`, `gkNext` statt `requestAnimationFrame`, Doppelstart-Sperre), Bereit-/Pause-Schicht (`gkPause`/`gkResume`, Auto-Pause im Hintergrund), Statistik `S.gameStats` und Medaillen Bronze/Silber/Gold (`GAME_META`, `gkRecord`) |
 | `85-spiele-schnitt-hopser.js` | MINISPIELE (Andis Prototypen, v3.263): Pixel-Schnitt (Fruit-Slice, `gameSlice`) und Pixel-Hopser (Doodle-Hüpfen mit Neigung, `gameDoodle`); Rekorde `S.stats.bestSlice`/`bestDoodle` |
 | `85-spiele-stick-bridge.js` | v3.309: STICK BRIDGE (`gameStickBridge`, ersetzt Pixel-Pong): Stock wachsen lassen, Brücke über den Abgrund, Pixelmon als Läufer mit Camping-Rucksack (`sbPack`/`sbRunner`), Inseln (`sbIsland`), roter „Perfekt“-Punkt; Rekord `S.stats.bestBridge` |
 | `85-spiele-snake-lcd.js` | v3.313: SNAKE auf dem Gerätedisplay (`gameSnake`, durchsichtige Schicht über dem LCD von Ei/Konsole, Wischen/Steuerkreuz, `snkNew/snkStep`, Sperre außerhalb via `body.snakeplay`); Rekord `S.stats.bestSnake` |

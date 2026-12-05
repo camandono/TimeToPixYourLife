@@ -4,6 +4,19 @@
 
 ---
 
+## v3.315 – Spiel-Kern: Bereit, Pause, Medaillen und Statistik für alle Minispiele (05.12.2026)
+
+- **Neuer Spiel-Kern** (`src/js/85-spiele-kern.js`) für Pixel-Regen, Stick Bridge, Pixel-Schnitt, Pixel-Hopser und Pixel-Snake. Die Spielregeln bleiben, der Rahmen ist jetzt für alle gleich:
+  - **„Bereit?“ – Tippen zum Starten:** Fenster-Spiele warten nach dem Öffnen, zeigen Rekord und Medaillen; Leertaste/Enter startet auch.
+  - **Pause:** Knopf „II“ in der Kopfzeile, Taste P/Esc, und **automatisch, wenn die App in den Hintergrund geht** (vorher lief das Spiel weiter). Snake pausiert ebenso und setzt per Tippen, Steuerkreuz oder Enter mit kurzer Bereit-Phase fort.
+  - **Sitzung:** Spielschleifen planen über `gkNext()`; eine Schleife aus einer beendeten Sitzung läuft nie weiter. Ein zweiter Start innerhalb von 450 ms wird ignoriert (keine doppelte Energie).
+  - **Statistik und Medaillen:** `S.gameStats` (Runden, Rekord, letzte Runde, Summe). Bronze/Silber/Gold je Spiel mit einmaligem Bonus (5/10/20 Münzen, außerhalb des Spiele-Tagesdeckels). Das Ergebnis-Fenster zeigt „NEUER REKORD“ mit dem alten Bestwert oder den Abstand zum Rekord, neue Medaillen und das nächste Ziel; die Spielkarten zeigen Medaillen, Rekord, Runden und das nächste Ziel.
+  - Neue Erfolge: „Auf dem Treppchen“, „Goldene Pfote“, „Allrounder“ (Gruppe Pflege & Spiel).
+- **Fehler behoben – Pixel-Regen:** Gefangen wird jetzt entlang des ganzen Fallwegs eines Bildes (`catchHit`). Vorher zählte nur die Endposition, bei schnellem Regen oder ruckelndem Bild (z. B. 30 Bilder/s) flog Essen durch das Pixelmonster hindurch. Die Fallgeschwindigkeit hat jetzt einen Deckel (`CATCH_VMAX`), vorher wuchs sie ohne Grenze.
+- Tests: neu `tests/spiele-kern.test.js` (6 Tests); `tests/minispiele.test.js` tippt jetzt erst „Tippen zum Starten“ an, sonst würde das Spiel im Bereit-Bildschirm warten.
+
+---
+
 ## v3.314 – Test „Bildschirmschoner“ wieder grün (05.12.2026)
 
 - `tests/bildschirmschoner.test.js`: Der Bau-Test prüfte, dass `appBack()` in `74-patches-v3.33-v3.50.js` mit der Zerstörungs-Zeile (`_cz`) **beginnt**. Seit v3.313 steht davor die Snake-Zeile (`snkBack`), der Test war rot und brach den APK-Bau ab. Jetzt dürfen vor der `_cz`-Zeile weitere Zeilen stehen; die Reihenfolge Zerstörung → Bildschirmschoner wird weiter geprüft. Am Spiel ändert sich nichts.

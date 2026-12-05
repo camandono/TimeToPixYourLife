@@ -69,25 +69,33 @@ function gameSnake() {
   const hit = (q, b) => q.x >= b[0] && q.x < b[0] + b[2] && q.y >= b[1] && q.y < b[1] + b[3];
   cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!_snk) return;
     if (s.phase === 'menu') { const q = pt(e); if (hit(q, SNK_BTN.start)) snkStart(); else if (hit(q, SNK_BTN.end)) snkQuit(); return; }
+    if (s.phase === 'pause') { snkResume(); return; }
     s.down = true; s.sx = e.clientX; s.sy = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (er) { logErr('snk:cap', er); } });
   cv.addEventListener('pointermove', e => { if (!s.down || (s.phase !== 'play' && s.phase !== 'ready')) return; e.preventDefault();
     const dx = e.clientX - s.sx, dy = e.clientY - s.sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < SNK.SWIPE) return;
     if (Math.abs(dx) > Math.abs(dy)) snkTurn(s.g, Math.sign(dx), 0); else snkTurn(s.g, 0, Math.sign(dy)); s.sx = e.clientX; s.sy = e.clientY; });
   const up = () => { s.down = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   s.keyFn = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, m = {ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0]}[k];
-    if (m) { e.preventDefault(); if (s.phase === 'play' || s.phase === 'ready') snkTurn(s.g, m[0], m[1]); }
-    else if ((k === 'Enter' || k === ' ') && s.phase === 'menu') { e.preventDefault(); snkStart(); } else if (k === 'Escape') snkBack(); };
+    if (m) { e.preventDefault(); if (s.phase === 'pause') snkResume(); else if (s.phase === 'play' || s.phase === 'ready') snkTurn(s.g, m[0], m[1]); }
+    else if ((k === 'Enter' || k === ' ') && s.phase === 'menu') { e.preventDefault(); snkStart(); }
+    else if ((k === 'Enter' || k === ' ' || k === 'p') && s.phase === 'pause') { e.preventDefault(); snkResume(); }
+    else if (k === 'p') { e.preventDefault(); snkPause(); } else if (k === 'Escape') snkBack(); };
   window.addEventListener('keydown', s.keyFn);
   slot.appendChild(cv); taktAdd('snake', snkFrame); snkDraw();
 }
 function snkAttach(slot) { if (_snk && slot && _snk.cv.parentNode !== slot) slot.appendChild(_snk.cv); }
 function snkStart() { const s = _snk; if (!s || s.phase !== 'menu') return; s.phase = 'ready'; s.wait = 0; s.played = true; sfx('ok'); playMusic('game'); }
-function snkKey(k) { const s = _snk; if (!s) return false; const m = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[k]; if (m && (s.phase === 'play' || s.phase === 'ready')) snkTurn(s.g, m[0], m[1]); return true; }
+function snkKey(k) { const s = _snk; if (!s) return false; const m = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[k]; if (m && s.phase === 'pause') snkResume(); else if (m && (s.phase === 'play' || s.phase === 'ready')) snkTurn(s.g, m[0], m[1]); return true; }
+/* v3.315: Pause – automatisch, wenn die App in den Hintergrund geht, oder per Taste P. Fortsetzen per Tippen, Steuerkreuz oder Enter;
+   danach kommt wieder die kurze Bereit-Phase (700 ms), damit niemand blind in die Wand fährt. */
+function snkPause() { const s = _snk; if (!s || (s.phase !== 'play' && s.phase !== 'ready')) return false; s.phase = 'pause'; s.down = false; s.g.queue = []; bgMusic(); snkDraw(); return true; }
+function snkResume() { const s = _snk; if (!s || s.phase !== 'pause') return false; s.phase = 'ready'; s.wait = 0; s.last = 0; sfx('ok'); playMusic('game'); return true; }
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) snkPause(); });
 function snkBack() { if (!_snk) return false; snkQuit(); return true; }
 function snkQuit() { const s = _snk; if (!s) return; if (s.phase === 'dead') return; if (s.g.score > 0) snkFinish(); else snkEnd(); }
 function snkEnd() {
   const s = _snk; if (!s) return; _snk = null; taktDel('snake'); window.removeEventListener('keydown', s.keyFn);
-  document.body.classList.remove('snakeplay'); if (s.cv.parentNode) s.cv.remove();
+  document.body.classList.remove('snakeplay'); if (s.cv.parentNode) s.cv.remove(); if (GK.id === 'snake' && !s.g.score) gkEnd();   // mit Punkten beendet gameResult die Sitzung
   if (!s.played && S.pet) { S.pet.st.energy = Math.min(100, S.pet.st.energy + 10); save(); }   // nur Menü angesehen → Energie zurück
   bgMusic();
 }
@@ -135,6 +143,7 @@ function snkDraw() {
   } else s.parts.forEach(q => R(c, q.x, q.y, 2, 2, q.col));
   snkText(c, String(g.score), 2, 2, '#ffffff', 1, O); const lv = 'L' + g.level; snkText(c, lv.replace('L', 'L'), W - snkTW(lv) - 2, 2, '#ffe14f', 1, O);
   if (g.combo >= 3 && Date.now() - g.lastEat < SNK.COMBO_MS && s.phase === 'play') snkText(c, 'X' + g.combo, 2, 9, '#ff8fc7', 1, O);
+  if (s.phase === 'pause') { c.fillStyle = 'rgba(26,16,48,.72)'; c.fillRect(10, 20, 60, 24); snkText(c, 'PAUSE', Math.round((W - snkTW('PAUSE', 2)) / 2), 23, '#ffe14f', 2, O); snkText(c, 'TIPPEN', Math.round((W - snkTW('TIPPEN')) / 2), 36, '#ffffff', 1, O); }
   if (s.phase === 'dead') snkText(c, 'GAME OVER', Math.round((W - snkTW('GAME OVER')) / 2), 29, '#ffffff', 1, O);
   if (s.phase === 'menu') {
     c.fillStyle = 'rgba(26,16,48,.72)'; c.fillRect(4, 3, 72, 58); R(c, 4, 3, 72, 1, '#ffcf3f'); R(c, 4, 60, 72, 1, '#ffcf3f'); R(c, 4, 3, 1, 58, '#ffcf3f'); R(c, 75, 3, 1, 58, '#ffcf3f');

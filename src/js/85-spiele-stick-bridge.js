@@ -119,7 +119,7 @@ function gameStickBridge() {
     if (phase !== 'drop') sbRunner(ctx, petX - camX, FEET - (up ? 1 : 0), mood, f, walking && f % 8 < 4, walking ? (up ? 1 : 0) : 0);
     fx.forEach(q => { R(ctx, sx(q.x), q.y, q.l > 12 ? 2 : 1, q.l > 12 ? 2 : 1, q.c); });
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = msgT > 0 ? msg : 'REKORD ' + Math.max(best, score);
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }

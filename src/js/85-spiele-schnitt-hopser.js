@@ -56,9 +56,9 @@ function gameSlice() {
     ctx.restore(); if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash / 12})`; ctx.fillRect(0, 0, 80, 100); }
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = '♥'.repeat(Math.max(0, lives));
     if (lives <= 0 && !over) { over = true; const rec = score > (S.stats.bestSlice || 0); S.stats.bestSlice = Math.max(S.stats.bestSlice || 0, score); cancelAnimationFrame(gameRAF); setTimeout(() => { bgMusic(); gameResult('slice', 'Pixel-Schnitt', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, score * 2), Math.min(30, 8 + score), Math.min(20, 3 + Math.floor(score / 2)), {hunger: Math.min(15, score), score}); }, 500); return; }
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }
 
 /* ---------- PIXEL-HOPSER ---------- */
@@ -98,7 +98,7 @@ function gameDoodle() {
     if (px < 8) miniPet(ctx, px + 90, py, mood, f); else if (px > 72) miniPet(ctx, px - 90, py, mood, f);
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'HÖHE ' + score + ' m'; if (h2) h2.textContent = 'REKORD ' + Math.max(best, score);
     if (py > 112 && !over) { over = true; const rec = score > best; S.stats.bestDoodle = Math.max(best, score); cancelAnimationFrame(gameRAF); sfx('no'); setTimeout(() => { bgMusic(); gameResult('doodle', 'Pixel-Hopser', `${score} m${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, Math.floor(score / 4)), Math.min(30, 8 + Math.floor(score / 10)), Math.min(20, 3 + Math.floor(score / 20)), {score}); }, 500); return; }
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }
