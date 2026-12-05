@@ -132,6 +132,7 @@ Im **selben Commit** wie die Code-Änderung:
 - Neuer `localStorage`-Schlüssel, neues Zustand-/Render-/Hook-Muster → `docs/04-spielstand.md` und `docs/02-architektur.md` aktualisieren.
 - Schuld abgebaut oder neu geschaffen → Abschnitt „Bekannte Schulden“ in `docs/02-architektur.md` aktualisieren, `node scripts/lint.js --update` laufen lassen (Baseline kleiner, nie größer).
 - Behauptungen in der Doku nie aus dem Gedächtnis ändern — im Code nachprüfen.
+- **Neue Funktionen prüfen, ob sie zum Story-Konzept passen, und das Konzept bei Änderungen mitpflegen** (`docs/26-story-konzept.md`: Status-Tabelle, Offene Punkte, Ideenliste).
 
 ## 9. Einheitliche Begriffe (Glossar)
 

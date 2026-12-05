@@ -70,6 +70,7 @@ PixelYou ist ein **Vanilla-JS-Habit-Tracker ohne Framework, ohne Bundler, ohne `
 - `docs/17-quests.md` — der Quest-Bereich komplett: Datenmodell, Planung, Abhaken, Ansicht, Fenster, Erweitern
 - `docs/18-retro-pc.md` — Retro-PC: Klangprofile, Röhre, Kugelmaus, Disketten, offene Etappen
 - `docs/24-minispiele.md` — Minispiele: Regeln, Spiel-Kern (`gkNext`, Bereit/Pause), Medaillen, neues Spiel einbauen
+- `docs/26-story-konzept.md` — **Langfristiges Ziel:** Story „Retro-PC bis 3D“, Clean-Quests, Gameboard, Ideenliste, Etappen-Status. Neue Funktionen daran prüfen.
 - `docs/21-pxy-konsole.md` — PXY-Konsole: Tastenbelegung, Display-Raster 480×272, Spiele-Schnittstelle (`pxyRegisterGame`)
 - `docs/20-arbeitsmodus.md` — Schnellmodus (nur einbauen) vs. Vollmodus (einbauen + testen), Modus-Frage, sofortige Lieferung der Dateien
 - `docs/19-release.md` — Play-Store-Release: Upload-Schlüssel, Release-Workflow, Datenschutz-/Data-Safety-Angaben, Prüfliste, Rückweg

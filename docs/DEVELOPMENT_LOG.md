@@ -65,3 +65,8 @@
 1. C-008 · 3. `61-training-cuddle.js`, neu `tests/listener-lecks.test.js` · 7. Listener meldet sich nach dem Schließen ab · 10./11. Test vorher rot reproduziert, danach grün; volle Suite siehe TESTING.
 
 **~13:15 Abschlusskontrolle:** volle Suite 594/594 grün, Lint ohne neue Altlasten (Wrapper 18), Android-Bau auf GitHub grün (Lauf 47521060662). Abschlussbericht: `docs/25-bericht-minispiele-2026-12.md`.
+
+## 05.12.2026 – Story „Retro-PC bis 3D“, Clean-Quests, Gameboard (Auftrag von Andi, Gesamtprompt)
+
+**14:30 Start.** Arbeitsbranch `claude/project-thread-7pt0pj` auf Basis der Minispiel-Überarbeitung (`claude/project-thread-p5qhj8`, v3.322), weil sich das Gameboard mit `GAME_META`/`S.gameStats` überschneidet.
+**K – Konzeptdatei:** `docs/26-story-konzept.md` angelegt (Nummer 26, da 24/25 belegt): Bestand, Entscheidungen, Story, Technik, Animationen, Clean-Quests, Gameboard, vollständige Ideenliste, Status-Tabelle, Fertig-Kriterien, Abgleich mit dem Code, Offene Punkte. Verlinkt in `docs/00`, `docs/README.md`; Regel in `docs/01` §8 ergänzt. Reine Doku, keine Versionsänderung. Lint grün.
