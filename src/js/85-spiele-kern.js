@@ -12,7 +12,7 @@
  *    (Erfolge wie „Fangkünstler“ hängen daran).
  * Snake läuft auf dem Gerätedisplay und hat eigene Bereit-/Pause-Phasen (85-spiele-snake-lcd.js), nutzt aber Sitzung und Statistik. */
 const GAME_META = {
-  catch: {name: 'Pixel-Regen', unit: 'Punkte', best: 'bestCatch', medals: [10, 25, 45]},
+  catch: {name: 'Pixel-Regen', unit: 'Punkte', best: 'bestCatch', medals: [12, 35, 70]},
   bridge: {name: 'Stick Bridge', unit: 'Punkte', best: 'bestBridge', medals: [6, 15, 30]},
   snake: {name: 'Pixel-Snake', unit: 'Snacks', best: 'bestSnake', medals: [8, 20, 40]},
   slice: {name: 'Pixel-Schnitt', unit: 'Punkte', best: 'bestSlice', medals: [15, 40, 80]},
@@ -69,6 +69,8 @@ function gkRecord(id, score) {
 function gkNextGoal(id) { const m = GAME_META[id], o = gkStat(id); if (!m) return null; const i = m.medals.findIndex(v => o.best < v); return i < 0 ? null : {medal: i + 1, at: m.medals[i]}; }
 function gkMedalHtml(n, size = 14) { const M = MEDALS[n]; return `<span class="gmed${M ? '' : ' off'}" style="--mc:${M ? M.col : '#55506a'};--mh:${M ? M.hi : '#7a7590'};width:${size}px;height:${size}px" title="${M ? M.name : 'noch keine Medaille'}"></span>`; }
 function gkMedalRow(id) { const o = gkStat(id); return [1, 2, 3].map(k => gkMedalHtml(o.medal >= k ? k : 0)).join(''); }
+/* v3.316: Medaillen über alle Spiele (für die Kopfzeile im „Spielen“-Fenster) */
+function gkMedalTotal() { const ids = Object.keys(GAME_META); return {have: ids.reduce((n, k) => n + (gkStat(k).medal || 0), 0), max: ids.length * 3}; }
 /* Zeile für die Spielkarte im „Spielen“-Fenster */
 function gkCardInfo(id) {
   const m = GAME_META[id]; if (!m) return ''; const o = gkStat(id), g = gkNextGoal(id), u = m.unit === 'm' ? ' m' : '';

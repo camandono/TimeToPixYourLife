@@ -4,6 +4,19 @@
 
 ---
 
+## v3.316 – Spielgefühl: Serien, Herzen, Perfekt-Serie, Rekord-Linie (05.12.2026)
+
+- **Pixel-Regen** liegt jetzt in einer eigenen Datei (`src/js/85-spiele-regen.js`, vorher in `85-view-games.js`), wie die anderen Spiele.
+  - **Serie:** Jedes gefangene Essen ohne Treffer zählt die Serie hoch; ab 8 zählt jedes Essen doppelt, ab 20 dreifach (Anzeige „×2/×3“ in der Kopfzeile, „SERIE x2“ beim Aufstieg). Ein Treffer setzt sie zurück – Ausweichen lohnt sich jetzt, nicht nur Fangen.
+  - **Herz:** Fehlt ein Leben, fällt selten ein Herz (+1 Leben, höchstens 3).
+  - Aufsteigende Punktzahlen, kurzes Wackeln bei einem Treffer, beste Serie im Ergebnis. Medaillen-Schwellen an die Serie angepasst: 12/35/70.
+- **Stick Bridge – Perfekt-Serie:** Mehrere „PERFEKT“ hintereinander geben je +1 extra (bis +3), mit größerem Funkenregen (`sbRunBonus`).
+- **Pixel-Hopser – Rekord-Linie:** Eine gestrichelte Linie zeigt die Höhe des bisherigen Rekords; wer sie überholt, bekommt ein blinkendes „REKORD!“.
+- **Spielen-Fenster:** Medaillen-Summe über alle Spiele („Medaillen: N von 15“).
+- Tests: `tests/spiele-kern.test.js` um 2 Tests erweitert; der Ergebnis-Test erwartet die neue Silber-Schwelle 35.
+
+---
+
 ## v3.315 – Spiel-Kern: Bereit, Pause, Medaillen und Statistik für alle Minispiele (05.12.2026)
 
 - **Neuer Spiel-Kern** (`src/js/85-spiele-kern.js`) für Pixel-Regen, Stick Bridge, Pixel-Schnitt, Pixel-Hopser und Pixel-Snake. Die Spielregeln bleiben, der Rahmen ist jetzt für alle gleich:

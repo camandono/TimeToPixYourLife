@@ -86,7 +86,7 @@ test('Ergebnis-Fenster zeigt neuen Rekord mit altem Bestwert und die neue Medail
   a.ev(`S.stats.bestCatch = 12; gameResult('catch', 'Pixel-Regen', '12 Punkte', 24, 10, 5, {score: 12}); null`);
   const txt = a.w.document.getElementById('mbody').textContent;
   assert.match(txt, /NEUER REKORD/); assert.match(txt, /vorher 4/); assert.match(txt, /Bronze-Medaille/);
-  assert.match(txt, /Nächstes Ziel: Silber ab 25/);
+  assert.match(txt, /Nächstes Ziel: Silber ab 35/);
   assert.equal(a.ev('GK.id'), null, 'Sitzung nach dem Ergebnis beendet');
   a.ev('closeModal(); gamesModal()');
   assert.match(a.w.document.getElementById('mbody').textContent, /Rekord 12 · 1× gespielt/);
@@ -109,5 +109,29 @@ test('Pixel-Snake: Pause im Hintergrund, Fortsetzen per Steuerkreuz', async () =
   a.ev(`snkKey('up')`); assert.equal(a.ev('_snk.phase'), 'ready', 'Steuerkreuz setzt fort (mit Bereit-Phase)');
   a.ev('snkQuit()');
   assert.equal(a.ev('snkActive()'), false); assert.equal(a.ev('GK.id'), null);
+  assert.deepEqual(a.jsErrors, []);
+});
+
+test('v3.316 Spielgefühl: Serie bei Pixel-Regen, Perfekt-Serie bei Stick Bridge, Medaillen-Summe', async () => {
+  const a = await app();
+  assert.deepEqual([0, 7, 8, 19, 20, 50].map(n => a.ev(`catchMult(${n})`)), [1, 1, 2, 2, 3, 3]);
+  assert.equal(a.ev('catchGain(false, 0)'), 1, 'erstes Essen: 1 Punkt');
+  assert.equal(a.ev('catchGain(false, 7)'), 2, 'das 8. Essen der Serie zählt doppelt');
+  assert.equal(a.ev('catchGain(true, 19)'), 15, 'Gold in der ×3-Serie');
+  assert.deepEqual([0, 1, 2, 3, 4, 9].map(n => a.ev(`sbRunBonus(${n})`)), [0, 0, 1, 2, 3, 3]);
+  a.ev(`S.gameStats = {}; gkRecord('bridge', 16); null`);
+  assert.equal(a.ev('JSON.stringify(gkMedalTotal())'), JSON.stringify({ have: 2, max: 15 }));
+  a.ev('gamesModal()'); assert.match(a.w.document.getElementById('mbody').textContent, /Medaillen: 2 von 15/); a.ev('closeModal()');
+  assert.deepEqual(a.jsErrors, []);
+});
+
+test('v3.316 Pixel-Regen läuft nach dem Start und endet ohne Fehler', async () => {
+  const a = await app();
+  a.ev(`startGame('catch')`);
+  a.w.document.getElementById('gov').dispatchEvent(new a.w.MouseEvent('pointerdown', { bubbles: true, cancelable: true }));
+  await sleep(600);
+  assert.match(a.w.document.getElementById('ghud1').textContent, /PUNKTE \d+/);
+  assert.match(a.w.document.getElementById('ghud2').textContent, /♥/);
+  a.ev('closeModal()'); await sleep(100);
   assert.deepEqual(a.jsErrors, []);
 });

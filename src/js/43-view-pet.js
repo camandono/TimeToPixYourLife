@@ -178,7 +178,7 @@ function gamesModal() {
   if (!needAlive()) return; const p = S.pet;
   const card = (id, title, desc, spr, cols, extra = '') => `<button class="gamecard" data-game="${id}">${ic(spr, cols, 48)}<div class="grow"><b class="px" style="font-size:9px">${title}</b><br>${desc}${extra}</div></button>`;
   const toys = ITEMS.filter(i => i.type === 'toy' && S.owned[i.id]);
-  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie.</p>
+  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie. · Medaillen: ${gkMedalTotal().have} von ${gkMedalTotal().max}</p>
    ${card('catch', 'PIXEL-REGEN', 'Fang mit deinem Pixelmonster das Essen vom Himmel. Weich Häufchen und Steinen aus!', 'apple', ['#ff3d3d', '#3fb950'], gkCardInfo('catch'))}
    ${card('bridge', 'STICK BRIDGE', 'Halte gedrückt, bis der Stock lang genug ist, und lass los: Dein Pixelmonster läuft mit Rucksack über die Brücke. Roter Punkt = perfekt!', 'bridge', ['#8a5a2a', '#e0a85a', '#3fb950'], gkCardInfo('bridge'))}
    ${card('snake', 'PIXEL-SNAKE', 'Snake direkt auf dem Display von Ei oder Konsole: wischen oder Steuerkreuz, Snacks futtern, wachsen – und nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], gkCardInfo('snake'))}

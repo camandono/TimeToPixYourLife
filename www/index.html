@@ -6516,7 +6516,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.315';
+const APP_VERSION = '3.316';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -12857,7 +12857,7 @@ function gamesModal() {
   if (!needAlive()) return; const p = S.pet;
   const card = (id, title, desc, spr, cols, extra = '') => `<button class="gamecard" data-game="${id}">${ic(spr, cols, 48)}<div class="grow"><b class="px" style="font-size:9px">${title}</b><br>${desc}${extra}</div></button>`;
   const toys = ITEMS.filter(i => i.type === 'toy' && S.owned[i.id]);
-  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie.</p>
+  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie. · Medaillen: ${gkMedalTotal().have} von ${gkMedalTotal().max}</p>
    ${card('catch', 'PIXEL-REGEN', 'Fang mit deinem Pixelmonster das Essen vom Himmel. Weich Häufchen und Steinen aus!', 'apple', ['#ff3d3d', '#3fb950'], gkCardInfo('catch'))}
    ${card('bridge', 'STICK BRIDGE', 'Halte gedrückt, bis der Stock lang genug ist, und lass los: Dein Pixelmonster läuft mit Rucksack über die Brücke. Roter Punkt = perfekt!', 'bridge', ['#8a5a2a', '#e0a85a', '#3fb950'], gkCardInfo('bridge'))}
    ${card('snake', 'PIXEL-SNAKE', 'Snake direkt auf dem Display von Ei oder Konsole: wischen oder Steuerkreuz, Snacks futtern, wachsen – und nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], gkCardInfo('snake'))}
@@ -30051,7 +30051,7 @@ function stageLookBind(body) {
  *    (Erfolge wie „Fangkünstler“ hängen daran).
  * Snake läuft auf dem Gerätedisplay und hat eigene Bereit-/Pause-Phasen (85-spiele-snake-lcd.js), nutzt aber Sitzung und Statistik. */
 const GAME_META = {
-  catch: {name: 'Pixel-Regen', unit: 'Punkte', best: 'bestCatch', medals: [10, 25, 45]},
+  catch: {name: 'Pixel-Regen', unit: 'Punkte', best: 'bestCatch', medals: [12, 35, 70]},
   bridge: {name: 'Stick Bridge', unit: 'Punkte', best: 'bestBridge', medals: [6, 15, 30]},
   snake: {name: 'Pixel-Snake', unit: 'Snacks', best: 'bestSnake', medals: [8, 20, 40]},
   slice: {name: 'Pixel-Schnitt', unit: 'Punkte', best: 'bestSlice', medals: [15, 40, 80]},
@@ -30108,6 +30108,8 @@ function gkRecord(id, score) {
 function gkNextGoal(id) { const m = GAME_META[id], o = gkStat(id); if (!m) return null; const i = m.medals.findIndex(v => o.best < v); return i < 0 ? null : {medal: i + 1, at: m.medals[i]}; }
 function gkMedalHtml(n, size = 14) { const M = MEDALS[n]; return `<span class="gmed${M ? '' : ' off'}" style="--mc:${M ? M.col : '#55506a'};--mh:${M ? M.hi : '#7a7590'};width:${size}px;height:${size}px" title="${M ? M.name : 'noch keine Medaille'}"></span>`; }
 function gkMedalRow(id) { const o = gkStat(id); return [1, 2, 3].map(k => gkMedalHtml(o.medal >= k ? k : 0)).join(''); }
+/* v3.316: Medaillen über alle Spiele (für die Kopfzeile im „Spielen“-Fenster) */
+function gkMedalTotal() { const ids = Object.keys(GAME_META); return {have: ids.reduce((n, k) => n + (gkStat(k).medal || 0), 0), max: ids.length * 3}; }
 /* Zeile für die Spielkarte im „Spielen“-Fenster */
 function gkCardInfo(id) {
   const m = GAME_META[id]; if (!m) return ''; const o = gkStat(id), g = gkNextGoal(id), u = m.unit === 'm' ? ' m' : '';
@@ -30151,6 +30153,72 @@ ACHIEVEMENTS.push(['medal1', 'Auf dem Treppchen', 'Erste Medaille in einem Minis
   ['gold1', 'Goldene Pfote', 'Eine Gold-Medaille in einem Minispiel', s => Object.values(s.gameStats || {}).some(o => (o.medal || 0) >= 3)],
   ['medal5', 'Allrounder', 'In allen fünf Minispielen eine Medaille', s => Object.keys(GAME_META).every(k => ((s.gameStats || {})[k] || {}).medal >= 1)]);
 { const g = typeof ACH_GROUPS !== 'undefined' && ACH_GROUPS.find(x => x[0] === 'care'); if (g) g[3].push('medal1', 'gold1', 'medal5'); }
+/* ================= PIXEL-REGEN (gameCatch) – seit v3.316 eigene Datei (vorher in 85-view-games.js) =================
+ * Essen fällt vom Himmel, das Pixelmonster fängt es (Finger ziehen). Häufchen und Steine kosten ein Leben, nach 3 ist Schluss.
+ * v3.315: Fangen entlang des ganzen Fallwegs eines Bildes (catchHit) – vorher flog Essen bei schnellem Regen oder ruckelndem Bild
+ *         durch das Monster hindurch; Tempo-Deckel CATCH_VMAX.
+ * v3.316 Spielgefühl:
+ *  - SERIE: Jedes gefangene Essen ohne Treffer zählt die Serie hoch. Ab 8 zählt jedes Essen doppelt, ab 20 dreifach (catchMult).
+ *    Ein Treffer setzt die Serie zurück – so lohnt sich Ausweichen, nicht nur Fangen.
+ *  - HERZ: Fehlt ein Leben, fällt selten ein Herz (CATCH_HEART). Gefangen = +1 Leben (höchstens 3).
+ *  - Punkte steigen als kleine Zahl auf, ein Treffer lässt das Bild kurz wackeln. */
+const CATCH_VMAX = 3.2, CATCH_HEART = 0.035, CATCH_LIVES = 3;
+function catchHit(y0, y1, x, px) { return y0 < 92 && y1 > 78 && Math.abs(x + 5 - px) < 11; }
+function catchMult(streak) { return streak >= 20 ? 3 : streak >= 8 ? 2 : 1; }
+/* Punkte für ein gefangenes Essen bei Serie `streak` (VOR diesem Fang) */
+function catchGain(gold, streak) { return (gold ? 5 : 1) * catchMult(streak + 1); }
+const CATCH_HEART_PIX = ['.RR.RR.', 'RWRRRRR', 'RRRRRRR', '.RRRRR.', '..RRR..', '...R...'];
+
+function gameCatch() {
+  const {ctx, st} = setupGameCanvas('Pixel-Regen', 'Finger nach links und rechts ziehen. Fang Essen, weich Häufchen und Steinen aus – ohne Treffer wächst die Serie!'); lcdPalette();
+  const goods = ITEMS.filter(i => i.type === 'food' && !i.ev);
+  let items = [], pops = [], score = 0, lives = CATCH_LIVES, streak = 0, bestStreak = 0, t = 0, f = 0, px = 40, over = false, spawn = 0, last = performance.now(), mood = 'idle', moodT = 0, shake = 0;
+  const bgId = S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg;
+  const pop = (x, txt, col) => pops.push({x: clamp(x, 8, 72), y: 76, txt, col, a: 0});
+  const spawnOne = speed => {
+    const r = Math.random(), heart = lives < CATCH_LIVES && Math.random() < CATCH_HEART;
+    items.push({x: rnd(6, 66), y: -10, k: heart ? 'heart' : r < 0.72 ? 'good' : r < 0.86 ? 'poop' : 'rock', it: pick(goods), vy: speed * rnd(0.9, 1.3), gold: Math.random() < 0.06});
+  };
+  const caught = o => {
+    if (o.k === 'good') {
+      const g = catchGain(o.gold, streak), m0 = catchMult(streak); streak++; bestStreak = Math.max(bestStreak, streak); score += g;
+      sfx(o.gold ? 'coin' : 'eat'); mood = 'happy'; moodT = 20; pop(o.x + 5, '+' + g, o.gold ? '#ffe14f' : '#ffffff');
+      if (catchMult(streak) > m0) { pop(40, 'SERIE x' + catchMult(streak), '#3fff7a'); sfx('ok'); }
+    } else if (o.k === 'heart') { lives = Math.min(CATCH_LIVES, lives + 1); sfx('ok'); mood = 'happy'; moodT = 20; pop(o.x + 5, '+1 HERZ', '#ff5ca8'); }
+    else { lives--; streak = 0; sfx('hit'); mood = 'sad'; moodT = 30; shake = 8; pop(o.x + 5, 'AUA', '#ff6a6a'); }
+  };
+  const loop = ts => {
+    const dt = Math.min(50, ts - last) / 16.67; last = ts; t += dt; f++;
+    px += (st.x - px) * 0.35 * dt; px = clamp(px, 8, 72);
+    spawn -= dt; const speed = Math.min(CATCH_VMAX, 0.55 + t / 900); if (spawn <= 0) { spawn = Math.max(16, 48 - t / 30); spawnOne(speed); }
+    items.forEach(o => { const y0 = o.y; o.y += o.vy * dt; if (!o.done && catchHit(y0, o.y, o.x, px)) { o.done = true; caught(o); } });
+    items = items.filter(o => !o.done && o.y < 104); if ((moodT -= dt) < 0) mood = 'idle'; if (shake > 0) shake -= dt;
+    pops.forEach(q => { q.a += dt; q.y -= 0.4 * dt; }); pops = pops.filter(q => q.a < 36);
+
+    ctx.save(); if (shake > 0) ctx.translate(Math.round(rnd(-1, 1)), Math.round(rnd(-1, 1)));
+    gameBG(ctx, bgId, f >> 2); R(ctx, 0, 94, 80, 6, '#7ad97a');
+    items.forEach(o => {
+      const x = Math.round(o.x), y = Math.round(o.y);
+      if (o.k === 'good') drawSpr(ctx, o.it.spr, x, y, o.gold ? ['#ffcf3f', '#ffe14f', '#fff'] : o.it.c);
+      else if (o.k === 'poop') drawSpr(ctx, 'poop', x, y, ['#8a5a2a']);
+      else if (o.k === 'heart') { const b = f % 20 < 10 ? 0 : 1; CATCH_HEART_PIX.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.') R(ctx, x + 1 + i, y + 2 + j + b, 1, 1, c === 'W' ? '#ffffff' : '#ff3d6e'); })); }
+      else { const b = new PixBuf(); b.ell(0, 0, 4, 3, '#8a8a9a'); b.outline(OUT); b.set(-1, -1, '#c9c9d9'); b.draw(ctx, x + 5, y + 5); }
+    });
+    miniPet(ctx, px, 95, mood === 'happy' ? 'chomp' : mood, f);
+    ctx.textAlign = 'center'; ctx.font = '700 6px "Press Start 2P", monospace';
+    pops.forEach(q => { ctx.fillStyle = '#000'; ctx.fillText(q.txt, q.x + 0.6, q.y + 0.6); ctx.fillStyle = q.col; ctx.fillText(q.txt, q.x, q.y); });
+    ctx.restore();
+    const h1 = $('#ghud1'), h2 = $('#ghud2'), m = catchMult(streak);
+    if (h1) h1.textContent = 'PUNKTE ' + score + (m > 1 ? ' ×' + m : ''); if (h2) h2.textContent = '♥'.repeat(Math.max(0, lives));
+    if (lives <= 0 && !over) {
+      over = true; const rec = score > S.stats.bestCatch; S.stats.bestCatch = Math.max(S.stats.bestCatch, score); cancelAnimationFrame(gameRAF);
+      setTimeout(() => { bgMusic(); gameResult('catch', 'Pixel-Regen', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}${bestStreak >= 8 ? ` · beste Serie ${bestStreak}` : ''}`, Math.min(80, score * 2), Math.min(30, 8 + score), Math.min(20, 3 + Math.floor(score / 2)), {hunger: Math.min(15, score), score}); }, 500);
+      return;
+    }
+    gkNext(loop);
+  };
+  gkNext(loop);
+}
 /* ================= MINISPIELE (Prototypen): PIXEL-SCHNITT + PIXEL-HOPSER =================
  * Beide laufen im Spiele-Fenster wie Pixel-Regen/Stick Bridge (setupGameCanvas, 80×100, gameResult für Belohnung; startGame zieht 10 Energie).
  *  - PIXEL-SCHNITT (Fruit-Slice): durch fliegendes Futter wischen, Bomben meiden, 3 Leben, Wisch-Combo ab 3 Treffern.
@@ -30225,7 +30293,7 @@ function gameDoodle() {
     else window.addEventListener('deviceorientation', onTilt);
   } catch (e) { logErr('85:tilt', e); }
   ['touchstart', 'touchmove', 'mousemove'].forEach(n => cv.addEventListener(n, () => { touchT = performance.now(); }, {passive: true}));
-  const plats = []; let px = 40, py = 90, vy = -3.9, climb = 0, topY = 92, f = 0, t = 0, over = false, last = performance.now(), mood = 'happy', best = S.stats.bestDoodle || 0;
+  const plats = []; let px = 40, py = 90, vy = -3.9, climb = 0, topY = 92, f = 0, t = 0, over = false, last = performance.now(), mood = 'happy', best = S.stats.bestDoodle || 0, passed = false, recT = 0;
   const addPlat = y => { const h = climb / 8, r = Math.random(), k = h > 40 && r < .16 ? 'b' : h > 20 && r < .34 ? 'm' : r < .43 ? 's' : 'n'; plats.push({x: rnd(2, 60), y, w: 18, k, dir: Math.random() < .5 ? -1 : 1, gone: false, fall: 0}); };
   plats.push({x: 0, y: 92, w: 80, k: 'n', dir: 1, gone: false, fall: 0}); topY = 92; while (topY > -16) { topY -= rnd(13, 19); addPlat(topY); }
   const loop = ts => {
@@ -30247,6 +30315,10 @@ function gameDoodle() {
     if (k > .25) for (let i = 0; i < 28; i++) { const sx = (i * 37) % 80, sy = ((i * 53 + climb * (.15 + (i % 3) * .08)) % 100); R(ctx, sx, sy, 1, 1, (i + Math.floor(t / 20)) % 7 ? '#ffffff' : '#ffd23f'); }
     if (k < .7) for (let i = 0; i < 4; i++) { const cx2 = ((i * 31 + t * .05 * (1 + i % 2)) % 100) - 12, cy2 = ((i * 41 + climb * .3) % 110) - 6; R(ctx, cx2, cy2, 14, 3, '#ffffff'); R(ctx, cx2 + 3, cy2 - 2, 8, 2, '#ffffff'); }
     plats.forEach(p => { const y = Math.round(p.y + (p.gone ? p.fall * p.fall * .05 : 0)); if (p.gone && p.fall % 4 < 2) return; const c = p.k === 'm' ? '#5ab8ff' : p.k === 'b' ? '#a9774a' : '#58d26b'; R(ctx, Math.round(p.x), y, p.w, 3, shade(c, -.35)); R(ctx, Math.round(p.x), y, p.w, 2, c); R(ctx, Math.round(p.x), y, p.w, 1, shade(c, .4)); if (p.k === 'b') { R(ctx, p.x + 6, y, 1, 3, '#5a3a1a'); R(ctx, p.x + 12, y, 1, 3, '#5a3a1a'); } if (p.k === 's') { R(ctx, Math.round(p.x + p.w / 2 - 2), y - 3, 4, 3, '#ff3d6e'); R(ctx, Math.round(p.x + p.w / 2 - 2), y - 4, 4, 1, '#ffffff'); } });
+    // v3.316: Rekord-Linie – zeigt, wo der bisherige Rekord liegt; beim Überholen gibt es einmal „REKORD!“
+    if (best > 0) { const ry = Math.round(42 - (best * 8 - climb)); if (ry > -2 && ry < 100) { for (let x = 0; x < 80; x += 4) R(ctx, x, ry, 2, 1, '#ff3d6e'); ctx.textAlign = 'left'; ctx.font = '700 5px "Press Start 2P", monospace'; ctx.fillStyle = '#000'; ctx.fillText('REKORD', 2.5, ry - 1.5); ctx.fillStyle = '#ffe14f'; ctx.fillText('REKORD', 2, ry - 2); } }
+    if (best > 0 && !passed && Math.floor(climb / 8) > best) { passed = true; sfx('chest'); recT = 60; }
+    if (recT > 0) { recT -= dt; ctx.textAlign = 'center'; ctx.font = '700 7px "Press Start 2P", monospace'; ctx.fillStyle = '#000'; ctx.fillText('REKORD!', 40.6, 20.6); ctx.fillStyle = f % 8 < 4 ? '#ffe14f' : '#ff3d6e'; ctx.fillText('REKORD!', 40, 20); }
     miniPet(ctx, px, py, mood, f);
     if (px < 8) miniPet(ctx, px + 90, py, mood, f); else if (px > 72) miniPet(ctx, px - 90, py, mood, f);
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'HÖHE ' + score + ' m'; if (h2) h2.textContent = 'REKORD ' + Math.max(best, score);
@@ -30463,12 +30535,14 @@ function sbIsland(ctx, x, w, seed, zl, zw) {
   if (zw) { R(ctx, zl, PY, zw, 2, '#ff3d6e'); P(ctx, zl + (zw >> 1), PY, '#ffffff'); P(ctx, zl + (zw >> 1), PY - 1, '#ff3d6e'); }
 }
 
+/* v3.316: Perfekt-Serie – mehrere „PERFEKT“ hintereinander geben je +1 extra (höchstens +3), ein normaler Treffer beendet die Serie. */
+function sbRunBonus(run) { return clamp(run - 1, 0, 3); }
 function gameStickBridge() {
   const {ctx} = setupGameCanvas('Stick Bridge', 'Finger gedrückt halten: Der Stock wächst. Loslassen – er kippt um. Triff die nächste Insel, am besten den roten Punkt!'); lcdPalette();
   const cv = $('#gcv'), p = S.pet, PY = SB.PY, FEET = PY - 1;
   const m0 = buildMonster(p.line, Math.min(p.stage, 3), {mood: 'idle', look: p.look}), BRX = Math.max(5, m0.geo.brx || 8);
   const bgId = S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg, best = S.stats.bestBridge || 0, wMin = BRX * 2 + 8;
-  let score = 0, perfects = 0, f = 0, t = 0, over = false, last = performance.now(), msg = '', msgT = 0;
+  let score = 0, perfects = 0, pRun = 0, f = 0, t = 0, over = false, last = performance.now(), msg = '', msgT = 0;
   let phase = 'idle', L = 0, ang = 0, av = 0, stkI = 0, cur = 0, petDY = 0, vy = 0, walkTo = 0, ok = false, perfect = false, mood = 'idle', camX = 0, camT = 0, fx = [];
   const plats = [{x: 0, w: wMin + 14, zc: 0, zw: 0}];
   const addPlat = () => {
@@ -30496,11 +30570,11 @@ function gameStickBridge() {
     ok = tip >= nx.x && tip <= nx.x + nx.w - 1; perfect = ok && tip >= zl && tip < zl + nx.zw;
     walkTo = ok ? nx.x + nx.w - BRX - 3 : tip; phase = 'walk'; mood = ok ? 'happy' : 'idle';
     burst(a.x + a.w + L * 0.5, PY, 5, ['#e0a85a', '#a9774a', '#ffffff'], 0.8);
-    if (perfect) { burst(nx.zc, PY - 2, 18, ['#ffd23f', '#ffffff', '#ff3d6e'], 1.6); say('PERFEKT! +2'); sfx('chest'); } else sfx('pong');
+    if (perfect) { pRun++; burst(nx.zc, PY - 2, 18 + pRun * 4, ['#ffd23f', '#ffffff', '#ff3d6e'], 1.6); say(pRun > 1 ? `PERFEKT x${pRun}! +${2 + sbRunBonus(pRun)}` : 'PERFEKT! +2'); sfx('chest'); } else { pRun = 0; sfx('pong'); }
   };
   const arrive = () => {   // Läufer am Ziel: Punkt, Kamera zur neuen Insel – oder Absturz
     if (ok) {
-      score += perfect ? 2 : 1; if (perfect) perfects++; sfx('coin'); burst(petX, FEET - 6, 8, ['#ffd23f', '#ffffff'], 1.2);
+      score += perfect ? 2 + sbRunBonus(pRun) : 1; if (perfect) perfects++; sfx('coin'); burst(petX, FEET - 6, 8, ['#ffd23f', '#ffffff'], 1.2);
       cur++; while (plats.length < cur + 3) addPlat(); camT = plats[cur].x + plats[cur].w - SB.ANCHOR; phase = 'scroll';
     } else { phase = 'drop'; vy = 0.3; petDY = 0; mood = 'sad'; sfx('no'); say(L < 6 ? 'ZU KURZ!' : 'DANEBEN!'); }
   };
@@ -30550,7 +30624,7 @@ const GAME_COIN_DAY = 40;
 function gameCoinsLeft() { const k = dkey(); if (!S.gameCoins || S.gameCoins.d !== k) S.gameCoins = {d: k, n: 0}; return Math.max(0, GAME_COIN_DAY - S.gameCoins.n); }
 function gameResult(game, title, lines, coins, fun, xp, extra = {}) {
   const p = S.pet; const want = Math.max(0, Math.round(+coins || 0)); const capped = want > gameCoinsLeft(); coins = Math.min(want, gameCoinsLeft()); S.gameCoins.n += coins; addCoins(coins); p.st.fun = clamp(p.st.fun + fun, 0, 100); if (extra.hunger) p.st.hunger = clamp(p.st.hunger + extra.hunger, 0, 100); xp = playXP(xp); addBond(2); S.stats.games++;
-  const rec = gkRecord(game, extra.score); gkEnd(); if (rec.rec) lines = String(lines).replace(' – Rekord!', '');   // „NEUER REKORD“ zeigt der Kern-Block   // v3.315: Statistik, Rekord-Vergleich, Medaillen (85-spiele-kern.js)
+  const rec = gkRecord(game, extra.score); gkEnd(); if (rec.rec) lines = String(lines).replace(' – Rekord!', '');   // v3.315: Statistik, Rekord-Vergleich, Medaillen (85-spiele-kern.js); „NEUER REKORD“ zeigt der Kern-Block
   track('game', {name: title, score: extra.score, coins}); checkAch(); save(); renderTop(); sfx(rec.newMedal || coins > 20 ? 'chest' : 'coin');
   const body = openModal(title, `<div class="center${rec.rec ? ' grecwin' : ''}">${icPet(p, 90)}<p class="bigtxt">${lines}</p>${gkResultHtml(game, rec)}<p>+${coins} Münzen · +${fun} Laune · ${xp ? '+' + xp + ' XP' : 'XP-Tageslimit für Spiel & Pflege erreicht'}</p>${capped ? `<p class="hint">Münz-Limit für Spiele heute erreicht (${GAME_COIN_DAY}) – spielen macht trotzdem gute Laune. Münzen gibt es weiter für Quests.</p>` : ''}${btnRow('<button class="btn pri" id="again">Nochmal</button><button class="btn" id="gdone">Fertig</button>')}</div>`);
   $('#again', body).onclick = () => startGame(game); $('#gdone', body).onclick = () => { closeModal(); renderView(); };
@@ -30566,29 +30640,7 @@ function setupGameCanvas(title, info) {
 const gbOff = document.createElement('canvas'); gbOff.width = W; gbOff.height = H;
 function gameBG(ctx, id, f) { const c = gbOff.getContext('2d'); drawBG(c, id, f, false); ctx.imageSmoothingEnabled = false; ctx.drawImage(gbOff, 0, 0, W, H, 0, 0, 80, 100); }
 function miniPet(ctx, x, y, mood = 'idle', f = 0) { const p = S.pet; const m = buildMonster(p.line, Math.min(p.stage, 3), {mood, shiny: p.shiny, frame: f, step: f % 8 < 4, look: p.look}); drawPet(ctx, m, Math.round(x), Math.round(y - m.geo.bottom), {head: p.equip.head, face: p.equip.face}, f); }
-/* v3.315: Fangen „durchgehend“ prüfen – zählt, wenn der Weg des Teils in diesem Bild (y0 → y1) die Fangzone 78–92 berührt.
-   Vorher nur die Endposition: bei schnellem Regen oder ruckelndem Bild (dt bis 3) sprang das Essen durch das Monster hindurch.
-   Tempo-Deckel CATCH_VMAX: vorher wuchs die Fallgeschwindigkeit ohne Grenze. */
-const CATCH_VMAX = 3.2;
-function catchHit(y0, y1, x, px) { return y0 < 92 && y1 > 78 && Math.abs(x + 5 - px) < 11; }
-function gameCatch() {
-  const {ctx, st} = setupGameCanvas('Pixel-Regen', 'Finger nach links und rechts ziehen.'); lcdPalette();
-  const goods = ITEMS.filter(i => i.type === 'food' && !i.ev); let items = [], score = 0, lives = 3, t = 0, f = 0, px = 40, over = false, spawn = 0, last = performance.now(), mood = 'idle', moodT = 0;
-  const loop = ts => {
-    const dt = Math.min(50, ts - last) / 16.67; last = ts; t += dt; f++;
-    px += (st.x - px) * 0.35 * dt; px = clamp(px, 8, 72);
-    spawn -= dt; const speed = Math.min(CATCH_VMAX, 0.55 + t / 900); if (spawn <= 0) { spawn = Math.max(16, 48 - t / 30); const r = Math.random(); items.push({x: rnd(6, 66), y: -10, k: r < 0.72 ? 'good' : r < 0.86 ? 'poop' : 'rock', it: pick(goods), vy: speed * rnd(0.9, 1.3), gold: Math.random() < 0.06}); }
-    items.forEach(o => { const y0 = o.y; o.y += o.vy * dt; if (!o.done && catchHit(y0, o.y, o.x, px)) { o.done = true; if (o.k === 'good') { score += o.gold ? 5 : 1; sfx(o.gold ? 'coin' : 'eat'); mood = 'happy'; moodT = 20; } else { lives--; sfx('hit'); mood = 'sad'; moodT = 30; } } });
-    items = items.filter(o => !o.done && o.y < 104); if (--moodT < 0) mood = 'idle';
-    gameBG(ctx, S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg, f >> 2); R(ctx, 0, 94, 80, 6, '#7ad97a');
-    items.forEach(o => { if (o.k === 'good') drawSpr(ctx, o.it.spr, Math.round(o.x), Math.round(o.y), o.gold ? ['#ffcf3f', '#ffe14f', '#fff'] : o.it.c); else if (o.k === 'poop') drawSpr(ctx, 'poop', Math.round(o.x), Math.round(o.y), ['#8a5a2a']); else { const b = new PixBuf(); b.ell(0, 0, 4, 3, '#8a8a9a'); b.outline(OUT); b.set(-1, -1, '#c9c9d9'); b.draw(ctx, Math.round(o.x + 5), Math.round(o.y + 5)); } });
-    miniPet(ctx, px, 95, mood === 'happy' ? 'chomp' : mood, f);
-    const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = '♥'.repeat(Math.max(0, lives));
-    if (lives <= 0 && !over) { over = true; const rec = score > S.stats.bestCatch; S.stats.bestCatch = Math.max(S.stats.bestCatch, score); cancelAnimationFrame(gameRAF); setTimeout(() => { bgMusic(); gameResult('catch', 'Pixel-Regen', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, score * 2), Math.min(30, 8 + score), Math.min(20, 3 + Math.floor(score / 2)), {hunger: Math.min(15, score), score}); }, 500); return; }
-    gkNext(loop);
-  };
-  gkNext(loop);
-}
+/* Pixel-Regen (gameCatch) liegt seit v3.316 in 85-spiele-regen.js. */
 /* v3.309 (Andi): Pixel-Pong ist entfernt – an seiner Stelle läuft Stick Bridge (js/85-spiele-stick-bridge.js, gameStickBridge). */
 function focusModal() {
   if (S.focus) { const body = openModal('Fokus-Timer', `<div class="center">${ic('clock', ['#fff'], 80)}<p class="bigtxt" id="fl2">${fmtLeft(S.focus.start + S.focus.dur * 6e4 - now())}</p><p>${S.pet && S.pet.stage > 0 && !S.trip ? esc(S.pet.name) + ' sitzt am Schreibtisch und lernt mit – schau mal aufs Display!' : ''}</p><p class="hint">Während des Fokus sind Pixel-Pflege, Spiele, Erleben und Shop gesperrt. Quests, Arena und Statistik gehen weiter.</p><button class="btn bad" id="fstop">Fokus beenden</button></div>`); $('#fstop', body).onclick = () => { const b = $('#fstop'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich beenden? Nochmal tippen'; return; } const m = Math.floor((now() - S.focus.start) / 6e4); if (m > 0) S.stats.focusMin += m; track('focus_stop', {min: m}); S.focus = null; document.body.classList.remove('focuslock'); save(); closeModal(); renderView(); toast(m > 0 ? `Fokus beendet – ${m} Min. zählen trotzdem.` : 'Fokus beendet. Nächstes Mal!'); }; return; }
