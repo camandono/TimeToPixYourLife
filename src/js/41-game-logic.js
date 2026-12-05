@@ -405,16 +405,21 @@ function microAttachAll() {
 
 /* ================= ONBOARDING TUTORIAL (v3.314+) ================= */
 const ONBOARDING_STEPS = [
-  { id: 'pet', selector: '#nav [data-tab=pet]', title: 'Dein Pixelmonster', text: 'Hier siehst du dein Pixelmonster. Tippe es an, füttere es und spiele mit ihm!', position: 'bottom' },
-  { id: 'quests', selector: '#nav [data-tab=quests]', title: 'Quests', text: 'Erledige tägliche Quests für XP und Münzen. Streaks geben Bonus!', position: 'bottom' },
-  { id: 'draussen', selector: '#nav [data-tab=draussen]', title: 'Draußen', text: 'Schicke dein Monster auf Ausflüge. Es bringt Fotos und Fundstücke mit!', position: 'bottom' },
-  { id: 'arena', selector: '#nav [data-tab=arena]', title: 'Arena', text: 'Kämpfe gegen Bosse. Nutze Elementar-Schwächen für mehr Schaden!', position: 'bottom' },
-  { id: 'shop', selector: '#nav [data-tab=shop]', title: 'Shop', text: 'Kaufe Futter, Spielzeug und Upgrades. Sammle alle Items!', position: 'bottom' },
-  { id: 'settings', selector: '#nav [data-tab=settings]', title: 'Einstellungen', text: 'Passe Animationen, Benachrichtigungen und mehr an.', position: 'bottom' },
+  { id: 'pet', selector: '#nav [data-tab=pet]', title: 'Dein Pixelmonster', text: 'Hier siehst du dein Pixelmonster. Tippe es an, füttere es und spiele mit ihm!', position: 'top' },
+  { id: 'quests', selector: '#nav [data-tab=quests]', title: 'Quests', text: 'Erledige tägliche Quests für XP und Münzen. Streaks geben Bonus!', position: 'top' },
+  { id: 'draussen', selector: '#nav [data-tab=draussen]', title: 'Draußen', text: 'Schicke dein Monster auf Ausflüge. Es bringt Fotos und Fundstücke mit!', position: 'top' },
+  { id: 'arena', selector: '#nav [data-tab=arena]', title: 'Arena', text: 'Kämpfe gegen Bosse. Nutze Elementar-Schwächen für mehr Schaden!', position: 'top' },
+  { id: 'shop', selector: '#nav [data-tab=shop]', title: 'Shop', text: 'Kaufe Futter, Spielzeug und Upgrades. Sammle alle Items!', position: 'top' },
+  { id: 'settings', selector: '#nav [data-tab=settings]', title: 'Einstellungen', text: 'Passe Animationen, Benachrichtigungen und mehr an.', position: 'top' },
 ];
 
 function onboardingInit() {
   if (S.onboardingDone) return;
+  /* Das ursprüngliche Willkommen (welcome → eggModal) hat Vorrang: Das Tutorial legt ein Vollbild-Overlay über ALLES und
+     würde dessen Knöpfe sonst blockieren (v3.314-Fehler: „App startet nicht, Popups nicht drückbar“). */
+  if (!S.onboard || !S.pet) { if (S.onboardingDone === undefined) S.onboardingDone = false; return; } // Neuer Spieler: Tutorial erst beim nächsten Start nach dem Ei
+  if (S.onboardingDone === undefined) { S.onboardingDone = true; return; }                           // Bestandsspieler kennt die App schon – kein Zwangs-Tutorial
+  if ($('#mod') || $('#newegg') || (typeof inDevProfile === 'function' && inDevProfile())) return;   // offener Dialog oder Testprofil: nicht dazwischenfunken
   if (!S.onboardingStep) S.onboardingStep = 0;
   onboardingShowStep();
 }
@@ -447,19 +452,26 @@ function onboardingShowStep() {
     <h3>${step.title}</h3>
     <p>${step.text}</p>
     <button data-onb-next>Weiter ${S.onboardingStep === ONBOARDING_STEPS.length - 1 ? '✓' : '→'}</button>
+    <button data-onb-skip style="background:transparent;border-color:transparent;text-decoration:underline;margin-left:6px">Überspringen</button>
   `;
   overlay.appendChild(tooltip);
   document.body.appendChild(overlay);
 
-  // Position tooltip
+  // Position tooltip – immer vollständig im sichtbaren Bereich (sonst ist „Weiter“ nicht erreichbar und die App wirkt eingefroren)
   const tipRect = tooltip.getBoundingClientRect();
-  if (step.position === 'bottom') {
-    tooltip.style.left = `${rect.left + rect.width/2 - tipRect.width/2}px`;
-    tooltip.style.top = `${rect.bottom + 12}px`;
-  }
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let left = rect.left + rect.width / 2 - tipRect.width / 2;
+  let top = step.position === 'top' ? rect.top - tipRect.height - 14 : rect.bottom + 14;
+  left = Math.max(8, Math.min(left, vw - tipRect.width - 8));
+  top = Math.max(8, Math.min(top, vh - tipRect.height - 8));
+  tooltip.style.left = `${left}px`;
+  tooltip.style.top = `${top}px`;
 
   tooltip.querySelector('[data-onb-next]').addEventListener('click', () => {
     onboardingNext();
+  });
+  tooltip.querySelector('[data-onb-skip]').addEventListener('click', () => {
+    onboardingComplete();
   });
 }
 

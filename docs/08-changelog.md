@@ -4,6 +4,14 @@
 
 ---
 
+## Fix zu v3.314 – Start-Blocker: Tutorial-Overlay verdeckte alle Popups (05.12.2026)
+
+- **Fehler:** Das im Modular-Update ergänzte Tutorial (`onboardingInit`, `src/js/41-game-logic.js`) startete bei **jedem** Boot und legte ein Vollbild-Overlay (z-index 1000) über das Willkommens-/Ei-Fenster. Der Hinweis-Kasten lag mit `position: 'bottom'` unter der unteren Navigationsleiste, also **außerhalb des Bildschirms** – „Weiter“ war unerreichbar, alle Klicks wurden abgefangen.
+- **Behoben:** Tutorial startet erst, wenn das eigene Willkommen abgeschlossen ist (`S.onboard` + Pixelmonster), nie über offenen Fenstern (`#mod`, `#newegg`) und nicht im Testprofil. Bestandsspieler (Feld `onboardingDone` fehlt) bekommen es nicht aufgezwungen. Hinweis-Kasten sitzt **über** der Leiste und wird in den sichtbaren Bereich geklemmt. Neuer Knopf „Überspringen“.
+- Tests nicht ausgeführt (jsdom nicht verfügbar) – Prüfung per Headless-Chromium: Willkommen → Ei → Neustart → Tutorial, Überspringen, Altstand v3.84, alle Tabs ohne JS-Fehler.
+
+---
+
 ## v3.313 – Snake direkt auf dem Display von Ei und Konsole (05.12.2026)
 
 - **Neues Pixel-Snake** (`src/js/85-spiele-snake-lcd.js`) ersetzt das alte Fenster-Spiel: es läuft **durchsichtig auf dem LCD** des zuletzt gewählten Geräts (Ei oder Konsole), das Pixelmonster lebt dahinter weiter. Steuerung per Wischen, Steuerkreuz am Gerät oder Pfeiltasten; Menü (START/ENDE) per Tippen.
