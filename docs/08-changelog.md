@@ -4,6 +4,14 @@
 
 ---
 
+## v3.317 – Doku: Minispiele und Bericht (05.12.2026)
+
+- Neu `docs/24-minispiele.md`: Regeln und Zahlen aller fünf Minispiele, Spiel-Kern (`gkNext`, Bereit/Pause, Statistik, Medaillen), Anleitung für ein neues Minispiel, Testübersicht. Verweise in `docs/00`, `docs/README.md`; Tabelle in `docs/99-todo.md` §2 nachgezogen.
+- Neu `docs/25-bericht-minispiele-2026-12.md`: Bericht zur Überarbeitung v3.314 → v3.317 (Befunde, Änderungen, Tests, offene Punkte, Vorschläge).
+- Am Spiel ändert sich nichts.
+
+---
+
 ## v3.316 – Spielgefühl: Serien, Herzen, Perfekt-Serie, Rekord-Linie (05.12.2026)
 
 - **Pixel-Regen** liegt jetzt in einer eigenen Datei (`src/js/85-spiele-regen.js`, vorher in `85-view-games.js`), wie die anderen Spiele.

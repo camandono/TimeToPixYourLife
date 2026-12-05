@@ -25,7 +25,7 @@ Die folgenden `src/js/`-Module sind noch nicht in `docs/09-algorithmen.md` oder 
 | `src/js/53-life-calendar.js` | Lebenskalender | ❌ nicht dokumentiert |
 | `src/js/54-backup-widget.js` | Backup & Widget (Text-Backup, parse/restore) | ⚠️ nur in `docs/04-spielstand.md` angerissen |
 | `src/js/55-photo-pixelfx.js` | Fotos + Pixel-FX | ❌ nicht dokumentiert |
-| `src/js/60-focus-snake.js` | Fokus-Modus, Snake-Minispiel | ❌ nicht dokumentiert |
+| `src/js/60-focus-snake.js` | Fokus-Modus (Snake liegt seit v3.313 in `85-spiele-snake-lcd.js`) | ❌ Fokus nicht dokumentiert; Snake ✅ in `docs/24-minispiele.md` (v3.317) |
 | `src/js/61-training-cuddle.js` | Training, Kuscheln, Erziehen | ✅ Grundzüge in `09-algorithmen.md` §9 (v3.286) |
 | `src/js/62-speech-daily-scenes.js` | Sprechblasen, Alltagsszenen | ❌ nicht dokumentiert |
 | `src/js/63-lock-finance-weather-misc.js` | Finanzen, Wetter, Sonstiges | ❌ nicht dokumentiert |
@@ -36,7 +36,7 @@ Die folgenden `src/js/`-Module sind noch nicht in `docs/09-algorithmen.md` oder 
 | `src/js/81-view-more.js` | Mehr-Ansicht | ❌ nicht dokumentiert |
 | `src/js/82-look-editor.js` | Aussehen-Editor | ❌ nicht dokumentiert |
 | `src/js/84-view-settings.js` | Einstellungen, Versionsnummer | ❌ nicht dokumentiert |
-| `src/js/85-view-games.js` | Spiele-Ansicht | ❌ nicht dokumentiert |
+| `src/js/85-view-games.js` + `85-spiele-*.js` | Minispiele, Spiel-Kern | ✅ `docs/24-minispiele.md` (v3.317) |
 | `src/js/86-lifecycle-onboarding.js` | Lebenszyklus, Onboarding | ❌ nicht dokumentiert |
 | `src/js/90-loop-boot.js` | Hauptschleife, Boot | ⚠️ in `docs/02-architektur.md` angerissen |
 | `src/js/91-dev-garden.js` ... `99-dev-pixel-reactions.js` | DEV-Module (Menü, Katalog, FX, Szenen, Reaktionen) | ⚠️ in `docs/05`–`07` geplant |

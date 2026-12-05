@@ -22,6 +22,7 @@ Ein Offline-Habit-Tracker mit einem Pixelmonster als Begleiter. Quests abhaken, 
 | **einen der 16 Display-Effekte** neu bauen willst | `docs/07-display-effekte.md` |
 | **am Quest-Bereich** (Quests, Wiederholung, Favoriten, Projekte, Fristen) arbeiten willst | `docs/17-quests.md` |
 | **am Retro-PC** (Tastatur, Klangprofile, Röhre, Disketten) arbeiten willst | `docs/18-retro-pc.md` |
+| **an den Minispielen** (Regeln, Spiel-Kern, Medaillen, neues Spiel einbauen) arbeiten willst | `docs/24-minispiele.md` |
 | **an der PXY-Konsole** (Tasten, Display, Spiele einbauen) arbeiten willst | `docs/21-pxy-konsole.md` |
 | **im Play Store veröffentlichen** willst (Schlüssel, Release-Bau, Data Safety, Prüfliste) | `docs/19-release.md` |
 | **den Spielstand `S`** verstehen willst | `docs/04-spielstand.md` |
