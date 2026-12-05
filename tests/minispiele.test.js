@@ -43,9 +43,10 @@ test('Stick Bridge: startet, Stock wächst, Loslassen, Absturz zeigt Ergebnis un
   assert.ok(a.w.document.getElementById('gcv'));
   assert.equal(a.ev('S.pet.st.energy'), 90, 'kostet 10 Energie');
   const cv = a.w.document.getElementById('gcv');
-  cv.dispatchEvent(new a.w.MouseEvent('mousedown', { bubbles: true }));   // Stock wächst bis zur Maximallänge und kippt von selbst
-  await sleep(300);
-  a.w.dispatchEvent(new a.w.MouseEvent('mouseup'));                       // früh loslassen: zu kurz, Absturz
+  cv.dispatchEvent(new a.w.MouseEvent('mousedown', { bubbles: true }));
+  // Sofort loslassen: L bleibt bei 2 px und ist garantiert kürzer als jede mögliche Lücke.
+  // Eine Wartezeit wäre wegen der zufälligen Inselabstände nicht deterministisch.
+  a.w.dispatchEvent(new a.w.MouseEvent('mouseup'));
   for (let i = 0; i < 80 && !a.w.document.getElementById('again'); i++) await sleep(100);
   assert.ok(a.w.document.getElementById('again'), 'Ergebnis-Fenster erscheint nach dem Absturz');
   assert.match(a.w.document.body.textContent, /Stick Bridge/);
