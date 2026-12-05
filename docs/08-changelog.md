@@ -9,6 +9,7 @@
 - **Neue Außen-Animation** (`src/js/65-welt-ausbruch.js`, DEV-Pult → Reiter „Draußen“ → „Ausbruch in die echte Welt (3D)“): Das Pixelmonster ist draußen, springt nach oben und dann auf dich zu (wird immer größer), prallt beim ersten Mal benommen am echten Glas ab (kleine Risse, Sterne), nimmt Anlauf, und beim zweiten Sprung zerspringt das Glas: Risse über den ganzen Bildschirm, Scherben fliegen dir entgegen, ein Loch entsteht. Das Pixelmonster rutscht durchs Loch und kommt als **3D-Figur** heraus (gleiche Bauteile und Farben wie 3DPX, `_dpx.drv.buildPixelmonDriver`, `DPX_COL`).
 - Danach bleibt die 3D-Figur `AUSB.stay` (7 s) vor dir, dreht sich, zieht sich zurück; Loch schließt sich, Risse heilen, die Pixel-Figur ist wieder draußen (`walkPoof`).
 - Ebenen: Rück-Leinwand (Loch, Sprite, Risse), WebGL-Leinwand (durchsichtig), Vorder-Leinwand (Scherben, Funken, Blitze) – alle ohne Touch-Abfang, die App bleibt bedienbar. ■-Knopf oben rechts und Esc beenden sofort. Endet der Ausflug, wird sofort aufgeräumt.
+- **3D-Figur lebt** (`ausbBones`/`ausbLife`): Körperteile werden über ihre Namen (`arm-left/right`, `foot-left/right`, `head`, `eye-left/right`, `wing-*`, `tail`, `ear`) bewegt – beim Herauskommen zappeln Arme, Füße, Flügel und Schwanz wild und klingen ab, federndes Landen, Winken zum Hallo und Tschüss, Kopf schaut sich um, Blinzeln, Atmen, kleine Hüpfer. Linien ohne solche Teile bewegen nur Körper und Kopf.
 - Nicht im Spielstand, kein Spieler-Zugang: ohne Entwicklermodus startet nichts.
 
 ## v3.307 – PXY-Spiel Nr. 2: Pixel Hopper (04.12.2026)
