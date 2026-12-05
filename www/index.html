@@ -2702,6 +2702,45 @@ body.pxyopen #app,body.pxyopen nav{visibility:hidden}
 #pxy{isolation:isolate;background-color:#07080b}
 #pxy.full{background:#000}
 #pxy.swap .pxydev{visibility:hidden}
+/* v3.336 (S5a): PXY-Modus – Gerät als moderne PXY, CD-Regal als Reiter-Leiste, leichter PXY-Stil der Hauptreiter.
+   Alles hängt an body.pxymode; ohne die Klasse ändert sich nichts. Keine fremden Marken. */
+body.pxymode{--pxy-ink:#e9ecf5;--pxy-blue:#5b8cff;--pxy-slab:#1c1e24;--pxy-slab2:#2a2d36}
+
+/* Gerät: Ei/Konsole wird zur flachen, modernen PXY (nur Optik – die LCD-Ebene bleibt dieselbe) */
+body.pxymode #view .device{border-radius:26px!important;width:min(94vw,var(--dev-w,360px))!important;padding:18px 16px 22px!important;
+  background:linear-gradient(165deg,#3a3e4a,var(--pxy-slab) 45%,#121318)!important;box-shadow:0 10px 0 #05060a,0 14px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)!important;clip-path:none!important}
+body.pxymode #view .device::before{display:none!important}
+body.pxymode #view .device::after{content:"PXY"!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;
+  margin:12px auto 0;text-align:center;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.5em;color:#8f97aa;opacity:1!important}
+body.pxymode #view .device .brand,body.pxymode #view .device .dpad,body.pxymode #view .device .dbtns,body.pxymode #view .device .cstripe,body.pxymode #view .device .ledrow,
+body.pxymode #view .device .stk,body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
+body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell,body.pxymode #view .device [class*="stklayer"]{display:none!important}
+body.pxymode #view .device .bezel{background:#0b0c10!important;border:2px solid #000!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+body.pxymode #view .device::marker{content:none}
+body.pxymode #view .devtop .framesw{display:none}
+
+/* Leiste im Pixel-Reiter */
+.pxybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#262935,#15161c);color:#e9ecf5;
+  box-shadow:0 4px 0 #05060a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pxybt{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pxybt b{font-size:13px;letter-spacing:.12em;color:#9fb8ff}
+.pxybt span{font-size:13px;line-height:1.35;color:#c9cfdd}
+.pxybb{display:flex;gap:8px;flex:0 0 auto}
+.pxyb{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #3a4054;background:#20232d;color:#e9ecf5;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.pxyb.pri{background:#3f6fd8;border-color:#5b8cff}
+
+/* Reiter-Leiste als CD-Regal */
+body.pxymode #nav.cartnav{background:linear-gradient(#20232c,#121318);border-top:3px solid #2f3442;box-shadow:0 -2px 0 #000}
+body.pxymode #nav.cartnav .cshell{clip-path:circle(50% at 50% 50%)!important;border-radius:50%;border:3px solid #0b0c10!important;
+  background:radial-gradient(circle at 50% 50%,#0b0c10 0 9%,#c9ced8 9.5% 13%,transparent 13.5%),conic-gradient(from 20deg,#dfe3ec,#9aa3b5,#f2f4f8,#b8c0d0,#dfe3ec)!important;filter:none!important;box-shadow:0 2px 0 #000!important}
+body.pxymode #nav.cartnav .cgrip{display:none}
+body.pxymode #nav.cartnav .clabel{border-radius:50%;inset:18% 18% auto 18%!important;width:auto;height:auto;aspect-ratio:1;top:18%!important;left:18%!important;right:18%!important;clip-path:circle(50% at 50% 50%);border:0!important;box-shadow:none!important;opacity:.92}
+body.pxymode #nav.cartnav .cname{color:#e9ecf5!important;text-shadow:none!important;background:rgba(10,11,16,.88);border-radius:8px;padding:1px 6px}
+
+/* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
+body.pxymode{background-color:#151720}
+body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
+body.pxymode .top{background:linear-gradient(#20232c,#171920)}
 /* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
 #rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
 #rpc.intro #rpcpwr{pointer-events:none}
@@ -6886,7 +6925,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.335';
+const APP_VERSION = '3.336';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -11646,13 +11685,13 @@ function stepSim(p, t, h) {
   const away = !!(S.trip && S.trip.start && t >= S.trip.start && t < S.trip.start + (S.trip.dur || 60) * 6e4); // auf Ausflug: wird unterwegs versorgt
   const study = !!(S.focus && t >= S.focus.start && t < S.focus.start + S.focus.dur * 6e4); // Fokus: lernt still mit, nichts sinkt
   const calm = !asleep && ((typeof morningAt === 'function' && morningAt(d)) || away || study); // Morgenruhe/Ausflug/Fokus: nichts sinkt, keine Häufchen
-  const before = {hunger: st.hunger, fun: st.fun, sick: p.sick};
+  const before = {hunger: st.hunger, fun: st.fun, sick: p.sick}; const safe = typeof pxySafeAt === 'function' && pxySafeAt(t);   // v3.336: PXY-Modus – nicht krank, kein Verlust
   if (asleep && !p.sleeping) { p.sleeping = true; if (has('nachtlicht')) p.lightOff = true; p.lightMiss = 0; }
   if (!asleep && p.sleeping) { p.sleeping = false; p.lightOff = false; if (t > now() - 60000 && typeof psnd === 'function') psnd('wake'); if (t > now() - 60000) anim = {type: 'stretch', t0: now(), idle: true}; }
   if (!asleep && p.lightOff) st.energy += (upgUse('traumfaenger') ? 12 : 6) * h; // Nickerchen (v3.249: Traumfänger verdoppelt)
   if (asleep) {
     st.energy += (has('sessel') ? 18 : 12) * h; st.hunger -= 2 * h * mult; st.fun -= 1 * h * mult; st.hygiene -= 1 * h * mult;
-    if (!p.lightOff && !S.trip) { p.lightMiss++; st.fun -= 2 * h; if (p.lightMiss > 3 && p.nightMistake !== dk) { p.nightMistake = dk; mistake(p, 'Licht nachts an'); } }
+    if (!p.lightOff && !S.trip) { p.lightMiss++; st.fun -= 2 * h; if (p.lightMiss > 3 && p.nightMistake !== dk && !safe) { p.nightMistake = dk; mistake(p, 'Licht nachts an'); } }
   } else if (calm) { st.energy += 0;
   } else {
     st.hunger -= 6 * h * mult; st.fun -= 5 * h * mult; st.hygiene -= 3 * h * mult; st.energy -= 4 * h * mult;
@@ -11662,19 +11701,19 @@ function stepSim(p, t, h) {
     if (!p.fakeCall && st.discipline < 95 && simRand() < 0.012 * (1 - st.discipline / 120)) p.fakeCall = t;
   }
   if (!calm) st.hygiene -= p.poops.length * 1.5 * h * mult;
-  if (!away && !study && !p.sick && t > p.vitaminUntil && (p.poops.length >= 2 || st.hygiene < 25 || p.weight > baseWeight(p.stage) + 15) && simRand() < 0.015 * (has('erstehilfe') ? 0.5 : 1)) { p.sick = true; track('sick', {pet: p.name}); }
+  if (!away && !study && !safe && !p.sick && t > p.vitaminUntil && (p.poops.length >= 2 || st.hygiene < 25 || p.weight > baseWeight(p.stage) + 15) && simRand() < 0.015 * (has('erstehilfe') ? 0.5 : 1)) { p.sick = true; track('sick', {pet: p.name}); }
   let dh = 0; if (st.hunger <= 0) dh -= 6; if (st.hygiene <= 5) dh -= 3; if (p.sick) dh -= 4; if (p.poops.length >= 3) dh -= 2; if (st.energy <= 0) dh -= 2;
   if (dh === 0 && p.weight <= baseWeight(p.stage) + 15) dh = 2;
-  st.health += dh * h * (dh < 0 ? mult : 1);
+  if (!(safe && dh < 0)) st.health += dh * h * (dh < 0 ? mult : 1);
   if (has('automat') && st.hunger < 20) { if (p.feederDay !== dk) { p.feederDay = dk; p.feederN = 0; } if (p.feederN < 3) { p.feederN++; st.hunger += 22; } }
   if (has('roboter') && p.poops.length && t - (p.lastRobot || 0) > 72e5) { window._robotRun = now(); S.stats.poops += p.poops.length; track('poop', {n: p.poops.length, tool: 'roboter_auto'}); p.poops = []; p.lastRobot = t; } // fährt nur los, wenn etwas daliegt – Ladung wird nur dann verbraucht
   if (p.fakeCall && t - p.fakeCall > 36e5) p.fakeCall = false;
   for (const k in st) st[k] = clamp(st[k], 0, 100);
-  if (before.hunger > 0 && st.hunger <= 0) mistake(p, 'Hunger'); if (before.fun > 0 && st.fun <= 0) mistake(p, 'Langeweile');
+  if (!safe) { if (before.hunger > 0 && st.hunger <= 0) mistake(p, 'Hunger'); if (before.fun > 0 && st.fun <= 0) mistake(p, 'Langeweile'); }
   // Schonfrist (v3.255: 7 statt 2 Tage, „Urlaubsschutz“): Wer die App bis zu AWAY_SAFE_H Std. nicht öffnet, findet sein Pixelmonster geschwächt vor – aber nicht tot
   if (st.health <= 5 && t - (S.lastActive || t) < AWAY_SAFE_H * 36e5) { st.health = Math.max(st.health, 5); if (!p.weak) { p.weak = true; track('weak', {pet: p.name}); } }
   else if (st.health > 30) p.weak = false;
-  if (st.health <= 0) die(p, st.hunger <= 0 ? 'Hunger' : p.sick ? 'Krankheit' : st.hygiene <= 5 ? 'Schmutz' : 'Vernachlässigung', t);
+  if (st.health <= 0 && !safe) die(p, st.hunger <= 0 ? 'Hunger' : p.sick ? 'Krankheit' : st.hygiene <= 5 ? 'Schmutz' : 'Vernachlässigung', t);
 }
 function mistake(p, why) { p.care++; p.careSinceEvo++; track('care_miss', {why}); }
 function addPoop(p) { const slots = [[64, 54], [72, 54], [68, 47], [58, 50], [75, 46]]; const used = p.poops.map(x => x.x + ',' + x.y); const s = slots.find(([x, y]) => !used.includes(x + ',' + y)); if (s) p.poops.push({x: s[0], y: s[1]}); }
@@ -13013,6 +13052,7 @@ function togglePetPause() {
 }
 const shopLocked = () => !S.pet || (S.pet.stage === 0 && !S.pet.dead);
 function renderNav() {
+  if (typeof pxyModeSync === 'function') pxyModeSync();   // v3.336: body.pxymode (PXY-Stil der Hauptreiter, CD-Leiste)
   const nd = needs(S.pet).length; const newShop = ITEMS.some(i => S.owned[i.id] && S.seen[i.id] === false); const qOpen = S.habits.filter(h => isSched(h) && !doneOn(h, dkey())).length;
   const shopLock = shopLocked(); if (shopLock && S.ui.tab === 'shop') S.ui.tab = 'pet';
   $('#nav').innerHTML = TABS.map(([id, n, spr, c]) => `<button data-tab="${id}" class="${S.ui.tab === id ? 'on' : ''}${id === 'shop' && shopLock ? ' navlock' : ''}" style="position:relative">${id === 'shop' && shopLock ? '<span class="navlk">🔒</span>' : ''}${ic(spr, c, 26)}${n}${id === 'pet' && nd ? '<span class="dot"></span>' : ''}${id === 'quests' && typeof dueWorst === 'function' && dueWorst() ? `<span class="dot ddot dc-${dueState(dueWorst().w)}" title="Frist naht">!</span>` : ''}${id === 'quests' && qOpen ? `<span class="dot num">${qOpen}</span>` : ''}${id === 'more' && (newShop || (typeof storyNew === 'function' && storyNew())) ? '<span class="dot"></span>' : ''}</button>`).join('');
@@ -13160,6 +13200,7 @@ function viewPet() {
     </div>`}`;
     const acts = [['feed', 'Füttern', 'sushi', ['#ff8a5c', '#f6f6f6']], ['play', 'Spielen', 'fussball', ['#1a1030']], ['clean', 'Baden', 'schwamm', ['#ffd23f', '#d9a800', '#3fb950']], ['poop', 'Klo', 'poop', ['#8a5a2a']], ['med', 'Medizin', 'syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']],
       ['light', 'Licht', 'bulb', ['#c9c9d9', '#c9c9d9', p.lightOff ? '#555' : '#ffe14f']], ['pet', 'Kuscheln', 'heart', ['#ff3d6d']], ['disc', 'Erziehen', 'gradcap', ['#3a2a6a', '#7a5cd0', '#ffd23f']], ['train', 'Training', 'dumbbell', ['#c9c9d9', '#ff6b3d']], ['wardrobe', 'Outfit', 'tshirt', ['#9b6bff', '#ffcf3f']]];
+    if (typeof pxyModeOn === 'function' && pxyModeOn()) h += pxyModeBar(); else // v3.336: im PXY-Modus keine Pflege-Knöpfe
     h += `<div class="actions mt">${acts.map(([id, n, spr, c]) => `<button class="act arc ${nd.includes(id) ? 'hot' : ''}" data-act="${id}" style="--ac:${({feed: '#ff8a3d', play: '#3fa9ff', clean: '#2ec8c8', poop: '#b07a3a', med: '#ff3d5a', light: '#ffd23f', cuddle: '#ff5ca8', disc: '#9b6bff', train: '#58d26b', look: '#c67bff', portal: '#ff8a00'})[id] || '#9b6bff'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>${updFnHtml()}</div>`;   /* v3.258: Update-Funktionen eigener, einklappbarer Bereich */
     h += erlebenPanel(p);
     const L = LINES[p.line]; const nx = p.stage < 10 ? STAGE_XP[p.stage + 1] : null; const pr = nx ? Math.max(0, Math.min(1, (p.xp - STAGE_XP[p.stage]) / (nx - STAGE_XP[p.stage]))) : 1; const age = daysBetween(new Date(p.born), new Date()) + 1; const bl = Math.floor((p.bond || 0) / 50);
@@ -13195,7 +13236,7 @@ function doAction(id) {
   switch (id) {
     case 'feed': return feedModal(); case 'play': return gamesModal(); case 'clean': return startClean(); case 'poop': return startPoop();
     case 'med': return medModal(); case 'light': return toggleLight(); case 'pet': return cuddleModal(); case 'disc': return discModal();
-    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'upd': return fwModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return pxyOpen(); case 'dpx': return dpxOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
+    case 'wardrobe': return lookModal(); case 'pxos': return rpcModal(); case 'upd': return fwModal(); case 'portal': return S.walk ? walkModal() : walkStart(); case 'saver': return saverModal(); case 'pxy': return typeof pxyModeOn === 'function' && !pxyModeOn() ? pxyModeSet(true) : pxyOpen(); case 'pxyend': return pxyModeSet(false); case 'dpx': return dpxOpen(); case 'train': return trainModal(); case 'stats': return petInfoModal();
   }
 }
 function bindView(t) {
@@ -13289,7 +13330,7 @@ function batt(level, sm) { const n = ENERGY[level] ? ENERGY[level][1] : 0; retur
 /* v3.258 (Andi): Funktionen aus den Pixel-Updates (bisher der Magische Port) stehen NICHT zwischen den Bedürfnissen, sondern darunter
    in einem eigenen, einklappbaren Bereich – getrennt durch eine feine Linie. Standard: zu (die Bedürfnisse bleiben wie gewohnt).
    Klappzustand wie bei Quests/Shop nur für den laufenden Tag (40-klappen.js). */
-function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof fwShowBtn === 'function' && fwShowBtn()) L.unshift(['upd', 'Update', 'floppy', ['#3a3550', '#f6f1ff', '#ffcf3f'], '#ffcf3f']);   /* v3.325: Update bereit → Updater am Retro-PC */ if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Port zu' : 'Port', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); if (typeof storyUnlocked === 'function' && storyUnlocked('dpx')) L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Port; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
+function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof fwShowBtn === 'function' && fwShowBtn()) L.unshift(['upd', 'Update', 'floppy', ['#3a3550', '#f6f1ff', '#ffcf3f'], '#ffcf3f']);   /* v3.325: Update bereit → Updater am Retro-PC */ if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Port zu' : 'Port', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', typeof pxyModeOn === 'function' && pxyModeOn() ? 'Spiele' : 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); if (typeof storyUnlocked === 'function' && storyUnlocked('dpx')) L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Port; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
 function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const open = foldGet('updfn', !!S.walk);
   return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span>${L[0][0] === 'upd' ? '<b class="updfndue">UPDATE BEREIT</b>' : ''}<em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }
 /* ================= VIEW: QUESTS im Clean-Design (v3.329, Etappe Q1) =================
@@ -25616,6 +25657,33 @@ function pxyClose() {
   if (window.pyResize && window.pyResize.debounced) window.pyResize.debounced();   // v3.306: Größe/Drehung nach dem Schließen nachholen
   if (typeof saverSysBars === 'function') saverSysBars(false);
   pxyLock(false);
+}
+/* ================= PXY-MODUS (v3.336, Story S5a · Design und Schutz) =================
+   docs/26-story-konzept.md §3 Kapitel 3, §4 „PXY-Modus“. Ab Update 3 (pxyUnlocked) schaltet der Knopf „PXY“ den Modus ein:
+   S.saga.pxyMode. Der Pixel-Reiter zeigt das Gerät als moderne PXY, die Reiter-Leiste wird zum CD-Regal, alle Hauptreiter
+   bekommen einen leichten PXY-Stil (body.pxymode, nur CSS). Pflege-Knöpfe sind im Modus ausgeblendet.
+   SCHUTZ (eigene Regel, kein petPause): Bedürfnisse sinken weiter, aber solange der Modus läuft, wird das Pixelmon nicht krank,
+   verliert keine Gesundheit, macht keine Pflegefehler und stirbt nicht (pxySafeAt in stepSim, 33-simulation-xp.js).
+   Verlassen jederzeit (Leiste im Pixel-Reiter). Das Vollbild der PXY-Konsole (pxyOpen) bleibt als „Spiele“ erreichbar. */
+function pxyModeOn() { return !!(typeof S !== 'undefined' && S && S.saga && S.saga.pxyMode) && typeof pxyUnlocked === 'function' && pxyUnlocked(); }
+function pxySafeAt(t) { const G = typeof S !== 'undefined' && S && S.saga; return !!(G && G.pxyMode && (+t || 0) >= (+((G.flags || {}).pxySince) || 0)); }
+function pxyModeSync() { if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('pxymode', pxyModeOn()); }
+function pxyModeSet(on) {
+  on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;
+  const G = sagaState(); if (!!G.pxyMode === on) return on;
+  if (typeof simulate === 'function') simulate();   // bis jetzt normal rechnen, ab jetzt geschützt (bzw. wieder normal)
+  G.pxyMode = on; G.flags.pxySince = on ? now() : 0;
+  if (on && !G.flags.pxyFirstOn) { G.flags.pxyFirstOn = now(); sagaLog('pxy_on'); }
+  if (!on && !G.flags.pxyFirstOff) { G.flags.pxyFirstOff = now(); sagaLog('pxy_off'); }
+  track('pxy_mode', {on: on ? 1 : 0}); sfx('sel'); save(); pxyModeSync();
+  if (typeof renderNav === 'function') renderNav(); if (typeof renderView === 'function') renderView();
+  toast(on ? 'PXY-Modus an. Bedürfnisse sinken weiter, aber dein Pixelmon wird hier nicht krank und verliert nichts.' : 'PXY-Modus aus. Zurück im gewohnten Gerät.', 4200);
+  return on;
+}
+/* Leiste im Pixel-Reiter (nur im Modus) */
+function pxyModeBar() {
+  if (!pxyModeOn()) return '';
+  return `<div class="pxybar" role="region" aria-label="PXY-Modus"><div class="pxybt"><b>PXY-MODUS</b><span>Bedürfnisse sinken weiter. Dein Pixelmon wird hier nicht krank und verliert nichts.</span></div><div class="pxybb"><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>`;
 }
 /* ================= PXY-SPIELE: Startbildschirm, Spieleliste, Lader, Schnittstelle (v3.299) =================
    Baut auf 67-pxy-konsole.js auf (Tasten, Display, pxyRegisterGame/pxyRun). Hier steht alles, was für MEHRERE Spiele gilt:

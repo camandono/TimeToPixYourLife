@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.336 (S5a): PXY-Modus – modernes Gerät, CD-Regal als Reiter-Leiste; im Modus wird das Pixelmon nicht krank und verliert nichts.
 - v3.335 (Ideen-Runde 1): Verstecktes Holzpferd – 12 Orte, höchstens einmal am Tag, kleine Münz-Belohnung, Erfolg bei 12/12.
 - v3.334 (Ideen-Runde 1): Build-Log – Wochenbericht jeden Sonntag ab 18 Uhr im Logbuch und als ruhige Karte am Retro-PC.
 - v3.333 (Ideen-Runde 1): System-Logbuch LOGBUCH.TXT am Retro-PC – Intro, Updates, Trojaner, Port, Meilensteine; Kapitel bleiben immer erhalten.

@@ -1,0 +1,39 @@
+/* v3.336 (S5a): PXY-Modus – Gerät als moderne PXY, CD-Regal als Reiter-Leiste, leichter PXY-Stil der Hauptreiter.
+   Alles hängt an body.pxymode; ohne die Klasse ändert sich nichts. Keine fremden Marken. */
+body.pxymode{--pxy-ink:#e9ecf5;--pxy-blue:#5b8cff;--pxy-slab:#1c1e24;--pxy-slab2:#2a2d36}
+
+/* Gerät: Ei/Konsole wird zur flachen, modernen PXY (nur Optik – die LCD-Ebene bleibt dieselbe) */
+body.pxymode #view .device{border-radius:26px!important;width:min(94vw,var(--dev-w,360px))!important;padding:18px 16px 22px!important;
+  background:linear-gradient(165deg,#3a3e4a,var(--pxy-slab) 45%,#121318)!important;box-shadow:0 10px 0 #05060a,0 14px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)!important;clip-path:none!important}
+body.pxymode #view .device::before{display:none!important}
+body.pxymode #view .device::after{content:"PXY"!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;
+  margin:12px auto 0;text-align:center;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.5em;color:#8f97aa;opacity:1!important}
+body.pxymode #view .device .brand,body.pxymode #view .device .dpad,body.pxymode #view .device .dbtns,body.pxymode #view .device .cstripe,body.pxymode #view .device .ledrow,
+body.pxymode #view .device .stk,body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
+body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell,body.pxymode #view .device [class*="stklayer"]{display:none!important}
+body.pxymode #view .device .bezel{background:#0b0c10!important;border:2px solid #000!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+body.pxymode #view .device::marker{content:none}
+body.pxymode #view .devtop .framesw{display:none}
+
+/* Leiste im Pixel-Reiter */
+.pxybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#262935,#15161c);color:#e9ecf5;
+  box-shadow:0 4px 0 #05060a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pxybt{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pxybt b{font-size:13px;letter-spacing:.12em;color:#9fb8ff}
+.pxybt span{font-size:13px;line-height:1.35;color:#c9cfdd}
+.pxybb{display:flex;gap:8px;flex:0 0 auto}
+.pxyb{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #3a4054;background:#20232d;color:#e9ecf5;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.pxyb.pri{background:#3f6fd8;border-color:#5b8cff}
+
+/* Reiter-Leiste als CD-Regal */
+body.pxymode #nav.cartnav{background:linear-gradient(#20232c,#121318);border-top:3px solid #2f3442;box-shadow:0 -2px 0 #000}
+body.pxymode #nav.cartnav .cshell{clip-path:circle(50% at 50% 50%)!important;border-radius:50%;border:3px solid #0b0c10!important;
+  background:radial-gradient(circle at 50% 50%,#0b0c10 0 9%,#c9ced8 9.5% 13%,transparent 13.5%),conic-gradient(from 20deg,#dfe3ec,#9aa3b5,#f2f4f8,#b8c0d0,#dfe3ec)!important;filter:none!important;box-shadow:0 2px 0 #000!important}
+body.pxymode #nav.cartnav .cgrip{display:none}
+body.pxymode #nav.cartnav .clabel{border-radius:50%;inset:18% 18% auto 18%!important;width:auto;height:auto;aspect-ratio:1;top:18%!important;left:18%!important;right:18%!important;clip-path:circle(50% at 50% 50%);border:0!important;box-shadow:none!important;opacity:.92}
+body.pxymode #nav.cartnav .cname{color:#e9ecf5!important;text-shadow:none!important;background:rgba(10,11,16,.88);border-radius:8px;padding:1px 6px}
+
+/* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
+body.pxymode{background-color:#151720}
+body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
+body.pxymode .top{background:linear-gradient(#20232c,#171920)}

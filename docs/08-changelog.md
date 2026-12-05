@@ -4,6 +4,12 @@
 
 ---
 
+## v3.336 – Story S5a: PXY-Modus (Design und Schutz) (05.12.2026)
+
+- Neu `67-pxy-modus.js` + `67-pxy-modus.css`: Ab Update 3 schaltet „PXY“ im Funktionsmenü den **PXY-Modus** ein (`S.saga.pxyMode`). Das Gerät im Pixel-Reiter wird zur flachen, modernen PXY (ohne Kette, Aufdruck, Knöpfe), die Reiter-Leiste wird zum **CD-Regal** (runde Scheiben mit lesbaren Namen), alle Hauptreiter bekommen einen leichten PXY-Ton.
+- **Schutz**: Bedürfnisse sinken weiter, aber solange der Modus läuft, wird das Pixelmon nicht krank, verliert keine Gesundheit, macht keine Pflegefehler und stirbt nicht (`pxySafeAt` in `stepSim`, zählt erst ab dem Einschalten).
+- Im Modus ersetzt eine Leiste „PXY-MODUS“ die Pflege-Knöpfe: **Spiele** (PXY-Konsole) und **PXY beenden**. Erstes Ein- und Ausschalten steht im Logbuch. Clean-Quests bleiben im Modus unverändert.
+
 ## v3.335 – Ideen-Runde 1: Verstecktes Holzpferd (05.12.2026)
 
 - Neu `66-holzpferd.js` + `66-holzpferd.css`: Ab Kapitel 2 versteckt sich das Holzpferd **höchstens 1× pro Tag** (die ersten 3 Tage nach dem Trojaner täglich, danach alle 2–3 Tage) an einem von **12 Orten**: Pixel-Reiter (Rand), Shop, Mehr, Statistik, Gameboard, Tagebuch, Erfolge, Einstellungen, Hotel, Fotoalbum, Retro-PC-Desktop, Update-Fenster. Neue Orte werden bevorzugt.

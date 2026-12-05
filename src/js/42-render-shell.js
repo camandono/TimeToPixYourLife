@@ -50,6 +50,7 @@ function togglePetPause() {
 }
 const shopLocked = () => !S.pet || (S.pet.stage === 0 && !S.pet.dead);
 function renderNav() {
+  if (typeof pxyModeSync === 'function') pxyModeSync();   // v3.336: body.pxymode (PXY-Stil der Hauptreiter, CD-Leiste)
   const nd = needs(S.pet).length; const newShop = ITEMS.some(i => S.owned[i.id] && S.seen[i.id] === false); const qOpen = S.habits.filter(h => isSched(h) && !doneOn(h, dkey())).length;
   const shopLock = shopLocked(); if (shopLock && S.ui.tab === 'shop') S.ui.tab = 'pet';
   $('#nav').innerHTML = TABS.map(([id, n, spr, c]) => `<button data-tab="${id}" class="${S.ui.tab === id ? 'on' : ''}${id === 'shop' && shopLock ? ' navlock' : ''}" style="position:relative">${id === 'shop' && shopLock ? '<span class="navlk">🔒</span>' : ''}${ic(spr, c, 26)}${n}${id === 'pet' && nd ? '<span class="dot"></span>' : ''}${id === 'quests' && typeof dueWorst === 'function' && dueWorst() ? `<span class="dot ddot dc-${dueState(dueWorst().w)}" title="Frist naht">!</span>` : ''}${id === 'quests' && qOpen ? `<span class="dot num">${qOpen}</span>` : ''}${id === 'more' && (newShop || (typeof storyNew === 'function' && storyNew())) ? '<span class="dot"></span>' : ''}</button>`).join('');

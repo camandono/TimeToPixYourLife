@@ -41,13 +41,13 @@ function stepSim(p, t, h) {
   const away = !!(S.trip && S.trip.start && t >= S.trip.start && t < S.trip.start + (S.trip.dur || 60) * 6e4); // auf Ausflug: wird unterwegs versorgt
   const study = !!(S.focus && t >= S.focus.start && t < S.focus.start + S.focus.dur * 6e4); // Fokus: lernt still mit, nichts sinkt
   const calm = !asleep && ((typeof morningAt === 'function' && morningAt(d)) || away || study); // Morgenruhe/Ausflug/Fokus: nichts sinkt, keine Häufchen
-  const before = {hunger: st.hunger, fun: st.fun, sick: p.sick};
+  const before = {hunger: st.hunger, fun: st.fun, sick: p.sick}; const safe = typeof pxySafeAt === 'function' && pxySafeAt(t);   // v3.336: PXY-Modus – nicht krank, kein Verlust
   if (asleep && !p.sleeping) { p.sleeping = true; if (has('nachtlicht')) p.lightOff = true; p.lightMiss = 0; }
   if (!asleep && p.sleeping) { p.sleeping = false; p.lightOff = false; if (t > now() - 60000 && typeof psnd === 'function') psnd('wake'); if (t > now() - 60000) anim = {type: 'stretch', t0: now(), idle: true}; }
   if (!asleep && p.lightOff) st.energy += (upgUse('traumfaenger') ? 12 : 6) * h; // Nickerchen (v3.249: Traumfänger verdoppelt)
   if (asleep) {
     st.energy += (has('sessel') ? 18 : 12) * h; st.hunger -= 2 * h * mult; st.fun -= 1 * h * mult; st.hygiene -= 1 * h * mult;
-    if (!p.lightOff && !S.trip) { p.lightMiss++; st.fun -= 2 * h; if (p.lightMiss > 3 && p.nightMistake !== dk) { p.nightMistake = dk; mistake(p, 'Licht nachts an'); } }
+    if (!p.lightOff && !S.trip) { p.lightMiss++; st.fun -= 2 * h; if (p.lightMiss > 3 && p.nightMistake !== dk && !safe) { p.nightMistake = dk; mistake(p, 'Licht nachts an'); } }
   } else if (calm) { st.energy += 0;
   } else {
     st.hunger -= 6 * h * mult; st.fun -= 5 * h * mult; st.hygiene -= 3 * h * mult; st.energy -= 4 * h * mult;
@@ -57,19 +57,19 @@ function stepSim(p, t, h) {
     if (!p.fakeCall && st.discipline < 95 && simRand() < 0.012 * (1 - st.discipline / 120)) p.fakeCall = t;
   }
   if (!calm) st.hygiene -= p.poops.length * 1.5 * h * mult;
-  if (!away && !study && !p.sick && t > p.vitaminUntil && (p.poops.length >= 2 || st.hygiene < 25 || p.weight > baseWeight(p.stage) + 15) && simRand() < 0.015 * (has('erstehilfe') ? 0.5 : 1)) { p.sick = true; track('sick', {pet: p.name}); }
+  if (!away && !study && !safe && !p.sick && t > p.vitaminUntil && (p.poops.length >= 2 || st.hygiene < 25 || p.weight > baseWeight(p.stage) + 15) && simRand() < 0.015 * (has('erstehilfe') ? 0.5 : 1)) { p.sick = true; track('sick', {pet: p.name}); }
   let dh = 0; if (st.hunger <= 0) dh -= 6; if (st.hygiene <= 5) dh -= 3; if (p.sick) dh -= 4; if (p.poops.length >= 3) dh -= 2; if (st.energy <= 0) dh -= 2;
   if (dh === 0 && p.weight <= baseWeight(p.stage) + 15) dh = 2;
-  st.health += dh * h * (dh < 0 ? mult : 1);
+  if (!(safe && dh < 0)) st.health += dh * h * (dh < 0 ? mult : 1);
   if (has('automat') && st.hunger < 20) { if (p.feederDay !== dk) { p.feederDay = dk; p.feederN = 0; } if (p.feederN < 3) { p.feederN++; st.hunger += 22; } }
   if (has('roboter') && p.poops.length && t - (p.lastRobot || 0) > 72e5) { window._robotRun = now(); S.stats.poops += p.poops.length; track('poop', {n: p.poops.length, tool: 'roboter_auto'}); p.poops = []; p.lastRobot = t; } // fährt nur los, wenn etwas daliegt – Ladung wird nur dann verbraucht
   if (p.fakeCall && t - p.fakeCall > 36e5) p.fakeCall = false;
   for (const k in st) st[k] = clamp(st[k], 0, 100);
-  if (before.hunger > 0 && st.hunger <= 0) mistake(p, 'Hunger'); if (before.fun > 0 && st.fun <= 0) mistake(p, 'Langeweile');
+  if (!safe) { if (before.hunger > 0 && st.hunger <= 0) mistake(p, 'Hunger'); if (before.fun > 0 && st.fun <= 0) mistake(p, 'Langeweile'); }
   // Schonfrist (v3.255: 7 statt 2 Tage, „Urlaubsschutz“): Wer die App bis zu AWAY_SAFE_H Std. nicht öffnet, findet sein Pixelmonster geschwächt vor – aber nicht tot
   if (st.health <= 5 && t - (S.lastActive || t) < AWAY_SAFE_H * 36e5) { st.health = Math.max(st.health, 5); if (!p.weak) { p.weak = true; track('weak', {pet: p.name}); } }
   else if (st.health > 30) p.weak = false;
-  if (st.health <= 0) die(p, st.hunger <= 0 ? 'Hunger' : p.sick ? 'Krankheit' : st.hygiene <= 5 ? 'Schmutz' : 'Vernachlässigung', t);
+  if (st.health <= 0 && !safe) die(p, st.hunger <= 0 ? 'Hunger' : p.sick ? 'Krankheit' : st.hygiene <= 5 ? 'Schmutz' : 'Vernachlässigung', t);
 }
 function mistake(p, why) { p.care++; p.careSinceEvo++; track('care_miss', {why}); }
 function addPoop(p) { const slots = [[64, 54], [72, 54], [68, 47], [58, 50], [75, 46]]; const used = p.poops.map(x => x.x + ',' + x.y); const s = slots.find(([x, y]) => !used.includes(x + ',' + y)); if (s) p.poops.push({x: s[0], y: s[1]}); }

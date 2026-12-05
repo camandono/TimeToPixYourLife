@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### S5a – PXY-Modus: Design und Schutz (v3.336, ~21:00)
+1. S5a · 2. 05.12.2026 · 3. neu `67-pxy-modus.js`, `67-pxy-modus.css`, `tests/pxy-modus.test.js`; geändert `33-simulation-xp.js` (`pxySafeAt` in `stepSim`), `42-render-shell.js` (`pxyModeSync` in `renderNav`), `43-view-pet.js` (Knopf PXY schaltet den Modus, Leiste statt Pflege)
+4. PXY war nur Vollbild-Konsole. 7. Eigener Modus mit eigener Schutzregel statt `petPause` (Bedürfnisse sinken weiter).
+9. Ab Update 3 sieht die App im Modus moderner aus; das Pixelmon ist dort geschützt. Nichts fällt weg, Konsole bleibt unter „Spiele“.
+10. Playwright 390×844, 844×390, 360×640 mit reduzierter Bewegung angesehen; Kette, Aufdruck und Knöpfe des Geräts ausgeblendet, CD-Namen lesbar gemacht. Clean-Quests im Modus geprüft (unverändert).
+
 ### R1c – Holzpferd (v3.335, ~20:15)
 1. Ideen-Runde 1 · 2. 05.12.2026 · 3. neu `66-holzpferd.js`, `66-holzpferd.css`, `tests/holzpferd.test.js`; geändert `95-dev-pixel-menu.js` (DEV-Knöpfe)
 4. Trojaner nur im Display und Logbuch. 7. Kleine Suche über 12 Orte mit Mini-Belohnung, ohne XP.
