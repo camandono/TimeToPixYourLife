@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | K | Konzeptdatei (diese Datei), Verlinkung, Regel in `docs/01` | fertig | – | reine Doku, keine Versionsänderung |
 | S1 | Story-Tabelle, Freischaltungen, Migration, Umbenennungen (Magischer Port, Consuetudo IA 13, Pixel Runner) | fertig | v3.323 | `STORY_STEPS`, `66-saga.js`, Migration v8, `tests/saga.test.js` |
-| S2 | Intro Kapitel 0 (B1, B2) | offen | | |
+| S2 | Intro Kapitel 0 (B1, B2) | fertig | v3.324 | `86-intro-vm.js`, `69-retro-pc-intro.css`, `tests/intro.test.js` |
 | S3 | Updates am Retro-PC, Updater, Wiedergabe (B3) | offen | | |
 | S4 | Trojaner, Fehl-Update, Port (B4) | offen | | |
 | G1 | Spiele-Register, stabile IDs, einheitliches Ereignis, Altdaten | offen | | baut auf `GAME_META` / `S.gameStats` auf (siehe 7.1) |
@@ -337,7 +337,8 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 
 | Nr. | Datei | Auslöser | Rang | Dauer | Gesehene Frames | Angepasst | Offen |
 |---|---|---|---|---|---|---|---|
-| – | – | – | – | – | – | – | noch keine Animation gebaut |
+| B1 | `86-intro-vm.js`, `69-retro-pc-intro.css` | erster Start (`welcome` → `introNeeded`) | cover (Retro-PC, `rpcopen`) | ~12 s, überspringbar | 390×844, 844×390, 360×640 zu 0,25 / 0,9 / 2,6 / 5,2 / 7 / 9,5 / 12 / 14,5 s und Fertig-Bild; reduziert 0,3 / 1,5 s | Treiber-Absturz beim Fertig-Bild (Ei-Sprite ohne Farben) behoben; Balken als 20 Segmente statt Streifen (keine halben Blöcke); „SETUP“ auf eigene Zeile (brach bei 360 px mitten im Wort); VM-Fenster lässt unten Platz für „Überspringen“ (quer) | echtes Handy nicht geprüft; Töne nur am Rechner nicht hörbar geprüft |
+| B2 | `86-intro-vm.js` (`introGo`), `69-retro-pc-intro.css` | „JETZT STARTEN“ | cover | 1,15 s Zoom + 0,16 s Blitz + 0,42 s Aufdecken | 390×844 zu 0,2 / 0,3 / 0,4 / 0,6 / 0,7 / 0,8 / 0,9 / 1,0 / 1,05 / 1,2 / 1,25 / 1,4 / 1,7 s; 844×390 bei 0,9 s; reduziert 0,12 / 0,6 s | Überblenden von Schrift über die App ersetzt durch eigene Phosphor-Schicht über allem; Zoom-Kurve gleichmäßiger und Blitz später, damit man das Hineinfahren sieht | echtes Handy (Leistung beim Skalieren) nicht geprüft |
 
 ---
 

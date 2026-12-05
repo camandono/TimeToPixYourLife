@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.324 (S2): Intro „Das leere Gerät“ – erster Start im Retro-PC, Pixel OS wird installiert, Zoom in die Röhre, dann das Onboarding.
 - v3.323 (S1): Story-Tabelle `STORY_STEPS` als einzige Quelle für die fünf Pixel-Updates, `storyUnlocked()` für alle Freischaltungen, Spielstand `S.saga` (Migration v8).
 
 ### Verbesserungen und Änderungen an bestehenden Systemen

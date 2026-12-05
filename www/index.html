@@ -2532,6 +2532,46 @@ body.pxyopen #app,body.pxyopen nav{visibility:hidden}
 #pxy{isolation:isolate;background-color:#07080b}
 #pxy.full{background:#000}
 #pxy.swap .pxydev{visibility:hidden}
+/* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
+#rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
+#rpc.intro #rpcpwr{pointer-events:none}
+#rpc .icon{white-space:pre-wrap;word-break:break-word}
+#introskip{position:absolute;right:14px;bottom:12px;z-index:4;min-height:44px;padding:0 12px;background:rgba(0,0,0,.35);border:1px solid var(--ph);color:var(--ph);font:20px/1 'VT323',monospace;letter-spacing:1px;text-shadow:0 0 4px var(--ph);opacity:.85}
+#introskip:active{background:var(--ph);color:#061008;text-shadow:none}
+/* PIXEL-VM: Fenster im Röhrenschirm (Gast-System Pixel OS – lila/gelb wie die App) */
+#introvm{position:absolute;left:7%;right:7%;top:16%;bottom:max(16%,66px);z-index:2;display:flex;flex-direction:column;background:#cfc6aa;border:2px solid #efe8d4;box-shadow:3px 3px 0 #6d6450,0 0 18px rgba(60,255,120,.25);text-shadow:none}
+#introvm.pop{animation:ivmpop .36s steps(6) both}
+@keyframes ivmpop{0%{transform:scale(.08,.02);opacity:0}30%{transform:scale(1,.02);opacity:1}100%{transform:none;opacity:1}}
+#introvm .ivmbar{display:flex;align-items:center;gap:6px;height:24px;padding:0 6px;background:#24479e;color:#fff;font:18px/1 'VT323',monospace;letter-spacing:1px}
+#introvm .ivmbar i{width:12px;height:12px;background:#cfc6aa;box-shadow:inset -2px -2px 0 #8f876f}
+#introvm .ivmbar span{flex:1}
+#introvm .ivmbar b{font-weight:400;opacity:.8}
+#introvm .ivmscr{position:relative;flex:1;min-height:0;margin:4px;background:#1a1030;color:#f6f1ff;overflow:hidden;display:flex;align-items:center;justify-content:center;image-rendering:pixelated}
+#introvm .ivset{width:84%;text-align:center}
+#introvm .ivset b{display:block;font:700 10px/1.6 var(--pf);color:#ffcf3f;letter-spacing:1px;margin:0 0 12px}
+#introvm .ivbar{display:flex;gap:2px;height:16px;border:2px solid #ffcf3f;padding:2px;box-sizing:border-box}
+#introvm .ivbar i{flex:1;height:100%;background:transparent}
+#introvm .ivbar i.on{background:#ffcf3f}
+#introvm .ivpct{font:20px/1 'VT323',monospace;margin:8px 0 4px;color:#ffcf3f}
+#introvm .ivdrv{font:19px/1.1 'VT323',monospace;min-height:22px;color:#c9b8e8}
+#introvm .ivboot{align-self:flex-start;width:100%;padding:10px 12px;white-space:pre-wrap;font:20px/22px 'VT323',monospace;color:#c9b8e8}
+#introvm .ivok{text-align:center;padding:10px}
+#introvm .ivegg{display:block;width:40px;height:40px;margin:0 auto 10px;image-rendering:pixelated;animation:ivegg 1.6s steps(1) infinite;transform-origin:50% 100%}
+@keyframes ivegg{0%,60%,100%{transform:none}70%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}}
+#introvm .ivok1{font:700 16px/1.4 var(--pf);color:#ffcf3f;letter-spacing:2px;text-shadow:2px 2px 0 #6d3fd9}
+#introvm .ivok p{margin:10px 0 16px;font:21px/1.1 'VT323',monospace;color:#f6f1ff}
+#introvm .ivgo{min-height:48px;padding:0 18px;border:2px solid #1a1030;border-radius:0;background:#ffcf3f;color:#1a1030;font:700 11px/1 var(--pf);letter-spacing:1px;box-shadow:0 0 0 2px #ffcf3f,4px 4px 0 2px #6d3fd9;animation:ivgo 1.4s steps(2) infinite}
+#introvm .ivgo:active{transform:translate(2px,2px);box-shadow:0 0 0 2px #ffcf3f,2px 2px 0 2px #6d3fd9}
+@keyframes ivgo{50%{box-shadow:0 0 0 2px #fff6c8,4px 4px 0 2px #6d3fd9,0 0 16px 4px rgba(255,207,63,.55)}}
+/* B2: Zoom in die Röhre (Ursprung = Mitte des Schirms, gesetzt in introGo), am Ende Phosphor-Blitz und Ausblenden */
+#rpc.izoom{transform:translate(var(--izx,0),var(--izy,0)) scale(var(--izs,4));transition:transform 1.15s cubic-bezier(.4,0,.7,.55);will-change:transform}
+#rpc.izoom #introvm .ivgo{animation:none}
+#introflash{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,40,10,.10) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,#fbfff9 0%,#dcffe6 55%,#a9f0bd 100%);transition:opacity .16s steps(4)}
+#introflash.on{opacity:1}
+#introflash.off{opacity:0;transition:opacity .42s steps(7)}
+#rpc.ifade{opacity:0;transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){#introvm.pop,#introvm .ivgo,#introvm .ivegg{animation:none}}
+#rpc.rm #introvm.pop,#rpc.rm #introvm .ivgo,#rpc.rm #introvm .ivegg{animation:none}
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
 body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpc{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#0b0a08;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
@@ -6521,7 +6561,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.323';
+const APP_VERSION = '3.324';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -25611,7 +25651,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
    Klangprofile: RPC_KEYSETS {id: {name, unlock, play(kind, row)}}; kind = key|space|enter|back (+ …up beim Loslassen) | bell.
    Einstellungen: S.settings.keyset ('klack'), S.settings.keysetGlobal (false) – siehe MIGRATIONS v4 und docs/18-retro-pc.md. */
 const RPC_COLS = 30, RPC_ROWS = 9, RPC_ROWF = [1.06, 1.03, 1, .97, .94];
-const _rpc = {power: true, app: null, lines: [''], disk: null, diskBusy: false, booting: false, bootT: [], exiting: false, hum: null, monT: null, monTok: null, mediT: null, ballOut: false, bx: 0, by: 0, lastRoll: 0, held: new Set(), phos: 'g'};
+const _rpc = {power: true, app: null, lines: [''], disk: null, diskBusy: false, booting: false, bootT: [], exiting: false, hum: null, monT: null, monTok: null, mediT: null, ballOut: false, bx: 0, by: 0, lastRoll: 0, held: new Set(), phos: 'g', intro: false};   // intro (v3.324): Kapitel 0 läuft (86-intro-vm.js)
 /* v3.257 (Andi: „im Retro-PC kam im Hintergrund eine Animation mit Tönen und Stopp-Knopf“): beim Öffnen läuft hinter dem PC nichts weiter.
    Laufende Display-Effekte/Szenen/Tänze werden beendet; neue starten nicht, solange body.rpcopen (screenCovered in 39-vorrang.js). */
 function rpcQuietBehind() {
@@ -25713,7 +25753,7 @@ function rpcBoot() {
   T(() => { gl.classList.add('on'); rpcHumStart(); if (red) rpcBootDone(); }, red ? 0 : 500);
   if (!red) { L.forEach((t, i) => T(() => { scr.innerHTML += esc(t) + '\n'; if (!rpcQuiet()) RPC_KEYSETS[rpcKeysetId()].play('key', 1); }, 650 + i * 170)); T(rpcBootDone, 650 + L.length * 170 + 300); }
 }
-function rpcBootDone() { if (!_rpc.booting) return; _rpc.booting = false; (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; const gl = document.getElementById('rpcglass'); if (gl) gl.classList.add('on'); rpcGo(null); }
+function rpcBootDone() { if (!_rpc.booting) return; _rpc.booting = false; (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; const gl = document.getElementById('rpcglass'); if (gl) gl.classList.add('on'); if (_rpc.intro && typeof introRun === 'function') return introRun(); rpcGo(null); }
 function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt den Punkt zusammenfallen
   const r = document.getElementById('rpc'), gl = document.getElementById('rpcglass'); if (!r || !gl) return;
   if (on) return rpcBoot();
@@ -25721,7 +25761,7 @@ function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt d
   rpcKbdShow(false); rpcBar(); rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
 }
 function rpcExit(instant) { // PX-OS beenden: zurück zur App
-  const r = document.getElementById('rpc'); if (!r || _rpc.exiting) return; rpcStopAll(); rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
+  const r = document.getElementById('rpc'); if (!r || _rpc.exiting || _rpc.intro) return; rpcStopAll();   // v3.324: im Intro (Kapitel 0) nicht verlassbar rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
   const done = () => { const e = document.getElementById('rpc'); if (e) e.remove(); document.body.classList.remove('rpcopen'); if (typeof saverSysBars === 'function' && !(typeof playOn === 'function' && playOn())) saverSysBars(false); _rpc.exiting = false; _rpc.app = null; _rpc.disk = null; _rpc.lines = ['']; };
   if (instant || rpcReduced()) return done(); _rpc.exiting = true; const gl = document.getElementById('rpcglass'); if (gl) { gl.classList.remove('on'); gl.classList.add('offa'); } setTimeout(done, 450);
 }
@@ -25902,9 +25942,10 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
 document.addEventListener('visibilitychange', () => { if (document.hidden) rpcHumStop(); else if (rpcOn() && _rpc.power && !_rpc.booting) rpcHumStart(); });
 
 /* ----- DEV-Pult: jede Animation einzeln startbar ----- */
-function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel')); }
+function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)')); }
 function rpcSkipBoot() { if (_rpc.booting) rpcBootDone(); else if (!_rpc.power) { rpcBoot(); rpcBootDone(); } }
 function rpcDev(a) {
+  if (a === 'intro') { if (rpcOn()) { _rpc.intro = false; rpcExit(true); } if (typeof introStart === 'function') introStart({replay: true}); return true; }   // v3.324: nur abspielen, Spielstand bleibt
   if (!rpcOn()) { if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal(); rpcModal(); }
   if (a === 'boot') rpcBoot(); else if (a === 'off') rpcPower(false);
   else if (a === 'mon') { rpcSkipBoot(); rpcGo('mon'); }
@@ -28681,6 +28722,7 @@ function modalStepBack() {
   return false;
 }
 function appBack() {
+  if (typeof introActive === 'function' && introActive()) return;   // v3.324: Intro (Kapitel 0) – Zurück ist gesperrt
   if (typeof snkBack === 'function' && snkBack()) return;   // v3.313: Snake auf dem Gerät – Zurück beendet es
   if (typeof _cz !== 'undefined' && _cz && !_cz.restore && typeof czRestore === 'function') { czRestore('user'); return; } // v3.256: Zerstörung draußen – Zurück räumt auf (wie Antippen)
   if (typeof saverActive === 'function' && saverActive()) { saverStop(); return; }   // v3.265: Bildschirmschoner läuft – Zurück beendet ihn
@@ -30745,6 +30787,124 @@ function checkFocus() {
 }
 }
 
+/* ================= INTRO „DAS LEERE GERÄT“ (v3.324, Story-Etappe S2 · Kapitel 0) =================
+   Der allererste Start öffnet nicht das Spiel, sondern den Retro-PC „Consuetudo IA 13“ (docs/26-story-konzept.md, §3 Kapitel 0):
+     1. Einschalten: weißer Punkt, BIOS-Zeilen (rpcBoot aus 69-retro-pc.js, Modus _rpc.intro).
+     2. Konsole C:\PX>: „Keine VM gefunden“ – der PC legt selbst die PIXEL-VM an (Befehle werden Zeichen für Zeichen getippt).
+     3. Im Röhrenschirm öffnet sich das Fenster PIXEL-VM: Pixel OS 0.9 wird installiert (Balken in Pixel-Stufen, Treiber-Sprüche), Neustart.
+     4. „Pixel OS wurde installiert – JETZT STARTEN“: echter DOM-Knopf, pulsiert; die Konsole schweigt.
+     5. B2: Die Kamera zoomt in den Röhrenschirm (ganzes #rpc skaliert um die Bildschirmmitte), Phosphor-Blitz, dann das bestehende
+        Onboarding (welcome → obWelcome …).
+   - Überspringen: Knopf „ÜBERSPRINGEN“ (Schritte 1–3 dauern zusammen ~12 s) springt direkt zu Schritt 4. Den Start drückt man immer selbst.
+   - Bewegung reduzieren (rpcReduced): kein Punkt, keine Tipp-Animation, alle Zeilen sofort, Balken voll, kein Zoom – kurzes Ausblenden.
+   - Android-Zurück ist gesperrt (appBack fragt introActive()), das X/AUS/DESKTOP des Retro-PCs ist ausgeblendet.
+   - Vorrang: Das Intro liegt als Vollbild über der App (body.rpcopen → Rang „cover“), dahinter läuft nichts.
+   - Bestehende Spielstände sehen es nie (S.saga.introDone, Migration v8). introStart({replay: true}) spielt es nur ab (DEV, später
+     Wiedergabe am Retro-PC, S3) und ändert nichts am Spielstand.
+   - Tests: tests/intro.test.js. Die übrigen Tests starten ohne Intro (window.PIXEL_NO_INTRO, gesetzt in tests/helpers/app.js). */
+const INTRO_CMD = [
+  ['C:\\PX> ', 'VM LIST'], ['', 'KEINE VIRTUELLE MASCHINE GEFUNDEN.'], ['', ''],
+  ['C:\\PX> ', 'VM NEU PIXEL-VM'], ['', 'LEGE PIXEL-VM AN ........ OK'], ['', 'RAM 640K · 1 PIXEL-HERZ · 0 VIREN'], ['', ''],
+  ['C:\\PX> ', 'VM START PIXEL-VM']
+];
+const INTRO_DRV = ['Treiber für Kuscheln …', 'Lade HUNGER.SYS …', 'Kalibriere Glücksgefühle …', 'Entpacke 16 Farben …', 'Installiere Schlafmodus …', 'Poliere Pixel …', 'Suche ein Ei … gefunden!'];
+const INTRO_BOOT = ['PIXEL OS 0.9', 'STARTE LEBENSFUNKTIONEN ... OK', 'HERZSCHLAG ... OK', 'BEREIT.'];
+const INTRO_MS = { char: 34, line: 240, cmdPause: 340, bar: 3600, reboot: 1200, zoom: 1150, flash: 160, reveal: 420 };
+const _intro = { on: false, replay: false, phase: '', T: [], pct: 0 };
+
+function introActive() { return !!_intro.on; }
+function introNeeded() {
+  if (typeof window !== 'undefined' && window.PIXEL_NO_INTRO) return false;
+  return !!(S && !S.onboard && !S.pet && !(S.saga && S.saga.introDone));
+}
+function introT(f, ms) { _intro.T.push(setTimeout(() => { if (_intro.on) { try { f(); } catch (e) { logErr('86i:step', e); } } }, ms)); }
+function introClear() { _intro.T.forEach(clearTimeout); _intro.T = []; }
+function introKey() { if (!rpcQuiet() && typeof RPC_KEYSETS !== 'undefined') RPC_KEYSETS[rpcKeysetId()].play('key', 1 + Math.floor(Math.random() * 3)); }
+
+/* Start: Retro-PC im Intro-Modus öffnen (ohne X/AUS/DESKTOP), BIOS läuft wie immer, danach introRun */
+function introStart(opts = {}) {
+  if (_intro.on) return; _intro.on = true; _intro.replay = !!opts.replay; _intro.phase = 'bios'; _intro.pct = 0;
+  if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal();
+  _rpc.intro = true; _rpc.phos = 'g';
+  const el = rpcModal(); el.classList.add('intro');
+  const sk = document.createElement('button'); sk.type = 'button'; sk.id = 'introskip'; sk.textContent = 'ÜBERSPRINGEN ›'; sk.onclick = e => { e.stopPropagation(); sfx('sel'); introSkip(); };
+  el.querySelector('#rpcglass').appendChild(sk);
+  track('intro_start', { replay: _intro.replay ? 1 : 0 });
+}
+/* nach dem BIOS (rpcBootDone): Konsole → VM → Installation → Neustart → Fertig-Fenster */
+function introRun() {
+  const scr = document.getElementById('rpcscr'); if (!scr || !_intro.on) return; introClear(); _intro.phase = 'console';
+  scr.innerHTML = `<div class="icon" id="introcon"><span class="rhdr">PX-OS 1.0 · CONSUETUDO IA 13</span>\n\n</div>`;
+  const con = scr.querySelector('#introcon');
+  if (rpcReduced()) { con.insertAdjacentText('beforeend', INTRO_CMD.map(c => c[0] + c[1]).join('\n')); return introVm(true); }
+  let t = 200;
+  INTRO_CMD.forEach(([pre, txt]) => {
+    if (pre) { // Befehl: Prompt erscheint, dann wird getippt
+      introT(() => con.insertAdjacentText('beforeend', pre), t); t += INTRO_MS.cmdPause;
+      [...txt].forEach(ch => { introT(() => { con.insertAdjacentText('beforeend', ch); introKey(); }, t); t += INTRO_MS.char; });
+      introT(() => { con.insertAdjacentText('beforeend', '\n'); if (!rpcQuiet() && typeof RPC_KEYSETS !== 'undefined') RPC_KEYSETS[rpcKeysetId()].play('enter', 3); }, t); t += INTRO_MS.cmdPause;
+    } else { introT(() => con.insertAdjacentText('beforeend', txt + '\n'), t); t += INTRO_MS.line; }
+  });
+  introT(() => introVm(false), t + 300);
+}
+/* VM-Fenster mit Installer. done = sofort fertig (Bewegung reduzieren / Überspringen) */
+function introVm(done) {
+  const scr = document.getElementById('rpcscr'); if (!scr || !_intro.on) return; introClear(); _intro.phase = 'install';
+  let vm = scr.querySelector('#introvm');
+  if (!vm) { vm = document.createElement('div'); vm.id = 'introvm'; vm.className = 'ivm' + (done ? '' : ' pop');
+    vm.innerHTML = `<div class="ivmbar"><i></i><span>PIXEL-VM</span><b>▢</b></div><div class="ivmscr" id="introvms"></div>`; scr.appendChild(vm); }
+  const vs = vm.querySelector('#introvms');
+  if (done) return introReady();
+  vs.innerHTML = `<div class="ivset"><b>PIXEL OS 0.9<br>SETUP</b><div class="ivbar" id="introbar">${'<i></i>'.repeat(20)}</div><div class="ivpct" id="intropct">0 %</div><div class="ivdrv" id="introdrv"></div></div>`;
+  rpcPlay(.4, true, 1, () => { tone(660, 0.06, 'square', 0, sfxGain, 0.12); tone(880, 0.08, 'square', 0.07, sfxGain, 0.12); });
+  const steps = 20, bar = vs.querySelector('#introbar'), pct = vs.querySelector('#intropct'), drv = vs.querySelector('#introdrv');
+  for (let i = 1; i <= steps; i++) introT(() => {   // Balken in 20 festen Stufen (Pixel-Raster, kein weiches Gleiten)
+    _intro.pct = i * 5; if (bar.children[i - 1]) bar.children[i - 1].className = 'on'; pct.textContent = _intro.pct + ' %';
+    const d = INTRO_DRV[Math.min(INTRO_DRV.length - 1, Math.floor((i - 1) / steps * INTRO_DRV.length))]; if (drv.textContent !== d) { drv.textContent = d; introKey(); }
+    if (!rpcQuiet() && i % 4 === 0) rpcNoise(0.03, 0, 0.05, 1800);   // Laufwerk knattert leise
+  }, 500 + i * INTRO_MS.bar / steps);
+  introT(introReboot, 500 + INTRO_MS.bar + 500);
+}
+function introReboot() {
+  const vs = document.getElementById('introvms'); if (!vs) return; introClear(); _intro.phase = 'reboot';
+  vs.innerHTML = '<div class="ivboot" id="introboot"></div>'; const b = vs.querySelector('#introboot');
+  INTRO_BOOT.forEach((l, i) => introT(() => { b.insertAdjacentText('beforeend', l + '\n'); introKey(); }, 220 + i * INTRO_MS.reboot / INTRO_BOOT.length));
+  introT(introReady, 220 + INTRO_MS.reboot + 300);
+}
+/* Schritt 4: Fertig-Fenster mit „JETZT STARTEN“ (pulsiert, Konsole schweigt) */
+function introReady() {
+  const vs = document.getElementById('introvms'); if (!vs || !_intro.on) return; introClear(); _intro.phase = 'ready'; _intro.pct = 100;
+  const sk = document.getElementById('introskip'); if (sk) sk.remove();
+  vs.innerHTML = `<div class="ivok"><canvas class="ivegg" width="40" height="40" data-spr="egg" data-c="#f6f1ff|#ffcf3f|#c9b8e8" aria-hidden="true"></canvas><div class="ivok1">PIXEL OS</div><p>Pixel OS wurde installiert.</p><button type="button" id="introgo" class="ivgo">JETZT STARTEN</button></div>`;
+  const go = vs.querySelector('#introgo'); go.onclick = () => { try { audio(); } catch (e) { logErr('86i:audio', e); } introGo(); };   // Knopf zuerst – er muss immer gehen
+  try { hydrate(vs); go.focus({ preventScroll: true }); } catch (e) { logErr('86i:ready', e); }
+  rpcPlay(.6, false, 1, () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.12, 'square', i * 0.1, sfxGain, 0.1)));
+}
+function introSkip() { if (!_intro.on || _intro.phase === 'ready' || _intro.phase === 'zoom') return; if (_rpc.booting) { _rpc.booting = false; (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; const gl = document.getElementById('rpcglass'); if (gl) gl.classList.add('on'); }
+  track('intro_skip', { phase: _intro.phase }); const scr = document.getElementById('rpcscr'); if (scr && !scr.querySelector('#introcon')) scr.innerHTML = `<div class="icon" id="introcon"><span class="rhdr">PX-OS 1.0 · CONSUETUDO IA 13</span>\n\n${esc(INTRO_CMD.map(c => c[0] + c[1]).join('\n'))}</div>`; introVm(true); }
+/* B2: Zoom in den Röhrenschirm, Phosphor-Blitz, dann ins Spiel */
+function introGo() {
+  if (!_intro.on || _intro.phase === 'zoom') return; _intro.phase = 'zoom'; introClear();
+  const el = document.getElementById('rpc'), gl = document.getElementById('rpcglass'); if (!el || !gl) return introFinish();
+  sfx('sel'); rpcPlay(.5, false, 1, () => { tone(180, 0.5, 'sawtooth', 0, sfxGain, 0.05, 900); rpcNoise(0.25, 0.25, 0.08, 3000); });
+  if (rpcReduced()) { el.classList.add('ifade'); return introT(introFinish, 260); }   // kurze Fassung: nur ausblenden
+  const r = gl.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const s = Math.max(vw / Math.max(1, r.width), vh / Math.max(1, r.height)) * 1.35;   // der Schirm füllt am Ende das ganze Handy
+  el.style.transformOrigin = `${cx}px ${cy}px`; el.style.setProperty('--izs', s.toFixed(3)); el.style.setProperty('--izx', ((vw / 2 - cx)).toFixed(1) + 'px'); el.style.setProperty('--izy', ((vh / 2 - cy)).toFixed(1) + 'px');
+  el.classList.add('izoom');
+  /* Phosphor-Blitz als eigene Schicht über allem (nicht im skalierten #rpc): blendet auf, darunter wird der Retro-PC entfernt,
+     dann blendet die Schicht ab und gibt das Spiel frei – kein Überblenden von Text über die App */
+  introT(() => { const f = document.createElement('div'); f.id = 'introflash'; document.body.appendChild(f); requestAnimationFrame(() => f.classList.add('on')); }, INTRO_MS.zoom - 90);
+  introT(() => { introFinish(); const f = document.getElementById('introflash'); if (f) { f.classList.add('off'); setTimeout(() => f.remove(), INTRO_MS.reveal + 60); } }, INTRO_MS.zoom + INTRO_MS.flash);
+}
+function introFinish() {
+  const replay = _intro.replay; introClear(); _intro.on = false; _intro.phase = ''; _rpc.intro = false;
+  const el = document.getElementById('rpc'); if (el) { el.classList.remove('intro'); }
+  if (typeof rpcExit === 'function') rpcExit(true);
+  if (replay) return;
+  const G = sagaState(); G.introDone = true; G.chapter = Math.max(G.chapter || 0, 0); track('intro_done'); save();
+  if (typeof welcome === 'function') setTimeout(welcome, 120);   // weiter mit dem bestehenden Onboarding (Willkommen → Ei …)
+}
 /* ================= LEBENSZYKLUS & ONBOARDING ================= */
 function buryAndNewEgg() { const p = S.pet; S.graves.push(p); S.gen++; S.pet = null; save(); eggModal(); }
 function eggModal(first) { first = !!first && !S.onboard && !S.habits.length && !(S.foes || []).length;
@@ -30824,6 +30984,7 @@ function askReminders(next) {   // next (v3.275): Erststart – danach weiter (S
 }
 function welcome() {   /* v3.275: Erststart = feste Schrittfolge (OB_STEPS in 40-ui-helpers.js), beginnt mit dem Willkommensbild */
   if (S.onboard && S.pet) return;
+  if (typeof introNeeded === 'function' && introNeeded()) return void setTimeout(() => { if (introNeeded() && !introActive()) introStart(); }, 0);   // v3.324: erst Kapitel 0 im Retro-PC (nach dem Boot, wenn alle Module geladen sind), danach geht es hier weiter
   if (!S.ui.obStep) obSet(S.pet ? 'profile' : 'welcome');
   obResume();
 }

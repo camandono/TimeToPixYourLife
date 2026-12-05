@@ -4,6 +4,15 @@
 
 ---
 
+## v3.324 – Story S2: Intro „Das leere Gerät“ (Kapitel 0) (05.12.2026)
+
+- **Erster Start im Retro-PC** (neu `86-intro-vm.js`, `69-retro-pc-intro.css`): BIOS, Konsole findet keine VM und legt die PIXEL-VM an, Pixel OS 0.9 wird installiert (Balken, Treiber-Sprüche, Neustart), dann „Pixel OS wurde installiert – JETZT STARTEN“. Der Knopf zoomt in die Röhre, ein Phosphor-Blitz deckt das Spiel auf, danach folgt das bestehende Onboarding.
+- Überspringen-Knopf (zum Start-Knopf), Kurzfassung bei „Bewegung reduzieren“, Android-Zurück und X gesperrt. Bestehende Spielstände sehen das Intro nie (`S.saga.introDone`).
+- DEV: Intro im Retro-PC-Pult abspielbar (ändert nichts am Spielstand).
+- Tests: neu `tests/intro.test.js` (7). Die übrigen Tests starten ohne Intro (`window.PIXEL_NO_INTRO` in `tests/helpers/app.js`).
+
+---
+
 ## v3.323 – Story S1: Story-Tabelle, neue Freischaltungen, Magischer Port (05.12.2026)
 
 - **Story-Tabelle** `STORY_STEPS` (`66-pixel-update.js`) ist jetzt die einzige Quelle für Stufen (2/4/6/8/9), Programmcode (10–50), Datenträger-Preis (80–250) und Freischaltung der fünf Pixel-Updates. `FW_STAGES`, `FW_NEED`, `FW_PRICE` werden daraus abgeleitet; ein Zwischenupdate ist eine Zeile mehr (Test). Werte unverändert.

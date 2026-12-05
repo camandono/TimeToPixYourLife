@@ -76,3 +76,9 @@
 4. Stufen und Freischaltungen verteilt, PXY/3DPX immer an, alte Namen. 7. `STORY_STEPS`, `storyUnlocked`, `S.saga`, Migration v8, Umbenennungen. 8. D-009.
 9. Neue Spieler bekommen Schoner/Port/PXY/3DPX erst mit Update 1/2/3/4; bestehende behalten alles. Update 2 öffnet bis S4 den Port ohne Trojaner-Szene.
 10. `npm run verify` 604/604 grün; Plakette im Retro-PC per Playwright bei 360×640, 390×844, 844×390 angesehen. 12. Spiel-Datei `pixel-hopper/game.js` nur im Text geändert (nicht neu gebaut, damit sich der Rest nicht ändert).
+
+### S2 – Intro Kapitel 0 (v3.324, ~16:30)
+1. S2 · 2. 05.12.2026 · 3. neu `src/js/86-intro-vm.js`, `src/css/69-retro-pc-intro.css`, `tests/intro.test.js`; geändert `69-retro-pc.js` (`_rpc.intro`, `rpcBootDone`, `rpcExit`, DEV), `86-lifecycle-onboarding.js` (`welcome`), `74-patches-v3.33-v3.50.js` (`appBack`), `tests/helpers/app.js`
+4. Erster Start = Willkommen-Fenster. 7. Intro im Retro-PC vor dem Onboarding (B1, B2). 9. Neue Spieler sehen ~12 s Intro (überspringbar); bestehende nie.
+10. `npm run verify` 611/611; Playwright-Frames in drei Größen und mit „Bewegung reduzieren“ (Protokoll in `docs/26` §9). Gefunden und behoben: Start-Knopf ohne Funktion (Ei-Sprite ohne Farben warf beim Zeichnen), Intro startete während des Boots vor dem Laden späterer Module (jetzt per setTimeout), halbe Balken-Blöcke, Wortbruch bei 360 px, Text-Überblendung beim Aufdecken.
+12. Echtes Handy nicht geprüft (Zoom-Leistung, Töne, Zurück-Taste nativ).

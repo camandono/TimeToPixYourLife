@@ -7,7 +7,7 @@
    Klangprofile: RPC_KEYSETS {id: {name, unlock, play(kind, row)}}; kind = key|space|enter|back (+ …up beim Loslassen) | bell.
    Einstellungen: S.settings.keyset ('klack'), S.settings.keysetGlobal (false) – siehe MIGRATIONS v4 und docs/18-retro-pc.md. */
 const RPC_COLS = 30, RPC_ROWS = 9, RPC_ROWF = [1.06, 1.03, 1, .97, .94];
-const _rpc = {power: true, app: null, lines: [''], disk: null, diskBusy: false, booting: false, bootT: [], exiting: false, hum: null, monT: null, monTok: null, mediT: null, ballOut: false, bx: 0, by: 0, lastRoll: 0, held: new Set(), phos: 'g'};
+const _rpc = {power: true, app: null, lines: [''], disk: null, diskBusy: false, booting: false, bootT: [], exiting: false, hum: null, monT: null, monTok: null, mediT: null, ballOut: false, bx: 0, by: 0, lastRoll: 0, held: new Set(), phos: 'g', intro: false};   // intro (v3.324): Kapitel 0 läuft (86-intro-vm.js)
 /* v3.257 (Andi: „im Retro-PC kam im Hintergrund eine Animation mit Tönen und Stopp-Knopf“): beim Öffnen läuft hinter dem PC nichts weiter.
    Laufende Display-Effekte/Szenen/Tänze werden beendet; neue starten nicht, solange body.rpcopen (screenCovered in 39-vorrang.js). */
 function rpcQuietBehind() {
@@ -109,7 +109,7 @@ function rpcBoot() {
   T(() => { gl.classList.add('on'); rpcHumStart(); if (red) rpcBootDone(); }, red ? 0 : 500);
   if (!red) { L.forEach((t, i) => T(() => { scr.innerHTML += esc(t) + '\n'; if (!rpcQuiet()) RPC_KEYSETS[rpcKeysetId()].play('key', 1); }, 650 + i * 170)); T(rpcBootDone, 650 + L.length * 170 + 300); }
 }
-function rpcBootDone() { if (!_rpc.booting) return; _rpc.booting = false; (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; const gl = document.getElementById('rpcglass'); if (gl) gl.classList.add('on'); rpcGo(null); }
+function rpcBootDone() { if (!_rpc.booting) return; _rpc.booting = false; (_rpc.bootT || []).forEach(clearTimeout); _rpc.bootT = []; const gl = document.getElementById('rpcglass'); if (gl) gl.classList.add('on'); if (_rpc.intro && typeof introRun === 'function') return introRun(); rpcGo(null); }
 function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt den Punkt zusammenfallen
   const r = document.getElementById('rpc'), gl = document.getElementById('rpcglass'); if (!r || !gl) return;
   if (on) return rpcBoot();
@@ -117,7 +117,7 @@ function rpcPower(on) { // DEV und „Einschalten“-Knopf; Ausschalten lässt d
   rpcKbdShow(false); rpcBar(); rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
 }
 function rpcExit(instant) { // PX-OS beenden: zurück zur App
-  const r = document.getElementById('rpc'); if (!r || _rpc.exiting) return; rpcStopAll(); rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
+  const r = document.getElementById('rpc'); if (!r || _rpc.exiting || _rpc.intro) return; rpcStopAll();   // v3.324: im Intro (Kapitel 0) nicht verlassbar rpcPlay(.5, false, 1, () => tone(300, 0.2, 'sine', 0, sfxGain, 0.15, -260));
   const done = () => { const e = document.getElementById('rpc'); if (e) e.remove(); document.body.classList.remove('rpcopen'); if (typeof saverSysBars === 'function' && !(typeof playOn === 'function' && playOn())) saverSysBars(false); _rpc.exiting = false; _rpc.app = null; _rpc.disk = null; _rpc.lines = ['']; };
   if (instant || rpcReduced()) return done(); _rpc.exiting = true; const gl = document.getElementById('rpcglass'); if (gl) { gl.classList.remove('on'); gl.classList.add('offa'); } setTimeout(done, 450);
 }
@@ -298,9 +298,10 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
 document.addEventListener('visibilitychange', () => { if (document.hidden) rpcHumStop(); else if (rpcOn() && _rpc.power && !_rpc.booting) rpcHumStart(); });
 
 /* ----- DEV-Pult: jede Animation einzeln startbar ----- */
-function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel')); }
+function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)')); }
 function rpcSkipBoot() { if (_rpc.booting) rpcBootDone(); else if (!_rpc.power) { rpcBoot(); rpcBootDone(); } }
 function rpcDev(a) {
+  if (a === 'intro') { if (rpcOn()) { _rpc.intro = false; rpcExit(true); } if (typeof introStart === 'function') introStart({replay: true}); return true; }   // v3.324: nur abspielen, Spielstand bleibt
   if (!rpcOn()) { if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal(); rpcModal(); }
   if (a === 'boot') rpcBoot(); else if (a === 'off') rpcPower(false);
   else if (a === 'mon') { rpcSkipBoot(); rpcGo('mon'); }

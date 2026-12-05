@@ -110,3 +110,12 @@ Weitere offene Punkte:
 - **Konsole** (C:\PX>) nimmt 45 % der Bildschirmhöhe ein (mind. 120 px); bei wenig Höhe (Querformat) 40 %, Rechnergehäuse ausgeblendet.
 - Sperren, Einstellungen und Mehr-Kachel unverändert (`rpcModal`, IDs `#rpc`, `#rpcglass`, `#rpcscr`, `#rpcback`, `#rpcphos`, `#rpcoff`, `#rpctitle` bleiben).
 
+
+## v3.324 – Intro „Das leere Gerät“ (Story-Kapitel 0, `86-intro-vm.js`)
+
+- Der **allererste Start** öffnet den Retro-PC im Intro-Modus (`_rpc.intro`, Klasse `#rpc.intro`): X, DESKTOP, GRÜN und AUS sind ausgeblendet, der Netzschalter reagiert nicht, Android-Zurück ist gesperrt (`appBack` → `introActive()`), `rpcExit` geht nicht.
+- Ablauf: Einschalten wie immer (`rpcBoot`) → statt Desktop `introRun`: Konsole tippt `VM LIST` („Keine virtuelle Maschine gefunden“), `VM NEU PIXEL-VM`, `VM START PIXEL-VM` → Fenster **PIXEL-VM** springt im Schirm auf (Windows-3.x-Rahmen, darin Pixel OS in Lila/Gelb) → Setup mit 20 Balken-Segmenten und Treiber-Sprüchen → Neustart-Zeilen → **„Pixel OS wurde installiert – JETZT STARTEN“** (wackelndes Ei, pulsierender Knopf).
+- **B2 Zoom:** `introGo` skaliert das ganze `#rpc` um die Mitte des Röhrenschirms (Variablen `--izs/--izx/--izy`), kurz vor dem Ende blendet die Phosphor-Schicht `#introflash` auf (eigene Ebene am `<body>`, nicht im skalierten Bereich), darunter schließt sich der Retro-PC, dann blendet die Schicht ab → Onboarding (`welcome`).
+- **Überspringen** (Knopf unten rechts) springt zu „JETZT STARTEN“; starten muss man selbst. **Bewegung reduzieren:** alle Zeilen sofort, kein Aufspringen, kein Zoom – kurzes Ausblenden.
+- Dauer ohne Überspringen etwa 12 Sekunden (BIOS ~2,5 s, Konsole ~4 s, Setup ~4 s, Neustart ~1,5 s) plus Zoom 1,3 s.
+- DEV: Retro-PC-Pult → „Intro … abspielen“ (`rpcDev('intro')` → `introStart({replay: true})`, ändert den Spielstand nicht).

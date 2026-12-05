@@ -16,7 +16,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 
 ## 2. Bestand
 
-- **85 Testdateien** in `tests/` (Stand v3.323), **604 Tests** (v3.322: 84 Dateien, 594 Tests) (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
+- **86 Testdateien** in `tests/` (Stand v3.324), **611 Tests** (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
 - Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
 - Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
 
@@ -48,6 +48,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 12:58 | v3.322 | Kuschel-Test ohne Korrektur (Reproduktion) | 1 rot (3 statt 0 Listener) – erwartet |
 | 05.12. 13:00 | v3.322 | `npm run verify` | 594/594 grün |
 | 05.12. 15:20 | v3.323 | `npm run verify` | 604/604 grün (neu: `saga.test.js`, 10 Tests; `bildschirmschoner`, `pxy-konsole` angepasst) |
+| 05.12. 16:30 | v3.324 | `npm run verify` | 611/611 grün (neu: `intro.test.js`, 7 Tests) |
 | 05.12. 13:15 | v3.322 | GitHub-Workflow „APK bauen“ auf dem Branch | **grün** (Lauf 47521060662) |
 
 Zusätzlich Sichtprüfung in Chromium (Playwright, 400×800): Bereit-Schicht, Pause, Ergebnis-Fenster, Spielkarten, Pixel-Regen, Pixel-Hopser – keine JS-Fehler.

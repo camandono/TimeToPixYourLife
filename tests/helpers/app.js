@@ -32,6 +32,7 @@ function bootApp({ local = {}, idb = null, ...opts } = {}) { // opts.life: Pixel
       w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
       w.matchMedia = () => ({ matches: false, addListener() {}, addEventListener() {} });
       if (idb) Object.defineProperty(w, 'indexedDB', { value: idb, configurable: true });
+      if (!opts.intro) w.PIXEL_NO_INTRO = true;   // v3.324: ohne Intro (Kapitel 0) starten – nur tests/intro.test.js will es sehen
       for (const [k, v] of Object.entries(local)) w.localStorage.setItem(k, v);
     },
   });

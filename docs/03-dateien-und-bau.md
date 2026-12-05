@@ -250,6 +250,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `85-spiele-stick-bridge.js` | v3.309: STICK BRIDGE (`gameStickBridge`, ersetzt Pixel-Pong): Stock wachsen lassen, Brücke über den Abgrund, Pixelmon als Läufer mit Camping-Rucksack (`sbPack`/`sbRunner`), Inseln (`sbIsland`), roter „Perfekt“-Punkt; Rekord `S.stats.bestBridge` |
 | `85-spiele-snake-lcd.js` | v3.313: SNAKE auf dem Gerätedisplay (`gameSnake`, durchsichtige Schicht über dem LCD von Ei/Konsole, Wischen/Steuerkreuz, `snkNew/snkStep`, Sperre außerhalb via `body.snakeplay`); Rekord `S.stats.bestSnake` |
 | `86-lifecycle-onboarding.js` | LEBENSZYKLUS & ONBOARDING |
+| `86-intro-vm.js` | INTRO „DAS LEERE GERÄT“ (v3.324, Story S2, Kapitel 0): erster Start im Retro-PC – Konsole, PIXEL-VM, Pixel-OS-Installation, „JETZT STARTEN“, Zoom in die Röhre, dann Onboarding (`introStart`, `introRun`, `introVm`, `introReady`, `introGo`, `introFinish`, `introNeeded`, `introActive`) |
 | `87-dev-testprofile.js` | ENTWICKLER / TESTKONTO |
 | `89-dev-aurora.js` | DEV: gemeinsame LCD-Geometrie (innere Glasfläche + Rundungen) für die noch nicht umgebauten Overlay-Effekte. |
 | `90-loop-boot.js` | LOOP & BOOT |
@@ -301,6 +302,7 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `65-welt-battle-pad.css` | Battle Controller (v3.298): Pad `#btlpad` im RPG-Look – Kopfzeile, Steuerkreuz, Kategorien/Liste, A-Knopf, Hinweiszeile |
 | `66-pixel-update.css` | Pixel-Update (Diskette, Terminal im Shop) |
 | `67-pxy-konsole.css` | PXY-Konsole (v3.296): Vollbild `#pxy`, Gehäuse, Steuerkreuz aus einem Stück, Nub, Symboltasten, Display mit Glas-Reflex; v3.300: Schultertasten, Vollbild-Knopf und Vollbild-Tasten |
+| `69-retro-pc-intro.css` | Intro Kapitel 0 (v3.324): `#rpc.intro`, VM-Fenster `#introvm`, Segment-Balken, Start-Knopf, Zoom `.izoom`, Phosphor-Blitz `#introflash`, Kurzfassung `.ifade` |
 | `70-firewall.css` | Firewall-Minispiel |
 | `71-krypto.css` | Privat-Fenster / Verschlüsselung (v3.255) |
 | `72-kontrast.css` | v3.256: Kontrast der Knöpfe (WCAG), größere Tippflächen, reduzierte Bewegung |
