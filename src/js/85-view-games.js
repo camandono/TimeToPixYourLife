@@ -37,6 +37,8 @@ function focusModal() {
 }
 function checkFocus() {
   if (!S.focus) return; const end = S.focus.start + S.focus.dur * 6e4; const el = $('#focusleft'); if (el) el.textContent = fmtLeft(end - now()); const el2 = $('#fl2'); if (el2) el2.textContent = fmtLeft(end - now());
-  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / 2), (upgUse('fokuslampe') ? 90 : 60) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp); } }
+  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / 2), (upgUse('fokuslampe') ? 90 : 60) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp);
+    S.stats.focusBest = Math.max(S.stats.focusBest || 0, m); track('focus_done', {min: m}); document.body.classList.remove('focuslock'); renderView(); }   // v3.318: vorher Wrapper in 73-patches
+}
 }
 

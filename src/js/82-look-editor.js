@@ -132,6 +132,7 @@ function lookModal(tab) {
   const lo = $('#loff', body); if (lo) lo.onclick = () => { Object.keys(D.equip).forEach(k => D.equip[k] = null); re(); };
   $('#lundo', body).onclick = () => { const X = lookSnap; if (!X) return; p.look = lookClone(X.look); p.equip = Object.assign({}, X.equip); p.name = X.name; S.settings.bg = X.bg; S.deco = Object.assign({}, X.deco); S.decoPos = lookClone(X.decoPos);
     S.upgPos = lookClone(X.upgPos); S.upgHide = lookClone(X.upgHide); S.settings.showUpg = X.showUpg; lookDraft = null; lookSel = null; lookSelU = null; try { _itemIconCache.clear(); } catch (e) { logErr('82:undo', e); } save(); renderTop(); sfx('ok'); toast('↺ Alles wie beim Öffnen.'); lookModal(); };
+  try { pbgInject(); } catch (e) { logErr('82:pbg', e); }   // v3.318: Foto-Hintergründe (vorher Wrapper in 74-patches)
 }
 // Einklappbarer Abschnitt (Zustand wird gemerkt)
 // defOpen: Standard, solange der Nutzer nicht selbst auf-/zugeklappt hat (ohne Angabe: offen bis FOLD_MANY_SHOP Einträge). v3.257: Zustand nur für heute (40-klappen.js)

@@ -79,7 +79,6 @@ document.addEventListener('click', e => {
   const u = t.closest('[data-pbgshopuse]'); if (u) { const id = u.dataset.pbgshopuse; if (S.settings.bg === id) return; S.settings.bg = id; sfx('ok'); save(); renderView(); toast(`<b>${esc((ITEM[id] || {}).name || 'Foto')}</b> ist jetzt dein Hintergrund.`); }
 });
 // In der Garderobe: eigene Fotos + „Foto hinzufügen“ direkt im Abschnitt Hintergrund
-{ const _lm = window.lookModal; window.lookModal = function (...a) { const r = _lm.apply(this, a); try { pbgInject(); } catch (e) { console.warn(e); } return r; }; }
 function pbgInject() {
   const mb = $('#mbody'); if (!mb) return; const any = mb.querySelector('[data-bg]'); if (!any) return; const grid = any.parentElement; if (grid.querySelector('.pbgsec')) return;
   const list = pbgList(); const cur = lookDraft ? lookDraft.bg : S.settings.bg;
@@ -176,7 +175,6 @@ function toyTapHit(pt) {
       if (p.toyTapDay !== dkey()) { p.toyTapDay = dkey(); p.toyTapN = 0; } if (p.toyTapN++ < 10) p.st.fun = clamp(p.st.fun + 1, 0, 100); S.stats.toyTaps = (S.stats.toyTaps || 0) + 1; return true; } } } } catch (e) { logErr('74:134', e); }
   return false;
 }
-{ const _ut = window.useToy; window.useToy = function (id, ...a) { const p = S.pet; const cd0 = p && p.toyCd ? p.toyCd[id] : 0; const r = _ut.call(this, id, ...a); if (p && p.toyCd && p.toyCd[id] !== cd0) { toyShow(id); save(); try { toyBtnSync(); } catch (e) { logErr('74:136', e); } } return r; }; }
 function toyTidy() { const L = toysOut(), nOut = typeof outToysClear === 'function' ? outToysClear() : 0; if (!L.length && !nOut) return; /* v3.229: räumt auch Spielzeug draußen auf */ L.forEach(t => { const q = _toyP[t.id]; if (q) fx.push({k: 'puff', x: q.x + 5, y: q.y + 5, t: 8}); delete _toyP[t.id]; }); S.toysOut = []; S.stats.tidy = (S.stats.tidy || 0) + 1; track('tidy', {n: L.length + nOut}); sfx('scrub'); save(); toyBtnSync(); toast('Aufgeräumt! Alles zurück in die Kiste.'); }
 function toyBtnSync() {
   let b = document.getElementById('toytidy'); const dv = document.querySelector('#view .device'); const want = dv && S.ui.tab === 'pet' && (toysOut().length || (typeof outToysN === 'function' && outToysN())) && !S.focus;
@@ -260,7 +258,6 @@ function designSheet() {
 FAQ.push(['Wie ändere ich schnell das Aussehen von Ei oder Konsole?', 'Halte das Gehäuse (nicht das Display) kurz gedrückt. Im Fenster „Gerät & Design“ wählst du Gerät, Gehäuse, Display, Muster und Hintergrund – mit Vorschau. Übernommen wird erst mit „Speichern“, „Abbrechen“ stellt alles zurück.']);
 
 /* ===== v3.38: Finanzen – Beträge gut lesbar (Datenfenster), Titel bleiben Pixel ===== */
-{ const _mm = window.moneyModal; window.moneyModal = function (...a) { const r = _mm.apply(this, a); const mb = $('#mbody'); if (mb) mb.classList.add('moneyw'); return r; }; }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#sdesign')) { closeModal(); setTimeout(designSheet, 60); } });
 
 /* ===== v3.41: Tagebuch – normales Foto ohne Pixel-Filter, gute Qualität ===== */
@@ -291,7 +288,6 @@ function pskyCycle() { const i = PSKY_LIST.findIndex(x => x[0] === (S.settings.p
 FAQ.push(['Wie wechsle ich schnell den Seiten-Hintergrund?', 'Tippe im Pixel-Reiter zweimal schnell neben das Ei bzw. die Konsole. Jeder Doppeltipp zeigt den nächsten Seiten-Hintergrund: Standard, Sterne, Wetter, Synthwave, Ozean, Pixelwald, Retro-Stadt, Kirschblüten. Fest einstellen geht unter Einstellungen → Gerät & Display.']);
 
 /* ===== v3.44: Passive Upgrades sichtbar – im Zimmer, in Meldungen, im Rucksack ===== */
-{ const _fd = window.feed; window.feed = function (id, ...a) { const r = _fd.call(this, id, ...a); try { if (upgUse('napf') && ITEM[id] && ITEM[id].type === 'food') setTimeout(() => toast('Großer Napf: Essen wirkt 20 % stärker.', 1800), 900); } catch (e) { logErr('74:240', e); } return r; }; }
 let _sesselMsgDay = '';
 setInterval(() => { try { const p = S && S.pet; if (!p || !has('sessel')) return; if (p._wasSleep && !p.sleeping && _sesselMsgDay !== dkey()) { _sesselMsgDay = dkey(); toast('Massage-Sessel: Energie hat sich nachts 50 % schneller aufgeladen.', 2500); } p._wasSleep = !!p.sleeping; } catch (e) { logErr('74:242', e); } }, 5000);
 // Rucksack: Upgrades mit „wirkt gerade“
@@ -344,7 +340,6 @@ function drawWorldFx(ctx) { const t = now(), f = FRAME; for (let i = _wfx.length
   if (fade) continue; if (w.plate) { R(ctx, w.x - 1, GROUND - 2, 12, 2, '#ffffff'); R(ctx, w.x, GROUND - 1, 10, 1, '#c9c9d9'); }
   if (w.kind === 'foam') { for (let k = 0; k < 6; k++) { const bx = w.x + ((k * 7 + f) % 20) - 10, by = GROUND - 4 - ((f + k * 5) % 16); P(ctx, bx, by, '#ffffff'); P(ctx, bx + 1, by, '#dff6ff'); } continue; }
   drawSpr(ctx, w.spr, w.x, w.y - (w.plate ? 2 : 0), w.cols); if (w.kind === 'med' && f % 10 < 5) P(ctx, w.x + 5, w.y - 2, '#ffffff'); } }
-{ const _md = window.medicine; if (typeof _md === 'function') window.medicine = function (...a) { const wasSick = S.pet && S.pet.sick; const r = _md.apply(this, a); try { if (wasSick && S.pet && !S.pet.sick) worldFx('potion', ITEM.medizin ? ITEM.medizin.c : ['#ff5ca8', '#fff'], 5000, {kind: 'med'}); } catch (e) { logErr('74:291', e); } return r; }; }
 // Nach dem Baden: Schaumblasen steigen noch kurz auf
 setInterval(() => { try { const p = S && S.pet; if (!p) return; if (p._lastHyg != null && p.st.hygiene - p._lastHyg > 25 && mode === 'normal' && !pixelWorldPaused()) worldFx('', [], 4000, {kind: 'foam', x: petPos().x}); p._lastHyg = p.st.hygiene; } catch (e) { logErr('74:293', e); } }, 1500);
 

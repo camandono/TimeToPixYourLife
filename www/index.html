@@ -6516,7 +6516,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.317';
+const APP_VERSION = '3.318';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -11612,7 +11612,7 @@ function activeEvent(k = dkey()) { const md = k.slice(5); return EVENTS.find(e =
 /* ================= PFLEGE-AKTIONEN ================= */
 function needAlive() { const p = S.pet; if (!p) return false; if (S.trip && !p.dead) { toast('Dein Pixelmonster ist gerade auf Ausflug.'); return false; } if (S.walk && !p.dead) { toast('🌀 Dein Pixelmonster ist draußen unterwegs – schließ das magische Tor im Display, dann kommt es heim.'); return false; } if (p.dead) { toast('Dein Pixelmonster ist gestorben. Hol dir ein neues Ei.'); return false; } if (p.stage === 0) { toast('Erst muss das Ei schlüpfen – tipp drauf!'); return false; } return true; }
 function asleepBlock() { const p = S.pet; if (p.lightOff) { toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft.'); sfx('no'); return true; } return false; }
-function feed(id) {
+function feed(id) { try {
   const p = S.pet, it = ITEM[id]; if (!needAlive() || asleepBlock()) return;
   if (!it.free && !(S.inv[id] > 0)) return toast('Nicht im Rucksack.');
   if (p.sick && it.kind !== 'drink') { if (typeof lifeNow === 'function') lifeNow('bad_item', 'no'); else anim = {type: 'no', t0: now()}; sfx('no'); return toast('Krank mag es nichts essen. Erst Medizin!'); }
@@ -11624,8 +11624,9 @@ function feed(id) {
   if (it.kind === 'snack') { p.snacks = (p.snackDay === dkey() ? (p.snacks || 0) : 0) + 1; p.snackDay = dkey(); if (p.snacks > 4 && Math.random() < 0.3) { p.sick = true; track('sick', {why: 'Süßes'}); toast('Zu viele Süßigkeiten … Bauchweh!'); } }
   for (const k in p.st) p.st[k] = clamp(p.st[k], 0, 100);
   S.stats.feeds++; careXP(1); track('feed', {item: id}); anim = {type: 'eat', t0: now(), item: id}; sfx('eat'); modalAfterUse(); save(); renderView();
+} finally { /* v3.318: vorher Wrapper in 74-patches */ try { if (upgUse('napf') && ITEM[id] && ITEM[id].type === 'food') setTimeout(() => toast('Großer Napf: Essen wirkt 20 % stärker.', 1800), 900); } catch (e) { logErr('35:napf', e); } }
 }
-function useToy(id) {
+function useToy(id) { const _tp = S.pet, _cd0 = _tp && _tp.toyCd ? _tp.toyCd[id] : 0; try {
   if (typeof walkToyRedirect === 'function' && walkToyRedirect(id)) return; // v3.224: Pixelmonster draußen → Spielzeug zuwerfen
   const p = S.pet, it = ITEM[id]; if (!needAlive() || asleepBlock()) return;
   const cd = p.toyCd[id] || 0; if (cd > now()) return toast(it.name + ' wieder bereit in ' + Math.ceil((cd - now()) / 6e4) + ' Min.');
@@ -11633,14 +11634,16 @@ function useToy(id) {
   p.st.fun += it.eff.f || 0; p.st.discipline += it.eff.d || 0; p.st.energy += it.eff.e || -4; p.st.health += it.eff.he || 0; if (it.eff.b) addBond(it.eff.b); for (const k in p.st) p.st[k] = clamp(p.st[k], 0, 100);
   if (id === 'teddy' && p.st.fun < 50) p.st.fun += 15;
   p.toyCd[id] = now() + 2 * 36e5; careXP(2); track('toy', {item: id}); if (typeof lifeSoon === 'function') lifeSoon('toy_play', 4500); anim = {type: 'happy', t0: now()}; sfx('pet'); modalAfterUse(); save(); renderView(); toast(esc(it.name) + ': +' + (it.eff.f || 0) + ' Laune' + (it.eff.he ? ' · +' + it.eff.he + ' Gesundheit' : '') + (it.eff.e > 0 ? ' · +' + it.eff.e + ' Energie' : ''));
+} finally { /* v3.318: vorher Wrapper in 74-patches */ if (_tp && _tp.toyCd && _tp.toyCd[id] !== _cd0) { toyShow(id); save(); try { toyBtnSync(); } catch (e) { logErr('35:toybtn', e); } } }
 }
 let _petTaps = []; // v3.159: Zeitstempel der letzten Streichler (Kitzeln = 4 in 2,5 s)
 function doPet() { const p = S.pet; if (!needAlive() || asleepBlock()) return; p.st.fun = clamp(p.st.fun + 4, 0, 100); if (p.petDay !== dkey()) { p.petDay = dkey(); p.petN = 0; } if (p.petN++ < 5) { careXP(1); track('pet'); } _petTaps = _petTaps.filter(t => now() - t < 2500); _petTaps.push(now()); const tickled = _petTaps.length >= 4 && typeof lifeEvent === 'function' && lifeEvent('pet_tickle', 2, 'reaction'); if (tickled) { _petTaps = []; p.st.fun = clamp(p.st.fun + 3, 0, 100); } else { anim = {type: 'pet', t0: now()}; sfx('pet'); } if (S.hard[dkey()]) markMini('m4'); save(); renderView(); }
-function medicine(id = 'basic') {
+function medicine(id = 'basic') { const wasSick = S.pet && S.pet.sick; try {
   const p = S.pet; if (!needAlive()) return;
   if (id === 'basic') { if (!p.sick) { toast('Es ist nicht krank. Keine Medizin nötig!'); sfx('no'); return; } p.medDose = (p.medDose || 0) + 1; sfx('ok'); track('med', {item: 'spritze'}); if (p.medDose >= 2) { p.sick = false; p.medDose = 0; anim = {type: 'happy', t0: now()}; toast('Wieder gesund!'); careXP(2); } else toast('Noch eine Dosis nötig …'); }
   else { if (!(S.inv[id] > 0)) return; S.inv[id]--; if (id === 'medizin') { p.sick = false; p.st.health += 30; } if (id === 'vitamin') { p.st.health += 15; p.vitaminUntil = now() + 12 * 36e5; } if (id === 'elixier') { Object.keys(p.st).forEach(k => { if (k !== 'discipline') p.st[k] = 100; }); p.sick = false; } for (const k in p.st) p.st[k] = clamp(p.st[k], 0, 100); anim = {type: 'sparkle', t0: now()}; sfx('ok'); track('med', {item: id}); toast(esc(ITEM[id].name) + ' benutzt!'); }
   modalAfterUse(); save(); renderView();
+} finally { /* v3.318: vorher Wrapper in 74-patches */ try { if (wasSick && S.pet && !S.pet.sick) worldFx('potion', ITEM.medizin ? ITEM.medizin.c : ['#ff5ca8', '#fff'], 5000, {kind: 'med'}); } catch (e) { logErr('35:medfx', e); } }
 }
 // Wecken: ab 70 % Energie klappt es, sonst grummelt es – beim 3. Versuch wacht es mürrisch auf
 const WAKE_MIN = 70; let wakeTries = {n: 0, t: 0};
@@ -11657,7 +11660,13 @@ function tryWake() {
   if (wakeTries.n >= 3) { wake(true); return true; }
   anim = {type: 'grumble', t0: now(), idle: true}; sfx('no'); toast(`${nm} dreht sich grummelnd um … (Energie ${e} % – ab ${WAKE_MIN} % wacht es gern auf${wakeTries.n === 2 ? ', noch einmal stören weckt es mürrisch' : ''})`); return true;
 }
-function toggleLight() { const p = S.pet; if (!needAlive()) return; p.lightOff = !p.lightOff; sfx('switch'); track('light', {off: p.lightOff}); if (p.lightOff && !p.sleeping) toast('Licht aus. Dein Pixelmonster macht ein Nickerchen.'); if (!p.lightOff && p.sleeping) toast('Licht an – es blinzelt verschlafen.'); save(); renderView(); bgMusic(); }
+function toggleLight() {
+  const p = S.pet;
+  if (needAlive()) { p.lightOff = !p.lightOff; sfx('switch'); track('light', {off: p.lightOff}); if (p.lightOff && !p.sleeping) toast('Licht aus. Dein Pixelmonster macht ein Nickerchen.'); if (!p.lightOff && p.sleeping) toast('Licht an – es blinzelt verschlafen.'); save(); renderView(); bgMusic(); }
+  // v3.318 (vorher Wrapper in 73-patches): Besuch ist noch da → Licht an weckt das Pixelmonster; Display sofort neu zeichnen
+  if (p && !p.lightOff && S.visitor && p.sleeping) { p.sleeping = false; p.wakeAt = now(); save(); toast(`${esc(S.visitor.name)} ist noch da und winkt!`); }
+  try { render(); } catch (e) { logErr('35:light', e); }
+}
 function startClean() {
   if (!needAlive() || asleepBlock()) return; const p = S.pet; refreshDirt(p);
   const tool = (window._cleanTool && (window._cleanTool === 'schwamm' || has(window._cleanTool))) ? window._cleanTool : has('hochdruck') ? 'hochdruck' : has('schlauch') ? 'schlauch' : 'schwamm'; window._cleanTool = null;
@@ -14164,6 +14173,7 @@ function drawNeedFx(ctx, p, nd, ox, oy, g, headTop) {
 /* ================= BESUCH & FREUNDEBUCH ================= */
 const VISITOR_NAMES = ['Pipo', 'Mochi', 'Kiki', 'Bolt', 'Nori', 'Fizz', 'Lumi', 'Toto', 'Rexi', 'Mimi', 'Zuzu', 'Pixi', 'Bobo', 'Neko', 'Yumi', 'Kobi', 'Tako', 'Puffi', 'Momo', 'Sprotti'];
 function maybeVisitor() {
+  if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return;   // v3.318 (vorher Wrapper in 73-patches): kein Besuch im Fokus, in der Pause oder bei Licht aus
   const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
   const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (S.visitN >= 2 || Math.random() > 0.04) return;
   S.visitN++; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
@@ -14271,11 +14281,12 @@ function albumModal() {
 const petAge = p => Math.max(0, daysBetween(new Date(p.born), fromKey(dkey())));
 const petYears = p => { const b = new Date(p.born), n = new Date(); let y = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) y--; return Math.max(0, y); };
 const ageTxt = p => { const d = petAge(p); return d + (d === 1 ? ' Tag' : ' Tage'); };
-function checkBirthday() {
+function checkBirthday() { try {
   const p = S.pet; if (!p || p.dead || p.stage === 0 || S.trip) return; const age = petAge(p);
   if (p.bdayY === undefined) { p.bdayY = petYears(p); return; }
   const yrs = petYears(p);
   if (yrs > p.bdayY) { p.bdayY = yrs; const c = Math.min(200, 50 * yrs); addCoins(c); p.st.fun = Math.min(100, p.st.fun + 30); S.stats.bdays = (S.stats.bdays || 0) + 1; track('bday', {name: p.name, stage: yrs}); anim = {type: 'bday', t0: now()}; sfx('evolve'); checkAch(); save(); setTimeout(() => toast(`<b>ALLES GUTE!</b> ${esc(p.name)} wird heute ${yrs} ${yrs === 1 ? 'Jahr' : 'Jahre'} alt – ${petAge(p)} Tage zusammen! +${c} M`, 5000), 800); }
+} finally { try { userBdayCheck(); } catch (e) { logErr('46:userbday', e); } /* v3.318: Nutzer-Geburtstag (vorher Wrapper in 73-patches) – läuft auch ohne Pixelmonster */ }
 }
 
 /* ================= ERLEBEN-PANEL ================= */
@@ -26751,7 +26762,7 @@ function stkEditEnd(keep) {
   if (keep && stkDraft) { added = [...stkDraft.egg, ...stkDraft.console].map(p => p.id).filter(id => !had.has(id)); T.egg = stkDraft.egg; T.console = stkDraft.console; }
   if (added.length && typeof stkReact === 'function') stkReact(added); /* v3.253: Pixelmon kommentiert neue Sticker */
   stkEditing = false; stkDraft = null; document.body.classList.remove('stkedit'); stkSel = -1; const tb = document.getElementById('stktb'); if (tb) tb.remove(); stkHud(); save(); renderView();
-  toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); }
+  toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); window._stkFitDone = null; stkFit(); /* v3.318: vorher Wrapper in derselben Datei */ }
 function stkCancel() { if (!stkDirty()) return stkEditEnd(false); { const b = document.getElementById('stkcancel'); if (b && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich verwerfen?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Abbrechen'; } }, 3000); return; } } stkEditEnd(false); }
 // Griffe (Größe & Drehen) – liegen über allem und werden nicht abgeschnitten
 function stkHud() {
@@ -26814,7 +26825,6 @@ function stkFit() { const tb = document.getElementById('stktb'); document.body.c
   const h = tb.offsetHeight; if (!h || document.querySelector('#modalRoot .modal')) return; document.body.style.setProperty('--stkh', h + 'px'); const dev = document.querySelector('.device'); if (!dev || window._stkFitDone === stkFrame()) return;
   const R = dev.getBoundingClientRect(), lim = innerHeight - h - 8; if (R.bottom > lim + 4) window.scrollBy({top: R.bottom - lim, behavior: 'smooth'}); else window._stkFitDone = stkFrame(); }
 setInterval(() => { if (document.getElementById('stktb')) stkFit(); }, 700);
-{ const _se = window.stkEditEnd; window.stkEditEnd = function (...a) { const r = _se.apply(this, a); window._stkFitDone = null; stkFit(); return r; }; }
 
 // ===== v2.80: Projekte als eigene Ordner – Farbe, Ziel, Frist, Gruppierung =====
 const PROJ_COLS = ['#7a5cd0', '#ff5ca8', '#1fb6f0', '#ff9a1f', '#18b8a8', '#e8c21a', '#ff4f6d', '#4cc93a', '#9a6a42', '#2f6fe8'];
@@ -27917,9 +27927,7 @@ function installFrameLooks() {
 function focusBlocked(quiet) { if (!S || !S.focus) return false; if (!quiet) { sfx('no'); toast('Fokus läuft – das geht nach dem Fokus. Quests kannst du ganz normal bearbeiten.'); } return true; }
 const FOCUS_LOCKED = ['feedModal', 'gamesModal', 'medModal', 'cuddleModal', 'discModal', 'trainModal', 'lookModal', 'tripModal', 'gardenModal', 'cookModal', 'startClean', 'startPoop', 'toggleLight', 'discoNext', 'photoChoice', 'stkEditStart', 'hotelModal', 'graveyardModal', 'itemModal', 'openChest', 'tryWake', 'friendsModal', 'albumModal'];
 FOCUS_LOCKED.forEach(n => { const f = window[n]; if (typeof f !== 'function') return; window[n] = function (...a) { if (focusBlocked(n === 'tryWake')) return; return f.apply(this, a); }; });
-{ const _mv = window.maybeVisitor; if (typeof _mv === 'function') window.maybeVisitor = function (...a) { if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return; return _mv.apply(this, a); }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#nav [data-tab="shop"], [data-ss]'); if (b && S && S.focus) { e.stopImmediatePropagation(); e.preventDefault(); focusBlocked(); } }, true);
-{ const _cf = window.checkFocus; window.checkFocus = function () { const f = S.focus; const fin = f && now() >= f.start + f.dur * 6e4; _cf(); if (fin && !S.focus) { S.stats.focusBest = Math.max(S.stats.focusBest || 0, f.dur); track('focus_done', {min: f.dur}); document.body.classList.remove('focuslock'); renderView(); } }; }
 
 /* ===== v3.28: Fokus-Zeit frei ziehen – mit Einrast-Meilensteinen ===== */
 const FOCUS_MS = [15, 30, 45, 60, 90, 120];
@@ -28091,9 +28099,7 @@ function userBdayCheck(force) {
 { const _ps = window.petSay; window.petSay = function (entry, force) { const P = S && S.profile, p = S && S.pet;
   if (P && P.name && p && p.stage >= 4 && S.settings.talkName !== false && Math.random() < 0.18) { const [t, an] = Array.isArray(entry) ? entry : [entry, null]; /* v3.248: Ansprache abschaltbar, seltener (es gibt jetzt eigene Namens-Sprüche), nie doppelt */ if (typeof t === 'string' && !t.includes(P.name) && !t.includes('{name}') && t.length < 70) entry = [`${P.name}! ${t}`, an]; }
   return _ps.call(this, entry, force); }; }
-{ const _cb = window.checkBirthday; window.checkBirthday = function (...a) { const r = _cb.apply(this, a); try { userBdayCheck(); } catch (e) { logErr('73:393', e); } return r; }; }
 hooks.after('boot', () => popupLater('profile', profileAsk, 4)); // v3.167: Warteschlange statt eigener Zeitschalter
-{ const _fo = window.finishOnboarding; window.finishOnboarding = function (...a) { const r = _fo.apply(this, a); popupLater('profile', profileAsk, 4); return r; }; }
 
 /* ===== v3.28: Neuerungen überall – Hilfe, Erfolge, Entwicklermodus ===== */
 FAQ.push(['Was passiert bei einem neuen Ei?', 'Nur das Pixelmonster ist neu. Quests, Eigenschaften (Charakter), Statistik, Erfolge, Bosse, Tagebuch und Profil bleiben vollständig erhalten. Gelöscht wird nur über Einstellungen → Zurücksetzen, mit Eintippen von LÖSCHEN.'],
@@ -28117,7 +28123,6 @@ ACHIEVEMENTS.push(['profile', 'Das bin ich', 'Profil mit deinem Namen angelegt',
 
 /* ===== v3.29: Sofort aktuell – nach Fenster schließen neu zeichnen, Licht & Besuch ===== */
 { const _cm = window.closeModal; let _cmT = 0; window.closeModal = function (...a) { const r = _cm.apply(this, a); const tc = performance.now(); clearTimeout(_cmT); _cmT = setTimeout(() => { if (!$('#mod') && S && !((window._lastRV || 0) > tc)) { try { renderTop(); renderView(); } catch (e) { logErr('73:418', e); } } }, 30); return r; }; }
-{ const _tl = window.toggleLight; window.toggleLight = function (...a) { const r = _tl.apply(this, a); const p = S.pet; if (p && !p.lightOff && S.visitor && p.sleeping) { p.sleeping = false; p.wakeAt = now(); save(); toast(`${esc(S.visitor.name)} ist noch da und winkt!`); } try { render(); } catch (e) { logErr('73:419', e); } return r; }; }
 
 /* ===== v3.29: Fenster durch Runterziehen schließen (am Kopf / Griff) ===== */
 document.addEventListener('pointerdown', e => {
@@ -28294,7 +28299,6 @@ document.addEventListener('click', e => {
   const u = t.closest('[data-pbgshopuse]'); if (u) { const id = u.dataset.pbgshopuse; if (S.settings.bg === id) return; S.settings.bg = id; sfx('ok'); save(); renderView(); toast(`<b>${esc((ITEM[id] || {}).name || 'Foto')}</b> ist jetzt dein Hintergrund.`); }
 });
 // In der Garderobe: eigene Fotos + „Foto hinzufügen“ direkt im Abschnitt Hintergrund
-{ const _lm = window.lookModal; window.lookModal = function (...a) { const r = _lm.apply(this, a); try { pbgInject(); } catch (e) { console.warn(e); } return r; }; }
 function pbgInject() {
   const mb = $('#mbody'); if (!mb) return; const any = mb.querySelector('[data-bg]'); if (!any) return; const grid = any.parentElement; if (grid.querySelector('.pbgsec')) return;
   const list = pbgList(); const cur = lookDraft ? lookDraft.bg : S.settings.bg;
@@ -28391,7 +28395,6 @@ function toyTapHit(pt) {
       if (p.toyTapDay !== dkey()) { p.toyTapDay = dkey(); p.toyTapN = 0; } if (p.toyTapN++ < 10) p.st.fun = clamp(p.st.fun + 1, 0, 100); S.stats.toyTaps = (S.stats.toyTaps || 0) + 1; return true; } } } } catch (e) { logErr('74:134', e); }
   return false;
 }
-{ const _ut = window.useToy; window.useToy = function (id, ...a) { const p = S.pet; const cd0 = p && p.toyCd ? p.toyCd[id] : 0; const r = _ut.call(this, id, ...a); if (p && p.toyCd && p.toyCd[id] !== cd0) { toyShow(id); save(); try { toyBtnSync(); } catch (e) { logErr('74:136', e); } } return r; }; }
 function toyTidy() { const L = toysOut(), nOut = typeof outToysClear === 'function' ? outToysClear() : 0; if (!L.length && !nOut) return; /* v3.229: räumt auch Spielzeug draußen auf */ L.forEach(t => { const q = _toyP[t.id]; if (q) fx.push({k: 'puff', x: q.x + 5, y: q.y + 5, t: 8}); delete _toyP[t.id]; }); S.toysOut = []; S.stats.tidy = (S.stats.tidy || 0) + 1; track('tidy', {n: L.length + nOut}); sfx('scrub'); save(); toyBtnSync(); toast('Aufgeräumt! Alles zurück in die Kiste.'); }
 function toyBtnSync() {
   let b = document.getElementById('toytidy'); const dv = document.querySelector('#view .device'); const want = dv && S.ui.tab === 'pet' && (toysOut().length || (typeof outToysN === 'function' && outToysN())) && !S.focus;
@@ -28475,7 +28478,6 @@ function designSheet() {
 FAQ.push(['Wie ändere ich schnell das Aussehen von Ei oder Konsole?', 'Halte das Gehäuse (nicht das Display) kurz gedrückt. Im Fenster „Gerät & Design“ wählst du Gerät, Gehäuse, Display, Muster und Hintergrund – mit Vorschau. Übernommen wird erst mit „Speichern“, „Abbrechen“ stellt alles zurück.']);
 
 /* ===== v3.38: Finanzen – Beträge gut lesbar (Datenfenster), Titel bleiben Pixel ===== */
-{ const _mm = window.moneyModal; window.moneyModal = function (...a) { const r = _mm.apply(this, a); const mb = $('#mbody'); if (mb) mb.classList.add('moneyw'); return r; }; }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#sdesign')) { closeModal(); setTimeout(designSheet, 60); } });
 
 /* ===== v3.41: Tagebuch – normales Foto ohne Pixel-Filter, gute Qualität ===== */
@@ -28506,7 +28508,6 @@ function pskyCycle() { const i = PSKY_LIST.findIndex(x => x[0] === (S.settings.p
 FAQ.push(['Wie wechsle ich schnell den Seiten-Hintergrund?', 'Tippe im Pixel-Reiter zweimal schnell neben das Ei bzw. die Konsole. Jeder Doppeltipp zeigt den nächsten Seiten-Hintergrund: Standard, Sterne, Wetter, Synthwave, Ozean, Pixelwald, Retro-Stadt, Kirschblüten. Fest einstellen geht unter Einstellungen → Gerät & Display.']);
 
 /* ===== v3.44: Passive Upgrades sichtbar – im Zimmer, in Meldungen, im Rucksack ===== */
-{ const _fd = window.feed; window.feed = function (id, ...a) { const r = _fd.call(this, id, ...a); try { if (upgUse('napf') && ITEM[id] && ITEM[id].type === 'food') setTimeout(() => toast('Großer Napf: Essen wirkt 20 % stärker.', 1800), 900); } catch (e) { logErr('74:240', e); } return r; }; }
 let _sesselMsgDay = '';
 setInterval(() => { try { const p = S && S.pet; if (!p || !has('sessel')) return; if (p._wasSleep && !p.sleeping && _sesselMsgDay !== dkey()) { _sesselMsgDay = dkey(); toast('Massage-Sessel: Energie hat sich nachts 50 % schneller aufgeladen.', 2500); } p._wasSleep = !!p.sleeping; } catch (e) { logErr('74:242', e); } }, 5000);
 // Rucksack: Upgrades mit „wirkt gerade“
@@ -28559,7 +28560,6 @@ function drawWorldFx(ctx) { const t = now(), f = FRAME; for (let i = _wfx.length
   if (fade) continue; if (w.plate) { R(ctx, w.x - 1, GROUND - 2, 12, 2, '#ffffff'); R(ctx, w.x, GROUND - 1, 10, 1, '#c9c9d9'); }
   if (w.kind === 'foam') { for (let k = 0; k < 6; k++) { const bx = w.x + ((k * 7 + f) % 20) - 10, by = GROUND - 4 - ((f + k * 5) % 16); P(ctx, bx, by, '#ffffff'); P(ctx, bx + 1, by, '#dff6ff'); } continue; }
   drawSpr(ctx, w.spr, w.x, w.y - (w.plate ? 2 : 0), w.cols); if (w.kind === 'med' && f % 10 < 5) P(ctx, w.x + 5, w.y - 2, '#ffffff'); } }
-{ const _md = window.medicine; if (typeof _md === 'function') window.medicine = function (...a) { const wasSick = S.pet && S.pet.sick; const r = _md.apply(this, a); try { if (wasSick && S.pet && !S.pet.sick) worldFx('potion', ITEM.medizin ? ITEM.medizin.c : ['#ff5ca8', '#fff'], 5000, {kind: 'med'}); } catch (e) { logErr('74:291', e); } return r; }; }
 // Nach dem Baden: Schaumblasen steigen noch kurz auf
 setInterval(() => { try { const p = S && S.pet; if (!p) return; if (p._lastHyg != null && p.st.hygiene - p._lastHyg > 25 && mode === 'normal' && !pixelWorldPaused()) worldFx('', [], 4000, {kind: 'foam', x: petPos().x}); p._lastHyg = p.st.hygiene; } catch (e) { logErr('74:293', e); } }, 1500);
 
@@ -29730,6 +29730,7 @@ function lookModal(tab) {
   const lo = $('#loff', body); if (lo) lo.onclick = () => { Object.keys(D.equip).forEach(k => D.equip[k] = null); re(); };
   $('#lundo', body).onclick = () => { const X = lookSnap; if (!X) return; p.look = lookClone(X.look); p.equip = Object.assign({}, X.equip); p.name = X.name; S.settings.bg = X.bg; S.deco = Object.assign({}, X.deco); S.decoPos = lookClone(X.decoPos);
     S.upgPos = lookClone(X.upgPos); S.upgHide = lookClone(X.upgHide); S.settings.showUpg = X.showUpg; lookDraft = null; lookSel = null; lookSelU = null; try { _itemIconCache.clear(); } catch (e) { logErr('82:undo', e); } save(); renderTop(); sfx('ok'); toast('↺ Alles wie beim Öffnen.'); lookModal(); };
+  try { pbgInject(); } catch (e) { logErr('82:pbg', e); }   // v3.318: Foto-Hintergründe (vorher Wrapper in 74-patches)
 }
 // Einklappbarer Abschnitt (Zustand wird gemerkt)
 // defOpen: Standard, solange der Nutzer nicht selbst auf-/zugeklappt hat (ohne Angabe: offen bis FOLD_MANY_SHOP Einträge). v3.257: Zustand nur für heute (40-klappen.js)
@@ -29820,6 +29821,7 @@ function moneyModal(tab = 'log') {
   on('#gadd', () => { const n = $('#gn').value.trim(), t = numIn($('#gt').value); if (!n || !t) return toast('Name und Betrag angeben.'); S.goals.push({id: uid(), n, t, s: 0, c: dkey()}); save(); moneyModal('hort'); });
   body.querySelectorAll('[data-gin]').forEach(b => b.onclick = () => { const g = S.goals.find(x => x.id === b.dataset.gin); const v = numIn($('#gin_' + g.id).value); if (!v) return; g.s += v; track('goal', {name: g.n, amount: v}); sfx('coin'); if (g.s >= g.t && !g.done) { g.done = true; if (goalBonusOk(g)) { S.goalBonusDay = dkey(); addCoins(GOAL_BONUS); toast(`<b>SPARZIEL ERREICHT!</b> +${GOAL_BONUS} Münzen`); } else toast('<b>SPARZIEL ERREICHT!</b> Glückwunsch!'); sfx('chest'); } save(); moneyModal('hort'); });
   body.querySelectorAll('[data-gdel]').forEach(b => b.onclick = () => { const g = S.goals.find(x => x.id === b.dataset.gdel); if (!g) return; if (!b.dataset.sure) return sureBox(b, `Sparziel <b>${esc(g.n || g.name || '')}</b> löschen? Es landet mit seinem Stand im Papierkorb.`, 'Ja, löschen'); trashPut('goal', g.n || g.name || 'Sparziel', g); S.goals = S.goals.filter(x => x.id !== g.id); save(); moneyModal('hort'); });
+  { const mb = $('#mbody'); if (mb) mb.classList.add('moneyw'); }   // v3.318: vorher Wrapper in 74-patches
 }
 
 /* ================= ERFOLGE, STORY, RECAP, HOTEL, FRIEDHOF ================= */
@@ -30648,7 +30650,9 @@ function focusModal() {
 }
 function checkFocus() {
   if (!S.focus) return; const end = S.focus.start + S.focus.dur * 6e4; const el = $('#focusleft'); if (el) el.textContent = fmtLeft(end - now()); const el2 = $('#fl2'); if (el2) el2.textContent = fmtLeft(end - now());
-  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / 2), (upgUse('fokuslampe') ? 90 : 60) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp); } }
+  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / 2), (upgUse('fokuslampe') ? 90 : 60) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp);
+    S.stats.focusBest = Math.max(S.stats.focusBest || 0, m); track('focus_done', {min: m}); document.body.classList.remove('focuslock'); renderView(); }   // v3.318: vorher Wrapper in 73-patches
+}
 }
 
 /* ================= LEBENSZYKLUS & ONBOARDING ================= */
@@ -30672,7 +30676,7 @@ function starterFoes() {
   body.querySelectorAll('[data-type]').forEach(b => { b.onclick = () => { sfx('sel'); addFoeModal(b.dataset.type, true); }; });
   $('#sfskip', body).onclick = () => { closeModal(); if (!S.ui.obStep) finishOnboarding(); };   // im Erststart geht es über das Schließen weiter (obOnClose)
 }
-function finishOnboarding() { S.onboard = true; obSet(null); save(); renderView(); toast('Tipp aufs Ei, um es zu wärmen!'); }
+function finishOnboarding() { S.onboard = true; obSet(null); save(); renderView(); toast('Tipp aufs Ei, um es zu wärmen!'); popupLater('profile', profileAsk, 4); /* v3.318: vorher Wrapper in 73-patches */ }
 function showEvolution() {
   if (evoQueue.length && modalOpenNow()) return setTimeout(showEvolution, 1200); // v3.167: nie über ein offenes Fenster (sonst gilt dessen „geschlossen“-Aktion als erledigt)
   const e = evoQueue.shift(); if (!e) return; const p = S.pet; sfx('evolve');

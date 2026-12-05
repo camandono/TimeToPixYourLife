@@ -4,6 +4,16 @@
 
 ---
 
+## v3.318 – Patch-Abbau: 11 Funktions-Wrapper in die Originalfunktionen gefaltet (05.12.2026)
+
+- Die Wrapper `window.x = function` aus den Patch-Dateien sind für diese Funktionen aufgelöst; das Verhalten steht jetzt direkt in der Originalfunktion (Lint: Wrapper 29 → 18, Baseline verkleinert):
+  - `stkEditEnd` (71 → 71), `checkBirthday` (73 → `46-pet-extras-deco.js`, Nutzer-Geburtstag läuft per `finally` wie vorher auch ohne Pixelmonster), `finishOnboarding` (73 → `86-…`), `toggleLight` (73 → `35-care-actions.js`), `maybeVisitor` (73 → `46-…`), `checkFocus` (73 → `85-view-games.js`), `moneyModal` (74 → `83-…`), `lookModal` (74 → `82-look-editor.js`), `feed`, `useToy`, `medicine` (74 → `35-care-actions.js`).
+- Wo die Originalfunktion früh endet, läuft der frühere Nachtrag weiter an derselben Stelle (`try … finally`), damit sich nichts ändert. Einzige bewusste Abweichung: `moneyModal` und `lookModal` setzen ihre Extras nur noch, wenn das Fenster wirklich geöffnet wurde (vorher auch auf dem Sperr- bzw. Hinweis-Fenster).
+- Nicht angefasst (zu riskant ohne eigene Tests): Wrapper um `render`, `openModal`, `closeModal`, `scrollTo`, `renderNav`, `petSay`, Spielzeug-Physik und Dev-Menü.
+- Tests: neu `tests/patch-abbau.test.js` (5 Tests: keine Wrapper mehr, Besuch weckt bei Licht an, kein Besuch bei Licht aus, Nutzer-Geburtstag ohne Pixelmonster, Spielzeug und Medizin); volle Suite 590/590 grün.
+
+---
+
 ## v3.317 – Doku: Minispiele und Bericht (05.12.2026)
 
 - Neu `docs/24-minispiele.md`: Regeln und Zahlen aller fünf Minispiele, Spiel-Kern (`gkNext`, Bereit/Pause, Statistik, Medaillen), Anleitung für ein neues Minispiel, Testübersicht. Verweise in `docs/00`, `docs/README.md`; Tabelle in `docs/99-todo.md` §2 nachgezogen.

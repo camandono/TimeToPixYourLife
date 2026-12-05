@@ -19,7 +19,7 @@ Der Quellcode in `src/` wird von `scripts/build.js` zu **einer** Datei `www/inde
 - **Bei doppelt definierten Funktionsnamen gilt die LETZTE Definition** (Funktionsdeklarationen werden gehoben). Die frühere ist toter Code.
   Die `7x`-Dateien sind spätere Nachträge, die frühere Funktionen ersetzen. Welche Definition lebt:
   `grep -n "^function NAME" src/js/*.js | tail -1`. Die bekannten Doppeldefinitionen stehen in `scripts/lint-baseline.json`.
-- Zusätzlich gibt es 29 `window.x = function …`-Wrapper (Altlast, z. B. `openModal`, `closeModal`; `renderView` (seit v3.98) und `onLcdDown` (seit v3.99) sind wieder je eine einzige Funktion). Für `boot` gibt es stattdessen **Hooks** (siehe 5).
+- Zusätzlich gibt es 18 `window.x = function …`-Wrapper (Altlast; v3.318 hat 11 davon in ihre Originalfunktionen gefaltet; z. B. `openModal`, `closeModal`; `renderView` (seit v3.98) und `onLcdDown` (seit v3.99) sind wieder je eine einzige Funktion). Für `boot` gibt es stattdessen **Hooks** (siehe 5).
 
 ---
 

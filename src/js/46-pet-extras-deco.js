@@ -154,6 +154,7 @@ function drawNeedFx(ctx, p, nd, ox, oy, g, headTop) {
 /* ================= BESUCH & FREUNDEBUCH ================= */
 const VISITOR_NAMES = ['Pipo', 'Mochi', 'Kiki', 'Bolt', 'Nori', 'Fizz', 'Lumi', 'Toto', 'Rexi', 'Mimi', 'Zuzu', 'Pixi', 'Bobo', 'Neko', 'Yumi', 'Kobi', 'Tako', 'Puffi', 'Momo', 'Sprotti'];
 function maybeVisitor() {
+  if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return;   // v3.318 (vorher Wrapper in 73-patches): kein Besuch im Fokus, in der Pause oder bei Licht aus
   const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
   const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (S.visitN >= 2 || Math.random() > 0.04) return;
   S.visitN++; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
@@ -261,11 +262,12 @@ function albumModal() {
 const petAge = p => Math.max(0, daysBetween(new Date(p.born), fromKey(dkey())));
 const petYears = p => { const b = new Date(p.born), n = new Date(); let y = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) y--; return Math.max(0, y); };
 const ageTxt = p => { const d = petAge(p); return d + (d === 1 ? ' Tag' : ' Tage'); };
-function checkBirthday() {
+function checkBirthday() { try {
   const p = S.pet; if (!p || p.dead || p.stage === 0 || S.trip) return; const age = petAge(p);
   if (p.bdayY === undefined) { p.bdayY = petYears(p); return; }
   const yrs = petYears(p);
   if (yrs > p.bdayY) { p.bdayY = yrs; const c = Math.min(200, 50 * yrs); addCoins(c); p.st.fun = Math.min(100, p.st.fun + 30); S.stats.bdays = (S.stats.bdays || 0) + 1; track('bday', {name: p.name, stage: yrs}); anim = {type: 'bday', t0: now()}; sfx('evolve'); checkAch(); save(); setTimeout(() => toast(`<b>ALLES GUTE!</b> ${esc(p.name)} wird heute ${yrs} ${yrs === 1 ? 'Jahr' : 'Jahre'} alt – ${petAge(p)} Tage zusammen! +${c} M`, 5000), 800); }
+} finally { try { userBdayCheck(); } catch (e) { logErr('46:userbday', e); } /* v3.318: Nutzer-Geburtstag (vorher Wrapper in 73-patches) – läuft auch ohne Pixelmonster */ }
 }
 
 /* ================= ERLEBEN-PANEL ================= */
