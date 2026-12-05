@@ -46,6 +46,11 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-016 – PXY: Pause im Vollbild statt Schutz im Modus (v3.343)
+- **Problem:** Der Schutz „im PXY-Modus nie krank, kein Verlust“ erlaubte ein Dauer-PXY ohne Folgen (Audit, Vorschlag 3).
+- **Lösung (Andi, 05.12.2026):** Im Modus gilt die normale Simulation, Pflege-Knöpfe bleiben. `simulate` hält an, solange `pxyActive()` (Querformat-Vollbild offen) – wie `S.petPause`; `pxyOpen` rechnet vorher bis jetzt. `pxySafeAt` und `flags.pxySince` entfallen.
+- **Folge:** Wer die App mit offenem Vollbild schließt, bekommt die Zeit bis zum nächsten Start normal berechnet (das Vollbild ist nach dem Neustart zu).
+
 ## D-015 – Story-Tempo über Mindest-Spieltage statt langsamerer Entwicklung (v3.342)
 - **Problem:** Das Audit (docs/27) zeigt: Updates kommen etwa doppelt so schnell wie das Zielbild (Update 1 am 1.–2. Tag).
 - **Lösung:** `STORY_STEPS[].minDay` (3/12/35/70/90); `fwTick` macht ein Update erst fällig, wenn Stufe und Spieltag (`fwPlayDay`, Tag 1 = `S.created`) erreicht sind. `STAGE_XP` bleibt, damit sich das Wachsen des Pixelmons und bestehende Stände nicht ändern.

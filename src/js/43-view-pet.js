@@ -81,7 +81,7 @@ function viewPet() {
     </div>`}`;
     const acts = [['feed', 'Füttern', 'sushi', ['#ff8a5c', '#f6f6f6']], ['play', 'Spielen', 'fussball', ['#1a1030']], ['clean', 'Baden', 'schwamm', ['#ffd23f', '#d9a800', '#3fb950']], ['poop', 'Klo', 'poop', ['#8a5a2a']], ['med', 'Medizin', 'syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']],
       ['light', 'Licht', 'bulb', ['#c9c9d9', '#c9c9d9', p.lightOff ? '#555' : '#ffe14f']], ['pet', 'Kuscheln', 'heart', ['#ff3d6d']], ['disc', 'Erziehen', 'gradcap', ['#3a2a6a', '#7a5cd0', '#ffd23f']], ['train', 'Training', 'dumbbell', ['#c9c9d9', '#ff6b3d']], ['wardrobe', 'Outfit', 'tshirt', ['#9b6bff', '#ffcf3f']]];
-    if (typeof pxyModeOn === 'function' && pxyModeOn()) h += pxyModeBar(); else // v3.336: im PXY-Modus keine Pflege-Knöpfe
+    if (typeof pxyModeOn === 'function' && pxyModeOn()) h += pxyModeBar();   // v3.343: Pflege-Knöpfe bleiben auch im PXY-Modus (Pixelmon lebt normal weiter)
     h += `<div class="actions mt">${acts.map(([id, n, spr, c]) => `<button class="act arc ${nd.includes(id) ? 'hot' : ''}" data-act="${id}" style="--ac:${({feed: '#ff8a3d', play: '#3fa9ff', clean: '#2ec8c8', poop: '#b07a3a', med: '#ff3d5a', light: '#ffd23f', cuddle: '#ff5ca8', disc: '#9b6bff', train: '#58d26b', look: '#c67bff', portal: '#ff8a00'})[id] || '#9b6bff'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>${updFnHtml()}</div>`;   /* v3.258: Update-Funktionen eigener, einklappbarer Bereich */
     h += erlebenPanel(p);
     const L = LINES[p.line]; const nx = p.stage < 10 ? STAGE_XP[p.stage + 1] : null; const pr = nx ? Math.max(0, Math.min(1, (p.xp - STAGE_XP[p.stage]) / (nx - STAGE_XP[p.stage]))) : 1; const age = daysBetween(new Date(p.born), new Date()) + 1; const bl = Math.floor((p.bond || 0) / 50);

@@ -19,9 +19,9 @@
 const STORY_STEPS = [
   { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver', minDay: 3,  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
   { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port', minDay: 12,  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
-  { ver: 3, stage: 6, need: 30, price: 160, name: 'PXY',     os: '3.0', unlock: 'pxy', minDay: 35,    scene: 'upd_pxy',    teaser: 'PXY' },
-  { ver: 4, stage: 8, need: 40, price: 200, name: '3DPX',    os: '4.0', unlock: 'dpx', minDay: 70,    scene: 'upd_dpx',    teaser: '3DPX' },
-  { ver: 5, stage: 9, need: 50, price: 250, name: 'Finale',  os: '5.0', unlock: 'finale', minDay: 90, scene: 'upd_finale' }
+  { ver: 3, stage: 6, need: 30, price: 130, name: 'PXY',     os: '3.0', unlock: 'pxy', minDay: 35,    scene: 'upd_pxy',    teaser: 'PXY' },
+  { ver: 4, stage: 8, need: 40, price: 150, name: '3DPX',    os: '4.0', unlock: 'dpx', minDay: 70,    scene: 'upd_dpx',    teaser: '3DPX' },
+  { ver: 5, stage: 9, need: 50, price: 170, name: 'Finale',  os: '5.0', unlock: 'finale', minDay: 90, scene: 'upd_finale' }
 ];
 const FW_STAGES = STORY_STEPS.map(s => s.stage);         // Update n wird fällig bei Stufe FW_STAGES[n-1]
 const FW_NEED = STORY_STEPS.map(s => s.need);            // Codezeilen je Update

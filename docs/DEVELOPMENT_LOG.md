@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### A3 – Andis Audit-Entscheidungen (v3.343, ~19:40)
+1. Nach dem Audit · 2. 05.12.2026 · 3. geändert `66-pixel-update.js` (Preise), `33-simulation-xp.js` (Schutz raus, Pause bei `pxyActive`), `67-pxy-konsole.js` (`simulate` vor dem Öffnen), `67-pxy-modus.js`, `43-view-pet.js` (Pflege-Knöpfe bleiben), `85-view-games.js` (Fokus-XP), Texte, Doku 26/27/21/09
+4. Schutz-Regel, teure Disketten, hohe Fokus-XP. 7. Andis Vorgaben (D-016), Fokus-Wert nach eigenem Ermessen (≈ 2–3 Quests).
+9. Pixelmon im PXY-Modus wieder verwundbar; Pflege-Knöpfe dort sichtbar. Nichts fällt weg.
+10. Rechnung: Disketten aktiv 1,0–2,1 Tage, gelegentlich 2,4–5,1 Tage Münzen.
+
 ### A2 – Story-Tempo und „Pixel OS“ (v3.342, ~19:20)
 1. Nach dem Audit · 2. 05.12.2026 · 3. geändert `66-pixel-update.js` (`minDay`, `fwPlayDay`, `fwWaitDays`, Fälligkeit), `69-retro-pc-updater.js` (Anzeige), Schreibweise in 5 Dateien, Tests
 4. Updates kamen zu früh. 7. Mindest-Spieltage (D-015), Schreibweise nach O9.

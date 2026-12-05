@@ -14,7 +14,7 @@ async function app(ver = 3) {
   return a;
 }
 
-test('Erst ab Update 3; Ein/Aus setzt body.pxymode, Leiste statt Pflege-Knöpfen, Logbuch nur beim ersten Mal', async () => {
+test('Erst ab Update 3; Ein/Aus setzt body.pxymode, Leiste zusätzlich zu den Pflege-Knöpfen, Logbuch nur beim ersten Mal', async () => {
   const b = await app(2);
   assert.equal(b.ev(`pxyModeSet(true)`), false, 'vor Update 3 gesperrt');
   assert.equal(b.ev(`document.body.classList.contains('pxymode')`), false);
@@ -24,7 +24,7 @@ test('Erst ab Update 3; Ein/Aus setzt body.pxymode, Leiste statt Pflege-Knöpfen
   a.ev(`pxyModeSet(true); null`);
   assert.equal(a.ev(`document.body.classList.contains('pxymode')`), true);
   assert.equal(a.ev(`!!document.querySelector('#view .pxybar [data-act="pxyend"]')`), true, 'Ausgang sichtbar');
-  assert.equal(a.ev(`!!document.querySelector('#view [data-act="feed"]')`), false, 'keine Pflege-Knöpfe im Modus');
+  assert.equal(a.ev(`!!document.querySelector('#view [data-act="feed"]')`), true, 'v3.343: Pflege-Knöpfe bleiben im Modus');
   assert.equal(a.ev(`updFnList().find(x => x[0] === 'pxy')[1]`), 'Spiele');
   a.ev(`document.querySelector('#view .pxybar [data-act="pxyend"]').click(); null`);
   assert.equal(a.ev(`!!S.saga.pxyMode`), false, 'Knopf beendet den Modus');
@@ -35,28 +35,23 @@ test('Erst ab Update 3; Ein/Aus setzt body.pxymode, Leiste statt Pflege-Knöpfen
   assert.equal(keys.filter(k => k === 'pxy_on').length, 1); assert.equal(keys.filter(k => k === 'pxy_off').length, 1);
 });
 
-test('Schutz: im Modus sinken Bedürfnisse weiter, aber nicht krank, keine Gesundheit weg, kein Fehler, kein Tod', async () => {
+test('v3.343 (Andi): im PXY-Modus lebt das Pixelmon normal weiter, nur das PXY-Vollbild hält alles an', async () => {
   const a = await app(3);
-  a.ev(`pxyModeSet(true); const p = S.pet; p.st.hunger = 5; p.st.fun = 5; p.st.hygiene = 3; p.st.health = 30; p.sick = false;
-    p.poops = [{x:1,y:1},{x:2,y:2},{x:3,y:3}]; p.care = 0; p.lightOff = false; S.saga.flags.pxySince = now() - 3 * 864e5; p.lastTick = now() - 3 * 864e5;
-    simulate(); null`);
-  const p = J(a, `({ sick: S.pet.sick, dead: !!S.pet.dead, health: S.pet.st.health, care: S.pet.care, hunger: S.pet.st.hunger })`);
-  assert.equal(p.sick, false); assert.equal(p.dead, false); assert.equal(p.care, 0);
-  assert.ok(p.health >= 30, 'Gesundheit sinkt nicht: ' + p.health);
-  assert.ok(p.hunger <= 5, 'Hunger sinkt weiter');
-
-  // ohne Modus läuft die normale Regel (Gegenprobe)
-  a.ev(`pxyModeSet(false); const q = S.pet; q.st.hunger = 5; q.st.fun = 5; q.st.health = 30; q.care = 0; q.lastTick = now() - 3 * 864e5; simulate(); null`);
+  a.ev(`pxyModeSet(true); pxyBootEnd(true); const p = S.pet; p.st.hunger = 5; p.st.fun = 5; p.st.health = 30; p.care = 0; p.lastTick = now() - 3 * 864e5; simulate(); null`);
   const q = J(a, `({ dead: !!S.pet.dead, health: S.pet.st.health, care: S.pet.care })`);
-  assert.ok(q.dead || q.health < 30 || q.care > 0, 'ohne Modus wirkt Vernachlässigung');
+  assert.ok(q.dead || q.health < 30 || q.care > 0, 'im Modus wirkt Vernachlässigung wie bei Ei und Konsole');
+  a.ev(`S.pet = newPet('glut'); S.pet.stage = 4; S.pet.hatchAt = 0; S.pet.st.hunger = 50; pxyOpen(); null`); await sleep(20);
+  assert.equal(a.ev(`pxyActive()`), true);
+  a.ev(`S.pet.lastTick = now() - 5 * 36e5; simulate(); null`);
+  assert.equal(J(a, 'S.pet.st.hunger'), 50, 'Vollbild offen: Zeit steht still');
+  assert.ok(Math.abs(J(a, 'S.pet.lastTick') - J(a, 'now()')) < 2000, 'Zeit im Vollbild wird übersprungen');
+  a.ev(`pxyClose(); null`);
+  assert.equal(a.ev(`typeof pxySafeAt`), 'undefined', 'alte Schutz-Regel ist entfernt');
 });
 
-test('Zeit vor dem Einschalten zählt normal (pxySince), Speicherstand überlebt Neustart', async () => {
+test('Speicherstand: PXY-Modus überlebt Neustart', async () => {
   const a = await app(3);
-  a.ev(`pxyModeSet(true); null`);
-  const since = J(a, 'S.saga.flags.pxySince');
-  assert.equal(a.ev(`pxySafeAt(${since} - 1000)`), false); assert.equal(a.ev(`pxySafeAt(${since} + 1000)`), true);
-  a.ev(`saveNow(); null`); assert.equal(J(a, `JSON.parse(localStorage.getItem(KEY)).saga.pxyMode`), true);
+  a.ev(`pxyModeSet(true); saveNow(); null`); assert.equal(J(a, `JSON.parse(localStorage.getItem(KEY)).saga.pxyMode`), true);
 });
 
 /* v3.337 (S5b): B6–B8 Hochfahren beim Einschalten, B5 CD-Laufwerk am Retro-PC */
@@ -158,14 +153,6 @@ test('S7: nach Update 5 Finale-Szene (Holzpferd-Rätsel, Port leuchtet), einmal,
   a.ev(`S.dev = true; _upd.replay = true; updFinaleScene(true); updSkip(); null`);
   assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="ausb"]')`), true, 'DEV: Ausbruch-Knopf');
   assert.equal(J(a, `S.saga.log.filter(e => e.k === 'finale').length`), 1, 'Wiedergabe schreibt nichts');
-});
-
-test('Audit v3.341: Schutz gilt nur, solange der PXY-Modus wirklich gilt (gesperrt = kein unsichtbarer Schutz)', async () => {
-  const a = await app(3);
-  a.ev(`pxyModeSet(true); null`);
-  assert.equal(a.ev(`pxySafeAt(now() + 1000)`), true);
-  a.ev(`S.fw.ver = 2; S.dev = false; delete S.saga.flags.keep_pxy; null`);   // z. B. DEV aus oder alter Stand: Modus nicht freigeschaltet
-  assert.equal(a.ev(`pxyModeOn()`), false); assert.equal(a.ev(`pxySafeAt(now() + 1000)`), false, 'kein Schutz ohne sichtbaren Modus');
 });
 
 /* v3.342 (Andi): Updates zusätzlich mit Mindest-Spieltagen 3/12/35/70/90 seit dem ersten Start */

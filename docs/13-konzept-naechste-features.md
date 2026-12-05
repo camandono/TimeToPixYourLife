@@ -62,7 +62,7 @@ Das **Gerät** (Konsole bzw. Ei) braucht während der Entwicklung des Pixelmonst
 
 ### Leerer Datenträger im Shop
 - Shop → **Gerät**, nur kaufbar, wenn ein Update fällig ist; höchstens einer in der Tasche.
-- ✅ Preise: 80 / 120 / 160 / 200 / 250 Münzen.
+- ✅ Preise: 80 / 120 / 160 / 200 / 250 Münzen (seit v3.343: 80 / 120 / 130 / 150 / 170).
 
 ### Brennen (Pixelmonster hilft, LCD, ca. 8–10 s)
 1. Code voll **und** leerer Datenträger vorhanden → Symbol im Zimmer wird grün: „Bereit zum Brennen“.

@@ -421,6 +421,7 @@ function pxyLock(on) {
 function pxyOpen() {
   if (!pxyUnlocked()) return; if (pxyActive()) return;
   if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal();
+  if (typeof simulate === 'function') simulate();   // v3.343: Zeit bis jetzt normal rechnen, danach hält alles an, solange gespielt wird
   track('pxy_open'); document.body.classList.add('pxyopen');
   if (typeof rpcQuietBehind === 'function') rpcQuietBehind();
   if (typeof saverSysBars === 'function') saverSysBars(true);

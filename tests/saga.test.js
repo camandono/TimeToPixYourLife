@@ -28,7 +28,7 @@ test('Story-Tabelle ist die einzige Quelle: FW_STAGES/FW_NEED/FW_PRICE kommen au
   const a = boot({});
   assert.deepEqual(J(a, 'FW_STAGES'), [2, 4, 6, 8, 9]);
   assert.deepEqual(J(a, 'FW_NEED'), [10, 20, 30, 40, 50], 'Programmcode unverändert');
-  assert.deepEqual(J(a, 'FW_PRICE'), [80, 120, 160, 200, 250], 'Preise unverändert');
+  assert.deepEqual(J(a, 'FW_PRICE'), [80, 120, 130, 150, 170], 'Preise (v3.343: Update 3–5 günstiger, Andi)');
   assert.deepEqual(J(a, 'STORY_STEPS.map(s => s.unlock)'), ['saver', 'port', 'pxy', 'dpx', 'finale']);
   assert.deepEqual(J(a, 'STORY_STEPS.map(s => s.ver)'), [1, 2, 3, 4, 5], 'fortlaufend');
   assert.equal(J(a, 'STORY_STEPS[1].fails'), true, 'Update 2 = Trojaner (scheitert ab S4)');

@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.343: Disketten für Update 3–5 günstiger; im PXY-Modus lebt das Pixelmon normal weiter (nur das PXY-Vollbild pausiert); Fokus-XP höchstens 40 am Tag.
 - v3.342: Updates kommen frühestens an Tag 3 / 12 / 35 / 70 / 90 (Story-Tempo nach dem Audit); Schreibweise „Pixel OS“.
 - v3.341 (Audit): Abschluss-Audit mit Rechnung der Level-Kurve (`docs/27-abschluss-audit.md`); zwei kleine Fehler behoben.
 - v3.340 (S7): Finale nach Update 5 – Holzpferd-Rätsel, Port leuchtet, Pixel OS 5.0; Ausbruch bleibt Entwicklermodus.

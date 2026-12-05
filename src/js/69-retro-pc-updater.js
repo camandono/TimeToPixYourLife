@@ -259,7 +259,7 @@ function updPxyEnd() {
   if (!replay && typeof sagaState === 'function') { sagaState().flags.cdScene = now(); save(); }
   sfx('fanfare'); const scr = updScr(); if (!scr) return;
   const go = !replay && typeof pxyUnlocked === 'function' && pxyUnlocked();
-  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PXY ✦</b><p>PIXEL OS 3.0 bringt die PXY: modernes Gerät, CDs als Reiter. Dort wird dein Pixelmon nicht krank.</p>${go ? '<button type="button" class="updbtn pri" data-upd="pxy">PXY STARTEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
+  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PXY ✦</b><p>PIXEL OS 3.0 bringt die PXY: modernes Gerät, CDs als Reiter und eigene Spiele.</p>${go ? '<button type="button" class="updbtn pri" data-upd="pxy">PXY STARTEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
   _upd.after = replay ? 'rep' : 'upd';
   const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }

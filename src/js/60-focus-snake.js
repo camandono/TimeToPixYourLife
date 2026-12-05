@@ -86,6 +86,6 @@ function focusDone(m, fx, coins, lp) {
   _studyFx = []; _studyLastMs = -1;
   openModal('Lerneinheit geschafft!', `<div class="center">${live ? icPet(p, 96) : ic('clock', ['#fff'], 80)}<p class="bigtxt">🎓 ${m} Minuten fokussiert!</p>
     <div class="kgrid">${[['XP', '+' + fx], ['Intellekt', '+' + lp], ['Münzen', '+' + coins], ['Fokus gesamt', S.stats.focusMin + ' Min']].map(([a, b]) => `<div class="kt"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-    <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (' + (has('fokuslampe') ? 90 : 60) + ') ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
+    <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (' + (has('fokuslampe') ? FOCUS_XP_LAMP : FOCUS_XP_DAY) + ') ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
   readable($('#mbody'));
 }

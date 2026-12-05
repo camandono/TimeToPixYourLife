@@ -7031,7 +7031,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.342';
+const APP_VERSION = '3.343';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -8190,7 +8190,7 @@ T('spielfernrohr', 'Fernrohr', 100, 'scope', ['#c98a4a'], {f: 22, d: 4}, 'Sterne
  ['muenzmagnet', 'Münz-Magnet', 700, 'magnet', ['#e83a3a', '#c9c9d9'], '+5 % Münzen aus allen Quellen.', 'bonus'],
  ['gluecksmuenze', 'Glücksmünze', 450, 'coin2', ['#ffcf3f'], 'Die tägliche Glückstruhe enthält 50 % mehr Münzen.', 'bonus'],
  ['schrittmedaille', 'Schritt-Medaille', 300, 'coin2', ['#58d26b'], 'Doppelte Belohnung, wenn du dein Schrittziel schaffst.', 'bonus'],
- ['fokuslampe', 'Fokus-Lampe', 400, 'lamp', ['#5ce1e6', '#ffcf3f', '#ffe14f'], 'Fokus-XP-Limit steigt von 60 auf 90 pro Tag.', 'bonus'],
+ ['fokuslampe', 'Fokus-Lampe', 400, 'lamp', ['#5ce1e6', '#ffcf3f', '#ffe14f'], 'Fokus-XP-Limit steigt von 40 auf 60 pro Tag.', 'bonus'],
  ['reisekoffer', 'Reisekoffer', 380, 'suitcase', ['#a0623a', '#ffcf3f'], 'Ausflüge bringen 50 % mehr Münzen – und ein zweiter Ausflug pro Tag ist möglich.', 'bonus'],
  ['sternkarte', 'Sternenkarte', 420, 'book2', ['#2a2f6a', '#ffe14f'], 'Ausflüge dauern 25 % kürzer.', 'bonus'],
  ['zeitkristall', 'Zeit-Kristall', 500, 'hourglass', ['#7ae0ff', '#ffcf3f'], 'Neue Eier schlüpfen doppelt so schnell.', 'bonus'],
@@ -11775,7 +11775,7 @@ let SIM_RNG = null; // Test-Haken: Funktion () => Zahl in [0,1); null = Math.ran
 const simRand = () => SIM_RNG ? SIM_RNG() : Math.random();
 function simulate(toT = now()) {
   const p = S.pet; if (!p) return;
-  if (p.dead || p.stage === 0 || S.petPause) { p.lastTick = toT; return; } // Pause: Zeit steht still
+  if (p.dead || p.stage === 0 || S.petPause || (typeof pxyActive === 'function' && pxyActive())) { p.lastTick = toT; return; } // Pause: Zeit steht still · v3.343: auch solange die PXY im Querformat-Vollbild läuft (Andi: dort spielt man, alles hält an)
   let t = +p.lastTick; if (!Number.isFinite(t) || t <= 0) t = toT;
   if (t > toT + 36e5) { logErr('sim:uhr', 'Uhr zurückgestellt – Zeitablauf ab jetzt'); t = toT; }
   if (toT - t > SIM_MAX_DAYS * 864e5) t = toT - SIM_MAX_DAYS * 864e5;
@@ -11791,13 +11791,13 @@ function stepSim(p, t, h) {
   const away = !!(S.trip && S.trip.start && t >= S.trip.start && t < S.trip.start + (S.trip.dur || 60) * 6e4); // auf Ausflug: wird unterwegs versorgt
   const study = !!(S.focus && t >= S.focus.start && t < S.focus.start + S.focus.dur * 6e4); // Fokus: lernt still mit, nichts sinkt
   const calm = !asleep && ((typeof morningAt === 'function' && morningAt(d)) || away || study); // Morgenruhe/Ausflug/Fokus: nichts sinkt, keine Häufchen
-  const before = {hunger: st.hunger, fun: st.fun, sick: p.sick}; const safe = typeof pxySafeAt === 'function' && pxySafeAt(t);   // v3.336: PXY-Modus – nicht krank, kein Verlust
+  const before = {hunger: st.hunger, fun: st.fun, sick: p.sick};
   if (asleep && !p.sleeping) { p.sleeping = true; if (has('nachtlicht')) p.lightOff = true; p.lightMiss = 0; }
   if (!asleep && p.sleeping) { p.sleeping = false; p.lightOff = false; if (t > now() - 60000 && typeof psnd === 'function') psnd('wake'); if (t > now() - 60000) anim = {type: 'stretch', t0: now(), idle: true}; }
   if (!asleep && p.lightOff) st.energy += (upgUse('traumfaenger') ? 12 : 6) * h; // Nickerchen (v3.249: Traumfänger verdoppelt)
   if (asleep) {
     st.energy += (has('sessel') ? 18 : 12) * h; st.hunger -= 2 * h * mult; st.fun -= 1 * h * mult; st.hygiene -= 1 * h * mult;
-    if (!p.lightOff && !S.trip) { p.lightMiss++; st.fun -= 2 * h; if (p.lightMiss > 3 && p.nightMistake !== dk && !safe) { p.nightMistake = dk; mistake(p, 'Licht nachts an'); } }
+    if (!p.lightOff && !S.trip) { p.lightMiss++; st.fun -= 2 * h; if (p.lightMiss > 3 && p.nightMistake !== dk) { p.nightMistake = dk; mistake(p, 'Licht nachts an'); } }
   } else if (calm) { st.energy += 0;
   } else {
     st.hunger -= 6 * h * mult; st.fun -= 5 * h * mult; st.hygiene -= 3 * h * mult; st.energy -= 4 * h * mult;
@@ -11807,19 +11807,19 @@ function stepSim(p, t, h) {
     if (!p.fakeCall && st.discipline < 95 && simRand() < 0.012 * (1 - st.discipline / 120)) p.fakeCall = t;
   }
   if (!calm) st.hygiene -= p.poops.length * 1.5 * h * mult;
-  if (!away && !study && !safe && !p.sick && t > p.vitaminUntil && (p.poops.length >= 2 || st.hygiene < 25 || p.weight > baseWeight(p.stage) + 15) && simRand() < 0.015 * (has('erstehilfe') ? 0.5 : 1)) { p.sick = true; track('sick', {pet: p.name}); }
+  if (!away && !study && !p.sick && t > p.vitaminUntil && (p.poops.length >= 2 || st.hygiene < 25 || p.weight > baseWeight(p.stage) + 15) && simRand() < 0.015 * (has('erstehilfe') ? 0.5 : 1)) { p.sick = true; track('sick', {pet: p.name}); }
   let dh = 0; if (st.hunger <= 0) dh -= 6; if (st.hygiene <= 5) dh -= 3; if (p.sick) dh -= 4; if (p.poops.length >= 3) dh -= 2; if (st.energy <= 0) dh -= 2;
   if (dh === 0 && p.weight <= baseWeight(p.stage) + 15) dh = 2;
-  if (!(safe && dh < 0)) st.health += dh * h * (dh < 0 ? mult : 1);
+  st.health += dh * h * (dh < 0 ? mult : 1);
   if (has('automat') && st.hunger < 20) { if (p.feederDay !== dk) { p.feederDay = dk; p.feederN = 0; } if (p.feederN < 3) { p.feederN++; st.hunger += 22; } }
   if (has('roboter') && p.poops.length && t - (p.lastRobot || 0) > 72e5) { window._robotRun = now(); S.stats.poops += p.poops.length; track('poop', {n: p.poops.length, tool: 'roboter_auto'}); p.poops = []; p.lastRobot = t; } // fährt nur los, wenn etwas daliegt – Ladung wird nur dann verbraucht
   if (p.fakeCall && t - p.fakeCall > 36e5) p.fakeCall = false;
   for (const k in st) st[k] = clamp(st[k], 0, 100);
-  if (!safe) { if (before.hunger > 0 && st.hunger <= 0) mistake(p, 'Hunger'); if (before.fun > 0 && st.fun <= 0) mistake(p, 'Langeweile'); }
+  if (before.hunger > 0 && st.hunger <= 0) mistake(p, 'Hunger'); if (before.fun > 0 && st.fun <= 0) mistake(p, 'Langeweile');
   // Schonfrist (v3.255: 7 statt 2 Tage, „Urlaubsschutz“): Wer die App bis zu AWAY_SAFE_H Std. nicht öffnet, findet sein Pixelmonster geschwächt vor – aber nicht tot
   if (st.health <= 5 && t - (S.lastActive || t) < AWAY_SAFE_H * 36e5) { st.health = Math.max(st.health, 5); if (!p.weak) { p.weak = true; track('weak', {pet: p.name}); } }
   else if (st.health > 30) p.weak = false;
-  if (st.health <= 0 && !safe) die(p, st.hunger <= 0 ? 'Hunger' : p.sick ? 'Krankheit' : st.hygiene <= 5 ? 'Schmutz' : 'Vernachlässigung', t);
+  if (st.health <= 0) die(p, st.hunger <= 0 ? 'Hunger' : p.sick ? 'Krankheit' : st.hygiene <= 5 ? 'Schmutz' : 'Vernachlässigung', t);
 }
 function mistake(p, why) { p.care++; p.careSinceEvo++; track('care_miss', {why}); }
 function addPoop(p) { const slots = [[64, 54], [72, 54], [68, 47], [58, 50], [75, 46]]; const used = p.poops.map(x => x.x + ',' + x.y); const s = slots.find(([x, y]) => !used.includes(x + ',' + y)); if (s) p.poops.push({x: s[0], y: s[1]}); }
@@ -13307,7 +13307,7 @@ function viewPet() {
     </div>`}`;
     const acts = [['feed', 'Füttern', 'sushi', ['#ff8a5c', '#f6f6f6']], ['play', 'Spielen', 'fussball', ['#1a1030']], ['clean', 'Baden', 'schwamm', ['#ffd23f', '#d9a800', '#3fb950']], ['poop', 'Klo', 'poop', ['#8a5a2a']], ['med', 'Medizin', 'syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']],
       ['light', 'Licht', 'bulb', ['#c9c9d9', '#c9c9d9', p.lightOff ? '#555' : '#ffe14f']], ['pet', 'Kuscheln', 'heart', ['#ff3d6d']], ['disc', 'Erziehen', 'gradcap', ['#3a2a6a', '#7a5cd0', '#ffd23f']], ['train', 'Training', 'dumbbell', ['#c9c9d9', '#ff6b3d']], ['wardrobe', 'Outfit', 'tshirt', ['#9b6bff', '#ffcf3f']]];
-    if (typeof pxyModeOn === 'function' && pxyModeOn()) h += pxyModeBar(); else // v3.336: im PXY-Modus keine Pflege-Knöpfe
+    if (typeof pxyModeOn === 'function' && pxyModeOn()) h += pxyModeBar();   // v3.343: Pflege-Knöpfe bleiben auch im PXY-Modus (Pixelmon lebt normal weiter)
     h += `<div class="actions mt">${acts.map(([id, n, spr, c]) => `<button class="act arc ${nd.includes(id) ? 'hot' : ''}" data-act="${id}" style="--ac:${({feed: '#ff8a3d', play: '#3fa9ff', clean: '#2ec8c8', poop: '#b07a3a', med: '#ff3d5a', light: '#ffd23f', cuddle: '#ff5ca8', disc: '#9b6bff', train: '#58d26b', look: '#c67bff', portal: '#ff8a00'})[id] || '#9b6bff'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>${updFnHtml()}</div>`;   /* v3.258: Update-Funktionen eigener, einklappbarer Bereich */
     h += erlebenPanel(p);
     const L = LINES[p.line]; const nx = p.stage < 10 ? STAGE_XP[p.stage + 1] : null; const pr = nx ? Math.max(0, Math.min(1, (p.xp - STAGE_XP[p.stage]) / (nx - STAGE_XP[p.stage]))) : 1; const age = daysBetween(new Date(p.born), new Date()) + 1; const bl = Math.floor((p.bond || 0) / 50);
@@ -16920,7 +16920,7 @@ function focusDone(m, fx, coins, lp) {
   _studyFx = []; _studyLastMs = -1;
   openModal('Lerneinheit geschafft!', `<div class="center">${live ? icPet(p, 96) : ic('clock', ['#fff'], 80)}<p class="bigtxt">🎓 ${m} Minuten fokussiert!</p>
     <div class="kgrid">${[['XP', '+' + fx], ['Intellekt', '+' + lp], ['Münzen', '+' + coins], ['Fokus gesamt', S.stats.focusMin + ' Min']].map(([a, b]) => `<div class="kt"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-    <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (' + (has('fokuslampe') ? 90 : 60) + ') ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
+    <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (' + (has('fokuslampe') ? FOCUS_XP_LAMP : FOCUS_XP_DAY) + ') ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
   readable($('#mbody'));
 }
 /* ================= ERZIEHEN: BENIMM-MOMENTE & TRICK-SCHULE (v3.92) ================= */
@@ -18212,7 +18212,7 @@ function handbook() {
       <p>Seltenheiten: Gewöhnlich, Selten, Episch, Legendär – seltene Ausrüstung bringt mehr XP-Bonus. Upgrades wirken dauerhaft (z. B. Reisekoffer, Fokus-Lampe, Klo-Training). Unter <i>Echte Belohnungen</i> legst du eigene Belohnungen fürs echte Leben an.</p>`],
     ['✈️', 'Erleben: Ausflug, Garten, Fotos', `<p><b>Ausflug:</b> einmal am Tag (mit Reisekoffer zweimal), kostet 15 Energie. Belohnung: 10 + Minuten ÷ 3 Münzen (Reisekoffer ×1,5), +20 Laune, XP = Minuten ÷ 6, dazu Souvenirs und eine Postkarte. Unterwegs braucht dein Pixelmonster keine Pflege. Vorzeitig zurückholen geht jederzeit – dann ohne Belohnung, und der Ausflug des Tages ist verbraucht.</p>
       <p><b>Garten:</b> Samen kaufen, pflanzen, gießen, ernten – Quests helfen beim Wachsen. <b>Fotos:</b> Schnappschuss vom Pixelmonster oder Selfie mit der Kamera im Pixel-Rahmen.</p>`],
-    ['⏱️', 'Fokus-Timer und Spiele', `<p>Beim Fokus-Timer lernt dein Pixelmonster mit. XP = Minuten ÷ 2, höchstens 60 XP pro Tag (mit Fokus-Lampe 90).</p><p>Spiele wie Snake bringen Laune und ein paar Münzen; Rekorde werden gespeichert.</p>`],
+    ['⏱️', 'Fokus-Timer und Spiele', `<p>Beim Fokus-Timer lernt dein Pixelmonster mit. XP = Minuten ÷ 3, höchstens 40 XP pro Tag (mit Fokus-Lampe 60).</p><p>Spiele wie Snake bringen Laune und ein paar Münzen; Rekorde werden gespeichert.</p>`],
     ['📡', 'Schritte, Health Connect, Wetter', `<p><b>Schritte</b> trägst du ein oder holst sie über Health Connect. Das Tagesziel bringt +10 Münzen und +15 XP Stärke.</p>
       <p><b>Wetter</b> kommt von Open-Meteo (kostenlos, ohne Konto) für deinen Ort und wird alle 15 Minuten und beim Öffnen der App aktualisiert. Es gibt 13 Wetterlagen von Sonne bis Gewitter. Einstellen unter Einstellungen → Sensoren & Daten.</p>`],
     ['📊', 'Statistik, Kalender, Tagebuch, Geld', `<p><b>Statistik</b> zeigt Quests, Serien, Eigenschaften und mehr über Zeiträume. Der <b>Kalender</b> zeigt jeden Tag mit Quests, Siegen und Tagebuch.</p>
@@ -23504,9 +23504,9 @@ ACHIEVEMENTS.push(['horses12', 'Pferdeflüsterer', 'Alle 12 versteckten Holzpfer
 const STORY_STEPS = [
   { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver', minDay: 3,  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
   { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port', minDay: 12,  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
-  { ver: 3, stage: 6, need: 30, price: 160, name: 'PXY',     os: '3.0', unlock: 'pxy', minDay: 35,    scene: 'upd_pxy',    teaser: 'PXY' },
-  { ver: 4, stage: 8, need: 40, price: 200, name: '3DPX',    os: '4.0', unlock: 'dpx', minDay: 70,    scene: 'upd_dpx',    teaser: '3DPX' },
-  { ver: 5, stage: 9, need: 50, price: 250, name: 'Finale',  os: '5.0', unlock: 'finale', minDay: 90, scene: 'upd_finale' }
+  { ver: 3, stage: 6, need: 30, price: 130, name: 'PXY',     os: '3.0', unlock: 'pxy', minDay: 35,    scene: 'upd_pxy',    teaser: 'PXY' },
+  { ver: 4, stage: 8, need: 40, price: 150, name: '3DPX',    os: '4.0', unlock: 'dpx', minDay: 70,    scene: 'upd_dpx',    teaser: '3DPX' },
+  { ver: 5, stage: 9, need: 50, price: 170, name: 'Finale',  os: '5.0', unlock: 'finale', minDay: 90, scene: 'upd_finale' }
 ];
 const FW_STAGES = STORY_STEPS.map(s => s.stage);         // Update n wird fällig bei Stufe FW_STAGES[n-1]
 const FW_NEED = STORY_STEPS.map(s => s.need);            // Codezeilen je Update
@@ -25826,6 +25826,7 @@ function pxyLock(on) {
 function pxyOpen() {
   if (!pxyUnlocked()) return; if (pxyActive()) return;
   if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal();
+  if (typeof simulate === 'function') simulate();   // v3.343: Zeit bis jetzt normal rechnen, danach hält alles an, solange gespielt wird
   track('pxy_open'); document.body.classList.add('pxyopen');
   if (typeof rpcQuietBehind === 'function') rpcQuietBehind();
   if (typeof saverSysBars === 'function') saverSysBars(true);
@@ -25856,30 +25857,29 @@ function pxyClose() {
 /* ================= PXY-MODUS (v3.336, Story S5a · Design und Schutz) =================
    docs/26-story-konzept.md §3 Kapitel 3, §4 „PXY-Modus“. Ab Update 3 (pxyUnlocked) schaltet der Knopf „PXY“ den Modus ein:
    S.saga.pxyMode. Der Pixel-Reiter zeigt das Gerät als moderne PXY, die Reiter-Leiste wird zum CD-Regal, alle Hauptreiter
-   bekommen einen leichten PXY-Stil (body.pxymode, nur CSS). Pflege-Knöpfe sind im Modus ausgeblendet.
-   SCHUTZ (eigene Regel, kein petPause): Bedürfnisse sinken weiter, aber solange der Modus läuft, wird das Pixelmon nicht krank,
-   verliert keine Gesundheit, macht keine Pflegefehler und stirbt nicht (pxySafeAt in stepSim, 33-simulation-xp.js).
+   bekommen einen leichten PXY-Stil (body.pxymode, nur CSS). Pflege-Knöpfe bleiben (seit v3.343).
+   v3.343 (Andi): Im Modus verhält sich das Pixelmon ganz normal wie bei Ei und Konsole (Bedürfnisse, Krankheit, Pflegefehler).
+   Nur solange die PXY im Querformat-Vollbild läuft (pxyOpen, man spielt), hält alles an – wie die Pause (simulate, 33-simulation-xp.js).
    Verlassen jederzeit (Leiste im Pixel-Reiter). Das Vollbild der PXY-Konsole (pxyOpen) bleibt als „Spiele“ erreichbar. */
 function pxyModeOn() { return !!(typeof S !== 'undefined' && S && S.saga && S.saga.pxyMode) && typeof pxyUnlocked === 'function' && pxyUnlocked(); }
-function pxySafeAt(t) { const G = typeof S !== 'undefined' && S && S.saga; return !!(G && G.pxyMode && pxyModeOn() && (+t || 0) >= (+((G.flags || {}).pxySince) || 0)); }   // v3.341 (Audit): Schutz nur, solange der Modus auch sichtbar gilt
 function pxyModeSync() { if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('pxymode', pxyModeOn()); }
 function pxyModeSet(on) {
   on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;
   const G = sagaState(); if (!!G.pxyMode === on) return on;
   if (typeof simulate === 'function') simulate();   // bis jetzt normal rechnen, ab jetzt geschützt (bzw. wieder normal)
-  G.pxyMode = on; G.flags.pxySince = on ? now() : 0;
+  G.pxyMode = on;
   if (on && !G.flags.pxyFirstOn) { G.flags.pxyFirstOn = now(); sagaLog('pxy_on'); }
   if (!on && !G.flags.pxyFirstOff) { G.flags.pxyFirstOff = now(); sagaLog('pxy_off'); }
   track('pxy_mode', {on: on ? 1 : 0}); sfx('sel'); save(); pxyModeSync();
   if (typeof renderNav === 'function') renderNav(); if (typeof renderView === 'function') renderView();
   if (on) setTimeout(pxyBootPlay, 30); else { if (_pxyBoot) pxyBootEnd(false); if (typeof _pxr !== 'undefined') _pxr.on = false; }   // v3.338: Gaming-Room endet mit dem Modus
-  toast(on ? 'PXY-Modus an. Bedürfnisse sinken weiter, aber dein Pixelmon wird hier nicht krank und verliert nichts.' : 'PXY-Modus aus. Zurück im gewohnten Gerät.', 4200);
+  toast(on ? 'PXY-Modus an. Dein Pixelmon lebt hier ganz normal weiter. Beim Spielen im Vollbild hält alles an.' : 'PXY-Modus aus. Zurück im gewohnten Gerät.', 4200);
   return on;
 }
 /* Leiste im Pixel-Reiter (nur im Modus) */
 function pxyModeBar() {
   if (!pxyModeOn()) return '';
-  return `<div class="pxybar" role="region" aria-label="PXY-Modus"><div class="pxybt"><b>PXY-MODUS</b><span>Bedürfnisse sinken weiter. Dein Pixelmon wird hier nicht krank und verliert nichts.</span></div><div class="pxybb"><button type="button" class="pxyb${typeof pxyRoomOn === 'function' && pxyRoomOn() ? ' on' : ''}" data-act="pxyroom" aria-pressed="${typeof pxyRoomOn === 'function' && pxyRoomOn() ? 'true' : 'false'}">Gaming-Room</button><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>`;
+  return `<div class="pxybar" role="region" aria-label="PXY-Modus"><div class="pxybt"><b>PXY-MODUS</b><span>Dein Pixelmon lebt hier ganz normal weiter. Beim Spielen im Vollbild hält alles an.</span></div><div class="pxybb"><button type="button" class="pxyb${typeof pxyRoomOn === 'function' && pxyRoomOn() ? ' on' : ''}" data-act="pxyroom" aria-pressed="${typeof pxyRoomOn === 'function' && pxyRoomOn() ? 'true' : 'false'}">Gaming-Room</button><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>`;
 }
 
 /* ---------- v3.337 (S5b): B6 Umbau · B7 Hochfahren · B8 Pixelmon baut sich pixelig auf ----------
@@ -27064,7 +27064,7 @@ function updPxyEnd() {
   if (!replay && typeof sagaState === 'function') { sagaState().flags.cdScene = now(); save(); }
   sfx('fanfare'); const scr = updScr(); if (!scr) return;
   const go = !replay && typeof pxyUnlocked === 'function' && pxyUnlocked();
-  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PXY ✦</b><p>PIXEL OS 3.0 bringt die PXY: modernes Gerät, CDs als Reiter. Dort wird dein Pixelmon nicht krank.</p>${go ? '<button type="button" class="updbtn pri" data-upd="pxy">PXY STARTEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
+  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PXY ✦</b><p>PIXEL OS 3.0 bringt die PXY: modernes Gerät, CDs als Reiter und eigene Spiele.</p>${go ? '<button type="button" class="updbtn pri" data-upd="pxy">PXY STARTEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
   _upd.after = replay ? 'rep' : 'upd';
   const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
@@ -32505,9 +32505,11 @@ function focusModal() {
   if (S.focus) { const body = openModal('Fokus-Timer', `<div class="center">${ic('clock', ['#fff'], 80)}<p class="bigtxt" id="fl2">${fmtLeft(S.focus.start + S.focus.dur * 6e4 - now())}</p><p>${S.pet && S.pet.stage > 0 && !S.trip ? esc(S.pet.name) + ' sitzt am Schreibtisch und lernt mit – schau mal aufs Display!' : ''}</p><p class="hint">Während des Fokus sind Pixel-Pflege, Spiele, Erleben und Shop gesperrt. Quests, Arena und Statistik gehen weiter.</p><button class="btn bad" id="fstop">Fokus beenden</button></div>`); $('#fstop', body).onclick = () => { const b = $('#fstop'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich beenden? Nochmal tippen'; return; } const m = Math.floor((now() - S.focus.start) / 6e4); if (m > 0) S.stats.focusMin += m; track('focus_stop', {min: m}); S.focus = null; document.body.classList.remove('focuslock'); save(); closeModal(); renderView(); toast(m > 0 ? `Fokus beendet – ${m} Min. zählen trotzdem.` : 'Fokus beendet. Nächstes Mal!'); }; return; }
   focusSetupModal();
 }
+/* v3.343 (Audit-Vorschlag 4): Fokus-XP = Minuten ÷ 3, höchstens 40 am Tag (Fokus-Lampe 60) – etwa so viel wie 2–3 Quests, nicht mehr fast die Hälfte der Quest-XP */
+const FOCUS_XP_DIV = 3, FOCUS_XP_DAY = 40, FOCUS_XP_LAMP = 60;
 function checkFocus() {
   if (!S.focus) return; const end = S.focus.start + S.focus.dur * 6e4; const el = $('#focusleft'); if (el) el.textContent = fmtLeft(end - now()); const el2 = $('#fl2'); if (el2) el2.textContent = fmtLeft(end - now());
-  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / 2), (upgUse('fokuslampe') ? 90 : 60) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp);
+  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / FOCUS_XP_DIV), (upgUse('fokuslampe') ? FOCUS_XP_LAMP : FOCUS_XP_DAY) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp);
     S.stats.focusBest = Math.max(S.stats.focusBest || 0, m); track('focus_done', {min: m}); document.body.classList.remove('focuslock'); renderView(); }   // v3.318: vorher Wrapper in 73-patches
 }
 }

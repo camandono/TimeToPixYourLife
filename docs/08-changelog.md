@@ -4,6 +4,12 @@
 
 ---
 
+## v3.343 – Andis Entscheidungen zum Audit: Disketten, PXY normal, Fokus-XP (05.12.2026)
+
+- **Disketten günstiger:** Update 3/4/5 kosten jetzt 130/150/170 Münzen (vorher 160/200/250). Update 1 und 2 bleiben 80/120.
+- **PXY-Modus ohne Sonderregel:** Das Pixelmon verhält sich im PXY-Modus ganz normal wie bei Ei und Konsole (Bedürfnisse, Krankheit, Pflegefehler); die Pflege-Knöpfe bleiben neben der PXY-Leiste. Nur solange die PXY im **Querformat-Vollbild** läuft (dort spielt man), hält alles an wie bei der Pause – die Zeit davor zählt normal. Die alte Schutz-Regel (`pxySafeAt`) ist entfernt.
+- **Fokus-XP:** Minuten ÷ 3 statt ÷ 2, höchstens **40 XP am Tag** (Fokus-Lampe 60) statt 60/90 – etwa so viel wie zwei bis drei Quests. Texte in Hilfe, Shop und Ergebnis angepasst.
+
 ## v3.342 – Story-Tempo und Schreibweise „Pixel OS“ (05.12.2026)
 
 - **Andis Entscheidung zum Audit:** Update 1–5 werden erst fällig, wenn die Stufe erreicht ist **und** seit dem ersten Start mindestens **3 / 12 / 35 / 70 / 90 Tage** vergangen sind (`STORY_STEPS[].minDay`). Die Entwicklung des Pixelmons bleibt unverändert, Programmcode sammelt sich weiter im Vorrat. Updater und Shop-Feld zeigen „frühestens in n Tagen“. Schon fällige oder installierte Updates bleiben, alte Stände ohne Startdatum und der Entwicklermodus warten nicht.

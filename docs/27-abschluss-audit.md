@@ -59,18 +59,18 @@ Annahmen: 5 tägliche Quests (D, C, C, B, E). **Aktiv** = 70 % erledigt, Spiel-&
 
 | Bereich | Ergebnis |
 |---|---|
-| PXY-Schutz | Bedürfnisse sinken, keine Krankheit, kein Gesundheitsverlust, keine Pflegefehler, kein Tod (Test). Zeit vor dem Einschalten zählt normal (`pxySince`). **Behoben:** Schutz galt auch, wenn der Modus gar nicht freigeschaltet war (z. B. nach DEV aus) – jetzt nur bei sichtbarem Modus. |
+| PXY | v3.341: Schutz galt auch ohne freigeschalteten Modus (behoben). **v3.343 (Andi):** Schutz entfällt ganz – Pixelmon lebt im Modus normal, nur das PXY-Vollbild hält alles an (wie Pause). |
 | Vorrang | Neue Szenen B5/B10/Finale laufen im Retro-PC (Rang cover); PXY-Hochfahren meldet „scene“; Holzpferd, Build-Log, Logbuch still bei Snake, Fokus, Intro, Quest-Reiter. Gaming-Room und Hochfahren nicht bei Snake/Fokus/Intro/anderem Reiter. |
 | Migration | Schema 9 (Quest-Ansicht). Alle neuen Story-Merker liegen in `S.saga.flags` (vorhandenes Objekt, `sagaState` ergänzt fehlende Felder) – keine weitere Migration nötig. |
 | Wiedergabe | Alle Szenen (Kap. 0–5) ändern beim Ansehen nichts am Spielstand (Tests für Kap. 1, 2, 4, 5; Kap. 3 zeigt in der Wiedergabe keinen „PXY STARTEN“-Knopf). |
-| Offline-Zeit / Zeitsprünge | `simulate` rechnet höchstens `SIM_MAX_DAYS`, Uhr-zurück wird abgefangen; PXY-Schutz gilt in der nachgerechneten Zeit ab `pxySince`. Build-Log holt verpasste Sonntage nach (1 Bericht je Woche). |
+| Offline-Zeit / Zeitsprünge | `simulate` rechnet höchstens `SIM_MAX_DAYS`, Uhr-zurück wird abgefangen; Zeit im PXY-Vollbild zählt nicht (v3.343). Build-Log holt verpasste Sonntage nach (1 Bericht je Woche). |
 | Logbuch | **Behoben:** Kapitel „3DPX“ und „Finale“ wurden nie geschrieben (Kataloge gab es) – seit v3.340. |
 | Texte | **Behoben:** Fokus-Ergebnis nannte immer das Limit 60, auch mit Fokus-Lampe (90). |
 | Ausbruch | bleibt Entwicklermodus (O7), DEV-Knopf auf der Finale-Karte. |
 
 ## 5. Vorschläge (Entscheidung Andi)
 
-> **Vorschlag 1 umgesetzt (v3.342, Andi):** Mindest-Spieltage 3/12/35/70/90. Neue Update-Tage laut Rechnung: aktiv 3 / 12 / 35 / 70 / 90, gelegentlich 3 / 12 / 37 / 101 / 151. Vorschläge 2–4 offen.
+> **Vorschlag 1 umgesetzt (v3.342, Andi):** Mindest-Spieltage 3/12/35/70/90. Neue Update-Tage laut Rechnung: aktiv 3 / 12 / 35 / 70 / 90, gelegentlich 3 / 12 / 37 / 101 / 151. **Vorschlag 2 umgesetzt (v3.343, Andi):** Disketten 130/150/170 statt 160/200/250. **Vorschlag 3 erledigt anders (v3.343, Andi):** kein Schutz mehr im Modus. **Vorschlag 4 umgesetzt (v3.343):** Fokus-XP Minuten ÷ 3, höchstens 40 (Lampe 60).
 
 1. **Story-Tempo:** Updates kommen heute viel früher als im Zielbild (Update 1 schon am 1.–2. Tag). Vorschlag: Update n wird erst fällig, wenn die Stufe erreicht ist **und** seit dem ersten Start mindestens 3 / 12 / 35 / 70 / 90 Tage vergangen sind. Die Entwicklung des Pixelmons bleibt dabei unverändert. Alternative: `STAGE_XP` ab Stufe 2 anheben (ändert die ganze Entwicklung).
 2. **Datenträger für gelegentliche Spieler** (Update 3–5 kosten 5–8 Tage Münzen): Preise 160/200/250 auf z. B. 130/150/170 senken oder je Update einen Rabatt, wenn der Code schon lange bereitliegt.

@@ -600,7 +600,7 @@ Alle Pflege-Aktionen prüfen zuerst `needAlive()` (Monster lebt, nicht tot, kein
 ### Fokus-Modus
 
 - `S.focus = {start: now(), dur: Minuten}`. Währenddessen sind Pixel-Pflege, Spiele, Erleben und Shop gesperrt; Quests, Arena und Statistik gehen weiter.
-- Beendung: `S.stats.focusMin += m` (Minuten), `focusXp` Tageslimit (60 ohne, 90 mit Fokuslampe), `gainXP(fx)`, `traits.learn += lp` (`lp = round(fx/2)`), `addCoins(round(m/2))`, Track `focus`, Toast, `checkAch()`.
+- Beendung: `S.stats.focusMin += m` (Minuten), `focusXp` = Minuten ÷ 3 (`FOCUS_XP_DIV`), Tageslimit 40 ohne, 60 mit Fokuslampe (v3.343; vorher ÷ 2, 60/90), `gainXP(fx)`, `traits.learn += lp` (`lp = round(fx/2)`), `addCoins(round(m/2))`, Track `focus`, Toast, `checkAch()`.
 - `checkFocus()` prüft den Ablaufende-Zeitpunkt und rechnet die Belohnung ab.
 
 ### Minispiele (alle in `85-view-games.js`)
