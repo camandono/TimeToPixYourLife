@@ -29,6 +29,7 @@ const FW_PRICE = STORY_STEPS.map(s => s.price);          // leerer Datenträger 
 const FW_OS0 = '0.9';                                    // Pixel OS vor dem ersten Update
 /* Vorschau im Update-Feld: was das nächste Update freischaltet. Update 2 (Trojaner) und das Finale bleiben eine Überraschung (kein teaser). */
 const fwTeaser = n => { const st = STORY_STEPS[n - 1]; return st && st.teaser ? `<p class="fwl fwteaser">&gt; Update ${n} schaltet frei: ✦ ${st.teaser} ✦</p>` : ''; };
+const fwOsTag = ver => { const st = STORY_STEPS[ver - 1]; return fwOs(ver) + (st && st.fails ? ' · BESCHÄDIGT' : ''); };   // v3.326: nach dem Fehl-Update (Kapitel 2)
 const fwOs = ver => { const st = STORY_STEPS[Math.min(ver, STORY_STEPS.length) - 1]; return st ? st.os : FW_OS0; };
 const FW_GRACE_MS = 3 * 86400000;                        // Schonfrist
 const FW_CODE = { E: 1, D: 1, C: 2, B: 3, A: 3, S: 3, resist: 1, foe_win: 5 };
@@ -69,6 +70,7 @@ function fwTick() {
       const dk = dkey(); F.said = F.said || {}; if ((F.said[dk] || 0) < FW_VIRUS_CFG.sayPerDay && petSay([pick(['Mein Bild flimmert so … Update?', 'Bzzzt … ich glaub, ich hab einen Virus.', 'Kannst du mir beim Update helfen? Es kribbelt im Display.']), 'look'])) { F.said = { [dk]: (F.said[dk] || 0) + 1 }; save(); }
     }
     fwWormTick(F);
+    if (typeof trojanTick === 'function') trojanTick();   // v3.326: Besuche des Trojaners (66-trojaner.js)
   } catch (e) { logErr('66:tick', e); }
 }
 /* v3.198: Update verschlafen → der Virus-Wurm (99-dev-pixel-xfx-wurm.js) frisst sich EINMAL je Version durch Gerät und App.
@@ -115,8 +117,9 @@ function fwInstallDone(viaRpc) {   // viaRpc (v3.325): der Updater zeigt die Fre
   F.ver = n; F.ready = 0; F.due = 0; F.dueAt = 0; F.virusSince = 0; track('fw_install', { n, virus: wasVirus ? 1 : 0 }); if (wasVirus) track('virus_off', { n });
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
   const step = typeof sagaOnInstall === 'function' ? sagaOnInstall(n) : STORY_STEPS[n - 1];   // v3.323: Kapitel + Freischaltung aus der Story-Tabelle
-  sfx('evolve'); save(); closeModal(); toast(`Update ${n} installiert · PIXEL-OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
-  if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay(['Ahh, viel besser! Danke fürs Update!', 'happy'], true), 900); }
+  const failed = !!(step && step.fails);   // v3.326: Update 2 scheitert (Trojaner) – zählt trotzdem als erledigt, sonst bliebe es ewig fällig
+  sfx(failed ? 'no' : 'evolve'); save(); closeModal(); toast(failed ? `Update ${n} fehlgeschlagen – aber ein Magischer Port ist offen!` : `Update ${n} installiert · PIXEL-OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
+  if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay([failed ? 'Huch! Was war das für ein Pferd?' : 'Ahh, viel besser! Danke fürs Update!', failed ? 'look' : 'happy'], true), 900); }
   const show = !viaRpc && step && step.show && globalThis[step.show]; if (typeof show === 'function') setTimeout(show, 4200);   // Update 1 → Schoner, Update 2 → Magischer Port
   _fwLast = 0; setTimeout(fwTick, 400); renderView(); return step;
 }
@@ -133,6 +136,7 @@ function fwLcdDraw(ctx) {
   try {
     const F = fwState(); if (typeof _pfx !== 'undefined' && _pfx) return;
     if (fwVirus()) fwVirusDraw(ctx);
+    if (typeof trojanLcdDraw === 'function') trojanLcdDraw(ctx);   // v3.326: Trojaner galoppiert durchs Display (eigene Flacker-Variante)
     if (!fwShowBtn()) return; const b = FW_BTN, pal = LCD_MODE, blink = FRAME % 10 < 6;
     const col = pal ? LCD_PAL[0] : F.ready ? '#3fbf55' : F.virusSince ? (blink ? '#ff3d3d' : '#7a1020') : (blink ? '#ffcf3f' : '#a87a00');
     R(ctx, b.x, b.y, b.w, b.h, pal ? LCD_PAL[3] : '#f6f1ff'); R(ctx, b.x, b.y, b.w, 1, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x, b.y + b.h - 1, b.w, 1, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x, b.y, 1, b.h, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x + b.w - 1, b.y, 1, b.h, pal ? LCD_PAL[1] : '#c9b8e8');
@@ -171,6 +175,7 @@ function fwDev(a) {
   else if (a === 'burnfx') { if (!F.due) F.due = Math.min(F.ver + 1, FW_STAGES.length), F.dueAt = now(); F.code = Math.max(F.code, FW_NEED[F.due - 1]); F.blank = true; F.ready = 0; save(); return fwBurn(); }
   else if (a === 'insfx') { if (!F.due) F.due = Math.min(F.ver + 1, FW_STAGES.length), F.dueAt = now(); F.ready = F.due; save(); return fwInstall(); }
   else if (a === 'worm') { if (!fwVirus()) return toast('Erst Virus einschalten.'); F.wormN = 0; save(); fwWormTick(F); if (!_pfx || _pfx.id !== 'wurm') toast('Wurm startet, sobald der Pixel-Reiter frei ist.'); return; }
+  else if (a === 'trojan') { if (typeof trojanRun !== 'function') return; if (!trojanHere()) { sagaState().trojan = true; sagaState().flags.trojanAt = now(); } S.ui.tab = 'pet'; renderView(); return trojanRun(); }   // v3.326
   else if (a === 'reset') { S.fw = null; fwState(); toast('DEV: Gerät auf v0.0 zurückgesetzt.'); }
   save(); renderView();
 }

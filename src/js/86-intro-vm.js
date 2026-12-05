@@ -113,6 +113,6 @@ function introFinish() {
   const el = document.getElementById('rpc'); if (el) { el.classList.remove('intro'); }
   if (typeof rpcExit === 'function') rpcExit(true);
   if (replay) return;
-  const G = sagaState(); G.introDone = true; G.chapter = Math.max(G.chapter || 0, 0); track('intro_done'); save();
+  const G = sagaState(); G.introDone = true; G.chapter = Math.max(G.chapter || 0, 0); sagaLog('intro'); track('intro_done'); save();
   if (typeof welcome === 'function') setTimeout(welcome, 120);   // weiter mit dem bestehenden Onboarding (Willkommen → Ei …)
 }

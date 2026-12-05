@@ -130,3 +130,9 @@ Weitere offene Punkte:
 - Während einer Szene: `#rpc.updbusy` blendet X/DESKTOP/AUS aus, `rpcExit` geht nicht, „ÜBERSPRINGEN ›“ und Android-Zurück (`appBack` → `updSkip`) springen ans Ende des Abschnitts. Querformat: Gehäuse wird für die Szene schmal eingeblendet, Überspringen sitzt oben.
 - `rpcTyping()` ersetzt die Abfrage `RPC_TYPING.includes(app)`: beim Brennen tippt die Tastatur auch im Updater.
 - DEV-Pult Retro-PC: Updater öffnen, Szene Brennen/Installieren/Schoner (alle als Wiedergabe, ändern nichts).
+
+## v3.326 – Kapitel 2 im Updater (Fehl-Update, Trojaner, Port)
+
+- Ist der Story-Schritt `fails` (Update 2), bleibt der Installer bei 99 % stehen: `updStall` (Block zuckt, `#rpcglass.updglitch`, rote Paket-Zeile, Pixelmonster `.scared`) → `updHorse` (Holzpferd `.updhorse` springt per CSS-Bogen von Laufwerk B in die VM, Ziel über `--hx/--hy`) → `updError` (FEHLER 0x02, hier wird `fwInstallDone(true)` aufgerufen) → `updPort` (32×32-Canvas mit `walkPortalDraw`, vierfach vergrößert) → `updPortEnd` (Karte). Zeiten in `UPD_FAIL_MS`.
+- Überspringen/Zurück in jeder dieser Phasen → `updPortEnd` (holt das Installieren nach, wenn es noch nicht passiert ist). Kurzfassung bei „Bewegung reduzieren“: direkt die Karte mit stehendem Port, kein Pferd.
+- Konsole: Zeilen aus `trojanConLines()` mischen sich nach Kapitel 2 unter `RPC_CON_LINES`; Befehle PFERD, TROJANER, HOLZPFERD, PORT (`trojanConCmd`).

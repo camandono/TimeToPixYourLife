@@ -75,6 +75,28 @@
 #rpc .updunl{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:8px;padding:12px;text-align:center;background:rgba(1,8,3,.88);border:1px solid var(--ph);box-shadow:0 0 14px var(--phg);animation:ivmpop .36s steps(6) both}
 #rpc .updunl b{font-weight:400;font-size:24px;line-height:26px;letter-spacing:1px}
 #rpc .updunl p{margin:0;word-break:normal;overflow-wrap:normal;font-size:19px;line-height:20px}
+/* B4 Kapitel 2 (v3.326): 99 % hängt, Röhre flackert, Holzpferd springt heraus, Fehler, Port */
+#rpc .ivm .ivbar i.tw{background:#ffcf3f;animation:updtw .18s steps(1) infinite}
+@keyframes updtw{50%{background:transparent}}
+#rpc .ivm .ivdrv.updred{color:#ff6a5a}
+#rpcglass.updglitch #rpcscr{animation:updglitch .42s steps(1) infinite}
+@keyframes updglitch{0%{transform:none;filter:none}20%{transform:translateX(-3px) skewX(-2deg);filter:brightness(1.4)}40%{transform:none;filter:none}60%{transform:translateY(2px);filter:brightness(.7) hue-rotate(-60deg)}80%{transform:translateX(2px);filter:none}}
+#rpc .updhorse{position:absolute;z-index:8;width:56px;height:48px;image-rendering:pixelated;pointer-events:none;animation:updhorse 1.3s steps(13) forwards}
+@keyframes updhorse{0%{transform:translate(0,30px) scale(.4);opacity:0}12%{transform:translate(0,0) scale(1);opacity:1}45%{transform:translate(calc(var(--hx) * .5),calc(var(--hy) * .5 - 90px)) scale(1.4) rotate(-10deg);opacity:1}80%{transform:translate(var(--hx),var(--hy)) scale(.8) rotate(8deg);opacity:1}100%{transform:translate(var(--hx),var(--hy)) scale(.05);opacity:0}}
+#rpc .iverr{word-break:normal;overflow-wrap:normal;text-align:center;padding:10px;font:21px/1.15 'VT323',monospace;color:#f6f1ff}
+#rpc .iverr b{display:block;font:700 13px/1.6 var(--pf);color:#ff6a5a;letter-spacing:1px;margin-bottom:8px;animation:rpcblink .8s steps(1) infinite}
+#rpc .iverr p{margin:4px 0}
+#rpc .updpet.scared{animation:updscared .25s steps(2) infinite}
+@keyframes updscared{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#rpc .updpet.curious{animation:none;transform:translateX(18px) scaleX(-1)}
+#rpc .updport{position:absolute;left:50%;top:38%;z-index:3;width:128px;height:128px;transform:translate(-50%,-50%)}
+#rpc .updport canvas{width:128px;height:128px;image-rendering:pixelated;filter:drop-shadow(0 0 12px rgba(255,140,0,.55))}
+#rpc .updport.end{top:24%;width:96px;height:96px}
+#rpc .updport.end canvas{width:96px;height:96px}
+#rpc .updunl.port{top:auto;bottom:10px;left:54px;right:6%;transform:none;border-color:#ffb238;box-shadow:0 0 14px rgba(255,140,0,.45)}
+#rpc .updunl.port b{color:#ffcf3f;text-shadow:0 0 8px rgba(255,160,40,.7)}
+#rpc .updunl small{font-size:16px;opacity:.75}
+@media (max-height:520px){#rpc .updport.end{left:16%;top:52%}#rpc .updunl.port{left:32%;right:4%;bottom:6px;top:auto}}   /* quer: Port links, Karte rechts */
 /* Wiedergabe */
 #rpc .reprow{display:block;width:100%;min-height:44px;padding:6px 8px;background:transparent;border:1px solid var(--ph);color:var(--ph);font:inherit;font-size:20px;line-height:22px;text-align:left;text-shadow:inherit;box-sizing:border-box}
 #rpc .reprow:active{background:var(--ph);color:#061008;text-shadow:none}
@@ -83,7 +105,9 @@
 /* Pixel-Reiter: Hinweis im Kopf der UPDATE-FUNKTIONEN */
 .updfndue{font-weight:400;background:#ffcf3f;color:#1a1030;border:2px solid #1a1030;padding:1px 5px;font-size:7px;animation:upddue 1s steps(1) infinite}
 /* Bewegung reduzieren: keine Fahrten, kein Zittern, kein Schweben */
-@media (prefers-reduced-motion:reduce){#rpc .rdue,.updfndue,#rpc .updbtn.pri,#rpc .updpet,#rpc .updsweat,#rpc .updwarn,#rpc .updsv .updsvt,#rpc .updunl{animation:none}#rpc .updsv{animation:none;background:rgba(1,6,3,.92)}#rpc .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#rpc .ivm .ivbar i.tw,#rpc .updpet.scared,#rpc .iverr b,#rpcglass.updglitch #rpcscr{animation:none}#rpc .updhorse{display:none}#rpc .rdue,.updfndue,#rpc .updbtn.pri,#rpc .updpet,#rpc .updsweat,#rpc .updwarn,#rpc .updsv .updsvt,#rpc .updunl{animation:none}#rpc .updsv{animation:none;background:rgba(1,6,3,.92)}#rpc .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%)}}
 #rpc.rm .rdue,#rpc.rm .updbtn.pri,#rpc.rm .updpet,#rpc.rm .updsweat,#rpc.rm .updwarn,#rpc.rm .updsv .updsvt,#rpc.rm .updunl{animation:none}
+#rpc.rm .ivm .ivbar i.tw,#rpc.rm .updpet.scared,#rpc.rm .iverr b,#rpc.rm #rpcglass.updglitch #rpcscr{animation:none}
+#rpc.rm .updhorse{display:none}
 #rpc.rm .updsv{animation:none;background:rgba(1,6,3,.92)}
 #rpc.rm .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%);visibility:visible}

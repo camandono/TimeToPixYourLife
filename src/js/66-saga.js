@@ -27,6 +27,31 @@ function storyUnlocked(key) {
 function sagaOnInstall(n) {
   const st = STORY_STEPS[n - 1]; if (!st) return null; const G = sagaState();
   G.chapter = Math.max(G.chapter || 0, n);
-  if (st.unlock === 'port') { G.port = true; G.trojan = true; }   // ab S4: eigene Trojaner-Szene (Update scheitert bei 99 %)
+  if (st.unlock === 'port') {   // v3.326 (S4): Update 2 scheitert, der Trojaner zieht ein, der Port bleibt offen
+    G.port = true; if (!G.trojan) { G.trojan = true; G.flags.trojanAt = now(); sagaLog('trojan_in'); sagaLog('port'); }
+  } else sagaLog('upd', { n, os: st.os });
   return st;
+}
+
+/* ---------- Logbuch-Texte (v3.326, S4) ----------
+   S.saga.log = [{t, k, txt}] – feste Texte aus diesem Katalog, höchstens 160 Zeichen, höchstens 200 Einträge (die ältesten fallen heraus).
+   Gespeichert wird Klartext (auch der Name des Pixelmonsters): Wer ihn anzeigt (Logbuch-Programm, Ideen-Runde 1), MUSS esc() benutzen. */
+const SAGA_LOG_MAX = 200, SAGA_LOG_LEN = 160;
+const SAGA_LOG_TXT = {
+  intro: ['PIXEL OS 0.9 in der PIXEL-VM installiert. Ein Ei liegt bereit.'],
+  upd: ['Update {n} installiert. PIXEL OS läuft jetzt mit Version {os}.'],
+  trojan_in: ['Update 2 abgebrochen bei 99 %. Unbekanntes Paket HOLZPFERD.EXE im System.'],
+  port: ['Neuer Anschluss gefunden: MAGISCHER PORT. Er lässt sich nicht schließen. {name} findet das spannend.'],
+  trojan: ['HOLZPFERD.EXE: Hallo! Ich wohn jetzt hier. Nett hier.', 'Der Trojaner ist durchs Display galoppiert. Nichts kaputt, nur Spuren im Staub.',
+    'HOLZPFERD.EXE hat {name} zugewunken.', 'Im Speicher wiehert es leise. Der Trojaner sagt: nur kurz zu Besuch.',
+    'HOLZPFERD.EXE hat ein Pixel verschoben und wieder zurückgelegt.', 'Trojaner war da. Hat {name} einen Gruß dagelassen.']
+};
+function sagaLog(k, vars = {}) {
+  try {
+    const L = SAGA_LOG_TXT[k]; if (!L) return null; const G = sagaState();
+    const nm = String((S.pet && S.pet.name) || 'Dein Pixelmonster').slice(0, 24);
+    const txt = pick(L).replace(/\{(\w+)\}/g, (m, v) => v === 'name' ? nm : vars[v] != null ? String(vars[v]) : '').slice(0, SAGA_LOG_LEN);
+    G.log.push({ t: now(), k, txt }); if (G.log.length > SAGA_LOG_MAX) G.log.splice(0, G.log.length - SAGA_LOG_MAX);
+    return txt;
+  } catch (e) { logErr('saga:log', e); return null; }
 }

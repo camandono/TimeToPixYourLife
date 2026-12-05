@@ -17,7 +17,7 @@
 | S1 | Story-Tabelle, Freischaltungen, Migration, Umbenennungen (Magischer Port, Consuetudo IA 13, Pixel Runner) | fertig | v3.323 | `STORY_STEPS`, `66-saga.js`, Migration v8, `tests/saga.test.js` |
 | S2 | Intro Kapitel 0 (B1, B2) | fertig | v3.324 | `86-intro-vm.js`, `69-retro-pc-intro.css`, `tests/intro.test.js` |
 | S3 | Updates am Retro-PC, Updater, Wiedergabe (B3) | fertig | v3.325 | `69-retro-pc-updater.js`, `69-retro-pc-updater.css`, `tests/updater.test.js` |
-| S4 | Trojaner, Fehl-Update, Port (B4) | offen | | |
+| S4 | Trojaner, Fehl-Update, Port (B4) | fertig | v3.326 | `66-trojaner.js`, Fehl-Szene in `69-retro-pc-updater.js`, `sagaLog` in `66-saga.js`, `tests/trojaner.test.js` |
 | G1 | Spiele-Register, stabile IDs, einheitliches Ereignis, Altdaten | offen | | baut auf `GAME_META` / `S.gameStats` auf (siehe 7.1) |
 | G2 | Gameboard im Statistik-Reiter | offen | | |
 | Q1 | Clean-Quest Grundgerüst | offen | | |
@@ -342,6 +342,8 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | B3a | `69-retro-pc-updater.js` (`updBurn`), CSS dazu | Updater → „… BRENNT DEN CODE“ | cover | 0,9 s Einlegen + 7,2 s Brennen + 0,7 s Auswurf, überspringbar | 390×844 zu 0,15 / 0,45 / 0,8 / 1,5 / 3,5 / 6 / 8,3 / 8,7 / 9,1 s; 844×390 und 360×640 gleiche Zeiten; reduziert 0,2 / 0,9 s; Gehäuse-Ausschnitt einzeln vergrößert | Überspringen lag über der Prozentanzeige (Platz unten, quer oben); Code-Zeilen nur mit Zeichen, die die Tastatur hat | quer: Code-Fläche sehr flach (Tastatur nimmt die Höhe), Balken und Kopf sichtbar |
 | B3b | `69-retro-pc-updater.js` (`updInstall`, `updReboot`) | „EINLEGEN & INSTALLIEREN“ | cover | 0,9 s + 5,6 s Installer + 1,9 s Neustart, überspringbar | 390×844, 844×390, 360×640 zu 0,3 / 0,8 / 1,5 / 3,5 / 6,2 / 7 / 7,6 / 8,2 / 9 s; reduziert 0,2 / 0,9 s | VM-Fenster nutzt die Intro-Stile (`.ivm` statt `#introvm`) | Pixelmonster unten links ist klein (34 px) |
 | B3c | `69-retro-pc-updater.js` (`updSaverScene`) | erstes Update 1 / Wiedergabe Kapitel 1 | cover | 1,7 s Einschlafen + 5,2 s Schweben, Antippen oder Überspringen kürzt | 390×844, 844×390, 360×640 zu 10,5 / 12 / 14,2 / 15,5 s und Endkarte; reduziert Endkarte | Kurzfassung zeigte die Karte nicht (Rückgabewert) – behoben; Wortbruch in der Karte behoben | – |
+| B4 | `69-retro-pc-updater.js` (`updStall`, `updHorse`, `updError`, `updPort`, `updPortEnd`), CSS dazu | Update 2 „EINLEGEN & INSTALLIEREN“ / Wiedergabe Kapitel 2 | cover | Installer 5,4 s bis 99 % + 1,8 s Hängen + 1,3 s Pferd + 1,6 s Fehler + 1,7 s Port, überspringbar | 390×844, 844×390, 360×640 zu 1,2 / 4 / 5,6 / 6,2 / 6,7 / 7,3 / 7,7 / 8 / 8,3 / 8,7 / 9,3 / 10,2 / 10,8 / 11,5 / 12,3 s und Endkarte; reduziert 0,2 / 0,9 s + Karte | Paket-Name brach mitten im Wort (jetzt zweizeilig); Fehlertext-Umbruch; Karte deckte das Pixelmonster (Karte eingerückt); quer: Karte lag über dem Port (Port links, Karte rechts) | Pferd im höchsten Punkt des Sprungs nicht einzeln abgefangen (Frames davor/danach geprüft) |
+| B4b | `66-trojaner.js` (`trojanLcdDraw`) | Besuch des Trojaners im Display (Plan in `trojanTick`), DEV „Trojaner läuft“ | effect (nur wenn `vrMay('effect')`) | 2,6 s | Ei 390×844 zu 0,1 / 0,6 / 1,2 / 1,8 / 2,4 s | – | Konsole (Gehäuse) nicht einzeln angesehen |
 
 ---
 
@@ -356,7 +358,7 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | O5 | Basis: Die Arbeit setzt auf dem Stand der noch nicht gemergten Minispiel-Überarbeitung (v3.322) auf. Wird die vorher geändert, muss nachgezogen werden. | Hinweis |
 | O6 | `docs/23-patch-abbau.md` fehlt im Repo, obwohl der Changelog sie nennt | Hinweis |
 | O7 | Ausbruch für normale Spieler (Kapitel 5) | bewusst nur DEV, später entscheiden |
-| O8 | Übergang bis S4: Update 2 installiert vorerst normal und öffnet dabei den Port (Text „Update 2 hat eine Lücke ins System gerissen“). Das Scheitern bei 99 % mit Trojaner-Szene kommt in S4. | Hinweis (S1) |
+| O8 | Übergang bis S4: Update 2 installierte normal und öffnete dabei den Port. Seit v3.326 scheitert es mit Trojaner-Szene und zählt trotzdem als erledigt (`fw.ver = 2`, „BESCHÄDIGT“). | erledigt (S4) |
 | O9 | Schreibweise: Die App zeigt „PIXEL-OS“ (mit Bindestrich, Pixelschrift), das Konzept sagt „Pixel OS“. Vorschlag: in der Oberfläche „PIXEL-OS“ lassen und nur das Konzept angleichen. | offen |
 | O10 | Spieler mit Update 1 hatten den Port schon. Bei ihrem Update 2 läuft später (S4) trotzdem die Trojaner-Szene, der Port ist dann schon offen. | Hinweis (S1) |
 | O11 | Retro-PC im Querformat: Die untere Leiste mit der Plakette ist ausgeblendet (war schon vor v3.323 so). Seit v3.325 wird sie während einer Update-Szene schmal gezeigt, damit man die Laufwerke sieht. | teilweise |

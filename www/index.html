@@ -2642,6 +2642,28 @@ body.pxyopen #app,body.pxyopen nav{visibility:hidden}
 #rpc .updunl{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:8px;padding:12px;text-align:center;background:rgba(1,8,3,.88);border:1px solid var(--ph);box-shadow:0 0 14px var(--phg);animation:ivmpop .36s steps(6) both}
 #rpc .updunl b{font-weight:400;font-size:24px;line-height:26px;letter-spacing:1px}
 #rpc .updunl p{margin:0;word-break:normal;overflow-wrap:normal;font-size:19px;line-height:20px}
+/* B4 Kapitel 2 (v3.326): 99 % hängt, Röhre flackert, Holzpferd springt heraus, Fehler, Port */
+#rpc .ivm .ivbar i.tw{background:#ffcf3f;animation:updtw .18s steps(1) infinite}
+@keyframes updtw{50%{background:transparent}}
+#rpc .ivm .ivdrv.updred{color:#ff6a5a}
+#rpcglass.updglitch #rpcscr{animation:updglitch .42s steps(1) infinite}
+@keyframes updglitch{0%{transform:none;filter:none}20%{transform:translateX(-3px) skewX(-2deg);filter:brightness(1.4)}40%{transform:none;filter:none}60%{transform:translateY(2px);filter:brightness(.7) hue-rotate(-60deg)}80%{transform:translateX(2px);filter:none}}
+#rpc .updhorse{position:absolute;z-index:8;width:56px;height:48px;image-rendering:pixelated;pointer-events:none;animation:updhorse 1.3s steps(13) forwards}
+@keyframes updhorse{0%{transform:translate(0,30px) scale(.4);opacity:0}12%{transform:translate(0,0) scale(1);opacity:1}45%{transform:translate(calc(var(--hx) * .5),calc(var(--hy) * .5 - 90px)) scale(1.4) rotate(-10deg);opacity:1}80%{transform:translate(var(--hx),var(--hy)) scale(.8) rotate(8deg);opacity:1}100%{transform:translate(var(--hx),var(--hy)) scale(.05);opacity:0}}
+#rpc .iverr{word-break:normal;overflow-wrap:normal;text-align:center;padding:10px;font:21px/1.15 'VT323',monospace;color:#f6f1ff}
+#rpc .iverr b{display:block;font:700 13px/1.6 var(--pf);color:#ff6a5a;letter-spacing:1px;margin-bottom:8px;animation:rpcblink .8s steps(1) infinite}
+#rpc .iverr p{margin:4px 0}
+#rpc .updpet.scared{animation:updscared .25s steps(2) infinite}
+@keyframes updscared{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#rpc .updpet.curious{animation:none;transform:translateX(18px) scaleX(-1)}
+#rpc .updport{position:absolute;left:50%;top:38%;z-index:3;width:128px;height:128px;transform:translate(-50%,-50%)}
+#rpc .updport canvas{width:128px;height:128px;image-rendering:pixelated;filter:drop-shadow(0 0 12px rgba(255,140,0,.55))}
+#rpc .updport.end{top:24%;width:96px;height:96px}
+#rpc .updport.end canvas{width:96px;height:96px}
+#rpc .updunl.port{top:auto;bottom:10px;left:54px;right:6%;transform:none;border-color:#ffb238;box-shadow:0 0 14px rgba(255,140,0,.45)}
+#rpc .updunl.port b{color:#ffcf3f;text-shadow:0 0 8px rgba(255,160,40,.7)}
+#rpc .updunl small{font-size:16px;opacity:.75}
+@media (max-height:520px){#rpc .updport.end{left:16%;top:52%}#rpc .updunl.port{left:32%;right:4%;bottom:6px;top:auto}}   /* quer: Port links, Karte rechts */
 /* Wiedergabe */
 #rpc .reprow{display:block;width:100%;min-height:44px;padding:6px 8px;background:transparent;border:1px solid var(--ph);color:var(--ph);font:inherit;font-size:20px;line-height:22px;text-align:left;text-shadow:inherit;box-sizing:border-box}
 #rpc .reprow:active{background:var(--ph);color:#061008;text-shadow:none}
@@ -2650,8 +2672,10 @@ body.pxyopen #app,body.pxyopen nav{visibility:hidden}
 /* Pixel-Reiter: Hinweis im Kopf der UPDATE-FUNKTIONEN */
 .updfndue{font-weight:400;background:#ffcf3f;color:#1a1030;border:2px solid #1a1030;padding:1px 5px;font-size:7px;animation:upddue 1s steps(1) infinite}
 /* Bewegung reduzieren: keine Fahrten, kein Zittern, kein Schweben */
-@media (prefers-reduced-motion:reduce){#rpc .rdue,.updfndue,#rpc .updbtn.pri,#rpc .updpet,#rpc .updsweat,#rpc .updwarn,#rpc .updsv .updsvt,#rpc .updunl{animation:none}#rpc .updsv{animation:none;background:rgba(1,6,3,.92)}#rpc .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#rpc .ivm .ivbar i.tw,#rpc .updpet.scared,#rpc .iverr b,#rpcglass.updglitch #rpcscr{animation:none}#rpc .updhorse{display:none}#rpc .rdue,.updfndue,#rpc .updbtn.pri,#rpc .updpet,#rpc .updsweat,#rpc .updwarn,#rpc .updsv .updsvt,#rpc .updunl{animation:none}#rpc .updsv{animation:none;background:rgba(1,6,3,.92)}#rpc .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%)}}
 #rpc.rm .rdue,#rpc.rm .updbtn.pri,#rpc.rm .updpet,#rpc.rm .updsweat,#rpc.rm .updwarn,#rpc.rm .updsv .updsvt,#rpc.rm .updunl{animation:none}
+#rpc.rm .ivm .ivbar i.tw,#rpc.rm .updpet.scared,#rpc.rm .iverr b,#rpc.rm #rpcglass.updglitch #rpcscr{animation:none}
+#rpc.rm .updhorse{display:none}
 #rpc.rm .updsv{animation:none;background:rgba(1,6,3,.92)}
 #rpc.rm .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%);visibility:visible}
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
@@ -6643,7 +6667,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.325';
+const APP_VERSION = '3.326';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -22762,6 +22786,7 @@ const FW_PRICE = STORY_STEPS.map(s => s.price);          // leerer Datenträger 
 const FW_OS0 = '0.9';                                    // Pixel OS vor dem ersten Update
 /* Vorschau im Update-Feld: was das nächste Update freischaltet. Update 2 (Trojaner) und das Finale bleiben eine Überraschung (kein teaser). */
 const fwTeaser = n => { const st = STORY_STEPS[n - 1]; return st && st.teaser ? `<p class="fwl fwteaser">&gt; Update ${n} schaltet frei: ✦ ${st.teaser} ✦</p>` : ''; };
+const fwOsTag = ver => { const st = STORY_STEPS[ver - 1]; return fwOs(ver) + (st && st.fails ? ' · BESCHÄDIGT' : ''); };   // v3.326: nach dem Fehl-Update (Kapitel 2)
 const fwOs = ver => { const st = STORY_STEPS[Math.min(ver, STORY_STEPS.length) - 1]; return st ? st.os : FW_OS0; };
 const FW_GRACE_MS = 3 * 86400000;                        // Schonfrist
 const FW_CODE = { E: 1, D: 1, C: 2, B: 3, A: 3, S: 3, resist: 1, foe_win: 5 };
@@ -22802,6 +22827,7 @@ function fwTick() {
       const dk = dkey(); F.said = F.said || {}; if ((F.said[dk] || 0) < FW_VIRUS_CFG.sayPerDay && petSay([pick(['Mein Bild flimmert so … Update?', 'Bzzzt … ich glaub, ich hab einen Virus.', 'Kannst du mir beim Update helfen? Es kribbelt im Display.']), 'look'])) { F.said = { [dk]: (F.said[dk] || 0) + 1 }; save(); }
     }
     fwWormTick(F);
+    if (typeof trojanTick === 'function') trojanTick();   // v3.326: Besuche des Trojaners (66-trojaner.js)
   } catch (e) { logErr('66:tick', e); }
 }
 /* v3.198: Update verschlafen → der Virus-Wurm (99-dev-pixel-xfx-wurm.js) frisst sich EINMAL je Version durch Gerät und App.
@@ -22848,8 +22874,9 @@ function fwInstallDone(viaRpc) {   // viaRpc (v3.325): der Updater zeigt die Fre
   F.ver = n; F.ready = 0; F.due = 0; F.dueAt = 0; F.virusSince = 0; track('fw_install', { n, virus: wasVirus ? 1 : 0 }); if (wasVirus) track('virus_off', { n });
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
   const step = typeof sagaOnInstall === 'function' ? sagaOnInstall(n) : STORY_STEPS[n - 1];   // v3.323: Kapitel + Freischaltung aus der Story-Tabelle
-  sfx('evolve'); save(); closeModal(); toast(`Update ${n} installiert · PIXEL-OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
-  if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay(['Ahh, viel besser! Danke fürs Update!', 'happy'], true), 900); }
+  const failed = !!(step && step.fails);   // v3.326: Update 2 scheitert (Trojaner) – zählt trotzdem als erledigt, sonst bliebe es ewig fällig
+  sfx(failed ? 'no' : 'evolve'); save(); closeModal(); toast(failed ? `Update ${n} fehlgeschlagen – aber ein Magischer Port ist offen!` : `Update ${n} installiert · PIXEL-OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
+  if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay([failed ? 'Huch! Was war das für ein Pferd?' : 'Ahh, viel besser! Danke fürs Update!', failed ? 'look' : 'happy'], true), 900); }
   const show = !viaRpc && step && step.show && globalThis[step.show]; if (typeof show === 'function') setTimeout(show, 4200);   // Update 1 → Schoner, Update 2 → Magischer Port
   _fwLast = 0; setTimeout(fwTick, 400); renderView(); return step;
 }
@@ -22866,6 +22893,7 @@ function fwLcdDraw(ctx) {
   try {
     const F = fwState(); if (typeof _pfx !== 'undefined' && _pfx) return;
     if (fwVirus()) fwVirusDraw(ctx);
+    if (typeof trojanLcdDraw === 'function') trojanLcdDraw(ctx);   // v3.326: Trojaner galoppiert durchs Display (eigene Flacker-Variante)
     if (!fwShowBtn()) return; const b = FW_BTN, pal = LCD_MODE, blink = FRAME % 10 < 6;
     const col = pal ? LCD_PAL[0] : F.ready ? '#3fbf55' : F.virusSince ? (blink ? '#ff3d3d' : '#7a1020') : (blink ? '#ffcf3f' : '#a87a00');
     R(ctx, b.x, b.y, b.w, b.h, pal ? LCD_PAL[3] : '#f6f1ff'); R(ctx, b.x, b.y, b.w, 1, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x, b.y + b.h - 1, b.w, 1, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x, b.y, 1, b.h, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x + b.w - 1, b.y, 1, b.h, pal ? LCD_PAL[1] : '#c9b8e8');
@@ -22904,6 +22932,7 @@ function fwDev(a) {
   else if (a === 'burnfx') { if (!F.due) F.due = Math.min(F.ver + 1, FW_STAGES.length), F.dueAt = now(); F.code = Math.max(F.code, FW_NEED[F.due - 1]); F.blank = true; F.ready = 0; save(); return fwBurn(); }
   else if (a === 'insfx') { if (!F.due) F.due = Math.min(F.ver + 1, FW_STAGES.length), F.dueAt = now(); F.ready = F.due; save(); return fwInstall(); }
   else if (a === 'worm') { if (!fwVirus()) return toast('Erst Virus einschalten.'); F.wormN = 0; save(); fwWormTick(F); if (!_pfx || _pfx.id !== 'wurm') toast('Wurm startet, sobald der Pixel-Reiter frei ist.'); return; }
+  else if (a === 'trojan') { if (typeof trojanRun !== 'function') return; if (!trojanHere()) { sagaState().trojan = true; sagaState().flags.trojanAt = now(); } S.ui.tab = 'pet'; renderView(); return trojanRun(); }   // v3.326
   else if (a === 'reset') { S.fw = null; fwState(); toast('DEV: Gerät auf v0.0 zurückgesetzt.'); }
   save(); renderView();
 }
@@ -23087,8 +23116,107 @@ function storyUnlocked(key) {
 function sagaOnInstall(n) {
   const st = STORY_STEPS[n - 1]; if (!st) return null; const G = sagaState();
   G.chapter = Math.max(G.chapter || 0, n);
-  if (st.unlock === 'port') { G.port = true; G.trojan = true; }   // ab S4: eigene Trojaner-Szene (Update scheitert bei 99 %)
+  if (st.unlock === 'port') {   // v3.326 (S4): Update 2 scheitert, der Trojaner zieht ein, der Port bleibt offen
+    G.port = true; if (!G.trojan) { G.trojan = true; G.flags.trojanAt = now(); sagaLog('trojan_in'); sagaLog('port'); }
+  } else sagaLog('upd', { n, os: st.os });
   return st;
+}
+
+/* ---------- Logbuch-Texte (v3.326, S4) ----------
+   S.saga.log = [{t, k, txt}] – feste Texte aus diesem Katalog, höchstens 160 Zeichen, höchstens 200 Einträge (die ältesten fallen heraus).
+   Gespeichert wird Klartext (auch der Name des Pixelmonsters): Wer ihn anzeigt (Logbuch-Programm, Ideen-Runde 1), MUSS esc() benutzen. */
+const SAGA_LOG_MAX = 200, SAGA_LOG_LEN = 160;
+const SAGA_LOG_TXT = {
+  intro: ['PIXEL OS 0.9 in der PIXEL-VM installiert. Ein Ei liegt bereit.'],
+  upd: ['Update {n} installiert. PIXEL OS läuft jetzt mit Version {os}.'],
+  trojan_in: ['Update 2 abgebrochen bei 99 %. Unbekanntes Paket HOLZPFERD.EXE im System.'],
+  port: ['Neuer Anschluss gefunden: MAGISCHER PORT. Er lässt sich nicht schließen. {name} findet das spannend.'],
+  trojan: ['HOLZPFERD.EXE: Hallo! Ich wohn jetzt hier. Nett hier.', 'Der Trojaner ist durchs Display galoppiert. Nichts kaputt, nur Spuren im Staub.',
+    'HOLZPFERD.EXE hat {name} zugewunken.', 'Im Speicher wiehert es leise. Der Trojaner sagt: nur kurz zu Besuch.',
+    'HOLZPFERD.EXE hat ein Pixel verschoben und wieder zurückgelegt.', 'Trojaner war da. Hat {name} einen Gruß dagelassen.']
+};
+function sagaLog(k, vars = {}) {
+  try {
+    const L = SAGA_LOG_TXT[k]; if (!L) return null; const G = sagaState();
+    const nm = String((S.pet && S.pet.name) || 'Dein Pixelmonster').slice(0, 24);
+    const txt = pick(L).replace(/\{(\w+)\}/g, (m, v) => v === 'name' ? nm : vars[v] != null ? String(vars[v]) : '').slice(0, SAGA_LOG_LEN);
+    G.log.push({ t: now(), k, txt }); if (G.log.length > SAGA_LOG_MAX) G.log.splice(0, G.log.length - SAGA_LOG_MAX);
+    return txt;
+  } catch (e) { logErr('saga:log', e); return null; }
+}
+/* ================= DER TROJANER (v3.326, Story-Etappe S4 · Kapitel 2) =================
+   Das Pixel-Holzpferd „HOLZPFERD.EXE“ springt beim fehlgeschlagenen Update 2 aus der Diskette (Szene im Updater, 69-retro-pc-updater.js)
+   und wohnt seitdem im System. Frech und neugierig, kein Gegner (docs/26-story-konzept.md, §3 Kapitel 2, §2 „Virus vs. Trojaner“).
+   - Trojaner-Flackern (nur Optik, bewusst ANDERS als das Virus-Flackern): Ab und zu galoppiert das Holzpferd quer durchs Display,
+     hinter ihm flackern orange Port-Funken in senkrechten Streifen. Das Virus macht dagegen waagerechte Scanlinien und rot/türkise Störer.
+     Häufigkeit: erste 3 Tage nach Kapitel 2 alle 2–5 Stunden, danach alle 1–2 Tage (S.saga.flags.trjNext). Dauer 2,6 s.
+   - Vorrang: nur im Pixel-Reiter, wenn ein Display-Effekt starten dürfte (vrMay('effect')), nicht bei Snake, Fokus, Schlaf, Port-Ausflug,
+     Pause, verdecktem Bildschirm (Retro-PC/PXY/3DPX) und nicht im Quest-Reiter. Bewegung reduzieren: Pferd steht kurz am Rand, kein Galopp.
+   - Nach jedem Besuch: Logbuch-Eintrag (sagaLog('trojan')) und manchmal eine Sprechblase.
+   - Konsole am Retro-PC: eigene Zeilen (TROJAN_CON) und Befehle PFERD / TROJANER / PORT. */
+const TROJAN_ART = [
+  '.........kkk..', '........kbbbk.', '........kbwbbk', '..k.....kbbbbk', '.kmk...kbbbk..', '..kkkkkbbbbk..',
+  '.kbbbbbbbbbk..', '.kbbdbbdbbbk..', '.kbbbbbbbbbk..', '..kbk...kbk...', '.kkkkkkkkkkkk.', '..kok....kok..'];
+const TROJAN_COL = { k: '#2a160a', b: '#c0843f', d: '#7a4a1e', w: '#fff6e0', m: '#f2c95c', o: '#a8a8bc' };
+const TROJAN_MS = 2600;
+const TROJAN_CON = ['HOLZPFERD.EXE: Hallo {name}! Ich wohn jetzt hier.', 'PORT 2 ... OFFEN (lässt sich nicht schließen)', 'HOLZPFERD.EXE wiehert leise im Speicher',
+  'TIPP: Der Trojaner ist kein Virus. Nur frech.', 'SCAN ... 1 Holzpferd gefunden. Darf bleiben.', 'HOLZPFERD.EXE: Ich hab nichts angefasst. Fast nichts.'];
+let _trj = null;   // laufender Besuch im Display: { t0, dir }
+const _trjIcons = {};
+function trojanIcon(k = 4, flip) {   // Pixel-Bild des Holzpferds als data-URL (Retro-PC-Szene, später Logbuch/Holzpferd-Suche)
+  const key = k + (flip ? 'f' : ''); if (_trjIcons[key]) return _trjIcons[key];
+  const cv = document.createElement('canvas'), w = TROJAN_ART[0].length; cv.width = w * k; cv.height = TROJAN_ART.length * k; const c = cv.getContext('2d');
+  TROJAN_ART.forEach((row, j) => [...row].forEach((ch, i) => { const col = TROJAN_COL[ch]; if (col) { c.fillStyle = col; c.fillRect((flip ? w - 1 - i : i) * k, j * k, k, k); } }));
+  return (_trjIcons[key] = cv.toDataURL());
+}
+function trojanHere() { return !!(S && S.saga && S.saga.trojan); }
+function trojanMayRun() {
+  const p = S.pet;
+  return !!(p && !p.dead && p.stage > 0 && S.ui && S.ui.tab === 'pet' && !(p.sleeping || p.lightOff) && !S.petPause && !S.walk && !S.trip && !S.focus
+    && !(typeof snkActive === 'function' && snkActive()) && !(typeof screenCovered === 'function' && screenCovered())
+    && !(typeof _pfx !== 'undefined' && _pfx) && (typeof vrMay !== 'function' || vrMay('effect')));
+}
+function trojanPlan(G, t) {   // nächster Besuch: erste 3 Tage öfter, dann selten
+  const fresh = t - (G.flags.trojanAt || t) < 3 * 86400000, H = 3600000;
+  G.flags.trjNext = t + (fresh ? rint(2 * H, 5 * H) : rint(24 * H, 48 * H));
+}
+/* Aufruf aus fwTick (alle 30 s) */
+function trojanTick() {
+  try {
+    if (!trojanHere() || _trj) return; const G = sagaState(), t = now();
+    if (!G.flags.trojanAt) G.flags.trojanAt = t;   // ältere Stände (Migration v8): ab jetzt zählen die 3 „frischen“ Tage
+    if (!G.flags.trjNext) { G.flags.trjNext = G.flags.trojanAt + 10 * 60000; save(); return; }   // erster Besuch 10 min nach Kapitel 2
+    if (t < G.flags.trjNext || !trojanMayRun()) return;
+    trojanPlan(G, t); trojanRun(); save();
+  } catch (e) { logErr('66t:tick', e); }
+}
+function trojanRun() {
+  _trj = { t0: performance.now(), dir: Math.random() < .5 ? 1 : -1 }; track('trojan_visit');
+  if (typeof sfx === 'function') sfx('swoosh');
+  setTimeout(() => {
+    _trj = null; sagaLog('trojan');
+    if (Math.random() < .4 && S.pet && !S.pet.dead) petSay([pick(['Da! Das Holzpferd!', 'Hihi, der Trojaner war wieder da.', 'Huch – Hufgetrappel im Display?', 'Der Trojaner hat mir zugewunken!']), 'happy']);
+  }, TROJAN_MS);
+}
+/* Zeichnen im LCD (aus fwLcdDraw): Holzpferd galoppiert, dahinter senkrechte orange Funken-Streifen */
+function trojanLcdDraw(ctx) {
+  const T = _trj; if (!T) return; const e = (performance.now() - T.t0) / TROJAN_MS; if (e >= 1) return;
+  const red = typeof pfxReduced === 'function' && pfxReduced(), w = TROJAN_ART[0].length, h = TROJAN_ART.length;
+  let x, y = GROUND - h;
+  if (red) { x = T.dir > 0 ? 2 : W - w - 2; }   // ruhig: steht am Rand
+  else { const s = Math.floor(e * 40) / 40; x = Math.round(T.dir > 0 ? -w + s * (W + w) : W - s * (W + w)); y -= Math.floor(e * 40) % 2 ? 0 : 2; }   // Galopp in Stufen, hüpfend
+  if (!red) for (let k = 0; k < 5; k++) {   // Port-Funken in senkrechten Streifen hinter dem Pferd
+    const sx = x + (T.dir > 0 ? -3 - k * 4 : w + 2 + k * 4), len = 3 + ((Math.floor(e * 20) + k) % 4) * 2;
+    if (sx < 0 || sx >= W) continue; for (let j = 0; j < len; j++) if ((j + k + Math.floor(e * 30)) % 2) P(ctx, sx, GROUND - 1 - j * 2, PORTAL_COLS[(k + j) % PORTAL_COLS.length]);
+  }
+  TROJAN_ART.forEach((row, j) => [...row].forEach((ch, i) => { const col = TROJAN_COL[ch]; if (col) P(ctx, x + (T.dir > 0 ? i : w - 1 - i), y + j, typeof LCD_MODE !== 'undefined' && LCD_MODE ? LCD_PAL[ch === 'k' ? 0 : ch === 'd' ? 1 : 2] : col); }));
+}
+/* Retro-PC-Konsole: Zeilen und Befehle */
+function trojanConLines() { return trojanHere() ? TROJAN_CON : []; }
+function trojanConCmd(c) {
+  if (!trojanHere() || !['PFERD', 'TROJANER', 'HOLZPFERD', 'PORT'].includes(c)) return null;
+  if (c === 'PORT') return 'MAGISCHER PORT: OFFEN · ZIEL: DRAUSSEN · SCHLIESSEN: NICHT MÖGLICH';
+  return pick(['HOLZPFERD.EXE: Wer ruft? Ach, du! Hallo!', 'HOLZPFERD.EXE: Ich bin gerade beschäftigt. Mit Herumgaloppieren.', 'HOLZPFERD.EXE: Psst. Ich hab einen Port gefunden. Den lassen wir offen, ja?']);
 }
 /* v3.301 – 3DPX: Vollbild-3D-Ansicht aller 12 Pixelmon-Linien (Knopf „3DPX“ bei den Bedürfnissen, `updFnList` in 43-view-pet.js).
    Schwarzer Hintergrund, Drehen mit dem Finger (Trägheit), Zwei-Finger-Zoom, Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen.
@@ -25737,8 +25865,9 @@ const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
 };
-const UPD_SCENES = { upd_saver: updSaverScene };   // Freischalt-Szenen je Story-Schritt (STORY_STEPS[].scene); weitere ab S4
-const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float'];
+const UPD_SCENES = { upd_saver: updSaverScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
+const UPD_FAIL_MS = { stall: 1800, horse: 1300, error: 1600, port: 1700 };   // v3.326 Kapitel 2: 99 % → Holzpferd → Fehler → Port
+const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port'];
 const _upd = { phase: '', T: [], n: 0, replay: false, chain: false, show: null, after: '' };
 
 function updBusy() { return UPD_BUSY.includes(_upd.phase); }
@@ -25785,7 +25914,7 @@ function updRender(scr) {
   const bar = (v, max) => { const k = Math.round(Math.min(1, v / Math.max(1, max)) * 10); return `<span class="updseg">${'<i class="on"></i>'.repeat(k)}${updSegs(10 - k)}</span>`; };
   const row = (ok, t, body) => `<div class="updrow${ok ? ' ok' : ''}"><b>${ok ? '[✓]' : '[ ]'} ${t}</b>${body}</div>`;
   const btn = (id, t, on = true, cls = '') => `<button type="button" class="updbtn ${cls}" data-upd="${id}"${on ? '' : ' disabled'}>${t}</button>`;
-  let h = `<div class="updm"><span class="rhdr">PX> PIXEL-UPDATER</span><div class="updos">PIXEL-OS ${fwOs(F.ver)} · PIXEL-VM</div>`;
+  let h = `<div class="updm"><span class="rhdr">PX> PIXEL-UPDATER</span><div class="updos">PIXEL-OS ${fwOsTag(F.ver)} · PIXEL-VM</div>`;
   if (_upd.phase === 'done' && _upd.n) h += `<p class="updok">UPDATE ${_upd.n} INSTALLIERT · PIXEL-OS ${fwOs(_upd.n)} ✓</p>${btn('exit', 'ZURÜCK ZUM PIXELMONSTER', true, 'pri')}`;
   else if (F.ver >= total) h += `<p class="updok">ALLE ${total} UPDATES INSTALLIERT.<br>PIXEL-OS IST TOPAKTUELL ✓</p>`;
   else if (!n) h += `<p>KEIN UPDATE FÄLLIG.</p><p>NÄCHSTES BEI STUFE ${next} (${esc(STAGE_NAMES[next] || '')}).</p><p>CODE IM VORRAT: ${F.code} ZEILEN</p><p class="updhint">Quests erledigen bringt Programmcode.</p>`;
@@ -25811,11 +25940,12 @@ function updAct(a, n) {
   if (a === 'desk') { updEnd(); return rpcGo(_upd.after || 'upd'); }
   if (a === 'saver') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof saverStart === 'function') saverStart(); }, 160); }
   if (a === 'rep') return updReplay(+n);
+  if (a === 'port') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof walkStart === 'function' && typeof portalOn === 'function' && portalOn()) walkStart(); }, 200); }
 }
 /* Szene beenden (Ende, X oder Ausschalten) */
 function updEnd() {
   updClear(); if (_rpc.monTok && _upd.phase === 'burn') rpcMon(false); updBusyUi(false); updDiskGone();
-  const gl = document.getElementById('rpcglass'); if (gl) gl.classList.remove('updsleep'); _upd.phase = ''; _upd.chain = false;
+  const gl = document.getElementById('rpcglass'); if (gl) gl.classList.remove('updsleep', 'updglitch'); _upd.phase = ''; _upd.chain = false;
 }
 function updStop() {   // rpcExit: laufende Szene sauber beenden; eine ausstehende Freischaltung (Fenster) danach zeigen
   const sh = _upd.show; _upd.show = null; if (_upd.phase) updEnd(); _upd.replay = false; if (sh) setTimeout(sh, 520);
@@ -25864,11 +25994,13 @@ function updInstallRun() {
   hydrate(scr); updSlot('b', true);
   rpcPlay(.4, true, 1, () => { tone(660, 0.06, 'square', 0, sfxGain, 0.12); tone(880, 0.08, 'square', 0.07, sfxGain, 0.12); });
   const bar = document.getElementById('updibar'), pct = document.getElementById('updipct'), dv = document.getElementById('updidrv');
-  for (let i = 1; i <= 20; i++) updT(() => {
+  const fails = !!(STORY_STEPS[n - 1] && STORY_STEPS[n - 1].fails), steps = fails ? 19 : 20;   // v3.326: Update 2 bleibt bei 99 % hängen
+  for (let i = 1; i <= steps; i++) updT(() => {
     if (bar.children[i - 1]) bar.children[i - 1].className = 'on'; pct.textContent = i * 5 + ' %';
     const d = drv[Math.min(drv.length - 1, Math.floor((i - 1) / 20 * drv.length))]; if (dv.textContent !== d) { dv.textContent = d; if (typeof introKey === 'function') introKey(); }
     if (i % 3 === 0) updRattle();
   }, 400 + i * UPD_MS.install / 20);
+  if (fails) return updT(updStall, 400 + UPD_MS.install * 19 / 20 + 500);
   updT(updReboot, 400 + UPD_MS.install + 300);
 }
 function updReboot() {
@@ -25879,6 +26011,7 @@ function updReboot() {
   updT(updInstallEnd, 200 + UPD_MS.reboot + 300);
 }
 function updInstallEnd() {
+  { const st = STORY_STEPS[_upd.n - 1]; if (st && st.fails) return updPortEnd(); }   // v3.326: Kapitel 2 endet immer am Port (auch Überspringen / Kurzfassung)
   updClear(); updDiskGone(); updBusyUi(false); const n = _upd.n, replay = _upd.replay;
   const step = replay ? STORY_STEPS[n - 1] : fwInstallDone(true);
   _upd.phase = 'done';
@@ -25895,6 +26028,7 @@ function updSkip() {
   else if (p === 'eject') { updClear(); updDiskGone(); updBusyUi(false); _upd.phase = ''; if (_upd.chain) updInstall(true); else updRender(); }
   else if (p === 'insert2' || p === 'install' || p === 'reboot') updInstallEnd();
   else if (p === 'sleep' || p === 'float') updSaverEnd();
+  else if (p === 'stall' || p === 'horse' || p === 'error' || p === 'port') updPortEnd();
   return true;
 }
 
@@ -25926,9 +26060,66 @@ function updSaverEnd() {
   const b = card.querySelector('[data-upd="saver"]'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
 
+/* ---------- B4 Kapitel 2 „Das Update, das keins war“ (v3.326): 99 % → Holzpferd springt heraus → Fehler → Magischer Port ---------- */
+function updStall() {
+  const vs = document.getElementById('updvms'), gl = document.getElementById('rpcglass'); if (!vs) return updPortEnd(); _upd.phase = 'stall';
+  const pct = document.getElementById('updipct'), dv = document.getElementById('updidrv'), bar = document.getElementById('updibar');
+  if (pct) pct.textContent = '99 %'; if (dv) { dv.innerHTML = 'UNBEKANNTES PAKET:<br>HOLZPFERD.EXE'; dv.classList.add('updred'); }
+  if (bar && bar.children[19]) bar.children[19].className = 'tw';   // letzter Block zuckt
+  if (gl) gl.classList.add('updglitch'); const pet = document.querySelector('#rpc .updpet'); if (pet) pet.classList.add('scared');
+  rpcPlay(.55, false, 1, () => { for (let i = 0; i < 10; i++) { rpcNoise(0.02, i * 0.09, 0.16, 500 + (i % 3) * 400); if (i % 2) tone(90 + i * 7, 0.05, 'square', i * 0.09, sfxGain, 0.1); } });
+  updT(updHorse, UPD_FAIL_MS.stall);
+}
+function updHorse() {   // Holzpferd springt aus Laufwerk B in die VM und verschwindet im System
+  _upd.phase = 'horse'; const el = document.getElementById('rpc'), sl = document.querySelectorAll('#rpc .rpcslot')[1], vm = document.getElementById('updvm');
+  document.querySelectorAll('#rpc .upddisk').forEach(d => { d.classList.remove('in'); void d.offsetWidth; d.classList.add('out'); });   // Diskette springt auf
+  if (el && sl && vm) {
+    const er = el.getBoundingClientRect(), a = sl.getBoundingClientRect(), b = vm.getBoundingClientRect(), h = document.createElement('img');
+    h.className = 'updhorse'; h.alt = ''; h.src = trojanIcon(4); h.style.left = (a.left - er.left + 4) + 'px'; h.style.top = (a.top - er.top - 40) + 'px';
+    h.style.setProperty('--hx', Math.round(b.left + b.width / 2 - a.left - 32) + 'px'); h.style.setProperty('--hy', Math.round(b.top + b.height / 2 - a.top + 20) + 'px');
+    el.appendChild(h); setTimeout(() => h.remove(), UPD_FAIL_MS.horse + 80);
+  }
+  rpcPlay(.6, false, 1, () => { [392, 523, 659, 523, 784].forEach((f, i) => tone(f, 0.07, 'square', i * 0.08, sfxGain, 0.12)); rpcNoise(0.08, 0.5, 0.2, 1200); });   // frecher Sprung (Wiehern in Pixeltönen)
+  updT(updError, UPD_FAIL_MS.horse);
+}
+function updError() {
+  _upd.phase = 'error'; const vs = document.getElementById('updvms'), gl = document.getElementById('rpcglass'); if (gl) gl.classList.remove('updglitch');
+  updDiskGone();
+  if (!_upd.replay) { fwInstallDone(true); if (S.ui) S.ui.portalShown = 1; save(); }   // Update zählt als erledigt (ver 2), Port + Trojaner (sagaOnInstall)
+  if (vs) vs.innerHTML = `<div class="iverr"><b>FEHLER 0x02</b><p>UPDATE ${_upd.n} WURDE NICHT INSTALLIERT.</p><p>UNBEKANNTES PAKET IM SYSTEM.</p></div>`;
+  rpcPlay(.5, false, 1, () => { tone(220, 0.18, 'square', 0, sfxGain, 0.14); tone(165, 0.3, 'square', 0.2, sfxGain, 0.14); });
+  updT(updPort, UPD_FAIL_MS.error);
+}
+function updPort() {   // Port öffnet sich im Schirm (gleicher Wirbel wie im Zimmer, walkPortalDraw)
+  _upd.phase = 'port'; const scr = updScr(); if (!scr) return; const vm = document.getElementById('updvm'); if (vm) vm.remove();
+  const pet = document.querySelector('#rpc .updpet'); if (pet) { pet.classList.remove('scared'); pet.classList.add('curious'); }
+  const box = document.createElement('div'); box.className = 'updport'; box.innerHTML = '<canvas width="32" height="32" aria-hidden="true"></canvas>'; scr.appendChild(box);
+  updPortAnim(box.firstChild, UPD_FAIL_MS.port);
+  rpcPlay(.5, true, 1, () => [330, 440, 554, 659, 880].forEach((f, i) => tone(f, 0.22, 'triangle', i * 0.12, sfxGain, 0.08)));
+  updT(updPortEnd, UPD_FAIL_MS.port);
+}
+function updPortAnim(cv, ms) {
+  const c = cv && cv.getContext && cv.getContext('2d'); if (!c || typeof walkPortalDraw !== 'function') return; const t0 = performance.now();
+  const loop = () => { if (!cv.isConnected) return; c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 32, 32); c.translate(-(PORTAL_POS.cx - 16), -(PORTAL_POS.cy - 16));
+    try { const t = (performance.now() - t0) / 1000; walkPortalDraw(c, rpcReduced() ? 1 : clamp(t * 1000 / Math.max(1, ms * .8), 0, 1), t); } catch (e) { logErr('69u:port', e); return; } if (!rpcReduced()) requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+function updPortEnd() {
+  updClear(); updBusyUi(false); updDiskGone(); const gl = document.getElementById('rpcglass'); if (gl) gl.classList.remove('updglitch');
+  if (!_upd.replay && fwState().ready) { fwInstallDone(true); if (S.ui) S.ui.portalShown = 1; save(); }   // beim Überspringen vor dem Fehler
+  _upd.phase = 'unlocked'; const scr = updScr(); if (!scr) return; sfx('fanfare');
+  scr.querySelectorAll('#updvm, .updunl, .updm').forEach(x => x.remove());
+  let box = scr.querySelector('.updport'); if (!box) { box = document.createElement('div'); box.className = 'updport'; box.innerHTML = '<canvas width="32" height="32" aria-hidden="true"></canvas>'; scr.appendChild(box); updPortAnim(box.firstChild, 1); }
+  box.classList.add('end'); const pet = document.querySelector('#rpc .updpet'); if (pet) { pet.classList.remove('scared'); pet.classList.add('curious'); }
+  const card = document.createElement('div'); card.className = 'updunl port';
+  card.innerHTML = `<b>✦ MAGISCHER PORT ✦</b><p>Update ${_upd.n} ist schiefgegangen: Ein frecher Trojaner ist eingezogen. Er hat einen Port nach draußen geöffnet – und der bleibt offen.</p><small>PIXEL-OS ${fwOs(_upd.n)} · BESCHÄDIGT</small><button type="button" class="updbtn pri" data-upd="port">PORT AUSPROBIEREN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
+  scr.appendChild(card); _upd.after = _upd.replay ? 'rep' : 'upd';
+  try { card.querySelector('[data-upd="port"]').focus({ preventScroll: true }); } catch (e) { logErr('69u:focus2', e); }
+}
+
 /* ---------- Programm „Wiedergabe“: Story-Szenen nochmal ansehen (Spielstand bleibt) ---------- */
 const REP_CHAPTERS = [{ n: 0, t: 'DAS LEERE GERÄT', ok: () => true }, ...STORY_STEPS.map(s => ({ n: s.ver, t: s.name.toUpperCase(), ok: () => !!(S.dev || (S.fw && S.fw.ver >= s.ver)), scene: s.scene }))];
-function repHasScene(c) { return c.n === 0 || !!UPD_SCENES[c.scene]; }
+function repHasScene(c) { const st = STORY_STEPS[c.n - 1]; return c.n === 0 || !!UPD_SCENES[c.scene] || !!(st && st.fails); }
 function repRender(scr) {
   scr = scr || updScr(); if (!scr) return;
   const L = REP_CHAPTERS.map(c => { const open = c.ok(), has = repHasScene(c);
@@ -25948,6 +26139,7 @@ function updDev(a) {
   if (a === 'updburn') go(() => { _upd.n = Math.max(1, fwState().due || 1); updBurn(true); });
   else if (a === 'updins') go(() => { _upd.n = Math.max(1, fwState().due || fwState().ver || 1); updInstall(true); });
   else if (a === 'updsaver') go(() => { _upd.n = 1; _upd.replay = true; updSaverScene(true); });
+  else if (a === 'updtrojan') go(() => { _upd.n = 2; _upd.replay = true; updInstall(true); });
   else if (a === 'updopen') updOpen();
   return true;
 }
@@ -26257,7 +26449,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
 document.addEventListener('visibilitychange', () => { if (document.hidden) rpcHumStop(); else if (rpcOn() && _rpc.power && !_rpc.booting) rpcHumStart(); });
 
 /* ----- DEV-Pult: jede Animation einzeln startbar ----- */
-function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)')); }
+function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)') + B('rpc:updtrojan', 'Fehl-Update + Trojaner + Port (Wiedergabe)')); }
 function rpcSkipBoot() { if (_rpc.booting) rpcBootDone(); else if (!_rpc.power) { rpcBoot(); rpcBootDone(); } }
 function rpcDev(a) {
   if (a === 'intro') { if (rpcOn()) { _rpc.intro = false; rpcExit(true); } if (typeof introStart === 'function') introStart({replay: true}); return true; }   // v3.324: nur abspielen, Spielstand bleibt
@@ -26280,7 +26472,7 @@ let _rpcCon = null;
 function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlog" id="rpcclog"></div><div class="rconver" aria-hidden="true">PX-OS 1.0</div><label class="rconin"><span>C:\\PX&gt;</span><input id="rpccin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" enterkeyhint="send" aria-label="Befehl eingeben"></label></div>`; }
 function rpcConPrint(t, cls) { const lg = document.getElementById('rpcclog'); if (!lg) return; const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; lg.appendChild(d); while (lg.children.length > 30) lg.firstChild.remove(); lg.scrollTop = lg.scrollHeight; }
 function rpcConStart(scr) {
-  clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES).replace(/\{name\}/g, nm);
+  clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES.concat(typeof trojanConLines === 'function' ? trojanConLines() : [])).replace(/\{name\}/g, nm);   // v3.326: + Zeilen des Trojaners
   rpcConPrint('PX-OS KONSOLE 1.0 – tippe HILFE', 'rch');
   const tick = () => { if (!document.getElementById('rpcclog') || !rpcOn() || _rpc.app || _rpc.disk) return; rpcConPrint(line()); _rpcCon = setTimeout(tick, 1600 + Math.random() * 2200); }; _rpcCon = setTimeout(tick, 900);
   const inp = scr.querySelector('#rpccin'); if (!inp) return;
@@ -26293,6 +26485,7 @@ function rpcConCmd(c, nm) {
   if (c === 'ZEIT') return out(new Date().toLocaleTimeString('de-DE'));
   if (c === 'DATUM') return out(new Date().toLocaleDateString('de-DE'));
   if (c === 'NAME') return out('Hier wohnt ' + nm + '.');
+  { const tr = typeof trojanConCmd === 'function' ? trojanConCmd(c) : null; if (tr) return out(tr); }   // v3.326: PFERD / TROJANER / PORT
   if (c === 'CLS') { const lg = document.getElementById('rpcclog'); if (lg) lg.innerHTML = ''; return; }
   out('UNBEKANNTER BEFEHL: ' + c.slice(0, 20) + ' – tippe HILFE');
 }
@@ -31219,7 +31412,7 @@ function introFinish() {
   const el = document.getElementById('rpc'); if (el) { el.classList.remove('intro'); }
   if (typeof rpcExit === 'function') rpcExit(true);
   if (replay) return;
-  const G = sagaState(); G.introDone = true; G.chapter = Math.max(G.chapter || 0, 0); track('intro_done'); save();
+  const G = sagaState(); G.introDone = true; G.chapter = Math.max(G.chapter || 0, 0); sagaLog('intro'); track('intro_done'); save();
   if (typeof welcome === 'function') setTimeout(welcome, 120);   // weiter mit dem bestehenden Onboarding (Willkommen → Ei …)
 }
 /* ================= LEBENSZYKLUS & ONBOARDING ================= */
@@ -31817,7 +32010,7 @@ function devPixelAnimationMenuHtml() {
 function devPultSystemHtml() {
   const g = (t, html) => `<div class="dp-sys"><b>${t}</b><div class="dp-ctrl">${html}</div></div>`, B = (a, t, c = 'sm') => `<button type="button" class="btn ${c}" data-dpdo="${a}">${t}</button>`;
   const F = typeof fwState === 'function' ? fwState() : null, wx = typeof WX !== 'undefined' ? WX : {};
-  return (F ? g(`Pixel-Update · Gerät v${F.ver}.0${F.due ? ' · Update ' + F.due + '.0 fällig' : ''}${F.virusSince ? ' · VIRUS' : ''}`, B('fw:due', '💾 Fällig') + B('fw:code', '+10 Code') + B('fw:virus', '🦠 Virus') + B('fw:glitch', '⚡ Störer') + B('fw:worm', '🪱 Wurm') + B('fw:off', 'Virus aus') + B('fw:burnfx', '▶ Brennen') + B('fw:insfx', '▶ Einstecken') + B('fw:reset', '↺ v0')) : '')
+  return (F ? g(`Pixel-Update · Gerät v${F.ver}.0${F.due ? ' · Update ' + F.due + '.0 fällig' : ''}${F.virusSince ? ' · VIRUS' : ''}`, B('fw:due', '💾 Fällig') + B('fw:code', '+10 Code') + B('fw:virus', '🦠 Virus') + B('fw:glitch', '⚡ Störer') + B('fw:worm', '🪱 Wurm') + B('fw:trojan', '🐴 Trojaner läuft durchs Display') + B('fw:off', 'Virus aus') + B('fw:burnfx', '▶ Brennen') + B('fw:insfx', '▶ Einstecken') + B('fw:reset', '↺ v0')) : '')
     + (typeof polSnap === 'function' ? g('Polaroid', B('polsnap', '📸 Foto') + B('politch', '🍑 Mich juckt\'s')) : '')
     + g('Test-Wetter', `<select id="dpwx" class="devsel">${['<option value="">Echtes Wetter</option>'].concat(Object.entries(wx).map(([k, v]) => `<option value="${k}" ${S.ui.wxForce === k ? 'selected' : ''}>${v.i} ${v.n}</option>`)).join('')}</select>` + B('wxset', 'Setzen'))
     + g('Pult', B('ghost', (DEV_PULT.ghost !== false ? '✓ ' : '') + 'Durchsichtig beim Abspielen') + B('devmenu', '⚙️ Entwickler-Menü') + B('stopall', '■ Alles stoppen'))

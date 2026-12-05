@@ -4,6 +4,17 @@
 
 ---
 
+## v3.326 – Story S4: Trojaner, Fehl-Update, Magischer Port (05.12.2026)
+
+- **B4 Fehl-Update** (Updater am Retro-PC, `69-retro-pc-updater.js`): Update 2 brennt und installiert wie gewohnt, bleibt dann bei **99 %** hängen. Der letzte Balken-Block zuckt, die Röhre flackert, die VM meldet „UNBEKANNTES PAKET: HOLZPFERD.EXE“, das Pixelmonster erschrickt. Die Diskette springt auf, das **Holzpferd** hüpft aus Laufwerk B in die VM und verschwindet. „FEHLER 0x02 – Update 2 wurde nicht installiert“, dann öffnet sich der **Magische Port** im Schirm (gleicher Wirbel wie im Zimmer), das Pixelmonster schaut neugierig. Karte: „PORT AUSPROBIEREN“ (startet den Ausflug) oder „WEITER“. Überspringen und Kurzfassung führen zum selben Ende.
+- Update 2 zählt trotzdem als erledigt (`S.fw.ver = 2`, Port + Trojaner frei), angezeigt als „PIXEL-OS 1.0 · BESCHÄDIGT“. Meldung „Update 2 fehlgeschlagen – aber ein Magischer Port ist offen!“. Das alte Port-Fenster kommt nicht mehr zusätzlich.
+- **Trojaner im Display** (neu `66-trojaner.js`): Ab und zu galoppiert das Holzpferd quer durchs LCD, dahinter senkrechte orange Port-Funken – sichtbar anders als das Virus-Flackern (waagerechte Linien, rot/türkis). Erste 3 Tage alle 2–5 Stunden, danach alle 1–2 Tage, nur wenn das Display frei ist (nicht bei Snake, Fokus, Quest-Reiter, Retro-PC, Schlaf). Danach manchmal eine Sprechblase.
+- **Konsole und Logbuch:** Die Retro-PC-Konsole zeigt Zeilen des Trojaners und kennt PFERD/TROJANER/PORT. Neue Logbuch-Texte (`sagaLog`, `S.saga.log`, höchstens 200 Einträge) für Intro, Updates, Trojaner, Port und jeden Besuch – das Logbuch-Programm selbst kommt in der Ideen-Runde 1.
+- Wiedergabe: Kapitel 2 lässt sich ansehen (ändert nichts). DEV: „Fehl-Update + Trojaner + Port“ im Retro-PC-Pult, „Trojaner läuft durchs Display“ im Pixel-Update-Pult.
+- Tests: neu `tests/trojaner.test.js` (6).
+
+---
+
 ## v3.325 – Story S3: Updates am Retro-PC, Updater, Wiedergabe (05.12.2026)
 
 - **Programm „Updater“** am Retro-PC (neu `69-retro-pc-updater.js`, `69-retro-pc-updater.css`): Code-Stand, Diskette kaufen, Brennen, Einlegen & Installieren. Rotes „!“ am Desktop-Symbol, wenn ein Update fällig ist. Alle Wege zum Update führen hierher (`fwModal` öffnet den Updater): Symbol im Zimmer, Shop → Gerät, Rucksack und neuer Knopf **„Update“** unter UPDATE-FUNKTIONEN im Pixel-Reiter (Kopf zeigt „UPDATE BEREIT“).

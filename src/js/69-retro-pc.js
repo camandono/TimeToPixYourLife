@@ -304,7 +304,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
 document.addEventListener('visibilitychange', () => { if (document.hidden) rpcHumStop(); else if (rpcOn() && _rpc.power && !_rpc.booting) rpcHumStart(); });
 
 /* ----- DEV-Pult: jede Animation einzeln startbar ----- */
-function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)')); }
+function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)') + B('rpc:updtrojan', 'Fehl-Update + Trojaner + Port (Wiedergabe)')); }
 function rpcSkipBoot() { if (_rpc.booting) rpcBootDone(); else if (!_rpc.power) { rpcBoot(); rpcBootDone(); } }
 function rpcDev(a) {
   if (a === 'intro') { if (rpcOn()) { _rpc.intro = false; rpcExit(true); } if (typeof introStart === 'function') introStart({replay: true}); return true; }   // v3.324: nur abspielen, Spielstand bleibt
@@ -327,7 +327,7 @@ let _rpcCon = null;
 function rpcConHtml() { return `<div class="rcon" id="rpccon"><div class="rconlog" id="rpcclog"></div><div class="rconver" aria-hidden="true">PX-OS 1.0</div><label class="rconin"><span>C:\\PX&gt;</span><input id="rpccin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" enterkeyhint="send" aria-label="Befehl eingeben"></label></div>`; }
 function rpcConPrint(t, cls) { const lg = document.getElementById('rpcclog'); if (!lg) return; const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; lg.appendChild(d); while (lg.children.length > 30) lg.firstChild.remove(); lg.scrollTop = lg.scrollHeight; }
 function rpcConStart(scr) {
-  clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES).replace(/\{name\}/g, nm);
+  clearTimeout(_rpcCon); const nm = String((S.pet && S.pet.name) || 'PIXELMON').toUpperCase(), line = () => pick(RPC_CON_LINES.concat(typeof trojanConLines === 'function' ? trojanConLines() : [])).replace(/\{name\}/g, nm);   // v3.326: + Zeilen des Trojaners
   rpcConPrint('PX-OS KONSOLE 1.0 – tippe HILFE', 'rch');
   const tick = () => { if (!document.getElementById('rpcclog') || !rpcOn() || _rpc.app || _rpc.disk) return; rpcConPrint(line()); _rpcCon = setTimeout(tick, 1600 + Math.random() * 2200); }; _rpcCon = setTimeout(tick, 900);
   const inp = scr.querySelector('#rpccin'); if (!inp) return;
@@ -340,6 +340,7 @@ function rpcConCmd(c, nm) {
   if (c === 'ZEIT') return out(new Date().toLocaleTimeString('de-DE'));
   if (c === 'DATUM') return out(new Date().toLocaleDateString('de-DE'));
   if (c === 'NAME') return out('Hier wohnt ' + nm + '.');
+  { const tr = typeof trojanConCmd === 'function' ? trojanConCmd(c) : null; if (tr) return out(tr); }   // v3.326: PFERD / TROJANER / PORT
   if (c === 'CLS') { const lg = document.getElementById('rpcclog'); if (lg) lg.innerHTML = ''; return; }
   out('UNBEKANNTER BEFEHL: ' + c.slice(0, 20) + ' – tippe HILFE');
 }

@@ -46,6 +46,10 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-011 – Fehl-Update 2 zählt als installiert (v3.326)
+- **Problem:** Das Konzept sagt „S.fw.ver steigt nicht normal“. Bleibt `ver` aber bei 1, wäre Update 2 für immer fällig (Virus nach 3 Tagen) und Update 3 nie erreichbar.
+- **Lösung:** Die Szene läuft als Fehlschlag, im Spielstand gilt Update 2 trotzdem als erledigt (`ver = 2`). Der Unterschied steckt nur in der Anzeige: `fwOsTag()` hängt „· BESCHÄDIGT“ an, Pixel-OS-Version bleibt 1.0 (`STORY_STEPS[1].os`). Port und Trojaner setzt wie bisher `sagaOnInstall`.
+
 ## D-010 – Updates nur noch über den Updater am Retro-PC (v3.325)
 - **Problem:** Die Story (Kapitel 1) verlangt Brennen und Installieren am Retro-PC. Es gab aber vier Einstiege (Symbol im Zimmer, Shop, Rucksack, Mehr) ins kleine Update-Fenster und die Animationen liefen im Geräte-LCD.
 - **Lösung:** `fwModal()` bleibt der eine Einstieg und öffnet jetzt `updOpen()` (Programm „Updater“). `fwBurn`/`fwInstall` fragen zuerst `updBurnScene`/`updInstallScene`; nur wenn es die nicht gibt (Einzeltest lädt nur `66-pixel-update.js`), laufen die alten LCD-Animationen. Logik, Preise und Schonfrist bleiben in `66-pixel-update.js`. Freischalt-Szenen hängen über `STORY_STEPS[].scene` an `UPD_SCENES`.

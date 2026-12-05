@@ -89,3 +89,11 @@
 9. Update-Wege führen in den Retro-PC; nach Update 1 kommt statt Fenster die Schoner-Szene. Spieler, die Update 1 schon haben, können sie in der Wiedergabe ansehen.
 10. Playwright-Frames hoch/quer/klein/reduziert (Protokoll `docs/26` §9). Gefunden und behoben: Kurzfassung der Schoner-Szene wurde überschrieben, Überspringen über der Prozentzahl, Wortbruch in Karte und Updater bei 360 px.
 12. Echtes Handy nicht geprüft (Töne der Laufwerke, Zurück-Taste nativ).
+
+### S4 – Trojaner, Fehl-Update, Port (v3.326, ~18:30)
+1. S4 · 2. 05.12.2026 · 3. neu `src/js/66-trojaner.js`, `tests/trojaner.test.js`; geändert `69-retro-pc-updater.js` (Fehl-Szene), `69-retro-pc-updater.css`, `66-saga.js` (`sagaLog`, `sagaOnInstall`), `66-pixel-update.js` (`fwOsTag`, Meldung bei Fehlschlag, `trojanTick`/`trojanLcdDraw` eingehängt, DEV), `69-retro-pc.js` (Konsole, DEV), `86-intro-vm.js` (Logbuch), `95-dev-pixel-menu.js`
+4. Update 2 installierte normal und öffnete den Port per Fenster. 7. Fehl-Szene B4, Trojaner-Besuche im Display, Logbuch-Texte. 8. D-011.
+9. Spieler mit fälligem Update 2 erleben das Scheitern; wer Update 2 schon hat, kann es in der Wiedergabe ansehen. Der Trojaner besucht nur Spielstände, die Kapitel 2 erlebt haben (`S.saga.trojan`).
+10. Playwright hoch/quer/klein/reduziert (Protokoll `docs/26` §9). Behoben: Wortbruch im Paketnamen und Fehlertext, Karte über dem Pixelmonster, quer Karte über dem Port. Zwischendurch hatte ein Hilfsskript die Updater-Datei geleert; aus dem letzten Commit wiederhergestellt und die Änderungen neu eingespielt.
+12. Echtes Handy nicht geprüft. Bestehende Spielstände mit `trojan = true` aus Migration v8 (Update 2 schon drauf) bekommen ab jetzt ebenfalls Besuche (erster nach 10 Minuten).
+
