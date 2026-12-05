@@ -4,6 +4,169 @@
 
 ---
 
+## v3.343 – Andis Entscheidungen zum Audit: Disketten, PXY normal, Fokus-XP (05.12.2026)
+
+- **Disketten günstiger:** Update 3/4/5 kosten jetzt 130/150/170 Münzen (vorher 160/200/250). Update 1 und 2 bleiben 80/120.
+- **PXY-Modus ohne Sonderregel:** Das Pixelmon verhält sich im PXY-Modus ganz normal wie bei Ei und Konsole (Bedürfnisse, Krankheit, Pflegefehler); die Pflege-Knöpfe bleiben neben der PXY-Leiste. Nur solange die PXY im **Querformat-Vollbild** läuft (dort spielt man), hält alles an wie bei der Pause – die Zeit davor zählt normal. Die alte Schutz-Regel (`pxySafeAt`) ist entfernt.
+- **Fokus-XP:** Minuten ÷ 3 statt ÷ 2, höchstens **40 XP am Tag** (Fokus-Lampe 60) statt 60/90 – etwa so viel wie zwei bis drei Quests. Texte in Hilfe, Shop und Ergebnis angepasst.
+
+## v3.342 – Story-Tempo und Schreibweise „Pixel OS“ (05.12.2026)
+
+- **Andis Entscheidung zum Audit:** Update 1–5 werden erst fällig, wenn die Stufe erreicht ist **und** seit dem ersten Start mindestens **3 / 12 / 35 / 70 / 90 Tage** vergangen sind (`STORY_STEPS[].minDay`). Die Entwicklung des Pixelmons bleibt unverändert, Programmcode sammelt sich weiter im Vorrat. Updater und Shop-Feld zeigen „frühestens in n Tagen“. Schon fällige oder installierte Updates bleiben, alte Stände ohne Startdatum und der Entwicklermodus warten nicht.
+- **Schreibweise (O9):** überall „Pixel OS“, in Großbuchstaben-Schirmen „PIXEL OS“ (statt „PIXEL-OS“). „PX-OS“ (System des Retro-PCs) bleibt.
+
+## v3.341 – Abschluss-Audit der Story (05.12.2026)
+
+- Neu `docs/27-abschluss-audit.md` und `tests/audit-kurve.test.js`: alle XP- und Münzquellen mit Deckeln, Kurve gegen die Update-Stufen aus den Code-Werten, Zusammenspiel der Pixelmon-Funktionen, Vorschläge.
+- Behoben: PXY-Schutz galt auch, wenn der Modus nicht (mehr) freigeschaltet war – jetzt nur bei sichtbarem Modus. Fokus-Ergebnis nennt das richtige Tageslimit (90 mit Fokus-Lampe).
+
+## v3.340 – Story S7: Finale Kapitel 5 (05.12.2026)
+
+- Nach der Installation von **Update 5** (einmal, Wiedergabe jederzeit): **PIXEL OS 5.0 · ALLE SYSTEME BEREIT**. Das Holzpferd trabt herein und stellt ein freundliches Rätsel („Es hat einen Port, aber keinen Hafen …“), verrät die Antwort („… dein Handy!“) und trabt hinaus. Hinter dem Pixelmon leuchtet der Port, Pixel steigen auf. Etwa 6,6 s, überspringbar, bei „Bewegung reduzieren“ gleich die Karte.
+- Karte „PIXEL OS 5.0“: Kapitel 5 geschafft. Der **Ausbruch bleibt Entwicklermodus**: nur mit DEV zeigt die Karte „AUSBRUCH (DEV)“. Das Spiel geht danach normal weiter.
+- Logbuch: Kapitel-Einträge „3DPX“ (Update 4) und „Finale“ (Update 5) werden jetzt wirklich geschrieben (Kataloge gab es schon). DEV: „Finale Kapitel 5 (Wiedergabe)“.
+
+## v3.339 – Story S6: 3D-Scan bei Update 4 (05.12.2026)
+
+- **B10 Scan zu 3D:** Nach der Installation von Update 4 (einmal, Wiedergabe jederzeit) zeigt der Retro-PC „SCANNER · 3D“: Ein Laser läuft über dein Pixelmon, darüber werden die Pixel zu kleinen Würfeln, dann dreht sich die Figur als Voxel-Figur (4 Würfel tief) einmal um sich selbst. Etwa 5 s, überspringbar, bei „Bewegung reduzieren“ gleich die Karte.
+- Karte **„3DPX“** mit **3DPX ÖFFNEN** (öffnet den Viewer) oder **WEITER**. Der 3DPX-Knopf erscheint weiterhin erst ab Update 4. DEV: „3D-Scan-Szene (Wiedergabe)“.
+
+## v3.338 – Story S5c: Gaming-Room (05.12.2026)
+
+- Neu `67-pxy-gaming-room.js`: Im PXY-Modus hat die Leiste den Knopf **Gaming-Room**. Im Display sitzt das Pixelmon dann auf einem Gaming-Stuhl vor einem Bildschirm (LED-Leiste, Poster, Regal) und zockt ein kleines Rennspiel; es **jubelt** ab und zu (Sterne, Siegerleiste im Spiel) oder **ärgert sich** (Wolke mit Blitz). **Bildschirm antippen** öffnet das PXY-Spielemenü mit **Pixel Racing** und **Pixel Runner**. Nochmal „Gaming-Room“ schließt ihn, mit dem Modus endet er auch.
+- 8 Bilder pro Sekunde, nur sichtbar im Pixel-Reiter; bei „Bewegung reduzieren“ ein ruhiges Standbild. Der Bildschirm ist ein echter, beschrifteter Knopf (mindestens 44 px).
+
+## v3.337 – Story S5b: echte CDs, PXY fährt hoch, CD-Laufwerk am Retro-PC (05.12.2026)
+
+- **CD-Regal wie echte CDs** (Andis Wunsch): silberne Datenseite mit Regenbogen-Schimmer, feine Rillen, klarer Innenring mit Loch, das Reiter-Bild als runder Aufdruck, ein wandernder Lichtglanz und kleine Glitzerpunkte. Name unter der CD, aktiver Reiter mit blauem Leuchtring. Bei „Bewegung reduzieren“ steht der Glanz still.
+- **B6 Umbau:** Beim Einschalten klappt das Gerät zur PXY um, die CDs gleiten drehend ins Regal.
+- **B7 Hochfahren:** Im Display ruhige Wellen und ein eigenes Pixel-Logo „PXY“ (keine fremden Marken). **B8:** Die Pixel des Pixelmons fliegen verstreut zusammen, dann blendet das Zimmer ein. Zusammen ca. 4 s, Antippen überspringt; nur im Pixel-Reiter, still bei reduzierter Bewegung, Snake, Fokus und Intro. Vorrang „scene“, solange es läuft.
+- **B5 CD-Laufwerk:** Nach der Installation von Update 3 (einmal, Wiedergabe jederzeit) schraubt das Pixelmon im Schirm ein CD-Laufwerk zusammen, die Schublade fährt mit einer CD aus. Das Laufwerk sitzt danach dauerhaft am Gehäuse des Retro-PCs. Karte „PXY“ mit **PXY STARTEN** (schaltet den Modus ein) oder **WEITER**. DEV: „CD-Laufwerk-Szene (Wiedergabe)“.
+
+## v3.336 – Story S5a: PXY-Modus (Design und Schutz) (05.12.2026)
+
+- Neu `67-pxy-modus.js` + `67-pxy-modus.css`: Ab Update 3 schaltet „PXY“ im Funktionsmenü den **PXY-Modus** ein (`S.saga.pxyMode`). Das Gerät im Pixel-Reiter wird zur flachen, modernen PXY (ohne Kette, Aufdruck, Knöpfe), die Reiter-Leiste wird zum **CD-Regal** (runde Scheiben mit lesbaren Namen), alle Hauptreiter bekommen einen leichten PXY-Ton.
+- **Schutz**: Bedürfnisse sinken weiter, aber solange der Modus läuft, wird das Pixelmon nicht krank, verliert keine Gesundheit, macht keine Pflegefehler und stirbt nicht (`pxySafeAt` in `stepSim`, zählt erst ab dem Einschalten).
+- Im Modus ersetzt eine Leiste „PXY-MODUS“ die Pflege-Knöpfe: **Spiele** (PXY-Konsole) und **PXY beenden**. Erstes Ein- und Ausschalten steht im Logbuch. Clean-Quests bleiben im Modus unverändert.
+
+## v3.335 – Ideen-Runde 1: Verstecktes Holzpferd (05.12.2026)
+
+- Neu `66-holzpferd.js` + `66-holzpferd.css`: Ab Kapitel 2 versteckt sich das Holzpferd **höchstens 1× pro Tag** (die ersten 3 Tage nach dem Trojaner täglich, danach alle 2–3 Tage) an einem von **12 Orten**: Pixel-Reiter (Rand), Shop, Mehr, Statistik, Gameboard, Tagebuch, Erfolge, Einstellungen, Hotel, Fotoalbum, Retro-PC-Desktop, Update-Fenster. Neue Orte werden bevorzugt.
+- Klein, sanftes Wippen, ~8 s sichtbar, dann hüpft es verschmitzt weg (bei „Bewegung reduzieren“ still). Verschwindet leise, wenn ein Fenster aufgeht oder der Ort wechselt.
+- Antippen: **+5 Münzen** (erstes Pferd **+10**), höchstens **2 Belohnungen pro Tag**, kein XP. Logbuch-Eintrag je neuem Fundort, Zähler „HOLZPFERDE x/12“, bei 12/12 Logbuch-Eintrag und Erfolg **„Pferdeflüsterer“**.
+- Nie im Quest-Reiter, in Spielen, Fokus, Snake, Intro, PXY oder anderen Fenstern. DEV-Pult (System): „Jetzt zeigen“, „Fundorte leeren“.
+
+## v3.334 – Ideen-Runde 1: Build-Log (Wochenbericht) (05.12.2026)
+
+- Neu `66-build-log.js`: Jeden **Sonntag ab 18:00** (oder beim ersten Öffnen danach) entsteht ein Bericht für Mo–So aus `weekStats`: **BUILD ERFOLGREICH** (≥ 80 % der geplanten Tage vollständig), **BUILD TEILWEISE** (50–79 %), **BUILD MIT WARNUNGEN** (< 50 %), in Wochen mit Schonmodus/Ruhetag statt Fehler **WARTUNGSFENSTER**. Zeile „x/7 Tage · n Warnungen“ (verpasster Tag oder überfällige einmalige Quest), immer ein motivierender Schlusssatz.
+- Anzeige im Logbuch (Eintrag `build`, Bericht-Karte oben) und als **ruhige Karte auf dem Retro-PC-Desktop**, bis das Logbuch geöffnet wurde. Nie als Popup; während Snake, Fokus oder Intro wird nichts erzeugt (wird nachgeholt). Ein Bericht pro Woche, keiner für Wochen vor der ersten Quest.
+
+## v3.333 – Ideen-Runde 1: System-Logbuch LOGBUCH.TXT am Retro-PC (05.12.2026)
+
+- Neues Retro-PC-Programm **„Logbuch“** (`69-retro-pc-logbuch.js`, CSS `69-retro-pc-logbuch.css`): zeigt `S.saga.log` als LOGBUCH.TXT, neueste zuerst, mit Datum/Uhrzeit und Zeichen je Art (`*` Kapitel, `!` Fehler, `~` Trojaner, `+` Holzpferd, `#` Bericht). Zähler „HOLZPFERDE x/12“, sobald der Trojaner da ist. Ruhig: kein Popup, kein Ton.
+- `sagaLog` (66-saga.js): neue Kataloge `upd_start`, `stage`, `horse`, `horse_all`, `build`, `pxy_on`, `pxy_off`, `dpx`, `finale`, `trojan_say`. Höchstens 200 Einträge, **Kapitel-Einträge bleiben immer** (`sagaLogTrim`, `SAGA_LOG_KEEP`). Nach Update, Meilenstein, Bericht oder Holzpferd kommentiert der Trojaner manchmal frech (40 %).
+- Eingetragen werden jetzt auch der **Start jedes Updates** (`updInstall`) und **Stufen-Meilensteine** ab Stufe 2 (`evolve`, nur beim ersten Erreichen).
+
+## v3.332 – Clean-Quest Q4: Feinschliff, Zugänglichkeit, Schalter in den Einstellungen (05.12.2026)
+
+- **Einstellungen → Gerät & Display → „Quest-Ansicht“**: Pixel oder Clean, für alle Spieler (vorher nur DEV-Pult). Ereignis `quest_design`.
+- **Zugänglichkeit**: alle Bedienelemente mindestens 44 × 44 px (Segment-Menü, Filter-Pillen, „Zurückholen“ vergrößert), jeder Knopf hat Text oder `aria-label`, Zustände über `aria-pressed`/`aria-expanded`. Textfarben (Schrift, Untertitel, Frist-Farben, Favoriten-Stern) haben ≥ 4,5 : 1 auf Karte und Fläche (Test).
+- **Fokus**: Wer per Tastatur oder Screenreader abhakt, bleibt nach dem Neuaufbau auf demselben Knopf; klappt die Gruppe nach dem letzten Haken zu, landet der Fokus auf ihrer Überschrift.
+
+## v3.331 – Clean-Quest Q3: Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus, Schnellknöpfe (05.12.2026)
+
+- **Schnellknöpfe** unter dem Kopf: Fokus, Sieg, Kalender, Ruhetag (gefüllt, solange der Schonmodus läuft) – gleiche IDs wie die Pixel-Ansicht.
+- **Schonmodus**: ruhige Karte „Schonmodus ist an“ mit den drei Regeln und „Schonmodus beenden“, sanftere Motivationssätze, Mini-Quests rücken nach oben. Hinweis bei wenig Energie bzw. Ruhemodus; bei wenig Energie zeigt die Karte die Mini-Version.
+- **Checkliste** an der Karte (Kästchen, ≥ 44 px hoch, „x von y Punkten“ in der Infozeile); bei erledigter Quest ausgeblendet.
+- **Wischen nach links** = heute überspringen: `bindQuestSwipe` bindet jetzt auch `.qc-card`, Hinweis „Überspringen“ rechts.
+- **Mini-Quests** (aufklappbar, Bearbeiten, eigene hinzufügen) und **Kleine Siege heute** (Liste, „Sieg eintragen“, Archiv) als ruhige Abschnitte.
+
+## v3.330 – Clean-Quest Q2: Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv (05.12.2026)
+
+- Ruhiges **Segment-Menü** Alle / Offen / Erledigt plus Knopf **Filter**: Feld mit Fristen, Favoriten, Kategorien, Archiv, Projekt und Gruppierung (Kategorien / Liste / Projekte), Link „Projekte verwalten“. Aktive Zusatzfilter stehen als entfernbare Pille unter dem Menü.
+- **Gruppen einklappbar** mit derselben Regel und demselben Zustand (`S.ui.fold`) wie die Pixel-Ansicht; eingeklappt steht „x offen · als Nächstes: …“.
+- **Projekte**: Gruppen je Projekt mit Ziel, Aufgaben-Stand und Frist, darunter „Quest in …“ und „Projekt-Details“. Reihenfolge über `questSort(k, 'proj')`, das jetzt auch `viewQuestsByProject` nutzt.
+- **Fristen**: Leiste oben (antippen → Filter Fristen), Frist-Text an der Karte farbig (abgelaufen, heute, bald) mit ausreichendem Kontrast.
+- **Favoriten**: kleiner Linien-Stern am Namen. **Archiv**: eigene Liste mit „Zurückholen“.
+- Alle Knöpfe binden über `bindQuests` (`data-qc`, `data-qp`, `data-qg`, `data-fold`, `data-unarch`, `data-pjnew`, `data-pjd`, `#projman`), neu nur `#qcfilt` (Filterfeld auf/zu, `S.ui.qcPanel`).
+
+## v3.329 – Clean-Quest Q1: Grundgerüst des Quest-Reiters im Clean-Design (05.12.2026)
+
+- Neue Ansicht `viewQuestsClean()` (`44-view-quests-clean.js`, CSS `44-quests-clean.css`): hell, Systemschrift, keine Bilder, Sprites, Pixelschrift oder Emojis, nur gezeichnete Linien-Symbole (inline SVG).
+- Kopf: „Heute“ mit Datum, Fortschrittsring „x von y“, Motivationssatz, Balken, Knöpfe **Neue Quest** und **Favoriten**.
+- Karten: großer runder Haken links (Zähl-Quests: Plus, rechts Minus), Name, eine Zeile Zusatzinfo (Wiederholung bzw. Frist, Zählstand, Kategorie mit Farbpunkt), rechts die Serie. Antippen öffnet die Quest. Gruppen nach Kategorie oder als Liste (`S.ui.qGroup`).
+- Akzentfarbe aus der Pixelmon-Linie, automatisch abgedunkelt bis Kontrast ≥ 4,5 : 1 (alle 12 Linien geprüft).
+- Gleiche Quests, gleiche Reihenfolge, gleiche Logik: Filter und Sortierung jetzt als `questFilter`/`questSort` in `44-view-quests.js`, beide Ansichten nutzen sie; Abhaken/Zählen über `bindQuests` → `toggleHabit`/`incHabit`.
+- Neues Speicherfeld `S.settings.questDesign` (`'pixel'` Standard | `'clean'`), Migration v9. Schalter vorerst nur im DEV-Pult (System). Reiter-Kassette „Quests“ zeigt bei Clean ein Linien-Symbol.
+- Gameboard: Medaillen-Reihe bleibt (Andi, O4 entschieden).
+
+## v3.328 – Gameboard G2: Bereich „Spiele“ im Statistik-Fenster (05.12.2026)
+
+- Neuer Bereich **„Spiele“** in der Statistik (`ST_TABS`), Inhalt aus `gameBoardHtml()` (`85-spiele-register.js`, CSS `85-gameboard.css`) im Stil der Statistik-Karten.
+- Kopfkarte **Gameboard**: Gesamtzahl gespielter Spiele, getrennt nach Minispielen und PXY-Konsole.
+- Je Spiel: **Rekord** (mit Einheit, Pixel Racing als „Platz“), **Verlauf** der letzten 10 Ergebnisse als kleine Säulen (älteste links, Rekord dunkler, Werte einer alten Skala schraffiert), Anzahl Runden und letztes Ergebnis. Medaillen bei den Minispielen. Ungespielte Spiele stehen blass mit „noch nicht gespielt“ dabei.
+- **Archiv** (eingeklappt): Ergebnisse entfernter Spiele wie Pixel-Pong und nicht zuordenbarer alter Namen.
+- Rekorde gelten für alle Zeiten, unabhängig vom gewählten Zeitraum. Alles lokal.
+- Tests: `tests/spiele-register.test.js` +1 (Gameboard), `stats.test.js` läuft über den neuen Bereich mit.
+
+---
+
+## v3.327 – Gameboard G1: Spiele-Register, stabile IDs, Altdaten (05.12.2026)
+
+- **Spiele-Register** (neu `85-spiele-register.js`): `gameRegistry()` baut aus `GAME_META` (Minispiele), `PXY_GAME_LIST` (PXY) und `GAME_RETIRED` (entfernte Spiele, z. B. Pixel-Pong) ein gemeinsames Verzeichnis mit `id`, `name`, `group`, `scoreKind`, `unit`, `retired`, `scoreVer`. Kein zweites Register: ein neues Spiel ist weiterhin genau ein Eintrag in `GAME_META` bzw. `PXY_GAME_LIST`.
+- **Einheitliches Ereignis** `track('game', {id, name, score, coins, ver})` aus `gameResult` und `pxyReward`.
+- **Altdaten:** Alte Ergebnisse (nur Titel, z. B. „Pixel-Regen“, „Pixel-Pong“) werden beim Lesen über `GAME_ALIAS` der stabilen ID zugeordnet, unbekannte Namen landen im Archiv. Der Spielstand wird nicht umgeschrieben.
+- **Auswertung** für das Gameboard: Rekord je Wertungsart (Pixel Racing: Platz, weniger ist besser), Verlauf der letzten 10 Ergebnisse, Anzahl Runden, Gesamtzahl. Ändert sich eine Skala (`scoreVer`), zählen nur neue Werte für den Rekord, alte sind im Verlauf markiert. Alte Rekorde `S.stats.bestX` zählen weiter.
+- PXY-Spiele haben jetzt `scoreKind` und `unit` (Racing: Platz, Runner: m).
+- Tests: neu `tests/spiele-register.test.js` (5).
+
+---
+
+## v3.326 – Story S4: Trojaner, Fehl-Update, Magischer Port (05.12.2026)
+
+- **B4 Fehl-Update** (Updater am Retro-PC, `69-retro-pc-updater.js`): Update 2 brennt und installiert wie gewohnt, bleibt dann bei **99 %** hängen. Der letzte Balken-Block zuckt, die Röhre flackert, die VM meldet „UNBEKANNTES PAKET: HOLZPFERD.EXE“, das Pixelmonster erschrickt. Die Diskette springt auf, das **Holzpferd** hüpft aus Laufwerk B in die VM und verschwindet. „FEHLER 0x02 – Update 2 wurde nicht installiert“, dann öffnet sich der **Magische Port** im Schirm (gleicher Wirbel wie im Zimmer), das Pixelmonster schaut neugierig. Karte: „PORT AUSPROBIEREN“ (startet den Ausflug) oder „WEITER“. Überspringen und Kurzfassung führen zum selben Ende.
+- Update 2 zählt trotzdem als erledigt (`S.fw.ver = 2`, Port + Trojaner frei), angezeigt als „PIXEL-OS 1.0 · BESCHÄDIGT“. Meldung „Update 2 fehlgeschlagen – aber ein Magischer Port ist offen!“. Das alte Port-Fenster kommt nicht mehr zusätzlich.
+- **Trojaner im Display** (neu `66-trojaner.js`): Ab und zu galoppiert das Holzpferd quer durchs LCD, dahinter senkrechte orange Port-Funken – sichtbar anders als das Virus-Flackern (waagerechte Linien, rot/türkis). Erste 3 Tage alle 2–5 Stunden, danach alle 1–2 Tage, nur wenn das Display frei ist (nicht bei Snake, Fokus, Quest-Reiter, Retro-PC, Schlaf). Danach manchmal eine Sprechblase.
+- **Konsole und Logbuch:** Die Retro-PC-Konsole zeigt Zeilen des Trojaners und kennt PFERD/TROJANER/PORT. Neue Logbuch-Texte (`sagaLog`, `S.saga.log`, höchstens 200 Einträge) für Intro, Updates, Trojaner, Port und jeden Besuch – das Logbuch-Programm selbst kommt in der Ideen-Runde 1.
+- Wiedergabe: Kapitel 2 lässt sich ansehen (ändert nichts). DEV: „Fehl-Update + Trojaner + Port“ im Retro-PC-Pult, „Trojaner läuft durchs Display“ im Pixel-Update-Pult.
+- Tests: neu `tests/trojaner.test.js` (6).
+
+---
+
+## v3.325 – Story S3: Updates am Retro-PC, Updater, Wiedergabe (05.12.2026)
+
+- **Programm „Updater“** am Retro-PC (neu `69-retro-pc-updater.js`, `69-retro-pc-updater.css`): Code-Stand, Diskette kaufen, Brennen, Einlegen & Installieren. Rotes „!“ am Desktop-Symbol, wenn ein Update fällig ist. Alle Wege zum Update führen hierher (`fwModal` öffnet den Updater): Symbol im Zimmer, Shop → Gerät, Rucksack und neuer Knopf **„Update“** unter UPDATE-FUNKTIONEN im Pixel-Reiter (Kopf zeigt „UPDATE BEREIT“).
+- **B3 Brennen:** Leere 5¼″-Diskette rutscht ins Laufwerk A am Gehäuse, das Pixelmonster hüpft über die Tastatur und tippt Programmcode, Balken in 20 Stufen, rote Laufwerkslampe, Knattern, gebrannte Diskette kommt heraus.
+- **B3 Installieren:** Diskette ins Laufwerk B, im Schirm öffnet sich die PIXEL-VM mit dem Installer (Treiber-Sprüche), das Pixelmonster schaut nervös zu, Neustart „PIXEL OS 1.0“.
+- **Freischalt-Szene Schoner** (nur beim ersten Mal): Die Röhre schläft ein, dein Schoner-Text schwebt drehend über den Schirm, dann „JETZT ANSEHEN“ (startet den Bildschirmschoner) oder „WEITER“. Ersetzt das Fenster „Neu freigeschaltet!“ nach Update 1.
+- **Programm „Wiedergabe“:** Kapitel 0 (Intro) und Kapitel 1 (ganze Update-Szene) nochmal ansehen, Spielstand bleibt. Gesperrte Kapitel zeigen „???“.
+- Überspringen-Knopf in jeder Szene, Android-Zurück überspringt ebenfalls; X/DESKTOP/AUS während der Szene ausgeblendet. Kurzfassung bei „Bewegung reduzieren“.
+- Datenträger ist jetzt immer die 5¼″-Diskette (vorher Kassette/Mini-Diskette je Gehäuse). Preise, Code-Bedarf und Schonfrist unverändert. Die alten LCD-Animationen bleiben nur als Rückfall.
+- DEV: Retro-PC-Pult → Updater öffnen, Szenen Brennen/Installieren/Schoner als Wiedergabe.
+- Tests: neu `tests/updater.test.js` (6), `pixel-update.test.js` angepasst (Datenträger).
+
+---
+
+## v3.324 – Story S2: Intro „Das leere Gerät“ (Kapitel 0) (05.12.2026)
+
+- **Erster Start im Retro-PC** (neu `86-intro-vm.js`, `69-retro-pc-intro.css`): BIOS, Konsole findet keine VM und legt die PIXEL-VM an, Pixel OS 0.9 wird installiert (Balken, Treiber-Sprüche, Neustart), dann „Pixel OS wurde installiert – JETZT STARTEN“. Der Knopf zoomt in die Röhre, ein Phosphor-Blitz deckt das Spiel auf, danach folgt das bestehende Onboarding.
+- Überspringen-Knopf (zum Start-Knopf), Kurzfassung bei „Bewegung reduzieren“, Android-Zurück und X gesperrt. Bestehende Spielstände sehen das Intro nie (`S.saga.introDone`).
+- DEV: Intro im Retro-PC-Pult abspielbar (ändert nichts am Spielstand).
+- Tests: neu `tests/intro.test.js` (7). Die übrigen Tests starten ohne Intro (`window.PIXEL_NO_INTRO` in `tests/helpers/app.js`).
+
+---
+
+## v3.323 – Story S1: Story-Tabelle, neue Freischaltungen, Magischer Port (05.12.2026)
+
+- **Story-Tabelle** `STORY_STEPS` (`66-pixel-update.js`) ist jetzt die einzige Quelle für Stufen (2/4/6/8/9), Programmcode (10–50), Datenträger-Preis (80–250) und Freischaltung der fünf Pixel-Updates. `FW_STAGES`, `FW_NEED`, `FW_PRICE` werden daraus abgeleitet; ein Zwischenupdate ist eine Zeile mehr (Test). Werte unverändert.
+- **Neue Datei `66-saga.js`:** `storyUnlocked(key)` – eine Stelle für alle Freischaltungen, `sagaState()`, `sagaOnInstall(n)`.
+- **Neue Zuordnung** (Konzept `docs/26-story-konzept.md`): Update 1 → Bildschirmschoner (vorher Update 2), Update 2 → Magischer Port (vorher Update 1; ab S4 als Trojaner-Szene), Update 3 → PXY (vorher immer da), Update 4 → 3DPX (vorher immer da). Die Update-Vorschau verrät Update 2 nicht mehr (Überraschung).
+- **Spielstand:** neues Objekt `S.saga`, Migration v8, `SCHEMA_V` 8. Bestehende Spieler verlieren nichts: Port bleibt offen, wenn sie ihn hatten; PXY und 3DPX bleiben, wenn sie sie schon geöffnet oder gespielt haben; das künftige Intro wird übersprungen.
+- **Namen:** „Magische Tür“/„Magisches Tor“ heißt überall **„Magischer Port“** (Knopf „Port“), die Plakette am Retro-PC **„Consuetudo IA 13“** statt „PX 286“, das PXY-Spiel **„Pixel Runner“** statt „Pixel Hopper“ (ID `pixel-hopper` bleibt, Rekorde bleiben). Interne Namen (`portal*`, `walk*`) unverändert.
+- **Tests:** neu `tests/saga.test.js` (Tabelle, Zwischenupdate, Freischaltungen, Installation, 4 Altstände, neuer Stand, Namen); `bildschirmschoner` und `pxy-konsole` an die neue Zuordnung angepasst.
+
+---
+
 ## v3.322 – Zweite Prüfrunde: Listener-Leck beim Kuscheln behoben (05.12.2026)
 
 - **Fehler behoben – Kuscheln** (`61-training-cuddle.js`, `cuddleRun`): Jede Kuschel-Runde hängte einen `mouseup`-Listener an `window`, der nie entfernt wurde. Er meldet sich jetzt beim ersten `mouseup` nach dem Schließen des Fensters ab. Neuer Test `tests/listener-lecks.test.js` (ohne Korrektur: 3 Listener nach 3 Runden, mit Korrektur: 0).

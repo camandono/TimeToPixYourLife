@@ -1,6 +1,6 @@
 {
   "id": "pixel-hopper",
-  "name": "Pixel Hopper",
+  "name": "Pixel Runner",
   "author": "Andi (camandono)",
   "libs": ["three"],
   "entry": "src/pxy-main.ts"

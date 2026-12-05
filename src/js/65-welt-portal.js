@@ -1,9 +1,9 @@
 /* ================= MAGISCHES PORTAL (v3.257, Wunsch von Andi) =================
-   Ersetzt die Holztür des Ausflugs: Im Display öffnet sich ein rundes Funken-Tor (Pixel-Stil, LCD-Pixel), das Pixelmonster
+   Ersetzt die Holztür des Ausflugs: Im Display öffnet sich ein runder Funken-Port (Pixel-Stil, LCD-Pixel), das Pixelmonster
    wird hineingezogen (Spirale, schrumpft), und IRGENDWO auf der App öffnet sich ein zweites Portal – diesmal „echt“ gezeichnet
    (weich, leuchtend, Funkenregen) –, aus dem es herausfällt. Heimweg genauso rückwärts: draußen öffnet sich ein Portal neben
    dem Pixelmonster und saugt es ein, im Display purzelt es aus dem Pixel-Portal.
-   - Freischaltung: mit dem ersten Pixel-Update (PIXEL-OS 1.0); im Entwicklermodus sofort; wer schon draußen war, behält es.
+   - Freischaltung (v3.323): mit Update 2 (Kapitel 2, storyUnlocked('port')); im Entwicklermodus sofort; wer schon draußen war, behält es.
    - Zimmer: walkPortalDraw(ctx, open, t) – open 0…1 (0 = zu). Mitte PORTAL_POS (LCD-Pixel), Tipp-Bereich bleibt WALK_DOOR.
    - Draußen: o.portal = {x, y, R, t0, mode:'out'|'in', closeAt}; Zustände o.st 'portal' (wartet im Portal) und 'suck' (wird eingesaugt).
    Ablauf und Zeiten stehen in walkPortalTick; Zeichnen in walkPortalOverlay (über dem Pixelmonster) und walkPortalSuckDraw. */
@@ -11,11 +11,7 @@ const PORTAL_POS = { cx: WALK_DOOR.x + Math.floor(WALK_DOOR.w / 2), cy: GROUND -
 const PORTAL_CFG = { openMs: 550, popMs: 260, outCloseMs: 1300, suckMs: 950, above: 70 };
 const PORTAL_COLS = ['#ff7a00', '#ffb238', '#ffe14f', '#ff4d1a', '#fff1c2'];
 
-function portalUnlocked() {
-  if (!S) return false; if (S.dev) return true;   // Entwicklermodus: sofort
-  if ((S.stats && S.stats.walks) > 0) return true;   // wer schon draußen war, verliert nichts
-  return !!(S.fw && S.fw.ver >= 1);
-}
+function portalUnlocked() { return typeof storyUnlocked === 'function' && storyUnlocked('port'); }   // v3.323: Story-Tabelle (Kapitel 2, Update 2) – 66-saga.js
 function portalOn() { return portalUnlocked() && S.settings.magicDoor !== false; }
 
 /* ---------- Zimmer: Pixel-Portal ---------- */
@@ -123,14 +119,14 @@ function walkPortalOverlay(c, o, ts) {
     c.strokeStyle = `rgba(255,${Math.round(170 + 80 * f)},80,${f.toFixed(2)})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x - s.vx * .02, y - (s.vy + 520 * e) * .02); c.stroke(); });
   c.restore();
 }
-FAQ.push(['Was ist das Magische Tor?', 'Ab dem ersten Pixel-Update (PIXEL-OS 1.0) kann dein Pixelmonster durch ein Funken-Tor nach draußen: Es wird im Display hineingezogen und fällt irgendwo in der App aus einem zweiten Tor. Dort läuft es bis zu zehn Minuten frei herum. Zurückrufen: Sanduhr oder Tor im Display antippen. Starten: Knopf „Tor“ unter dem Display.']);
-/* Freischaltung (nach Update 1.0): Fenster mit sich öffnendem Pixel-Tor, „Jetzt ausprobieren“ startet den Ausflug. */
+FAQ.push(['Was ist der Magische Port?', 'Seit dem zweiten Pixel-Update steht ein Magischer Port offen, durch den dein Pixelmonster nach draußen kann: Es wird im Display hineingezogen und fällt irgendwo in der App aus einem zweiten Port. Dort läuft es bis zu zehn Minuten frei herum. Zurückrufen: Sanduhr oder Port im Display antippen. Starten: Knopf „Port“ unter dem Display.']);
+/* Freischaltung (nach Update 2, v3.323): Fenster mit sich öffnendem Pixel-Port, „Jetzt ausprobieren“ startet den Ausflug. */
 function portalUnlockShow() {
   if (!portalUnlocked() || (S.ui && S.ui.portalShown)) return; S.ui.portalShown = 1; save(); sfx('fanfare');
   const nm = esc((S.pet && S.pet.name) || 'Dein Pixelmonster');
   const body = openModal('Neu freigeschaltet!', `<div class="center"><canvas id="ptcv" width="32" height="32" style="width:128px;height:128px;image-rendering:pixelated;background:#1a1030;border:3px solid #000;box-shadow:4px 4px 0 #000"></canvas>
-    <p class="bigtxt">✦ MAGISCHES TOR ✦</p><p>PIXEL-OS 1.0 hat etwas im Gerät geweckt: ein Funken-Tor nach draußen. ${nm} springt hinein und fällt irgendwo in der App wieder heraus – und streift dann bis zu zehn Minuten frei herum.</p>
-    <p class="muted">Starten: Knopf „Tor“ unter dem Display. Zurückrufen: Sanduhr oder Tor im Display antippen.</p></div>
+    <p class="bigtxt">✦ MAGISCHER PORT ✦</p><p>Update 2 hat eine Lücke ins System gerissen – und sie bleibt offen: einen Funken-Port nach draußen. ${nm} springt hinein und fällt irgendwo in der App wieder heraus – und streift dann bis zu zehn Minuten frei herum.</p>
+    <p class="muted">Starten: Knopf „Port“ unter dem Display. Zurückrufen: Sanduhr oder Port im Display antippen.</p></div>
     <button class="btn ok" id="pttry" style="width:100%">Jetzt ausprobieren</button><button class="btn" id="ptlater" style="width:100%;margin-top:8px">Später</button>`);
   const cv = $('#ptcv', body), c = cv && cv.getContext('2d'), t0 = performance.now();
   const loop = () => { if (!cv || !cv.isConnected) return; c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 32, 32); c.translate(-(PORTAL_POS.cx - 16), -(PORTAL_POS.cy - 16));

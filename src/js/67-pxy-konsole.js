@@ -45,7 +45,7 @@ const PXY_GAMES = {};
 const _pxy = { down: new Set(), ax: 0, ay: 0, pax: 0, pay: 0, subs: [], game: null, gameId: '', loop: 0, last: 0, rot: false, k: 1,
   tilt: { x: 0, y: 0, tx: 0, ty: 0, bx: null, by: null, raf: 0 }, gp: { raf: 0, prev: {} }, off: [], off2: null };
 
-function pxyUnlocked() { return true; }   // später z. B. an ein Pixel-Update koppeln
+function pxyUnlocked() { return typeof storyUnlocked === 'function' && storyUnlocked('pxy'); }   // v3.323: Update 3 (Story-Tabelle, 66-saga.js); wer die PXY schon kannte, behält sie
 function pxyActive() { return typeof document !== 'undefined' && !!document.getElementById('pxy'); }
 function pxyGlareOn() { const s = (typeof S !== 'undefined' && S && S.settings) || {}; return s.pxyGlare !== false && !(typeof pfxReduced === 'function' && pfxReduced()); }
 
@@ -421,6 +421,7 @@ function pxyLock(on) {
 function pxyOpen() {
   if (!pxyUnlocked()) return; if (pxyActive()) return;
   if (typeof closeModal === 'function' && document.getElementById('mod')) closeModal();
+  if (typeof simulate === 'function') simulate();   // v3.343: Zeit bis jetzt normal rechnen, danach hält alles an, solange gespielt wird
   track('pxy_open'); document.body.classList.add('pxyopen');
   if (typeof rpcQuietBehind === 'function') rpcQuietBehind();
   if (typeof saverSysBars === 'function') saverSysBars(true);

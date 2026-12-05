@@ -24,7 +24,7 @@ function petPos() { const p = S.pet; const g = speciesGeo(p.stage, p.line); retu
 function onPet(pt, pp, pad = 2) { const g = pp.g; const dx = pt.x - pp.x, dy = pt.y - pp.y; return (Math.abs(dx) < g.brx + pad && dy > -g.bry - pad && dy < g.bottom + pad) || (Math.abs(dx) < g.rx + pad && Math.abs(dy - g.hy) < g.ry + pad); }
 function onLcdDown(pt) {
   if (typeof pfxTap === 'function' && pfxTap(pt)) return; // Pixel-FX mit Tipp-Interaktion (v3.170: „illuminati“ – OK/ABBRECHEN)
-  if (typeof walkLcdTap === 'function' && walkLcdTap(pt)) return; // v3.172: Magisches Tor – Schließen-Knopf, sonst Tipp schlucken
+  if (typeof walkLcdTap === 'function' && walkLcdTap(pt)) return; // v3.172: Magischer Port – Schließen-Knopf, sonst Tipp schlucken
   if (typeof fwLcdTap === 'function' && fwLcdTap(pt)) return; // v3.184: Pixel-Update-Symbol
   if (danceTapStop(pt)) return;  // Tanz läuft: Antippen beendet ihn
   if (toyTapHit(pt)) return;     // Spielzeug getroffen: Ball schießen / hüpfen
@@ -116,7 +116,7 @@ function render() {
   if (!p) { drawMenuBar(ctx); if (FRAME % 12 < 8) { const eb = new PixBuf(); eb.ell(0, 0, 7, 9, '#ffffff'); eb.outline('#8a80a0'); eb.draw(ctx, 40, 34); txt(ctx, '?', 38, 31, '#8a80a0'); } txt(ctx, 'TIPP!', 30, 52, '#1a1030'); return; }
   if (S.trip && !p.dead) { drawAway(ctx); drawMenuBar(ctx); return; }
   if (S.focus && p.stage > 0 && !p.dead && !(anim && anim.type === 'evolve')) { drawStudy(ctx, p); drawMenuBar(ctx); return; }
-  if (S.walk && p.stage > 0 && !p.dead && typeof walkRoomTick === 'function' && walkRoomTick(ctx, p)) return; // v3.172: Magisches Tor – Zimmer-Phasen (65-welt-ausflug.js)
+  if (S.walk && p.stage > 0 && !p.dead && typeof walkRoomTick === 'function' && walkRoomTick(ctx, p)) return; // v3.172: Magischer Port – Zimmer-Phasen (65-welt-ausflug.js)
   p.poops.forEach((q, i) => { drawSpr(ctx, 'poop', q.x - 2, q.y - 9, ['#8a5a2a']); if ((FRAME + i) % 6 < 3) { P(ctx, q.x + 1, q.y - 12, '#9a9a9a'); P(ctx, q.x + 3, q.y - 13, '#9a9a9a'); } else { P(ctx, q.x + 2, q.y - 12, '#9a9a9a'); P(ctx, q.x, q.y - 13, '#9a9a9a'); } });
   if (p.stage > 0 && !p.dead && typeof sceneTick === 'function') { sceneTick(); if (_scn.id) { drawSceneFrame(ctx, p); if (typeof weatherFront === 'function') weatherFront(ctx, null); drawMenuBar(ctx); return; } }
   if (p.stage === 0) {

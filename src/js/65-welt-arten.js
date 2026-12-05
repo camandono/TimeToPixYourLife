@@ -1,5 +1,5 @@
 /* ================= AUSSEN-ARTEN: FRIEDLICH · ZERSTÖRUNG (v3.269) =================
-   Wunsch von Andi: Die Animationen DRAUSSEN (Magisches Tor) sollen nach Art getrennt und je Art ein- und ausschaltbar sein –
+   Wunsch von Andi: Die Animationen DRAUSSEN (Magischer Port) sollen nach Art getrennt und je Art ein- und ausschaltbar sein –
    auch für spätere Updates. Es gibt dafür EINE Stelle (diese Datei); die Animationen selbst bleiben, wo sie sind.
    Arten:
      basis        – Laufen, Springen, Gesten (walk, hop2, look, wave, sit, yawn, hop, stretch, scratch, whistle, edge, gaze, count,

@@ -59,7 +59,7 @@
 | Pixel-Update (`66-pixel-update.js`, `fwOnEvent` in `track()`, Migration v2 in `30-state.js`) | `pixel-update` (ohne jsdom), `state` |
 | Polaroid (`99-polaroid.js`, `56-polaroid-data.js`, `57-polaroid.css`) | `polaroid` (ohne jsdom), `walk` |
 | Töne, Lautstärke-Stufen, Ruhezone (`31-audio.js`, `PS`/`psnd` in `64-…`, Einstellung in `84-…`) | `sound` (ohne jsdom), `toy-tap`, `pixel-life` |
-| Magische Tür / Leben draußen, Golf, DEV-Reiter „Draußen“ (`65-welt-ausflug.js`, `walkCheer` in `grantHabit`, `95-dev-pixel-menu.js`) | `walk` (ohne jsdom), `walk-blase` (ohne jsdom), `habits`, `dev-content` |
+| Magischer Port / Leben draußen, Golf, DEV-Reiter „Draußen“ (`65-welt-ausflug.js`, `walkCheer` in `grantHabit`, `95-dev-pixel-menu.js`) | `walk` (ohne jsdom), `walk-blase` (ohne jsdom), `habits`, `dev-content` |
 | Start, Hooks, Laufzeit (`01-runtime.js`, `90-loop-boot.js`) | `runtime`, `state` |
 | Benachrichtigungen, Android-Teile (`native/`, `capacitor.config.json`, Workflow) | `notification` |
 | Standort, Berechtigungen, Wetter-Ort (`64-help-permissions-sounds.js`: `geoGet`, `63-…`: Wetter) | `geo` |
@@ -132,6 +132,7 @@ Im **selben Commit** wie die Code-Änderung:
 - Neuer `localStorage`-Schlüssel, neues Zustand-/Render-/Hook-Muster → `docs/04-spielstand.md` und `docs/02-architektur.md` aktualisieren.
 - Schuld abgebaut oder neu geschaffen → Abschnitt „Bekannte Schulden“ in `docs/02-architektur.md` aktualisieren, `node scripts/lint.js --update` laufen lassen (Baseline kleiner, nie größer).
 - Behauptungen in der Doku nie aus dem Gedächtnis ändern — im Code nachprüfen.
+- **Neue Funktionen prüfen, ob sie zum Story-Konzept passen, und das Konzept bei Änderungen mitpflegen** (`docs/26-story-konzept.md`: Status-Tabelle, Offene Punkte, Ideenliste).
 
 ## 9. Einheitliche Begriffe (Glossar)
 

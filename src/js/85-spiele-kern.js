@@ -10,6 +10,9 @@
  *  - STATISTIK + MEDAILLEN: S.gameStats[id] = {plays, best, last, total, medal, at}. Bronze/Silber/Gold je Spiel (GAME_META.medals),
  *    jede Medaille gibt EINMALIG einen kleinen Münz-Bonus außerhalb des Spiele-Tagesdeckels. Die alten Bestwerte S.stats.bestX bleiben
  *    (Erfolge wie „Fangkünstler“ hängen daran).
+ *  - v3.327: GAME_META ist zugleich der App-Teil des Spiele-Registers (85-spiele-register.js). Optionale Felder: scoreKind
+ *    ('high' Standard), scoreVer (1 Standard). Entfernte Spiele gehören NICHT hierher (sonst zählen sie bei Medaillen und
+ *    Spiel des Tages), sondern in GAME_RETIRED.
  * Snake läuft auf dem Gerätedisplay und hat eigene Bereit-/Pause-Phasen (85-spiele-snake-lcd.js), nutzt aber Sitzung und Statistik. */
 const GAME_META = {
   catch: {name: 'Pixel-Regen', unit: 'Punkte', best: 'bestCatch', medals: [12, 35, 70]},

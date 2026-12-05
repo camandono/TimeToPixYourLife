@@ -87,7 +87,7 @@ function renderMs() { return restlessOn() ? RESTLESS.renderMs : 120; }
 const _life = { lane: -1, item: null, lastEnd: 0, nextIdle: 0, nextSceneCheck: 0, lastScene: 0, sceneAt: {}, input: 0, hidden: 0, tiltHeld: 0, timers: [], booted: false };
 
 function lifeOn() { return !!(S && S.settings && S.settings.life !== false); }
-/* v3.267: Pixelmon ist draußen (Magisches Tor) → in der Pixel-Welt passiert NICHTS (keine Besuche, Szenen, Reaktionen, Sprüche, Reiter-Animationen). Eine Stelle für alle Auslöser. */
+/* v3.267: Pixelmon ist draußen (Magischer Port) → in der Pixel-Welt passiert NICHTS (keine Besuche, Szenen, Reaktionen, Sprüche, Reiter-Animationen). Eine Stelle für alle Auslöser. */
 function pixelWorldPaused() { return !!(S && S.walk); }   // Funktion (hochgezogen): boot() läuft schon vor Datei 99
 function lifeItem(id) { return typeof devPixelContentById === 'function' ? devPixelContentById(id) : null; }
 function lifeItemByHandler(h) { return DEV_PIXEL_CONTENT.find(it => it.handler === h && it.runner === 'pfx') || null; }
@@ -96,7 +96,7 @@ function lifeMeta(id) { return LIFE_META[id] || { tilt: 'yield', snd: null }; }
 /* Läuft gerade etwas, das kein Pixelmon-Verhalten verträgt? (unabhängig von _pfx selbst) */
 function lifeBusy() {
   if (typeof screenCovered === 'function' && screenCovered()) return true;                     // v3.257: Retro-PC/verborgen – nichts im Hintergrund
-  if (S && S.walk) return true;                                                              // Magisches Tor (v3.172): Pixelmon ist draußen, keine Zimmer-Reaktionen
+  if (S && S.walk) return true;                                                              // Magischer Port (v3.172): Pixelmon ist draußen, keine Zimmer-Reaktionen
   if (typeof sceneActive === 'function' && sceneActive()) return true;                       // alte Tagesszenen (62)
   if (typeof discoOn !== 'undefined' && discoOn) return true;
   if (typeof bsodOn !== 'undefined' && bsodOn) return true;

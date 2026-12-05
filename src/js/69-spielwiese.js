@@ -3,7 +3,7 @@
    damit Zerstörung und Pixelmonster stabile Elemente sehen). „✏️ Bauen“ bricht die Zerstörung ab und geht zurück.
    Programm „Spielwiese“ im Retro-PC (PX-OS): Der PC geht aus und es erscheint eine leere Vollbild-Fläche (ohne Reiter-Leiste und
    ohne Android-Leisten). Oben eine kleine Werkzeugleiste: Elemente gezielt erzeugen (Knopf, Kachel, Shop-Item, Panel, Chip, Text)
-   oder „🎲 ×10“ zufällig; „👾“ holt das Pixelmonster heraus (Magisches Tor), „🎮“ öffnet den Battle Controller,
+   oder „🎲 ×10“ zufällig; „👾“ holt das Pixelmonster heraus (Magischer Port), „🎮“ öffnet den Battle Controller,
    „🧹“ leert, „↺“ lädt die letzte Szene, „‹ PX-OS“ führt zurück in den PC. Die Elemente lassen sich mit dem Finger verschieben.
    Technik: Die Spielwiese wird IN #view gezeichnet (renderView → playRender, 42-render-shell.js) und benutzt dieselben Klassen wie die
    App (.btn, .mt, .shopit, .panel, .chip …) – Zerstörung, Physik und Pixelmonster wirken dort ohne Sonderlogik.

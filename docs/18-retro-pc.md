@@ -103,10 +103,36 @@ Weitere offene Punkte:
 - **Konsole** unten auf dem Desktop (`rpcConHtml`, `rpcConStart`, `rpcConCmd`): lustige Codes/Hinweise laufen durch, Eingabe mit Befehlen HILFE, VER, ZEIT, DATUM, NAME, CLS – Platzhalter für spätere Funktionen. Nichts wird gespeichert.
 
 ## v3.297 (Andi): wie ein echter alter PC
-- **Aufbau** (`rpcModal`): Fenster-Titelleiste `.rpcwin` (blau wie Windows 3.x, Titel `#rpctitle`, **X** `#rpcx` = `rpcExit`) · beiger Röhrenmonitor `.rpcmonc` mit dickem Rahmen um `#rpcglass` · Knopfleiste `.rpcctl` **unten am Monitorrahmen**: ‹ DESKTOP · GRÜN/BERNSTEIN · Typenschild „PIXEL YOU / PX-OS“ · Drehregler (Deko) · Betriebs-LED · AUS/EIN · darunter das Rechnergehäuse `.rpcbase` mit zwei 5¼"-Laufwerken, Plakette „PX 286“ und rotem Netzschalter `#rpcpwr` · Tastatur wie bisher. Vorbild: IBM PC 5150 (Monitor auf dem Gehäuse, Netzschalter rechts, beige).
+- **Aufbau** (`rpcModal`): Fenster-Titelleiste `.rpcwin` (blau wie Windows 3.x, Titel `#rpctitle`, **X** `#rpcx` = `rpcExit`) · beiger Röhrenmonitor `.rpcmonc` mit dickem Rahmen um `#rpcglass` · Knopfleiste `.rpcctl` **unten am Monitorrahmen**: ‹ DESKTOP · GRÜN/BERNSTEIN · Typenschild „PIXEL YOU / PX-OS“ · Drehregler (Deko) · Betriebs-LED · AUS/EIN · darunter das Rechnergehäuse `.rpcbase` mit zwei 5¼"-Laufwerken, Plakette „Consuetudo IA 13“ und rotem Netzschalter `#rpcpwr` · Tastatur wie bisher. Vorbild: IBM PC 5150 (Monitor auf dem Gehäuse, Netzschalter rechts, beige).
 - **AUS** schaltet den PC jetzt aus (`rpcPower(false)`, Knopf heißt dann **EIN**), der rote Netzschalter ebenso. Schließen nur noch über **X** oder Android-Zurück.
 - **Fehler behoben:** Die alte Leiste hieß `.rbar` – dieselbe Klasse ist global ein Fortschrittsbalken (`30-v2-components.css`, `background:#fff`). Darum lagen GRÜN und AUS auf Weiß. Die Klasse gibt es im Retro-PC nicht mehr (Test prüft das).
 - **Kontrast:** Knöpfe dunkler Kunststoff mit heller Schrift, Typenschild/Plakette dunkel auf Beige, Titel weiß auf Blau – alles ≥ 4,5:1 (Test `retro-pc` rechnet die WCAG-Werte nach).
 - **Konsole** (C:\PX>) nimmt 45 % der Bildschirmhöhe ein (mind. 120 px); bei wenig Höhe (Querformat) 40 %, Rechnergehäuse ausgeblendet.
 - Sperren, Einstellungen und Mehr-Kachel unverändert (`rpcModal`, IDs `#rpc`, `#rpcglass`, `#rpcscr`, `#rpcback`, `#rpcphos`, `#rpcoff`, `#rpctitle` bleiben).
 
+
+## v3.324 – Intro „Das leere Gerät“ (Story-Kapitel 0, `86-intro-vm.js`)
+
+- Der **allererste Start** öffnet den Retro-PC im Intro-Modus (`_rpc.intro`, Klasse `#rpc.intro`): X, DESKTOP, GRÜN und AUS sind ausgeblendet, der Netzschalter reagiert nicht, Android-Zurück ist gesperrt (`appBack` → `introActive()`), `rpcExit` geht nicht.
+- Ablauf: Einschalten wie immer (`rpcBoot`) → statt Desktop `introRun`: Konsole tippt `VM LIST` („Keine virtuelle Maschine gefunden“), `VM NEU PIXEL-VM`, `VM START PIXEL-VM` → Fenster **PIXEL-VM** springt im Schirm auf (Windows-3.x-Rahmen, darin Pixel OS in Lila/Gelb) → Setup mit 20 Balken-Segmenten und Treiber-Sprüchen → Neustart-Zeilen → **„Pixel OS wurde installiert – JETZT STARTEN“** (wackelndes Ei, pulsierender Knopf).
+- **B2 Zoom:** `introGo` skaliert das ganze `#rpc` um die Mitte des Röhrenschirms (Variablen `--izs/--izx/--izy`), kurz vor dem Ende blendet die Phosphor-Schicht `#introflash` auf (eigene Ebene am `<body>`, nicht im skalierten Bereich), darunter schließt sich der Retro-PC, dann blendet die Schicht ab → Onboarding (`welcome`).
+- **Überspringen** (Knopf unten rechts) springt zu „JETZT STARTEN“; starten muss man selbst. **Bewegung reduzieren:** alle Zeilen sofort, kein Aufspringen, kein Zoom – kurzes Ausblenden.
+- Dauer ohne Überspringen etwa 12 Sekunden (BIOS ~2,5 s, Konsole ~4 s, Setup ~4 s, Neustart ~1,5 s) plus Zoom 1,3 s.
+- DEV: Retro-PC-Pult → „Intro … abspielen“ (`rpcDev('intro')` → `introStart({replay: true})`, ändert den Spielstand nicht).
+
+## v3.325 – Updater und Wiedergabe (Story S3, `69-retro-pc-updater.js`)
+
+- Zwei neue Programme auf dem Desktop: **Updater** (`upd`, Symbol 5¼″-Diskette, rotes „!“ wenn `fwShowBtn()`) und **Wiedergabe** (`rep`, Film mit Play). `rpcRender` gibt sie an `updRender`/`repRender` weiter, Knöpfe tragen `data-upd` (Klick-Verteilung in `rpcModal`).
+- `_rpc.after = {app, then}`: Programm, das nach dem Einschalten statt des Desktops startet (`rpcBootDone`). So öffnet `updOpen()` den PC direkt im Updater; `fwModal()` ruft nur noch `updOpen()`.
+- **Brennen:** `fwBurn` → `updBurnScene` → Diskette ins Laufwerk A (`.upddisk` im ersten `.rpcslot`, CSS-Fahrt in 9 Stufen), Tastatur an, `rpcMon(true, {list, alive})` tippt Programmcode (eigene Satzliste der Reihe nach, sonst wie „Monster tippt“), Balken 20 Stufen über 7,2 s, Laufwerkslampe (`.rpcslot.busy`) + Knattern, Auswurf mit grünem Etikett → `fwBurnDone`.
+- **Installieren:** `fwInstall` → `updInstallScene` → Diskette ins Laufwerk B, PIXEL-VM-Fenster (gleiche Klassen `.ivm` wie das Intro), nervöses Pixelmonster unten links, Neustart-Zeilen → `fwInstallDone(true)` (zeigt dann kein Fenster, gibt den Story-Schritt zurück).
+- **Freischalt-Szenen** stehen in `UPD_SCENES` (Schlüssel = `STORY_STEPS[].scene`). Bisher `upd_saver`: Röhre dunkelt ab (Zzz), Schoner-Text schwebt 5,2 s drehend über den Schirm, dann Karte mit „JETZT ANSEHEN“/„WEITER“. Schritte ohne eigene Szene zeigen ihr altes Fenster nach dem Verlassen.
+- Während einer Szene: `#rpc.updbusy` blendet X/DESKTOP/AUS aus, `rpcExit` geht nicht, „ÜBERSPRINGEN ›“ und Android-Zurück (`appBack` → `updSkip`) springen ans Ende des Abschnitts. Querformat: Gehäuse wird für die Szene schmal eingeblendet, Überspringen sitzt oben.
+- `rpcTyping()` ersetzt die Abfrage `RPC_TYPING.includes(app)`: beim Brennen tippt die Tastatur auch im Updater.
+- DEV-Pult Retro-PC: Updater öffnen, Szene Brennen/Installieren/Schoner (alle als Wiedergabe, ändern nichts).
+
+## v3.326 – Kapitel 2 im Updater (Fehl-Update, Trojaner, Port)
+
+- Ist der Story-Schritt `fails` (Update 2), bleibt der Installer bei 99 % stehen: `updStall` (Block zuckt, `#rpcglass.updglitch`, rote Paket-Zeile, Pixelmonster `.scared`) → `updHorse` (Holzpferd `.updhorse` springt per CSS-Bogen von Laufwerk B in die VM, Ziel über `--hx/--hy`) → `updError` (FEHLER 0x02, hier wird `fwInstallDone(true)` aufgerufen) → `updPort` (32×32-Canvas mit `walkPortalDraw`, vierfach vergrößert) → `updPortEnd` (Karte). Zeiten in `UPD_FAIL_MS`.
+- Überspringen/Zurück in jeder dieser Phasen → `updPortEnd` (holt das Installieren nach, wenn es noch nicht passiert ist). Kurzfassung bei „Bewegung reduzieren“: direkt die Karte mit stehendem Port, kein Pferd.
+- Konsole: Zeilen aus `trojanConLines()` mischen sich nach Kapitel 2 unter `RPC_CON_LINES`; Befehle PFERD, TROJANER, HOLZPFERD, PORT (`trojanConCmd`).

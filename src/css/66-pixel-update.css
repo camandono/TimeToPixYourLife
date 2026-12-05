@@ -1,12 +1,5 @@
 /* v3.184 Pixel-Update: Fenster */
 .fwver{font-family:'Press Start 2P',monospace;font-size:14px;margin:4px 0 2px}
-.fwwarn{color:#ff3d3d;font-weight:bold}
-.fwstep{border:3px solid #000;padding:8px 10px;margin:8px 0;background:var(--panel)}
-.fwstep.ok{border-color:#3fbf55}
-.fwstep b{display:block;margin-bottom:6px}
-.fwstep p{margin:0 0 6px}
-.fwbar{height:12px;border:2px solid #000;background:#2a1a40;margin:4px 0}
-.fwbar i{display:block;height:100%;background:#3fbf55}
 @keyframes fwshake{0%,100%{translate:0 0}20%{translate:-3px 1px}40%{translate:3px -1px}60%{translate:-2px 0}80%{translate:2px 1px}}
 .device.fwshake{animation:fwshake .36s steps(6)}
 .fwico{image-rendering:pixelated;width:42px;height:auto;flex:0 0 auto}

@@ -1,5 +1,5 @@
 /* ================= AUSBRUCH IN DIE ECHTE WELT (v3.308, Wunsch von Andi) – nur Entwicklermodus =================
-   Das Magische Tor wurde schon durchquert, das Pixelmonster ist draußen. Jetzt der nächste Schritt: Es springt (erst nach oben,
+   Der Magische Port wurde schon durchquert, das Pixelmonster ist draußen. Jetzt der nächste Schritt: Es springt (erst nach oben,
    dann auf DICH zu, immer größer) gegen das echte Glas des Handys. Erster Aufprall: kleine Risse, es prallt benommen zurück.
    Zweiter Anlauf: das Glas zerspringt, Scherben fliegen dir entgegen, ein Loch entsteht. Das Pixelmonster rutscht durchs Loch
    und kommt als 3D-FIGUR heraus (dieselben Bauteile wie 3DPX: `_dpx.drv.buildPixelmonDriver`, Farben `DPX_COL`) – nach der
@@ -10,7 +10,7 @@
    - Ebenen (alle pointer-events: none, die App bleibt bedienbar): Rück-Leinwand (Loch, Pixel-Sprite, Risse) · WebGL-Leinwand
      (3D-Figur, durchsichtig) · Vorder-Leinwand (Scherben, Funken, Blitze). Dazu ein kleiner ■-Knopf oben rechts (Esc geht auch).
    - Die 2D-Figur draußen ist währenddessen unsichtbar (`o.hidden`) und wird danach per `walkPoof` zurückgesetzt. Endet der
-     Ausflug (Tor zu, Zeit um), räumt die Animation sofort auf.
+     Ausflug (Port zu, Zeit um), räumt die Animation sofort auf.
    - Zeiten (Sekunden) stehen in AUSB; die Verweildauer der 3D-Figur ist AUSB.stay (v3.310: 10,4 s). Auftauchen (v3.311, 2,3 s): Spähen → Ducken → Absprung mit Salto → Landung (AUSB.eCrouch/eBlast/eImpact). Szenen der Figur: AUSB_ACT, Sprechblasen AUSB_SAY, Emotes AUSB_EMO. */
 const AUSB = { crouch: .6, hit1: 1.45, rec1: 2.25, crouch2: 2.85, hit2: 3.4, brk: 3.75, shrink: 4.3, emerge: 4.55, emergeDur: 2.3, eCrouch: .6, eBlast: 1.0, eImpact: 1.75, stay: 10.4, leaveDur: .85, closeDur: .8 };
 let _ausb = null;

@@ -16,7 +16,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 
 ## 2. Bestand
 
-- **84 Testdateien** in `tests/` (Stand v3.322), **594 Tests** (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
+- **95 Testdateien** in `tests/` (Stand v3.341), **656 Tests** (v3.342: 657; zwei PXY-Schutz-Tests durch einen Pause-Test ersetzt) (v3.341: 656) (v3.340: 654) (v3.339: 653) (v3.338: 652) (v3.337: 651) (v3.336: 649 Tests) (v3.335: 93 Dateien, 646 Tests) (v3.328: 89 Dateien, 629 Tests) (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
 - Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
 - Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
 
@@ -47,6 +47,27 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 12:50 | v3.321 | `npm run verify` | 593/593 grün |
 | 05.12. 12:58 | v3.322 | Kuschel-Test ohne Korrektur (Reproduktion) | 1 rot (3 statt 0 Listener) – erwartet |
 | 05.12. 13:00 | v3.322 | `npm run verify` | 594/594 grün |
+| 05.12. 15:20 | v3.323 | `npm run verify` | 604/604 grün (neu: `saga.test.js`, 10 Tests; `bildschirmschoner`, `pxy-konsole` angepasst) |
+| 05.12. 16:30 | v3.324 | `npm run verify` | 611/611 grün (neu: `intro.test.js`, 7 Tests) |
+| 05.12. 17:30 | v3.325 | `npm run verify` | 617/617 grün (neu: `updater.test.js`, 6 Tests; `pixel-update` angepasst) |
+| 05.12. 18:30 | v3.326 | `npm run verify` | 623/623 grün (neu: `trojaner.test.js`, 6 Tests) |
+| 05.12. 19:00 | v3.327 | `npm run verify` | 628/628 grün (neu: `spiele-register.test.js`, 5 Tests) |
+| 05.12. 19:20 | v3.328 | `npm run verify` | 629/629 grün (+1 Gameboard-Test) |
+| 05.12. 17:25 | v3.329 | `npm run verify` | 634/634 grün (+5 `quests-clean.test.js`) |
+| 05.12. 17:55 | v3.330 | `npm run verify` | 635/635 grün (+1 Q2-Test, Reihenfolge jetzt exakt inkl. Einklappen) |
+| 05.12. 18:25 | v3.331 | `npm run verify` | 636/636 grün (+1 Q3-Test) |
+| 05.12. 18:55 | v3.332 | `npm run verify` | 637/637 grün (+1 Q4-Test) |
+| 05.12. 19:25 | v3.333 | `npm run verify` | 639/640, `trojaner.test.js` an Update-Start-Eintrag angepasst, Datei danach grün |
+| 05.12. 19:50 | v3.334 | `npm run verify` | 643/643 grün (+3 `build-log.test.js`) |
+| 05.12. 20:20 | v3.335 | `npm run verify` | 646/646 grün (+3 `holzpferd.test.js`) |
+| 05.12. 21:00 | v3.336 | `npm run verify` | 649/649 grün (+3 `pxy-modus.test.js`) |
+| 05.12. 22:00 | v3.337 | `npm run verify` | 651/651 grün (+2 `pxy-modus.test.js`: Hochfahren, CD-Laufwerk) |
+| 05.12. 22:40 | v3.338 | `npm run verify` | 652/652 grün (+1 `pxy-modus.test.js`: Gaming-Room) |
+| 05.12. 23:10 | v3.339 | `npm run verify` | 653/653 grün (+1 `pxy-modus.test.js`: 3D-Scan) |
+| 05.12. 23:40 | v3.340 | `npm run verify` | 654/654 grün (+1 `pxy-modus.test.js`: Finale) |
+| 05.12. 19:40 | v3.343 | `npm run verify` | 656/656 grün (PXY: normal + Vollbild-Pause statt Schutz; Kurve mit neuen Diskettenpreisen) |
+| 05.12. 19:20 | v3.342 | `npm run verify` | 657/657 grün (+1 `pxy-modus.test.js`: Mindest-Tage; `audit-kurve` prüft Update-Tage) |
+| 06.12. 00:10 | v3.341 | `npm run verify` | 656/656 grün (+1 `audit-kurve.test.js`, +1 `pxy-modus.test.js`: Schutz nur bei sichtbarem Modus) |
 | 05.12. 13:15 | v3.322 | GitHub-Workflow „APK bauen“ auf dem Branch | **grün** (Lauf 47521060662) |
 
 Zusätzlich Sichtprüfung in Chromium (Playwright, 400×800): Bereit-Schicht, Pause, Ergebnis-Fenster, Spielkarten, Pixel-Regen, Pixel-Hopser – keine JS-Fehler.

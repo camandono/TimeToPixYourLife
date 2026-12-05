@@ -3,7 +3,7 @@
 Monster-Habit-Tracker im 90er-Pixelstil (Vanilla JS, verpackt mit Capacitor als Android-App).
 
 ## Spielkonzept
-Du erledigst echte Gewohnheiten als **Quests** und ziehst damit dein **Pixelmonster** groß – vom Ei bis Stufe 10. Es hat Bedürfnisse (Hunger, Laune, Hygiene, Energie, Gesundheit), will gefüttert, gebadet und bespielt werden. Schlechte Gewohnheiten treten als **Gegner in der Arena** an. Dazu kommen **fünf Minispiele** mit Medaillen (Pixel-Regen, Stick Bridge, Pixel-Snake, Pixel-Schnitt, Pixel-Hopser), Ausflüge durchs Magische Tor, Shop, Deko, Tagebuch, Statistik, Finanzen und Fokus-Timer. Alles offline, Daten bleiben auf dem Gerät.
+Du erledigst echte Gewohnheiten als **Quests** und ziehst damit dein **Pixelmonster** groß – vom Ei bis Stufe 10. Es hat Bedürfnisse (Hunger, Laune, Hygiene, Energie, Gesundheit), will gefüttert, gebadet und bespielt werden. Schlechte Gewohnheiten treten als **Gegner in der Arena** an. Dazu kommen **fünf Minispiele** mit Medaillen (Pixel-Regen, Stick Bridge, Pixel-Snake, Pixel-Schnitt, Pixel-Hopser), Ausflüge durch den Magischen Port, Shop, Deko, Tagebuch, Statistik, Finanzen und Fokus-Timer. Alles offline, Daten bleiben auf dem Gerät.
 Mehr: [`docs/GAMEPLAY_SYSTEMS.md`](docs/GAMEPLAY_SYSTEMS.md).
 
 ## Schnellstart
@@ -48,7 +48,7 @@ Alle Projektunterlagen liegen im Ordner `docs/`:
 | [`docs/09-algorithmen.md`](docs/09-algorithmen.md) | Detaillierte Algorithmen: `simulate`, XP, Münzen, Bindung, Quests, Arena, Loot, Garten, Wetter, Fokus, Tagebuch, Backup, … |
 | [`docs/11-konzept-verbesserungen.md`](docs/11-konzept-verbesserungen.md) | **Konzept v3.157:** geprüfte Bewertung des Fremdkonzepts + Plan (Pixelmon-Auslöser anbinden, Display-Effekte im Spiel, Lebendigkeit-Regler, Quests runder) |
 | [`docs/10-sprechblasen.md`](docs/10-sprechblasen.md) | Sprechblasen, Babysprache, Quest-Schild |
-| [`docs/12-welt-ausflug.md`](docs/12-welt-ausflug.md) | Magische Tür, Leben draußen, Golf |
+| [`docs/12-welt-ausflug.md`](docs/12-welt-ausflug.md) | Magischer Port, Leben draußen, Golf |
 | [`docs/13-konzept-naechste-features.md`](docs/13-konzept-naechste-features.md) | Konzept A–E (Pixel-Update, Sounds, Polaroid, Golf, Ausflug) |
 | [`docs/14-arbeitsprotokoll.md`](docs/14-arbeitsprotokoll.md) | Protokoll laufender (geplanter) Aufträge |
 | [`docs/15-offene-fragen.md`](docs/15-offene-fragen.md) | Offene Fragen an Andi mit Annahmen |

@@ -119,7 +119,7 @@ function triggerShake(src) {
 }
 window.addEventListener('devicemotion', e => {
   const a = e.accelerationIncludingGravity || e.acceleration; if (!a || a.x == null) return;
-  const t = now(); const cur = [a.x, a.y, a.z]; if (_shk.prev) { const d = Math.abs(cur[0] - _shk.prev[0]) + Math.abs(cur[1] - _shk.prev[1]) + Math.abs(cur[2] - _shk.prev[2]); if (d > 22) { _shk.hits = _shk.hits.filter(x => t - x < 900); _shk.hits.push(t); if (_shk.hits.length >= 4) { _shk.hits = []; if (!(S && S.walk)) triggerShake('motion'); /* v3.259: draußen (Magisches Tor) reagiert nur das Pixelmonster draußen (walkMotion), nicht das Display */ } } }
+  const t = now(); const cur = [a.x, a.y, a.z]; if (_shk.prev) { const d = Math.abs(cur[0] - _shk.prev[0]) + Math.abs(cur[1] - _shk.prev[1]) + Math.abs(cur[2] - _shk.prev[2]); if (d > 22) { _shk.hits = _shk.hits.filter(x => t - x < 900); _shk.hits.push(t); if (_shk.hits.length >= 4) { _shk.hits = []; if (!(S && S.walk)) triggerShake('motion'); /* v3.259: draußen (Magischer Port) reagiert nur das Pixelmonster draußen (walkMotion), nicht das Display */ } } }
   _shk.prev = cur;
 });
 function drawShaken(ctx, p, g, at) {

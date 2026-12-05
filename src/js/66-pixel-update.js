@@ -3,7 +3,9 @@
    - Fällig: sobald das Pixelmonster Stufe 2/4/6/8/9 erreicht und das Gerät noch nicht so weit ist (immer nur das nächste).
    - Programmcode sammelt man von Anfang an (Vorrat): Quest leicht 1 · mittel 2 · schwer/episch 3 Zeilen, Gegner widerstanden 1,
      Boss besiegt 5. Rückgängig gemachte Quests ziehen ihre Zeilen wieder ab. Brennen verbraucht den Bedarf, der Rest bleibt.
-   - Leerer Datenträger: Konsole → Pixel-Kassette, Ei → Mini-Diskette (nur die Optik, gleiches Gerät). Preis steigt je Version.
+   - Leerer Datenträger: seit v3.325 immer eine 5¼″-Diskette für den Retro-PC (vorher Pixel-Kassette/Mini-Diskette). Preis steigt je Version.
+   - Seit v3.325 (Etappe S3): Brennen und Installieren laufen als Szene am Retro-PC (69-retro-pc-updater.js, Programm „Updater“).
+     Die LCD-Animationen unten bleiben nur als Rückfall, wenn der Updater fehlt (z. B. in Einzeltests).
    - Schonfrist 3 Tage (ruht bei Pixelmon-Pause). Danach: Virus = nur Optik – dauerhaftes, maßvolles Flackern im LCD
      (FW_VIRUS_CFG, höchstens 3 Wechsel/s, sanft bei „Bewegung reduzieren“). Das Pixelmonster bemerkt es selten.
    - Schritt 2 (v3.186): Brenn-Animation im LCD (fw-burn), Einstecken außen am Gehäuse (Kassette von oben / Diskette von der Seite),
@@ -11,16 +13,36 @@
    - Schritt 3 (v3.187): Feld im Shop → Gerät (fwShopHtml), Bereich „Gerät“ im Rucksack (fwBagHtml), Erfolge, FAQ.
    Spielstand: S.fw = { ver, due, dueAt, code, blank, ready, virusSince, said } · Migration v2 schenkt bestehenden Spielständen
    die Updates passend zur Stufe. Doku: docs/13-konzept-naechste-features.md (A). */
-const FW_STAGES = [2, 4, 6, 8, 9];                       // Update n wird fällig bei Stufe FW_STAGES[n-1]
-const FW_NEED = [10, 20, 30, 40, 50];                    // Codezeilen je Update
-const FW_PRICE = [80, 120, 160, 200, 250];               // leerer Datenträger je Update
+/* v3.323: STORY-TABELLE – die EINZIGE Quelle für Stufen, Programmcode, Preis und Freischaltung der Updates (docs/26-story-konzept.md, §4).
+   Ein Zwischenupdate ist eine Zeile mehr: ver fortlaufend, stage aufsteigend. unlock = Schlüssel für storyUnlocked() (66-saga.js),
+   show = Fenster nach der Installation, teaser = Vorschau im Update-Feld, os = Pixel-OS-Version danach, fails = Update scheitert (Kapitel 2, Trojaner – Szene ab S4). */
+const STORY_STEPS = [
+  { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver', minDay: 3,  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
+  { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port', minDay: 12,  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
+  { ver: 3, stage: 6, need: 30, price: 130, name: 'PXY',     os: '3.0', unlock: 'pxy', minDay: 35,    scene: 'upd_pxy',    teaser: 'PXY' },
+  { ver: 4, stage: 8, need: 40, price: 150, name: '3DPX',    os: '4.0', unlock: 'dpx', minDay: 70,    scene: 'upd_dpx',    teaser: '3DPX' },
+  { ver: 5, stage: 9, need: 50, price: 170, name: 'Finale',  os: '5.0', unlock: 'finale', minDay: 90, scene: 'upd_finale' }
+];
+const FW_STAGES = STORY_STEPS.map(s => s.stage);         // Update n wird fällig bei Stufe FW_STAGES[n-1]
+const FW_NEED = STORY_STEPS.map(s => s.need);            // Codezeilen je Update
+const FW_PRICE = STORY_STEPS.map(s => s.price);          // leerer Datenträger je Update
+const FW_OS0 = '0.9';                                    // Pixel OS vor dem ersten Update
+/* Vorschau im Update-Feld: was das nächste Update freischaltet. Update 2 (Trojaner) und das Finale bleiben eine Überraschung (kein teaser). */
+const fwTeaser = n => { const st = STORY_STEPS[n - 1]; return st && st.teaser ? `<p class="fwl fwteaser">&gt; Update ${n} schaltet frei: ✦ ${st.teaser} ✦</p>` : ''; };
+const fwOsTag = ver => { const st = STORY_STEPS[ver - 1]; return fwOs(ver) + (st && st.fails ? ' · BESCHÄDIGT' : ''); };   // v3.326: nach dem Fehl-Update (Kapitel 2)
+/* v3.342 (Andi, Audit-Vorschlag 1): Update n wird erst fällig, wenn die Stufe erreicht ist UND seit dem ersten Start
+   mindestens minDay Tage vergangen sind (Tag 1 = Tag des ersten Starts, S.created). Die Entwicklung des Pixelmons bleibt unverändert.
+   Ohne S.created (sehr alte Stände) oder im Entwicklermodus gibt es keine Wartezeit. */
+function fwPlayDay() { const c = +((typeof S !== 'undefined' && S && S.created) || 0); return c > 0 ? kDays(fmtD(new Date(c)), dkey()) + 1 : Infinity; }
+function fwWaitDays(n) { const st = STORY_STEPS[n - 1]; if (!st || !st.minDay || (typeof S !== 'undefined' && S && S.dev)) return 0; const d = fwPlayDay(); return d === Infinity ? 0 : Math.max(0, st.minDay - d); }
+const fwOs = ver => { const st = STORY_STEPS[Math.min(ver, STORY_STEPS.length) - 1]; return st ? st.os : FW_OS0; };
 const FW_GRACE_MS = 3 * 86400000;                        // Schonfrist
 const FW_CODE = { E: 1, D: 1, C: 2, B: 3, A: 3, S: 3, resist: 1, foe_win: 5 };
 const FW_VIRUS_CFG = { scan: .1, glitchEvery: [4000, 8000], glitchLen: [150, 400], shimmerMs: 400, sayPerDay: 2 };
 const FW_BTN = { x: 1, y: 10, w: 11, h: 11 };            // Symbol im Zimmer (unter der Menüleiste, links)
 
 function fwState() { if (!S.fw) S.fw = { ver: 0, due: 0, dueAt: 0, code: 0, blank: false, ready: 0, virusSince: 0, said: {}, wormN: 0 }; return S.fw; }
-const fwMedium = () => S.settings.frame === 'console' ? { n: 'Pixel-Kassette', a: 'die Kassette', k: 'cart' } : { n: 'Mini-Diskette', a: 'die Diskette', k: 'disk' };
+const fwMedium = () => ({ n: 'Diskette', a: 'die Diskette', k: 'floppy' });   // v3.325: Updates laufen am Retro-PC – immer eine 5¼″-Diskette (Laufwerk A/B), egal ob Ei oder Konsole
 const fwVirus = () => { const F = fwState(); return !!(F.due && F.virusSince); };
 const fwFmt = ms => { const h = Math.ceil(Math.max(0, ms) / 3600000), d = Math.floor(h / 24), r = h % 24; return d ? `${d} Tag${d > 1 ? 'en' : ''}${r ? ' und ' + r + ' Std.' : ''}` : `${h} Std.`; };
 const fwLeft = () => { const F = fwState(); return F.due ? Math.max(0, F.dueAt + FW_GRACE_MS - now()) : 0; };
@@ -44,7 +66,7 @@ function fwTick() {
     if (!S || !S.settings) return; const F = fwState(), p = S.pet, t = now(), dt = _fwLast ? t - _fwLast : 0; _fwLast = t;
     if (F.due && S.petPause && dt > 0 && dt < 3600000) F.dueAt += dt;          // Pause: Schonfrist ruht
     const n = F.ver + 1;
-    if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1]) {
+    if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1] && !fwWaitDays(n)) {
       F.due = n; F.dueAt = t; F.virusSince = 0; track('fw_due', { n }); save();
       if (S.ui && S.ui.tab === 'pet') setTimeout(() => petSay([pick(['Hm … mein System ist veraltet. Update?', 'Pling! Ein Pixel-Update ist da. Hilfst du mir?', 'Mein Gerät will ein Update. Tipp mal oben links!']), 'look'], true), 800);
     }
@@ -53,6 +75,8 @@ function fwTick() {
       const dk = dkey(); F.said = F.said || {}; if ((F.said[dk] || 0) < FW_VIRUS_CFG.sayPerDay && petSay([pick(['Mein Bild flimmert so … Update?', 'Bzzzt … ich glaub, ich hab einen Virus.', 'Kannst du mir beim Update helfen? Es kribbelt im Display.']), 'look'])) { F.said = { [dk]: (F.said[dk] || 0) + 1 }; save(); }
     }
     fwWormTick(F);
+    if (typeof trojanTick === 'function') trojanTick();   // v3.326: Besuche des Trojaners (66-trojaner.js)
+    if (typeof buildTick === 'function') buildTick();     // v3.334: Build-Log am Sonntag ab 18 Uhr (66-build-log.js)
   } catch (e) { logErr('66:tick', e); }
 }
 /* v3.198: Update verschlafen → der Virus-Wurm (99-dev-pixel-xfx-wurm.js) frisst sich EINMAL je Version durch Gerät und App.
@@ -73,66 +97,52 @@ hooks.after('boot', () => setTimeout(fwTick, 1500));
 function fwBuy() {
   const F = fwState(), price = FW_PRICE[F.due - 1], M = fwMedium(); if (!F.due || F.blank || F.ready) return;
   if (S.coins < price) { sfx('no'); return toast(`Dafür fehlen dir ${price - S.coins} Münzen.`); }
-  S.coins -= price; F.blank = true; track('fw_buy', { n: F.due, price }); sfx('buy'); save(); renderTop(); toast(`Leere ${M.n} gekauft.`); fwModal();
+  S.coins -= price; F.blank = true; track('fw_buy', { n: F.due, price }); sfx('buy'); save(); renderTop(); toast(`Leere ${M.n} gekauft.`);   // v3.325: der Aufrufer zeichnet neu (Updater oder Shop)
 }
 function fwBurn() {
   const F = fwState(), need = FW_NEED[F.due - 1]; if (!F.due || !F.blank || F.ready || F.code < need || _fwAnim) return;
+  if (typeof updBurnScene === 'function' && updBurnScene()) return;            // v3.325: Brennen am Retro-PC (69-retro-pc-updater.js)
   closeModal(); if (S.ui.tab !== 'pet') { S.ui.tab = 'pet'; renderView(); }
   if (!fwFxStart('burn')) fwBurnDone();                                       // ohne Animation (z. B. schläft gerade): sofort
 }
 function fwBurnDone() {
   const F = fwState(), need = FW_NEED[F.due - 1]; if (!F.due || !F.blank || F.ready || F.code < need) return;
   F.code -= need; F.blank = false; F.ready = F.due; track('fw_burn', { n: F.due }); sfx('quest'); save();
-  toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} hat den Code gebrannt – jetzt einstecken!`); if (S.pet && !S.pet.dead) petSay(['Fertig gebrannt! Steck es ein – oben links.', 'happy'], true);
+  toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} hat den Code gebrannt – jetzt einlegen und installieren!`); if (S.pet && !S.pet.dead) petSay(['Fertig gebrannt! Jetzt einlegen und installieren.', 'happy'], true);
 }
 function fwInstall() {
   const F = fwState(); if (!F.ready || _fwAnim) return;
+  if (typeof updInstallScene === 'function' && updInstallScene()) return;      // v3.325: Einlegen + Installer am Retro-PC
   closeModal(); if (S.ui.tab !== 'pet') { S.ui.tab = 'pet'; renderView(); }
   if (!(typeof pfxCanRun === 'function' && pfxCanRun())) return fwInstallDone();
   if (typeof _say !== 'undefined') { _say.until = 0; try { showBubble(); } catch (e) { logErr('66:bub', e); } } // Sprechblase weg, sonst liegt sie über dem Installationsbildschirm
   _fwAnim = { kind: 'insert' }; fwInsertFx(() => { _fwAnim = null; if (!fwFxStart('install')) fwInstallDone(); });
 }
-function fwInstallDone() {
-  const F = fwState(); if (!F.ready) return; const n = F.ready, wasVirus = !!F.virusSince;
+function fwInstallDone(viaRpc) {   // viaRpc (v3.325): der Updater zeigt die Freischaltung selbst – gibt den Story-Schritt zurück
+  const F = fwState(); if (!F.ready) return null; const n = F.ready, wasVirus = !!F.virusSince;
   F.ver = n; F.ready = 0; F.due = 0; F.dueAt = 0; F.virusSince = 0; track('fw_install', { n, virus: wasVirus ? 1 : 0 }); if (wasVirus) track('virus_off', { n });
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
-  sfx('evolve'); save(); closeModal(); toast(`PIXEL-OS ${n}.0 installiert${wasVirus ? ' – das Flackern ist weg!' : '!'}`, 3500);
-  if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay(['Ahh, viel besser! Danke fürs Update!', 'happy'], true), 900); }
-  if (n === 1 && typeof portalUnlockShow === 'function') setTimeout(portalUnlockShow, 4200);   // v3.257: Update 1.0 schaltet das Magische Tor frei
-  if (n === 2 && typeof saverUnlockShow === 'function') setTimeout(saverUnlockShow, 4200);   // v3.265: Update 2.0 schaltet den Bildschirmschoner frei
-  _fwLast = 0; setTimeout(fwTick, 400); renderView();
+  const step = typeof sagaOnInstall === 'function' ? sagaOnInstall(n) : STORY_STEPS[n - 1];   // v3.323: Kapitel + Freischaltung aus der Story-Tabelle
+  const failed = !!(step && step.fails);   // v3.326: Update 2 scheitert (Trojaner) – zählt trotzdem als erledigt, sonst bliebe es ewig fällig
+  sfx(failed ? 'no' : 'evolve'); save(); closeModal(); toast(failed ? `Update ${n} fehlgeschlagen – aber ein Magischer Port ist offen!` : `Update ${n} installiert · Pixel OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
+  if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay([failed ? 'Huch! Was war das für ein Pferd?' : 'Ahh, viel besser! Danke fürs Update!', failed ? 'look' : 'happy'], true), 900); }
+  const show = !viaRpc && step && step.show && globalThis[step.show]; if (typeof show === 'function') setTimeout(show, 4200);   // Update 1 → Schoner, Update 2 → Magischer Port
+  _fwLast = 0; setTimeout(fwTick, 400); renderView(); return step;
 }
 
 /* ---------- Fenster ---------- */
-function fwModal() {
-  const F = fwState(), M = fwMedium(), n = F.due, need = n ? FW_NEED[n - 1] : 0, price = n ? FW_PRICE[n - 1] : 0, next = FW_STAGES[F.ver];
-  const bar = (v, max) => `<div class="fwbar"><i style="width:${Math.min(100, Math.round(v / Math.max(1, max) * 100))}%"></i></div>`;
-  const step = (ok, title, body) => `<div class="fwstep ${ok ? 'ok' : ''}"><b>${ok ? '✓' : '•'} ${title}</b>${body}</div>`;
-  let html = `<div class="center"><div class="fwver">PIXEL-OS v${F.ver}.0</div><small class="muted">Gerät: ${S.settings.frame === 'console' ? 'Konsole' : 'Ei'} · Datenträger: ${M.n}</small></div>`;
-  if (F.ver >= FW_STAGES.length) html += `<p class="center">Alle 5 Updates installiert. Dein Gerät ist topaktuell!</p>`;
-  else if (!n) html += `<p class="center">Alles aktuell. Das nächste Update wird fällig, wenn dein Pixelmonster <b>Stufe ${next}</b> (${STAGE_NAMES[next]}) erreicht.</p><p class="center muted">Programmcode im Vorrat: <b>${F.code}</b> Zeilen (Quests erledigen bringt Code).</p>`;
-  else {
-    html += F.virusSince ? `<p class="center fwwarn">Virus! Das Display flackert, bis Update ${n}.0 drauf ist.</p>` : `<p class="center">Update <b>${n}.0</b> ist fällig. Ohne Update kommt in <b>${fwFmt(fwLeft())}</b> ein Virus.${S.petPause ? ' (Pause: Zeit ruht)' : ''}</p>`;
-    if (F.ready) html += step(true, 'Code gebrannt', `<p>${M.n} mit Update ${n}.0 ist bereit.</p><button class="btn ok" id="fwins" style="width:100%">Einstecken &amp; installieren</button>`);
-    else {
-      html += step(F.code >= need, `Programmcode: ${Math.min(F.code, need)}/${need} Zeilen`, `${bar(F.code, need)}<small class="muted">Quests: leicht 1 · mittel 2 · schwer 3 Zeilen · Gegner widerstanden 1 · Boss besiegt 5</small>`);
-      html += step(F.blank, `Leere ${M.n}`, F.blank ? '<p>Liegt bereit.</p>' : `<button class="btn ok" id="fwbuy" style="width:100%" ${S.coins < price ? 'disabled' : ''}>Kaufen · ${price} Münzen</button>`);
-      html += step(false, 'Brennen', `<button class="btn ok" id="fwburn" style="width:100%" ${F.code >= need && F.blank ? '' : 'disabled'}>${esc((S.pet && S.pet.name) || 'Pixelmonster')} brennt den Code</button>`);
-    }
-  }
-  const body = openModal('Pixel-Update', html);
-  const b1 = $('#fwbuy', body), b2 = $('#fwburn', body), b3 = $('#fwins', body);
-  if (b1) b1.onclick = fwBuy; if (b2) b2.onclick = fwBurn; if (b3) b3.onclick = fwInstall;
-  return body;
-}
+/* v3.325: Das Update-Fenster ist jetzt das Programm „Updater“ am Retro-PC (69-retro-pc-updater.js). fwModal bleibt der eine
+   Einstieg (Symbol im Zimmer, Shop, Rucksack, Knopf „Update“ im Pixel-Reiter). */
+function fwModal() { return typeof updOpen === 'function' ? updOpen() : null; }
 
 /* ---------- Zimmer (LCD): Symbol + Virus-Flackern (Aufruf aus render(), 34-lcd.js) ---------- */
-const FW_GLYPH = { cart: ['#########', '#.......#', '#.#####.#', '#.#####.#', '#.......#', '##.#.#.##', '#########'], disk: ['########.', '#..###..#', '#..###..#', '#.......#', '#.#####.#', '#.#####.#', '#########'] };
+const FW_GLYPH = { floppy: ['#########', '#.......#', '#...#...#', '#..#.#..#', '#...#...#', '#..###..#', '#########'], cart: ['#########', '#.......#', '#.#####.#', '#.#####.#', '#.......#', '##.#.#.##', '#########'], disk: ['########.', '#..###..#', '#..###..#', '#.......#', '#.#####.#', '#.#####.#', '#########'] };
 function fwShowBtn() { const F = fwState(); return !!(F.due || F.ready); }
 function fwLcdDraw(ctx) {
   try {
     const F = fwState(); if (typeof _pfx !== 'undefined' && _pfx) return;
     if (fwVirus()) fwVirusDraw(ctx);
+    if (typeof trojanLcdDraw === 'function') trojanLcdDraw(ctx);   // v3.326: Trojaner galoppiert durchs Display (eigene Flacker-Variante)
     if (!fwShowBtn()) return; const b = FW_BTN, pal = LCD_MODE, blink = FRAME % 10 < 6;
     const col = pal ? LCD_PAL[0] : F.ready ? '#3fbf55' : F.virusSince ? (blink ? '#ff3d3d' : '#7a1020') : (blink ? '#ffcf3f' : '#a87a00');
     R(ctx, b.x, b.y, b.w, b.h, pal ? LCD_PAL[3] : '#f6f1ff'); R(ctx, b.x, b.y, b.w, 1, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x, b.y + b.h - 1, b.w, 1, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x, b.y, 1, b.h, pal ? LCD_PAL[1] : '#c9b8e8'); R(ctx, b.x + b.w - 1, b.y, 1, b.h, pal ? LCD_PAL[1] : '#c9b8e8');
@@ -171,6 +181,7 @@ function fwDev(a) {
   else if (a === 'burnfx') { if (!F.due) F.due = Math.min(F.ver + 1, FW_STAGES.length), F.dueAt = now(); F.code = Math.max(F.code, FW_NEED[F.due - 1]); F.blank = true; F.ready = 0; save(); return fwBurn(); }
   else if (a === 'insfx') { if (!F.due) F.due = Math.min(F.ver + 1, FW_STAGES.length), F.dueAt = now(); F.ready = F.due; save(); return fwInstall(); }
   else if (a === 'worm') { if (!fwVirus()) return toast('Erst Virus einschalten.'); F.wormN = 0; save(); fwWormTick(F); if (!_pfx || _pfx.id !== 'wurm') toast('Wurm startet, sobald der Pixel-Reiter frei ist.'); return; }
+  else if (a === 'trojan') { if (typeof trojanRun !== 'function') return; if (!trojanHere()) { sagaState().trojan = true; sagaState().flags.trojanAt = now(); } S.ui.tab = 'pet'; renderView(); return trojanRun(); }   // v3.326
   else if (a === 'reset') { S.fw = null; fwState(); toast('DEV: Gerät auf v0.0 zurückgesetzt.'); }
   save(); renderView();
 }
@@ -248,7 +259,7 @@ function fwInstallTop(c, t) {
   for (let x = 0; x < W; x++) { const y1 = Math.round(40 + Math.sin(x / 13 + .6) * 4), y2 = Math.round(47 + Math.sin(x / 9 + 2.2) * 3);  // zwei Hügel
     pfxRect(c, x, y1, 1, H - y1, '#3f9a2a'); pfxRect(c, x, y2, 1, H - y2, '#62c43c'); if (x % 7 === 0) pfxPx(c, x, y2 + 2, '#8ae25a'); }
   if (t < 6.2) {
-    const tw = pfxText(c, 'PIXEL-OS', 0, -20, 'k', null); pfxText(c, 'PIXEL-OS', Math.round((W - tw) / 2), 12, '#1a1030', '#ffffff');
+    const tw = pfxText(c, 'PIXEL OS', 0, -20, 'k', null); pfxText(c, 'PIXEL OS', Math.round((W - tw) / 2), 12, '#1a1030', '#ffffff');
     const vs = 'UPDATE ' + n + '.0', vw = pfxText(c, vs, 0, -20, 'k', null); pfxText(c, vs, Math.round((W - vw) / 2), 19, '#ff8fd0', '#1a1030');
     const bx = 18, by = 29, bw = 44; pfxRect(c, bx - 1, by - 1, bw + 2, 7, '#ffffff'); pfxRect(c, bx, by, bw, 5, '#1a1030');
     if (t < 2.6) { const p = red ? 10 : Math.floor(t * 30) % (bw + 12) - 12; for (let k = 0; k < 3; k++) { const x = bx + p + k * 4; if (x >= bx && x + 3 <= bx + bw) pfxRect(c, x, by + 1, 3, 3, '#3fa9ff'); } } // drei wandernde Blöcke
@@ -289,6 +300,7 @@ function fwInsertFx(done) {
 
 /* ================= Schritt 3 (v3.187): Shop, Rucksack, Erfolge, Hilfe ================= */
 const FW_ART = {
+  floppy: ['############', '#kkkkkkkkkk#', '#kwwwwwwwwk#', '#kwppppppwk#', '#kwwwwwwwwk#', '#kkkkkkkkkk#', '#kkkkwwkkkk#', '#kkkwkkwkkk#', '#kkkkwwkkkk#', '#kkkkkkkkkk#', '#kkkkkcckkk#', '############'],   /* v3.325: 5¼″-Diskette (Etikett, Nabe, Leseschlitz) */
   cart: ['..............', '.############.', '.#wwwwwwwwww#.', '.#wppppppppw#.', '.#wppppppppw#.', '.#wwwwwwwwww#.', '.#ssssssssss#.', '.#ssssssssss#.', '.#s#s#s#s#ss#.', '.############.', '..#.#.#.#.#...', '..............'],
   disk: ['###########', '#bbbcccbbb#', '#bbbcckbbb#', '#bbbcccbbb#', '#bbbbbbbbb#', '#bwwwwwwwb#', '#bwkkkkkwb#', '#bwwwwwwwb#', '#bwkkkkkwb#', '#bwwwwwwwb#', '###########'],
   col: { '#': '#1a1030', w: '#f6f6f6', p: '#ff8fd0', s: '#a8a8bc', b: '#2a5fd0', c: '#c9c9d9', k: '#1a1030', g: '#3fbf55' }
@@ -297,18 +309,18 @@ const _fwIcons = {};
 function fwIcon(kind, burned) { // Pixel-Icon des Datenträgers als Bild (gebrannt = grünes Etikett)
   const key = kind + (burned ? 1 : 0); if (_fwIcons[key]) return _fwIcons[key];
   const art = FW_ART[kind], k = 3, cv = document.createElement('canvas'); cv.width = art[0].length * k; cv.height = art.length * k; const c = cv.getContext('2d');
-  art.forEach((row, j) => [...row].forEach((ch, i) => { let col = FW_ART.col[ch]; if (burned && (ch === 'p' || (kind === 'disk' && ch === 'w' && j > 4))) col = FW_ART.col.g; if (col) { c.fillStyle = col; c.fillRect(i * k, j * k, k, k); } }));
+  art.forEach((row, j) => [...row].forEach((ch, i) => { let col = FW_ART.col[ch]; if (burned && (ch === 'p' || (kind === 'disk' && ch === 'w' && j > 4))) col = FW_ART.col.g; if (kind === 'floppy' && ch === 'p' && !burned) col = FW_ART.col.c; if (col) { c.fillStyle = col; c.fillRect(i * k, j * k, k, k); } }));
   return (_fwIcons[key] = cv.toDataURL());
 }
 function fwShopHtml() { // eigenes Feld im Shop-Bereich „Gerät“ (kein normales Item – zählt nicht zur Sammlung)
   const F = fwState(), M = fwMedium(), n = F.due, price = n ? FW_PRICE[n - 1] : 0, next = FW_STAGES[F.ver];
   let body;
-  if (F.ver >= FW_STAGES.length) body = '<p class="fwl">&gt; Alle 5 Updates installiert.</p><p class="fwl ok">&gt; PIXEL-OS ist topaktuell ✓</p>';
-  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${F.ver === 0 ? '<p class="fwl fwteaser">&gt; Update 1.0 schaltet frei: ✦ MAGISCHES TOR ✦</p>' : F.ver === 1 ? '<p class="fwl fwteaser">&gt; Update 2.0 schaltet frei: ✦ BILDSCHIRMSCHONER ✦</p>' : ''}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
+  if (F.ver >= FW_STAGES.length) body = `<p class="fwl">&gt; Alle ${FW_STAGES.length} Updates installiert.</p><p class="fwl ok">&gt; Pixel OS ist topaktuell ✓</p>`;
+  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})${fwWaitDays(F.ver + 1) ? ` · frühestens in ${fwWaitDays(F.ver + 1)} Tag${fwWaitDays(F.ver + 1) > 1 ? 'en' : ''}` : ''}</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${fwTeaser(F.ver + 1)}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
   else if (F.ready) body = `<p>${M.n} mit Update ${n}.0 ist gebrannt.</p><button class="btn ok" id="fwshopgo">Einstecken &amp; installieren</button>`;
   else if (F.blank) body = `<p>Leere ${M.n} liegt im Rucksack. Code: ${Math.min(F.code, FW_NEED[n - 1])}/${FW_NEED[n - 1]} Zeilen.</p><button class="btn ok" id="fwshopgo">Zum Update</button>`;
   else body = `<p>Für Update ${n}.0 brauchst du eine leere ${M.n}.</p><button class="btn pri" id="fwshopbuy" ${S.coins < price ? 'disabled' : ''}>Kaufen (${price})</button>`;
-  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">PIXEL-OS v${F.ver}.0</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
+  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">Pixel OS ${fwOs(F.ver)}</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
 }
 function fwShopBind(root) {
   const b = (root || document).querySelector('#fwshopbuy'), g = (root || document).querySelector('#fwshopgo');
@@ -320,7 +332,7 @@ function fwBagHtml() { // Bereich „Gerät“ im Rucksack
   return `<h4 class="sub">Gerät</h4><div class="baglist"><button class="bagit" id="fwbag"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}" width="34"><span class="grow"><b>${t}</b><small>${d}</small></span><i>›</i></button></div>`;
 }
 ACHIEVEMENTS.push(['fw1', 'Erstes Update', 'Ein Pixel-Update selbst installiert', s => (s.stats.fwInstalls || 0) >= 1],
-  ['fw5', 'Topaktuell', 'Gerät auf PIXEL-OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
+  ['fw5', 'Topaktuell', 'Gerät auf Pixel OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
   ['fwclean', 'Virenfrei', 'Ein Update installiert, bevor ein Virus kam', s => (s.stats.fwClean || 0) >= 1],
   ['fwcure', 'Antivirus', 'Einen Virus mit einem Update besiegt', s => (s.stats.fwCured || 0) >= 1]);
-FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', 'Dein Gerät (Ei oder Konsole) braucht 5 Updates, fällig bei Stufe 2, 4, 6, 8 und 9. Oben links im Zimmer blinkt dann ein Symbol (Diskette beim Ei, Kassette bei der Konsole). Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und einen leeren Datenträger (Update-Fenster oder Shop → Gerät). Dein Pixelmonster brennt den Code darauf, du steckst ihn ein, und es wird installiert. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.']);
+FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', `Dein Gerät (Ei oder Konsole) braucht ${FW_STAGES.length} Updates, fällig bei Stufe ${FW_STAGES.slice(0, -1).join(', ')} und ${FW_STAGES[FW_STAGES.length - 1]}. Update 1 bringt den Bildschirmschoner, Update 3 die PXY, Update 4 3DPX – und Update 2 hat eine Überraschung. Oben links im Zimmer blinkt dann eine Diskette, und unter UPDATE-FUNKTIONEN erscheint der Knopf „Update“. Beides öffnet den Retro-PC im Programm „Updater“. Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und eine leere 5¼″-Diskette (Updater oder Shop → Gerät). Dein Pixelmonster tippt den Code und brennt ihn, du legst die Diskette ein, und die PIXEL-VM installiert das Update. Szenen, die du schon gesehen hast, findest du im Retro-PC unter „Wiedergabe“. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.`]);

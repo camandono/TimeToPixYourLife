@@ -77,6 +77,7 @@ function askReminders(next) {   // next (v3.275): Erststart – danach weiter (S
 }
 function welcome() {   /* v3.275: Erststart = feste Schrittfolge (OB_STEPS in 40-ui-helpers.js), beginnt mit dem Willkommensbild */
   if (S.onboard && S.pet) return;
+  if (typeof introNeeded === 'function' && introNeeded()) return void setTimeout(() => { if (introNeeded() && !introActive()) introStart(); }, 0);   // v3.324: erst Kapitel 0 im Retro-PC (nach dem Boot, wenn alle Module geladen sind), danach geht es hier weiter
   if (!S.ui.obStep) obSet(S.pet ? 'profile' : 'welcome');
   obResume();
 }

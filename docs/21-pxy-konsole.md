@@ -5,9 +5,11 @@
 > Stand v3.296. Code: `src/js/67-pxy-konsole.js`, Stil: `src/css/67-pxy-konsole.css`, Test: `tests/pxy-konsole.test.js` (ohne jsdom).
 > Die PXY ist die **Vorbereitung für ein späteres Update**: Darauf laufen später Jump-and-Run-Spiele und ein Kart-Spiel mit eigener, größerer Grafik.
 
+> **PXY-Modus (v3.336/v3.337, Story S5):** Seit Update 3 schaltet der Knopf „PXY“ zuerst den **PXY-Modus** ein (`67-pxy-modus.js`): modernes Gerät im Pixel-Reiter, Reiter-Leiste als CD-Regal mit echten, schillernden CDs, Pixelmon lebt normal weiter (v3.343); solange diese Vollbild-Konsole offen ist, hält das Pixelmon an (`simulate`). Im Modus heißt der Knopf „Spiele“ und öffnet diese Vollbild-Konsole wie bisher. Ab v3.338 gibt es im Modus den **Gaming-Room** (`67-pxy-gaming-room.js`): Szene im Display, Antippen des Bildschirms öffnet ebenfalls diese Konsole.
+
 ## 1. Was es ist
 
-- Knopf **„PXY“** im Bereich **UPDATE-FUNKTIONEN** (unter den Bedürfnissen), direkt neben „Schoner“ (`updFnList` in `43-view-pet.js`). Immer sichtbar (`pxyUnlocked()` → `true`; später kann man ihn an ein Pixel-Update koppeln).
+- Knopf **„PXY“** im Bereich **UPDATE-FUNKTIONEN** (unter den Bedürfnissen), direkt neben „Schoner“ (`updFnList` in `43-view-pet.js`). Sichtbar ab Update 3 (`pxyUnlocked()` → `storyUnlocked('pxy')`, Story-Tabelle `STORY_STEPS`, v3.323). Wer die PXY vorher schon geöffnet oder gespielt hat, behält den Knopf (`S.saga.flags.keep_pxy`, Migration v8).
 - Öffnet eine **eigene Vollbild-Ansicht** `#pxy` am `<body>` (wie Schoner und Retro-PC). Ei und Konsole auf dem Pixel-Reiter bleiben unverändert.
 - Solange sie offen ist: `body.pxyopen` → `screenCovered()` (`39-vorrang.js`) → im Hintergrund läuft nichts (Rang `cover`). Beim Öffnen werden laufende Szenen/Effekte beendet (`rpcQuietBehind`) und die Android-Leisten ausgeblendet (`saverSysBars`).
 - **Schließen:** HOME-Taste, Android-Zurück (`appBack`, `74-patches-v3.33-v3.50.js`), Esc auf einer Tastatur.
@@ -103,7 +105,7 @@ Kart-Rennen im Pixelmon-Universum auf dem **Pixelwald-Ring** (rund 860 m). Bild 
 - **Steuerung:** ✕ Gas, □ oder ▼ Bremse, Nub/Kreuz lenken (im Vollbild: Analog-Stick, nach unten = Bremse), L Blick zurück, △ zurücksetzen, SELECT Kamera, START Pause.
 - **Belohnung:** 8–30 Münzen je nach Platz (im Tageslimit der Minispiele), Bestzeit im Spiel-Speicher.
 
-### 6.2 Pixel Hopper (v3.307)
+### 6.2 Pixel Runner (v3.307 als „Pixel Hopper“, angezeigter Name seit v3.323; ID bleibt `pixel-hopper`)
 
 Zweites Spiel: Endlos-Läufer in **drei Spuren** (Original „Super Hopper“ von Andi, auf Pixel You umgestellt). Quelle `tools/games/pixel-hopper/src/` (`pxy-main.ts` Ablauf, `hud.ts` Menüs/HUD mit Präfix `ph-`, `sfx.ts` Töne); Renderer, 3D-Figur und Typen kommen aus `tools/games/pixel-racing/src/…`.
 

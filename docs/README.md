@@ -23,6 +23,7 @@ Ein Offline-Habit-Tracker mit einem Pixelmonster als Begleiter. Quests abhaken, 
 | **am Quest-Bereich** (Quests, Wiederholung, Favoriten, Projekte, Fristen) arbeiten willst | `docs/17-quests.md` |
 | **am Retro-PC** (Tastatur, Klangprofile, Röhre, Disketten) arbeiten willst | `docs/18-retro-pc.md` |
 | **an den Minispielen** (Regeln, Spiel-Kern, Medaillen, neues Spiel einbauen) arbeiten willst | `docs/24-minispiele.md` |
+| **das langfristige Ziel** kennen willst (Story Retro-PC bis 3D, Clean-Quests, Gameboard, Ideenliste, Etappen-Status) | `docs/26-story-konzept.md` |
 | **an der PXY-Konsole** (Tasten, Display, Spiele einbauen) arbeiten willst | `docs/21-pxy-konsole.md` |
 | **im Play Store veröffentlichen** willst (Schlüssel, Release-Bau, Data Safety, Prüfliste) | `docs/19-release.md` |
 | **den Spielstand `S`** verstehen willst | `docs/04-spielstand.md` |
@@ -67,7 +68,7 @@ PixelYou/
 │   ├── 09-algorithmen.md       # Algorithmen: XP, Münzen, Quests, Arena, Beute
 │   ├── 10-sprechblasen.md      # Sprechblasen, Babysprache, Quest-Schild
 │   ├── 11-konzept-verbesserungen.md # Älteres Verbesserungskonzept
-│   ├── 12-welt-ausflug.md      # Magische Tür / Leben draußen / Golf
+│   ├── 12-welt-ausflug.md      # Magischer Port / Leben draußen / Golf
 │   ├── 13-konzept-naechste-features.md # Konzept A–E (Pixel-Update, Sounds, Polaroid …)
 │   ├── 14-arbeitsprotokoll.md  # Protokoll laufender (geplanter) Aufträge
 │   ├── 15-offene-fragen.md     # Fragen an Andi aus unbeaufsichtigten Läufen
@@ -99,6 +100,7 @@ Die Dokumentation ist nur nützlich, wenn sie stimmt. **Im selben Commit wie ein
 - Neue DEV-Animation oder neuer Display-Effekt → `docs/05-dev-animationen.md` oder `docs/07-display-effekte.md` aktualisieren.
 - Neue ToDo, bekannte Schwachstelle oder offene Aufgabe → `docs/99-todo.md` eintragen.
 - Versionsnummer erhöht → Eintrag in `docs/08-changelog.md` („Neu in vX.Y“).
+- Neue Funktion → prüfen, ob sie zum Story-Konzept passt, und `docs/26-story-konzept.md` (Status, Offene Punkte) mitpflegen.
 
 Behauptungen in der Doku nie aus dem Gedächtnis ändern — immer im Code nachprüfen.
 

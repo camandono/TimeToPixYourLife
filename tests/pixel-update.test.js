@@ -51,7 +51,7 @@ test('Schonfrist 3 Tage → Virus (nur Optik); Pause schiebt die Frist; Installi
 });
 
 test('Datenträger je Gehäuse, Verdrahtung, Migration, Flackern maßvoll', () => {
-  const { ctx, A } = load(); assert.equal(A.fwMedium().n, 'Mini-Diskette'); ctx.S.settings.frame = 'console'; assert.equal(A.fwMedium().n, 'Pixel-Kassette');
+  const { ctx, A } = load(); assert.equal(A.fwMedium().n, 'Diskette'); ctx.S.settings.frame = 'console'; assert.equal(A.fwMedium().k, 'floppy', 'v3.325: immer 5¼″-Diskette (Retro-PC)');
   const state = read('src/js/30-state.js');
   assert.match(state, /const SCHEMA_V = \d+;/); assert.match(state, /if \(typeof fwOnEvent === 'function'\) fwOnEvent\(k, data\);/);
   const mig = state.match(/run: st => \{ \/\/ v3\.184\n([\s\S]*?)\n  \}\}/)[1];

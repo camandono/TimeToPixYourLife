@@ -90,7 +90,7 @@ Damit Wünsche und Code dieselbe Sprache sprechen:
 |---|---|---|
 | **Innenwelt** | Alles **im Display** des Eis bzw. der Konsole (LCD-Raster, Pixel-FX, Szenen) | Canvas `#cv`, `PFX_DEFS`, `pfxStart`, `_life`, `anim` |
 | **Gerät** | Ei oder Konsole als Gegenstand (Gehäuse, Knöpfe, Steuerkreuz) | `.device`, `deviceMarkup`, `S.settings.frame/shell` |
-| **Außenwelt** | Die **App-Oberfläche** um das Gerät herum: Reiter, Karten, Seitenhintergrund – dort läuft das Pixelmonster nach dem Magischen Tor | `65-welt-ausflug.js` (`walk…`), Reiter-Animationen `67-reiter-anim.js` (`RA_DEFS`, Leinwand `#racv`), Seitenhintergrund `PSKY` |
+| **Außenwelt** | Die **App-Oberfläche** um das Gerät herum: Reiter, Karten, Seitenhintergrund – dort läuft das Pixelmonster nach dem Magischen Port | `65-welt-ausflug.js` (`walk…`), Reiter-Animationen `67-reiter-anim.js` (`RA_DEFS`, Leinwand `#racv`), Seitenhintergrund `PSKY` |
 | **Scheibe** | Die gedachte Glasfläche zwischen Außenwelt und dir (dem Menschen). „Gegen die Scheibe klopfen“ = das Pixelmonster klopft von der Außenwelt **zu dir nach vorne** | Effekte, die zum Nutzer zeigen (z. B. Münzwurf nach vorne, Klopfen) |
 | **Tageszeit-Licht** | Hintergrund morgens/abends/nachts belichtet (v3.250) | `bgLife`, `bgShade`, `bgPhase`, `S.settings.bgTod` |
 | **Effekt-Schicht** | Bewegter Glanz/Muster auf dem Gehäuse (v3.251) | `.shellfx`, `data-shell`, `67-geraet.css` |

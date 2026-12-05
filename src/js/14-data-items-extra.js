@@ -268,7 +268,7 @@ T('spielfernrohr', 'Fernrohr', 100, 'scope', ['#c98a4a'], {f: 22, d: 4}, 'Sterne
  ['muenzmagnet', 'Münz-Magnet', 700, 'magnet', ['#e83a3a', '#c9c9d9'], '+5 % Münzen aus allen Quellen.', 'bonus'],
  ['gluecksmuenze', 'Glücksmünze', 450, 'coin2', ['#ffcf3f'], 'Die tägliche Glückstruhe enthält 50 % mehr Münzen.', 'bonus'],
  ['schrittmedaille', 'Schritt-Medaille', 300, 'coin2', ['#58d26b'], 'Doppelte Belohnung, wenn du dein Schrittziel schaffst.', 'bonus'],
- ['fokuslampe', 'Fokus-Lampe', 400, 'lamp', ['#5ce1e6', '#ffcf3f', '#ffe14f'], 'Fokus-XP-Limit steigt von 60 auf 90 pro Tag.', 'bonus'],
+ ['fokuslampe', 'Fokus-Lampe', 400, 'lamp', ['#5ce1e6', '#ffcf3f', '#ffe14f'], 'Fokus-XP-Limit steigt von 40 auf 60 pro Tag.', 'bonus'],
  ['reisekoffer', 'Reisekoffer', 380, 'suitcase', ['#a0623a', '#ffcf3f'], 'Ausflüge bringen 50 % mehr Münzen – und ein zweiter Ausflug pro Tag ist möglich.', 'bonus'],
  ['sternkarte', 'Sternenkarte', 420, 'book2', ['#2a2f6a', '#ffe14f'], 'Ausflüge dauern 25 % kürzer.', 'bonus'],
  ['zeitkristall', 'Zeit-Kristall', 500, 'hourglass', ['#7ae0ff', '#ffcf3f'], 'Neue Eier schlüpfen doppelt so schnell.', 'bonus'],

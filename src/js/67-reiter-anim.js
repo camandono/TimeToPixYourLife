@@ -258,7 +258,7 @@ setInterval(raTick, RA_CFG.tickMs);
 /* DEV-Pult: Liste für die Knöpfe */
 function raDevList() { return [{ id: 'putzen', ico: '🧽', name: 'Pixel: Gehäuse putzen', tab: 'pet' }].concat(Object.entries(RA_DEFS).map(([id, d]) => ({ id, ico: d.ico, name: d.name, tab: d.tab }))); }
 function raDevGo(id) {
-  const it = raDevList().find(x => x.id === id); if (!it) return; if (S.walk) return toast('Erst das magische Tor schließen.');
+  const it = raDevList().find(x => x.id === id); if (!it) return; if (S.walk) return toast('Erst den Magischen Port schließen.');
   if (typeof closeModal === 'function') closeModal(); if (S.ui.tab !== it.tab) { S.ui.tab = it.tab; renderView(); }
   setTimeout(() => { const ok = id === 'putzen' ? raClean(true) : raStart(id, true); if (!ok) toast(id === 'putzen' ? 'Geht gerade nicht (Pixelmonster wach im Pixel-Reiter?).' : 'Geht gerade nicht – passendes Ziel sichtbar? (Gegner, Artikel, Kacheln)'); }, 450);
 }

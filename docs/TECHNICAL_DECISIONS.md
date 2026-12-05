@@ -45,3 +45,40 @@
 ## D-006 – Neue Doku-Dateien als Einstieg, bestehende Doku bleibt Quelle (v3.319)
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
+
+## D-016 – PXY: Pause im Vollbild statt Schutz im Modus (v3.343)
+- **Problem:** Der Schutz „im PXY-Modus nie krank, kein Verlust“ erlaubte ein Dauer-PXY ohne Folgen (Audit, Vorschlag 3).
+- **Lösung (Andi, 05.12.2026):** Im Modus gilt die normale Simulation, Pflege-Knöpfe bleiben. `simulate` hält an, solange `pxyActive()` (Querformat-Vollbild offen) – wie `S.petPause`; `pxyOpen` rechnet vorher bis jetzt. `pxySafeAt` und `flags.pxySince` entfallen.
+- **Folge:** Wer die App mit offenem Vollbild schließt, bekommt die Zeit bis zum nächsten Start normal berechnet (das Vollbild ist nach dem Neustart zu).
+
+## D-015 – Story-Tempo über Mindest-Spieltage statt langsamerer Entwicklung (v3.342)
+- **Problem:** Das Audit (docs/27) zeigt: Updates kommen etwa doppelt so schnell wie das Zielbild (Update 1 am 1.–2. Tag).
+- **Lösung:** `STORY_STEPS[].minDay` (3/12/35/70/90); `fwTick` macht ein Update erst fällig, wenn Stufe und Spieltag (`fwPlayDay`, Tag 1 = `S.created`) erreicht sind. `STAGE_XP` bleibt, damit sich das Wachsen des Pixelmons und bestehende Stände nicht ändern.
+- **Entschieden:** Andi am 05.12.2026 (Entscheidungskarte, Option „Mindest-Tage zusätzlich“). Ohne `S.created` und im Entwicklermodus keine Wartezeit.
+
+## D-014 – Holzpferd: „nie in Fenstern“ heißt „in keinem Fenster außer den genannten Orten“ (v3.335)
+- **Problem:** §6.3 nennt 12 Orte, darunter Statistik, Tagebuch, Erfolge, Einstellungen, Hotel, Fotoalbum und Gameboard – das sind in der App Fenster. Gleichzeitig steht dort „nie in … Fenstern“.
+- **Lösung:** Die genannten Orte sind ausdrücklich erlaubt, jedes andere Fenster (Quest anlegen, Spiele, Bestätigungen, Tutor …) nicht. Erkannt wird der Ort über den Fenstertitel (`modalTitle`), die Reiter (`S.ui.tab`) und den Retro-PC-Zustand (`_rpc`). Öffnet sich über dem Pferd ein anderes Fenster, verschwindet es beim nächsten Takt leise (ohne Belohnung, zählt als Tageserscheinung).
+- **Bestätigt:** Andi am 05.12.2026 („ja passt“).
+
+## D-013 – Clean-Quests: eine Quelle für Filter und Sortierung (v3.329)
+- **Problem:** Die Clean-Ansicht muss dieselben Quests in derselben Reihenfolge zeigen. Filter (`qf`) und Sortierung standen inline in `viewQuests`; eine Kopie würde irgendwann abweichen.
+- **Lösung:** `questFilter(k)` und `questSort(k, 'cat'|'list')` in `44-view-quests.js`; `viewQuests` und `viewQuestsClean` rufen beide auf. Die Clean-Karten nutzen dieselben `data-q`/`data-inc`/`data-dec`/`data-edit`-Attribute, darum bindet `bindQuests` beide Ansichten ohne zweite Logik. Die Weiche sitzt nur in `renderView`. Akzent = Linienfarbe, schrittweise um 8 % abgedunkelt, bis der Kontrast zu `QC_BG` ≥ 4,5 : 1 ist (damit auch weiße Schrift auf dem Akzent).
+
+## D-012 – Spiele-Register abgeleitet, Altdaten beim Lesen zuordnen (v3.327)
+- **Problem:** Das Konzept nennt ein `GAME_REGISTRY`; `GAME_META` (Minispiele) und `PXY_GAME_LIST` gibt es schon. Alte Spiel-Ereignisse haben nur einen Titel.
+- **Lösung:** `gameRegistry()` leitet die Einträge aus beiden Listen plus `GAME_RETIRED` ab – ein neues Spiel bleibt ein Eintrag an der gewohnten Stelle. Entfernte Spiele kommen nicht in `GAME_META`, weil dort jeder Schlüssel bei Medaillen, „Allrounder“ und Spiel des Tages zählt. Alte Ereignisse werden beim Lesen über `GAME_ALIAS` zugeordnet statt per Migration: nichts wird umgeschrieben, Fehler in der Tabelle lassen sich später ohne Datenverlust korrigieren.
+
+## D-011 – Fehl-Update 2 zählt als installiert (v3.326)
+- **Problem:** Das Konzept sagt „S.fw.ver steigt nicht normal“. Bleibt `ver` aber bei 1, wäre Update 2 für immer fällig (Virus nach 3 Tagen) und Update 3 nie erreichbar.
+- **Lösung:** Die Szene läuft als Fehlschlag, im Spielstand gilt Update 2 trotzdem als erledigt (`ver = 2`). Der Unterschied steckt nur in der Anzeige: `fwOsTag()` hängt „· BESCHÄDIGT“ an, Pixel-OS-Version bleibt 1.0 (`STORY_STEPS[1].os`). Port und Trojaner setzt wie bisher `sagaOnInstall`.
+
+## D-010 – Updates nur noch über den Updater am Retro-PC (v3.325)
+- **Problem:** Die Story (Kapitel 1) verlangt Brennen und Installieren am Retro-PC. Es gab aber vier Einstiege (Symbol im Zimmer, Shop, Rucksack, Mehr) ins kleine Update-Fenster und die Animationen liefen im Geräte-LCD.
+- **Lösung:** `fwModal()` bleibt der eine Einstieg und öffnet jetzt `updOpen()` (Programm „Updater“). `fwBurn`/`fwInstall` fragen zuerst `updBurnScene`/`updInstallScene`; nur wenn es die nicht gibt (Einzeltest lädt nur `66-pixel-update.js`), laufen die alten LCD-Animationen. Logik, Preise und Schonfrist bleiben in `66-pixel-update.js`. Freischalt-Szenen hängen über `STORY_STEPS[].scene` an `UPD_SCENES`.
+- **Folge:** Datenträger immer 5¼″-Diskette. Während einer Szene ist der Retro-PC nicht verlassbar, nur überspringbar – so bleibt nie ein halber Zustand.
+
+## D-009 – Story-Tabelle und eigenes Objekt `S.saga` (v3.323)
+- **Problem:** Stufen, Preise und Freischaltungen der Pixel-Updates standen verstreut (`FW_STAGES` usw., `ver >= 1/2` in drei Dateien, PXY/3DPX immer an). Die Story „Retro-PC bis 3D“ braucht eine Stelle, an der Zwischenupdates und neue Zuordnungen ohne Umbau gehen.
+- **Lösung:** `STORY_STEPS` in `66-pixel-update.js` (dort, weil die alten Konstanten daraus abgeleitet werden und der Test `pixel-update` die Datei allein lädt). Freischaltung nur über `storyUnlocked(key)` (`66-saga.js`). Story-Zustand in `S.saga`, weil `S.story` schon das Story-Buch ist.
+- **Bestandsschutz:** Migration v8 setzt `flags.keep_<key>` statt die Regel aufzuweichen; die Regel selbst bleibt sauber an der Tabelle.

@@ -1,0 +1,40 @@
+/* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
+#rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
+#rpc.intro #rpcpwr{pointer-events:none}
+#rpc .icon{white-space:pre-wrap;word-break:break-word}
+#introskip{position:absolute;right:14px;bottom:12px;z-index:4;min-height:44px;padding:0 12px;background:rgba(0,0,0,.35);border:1px solid var(--ph);color:var(--ph);font:20px/1 'VT323',monospace;letter-spacing:1px;text-shadow:0 0 4px var(--ph);opacity:.85}
+#introskip:active{background:var(--ph);color:#061008;text-shadow:none}
+/* PIXEL-VM: Fenster im Röhrenschirm (Gast-System Pixel OS – lila/gelb wie die App) */
+#rpc .ivm{position:absolute;left:7%;right:7%;top:16%;bottom:max(16%,66px);z-index:2;display:flex;flex-direction:column;background:#cfc6aa;border:2px solid #efe8d4;box-shadow:3px 3px 0 #6d6450,0 0 18px rgba(60,255,120,.25);text-shadow:none}
+#rpc .ivm.pop{animation:ivmpop .36s steps(6) both}
+@keyframes ivmpop{0%{transform:scale(.08,.02);opacity:0}30%{transform:scale(1,.02);opacity:1}100%{transform:none;opacity:1}}
+#rpc .ivm .ivmbar{display:flex;align-items:center;gap:6px;height:24px;padding:0 6px;background:#24479e;color:#fff;font:18px/1 'VT323',monospace;letter-spacing:1px}
+#rpc .ivm .ivmbar i{width:12px;height:12px;background:#cfc6aa;box-shadow:inset -2px -2px 0 #8f876f}
+#rpc .ivm .ivmbar span{flex:1}
+#rpc .ivm .ivmbar b{font-weight:400;opacity:.8}
+#rpc .ivm .ivmscr{position:relative;flex:1;min-height:0;margin:4px;background:#1a1030;color:#f6f1ff;overflow:hidden;display:flex;align-items:center;justify-content:center;image-rendering:pixelated}
+#rpc .ivm .ivset{width:84%;text-align:center}
+#rpc .ivm .ivset b{display:block;font:700 10px/1.6 var(--pf);color:#ffcf3f;letter-spacing:1px;margin:0 0 12px}
+#rpc .ivm .ivbar{display:flex;gap:2px;height:16px;border:2px solid #ffcf3f;padding:2px;box-sizing:border-box}
+#rpc .ivm .ivbar i{flex:1;height:100%;background:transparent}
+#rpc .ivm .ivbar i.on{background:#ffcf3f}
+#rpc .ivm .ivpct{font:20px/1 'VT323',monospace;margin:8px 0 4px;color:#ffcf3f}
+#rpc .ivm .ivdrv{font:19px/1.1 'VT323',monospace;min-height:22px;color:#c9b8e8}
+#rpc .ivm .ivboot{align-self:flex-start;width:100%;padding:10px 12px;white-space:pre-wrap;font:20px/22px 'VT323',monospace;color:#c9b8e8}
+#rpc .ivm .ivok{text-align:center;padding:10px}
+#rpc .ivm .ivegg{display:block;width:40px;height:40px;margin:0 auto 10px;image-rendering:pixelated;animation:ivegg 1.6s steps(1) infinite;transform-origin:50% 100%}
+@keyframes ivegg{0%,60%,100%{transform:none}70%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}}
+#rpc .ivm .ivok1{font:700 16px/1.4 var(--pf);color:#ffcf3f;letter-spacing:2px;text-shadow:2px 2px 0 #6d3fd9}
+#rpc .ivm .ivok p{margin:10px 0 16px;font:21px/1.1 'VT323',monospace;color:#f6f1ff}
+#rpc .ivm .ivgo{min-height:48px;padding:0 18px;border:2px solid #1a1030;border-radius:0;background:#ffcf3f;color:#1a1030;font:700 11px/1 var(--pf);letter-spacing:1px;box-shadow:0 0 0 2px #ffcf3f,4px 4px 0 2px #6d3fd9;animation:ivgo 1.4s steps(2) infinite}
+#rpc .ivm .ivgo:active{transform:translate(2px,2px);box-shadow:0 0 0 2px #ffcf3f,2px 2px 0 2px #6d3fd9}
+@keyframes ivgo{50%{box-shadow:0 0 0 2px #fff6c8,4px 4px 0 2px #6d3fd9,0 0 16px 4px rgba(255,207,63,.55)}}
+/* B2: Zoom in die Röhre (Ursprung = Mitte des Schirms, gesetzt in introGo), am Ende Phosphor-Blitz und Ausblenden */
+#rpc.izoom{transform:translate(var(--izx,0),var(--izy,0)) scale(var(--izs,4));transition:transform 1.15s cubic-bezier(.4,0,.7,.55);will-change:transform}
+#rpc.izoom .ivm .ivgo{animation:none}
+#introflash{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(0,40,10,.10) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,#fbfff9 0%,#dcffe6 55%,#a9f0bd 100%);transition:opacity .16s steps(4)}
+#introflash.on{opacity:1}
+#introflash.off{opacity:0;transition:opacity .42s steps(7)}
+#rpc.ifade{opacity:0;transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){#rpc .ivm.pop,#rpc .ivm .ivgo,#rpc .ivm .ivegg{animation:none}}
+#rpc.rm .ivm.pop,#rpc.rm .ivm .ivgo,#rpc.rm .ivm .ivegg{animation:none}

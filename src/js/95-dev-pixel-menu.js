@@ -6,7 +6,7 @@
    v3.209: Reiter „🎬 Reiter“ (Reiter-Animationen) und „🧰 System“ (Update/Virus/Wurm, Polaroid, Test-Wetter, Pult-Einstellungen). Läuft etwas, wird
    das Fenster fast unsichtbar und durchlässig (.ghost, abschaltbar), der DEV-Knopf wird zu „■ STOPP“. „_“ klappt das Fenster ein.
    v3.272: Reiter „Draußen“ zeigt oben den Block „Battle Engine“ (Fernbedienung öffnen · Alles heil); alle Kampf-/Zerstörungsaktionen (zap, bazooka, cz_*, chaos) stehen darunter als Kacheln.
-   v3.179: Reiter „Draußen“ – Beschäftigungen der Magischen Tür (65-welt-ausflug.js: walkDevList/walkDevGo), nicht im Katalog. */
+   v3.179: Reiter „Draußen“ – Beschäftigungen des Magischen Ports (65-welt-ausflug.js: walkDevList/walkDevGo), nicht im Katalog. */
 let _devPixelMenuLaunching = false;
 const DEV_PULT = { tab: 'display', last: null };
 function devPultShort(title) { return String(title).replace(/^Alltag · /, '').replace(/ · .*$/, '').replace(/\s*\(alt.*\)$/, ''); }
@@ -49,11 +49,13 @@ function devPixelAnimationMenuHtml() {
 function devPultSystemHtml() {
   const g = (t, html) => `<div class="dp-sys"><b>${t}</b><div class="dp-ctrl">${html}</div></div>`, B = (a, t, c = 'sm') => `<button type="button" class="btn ${c}" data-dpdo="${a}">${t}</button>`;
   const F = typeof fwState === 'function' ? fwState() : null, wx = typeof WX !== 'undefined' ? WX : {};
-  return (F ? g(`Pixel-Update · Gerät v${F.ver}.0${F.due ? ' · Update ' + F.due + '.0 fällig' : ''}${F.virusSince ? ' · VIRUS' : ''}`, B('fw:due', '💾 Fällig') + B('fw:code', '+10 Code') + B('fw:virus', '🦠 Virus') + B('fw:glitch', '⚡ Störer') + B('fw:worm', '🪱 Wurm') + B('fw:off', 'Virus aus') + B('fw:burnfx', '▶ Brennen') + B('fw:insfx', '▶ Einstecken') + B('fw:reset', '↺ v0')) : '')
+  return (F ? g(`Pixel-Update · Gerät v${F.ver}.0${F.due ? ' · Update ' + F.due + '.0 fällig' : ''}${F.virusSince ? ' · VIRUS' : ''}`, B('fw:due', '💾 Fällig') + B('fw:code', '+10 Code') + B('fw:virus', '🦠 Virus') + B('fw:glitch', '⚡ Störer') + B('fw:worm', '🪱 Wurm') + B('fw:trojan', '🐴 Trojaner läuft durchs Display') + B('fw:off', 'Virus aus') + B('fw:burnfx', '▶ Brennen') + B('fw:insfx', '▶ Einstecken') + B('fw:reset', '↺ v0')) : '')
     + (typeof polSnap === 'function' ? g('Polaroid', B('polsnap', '📸 Foto') + B('politch', '🍑 Mich juckt\'s')) : '')
     + g('Test-Wetter', `<select id="dpwx" class="devsel">${['<option value="">Echtes Wetter</option>'].concat(Object.entries(wx).map(([k, v]) => `<option value="${k}" ${S.ui.wxForce === k ? 'selected' : ''}>${v.i} ${v.n}</option>`)).join('')}</select>` + B('wxset', 'Setzen'))
     + g('Pult', B('ghost', (DEV_PULT.ghost !== false ? '✓ ' : '') + 'Durchsichtig beim Abspielen') + B('devmenu', '⚙️ Entwickler-Menü') + B('stopall', '■ Alles stoppen'))
     + g('PXY-Konsole', B('pxy', '🎮 PXY öffnen'))
+    + (typeof horseDev === 'function' ? g('Holzpferd (Ideen-Runde 1)', B('horse', 'Jetzt zeigen') + B('horsereset', 'Fundorte leeren')) : '')
+    + (typeof qcOn === 'function' ? g('Quest-Design (Clean, Etappe Q1)', B('qcdesign', (qcOn() ? '✓ Clean' : 'Pixel') + ' · umschalten')) : '')
     + '<p class="dp-hint">Ein-/Ausschalten des Entwicklermodus nur im Reiter Mehr.</p>';
 }
 /* Läuft gerade etwas, das man sehen will? Dann wird das Fenster durchsichtig und der DEV-Knopf zum Stopp-Knopf. */
@@ -114,6 +116,9 @@ function devPixelMenuBind() {
     if (a === 'btheal') { if (typeof _cz !== 'undefined' && _cz && typeof czRestore === 'function') czRestore('user'); if (typeof walkDevStop === 'function') walkDevStop(); return; }
     if (a === 'devmenu') { DEV_PULT.open = false; devPultRefresh(); return devModal(); }
     if (a === 'wxset') { const v = ($('#dpwx') || {}).value || null; S.ui.wxForce = v; if (typeof _wxLastKind !== 'undefined') _wxLastKind = null; save(); if (typeof wxReact === 'function') wxReact(); renderView(); return toast(v ? 'Test-Wetter: ' + WX[v].n : 'Echtes Wetter aktiv.'); }
+    if (a === 'horse') { DEV_PULT.open = false; devPultRefresh(); return setTimeout(horseDev, 250); }   // v3.335
+    if (a === 'horsereset') { S.saga.horses = []; S.saga.flags.horseDay = ''; S.saga.flags.horseNext = ''; save(); return toast('Holzpferd: Fundorte geleert'); }
+    if (a === 'qcdesign') { qcToggle(); toast('Quest-Design: ' + (qcOn() ? 'Clean' : 'Pixel')); return devPultRefresh(); }   // v3.329 (Q1)
     if (a === 'pxy') { DEV_PULT.open = false; devPultRefresh(); return pxyOpen(); }   // v3.296: echte PXY-Konsole statt des alten DEV-Farbschemas
     if (a.startsWith('fw:') || a === 'polsnap' || a === 'politch') DEV_PULT.runAt = Date.now();
     if (a.startsWith('fw:')) return fwDev(a.slice(3));

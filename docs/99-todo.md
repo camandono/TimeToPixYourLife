@@ -243,7 +243,7 @@ Wichtig: Freunde werden **nie traurig und gehen nie**, wenn Tage verpasst werden
 - [ ] Uhr-Manipulation vorwärts (Comeback-Bonus, Quests an „neuen“ Tagen) lässt sich offline nicht verhindern – bewusst hingenommen (Ehrlichkeits-Prinzip einer Gewohnheits-App).
 
 **Pixel-Updates: Was schaltet Update 2–5 frei? (Andi, 30.11.2026 – später gemeinsam entscheiden)**
-Update 1.0 schaltet seit v3.258 das Magische Tor frei. Für die weiteren Updates (fällig bei Stufe 4, 6, 8, 9) noch offen – Ideen zum Besprechen:
+Update 1.0 schaltet seit v3.258 den Magischen Port frei. Für die weiteren Updates (fällig bei Stufe 4, 6, 8, 9) noch offen – Ideen zum Besprechen:
 - [ ] Update 2.0 (Stufe 4): z. B. Zerstörungsmodus draußen (heute gleich mit dem Tor an) oder Spielzeug draußen zuwerfen.
 - [ ] Update 3.0 (Stufe 6): z. B. Golf draußen, Seil & Haken, Sprungfeder/Fallschirm.
 - [ ] Update 4.0 (Stufe 8): z. B. Laserschwert & Meteoriten als „Profi-Chaos“, Gegner-Alarm draußen.

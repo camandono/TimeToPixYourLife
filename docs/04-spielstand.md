@@ -108,11 +108,11 @@ Beim Start in `idb`-Stand holt `preloadExtras()` die Daten in `XMEM`, `readExtra
 - `S.lifeFxLog`: `{day, n, chaos}` – Tagesbudget der Display-Effekte und Zeitpunkt des letzten Chaos-Effekts (wird bei Bedarf angelegt).
 
 ## Neue Felder (v3.177–v3.182)
-- `S.walk` – Magische Tür offen: `{start, dur}` (null = zu). Laufzeit-Zustand nur in `_wk` (`65-welt-ausflug.js`).
+- `S.walk` – Magischer Port offen: `{start, dur}` (null = zu). Laufzeit-Zustand nur in `_wk` (`65-welt-ausflug.js`).
 - `S.pol` – Polaroid: `{day, n, lastItch, react}` (`react` = Tag des einmaligen Reaktionsfotos, v3.183) (Tag der letzten Überraschung = höchstens 1× am Tag, Anzahl, zuletzt gezeigtes Obst-Foto). Gespeicherte Sofortbilder liegen wie andere Fotos in `S.photos` (`diary: true`, `polaroid: 'snap' | 'itch'`).
 - `S.fw` – Pixel-Update (v3.184, Schema 2): `{ver, due, dueAt, code, blank, ready, virusSince, wormN (v3.198: Version, für die der Virus-Wurm schon lief), said}` – Geräteversion 0–5, fälliges Update (0 = keins), Beginn der Schonfrist, Code-Vorrat, leerer Datenträger vorhanden, gebranntes Update (Nummer), Virus seit, Sprüche je Tag. Migration v2 setzt `ver` passend zur Stufe des aktuellen Pixelmonsters.
 - `S.settings.quietEdit` (Ruhe beim Bearbeiten, Standard an), `S.settings.polaroid` (Polaroid-Überraschungen, Standard an).
-- Zähler (v3.187) in `S.stats`: `fwInstalls`, `fwClean`, `fwCured`, `golf`, `ropes`, `polSaved`; v3.239: `grabs` (Hochnehmen), `throws` (Werfen). `S.ui.walkHint` (Hinweis Magische Tür gezeigt), `S.settings.magicDoor` (Standard an).
+- Zähler (v3.187) in `S.stats`: `fwInstalls`, `fwClean`, `fwCured`, `golf`, `ropes`, `polSaved`; v3.239: `grabs` (Hochnehmen), `throws` (Werfen). `S.ui.walkHint` (Hinweis Magischer Port gezeigt), `S.settings.magicDoor` (Standard an).
 - v3.242: `S.settings.chaos` (Zerstörung draußen, Standard an, kein Schema-Sprung: `!== false`), Zähler `S.stats.chaos` (Zerstörungen), `S.stats.chaosFix` (per Tipp aufgeräumt). Zerstörungs-Zustand nur im Speicher (`_cz`), nichts im Spielstand.
 - v3.253: `S.stk.setsPaid` (`{Set: Tag}` – Set-Bonus ausgezahlt), `S.settings.stkPixel` (fehlt = an).
 - v3.252: `S.upgUse` (`{id: {d: Tag, n: Anzahl}}`), `S.settings.upgNotes` (fehlt = an), `S.bellDay` (Wecker-Glöckchen), `S.shieldDays` (`{Tag: true}` – gerettete Tage zählen in `streakOf` nicht als verpasst), `S.shieldLast`, `S.shieldChecked`.
@@ -147,13 +147,22 @@ Gegner/Trophäen mit Namen „Gras-Nebelgeist“ → „Weed-Nebelgeist“ (eige
 
 ## v3.258
 - `pet.lookStage` (0 = Live-Form, sonst eine erreichte Stufe < `stage`) – Migration v5 (`SCHEMA_V = 5`) legt 0 an (Pixelmonster und Hotel), `sanitizeState` hält 0–10. Bei Rücknahme einer Entwicklung fällt eine nicht mehr erreichte Wahl auf 0 zurück.
-- `S.ui.portalShown` – Freischalt-Fenster des Magischen Tors wurde gezeigt (einmalig). Freischaltung selbst wird nicht gespeichert, sondern abgeleitet (`portalUnlocked()`: Entwicklermodus, `S.fw.ver >= 1` oder `S.stats.walks > 0`).
+- `S.ui.portalShown` – Freischalt-Fenster des Magischen Ports wurde gezeigt (einmalig). Freischaltung selbst wird nicht gespeichert, sondern abgeleitet (`portalUnlocked()` → `storyUnlocked('port')`: Entwicklermodus, `S.saga.port` (Update 2, Kapitel 2) oder `S.stats.walks > 0`).
 
 - v3.258: Migration v6 (`SCHEMA_V = 6`) löscht Einträge in `S.tint` für Spielzeug (`ITEM[id].type === "toy"`) – Spielzeug ist nicht mehr färbbar.
 
 - v3.263: `S.stats.bestSlice` (Pixel-Schnitt, Punkte) und `S.stats.bestDoodle` (Pixel-Hopser, Meter) – Rekorde der neuen Minispiele, in `defaultState` (0); alte Stände lesen sie mit `|| 0`.
 - v3.315: `S.gameStats = {catch|bridge|snake|slice|doodle: {plays, best, last, total, medal, at}}` – Statistik und Medaillen je Minispiel (`85-spiele-kern.js`, `gkStat`/`gkRecord`). In `defaultState` (`{}`); fehlende Einträge legt `gkStat` an und übernimmt dabei den alten Rekord aus `S.stats.bestX`. `medal` 0–3 (Bronze/Silber/Gold, Schwellen in `GAME_META`), der Münz-Bonus je Medaille wird nur beim ersten Erreichen gezahlt. Keine Migration nötig.
+- v3.327: Ereignis `track('game', {id, name, score, coins, ver})` – stabile Spiel-ID (`GAME_META`-Schlüssel bzw. PXY-ID) und Skala `ver`. Ältere Ereignisse haben nur `name` und werden beim Lesen über `GAME_ALIAS` zugeordnet (`gameIdOf`, `85-spiele-register.js`); der Spielstand wird dafür nicht umgeschrieben, keine Migration.
 - v3.320: `S.gameDaily = {d, id, target, done}` – Spiel des Tages (`gkDaily`), wird an einem neuen Tag neu angelegt; `S.stats.dailyGames` zählt geschaffte Tagesziele. Standard `null`, keine Migration.
 
 - v3.269: `S.settings.walkPeace` (friedliche Außen-Animationen, **fehlt = an**, kein Schema-Sprung: `!== false`). `S.settings.chaos` ist jetzt der Schalter „Zerstörung draußen“ für die ganze Art `zerstoerung` (Chaos, Bazooka, Gegner-Alarm, Knabbern) – Name und Standard unverändert.
 - v3.296: `S.settings.pxyGlare` (Glas-Reflex der PXY-Konsole beim Neigen, **fehlt = an**, kein Schema-Sprung: `!== false`). Das alte DEV-Feld `S.devPsp` wird nicht mehr gelesen (bleibt in alten Spielständen liegen, harmlos).
+
+## v3.323 – Retro-PC-Story (Migration v8, `SCHEMA_V` 8)
+
+- `S.saga = {chapter, trojan, port, pxyMode, introDone, log, horses, flags}` – Spielstand der Story „Retro-PC bis 3D“ (`sagaDefault()` in `30-state.js`, Zugriff `sagaState()` in `66-saga.js`, Konzept `docs/26-story-konzept.md`). **Nicht** `S.story` – das gehört weiter zum Story-Buch (`stState`).
+  - `chapter` = zuletzt erreichtes Kapitel (= installierte Updates), `port`/`trojan` ab Update 2, `introDone` = Kapitel 0 gesehen (Intro ab S2), `log`/`horses` für Logbuch und Holzpferd (Ideen-Runde 1), `flags.keep_<key>` = Freischaltung, die ein Spieler vor der Story schon hatte. Seit v3.326: `flags.trojanAt` (Zeitpunkt von Kapitel 2), `flags.trjNext` (nächster Besuch des Trojaners im Display). `log` = `[{t, k, txt}]`, höchstens 200 Einträge à 160 Zeichen, Klartext – beim Anzeigen immer `esc()`.
+  - Kapitel 2 (Update 2) **scheitert** in der Szene, zählt aber als erledigt: `S.fw.ver = 2`, Anzeige „Pixel OS 1.0 · BESCHÄDIGT“ (`fwOsTag`), sonst bliebe Update 2 für immer fällig.
+- **Migration v8** bildet alte Stände ab, ohne etwas wegzunehmen: `chapter = fw.ver`; Port offen, wenn Update 1 drauf war oder schon ein Ausflug stattfand; `keep_pxy`, wenn die PXY geöffnet (`pxy_open`) oder gespielt wurde (`S.pxy`); `keep_dpx`, wenn 3DPX geöffnet wurde (`dpx_open`); `introDone`, wenn es schon ein Pixelmonster, Quests oder die Einführung gab. Test: `tests/saga.test.js` (4 Altstände).
+- Freischaltungen werden nicht gespeichert, sondern aus `STORY_STEPS` abgeleitet (`storyUnlocked(key)`): Schoner ab Update 1, Port ab Update 2, PXY ab Update 3, 3DPX ab Update 4.

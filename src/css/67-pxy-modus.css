@@ -1,0 +1,86 @@
+/* v3.336 (S5a): PXY-Modus – Gerät als moderne PXY, CD-Regal als Reiter-Leiste, leichter PXY-Stil der Hauptreiter.
+   Alles hängt an body.pxymode; ohne die Klasse ändert sich nichts. Keine fremden Marken. */
+body.pxymode{--pxy-ink:#e9ecf5;--pxy-blue:#5b8cff;--pxy-slab:#1c1e24;--pxy-slab2:#2a2d36}
+
+/* Gerät: Ei/Konsole wird zur flachen, modernen PXY (nur Optik – die LCD-Ebene bleibt dieselbe) */
+body.pxymode #view .device{border-radius:26px!important;width:min(94vw,var(--dev-w,360px))!important;padding:18px 16px 22px!important;
+  background:linear-gradient(165deg,#3a3e4a,var(--pxy-slab) 45%,#121318)!important;box-shadow:0 10px 0 #05060a,0 14px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)!important;clip-path:none!important}
+body.pxymode #view .device::before{display:none!important}
+body.pxymode #view .device::after{content:"PXY"!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;
+  margin:12px auto 0;text-align:center;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.5em;color:#8f97aa;opacity:1!important}
+body.pxymode #view .device .brand,body.pxymode #view .device .dpad,body.pxymode #view .device .dbtns,body.pxymode #view .device .cstripe,body.pxymode #view .device .ledrow,
+body.pxymode #view .device .stk,body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
+body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell,body.pxymode #view .device [class*="stklayer"]{display:none!important}
+body.pxymode #view .device .bezel{background:#0b0c10!important;border:2px solid #000!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+body.pxymode #view .device::marker{content:none}
+body.pxymode #view .devtop .framesw{display:none}
+
+/* Leiste im Pixel-Reiter */
+.pxybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#262935,#15161c);color:#e9ecf5;
+  box-shadow:0 4px 0 #05060a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pxybt{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pxybt b{font-size:13px;letter-spacing:.12em;color:#9fb8ff}
+.pxybt span{font-size:13px;line-height:1.35;color:#c9cfdd}
+.pxybb{display:flex;gap:8px;flex:0 0 auto}
+.pxyb{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #3a4054;background:#20232d;color:#e9ecf5;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.pxyb.pri{background:#3f6fd8;border-color:#5b8cff}
+
+/* Reiter-Leiste als CD-Regal – v3.337: echte CDs (Andis Wunsch): silberne Datenseite mit Regenbogen-Schimmer, feine Rillen,
+   klarer Innenring mit Loch, aufgedrucktes Bild als runder Aufdruck, wandernder Glanz und kleine Glitzerpunkte (still bei reduzierter Bewegung) */
+body.pxymode #nav.cartnav{background:linear-gradient(#20232c,#121318);border-top:3px solid #2f3442;box-shadow:0 -2px 0 #000}
+body.pxymode #nav.cartnav .cshell{inset:auto!important;left:50%!important;top:0!important;width:min(100%,60px)!important;height:auto!important;aspect-ratio:1;transform:translateX(-50%);
+  clip-path:none!important;border-radius:50%!important;border:0!important;filter:none!important;overflow:visible;
+  background:
+    radial-gradient(circle,rgba(0,0,0,0) 0 96%,rgba(255,255,255,.55) 97%,rgba(120,126,140,.9) 98.5%,rgba(0,0,0,0) 100%),
+    repeating-radial-gradient(circle,rgba(255,255,255,.10) 0 .6px,rgba(0,0,0,.06) .6px 1.3px),
+    conic-gradient(from 200deg,#eef1f6,#b9bfcb 6%,#ff8fc3 11%,#ffd86b 15%,#8dffc4 19%,#79c8ff 23%,#b78cff 27%,#e9ecf2 33%,#9aa2b1 41%,#dfe3ea 49%,
+      #ff8fc3 59%,#ffd86b 63%,#8dffc4 67%,#79c8ff 71%,#b78cff 75%,#f3f5f9 81%,#a7aebb 90%,#eef1f6)!important;
+  box-shadow:0 3px 0 #05060a,0 0 0 1px rgba(0,0,0,.55)!important}
+/* wandernder Glanz (zwei helle Keile wie Licht auf der CD) und Glitzer */
+body.pxymode #nav.cartnav .cshell::before{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 8%,rgba(255,255,255,.85) 12%,rgba(255,255,255,0) 17% 55%,rgba(255,255,255,.7) 61%,rgba(255,255,255,0) 66%);
+  -webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%);animation:pxycdshine 7s linear infinite}
+body.pxymode #nav.cartnav .cshell::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 78% 30%,#fff 0 1px,rgba(255,255,255,.6) 1.4px,transparent 2.6px),radial-gradient(circle at 22% 70%,#fff 0 1px,rgba(255,255,255,.5) 1.3px,transparent 2.4px),
+    radial-gradient(circle at 64% 86%,#fff 0 .8px,transparent 2px),radial-gradient(circle at 30% 18%,#fff 0 .8px,transparent 2px),radial-gradient(circle at 90% 62%,#fff 0 .7px,transparent 1.8px);
+  animation:pxycdglit 2.6s ease-in-out infinite}
+body.pxymode #nav.cartnav > button.cartb:nth-child(2n) .cshell::after{animation-delay:-1.1s}
+body.pxymode #nav.cartnav > button.cartb:nth-child(3n) .cshell::before{animation-delay:-2.4s}
+@keyframes pxycdshine{to{transform:rotate(360deg)}}
+@keyframes pxycdglit{0%,100%{opacity:.25}45%{opacity:1}60%{opacity:.5}}
+body.pxymode #nav.cartnav .cgrip{display:none}
+/* Aufdruck: Reiter-Bild rund, mit klarem Innenring und Loch in der Mitte */
+body.pxymode #nav.cartnav .clabel{inset:auto!important;left:50%!important;top:50%!important;width:62%!important;height:auto!important;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;clip-path:none!important;border:0!important;padding:0!important;overflow:hidden;background:#fff8e6;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 0 2.5px rgba(0,0,0,.35)!important}
+body.pxymode #nav.cartnav .clabel::after{content:'';position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#0e1016 0 34%,rgba(255,255,255,.9) 36%,rgba(205,212,224,.55) 44%,rgba(255,255,255,.35) 70%,rgba(160,168,182,.75) 86%,rgba(255,255,255,.9) 92%,rgba(0,0,0,.3) 100%)}
+body.pxymode #nav.cartnav .clabel .qc-nav{margin-top:5px}
+body.pxymode #nav.cartnav .cname{top:auto!important;bottom:-15px!important;left:50%;right:auto;transform:translateX(-50%);color:#e9ecf5!important;text-shadow:none!important;background:rgba(10,11,16,.9);border-radius:8px;padding:1px 6px}
+body.pxymode #nav.cartnav > button.cartb.on .cshell{box-shadow:0 3px 0 #05060a,0 0 0 1px rgba(0,0,0,.55),0 0 0 3px #5b8cff,0 0 14px rgba(91,140,255,.55)!important}
+@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav .cshell::before,body.pxymode #nav.cartnav .cshell::after{animation:none}}
+
+/* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
+body.pxymode{background-color:#151720}
+body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
+body.pxymode .top{background:linear-gradient(#20232c,#171920)}
+
+/* v3.337 (S5b): B6 Umbau · B7/B8 Hochfahren im Display */
+#lcdslot .pxyboot{position:absolute;inset:0;width:100%;height:100%;z-index:6;image-rendering:pixelated;cursor:pointer;transition:opacity .35s ease-out}
+#lcdslot .pxyboot.out{opacity:0;pointer-events:none}
+body.pxymode #view .device.pxyfold{animation:pxyfold .55s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes pxyfold{0%{transform:scale(.9,.08);filter:brightness(2.2)}45%{transform:scale(1.03,.9);filter:brightness(1.4)}75%{transform:scale(.99,1.02)}100%{transform:none;filter:none}}
+body.pxyin #nav.cartnav > button.cartb .cshell{animation:pxycdin .6s cubic-bezier(.2,.9,.3,1.2) both}
+body.pxyin #nav.cartnav > button.cartb:nth-child(2) .cshell{animation-delay:.07s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(3) .cshell{animation-delay:.14s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(4) .cshell{animation-delay:.21s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s}
+@keyframes pxycdin{0%{transform:translate(-50%,70px) rotate(-200deg);opacity:0}100%{transform:translate(-50%,0) rotate(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyfold,body.pxyin #nav.cartnav > button.cartb .cshell{animation:none}}
+
+/* v3.338 (S5c): Gaming-Room im Display (67-pxy-gaming-room.js) */
+#lcdslot .pxyroom{position:absolute;inset:0;z-index:5;background:#15142a}
+#lcdslot .pxyroom canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#lcdslot .pxyroomscr{position:absolute;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:4px}
+#lcdslot .pxyroomscr:focus-visible{outline:3px solid #9fb8ff;outline-offset:1px}
+#lcdslot .pxyroomhint{position:absolute;right:6px;bottom:4px;padding:1px 6px;border-radius:6px;background:rgba(10,11,16,.75);color:#cfe0ff;font:600 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none}
+.pxyb.on{background:#2c3a66;border-color:#9fb8ff}

@@ -1,6 +1,6 @@
 # PROJECT_ARCHITECTURE – Technische Gesamtarchitektur von Pixel You
 
-> Stand v3.319 (05.12.2026). Diese Datei ist der Überblick für neue Entwickler. Die Detail-Quellen sind
+> Stand v3.343 (05.12.2026). Diese Datei ist der Überblick für neue Entwickler. Die Detail-Quellen sind
 > `docs/02-architektur.md` (Denkmodell, bekannte Schulden), `docs/03-dateien-und-bau.md` (Dateikarte, vom Lint geprüft),
 > `docs/04-spielstand.md` (Spielstand) und `docs/16-register.md` (Register-Stellen). Bei Widerspruch gilt der Code, dann diese Detail-Dateien.
 
@@ -25,7 +25,7 @@ src/fonts, media, games ┘   (eine Datei, ~10 MB)     └─► Capacitor 7 ─
 | `20–28` | Zeichnen | Pixel-Engine (`PixBuf`, `buildMonster`, `drawPet`), Hintergründe, Wesen |
 | `30–39` | Kern | Spielstand (`load`/`save`/`MIGRATIONS`), Audio, Simulation/XP, LCD, Pflege, IndexedDB, Krypto, Vorrang-Regel |
 | `40–46` | UI-Helfer und Hauptansichten | `openModal`/`closeModal`, Kopfleiste, Pet-, Quest-, Arena-Ansicht |
-| `50–69` | Fachmodule | Statistik, Tagebuch, Backup, Fotos, Fokus, Sprüche, Welt/Ausflug, PXY-Konsole, Retro-PC |
+| `50–69` | Fachmodule | Statistik, Tagebuch, Backup, Fotos, Fokus, Sprüche, Welt/Ausflug, PXY-Konsole und PXY-Modus, Retro-PC mit Story (Updater, Szenen, Trojaner) |
 | `70–76` | **Altlast-Nachträge** | Patch-Dateien, die frühere Funktionen ersetzen oder umwickeln (Abbau läuft, siehe TECHNICAL_DECISIONS D-004) |
 | `78–86` | Wesen, Ansichten | Shop, Mehr, Aussehen, Statistik, Einstellungen, **Minispiele (`85-*`)**, Onboarding |
 | `87–99` | Entwickler-Werkzeuge, Start, Pixel-FX | `90-loop-boot.js` (Boot), DEV-Menü (im Release-Bau gesperrt), Pixelmon-Leben |

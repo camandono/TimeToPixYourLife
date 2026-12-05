@@ -2,6 +2,35 @@
 
 > Zusammenfassung in zeitlicher Reihenfolge (neueste oben). **Das vollständige Versionsarchiv mit allen Einzelheiten ist [`docs/08-changelog.md`](docs/08-changelog.md)** (ein Eintrag je Version, der Lint prüft dort die Versionsnummer). Fehler im Detail: [`docs/BUGFIX_HISTORY.md`](docs/BUGFIX_HISTORY.md), Arbeitsablauf: [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).
 
+## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
+
+### Neue Funktionen
+- v3.343: Disketten für Update 3–5 günstiger; im PXY-Modus lebt das Pixelmon normal weiter (nur das PXY-Vollbild pausiert); Fokus-XP höchstens 40 am Tag.
+- v3.342: Updates kommen frühestens an Tag 3 / 12 / 35 / 70 / 90 (Story-Tempo nach dem Audit); Schreibweise „Pixel OS“.
+- v3.341 (Audit): Abschluss-Audit mit Rechnung der Level-Kurve (`docs/27-abschluss-audit.md`); zwei kleine Fehler behoben.
+- v3.340 (S7): Finale nach Update 5 – Holzpferd-Rätsel, Port leuchtet, Pixel OS 5.0; Ausbruch bleibt Entwicklermodus.
+- v3.339 (S6): Update 4 scannt dein Pixelmon – Laser, Pixel werden zu Würfeln, die 3D-Figur dreht sich; danach 3DPX öffnen.
+- v3.338 (S5c): Gaming-Room im PXY-Modus – das Pixelmon zockt, jubelt oder ärgert sich; Bildschirm antippen öffnet Pixel Racing und Pixel Runner.
+- v3.337 (S5b): CDs im Regal sehen aus wie echte CDs (Regenbogen-Schimmer, Glitzer); PXY fährt beim Einschalten hoch und das Pixelmon baut sich aus Pixeln auf; nach Update 3 baut das Pixelmon ein CD-Laufwerk an den Retro-PC.
+- v3.336 (S5a): PXY-Modus – modernes Gerät, CD-Regal als Reiter-Leiste; im Modus wird das Pixelmon nicht krank und verliert nichts.
+- v3.335 (Ideen-Runde 1): Verstecktes Holzpferd – 12 Orte, höchstens einmal am Tag, kleine Münz-Belohnung, Erfolg bei 12/12.
+- v3.334 (Ideen-Runde 1): Build-Log – Wochenbericht jeden Sonntag ab 18 Uhr im Logbuch und als ruhige Karte am Retro-PC.
+- v3.333 (Ideen-Runde 1): System-Logbuch LOGBUCH.TXT am Retro-PC – Intro, Updates, Trojaner, Port, Meilensteine; Kapitel bleiben immer erhalten.
+- v3.332 (Q4): Quest-Ansicht „Clean“ in den Einstellungen wählbar (Gerät & Display), Zugänglichkeit geprüft (44-px-Ziele, Kontraste, Fokus).
+- v3.331 (Q3): Clean-Quests mit Checkliste, Wischen zum Überspringen, Mini-Quests, Kleinen Siegen, Schonmodus und Schnellknöpfen.
+- v3.330 (Q2): Clean-Quests mit Segment-Menü, Filterfeld, Gruppierung nach Kategorien/Liste/Projekten, Einklappen, Fristen-Leiste, Favoriten-Stern und Archiv.
+- v3.329 (Q1): Quest-Reiter im Clean-Design, Grundgerüst (Kopf mit Fortschritt, ruhige Karten, Akzent aus der Pixelmon-Linie). Vorerst nur im Entwicklermodus umschaltbar.
+- v3.328 (G2): Gameboard im Statistik-Fenster (Bereich „Spiele“): Rekord, letzte Ergebnisse, Runden je Spiel, Gesamtzahl, Archiv eingeklappt.
+- v3.327 (G1): Spiele-Register mit stabilen IDs für alle Spiele (Minispiele, PXY, entfernte), einheitliches Spiel-Ereignis, alte Ergebnisse werden zugeordnet.
+- v3.326 (S4): Kapitel 2 – Update 2 scheitert bei 99 %, der Trojaner (Holzpferd) springt heraus, der Magische Port bleibt offen. Trojaner galoppiert ab und zu durchs Display, eigene Konsolen- und Logbuch-Texte.
+- v3.325 (S3): Updates laufen am Retro-PC – Programm „Updater“ mit Brenn- und Installationsszene, Freischalt-Szene „Schoner“, Programm „Wiedergabe“, Knopf „Update“ im Pixel-Reiter.
+- v3.324 (S2): Intro „Das leere Gerät“ – erster Start im Retro-PC, Pixel OS wird installiert, Zoom in die Röhre, dann das Onboarding.
+- v3.323 (S1): Story-Tabelle `STORY_STEPS` als einzige Quelle für die fünf Pixel-Updates, `storyUnlocked()` für alle Freischaltungen, Spielstand `S.saga` (Migration v8).
+
+### Verbesserungen und Änderungen an bestehenden Systemen
+- v3.323: Neue Freischaltungen: Schoner ab Update 1, Magischer Port ab Update 2, PXY ab Update 3, 3DPX ab Update 4. Bestehende Spieler behalten, was sie hatten.
+- v3.323: Namen „Magischer Port“ (statt Magische Tür/Magisches Tor), „Consuetudo IA 13“ (statt PX 286), „Pixel Runner“ (statt Pixel Hopper, ID bleibt).
+
 ## Überarbeitung vom 05.12.2026 (v3.314 – v3.319)
 
 ### Neue Funktionen

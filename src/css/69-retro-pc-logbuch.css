@@ -1,0 +1,16 @@
+/* v3.333: Retro-PC-Programm „Logbuch“ (LOGBUCH.TXT) – Phosphor-Text, ruhig, scrollbar */
+#rpc .logm-wrap{word-break:normal;display:flex;flex-direction:column;height:100%;min-height:0;gap:6px;text-align:left}
+#rpc .loginfo{margin:0;opacity:.8;font-size:.9em}
+#rpc .loglist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;-webkit-overflow-scrolling:touch}
+#rpc .logrow{display:grid;grid-template-columns:auto 1.2em 1fr;gap:6px;padding:3px 0;border-bottom:1px dashed currentColor;border-bottom-color:rgba(255,255,255,.14);line-height:1.3}
+#rpc .logt{opacity:.65;white-space:nowrap;font-size:.85em}
+#rpc .logm{text-align:center;opacity:.8}
+#rpc .logx{word-break:normal;overflow-wrap:break-word;hyphens:manual}
+#rpc .logrow.lk-trojan,#rpc .logrow.lk-trojan_say{font-style:italic;opacity:.9}
+#rpc .logempty{opacity:.75}
+#rpc .logbuild{display:flex;flex-direction:column;gap:2px;border:1px solid currentColor;padding:6px 8px}
+#rpc .logbuild small{opacity:.8}
+/* v3.334: Build-Log-Hinweiskarte auf dem Desktop (ruhig, kein Blinken) */
+#rpc .rbuild{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;width:100%;margin:4px 0 2px;padding:3px 8px;font-size:.85em;min-height:30px;align-items:center;text-align:left;background:transparent;color:inherit;font:inherit;border:1px solid currentColor;cursor:pointer;word-break:normal}
+#rpc .rbuild small{opacity:.75}
+#rpc .rbuild.warn b,#rpc .logbuild.warn b{text-decoration:underline dotted}

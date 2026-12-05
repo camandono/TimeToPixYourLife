@@ -25,7 +25,7 @@ let SIM_RNG = null; // Test-Haken: Funktion () => Zahl in [0,1); null = Math.ran
 const simRand = () => SIM_RNG ? SIM_RNG() : Math.random();
 function simulate(toT = now()) {
   const p = S.pet; if (!p) return;
-  if (p.dead || p.stage === 0 || S.petPause) { p.lastTick = toT; return; } // Pause: Zeit steht still
+  if (p.dead || p.stage === 0 || S.petPause || (typeof pxyActive === 'function' && pxyActive())) { p.lastTick = toT; return; } // Pause: Zeit steht still · v3.343: auch solange die PXY im Querformat-Vollbild läuft (Andi: dort spielt man, alles hält an)
   let t = +p.lastTick; if (!Number.isFinite(t) || t <= 0) t = toT;
   if (t > toT + 36e5) { logErr('sim:uhr', 'Uhr zurückgestellt – Zeitablauf ab jetzt'); t = toT; }
   if (toT - t > SIM_MAX_DAYS * 864e5) t = toT - SIM_MAX_DAYS * 864e5;
@@ -114,7 +114,7 @@ function evolve(p) {
   let shinyNow = false; if (p.stage >= 3 && !p.shiny && p.careSinceEvo === 0 && Math.random() < 0.35) { p.shiny = true; shinyNow = true; S.stats.shiny++; }
   p.evoMemo[p.stage] = {sh: shinyNow, d: dkey()};
   p.careSinceEvo = 0; p.weight = Math.max(p.weight, baseWeight(p.stage));
-  evoQueue.push({stage: p.stage, shiny: shinyNow}); anim = {type: 'evolve', t0: now()}; track('evolve', {pet: p.name, stage: p.stage});
+  evoQueue.push({stage: p.stage, shiny: shinyNow}); anim = {type: 'evolve', t0: now()}; track('evolve', {pet: p.name, stage: p.stage}); if (typeof sagaLog === 'function' && p.stage >= 2) sagaLog('stage', {stage: p.stage, sn: STAGE_NAMES[p.stage] || ''}); // v3.333: Logbuch
   if (typeof lifeSoon === 'function') lifeSoon('level_up', 12000); // v3.159: nach der Entwicklung ein Freudensprung
 }
 function devolve(p) {

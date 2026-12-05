@@ -3,7 +3,7 @@ const SPR = {
 bridge:["..........","..........","..........","kkkkkkkkkk","k22w22222k","kkkkkkkkkk","k33k..k33k","k11k..k11k","k11k..k11k","kkkk..kkkk"], /* v3.309 Stick Bridge: Stock als Brücke zwischen zwei Inseln (1 Erde, 2 Stock, 3 Gras) */
 rucksack:["....kkkk....","...k....k...",".kkkkkkkkkk.","k11w1111111k","k1w11111112k","k2222332222k","k1111331111k","k1kkkkkkkk1k","k1k232322k1k","k1k223222k1k","k1kkkkkkkk1k","k1111111111k",".kkkkkkkkkk."], /* v3.262 Rucksack (Andi): Griff, Klappe mit Schnalle (3), Vordertasche mit Herz – 1 Stoff, 2 Schatten, 3 Akzent */
 saver:["1111111111","1222222221","12w2222321","1222222221","1223w22221","1222222w21","1222222221","1111111111","...1111...","..111111.."], /* v3.265 Bildschirmschoner: Monitor (1) mit dunklem Schirm (2), Glitzer (3/w) */
-portal:["...1331...",".13222231.",".32222223.","1222332221","3223ww3223","3223ww3223","1222332221",".32222223.",".13222231.","...1331..."], /* v3.257 Magisches Tor: Funkenring (1/3) um dunklen Wirbel (2) */
+portal:["...1331...",".13222231.",".32222223.","1222332221","3223ww3223","3223ww3223","1222332221",".32222223.",".13222231.","...1331..."], /* v3.257 Magischer Port: Funkenring (1/3) um dunklen Wirbel (2) */
 fussball:["..kkkkkk..",".kww11wwk.","kwww11wwwk","k1wwwwww1k","k1ww11ww1k","kww1111wwk","kwww11wwwk",".k1wwww1k.","..kkkkkk..",".........."], /* v3.257: klarer Fußball (Flicken oben, Mitte, Seiten, unten) */
 schwamm:["..........",".kkkkkkkk.",".k1w1111k.",".k1211211k",".k1112111k",".k2111121k",".k1121111k",".k3333333k",".kkkkkkkk.",".........."],
 tshirt:["..kk..kk..",".k11kk11k.","k11111111k","kk111111kk",".k111111k.",".k11w111k.",".k1w2w11k.",".k111111k.",".kkkkkkkk.",".........."],
@@ -41,6 +41,7 @@ top:["....kk....","....kk....","..kkkkkk..",".k112211k.","k11222211k",".k112211k
 firewall:["...3..3...","..323.32..",".23232232.","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk","k1k11k11kk","kkkkkkkkkk","k11k11k11k","kkkkkkkkkk"],
 dpx:["..........","....11....","...1221...","..122221..",".12222221.","1122222211","1333113331","1333113331",".13311331.","..111111.."], /* v3.301 3DPX: Würfel */
 pxy:["..........","..........",".11111111.","1112222111","1312ww2131","1332ww2331","1312222131","1112222111",".11111111.",".........."], /* v3.296 PXY-Konsole: Gehäuse (1), Display (2), Kreuz/Tasten (3) */
+floppy:["kkkkkkkkkk","k22222222k","k23333332k","k22222222k","k11111111k","k111kk111k","k11k11k11k","k111kk111k","k11111111k","kkkkkkkkkk"],   /* v3.325: 5¼″-Diskette (Knopf „Update“) */
 retropc:[".kkkkkkkk.",".k111111k.",".k122221k.",".k122221k.",".k111111k.",".kkkkkkkk.","...k11k...","kkkkkkkkkk","k3k3k3k3kk","kkkkkkkkkk"],
 gamer:[".kkkkkkk..",".k11111k..",".k1kkk1k..",".k1k2k1k..",".k1kkk1k..",".k11111k..",".k3k1k3k..",".k11111k..",".kkkkkkk..",".........."],
 puzzle:[".kkkkkkkk.", "k1w11k333k", "k11111k33k", "k11111k33k", "kkkkkkkkkk", "k4w44k111k", "k4444k111k", "k44444k11k", "k44444k11k", ".kkkkkkkk."],

@@ -3,6 +3,15 @@ function cntFix(v, target) {
   const d = String(Math.max(+v || 0, +target || 0)).length, len = target ? d * 2 + 1 : Math.max(4, d), fs = len <= 7 ? 9 : len <= 9 ? 8 : len <= 11 ? 7 : 6, w = Math.ceil(len * fs + 4);
   return `font-size:${fs}px;width:${w}px;min-width:${w}px;white-space:nowrap`;
 }
+/* v3.329 (Q1): Filter und Sortierung der Quest-Liste – EINE Quelle für die Pixel- und die Clean-Ansicht (gleiche Quests, gleiche Reihenfolge). */
+function questFilter(k = dkey()) {
+  return x => (S.ui.questCat === 'archive' ? !!x.archived : !x.archived) && (S.ui.questCat === 'all' || S.ui.questCat === 'archive' || S.ui.questCat === x.cat || (S.ui.questCat === 'open' && isSched(x, k) && !doneOn(x, k)) || (S.ui.questCat === 'done' && !x.archived && doneOn(x, k)) || (S.ui.questCat === 'fav' && favOf(x)) || (S.ui.questCat === 'due' && x.type === 'once' && x.due && !x.doneDate && !x.archived)) && (!S.ui.questProj || x.project === S.ui.questProj);
+}
+function questSort(k = dkey(), mode = 'cat') { // 'cat' | 'list' | 'proj' (v3.330)
+  if (mode === 'list') return (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a));
+  const cat = (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b));
+  return mode === 'proj' ? (a, b) => cat(a, b) || (a.cat || '').localeCompare(b.cat || '') : cat;
+}
 /* ================= VIEW: QUESTS ================= */
 function viewQuests() {
   const k = dkey(), d = fromKey(k); const hard = !!S.hard[k]; const low = lowEnergy();
@@ -40,7 +49,7 @@ function viewQuests() {
   if (S.ui.questProj && !projList(true).includes(S.ui.questProj)) S.ui.questProj = '';
   if (!S.habits.length) h += `<div class="panel qboard"><div class="qbcork"><span class="qbnote" style="--r:-4deg"><i></i>Wasser trinken</span><span class="qbnote n2" style="--r:3deg"><i></i>10 Min. lesen</span><span class="qbnote n3" style="--r:-2deg"><i></i>Spaziergang</span>${S.pet && S.pet.stage > 0 && !S.pet.dead ? `<span class="qbpet">${icPet(S.pet, 56, 'happy')}</span>` : ''}</div><b class="px">DEIN QUEST-BRETT</b><p>Noch hängt hier nichts. Such dir ein paar kleine Quests aus – jede abgehakte macht dein Pixelmonster stärker.</p><button class="btn pri" id="addq2">Quests auswählen</button></div>`; // v3.201 thematisch statt leerem Kasten
   const p = S.pet;
-  const qf = x => (S.ui.questCat === 'archive' ? !!x.archived : !x.archived) && (S.ui.questCat === 'all' || S.ui.questCat === 'archive' || S.ui.questCat === x.cat || (S.ui.questCat === 'open' && isSched(x, k) && !doneOn(x, k)) || (S.ui.questCat === 'done' && !x.archived && doneOn(x, k)) || (S.ui.questCat === 'fav' && favOf(x)) || (S.ui.questCat === 'due' && x.type === 'once' && x.due && !x.doneDate && !x.archived)) && (!S.ui.questProj || x.project === S.ui.questProj);
+  const qf = questFilter(k); // v3.329: gemeinsam mit der Clean-Ansicht (44-view-quests-clean.js)
   const arch = S.ui.questCat === 'archive';
   const byProj = !arch && S.ui.qGroup === 'proj' && projList(true).length;
   if (arch) h += viewQuestsArchive();
@@ -48,7 +57,7 @@ function viewQuests() {
   if (byProj) h += viewQuestsByProject(k, qf);
   if (!byProj && !arch && S.ui.qGroup === 'list') { // v3.29: alle Quests als eine Liste – schnell durchgehen und abhaken
     let hs = S.habits.filter(x => CAT[x.cat] && qf(x)).filter(x => x.type !== 'once' || !x.doneDate || x.doneDate === k);
-    hs.sort((a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a)));
+    hs.sort(questSort(k, 'list'));
     const dn = hs.filter(x => doneOn(x, k)).length;
     h += hs.length ? `<div class="catsec qflat" style="--cc:#7a5cd0"><div class="cathead"><span class="grow"><b>Alle Quests</b><small>sortiert: fällig zuerst, Erledigtes unten</small></span><span class="cprog"><b>${dn}/${hs.length}</b></span></div><div class="catbody">${hs.map(qRow).join('')}</div></div>` : '<p class="muted center">Keine Quests in diesem Filter.</p>';
   }
@@ -58,7 +67,7 @@ function viewQuests() {
   if (!byProj && !arch && S.ui.qGroup !== 'list') CATS.forEach(c => {
     let hs = S.habits.filter(x => x.cat === c.id && qf(x)); if (!hs.length) return;
     hs = hs.filter(x => x.type !== 'once' || !x.doneDate || x.doneDate === k);
-    hs.sort((a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b)));
+    hs.sort(questSort(k, 'cat'));
     const openQ = hs.filter(x => isSched(x, k) && !doneOn(x, k));
     const folded = !foldGet('q_' + c.id, qMany ? c.id === qFirstOpen : openQ.length > 0); const dn = hs.filter(x => doneOn(x, k)).length; // v3.257: Klapp-Konzept (40-klappen.js)
     const catSum = folded ? `<span class="catsum">${openQ.length ? `${openQ.length} offen · als Nächstes: ${esc(openQ[0].name)}` : dn ? '✓ für heute erledigt' : 'heute nichts geplant'}</span>` : '';
@@ -123,7 +132,7 @@ function bindQuests() {
   on('#miniadd', () => { const v = ($('#miniin').value || '').trim(); if (!v) return; S.customMini = S.customMini || []; S.customMini.push({id: 'c' + uid(), name: v.slice(0, 40)}); track('mini_new', {name: v}); sfx('ok'); save(); renderView(); });
   on('[data-minidel]', b => { const id = b.dataset.minidel; if (id.startsWith('c')) S.customMini = (S.customMini || []).filter(m => m.id !== id); else { S.miniHidden = S.miniHidden || []; S.miniHidden.push(id); } track('mini_del', {name: miniName(id)}); save(); renderView(); }); on('[data-ck]', b => { const [id, i] = b.dataset.ck.split('|'); toggleCheckItem(id, +i); });
   on('[data-qc]', b => { S.ui.questCat = b.dataset.qc; save(); renderView(); }); on('[data-qp]', b => { S.ui.questProj = S.ui.questProj === b.dataset.qp ? '' : b.dataset.qp; sfx('sel'); save(); renderView(); }); on('#projman', () => projModal()); on('[data-qg]', b => { S.ui.qGroup = b.dataset.qg; sfx('sel'); save(); renderView(); if (b.dataset.qg === 'proj') tutor('proj'); }); on('[data-pjd]', b => projDetail(b.dataset.pjd)); on('[data-pjnew]', b => habitModal(null, {project: b.dataset.pjnew, cat: S.habits.find(x => x.project === b.dataset.pjnew)?.cat || 'fit'})); on('[data-fold]', b => { foldSet('q_' + b.dataset.fold, b.dataset.folded === '1'); sfx('sel'); renderView(); }); /* v3.257: Zustand nur für heute (40-klappen.js) */
-  on('#hardday', hardModal); on('#hardend', hardModal);
+  on('#hardday', hardModal); on('#hardend', hardModal); on('#qcfilt', () => { S.ui.qcPanel = !S.ui.qcPanel; sfx('sel'); renderView(); }); /* v3.330: Filterfeld der Clean-Ansicht */
   bindQuestSwipe();
 }
 function winArchive() {

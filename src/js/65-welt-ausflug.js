@@ -1,5 +1,5 @@
-/* ================= WELT-AUSFLUG „MAGISCHE TÜR“ (v3.172 Prototyp, v3.177 „Leben draußen“) =================
-   Ausflug-Variante ohne Reise: Im Zimmer erscheint eine magische Tür nach draußen. Das Pixelmon öffnet sie, geht hinaus und
+/* ================= WELT-AUSFLUG „MAGISCHER PORT“ (v3.172 Prototyp, v3.177 „Leben draußen“) =================
+   Ausflug-Variante ohne Reise: Im Zimmer erscheint ein Magischer Port nach draußen. Das Pixelmon öffnet sie, geht hinaus und
    läuft als kleine Figur über die ECHTE Oberfläche (Konsole, Tasten, Panels, Tab-Leiste) – bis die Tür per Knopf im Zimmer
    geschlossen wird oder nach WALK_CFG.dur (10 Min.) von selbst. Dann kommt es durch die Tür zurück.
    - Spielstand: S.walk = {start, dur} (null = kein Spaziergang). Laufzeit-Zustand steht nur in _wk (nicht gespeichert).
@@ -143,15 +143,15 @@ const walkSay = t => `${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} ${t}`
 function walkStart() {
   const p = S.pet;
   if (S.walk || !needAlive()) return;
-  if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Das Magische Tor geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
-  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Das Magische Tor öffnet sich erst mit dem ersten Pixel-Update (Shop → Gerät).'); }   // v3.257
+  if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Der Magische Port geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
+  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Shop → Gerät).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
-  const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Das Tor geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
+  const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
   closeModal(); anim = null; S.walk = { start: now(), dur: WALK_CFG.dur };
   _wk = { phase: here ? 'door' : 'out', t0: performance.now() }; sfx('bling'); save();
   if (here) renderView(); else walkOverlayStart(null, true);
-  if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Sanduhr neben dem Tor oder das Tor selbst antippen.', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
-  toast(`🌀 Ein magisches Tor öffnet sich! ${esc(p.name || 'Dein Pixelmonster')} darf nach draußen.`, 3500);
+  if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Sanduhr neben dem Port oder den Port selbst antippen.', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
+  toast(`🌀 Ein Magischer Port öffnet sich! ${esc(p.name || 'Dein Pixelmonster')} darf nach draußen.`, 3500);
 }
 function walkClose(reason) {
   const w = _wk; if (!w || !S.walk) return;
@@ -177,7 +177,7 @@ function walkResume() { // App neu gestartet, während die Tür offen war → Fi
   if (!p || p.dead || p.stage === 0 || walkRem() <= 0) { S.walk = null; return save(); }
   _wk = { phase: 'out', t0: performance.now() }; walkOverlayStart(null);
 }
-/* v3.267: Zimmer-Ansicht (Display im Pixelmonster-Reiter) sichtbar? Nur dort laufen die Zimmer-Phasen (Tor auf, hineinlaufen, herauspurzeln). */
+/* v3.267: Zimmer-Ansicht (Display im Pixelmonster-Reiter) sichtbar? Nur dort laufen die Zimmer-Phasen (Port auf, hineinlaufen, herauspurzeln). */
 function walkRoomVisible() { return !!(S && S.ui && S.ui.tab === 'pet' && lcd && lcd.isConnected && !(typeof screenCovered === 'function' && screenCovered())); }
 function walkTick() {
   try {
@@ -190,7 +190,7 @@ function walkTick() {
     if (typeof czHold === 'function' && czHold()) S.walk.dur += 1000;   // v3.242: solange zerstört ist, läuft die Tür-Zeit nicht ab (sonst wäre beim Zurückkommen schon alles weg)
     if (!p || p.dead || p.stage === 0 || S.trip || S.focus || S.petPause || p.sleeping || p.lightOff) return walkFinish('abort');
     const rem = walkRem(); if (rem <= 0 && ['door', 'go', 'out'].includes(_wk.phase)) return walkClose('time');
-    if (rem <= WALK_CFG.warnMs && !_wk.warn) { _wk.warn = 1; toast('🌀 Noch eine Minute – dann schließt sich das Tor.'); }
+    if (rem <= WALK_CFG.warnMs && !_wk.warn) { _wk.warn = 1; toast('🌀 Noch eine Minute – dann schließt sich der Port.'); }
   } catch (e) { logErr('65:tick', e); }
 }
 setInterval(walkTick, 1000);
@@ -199,12 +199,12 @@ hooks.after('boot', walkResume);
 /* ---------- Ausflug-Fenster ---------- */
 function walkDoorCard() {
   if (S.settings.magicDoor === false) return ''; // v3.187: in den Einstellungen ausblendbar
-  if (!portalUnlocked()) return `<div class="tool" style="--tc:#8a7aa8;width:100%;margin:8px 0;opacity:.85"><span style="font-size:30px">🔒</span><span><b>MAGISCHES TOR</b><small>Wird mit dem ersten Pixel-Update (PIXEL-OS 1.0) freigeschaltet – Shop → Gerät.</small></span></div>`; // v3.257
-  return `<button class="tool" style="--tc:#ff9a1f;width:100%;margin:8px 0" id="walkgo"><span style="font-size:30px">🌀</span><span><b>MAGISCHES TOR</b><small>${walkSay('springt')} durchs Tor und streift bis zu ${WALK_CFG.dur / 6e4} Min. durch die App – bis du das Tor wieder schließt. Kostet nichts.</small></span></button>`;
+  if (!portalUnlocked()) return `<div class="tool" style="--tc:#8a7aa8;width:100%;margin:8px 0;opacity:.85"><span style="font-size:30px">🔒</span><span><b>MAGISCHER PORT</b><small>Öffnet sich mit dem zweiten Pixel-Update – Shop → Gerät.</small></span></div>`; // v3.257
+  return `<button class="tool" style="--tc:#ff9a1f;width:100%;margin:8px 0" id="walkgo"><span style="font-size:30px">🌀</span><span><b>MAGISCHER PORT</b><small>${walkSay('springt')} durch den Port und streift bis zu ${WALK_CFG.dur / 6e4} Min. durch die App – bis du das Tor wieder schließt. Kostet nichts.</small></span></button>`;
 }
 function walkBind(body) { const b = $('#walkgo', body); if (b) b.onclick = walkStart; return body; }
 function walkModal() {
-  const body = openModal('Magisches Tor', `<div class="center"><canvas id="wkdoorcv" width="32" height="32" style="width:96px;height:96px;image-rendering:pixelated"></canvas><p class="bigtxt">${walkSay('ist draußen unterwegs')}</p><p>Das Tor schließt sich in <b>${fmtLeft(walkRem())}</b>.</p><p class="muted">Pflege geht erst wieder, wenn das Tor zu ist. DEV-Animationen ruhen so lange.</p></div><button class="btn" id="walkend" style="width:100%">Tor jetzt schließen</button>`);
+  const body = openModal('Magischer Port', `<div class="center"><canvas id="wkdoorcv" width="32" height="32" style="width:96px;height:96px;image-rendering:pixelated"></canvas><p class="bigtxt">${walkSay('ist draußen unterwegs')}</p><p>Der Port schließt sich in <b>${fmtLeft(walkRem())}</b>.</p><p class="muted">Pflege geht erst wieder, wenn der Port zu ist. DEV-Animationen ruhen so lange.</p></div><button class="btn" id="walkend" style="width:100%">Tor jetzt schließen</button>`);
   { const cv = $('#wkdoorcv', body), c = cv && cv.getContext('2d'); if (c) { c.imageSmoothingEnabled = false; c.translate(-(PORTAL_POS.cx - 16), -(PORTAL_POS.cy - 16)); try { walkPortalDraw(c, 1, performance.now() / 1000); } catch (e) { logErr('65:doorcv', e); } } }   // v3.243: echte Pixel-Tür statt Emoji
   $('#walkend', body).onclick = () => { closeModal(); walkClose('user'); }; return body;
 }
@@ -213,7 +213,7 @@ function walkModal() {
 /* v3.185: Tür neu gezeichnet – Bogenrahmen in der Gehäusefarbe mit leuchtenden Runen, Holz-Türblatt mit Scharnieren und Knauf;
    dahinter das INNENLEBEN des Geräts (Platine, Leiterbahnen, Chips, Kondensator, blinkende LEDs) mit magischem Schimmer und
    kreisenden Funken. open = 0 (zu) … 1 (offen), rev = 0…1 Erscheinen von unten nach oben. */
-/* v3.257: Die Holztür ist durch das Magische Tor ersetzt (walkPortalDraw, 65-welt-portal.js). */
+/* v3.257: Die Holztür ist durch den Magischen Port ersetzt (walkPortalDraw, 65-welt-portal.js). */
 function walkBtnDraw(ctx, t) { // v3.227: Sanduhr an der Wand neben der Tür – Sand oben = Restzeit, rieselt; unter 1 Min. rot und blinkend
   const b = WALK_BTN, pal = LCD_MODE, left = clamp(walkRem() / S.walk.dur, 0, 1), soon = walkRem() < WALK_CFG.warnMs, blink = soon && FRAME % 8 < 4;
   const K = pal ? LCD_PAL[0] : '#1a1030', WD = pal ? LCD_PAL[1] : '#8a5427', WL = pal ? LCD_PAL[2] : '#c98a54', GL = pal ? LCD_PAL[3] : '#dff1ff', SA = pal ? LCD_PAL[1] : (soon ? (blink ? '#ffffff' : '#ff5a6e') : '#ffcf3f');
@@ -310,7 +310,7 @@ function walkOverlayStart(d, via) {   // via (v3.267): ohne Zimmer-Ansicht trotz
   document.addEventListener('contextmenu', w.onCtx, { capture: true });
   document.addEventListener('click', w.onClick, { capture: true });
   walkScan(o, o.last, true);
-  if ((d || via) && walkPortalArrive(o, o.last)) { /* v3.257: fällt irgendwo aus einem zweiten Tor (65-welt-portal.js) */ }
+  if ((d || via) && walkPortalArrive(o, o.last)) { /* v3.257: fällt irgendwo aus einem zweiten Port (65-welt-portal.js) */ }
   else if (d) { // aus der Tür springen (Rückfall, wenn keine Fläche frei ist): Landeplatz = nächste passende Fläche
     const c = o.plats.filter(q => q.y >= d.y - 140 && walkSpot(o, q, q.w / 2) != null).sort((a, b) => Math.hypot(a.x1 + a.w / 2 - d.x, a.y - d.y) - Math.hypot(b.x1 + b.w / 2 - d.x, b.y - d.y))[0] || o.plats[0];
     o.x = d.x; o.y = d.y; if (c) { if (c.y - d.y > WALK_CFG.chuteMin * .8 && Math.random() < .75) { const off = walkSpot(o, c, clamp(d.x - c.x1, 0, c.w)); walkChute(o, c, o.last, c.x1 + (off ?? c.w / 2), c.y); } else walkJump(o, c, o.last, .8, 36); } else o.st = 'fall'; /* v3.231: aus der Tür oft am Fallschirm */
@@ -624,7 +624,7 @@ const WALK_DEV_NAMES = { hop2: ['↗️', 'Fläche wechseln'], rope: ['🪝', 'E
   read: ['📋', 'Quest lesen'], hide: ['🫣', 'Verstecken (Tab-Leiste)'], cheer: ['🎉', 'Jubel (Quest)'], hold: ['😱', 'Festhalten (Scrollen)'],
   ausbruch: ['🔨', 'Ausbruch in die echte Welt (3D)'] };   // v3.308: 65-welt-ausbruch.js
 function walkDevList() {
-  const out = [{ id: 'door', ico: '🌀', name: S.walk ? 'Tor schließen' : 'Tor öffnen', desc: 'Magisches Tor öffnen bzw. schließen' }, { id: 'meter', ico: '📈', name: (typeof _takt !== 'undefined' && _takt.meter) ? 'Leistungsmesser aus' : 'Leistungsmesser an', desc: 'Bildzeit, laufende Schleifen, Speicher (v3.243)' }];
+  const out = [{ id: 'door', ico: '🌀', name: S.walk ? 'Port schließen' : 'Port öffnen', desc: 'Magischen Port öffnen bzw. schließen' }, { id: 'meter', ico: '📈', name: (typeof _takt !== 'undefined' && _takt.meter) ? 'Leistungsmesser aus' : 'Leistungsmesser an', desc: 'Bildzeit, laufende Schleifen, Speicher (v3.243)' }];
   Object.keys(WALK_DEV_NAMES).forEach(n => out.push({ id: n, ico: WALK_DEV_NAMES[n][0], name: WALK_DEV_NAMES[n][1], desc: 'Draußen: ' + WALK_DEV_NAMES[n][1] }));
   if (typeof polStartOutside === 'function') out.push({ id: 'pol:snap', ico: '📸', name: 'Polaroid: Foto von dir', desc: 'Sofortbild draußen' }, { id: 'pol:itch', ico: '🍑', name: 'Polaroid: Mich juckt\'s', desc: 'Fragt erst, dann Foto' });
   walkSceneIds().forEach(h => { const it = (typeof DEV_PIXEL_CONTENT !== 'undefined' ? DEV_PIXEL_CONTENT : []).find(x => x.handler === h && x.group === 'alltag'); const t = it ? it.title : h; const m = String(t).match(/^(\p{Extended_Pictographic}️?)\s*/u);
@@ -635,7 +635,7 @@ function walkDevGo(id) {
   if (id === 'door') { if (S.walk) walkClose('user'); else walkStart(); return; }
   if (id === 'meter') { if (typeof taktMeter === 'function') taktMeter(!_takt.meter); return; }
   _wkDev = id;
-  if (!S.walk) { walkStart(); if (S.walk) toast('🌀 Das Tor geht auf – die Aktion startet, sobald das Pixelmonster draußen ist.', 2200); return; }
+  if (!S.walk) { walkStart(); if (S.walk) toast('🌀 Der Port geht auf – die Aktion startet, sobald das Pixelmonster draußen ist.', 2200); return; }
   const o = _wk && _wk.o; if (o && o.plat && ['stand', 'walk'].includes(o.st)) { o.idleUntil = 0; o.tx = null; o.act = null; }
 }
 function walkDevStop() { _wkDev = null; const o = _wk && _wk.o; if (!o) return; if (o.st === 'golf') walkGolfEnd(o, true); o.act = null; o.tx = null; o.after = null; o.afterAct = null; }
@@ -870,7 +870,7 @@ function walkPress(o, el) { // Taste unter dem Pixelmonster wird sichtbar einged
 /* v3.257: Neigung des Handys (−1…1), erst ab ~12° – gleiche Quelle wie im Display (_tilt) */
 function walkTilt() { return (typeof _tilt !== 'undefined' && now() - _tilt.t < 1500 && Math.abs(_tilt.g) > 12) ? Math.sign(_tilt.g) * Math.min(1, (Math.abs(_tilt.g) - 12) / 25) : 0; }
 /* v3.258 Schwung fürs Pixelmonster: robust – erst ab 6 m/s² taumelt es (rutscht ein Stück), erst ab 15 m/s² verliert es den Halt und
-   fliegt wie geworfen (höchstens alle 2,5 s). Nur stehend/laufend ohne Animation, nicht bei Zerstörung, Tor oder in der Hand. */
+   fliegt wie geworfen (höchstens alle 2,5 s). Nur stehend/laufend ohne Animation, nicht bei Zerstörung, Port oder in der Hand. */
 function walkMotion(o, w, ts) {
   if (typeof motionAcc !== 'function' || w.phase !== 'out' || !o.plat || !['stand', 'walk'].includes(o.st) || o.act || o.modal || (typeof _cz !== 'undefined' && _cz)) return;
   const [ax, ay] = motionAcc(6); if (!ax && !ay) return; const m = Math.hypot(ax, ay);
@@ -1105,9 +1105,9 @@ function walkDraw(o, w, p, ts) {
   o.fx.forEach(q => { c.globalAlpha = Math.min(1, q.life * 2); c.fillStyle = q.c; c.fillRect(Math.round(q.x), Math.round(q.y), b, b); }); c.globalAlpha = 1;
 }
 /* v3.187: Erfolge + Hilfe für den Ausflug */
-ACHIEVEMENTS.push(['door1', 'Durch das Tor', 'Erster Ausflug durch das Magische Tor', s => (s.stats.walks || 0) >= 1],
-  ['door10', 'Weltenbummler', '10 Ausflüge durch das Magische Tor', s => (s.stats.walks || 0) >= 10],
+ACHIEVEMENTS.push(['door1', 'Durch den Port', 'Erster Ausflug durch den Magischen Port', s => (s.stats.walks || 0) >= 1],
+  ['door10', 'Weltenbummler', '10 Ausflüge durch den Magischen Port', s => (s.stats.walks || 0) >= 10],
   ['golf1', 'Einlochen!', 'Dein Pixelmonster hat draußen eine Runde Golf gespielt', s => (s.stats.golf || 0) >= 1],
   ['rope10', 'Kletterass', '10× mit Seil und Haken hochgezogen', s => (s.stats.ropes || 0) >= 10],
   ['zap1', 'Pixel-Laser', 'Dein Pixelmonster hat draußen einen Gegner weggepustet', s => (s.stats.zaps || 0) >= 1]);
-FAQ.push(['Was ist die Magisches Tor?', 'Knopf „Tor“ unter dem Display (ab dem ersten Pixel-Update): Dein Pixelmonster öffnet ein Funken-Tor im Display und läuft bis zu 10 Minuten frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Tor oder das Tor im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magisches Tor“.']);
+FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft bis zu 10 Minuten frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Port oder den Port im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magischer Port“.']);

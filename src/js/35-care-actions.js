@@ -1,5 +1,5 @@
 /* ================= PFLEGE-AKTIONEN ================= */
-function needAlive() { const p = S.pet; if (!p) return false; if (S.trip && !p.dead) { toast('Dein Pixelmonster ist gerade auf Ausflug.'); return false; } if (S.walk && !p.dead) { toast('🌀 Dein Pixelmonster ist draußen unterwegs – schließ das magische Tor im Display, dann kommt es heim.'); return false; } if (p.dead) { toast('Dein Pixelmonster ist gestorben. Hol dir ein neues Ei.'); return false; } if (p.stage === 0) { toast('Erst muss das Ei schlüpfen – tipp drauf!'); return false; } return true; }
+function needAlive() { const p = S.pet; if (!p) return false; if (S.trip && !p.dead) { toast('Dein Pixelmonster ist gerade auf Ausflug.'); return false; } if (S.walk && !p.dead) { toast('🌀 Dein Pixelmonster ist draußen unterwegs – schließ den Magischen Port im Display, dann kommt es heim.'); return false; } if (p.dead) { toast('Dein Pixelmonster ist gestorben. Hol dir ein neues Ei.'); return false; } if (p.stage === 0) { toast('Erst muss das Ei schlüpfen – tipp drauf!'); return false; } return true; }
 function asleepBlock() { const p = S.pet; if (p.lightOff) { toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft.'); sfx('no'); return true; } return false; }
 function feed(id) { try {
   const p = S.pet, it = ITEM[id]; if (!needAlive() || asleepBlock()) return;
