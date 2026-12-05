@@ -203,3 +203,11 @@ function qcWinsHtml(k) {
 }
 /* Schalter Pixel ⇄ Clean (Einstellungen und DEV-Pult) */
 function qcToggle(on) { S.settings.questDesign = (on === undefined ? !qcOn() : on) ? 'clean' : 'pixel'; save(); if (S.ui.tab === 'quests') renderView(); else renderNav(); return S.settings.questDesign; }
+
+/* v3.344 (Andi): Fenster „Neue Quest“/„Quest bearbeiten“, „Favoriten“ und „Favorit“ im Clean-Stil, solange die Clean-Ansicht an ist.
+   Markiert das Fenster (.sheet.qcm, Stil in 44-quests-clean.css) und gibt ihm die Akzentfarbe. openModal nimmt die Marke beim
+   Inhaltswechsel wieder weg (40-ui-helpers.js), andere Fenster bleiben unverändert. */
+function qcModalMark(body) {
+  const sh = body && body.closest && body.closest('.sheet'); if (!sh) return;
+  sh.classList.toggle('qcm', qcOn()); if (qcOn()) { try { sh.style.setProperty('--qc-acc', qcAccent()); } catch (e) { logErr('44c:mark', e); } }
+}

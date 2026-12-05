@@ -1484,6 +1484,43 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
   #view .qc-title h2{font-size:22px}
   #view .qc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 }
+
+/* ===== v3.344 (Andi): Fenster „Neue Quest“, „Favoriten“, „Favorit“ im Clean-Stil (.sheet.qcm, qcModalMark) =====
+   Hell, Systemschrift, feine Linien statt Pixel-Rahmen und harter Schatten. Akzent --qc-acc setzt qcModalMark. */
+#modalRoot .sheet.qcm{--qc-bg:#f6f7fb;--qc-card:#fff;--qc-ink:#1d2130;--qc-sub:#5a6072;--qc-line:#e3e6ee;
+  background:var(--qc-bg)!important;border:0!important;border-radius:22px 22px 0 0!important;box-shadow:0 -10px 40px rgba(20,24,40,.25)!important;color:var(--qc-ink)}
+#modalRoot .sheet.qcm,#modalRoot .sheet.qcm *:not(canvas){font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;text-shadow:none!important;letter-spacing:normal!important}
+#modalRoot .sheet.qcm h2{background:var(--qc-bg)!important;border:0!important;box-shadow:none!important;background-image:none!important;padding:16px 16px 6px!important}
+#modalRoot .sheet.qcm h2 span{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-size:20px!important;font-weight:700!important;color:var(--qc-ink)!important;text-transform:none!important}
+#modalRoot .sheet.qcm h2 .x{width:40px;height:40px;border-radius:50%!important;border:0!important;background:#e9ebf2!important;color:var(--qc-sub)!important;box-shadow:none!important;font-size:14px!important;font-weight:700}
+#modalRoot .sheet.qcm h2::before,#modalRoot .sheet.qcm h2::after{display:none!important}
+#modalRoot .sheet.qcm :is(.qintro,.field,.qsteps>div,.catcol,.row.wrap.mt,.qfrow,.favrow){background:var(--qc-card)!important;border:1px solid var(--qc-line)!important;border-radius:16px!important;box-shadow:none!important}
+#modalRoot .sheet.qcm .qintro{border-left:3px solid var(--qc-acc)!important}
+#modalRoot .sheet.qcm :is(.qintroic,.qsteps i){background:color-mix(in srgb,var(--qc-acc) 14%,#fff)!important;border:0!important;border-radius:12px!important;box-shadow:none!important;color:var(--qc-acc)!important;font-style:normal;font-weight:700}
+#modalRoot .sheet.qcm .qintroic canvas{opacity:.85}
+#modalRoot .sheet.qcm :is(label,.favcat){color:var(--qc-ink)!important;font-weight:600!important}
+#modalRoot .sheet.qcm :is(label,.favcat)::before{border-radius:50%!important}
+#modalRoot .sheet.qcm :is(small,.hint,.muted,summary){color:var(--qc-sub)!important}
+#modalRoot .sheet.qcm :is(input,textarea,select){border:1px solid #cfd4df!important;border-radius:12px!important;box-shadow:none!important;background:#fff!important;color:var(--qc-ink)!important;font-size:16px!important}
+#modalRoot .sheet.qcm :is(input,textarea,select):focus{outline:2px solid var(--qc-acc)!important;outline-offset:0;border-color:var(--qc-acc)!important}
+#modalRoot .sheet.qcm .seg{background:#e9ebf2!important;border:0!important;border-radius:12px!important;padding:3px!important;gap:2px;box-shadow:none!important}
+#modalRoot .sheet.qcm .seg button{background:transparent!important;border:0!important;border-radius:10px!important;color:var(--qc-sub)!important;box-shadow:none!important;font-weight:600}
+#modalRoot .sheet.qcm .seg button.on{background:#fff!important;color:var(--qc-ink)!important;box-shadow:0 1px 3px rgba(20,24,40,.15)!important}
+#modalRoot .sheet.qcm .repseg button,#modalRoot .sheet.qcm .catnew,#modalRoot .sheet.qcm .qmorebtn,#modalRoot .sheet.qcm .qfromfav,#modalRoot .sheet.qcm .fvmore,#modalRoot .sheet.qcm .btn:not(.ok):not(.pri){
+  background:#fff!important;border:1px solid var(--qc-line)!important;border-radius:12px!important;box-shadow:none!important;color:var(--qc-ink)!important;font-weight:600!important;font-size:14px!important;text-transform:none!important}
+#modalRoot .sheet.qcm .repseg button.on,#modalRoot .sheet.qcm .repseg .on{background:var(--qc-acc)!important;border-color:var(--qc-acc)!important;color:#fff!important}
+#modalRoot .sheet.qcm :is(.btn.ok,.btn.pri){background:var(--qc-acc)!important;border:0!important;border-radius:14px!important;box-shadow:none!important;color:#fff!important;font-weight:700!important;text-transform:none!important}
+#modalRoot .sheet.qcm .chip{border:1px solid var(--qc-line)!important;border-radius:999px!important;background:#fff!important;box-shadow:none!important;color:var(--qc-ink)!important}
+#modalRoot .sheet.qcm .chip.on{background:var(--qc-acc)!important;border-color:var(--qc-acc)!important;color:#fff!important}
+#modalRoot .sheet.qcm .swatch{border:0!important;border-radius:50%!important;box-shadow:none!important}
+#modalRoot .sheet.qcm .swatch.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--qc-ink)!important}
+#modalRoot .sheet.qcm :is(.chk,.tgl){border:2px solid #b9bfce!important;border-radius:50%!important;box-shadow:none!important;background:#fff!important}
+#modalRoot .sheet.qcm .chk.on{background:var(--qc-acc)!important;border-color:var(--qc-acc)!important;color:#fff!important}
+#modalRoot .sheet.qcm .qfrow.qfon{opacity:.7}
+#modalRoot .sheet.qcm .favtag{background:#e9ebf2!important;color:var(--qc-sub)!important;border:0!important;border-radius:999px!important}
+#modalRoot .sheet.qcm .dsfoot,#modalRoot .sheet.qcm .qsave{background:var(--qc-bg)!important}
+#modalRoot .sheet.qcm .catgrid button{border-width:1px!important;border-radius:12px!important;box-shadow:none!important;font-size:14px!important}
+#modalRoot .sheet.qcm .tgl{width:44px!important;height:26px!important;border-radius:13px!important;background:#e3e6ee!important;border:0!important}
 /* ===== v3.28 ===== */
 .trait{grid-template-columns:34px 92px 1fr 50px}.trait .tl{padding:4px 1px;letter-spacing:-.5px}
 .charstats span[data-ct]{cursor:help}
@@ -2702,13 +2739,92 @@ body.pxyopen #app,body.pxyopen nav{visibility:hidden}
 #pxy{isolation:isolate;background-color:#07080b}
 #pxy.full{background:#000}
 #pxy.swap .pxydev{visibility:hidden}
+/* ===== v3.344 (Andi): Pixel-Reiter im PXY-Modus komplett im modernen, dunklen, eleganten PXY-Look =====
+   Hängt an body.pxypet (pxyModeSync, 67-pxy-modus.js: PXY-Modus an UND Pixel-Reiter offen). Das Gerät selbst (.device)
+   gestaltet 67-pxy-modus.css bzw. das gewählte PXY-Design (pxyLookApply). Ohne die Klasse ändert sich nichts. */
+body.pxypet{--pk-bg:#0f1117;--pk-card:#181b23;--pk-card2:#20242f;--pk-line:#2b3040;--pk-ink:#e9ecf5;--pk-mut:#98a1b6;--pk-acc:var(--pxy-acc,#5b8cff);
+  --pk-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  background:var(--pxy-pagebg,radial-gradient(120% 70% at 50% 0%,#1d2130 0%,#0f1117 60%))!important;background-attachment:fixed!important;background-color:var(--pk-bg)!important}
+body.pxypet :is(.top,#view){color:var(--pk-ink)}
+body.pxypet #app,body.pxypet #view{background:transparent!important}
+
+/* Schrift: modern statt Pixel – nur außerhalb des Geräts */
+body.pxypet :is(.top,#view) :is(div,span,b,strong,small,p,em,label,button,h1,h2,h3,h4,a,li):not(.device,.device *){font-family:var(--pk-font)!important;letter-spacing:normal;text-shadow:none!important}
+body.pxypet #view :is(h2,h3,h4,.ph,.ptitle,.sub):not(.device *){font-weight:650;letter-spacing:.02em}
+
+/* Kopfzeile */
+body.pxypet .top{background:linear-gradient(#1a1d27,#12141b)!important;border-bottom:1px solid var(--pk-line)!important;box-shadow:none!important}
+body.pxypet .top :is(button,.stepchip,.wxchip,.mutebtn,.coinsbtn){background:var(--pk-card2)!important;color:var(--pk-ink)!important;border:1px solid var(--pk-line)!important;border-radius:12px!important;box-shadow:none!important}
+
+/* Flächen: Panels, Hinweise, Leisten */
+body.pxypet #view :is(.panel,.banner,.card,.framesw):not(.device,.device *){background:var(--pk-card)!important;background-image:none!important;color:var(--pk-ink)!important;
+  border:1px solid var(--pk-line)!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)!important}
+body.pxypet #view :is(.panel,.banner,.card) :is(h2,h3,h4,b,strong):not(.device *){color:var(--pk-ink)!important}
+body.pxypet #view :is(.muted,small,.hint,.sub small):not(.device *){color:var(--pk-mut)!important}
+
+/* Kacheln und Knöpfe */
+body.pxypet #view :is(.dtile,.trait,.act,.xpbtn,.viewsw,.btn,.tb,.chip,.seg button):not(.device *,.pxyb){background:var(--pk-card2)!important;background-image:none!important;color:var(--pk-ink)!important;
+  border:1px solid var(--pk-line)!important;border-radius:14px!important;box-shadow:none!important}
+body.pxypet #view :is(.btn.pri,.btn.ok,.seg button.on,.framesw .on):not(.device *){background:var(--pk-acc)!important;border-color:transparent!important;color:#fff!important}
+body.pxypet #view .btn.warn:not(.device *){background:#3a3220!important;color:#ffd77a!important;border-color:#5a4a26!important}
+body.pxypet #view :is(.btn,.act,.dtile,.trait,.xpbtn):not(.device *):active{transform:translateY(1px)}
+body.pxypet #view .pill:not(.device *){border-radius:999px!important;box-shadow:none!important;border:0!important}
+
+/* Balken: schlanke, runde Leisten statt Pixel-Rahmen */
+body.pxypet #view :is(.rbbar,.bar,.xpbar,.tbar):not(.device *){background:#0b0d12!important;border:1px solid var(--pk-line)!important;border-radius:999px!important;box-shadow:none!important;overflow:hidden}
+
+/* Bedürfnisse */
+body.pxypet #view .needpanel :is(.need,.nd):not(.device *){color:var(--pk-mut)!important}
+
+/* Leiste des Modus passt sich der Akzentfarbe an */
+body.pxypet .pxyb.pri{background:var(--pk-acc);border-color:var(--pk-acc)}
+body.pxypet .pxybt b{color:var(--pk-acc)}
+
+/* Vorschau und Kacheln im PXY-Bereich von „Gerät & Design“ (67-pxy-design.js) */
+.pxydsprev{display:flex;justify-content:center;align-items:center;height:150px;margin:-4px -4px 8px;border-radius:14px;overflow:hidden}
+.pxydsdev{width:118px;height:124px;border-radius:20px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 0 #05060a,0 10px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.pxydsscr{display:block;width:100%;height:76px;border-radius:9px;background:radial-gradient(circle at 50% 60%,#5a6aa8 0 14%,transparent 15%),linear-gradient(#2b3150,#0b0c10);box-shadow:inset 0 0 0 2px #000}
+.pxydsdev b{font:700 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.45em}
+.dsit.pxyds .pxysw{display:block;width:34px;height:34px;border-radius:10px}
+.dsframe.dsf3{grid-template-columns:1fr 1fr 1fr!important;gap:6px!important}
+.dsframe.dsf3 button{gap:6px!important;padding:10px 4px!important;min-width:0}
+.dsframe button[data-dsf="pxy"]::before{width:22px!important;height:18px!important;border-radius:5px!important;background:linear-gradient(165deg,#3a3e4a,#121318)!important}
+
+/* Schriftgrößen: Pixelschriften sind optisch kleiner/größer als die Systemschrift – je Element angepasst */
+body.pxypet .top .logo{font-size:15px!important;font-weight:700}
+body.pxypet .top .logo small{font-size:12px!important;font-weight:400;color:var(--pk-mut)!important}
+body.pxypet .top .coinsbtn{font-size:14px!important;font-weight:600}
+body.pxypet .top :is(.scv,.wxchip) b{font-size:12px!important}
+body.pxypet .top :is(.scv,.wxchip) small{font-size:10px!important;color:var(--pk-mut)!important}
+body.pxypet #view .banner .grow{font-size:15px!important}
+body.pxypet #view .banner b.px{font-size:11px!important;letter-spacing:.1em!important;color:var(--pk-acc)!important}
+body.pxypet #view .banner .btn.sm{font-size:12px!important;font-weight:600;min-height:36px}
+body.pxypet #view .sechead > b,body.pxypet #view .updfnhead > span{font-size:12px!important;letter-spacing:.12em!important;color:var(--pk-mut)!important;font-weight:650}
+body.pxypet #view .sechead :is(.nstat,em.fold),body.pxypet #view .updfnhead :is(em,i){font-size:11px!important}
+body.pxypet #view .needpanel small{font-size:11px!important;color:var(--pk-mut)!important}
+body.pxypet #view .needpanel::before{display:none!important}
+body.pxypet #view .act span{font-size:12px!important}
+body.pxypet #view .xpbtn b{font-size:11px!important;letter-spacing:.08em!important;color:var(--pk-mut)!important}
+body.pxypet #view .xpbtn small{font-size:14px!important;color:var(--pk-ink)!important}
+body.pxypet #view .lvpill,body.pxypet #view .trait .tl{font-size:11px!important;font-weight:700;color:#fff!important;text-shadow:0 1px 1px rgba(0,0,0,.45)!important;border-radius:8px!important}
+body.pxypet #view .devname{font-size:17px!important;font-weight:650}
+body.pxypet #view :is(.row .muted,.grow .hint,.hint b){font-size:13px!important}
+body.pxypet #view .nextsil span{font-size:22px!important}
+body.pxypet #view .nextsil small{font-size:9px!important;color:var(--pk-mut)!important}
+body.pxypet #view .dtile .dtv{font-size:18px!important;font-weight:700}
+body.pxypet #view .dtile .dtl{font-size:10px!important;letter-spacing:.06em;color:var(--pk-mut)!important}
+body.pxypet #view .dtile .dts{font-size:12px!important}
+body.pxypet #view .trait .tn{font-size:14px!important;font-weight:600}
+body.pxypet #view .trait .tn small{font-size:12px!important;font-weight:400}
+body.pxypet #view .charstats > *{font-size:13px!important;background:var(--pk-card2)!important;color:var(--pk-ink)!important;border:1px solid var(--pk-line)!important;border-radius:14px!important;box-shadow:none!important}
 /* v3.336 (S5a): PXY-Modus – Gerät als moderne PXY, CD-Regal als Reiter-Leiste, leichter PXY-Stil der Hauptreiter.
    Alles hängt an body.pxymode; ohne die Klasse ändert sich nichts. Keine fremden Marken. */
 body.pxymode{--pxy-ink:#e9ecf5;--pxy-blue:#5b8cff;--pxy-slab:#1c1e24;--pxy-slab2:#2a2d36}
+body.pxymode.pxylight #view .device::after{color:#5d6576}
 
 /* Gerät: Ei/Konsole wird zur flachen, modernen PXY (nur Optik – die LCD-Ebene bleibt dieselbe) */
 body.pxymode #view .device{border-radius:26px!important;width:min(94vw,var(--dev-w,360px))!important;padding:18px 16px 22px!important;
-  background:linear-gradient(165deg,#3a3e4a,var(--pxy-slab) 45%,#121318)!important;box-shadow:0 10px 0 #05060a,0 14px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)!important;clip-path:none!important}
+  background:linear-gradient(165deg,var(--pxy-sh1,#3a3e4a),var(--pxy-slab) 45%,var(--pxy-sh3,#121318))!important;box-shadow:0 10px 0 #05060a,0 14px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)!important;clip-path:none!important}
 body.pxymode #view .device::before{display:none!important}
 body.pxymode #view .device::after{content:"PXY"!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;
   margin:12px auto 0;text-align:center;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.5em;color:#8f97aa;opacity:1!important}
@@ -2828,6 +2944,10 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 #rpc.ifade{opacity:0;transition:opacity .25s}
 @media (prefers-reduced-motion:reduce){#rpc .ivm.pop,#rpc .ivm .ivgo,#rpc .ivm .ivegg{animation:none}}
 #rpc.rm .ivm.pop,#rpc.rm .ivm .ivgo,#rpc.rm .ivm .ivegg{animation:none}
+
+/* v3.344: vor dem Intro bleibt die App unsichtbar (introWait, 86-intro-vm.js) – kein Aufblitzen des Pixel-Reiters */
+body.introwait{background:#0b0a08!important}
+body.introwait :is(#app,nav,#toasts,#modalRoot){visibility:hidden!important}
 /* v3.333: Retro-PC-Programm „Logbuch“ (LOGBUCH.TXT) – Phosphor-Text, ruhig, scrollbar */
 #rpc .logm-wrap{word-break:normal;display:flex;flex-direction:column;height:100%;min-height:0;gap:6px;text-align:left}
 #rpc .loginfo{margin:0;opacity:.8;font-size:.9em}
@@ -7031,7 +7151,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.343';
+const APP_VERSION = '3.344';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -11233,14 +11353,14 @@ function defaultState() {
     hard: {}, mini: {}, checkin: {}, wins: [], chestDay: '', ach: {}, moods: {}, money: [], fixed: [], fixedApplied: {}, budgets: {}, goals: [], seen: {}, tut: {},
     events: [], xpBoostUntil: 0, coinBoost: 0, focus: null, walk: null, pol: {day: '', n: 0, lastItch: ''}, fw: null, firewall: {on: true, log: []}, recapSeen: '', onboard: false, lastOpen: dkey(), dev: false,
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
-    settings: {life: true, restless: false, questDesign: 'pixel', saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
+    settings: {life: true, restless: false, questDesign: 'pixel', saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', pxyShell: 'graphit', pxyBg: 'none', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
     gameStats: {}, gameDaily: null, saga: sagaDefault(), ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
    Ein unlesbarer Stand wird NIE einfach überschrieben: er wird vorher unter KEY+'_corrupt' gerettet. */
-const SCHEMA_V = 9; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
+const SCHEMA_V = 10; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
 /* Einmalige Umbauten für alte Spielstände. Jeder Eintrag läuft genau einmal pro Spielstand (schema < v).
    Beispiel:  {v: 2, name: 'Quest-Feld umbenannt', run: s => s.habits.forEach(h => { h.xx = h.yy; })} */
 const MIGRATIONS = [
@@ -11281,6 +11401,9 @@ const MIGRATIONS = [
   }},
   {v: 9, name: 'Quest-Design-Schalter (pixel | clean) anlegen', run: st => { // v3.329
     st.settings = st.settings || {}; if (!['pixel', 'clean'].includes(st.settings.questDesign)) st.settings.questDesign = 'pixel';
+  }},
+  {v: 10, name: 'PXY-Design (Gehäuse und Hintergrund im PXY-Modus) anlegen', run: st => { // v3.344
+    st.settings = st.settings || {}; if (typeof st.settings.pxyShell !== 'string') st.settings.pxyShell = 'graphit'; if (typeof st.settings.pxyBg !== 'string') st.settings.pxyBg = 'none';
   }}
 ];
 /* v3.323: Spielstand der Retro-PC-Story (docs/26-story-konzept.md). NICHT S.story – das gehört zum Story-Buch (stState). */
@@ -12849,8 +12972,11 @@ function openModal(title, html, onClose) {
   const sheet = $('#modalRoot .sheet');
   if (sheet) {
     // Fenster ist schon offen: nur Inhalt tauschen – keine Animation, kein Flackern
-    sheet.classList.remove('rd', 'dsheet'); if (sheet.dataset.nmt !== title) { delete sheet.dataset.nm; delete sheet.dataset.nmt; } const _h2 = sheet.querySelector('h2'); if (_h2) delete _h2.dataset.ic;
+    /* v3.344 (Andi: „Fenster springen beim Antippen“): Lage des angetippten Elements und Scroll-Stand ZUERST messen – vorher wurde
+       erst die Klasse „rd“ (lesbare Schrift, andere Zeilenhöhen) entfernt und dann gemessen; danach setzte readable() sie wieder,
+       das Fenster sprang um genau diesen Unterschied (z. B. Einstellungen → Schalter). */
     const same = title === modalTitle; const top = sheet.scrollTop, anc = modalAnchorGet(sheet);   // v3.259: angetipptes Element merken
+    sheet.classList.remove('rd', 'dsheet', 'qcm'); if (sheet.dataset.nmt !== title) { delete sheet.dataset.nm; delete sheet.dataset.nmt; } const _h2 = sheet.querySelector('h2'); if (_h2) delete _h2.dataset.ic;
     if (!same && modalOnClose) { const f = modalOnClose; modalOnClose = null; f(); }
     modalOnClose = onClose || null; modalTitle = title;
     const body = $('#mbody'); const fresh = document.createElement('div'); fresh.id = 'mbody'; fresh.innerHTML = html; hydrate(fresh);
@@ -13645,6 +13771,14 @@ function qcWinsHtml(k) {
 }
 /* Schalter Pixel ⇄ Clean (Einstellungen und DEV-Pult) */
 function qcToggle(on) { S.settings.questDesign = (on === undefined ? !qcOn() : on) ? 'clean' : 'pixel'; save(); if (S.ui.tab === 'quests') renderView(); else renderNav(); return S.settings.questDesign; }
+
+/* v3.344 (Andi): Fenster „Neue Quest“/„Quest bearbeiten“, „Favoriten“ und „Favorit“ im Clean-Stil, solange die Clean-Ansicht an ist.
+   Markiert das Fenster (.sheet.qcm, Stil in 44-quests-clean.css) und gibt ihm die Akzentfarbe. openModal nimmt die Marke beim
+   Inhaltswechsel wieder weg (40-ui-helpers.js), andere Fenster bleiben unverändert. */
+function qcModalMark(body) {
+  const sh = body && body.closest && body.closest('.sheet'); if (!sh) return;
+  sh.classList.toggle('qcm', qcOn()); if (qcOn()) { try { sh.style.setProperty('--qc-acc', qcAccent()); } catch (e) { logErr('44c:mark', e); } }
+}
 /* v3.306: Zähler-Breite fest nach dem Ziel reserviert (Schrift stufenweise kleiner) – die Quest-Karte wird beim Hochzählen nicht mehr höher */
 function cntFix(v, target) {
   const d = String(Math.max(+v || 0, +target || 0)).length, len = target ? d * 2 + 1 : Math.max(4, d), fs = len <= 7 ? 9 : len <= 9 ? 8 : len <= 11 ? 7 : 6, w = Math.ceil(len * fs + 4);
@@ -13827,7 +13961,7 @@ function habitModal(id, preset, onDone) {
       ${projPicker(h.project)}
       </div>
       ${btnRow(`<button class="btn ok" id="hsave">Speichern</button>${ex ? `<button class="btn" id="harch">${ex.archived ? '↩ Zurückholen' : '📦 Archivieren'}</button><button class="btn bad" id="hdel">Löschen</button>` : ''}`)}`, onDone); readable(body);
-    body.classList.add('qform'); // v3.212 ruhige Gestaltung (Abschnitte als helle Karten)
+    body.classList.add('qform'); qcModalMark(body); // v3.212 · v3.344: im Clean-Modus im Clean-Stil ruhige Gestaltung (Abschnitte als helle Karten)
     { const mb = $('#hmore', body); if (mb) mb.onclick = () => { moreOpen = !moreOpen; const q = body.querySelector('.qmore'); if (q) q.classList.toggle('on', moreOpen); mb.classList.toggle('on', moreOpen); sfx('sel'); if (moreOpen) setTimeout(() => mb.scrollIntoView({block: 'start', behavior: 'smooth'}), 30); }; }
     const sync = () => { syncRepField(h); h.name = $('#hn').value; if ($('#hdesc')) h.desc = $('#hdesc').value.trim().slice(0, 160); if ($('#hproj') && $('#hproj').value.trim()) h.project = $('#hproj').value.trim().replace(/\s+/g, ' '); h.mini = $('#hmini').value; if ($('#hrem')) h.remind = $('#hrem').value || ''; if ($('#htg')) h.target = Math.max(0, +$('#htg').value || 0); if ($('#hu')) h.unit = $('#hu').value; if ($('#hst')) h.step = Math.max(1, +$('#hst').value || 1); if ($('#hdue')) h.due = $('#hdue').value; if ($('#hcl')) { const old = h.checklist || []; h.checklist = $('#hcl').value.split('\n').map(t => t.trim()).filter(Boolean).map(t => ({t, done: (old.find(o => o.t === t) || {}).done || false})); } };
     { const qDirty = () => { try { sync(); } catch (e) { logErr('q:sync', e); } return _qSig(h) !== _q0 && (!!ex || !!String(h.name || '').trim() || !!String(h.desc || '').trim() || (h.checklist || []).length > 0); };
@@ -25320,6 +25454,52 @@ function saverUnlockShow() {
 }
 
 FAQ.push(['Was ist der Bildschirmschoner?', 'Ab dem ersten Pixel-Update (Pixel OS 1.0) gibt es den Knopf „Schoner“ unter den Bedürfnissen, neben dem Port. Er zeigt deinen Text als drehenden Chrom-Schriftzug in 3D über dem ganzen Handy-Bildschirm – ein Bildschirmschoner für dein Telefon. Der Standardtext ist „Send Pix“; im Fenster kannst du Text, Bewegung und Tempo ändern. Beenden: irgendwo tippen oder „Zurück“.']);
+/* ================= PXY-DESIGN (v3.344, Andi) =================
+   Sobald die PXY freigeschaltet ist (pxyUnlocked), lässt sie sich in „Gerät & Design“ gestalten wie Ei und Konsole:
+   eine kleine Auswahl an Gehäusen im modernen PXY-Stil (je mit Akzentfarbe) und Hintergründe für den Pixel-Reiter im PXY-Modus.
+   Die Hintergründe sind vorerst Platzhalter (Verlauf) – Andi liefert eigene Bilder nach: dann bei PXY_BGS „img“ setzen
+   (Pfad oder data:-URL), mehr ist nicht nötig. Spielstand: S.settings.pxyShell, S.settings.pxyBg (MIGRATIONS v10).
+   Wirkung nur im PXY-Modus: pxyLookApply setzt CSS-Variablen am body (67-pxy-modus.css Gerät, 67-pxy-look.css Seite). */
+const PXY_SHELLS = [
+  {id: 'graphit', n: 'Graphit', a: '#3a3e4a', b: '#1c1e24', c: '#121318', acc: '#5b8cff'},
+  {id: 'mitternacht', n: 'Mitternacht', a: '#2c3a66', b: '#141c36', c: '#0a0f1f', acc: '#7aa2ff'},
+  {id: 'titan', n: 'Titan', a: '#8d939f', b: '#4c515c', c: '#2a2e36', acc: '#9fd3ff'},
+  {id: 'polar', n: 'Polar', a: '#f4f6fa', b: '#cfd5e0', c: '#9aa3b4', acc: '#3f6fd8'},
+  {id: 'aurora', n: 'Aurora', a: '#3b2f6b', b: '#1d3b4a', c: '#101624', acc: '#5ce1c6'},
+  {id: 'glut', n: 'Glut', a: '#5a2630', b: '#2a1218', c: '#140a0d', acc: '#ff6b81'}
+];
+const PXY_BGS = [   // img: null = Platzhalter (Verlauf). Eigene Bilder später hier eintragen.
+  {id: 'none', n: 'Standard', css: 'radial-gradient(120% 70% at 50% 0%,#1d2130 0%,#0f1117 60%)', img: null},
+  {id: 'p1', n: 'Platzhalter 1', css: 'linear-gradient(160deg,#1b2440,#0d1020 70%)', img: null},
+  {id: 'p2', n: 'Platzhalter 2', css: 'linear-gradient(160deg,#2a1b3d,#0f0c18 70%)', img: null},
+  {id: 'p3', n: 'Platzhalter 3', css: 'linear-gradient(160deg,#10322f,#081413 70%)', img: null},
+  {id: 'p4', n: 'Platzhalter 4', css: 'linear-gradient(160deg,#3a2216,#120b08 70%)', img: null}
+];
+function pxyShellCur() { const id = S && S.settings && S.settings.pxyShell; return PXY_SHELLS.find(x => x.id === id) || PXY_SHELLS[0]; }
+function pxyBgCur() { const id = S && S.settings && S.settings.pxyBg; return PXY_BGS.find(x => x.id === id) || PXY_BGS[0]; }
+function pxyBgCss(b) { return b.img ? `url("${String(b.img).replace(/"/g, '%22')}") center/cover no-repeat, ${b.css}` : b.css; }
+/* CSS-Variablen setzen (nur wirksam, solange body.pxymode/pxypet gesetzt ist) */
+function pxyLookApply() {
+  if (typeof document === 'undefined' || !document.body) return; const sh = pxyShellCur(), st = document.body.style;
+  st.setProperty('--pxy-sh1', sh.a); st.setProperty('--pxy-slab', sh.b); st.setProperty('--pxy-sh3', sh.c); st.setProperty('--pxy-acc', sh.acc);
+  st.setProperty('--pxy-pagebg', pxyBgCss(pxyBgCur()));
+  document.body.classList.toggle('pxylight', sh.id === 'polar');
+}
+/* Inhalt des PXY-Bereichs in „Gerät & Design“ (designSheet, 74-patches-v3.33-v3.50.js) */
+function pxyDesignHtml(mid = '') {
+  const sh = pxyShellCur(), bg = pxyBgCur();
+  const tile = (key, o, on, sw) => `<button type="button" class="dsit pxyds ${on ? 'on' : ''}" data-pxyds="${key}" data-id="${o.id}" aria-pressed="${on ? 'true' : 'false'}"><i class="pxysw" style="${sw}"></i><span>${esc(o.n)}</span></button>`;
+  return `<div class="pxydsprev" style="background:${pxyBgCss(bg).replace(/"/g, "'")}"><div class="pxydsdev" style="background:linear-gradient(165deg,${sh.a},${sh.b} 45%,${sh.c})"><i class="pxydsscr"></i><b style="color:${sh.acc}">PXY</b></div></div>
+    <p class="hint" style="margin-top:0">Gilt im PXY-Modus. Übernommen wird erst mit <b>Speichern</b>.</p>${mid}
+    <h4 class="sub">PXY-Gehäuse</h4><div class="dsgrid">${PXY_SHELLS.map(o => tile('shell', o, o.id === sh.id, `background:linear-gradient(165deg,${o.a},${o.b} 50%,${o.c});box-shadow:inset 0 0 0 2px ${o.acc}`)).join('')}</div>
+    <h4 class="sub">PXY-Hintergrund <small class="muted">(Pixel-Reiter im PXY-Modus)</small></h4><div class="dsgrid">${PXY_BGS.map(o => tile('bg', o, o.id === bg.id, `background:${pxyBgCss(o).replace(/"/g, "'")}`)).join('')}</div>
+    <p class="hint">Eigene Hintergründe folgen. Die Platzhalter werden dann ersetzt.</p>`;
+}
+function pxyDesignBind(body, redraw) {
+  body.querySelectorAll('[data-pxyds]').forEach(b => b.onclick = () => {
+    const k = b.dataset.pxyds === 'shell' ? 'pxyShell' : 'pxyBg'; S.settings[k] = b.dataset.id; sfx('sel'); pxyLookApply(); redraw();
+  });
+}
 /* ================= PXY-GAMING-ROOM (v3.338, Story S5c · B9) =================
    docs/26-story-konzept.md §3 Kapitel 3, §4 B9. Im PXY-Modus zeigt der Knopf „Gaming-Room“ im Display eine kleine Szene:
    Das Pixelmon sitzt auf einem Gaming-Stuhl vor einem Bildschirm und zockt (kleines Rennspiel läuft), jubelt ab und zu
@@ -25862,7 +26042,12 @@ function pxyClose() {
    Nur solange die PXY im Querformat-Vollbild läuft (pxyOpen, man spielt), hält alles an – wie die Pause (simulate, 33-simulation-xp.js).
    Verlassen jederzeit (Leiste im Pixel-Reiter). Das Vollbild der PXY-Konsole (pxyOpen) bleibt als „Spiele“ erreichbar. */
 function pxyModeOn() { return !!(typeof S !== 'undefined' && S && S.saga && S.saga.pxyMode) && typeof pxyUnlocked === 'function' && pxyUnlocked(); }
-function pxyModeSync() { if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('pxymode', pxyModeOn()); }
+function pxyModeSync() {
+  if (typeof document === 'undefined' || !document.body) return; const on = pxyModeOn();
+  document.body.classList.toggle('pxymode', on);
+  document.body.classList.toggle('pxypet', on && !!(S.ui && S.ui.tab === 'pet'));   // v3.344: ganzer Pixel-Reiter im PXY-Look (67-pxy-look.css)
+  if (typeof pxyLookApply === 'function') pxyLookApply();
+}
 function pxyModeSet(on) {
   on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;
   const G = sagaState(); if (!!G.pxyMode === on) return on;
@@ -25870,8 +26055,12 @@ function pxyModeSet(on) {
   G.pxyMode = on;
   if (on && !G.flags.pxyFirstOn) { G.flags.pxyFirstOn = now(); sagaLog('pxy_on'); }
   if (!on && !G.flags.pxyFirstOff) { G.flags.pxyFirstOff = now(); sagaLog('pxy_off'); }
+  /* v3.344 (Andi): CDs und Gerät erscheinen schon im Startzustand der Einfahr-Animation – vorher waren sie für einen Moment
+     komplett zu sehen, bevor pxyBootPlay (30 ms später) einsetzte. Sicherheitsnetz, falls die Szene doch nicht startet. */
+  const intro = on && !pxyBootQuiet(); if (intro) { document.body.classList.add('pxyin'); setTimeout(() => { if (!pxyBootOn()) document.body.classList.remove('pxyin'); }, PXY_BOOT_MS.fold + 1000); }
   track('pxy_mode', {on: on ? 1 : 0}); sfx('sel'); save(); pxyModeSync();
   if (typeof renderNav === 'function') renderNav(); if (typeof renderView === 'function') renderView();
+  if (intro) { const dev = document.querySelector('#view .device'); if (dev) dev.classList.add('pxyfold'); }
   if (on) setTimeout(pxyBootPlay, 30); else { if (_pxyBoot) pxyBootEnd(false); if (typeof _pxr !== 'undefined') _pxr.on = false; }   // v3.338: Gaming-Room endet mit dem Modus
   toast(on ? 'PXY-Modus an. Dein Pixelmon lebt hier ganz normal weiter. Beim Spielen im Vollbild hält alles an.' : 'PXY-Modus aus. Zurück im gewohnten Gerät.', 4200);
   return on;
@@ -25920,7 +26109,7 @@ function pxyBootPlay() {
   const box = document.querySelector('#lcdslot'); if (!box) return false;
   const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot'; cv.setAttribute('aria-label', 'PXY fährt hoch – antippen zum Überspringen'); cv.setAttribute('role', 'img');
-  box.appendChild(cv); const dev = document.querySelector('#view .device'); if (dev) { dev.classList.remove('pxyfold'); void dev.offsetWidth; dev.classList.add('pxyfold'); }
+  box.appendChild(cv); const dev = document.querySelector('#view .device'); if (dev && !dev.classList.contains('pxyfold')) { void dev.offsetWidth; dev.classList.add('pxyfold'); }   // v3.344: läuft schon seit pxyModeSet – nicht neu starten
   document.body.classList.add('pxyin');
   const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
   const parts = pxyBootPixels(size).map(q => ({ tx: ox + q.x, ty: oy + q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .45 }));
@@ -27895,7 +28084,7 @@ function favModal(fromNew) {
     ${favSel.size ? `<div class="row mt" style="gap:6px"><button class="btn pri grow" id="faddsel">+ ${favSel.size} markierte hinzufügen</button><button class="btn" id="fselclr">✕</button></div>` : ''}
     <p class="hint">„↺“ holt eine gelöschte Quest mit ihrer alten Statistik zurück. Neue Favoriten speicherst du im Quest-Fenster mit ☆.</p>`
     : `${qIntro('star', ['#ffc83d'], 'Noch keine Favoriten', 'Favoriten sind Vorlagen für Quests, die du immer wieder brauchst.', '#ffc83d')}<div class="qsteps"><div><i>1</i><span>Quest öffnen (oder neu anlegen)</span></div><div><i>2</i><span>Unten <b>☆ Als Favorit merken</b> antippen</span></div><div><i>3</i><span>Hier mit einem Tipp wieder hinzufügen – auch nach dem Löschen, mit alter Statistik</span></div></div>`);
-  readable(body); body.classList.add('qform'); /* v3.212 */
+  readable(body); body.classList.add('qform'); qcModalMark(body); /* v3.212 · v3.344: Clean-Stil */
   const added = (n, back) => { sfx('ok'); afterChange(); toast(back ? `↺ ${n} Quest${n > 1 ? 's' : ''} mit alter Statistik zurück.` : `⭐ ${n} Quest${n > 1 ? 's' : ''} hinzugefügt.`); favModal(fromNew); };
   body.querySelectorAll('[data-fadd]').forEach(b => b.onclick = () => { const f = L.find(x => x.fid === b.dataset.fadd); added(1, favAdd(f)); });
   body.querySelectorAll('[data-fsel]').forEach(b => b.onclick = () => { const id = b.dataset.fsel; favSel.has(id) ? favSel.delete(id) : favSel.add(id); sfx('sel'); favModal(fromNew); });
@@ -27911,7 +28100,7 @@ function favDetail(fid, fromNew, mode) {
   if (mode === 'copy') html += `<div class="field"><label>Name der Kopie</label><input id="fvname" maxlength="40" value="${esc(f.name)} (Kopie)"></div><p class="hint" id="fverr"></p><div class="row" style="gap:6px"><button class="btn pri grow" id="fvcopyok">⧉ Kopie speichern</button><button class="btn" id="fvcancel">Abbrechen</button></div>`;
   else if (mode === 'del') html += `<div class="tipbox">🗑 <b>Vorlage „${esc(f.name)}“ löschen?</b><br>${act ? 'Die aktive Quest bleibt bestehen, sie ist danach nur kein Favorit mehr.' : 'Das betrifft nur die Vorlage.'}</div><div class="row mt" style="gap:6px"><button class="btn grow" id="fvcancel">Abbrechen</button><button class="btn danger grow" id="fvdelok">Ja, löschen</button></div>`;
   else html += `<div class="fvacts">${act ? '' : `<button class="btn ok" id="fvadd">＋ Als Quest hinzufügen</button>`}<button class="btn" id="fvedit">✎ Bearbeiten</button><button class="btn" id="fvcopy">⧉ Kopieren</button><button class="btn danger" id="fvdel">🗑 Löschen</button></div>`;
-  const body = openModal('⭐ Favorit', html); readable(body);
+  const body = openModal('⭐ Favorit', html); readable(body); qcModalMark(body);   // v3.344: Clean-Stil
   const on = (s, fn) => { const e = $(s, body); if (e) e.onclick = fn; };
   on('#fvback', () => favModal(fromNew)); on('#fvcancel', () => favDetail(fid, fromNew));
   on('#fvadd', () => { const back = favAdd(f); sfx('ok'); afterChange(); toast(back ? '↺ Quest mit alter Statistik zurück.' : `⭐ „${esc(f.name)}“ hinzugefügt.`); favDetail(fid, fromNew); });
@@ -30162,15 +30351,19 @@ setInterval(() => { try { const p = S && S.pet; if (!p || p.dead || p.stage === 
 
 /* ===== v3.38: Gehäuse lange drücken → Gerät & Design, Änderungen erst mit „Speichern“ ===== */
 function designSheet() {
-  const st = S.settings; const orig = {frame: st.frame || 'egg', shellBy: Object.assign({}, st.shellBy), lcdBy: Object.assign({}, st.lcdBy), bg: st.bg, sky: st.petSky, shellPrintBy: Object.assign({}, st.shellPrintBy), shellPrintStrongBy: Object.assign({}, st.shellPrintStrongBy)}; let saved = false;
+  const st = S.settings; const orig = {frame: st.frame || 'egg', shellBy: Object.assign({}, st.shellBy), lcdBy: Object.assign({}, st.lcdBy), bg: st.bg, sky: st.petSky, shellPrintBy: Object.assign({}, st.shellPrintBy), shellPrintStrongBy: Object.assign({}, st.shellPrintStrongBy), pxyShell: st.pxyShell, pxyBg: st.pxyBg}; let saved = false; let dsView = typeof pxyModeOn === 'function' && pxyModeOn() ? 'pxy' : 'dev';
   const own = t => ITEMS.filter(i => i.type === t && (S.owned[i.id] || i.price === 0));
   const apply = () => { try { renderView(); } catch (e) { logErr('74:181', e); } };
   const draw = () => {
     const shells = own('shell'), lcds = own('lcd'), bgs = [...own('bg'), ...pbgList().map(b => ITEM[b.id]).filter(Boolean)];
     const grid = (arr, cur, key) => `<div class="dsgrid">${arr.map(i => `<button class="dsit ${cur === i.id ? 'on' : ''}" data-ds="${key}" data-id="${i.id}">${key === 'bg' && i.id.startsWith('bgf_') ? `<img src="${(pbgList().find(b => b.id === i.id) || {}).img}" alt="">` : icItem(i.id, 30)}<span>${esc(i.name)}</span></button>`).join('')}</div>`;
     const sh0 = document.querySelector('#modalRoot .sheet'), sy = sh0 && sh0.querySelector('.dsprev') ? sh0.scrollTop : 0; const old = document.querySelector('#view #devprev, #modalRoot #devprev'); if (old) old.id = 'devprev0';
-    const body = openModal('Gerät & Design', `<div class="devprev dsprev" id="devprev"></div><p class="hint" style="margin-top:0">Übernommen wird erst mit <b>Speichern</b>.</p>
-      <div class="field"><label>Gerät</label><div class="seg dsframe"><button data-dsf="egg" class="${st.frame !== 'console' ? 'on' : ''}">Ei</button><button data-dsf="console" class="${st.frame === 'console' ? 'on' : ''}">Konsole</button></div></div>
+    /* v3.344 (Andi): ab Update 3 dritter Knopf „PXY“ – Gehäuse und Hintergründe im PXY-Stil (67-pxy-design.js) */
+    const pxOk = typeof pxyUnlocked === 'function' && pxyUnlocked(), pxV = pxOk && dsView === 'pxy';
+    const segH = `<div class="field"><label>Gerät</label><div class="seg dsframe${pxOk ? ' dsf3' : ''}"><button data-dsf="egg" class="${!pxV && st.frame !== 'console' ? 'on' : ''}">Ei</button><button data-dsf="console" class="${!pxV && st.frame === 'console' ? 'on' : ''}">Konsole</button>${pxOk ? `<button data-dsf="pxy" class="${pxV ? 'on' : ''}">PXY</button>` : ''}</div></div>`;
+    const footH = `<div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`;
+    const body = openModal('Gerät & Design', pxV ? pxyDesignHtml(segH) + footH : `<div class="devprev dsprev" id="devprev"></div><p class="hint" style="margin-top:0">Übernommen wird erst mit <b>Speichern</b>.</p>
+      ${segH}
       <h4 class="sub">Gehäuse <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(shells, st.shell, 'shell')}
       <h4 class="sub">Display <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(lcds, st.lcd, 'lcd')}
       <h4 class="sub">Display-Hintergrund <small class="muted">(für beide)</small></h4>${grid(bgs, st.bg, 'bg')}
@@ -30181,16 +30374,17 @@ function designSheet() {
         ${cur !== 'none' ? `<div class="field mt dspk"><label>Wie kräftig?</label><div class="seg">${[['', 'Zart'], ['1', 'Deutlich']].map(([k, n]) => `<button class="${(st.shellPrintStrong ? '1' : '') === k ? 'on' : ''}" data-dspk="${k}">${n}</button>`).join('')}</div></div>` : ''}`; })()}
       <h4 class="sub">Außen-Hintergrund <small class="muted">(rund ums Gerät)</small></h4><div class="dssky">${pskySettingsHtml().replace('<label>Hintergrund Pixel-Ansicht</label>', '')}</div>
       <div class="dslinks"><button id="dsstk"><b>Sticker bekleben</b><small>Speichert dein Design</small></button><button id="dsshop"><b>Mehr im Shop</b><small>Gehäuse, Displays, Hintergründe</small></button></div>
-      <div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`, () => { if (!saved) { st.frame = orig.frame; st.shellBy = orig.shellBy; st.lcdBy = orig.lcdBy; st.bg = orig.bg; st.petSky = orig.sky; st.shellPrintBy = orig.shellPrintBy; st.shellPrintStrongBy = orig.shellPrintStrongBy; try { installFrameLooks(); } catch (e) { logErr('74:193', e); } apply(); } const o2 = document.getElementById('devprev0'); if (o2) o2.id = 'devprev'; });
+      <div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`, () => { if (!saved) { st.frame = orig.frame; st.shellBy = orig.shellBy; st.lcdBy = orig.lcdBy; st.bg = orig.bg; st.petSky = orig.sky; st.shellPrintBy = orig.shellPrintBy; st.shellPrintStrongBy = orig.shellPrintStrongBy; st.pxyShell = orig.pxyShell; st.pxyBg = orig.pxyBg; if (typeof pxyLookApply === 'function') pxyLookApply(); try { installFrameLooks(); } catch (e) { logErr('74:193', e); } apply(); } const o2 = document.getElementById('devprev0'); if (o2) o2.id = 'devprev'; });
     { const dp = $('#devprev', body); if (dp) devicePreview(dp); const sh1 = body.closest('.sheet'); if (sh1 && sy) sh1.scrollTop = sy; }
-    body.querySelectorAll('[data-dsf]').forEach(b => b.onclick = () => { st.frame = b.dataset.dsf; sfx('sel'); apply(); draw(); });
+    body.querySelectorAll('[data-dsf]').forEach(b => b.onclick = () => { if (b.dataset.dsf === 'pxy') dsView = 'pxy'; else { dsView = 'dev'; st.frame = b.dataset.dsf; } sfx('sel'); apply(); draw(); });
+    if (pxV) pxyDesignBind(body, draw);
     body.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { st[b.dataset.ds] = b.dataset.id; sfx('sel'); apply(); draw(); });
     body.querySelectorAll('[data-dsp]').forEach(b => b.onclick = () => { st.shellPrint = b.dataset.dsp; sfx('sel'); apply(); draw(); });
     body.querySelectorAll('[data-dspk]').forEach(b => b.onclick = () => { st.shellPrintStrong = !!b.dataset.dspk; sfx('sel'); apply(); draw(); }); /* v3.251: Muster zart/deutlich */
     $('#dsno', body).onclick = () => closeModal();
     $('#dsok', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); };
-    $('#dsstk', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); setTimeout(() => stkEditStart(), 80); }; /* v3.263: Design wird vor dem Bekleben übernommen – vorher setzte closeModal() alles zurück (saved war false) */
-    $('#dsshop', body).onclick = () => { closeModal(); S.ui.tab = 'shop'; renderNav(); renderView(); };
+    if (!pxV) $('#dsstk', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); setTimeout(() => stkEditStart(), 80); }; /* v3.263: Design wird vor dem Bekleben übernommen – vorher setzte closeModal() alles zurück (saved war false) */
+    if (!pxV) $('#dsshop', body).onclick = () => { closeModal(); S.ui.tab = 'shop'; renderNav(); renderView(); };
   };
   // st.shellBy/lcdBy sind Objekte – für die Vorschau Kopien bearbeiten, damit Abbrechen sauber zurücksetzt
   st.shellBy = Object.assign({}, st.shellBy); st.lcdBy = Object.assign({}, st.lcdBy); st.shellPrintBy = Object.assign({}, st.shellPrintBy); st.shellPrintStrongBy = Object.assign({}, st.shellPrintStrongBy); try { installFrameLooks(); } catch (e) { logErr('74:203', e); } draw();
@@ -32544,6 +32738,12 @@ function introNeeded() {
   if (typeof window !== 'undefined' && window.PIXEL_NO_INTRO) return false;
   return !!(S && !S.onboard && !S.pet && !(S.saga && S.saga.introDone));
 }
+/* v3.344 (Andi): beim allerersten Start flimmerte kurz der Pixel-Reiter durch, bevor der Retro-PC aufging. bootCore setzt darum
+   body.introwait (App unsichtbar, dunkel), bis das Intro abhebt (introGo) oder endet. Sicherheitsnetz: nach 8 s ohne Retro-PC wieder sichtbar. */
+function introWait(on) {
+  if (typeof document === 'undefined' || !document.body) return; document.body.classList.toggle('introwait', !!on);
+  if (on) setTimeout(() => { if (!document.getElementById('rpc') && !_intro.on) document.body.classList.remove('introwait'); }, 8000);
+}
 function introT(f, ms) { _intro.T.push(setTimeout(() => { if (_intro.on) { try { f(); } catch (e) { logErr('86i:step', e); } } }, ms)); }
 function introClear() { _intro.T.forEach(clearTimeout); _intro.T = []; }
 function introKey() { if (!rpcQuiet() && typeof RPC_KEYSETS !== 'undefined') RPC_KEYSETS[rpcKeysetId()].play('key', 1 + Math.floor(Math.random() * 3)); }
@@ -32611,7 +32811,7 @@ function introSkip() { if (!_intro.on || _intro.phase === 'ready' || _intro.phas
   track('intro_skip', { phase: _intro.phase }); const scr = document.getElementById('rpcscr'); if (scr && !scr.querySelector('#introcon')) scr.innerHTML = `<div class="icon" id="introcon"><span class="rhdr">PX-OS 1.0 · CONSUETUDO IA 13</span>\n\n${esc(INTRO_CMD.map(c => c[0] + c[1]).join('\n'))}</div>`; introVm(true); }
 /* B2: Zoom in den Röhrenschirm, Phosphor-Blitz, dann ins Spiel */
 function introGo() {
-  if (!_intro.on || _intro.phase === 'zoom') return; _intro.phase = 'zoom'; introClear();
+  if (!_intro.on || _intro.phase === 'zoom') return; _intro.phase = 'zoom'; introClear(); introWait(false);
   const el = document.getElementById('rpc'), gl = document.getElementById('rpcglass'); if (!el || !gl) return introFinish();
   sfx('sel'); rpcPlay(.5, false, 1, () => { tone(180, 0.5, 'sawtooth', 0, sfxGain, 0.05, 900); rpcNoise(0.25, 0.25, 0.08, 3000); });
   if (rpcReduced()) { el.classList.add('ifade'); return introT(introFinish, 260); }   // kurze Fassung: nur ausblenden
@@ -32625,7 +32825,7 @@ function introGo() {
   introT(() => { introFinish(); const f = document.getElementById('introflash'); if (f) { f.classList.add('off'); setTimeout(() => f.remove(), INTRO_MS.reveal + 60); } }, INTRO_MS.zoom + INTRO_MS.flash);
 }
 function introFinish() {
-  const replay = _intro.replay; introClear(); _intro.on = false; _intro.phase = ''; _rpc.intro = false;
+  const replay = _intro.replay; introClear(); introWait(false); _intro.on = false; _intro.phase = ''; _rpc.intro = false;
   const el = document.getElementById('rpc'); if (el) { el.classList.remove('intro'); }
   if (typeof rpcExit === 'function') rpcExit(true);
   if (replay) return;
@@ -32991,6 +33191,7 @@ function bootCore() {
   if (has('kuehlschrank') && S.fridgeDay !== k) { S.fridgeDay = k; upgUse('kuehlschrank'); const sn = pick(ITEMS.filter(i => i.type === 'food' && !i.free && !i.cooked && !i.ev && i.price <= 26)); S.inv[sn.id] = (S.inv[sn.id] || 0) + 1; setTimeout(() => toast(`🧊 Im Kühlschrank lag heute: <b>${esc(sn.name)}</b>`), 2500); }
   if (S.settings.rest) { S.restDays = S.restDays || []; if (!S.restDays.includes(k)) { S.restDays.push(k); S.stats.restDays++; } }
   if (S.pet && S.pet.stage === 0 && now() >= S.pet.hatchAt) { anim = null; setTimeout(hatch, 400); }
+  if (typeof introNeeded === 'function' && introNeeded()) introWait(true);   // v3.344: kein Aufblitzen des Pixel-Reiters vor dem Intro
   simulate(); S.lastActive = now(); creditAddicts(); checkTrip(); checkBirthday(); renderTop(); renderView();
   if (!_cb) popupLater('week', () => weekAuto(), 6);
   if (!_cb && S.pet && S.pet.weak && !S.pet.dead) setTimeout(() => toast(`🥺 <b>${esc(S.pet.name)}</b> ist ganz schwach, weil du länger weg warst. Füttern und kümmern – dann erholt es sich!`, 6000), 2500);

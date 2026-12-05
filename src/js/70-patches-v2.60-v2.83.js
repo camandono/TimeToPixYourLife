@@ -226,7 +226,7 @@ function favModal(fromNew) {
     ${favSel.size ? `<div class="row mt" style="gap:6px"><button class="btn pri grow" id="faddsel">+ ${favSel.size} markierte hinzufügen</button><button class="btn" id="fselclr">✕</button></div>` : ''}
     <p class="hint">„↺“ holt eine gelöschte Quest mit ihrer alten Statistik zurück. Neue Favoriten speicherst du im Quest-Fenster mit ☆.</p>`
     : `${qIntro('star', ['#ffc83d'], 'Noch keine Favoriten', 'Favoriten sind Vorlagen für Quests, die du immer wieder brauchst.', '#ffc83d')}<div class="qsteps"><div><i>1</i><span>Quest öffnen (oder neu anlegen)</span></div><div><i>2</i><span>Unten <b>☆ Als Favorit merken</b> antippen</span></div><div><i>3</i><span>Hier mit einem Tipp wieder hinzufügen – auch nach dem Löschen, mit alter Statistik</span></div></div>`);
-  readable(body); body.classList.add('qform'); /* v3.212 */
+  readable(body); body.classList.add('qform'); qcModalMark(body); /* v3.212 · v3.344: Clean-Stil */
   const added = (n, back) => { sfx('ok'); afterChange(); toast(back ? `↺ ${n} Quest${n > 1 ? 's' : ''} mit alter Statistik zurück.` : `⭐ ${n} Quest${n > 1 ? 's' : ''} hinzugefügt.`); favModal(fromNew); };
   body.querySelectorAll('[data-fadd]').forEach(b => b.onclick = () => { const f = L.find(x => x.fid === b.dataset.fadd); added(1, favAdd(f)); });
   body.querySelectorAll('[data-fsel]').forEach(b => b.onclick = () => { const id = b.dataset.fsel; favSel.has(id) ? favSel.delete(id) : favSel.add(id); sfx('sel'); favModal(fromNew); });
@@ -242,7 +242,7 @@ function favDetail(fid, fromNew, mode) {
   if (mode === 'copy') html += `<div class="field"><label>Name der Kopie</label><input id="fvname" maxlength="40" value="${esc(f.name)} (Kopie)"></div><p class="hint" id="fverr"></p><div class="row" style="gap:6px"><button class="btn pri grow" id="fvcopyok">⧉ Kopie speichern</button><button class="btn" id="fvcancel">Abbrechen</button></div>`;
   else if (mode === 'del') html += `<div class="tipbox">🗑 <b>Vorlage „${esc(f.name)}“ löschen?</b><br>${act ? 'Die aktive Quest bleibt bestehen, sie ist danach nur kein Favorit mehr.' : 'Das betrifft nur die Vorlage.'}</div><div class="row mt" style="gap:6px"><button class="btn grow" id="fvcancel">Abbrechen</button><button class="btn danger grow" id="fvdelok">Ja, löschen</button></div>`;
   else html += `<div class="fvacts">${act ? '' : `<button class="btn ok" id="fvadd">＋ Als Quest hinzufügen</button>`}<button class="btn" id="fvedit">✎ Bearbeiten</button><button class="btn" id="fvcopy">⧉ Kopieren</button><button class="btn danger" id="fvdel">🗑 Löschen</button></div>`;
-  const body = openModal('⭐ Favorit', html); readable(body);
+  const body = openModal('⭐ Favorit', html); readable(body); qcModalMark(body);   // v3.344: Clean-Stil
   const on = (s, fn) => { const e = $(s, body); if (e) e.onclick = fn; };
   on('#fvback', () => favModal(fromNew)); on('#fvcancel', () => favDetail(fid, fromNew));
   on('#fvadd', () => { const back = favAdd(f); sfx('ok'); afterChange(); toast(back ? '↺ Quest mit alter Statistik zurück.' : `⭐ „${esc(f.name)}“ hinzugefügt.`); favDetail(fid, fromNew); });

@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.344: Pixel-Reiter im PXY-Modus komplett im dunklen PXY-Look; PXY-Gehäuse und Hintergrund-Platzhalter in „Gerät & Design“; Clean-Stil für „Neue Quest“ und „Favoriten“; kein Aufblitzen vor dem Intro und beim CD-Einfahren; Fenster springen beim Antippen nicht mehr.
 - v3.343: Disketten für Update 3–5 günstiger; im PXY-Modus lebt das Pixelmon normal weiter (nur das PXY-Vollbild pausiert); Fokus-XP höchstens 40 am Tag.
 - v3.342: Updates kommen frühestens an Tag 3 / 12 / 35 / 70 / 90 (Story-Tempo nach dem Audit); Schreibweise „Pixel OS“.
 - v3.341 (Audit): Abschluss-Audit mit Rechnung der Level-Kurve (`docs/27-abschluss-audit.md`); zwei kleine Fehler behoben.

@@ -36,6 +36,7 @@ function bootCore() {
   if (has('kuehlschrank') && S.fridgeDay !== k) { S.fridgeDay = k; upgUse('kuehlschrank'); const sn = pick(ITEMS.filter(i => i.type === 'food' && !i.free && !i.cooked && !i.ev && i.price <= 26)); S.inv[sn.id] = (S.inv[sn.id] || 0) + 1; setTimeout(() => toast(`🧊 Im Kühlschrank lag heute: <b>${esc(sn.name)}</b>`), 2500); }
   if (S.settings.rest) { S.restDays = S.restDays || []; if (!S.restDays.includes(k)) { S.restDays.push(k); S.stats.restDays++; } }
   if (S.pet && S.pet.stage === 0 && now() >= S.pet.hatchAt) { anim = null; setTimeout(hatch, 400); }
+  if (typeof introNeeded === 'function' && introNeeded()) introWait(true);   // v3.344: kein Aufblitzen des Pixel-Reiters vor dem Intro
   simulate(); S.lastActive = now(); creditAddicts(); checkTrip(); checkBirthday(); renderTop(); renderView();
   if (!_cb) popupLater('week', () => weekAuto(), 6);
   if (!_cb && S.pet && S.pet.weak && !S.pet.dead) setTimeout(() => toast(`🥺 <b>${esc(S.pet.name)}</b> ist ganz schwach, weil du länger weg warst. Füttern und kümmern – dann erholt es sich!`, 6000), 2500);

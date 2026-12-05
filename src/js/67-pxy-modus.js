@@ -6,7 +6,12 @@
    Nur solange die PXY im Querformat-Vollbild läuft (pxyOpen, man spielt), hält alles an – wie die Pause (simulate, 33-simulation-xp.js).
    Verlassen jederzeit (Leiste im Pixel-Reiter). Das Vollbild der PXY-Konsole (pxyOpen) bleibt als „Spiele“ erreichbar. */
 function pxyModeOn() { return !!(typeof S !== 'undefined' && S && S.saga && S.saga.pxyMode) && typeof pxyUnlocked === 'function' && pxyUnlocked(); }
-function pxyModeSync() { if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('pxymode', pxyModeOn()); }
+function pxyModeSync() {
+  if (typeof document === 'undefined' || !document.body) return; const on = pxyModeOn();
+  document.body.classList.toggle('pxymode', on);
+  document.body.classList.toggle('pxypet', on && !!(S.ui && S.ui.tab === 'pet'));   // v3.344: ganzer Pixel-Reiter im PXY-Look (67-pxy-look.css)
+  if (typeof pxyLookApply === 'function') pxyLookApply();
+}
 function pxyModeSet(on) {
   on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;
   const G = sagaState(); if (!!G.pxyMode === on) return on;
@@ -14,8 +19,12 @@ function pxyModeSet(on) {
   G.pxyMode = on;
   if (on && !G.flags.pxyFirstOn) { G.flags.pxyFirstOn = now(); sagaLog('pxy_on'); }
   if (!on && !G.flags.pxyFirstOff) { G.flags.pxyFirstOff = now(); sagaLog('pxy_off'); }
+  /* v3.344 (Andi): CDs und Gerät erscheinen schon im Startzustand der Einfahr-Animation – vorher waren sie für einen Moment
+     komplett zu sehen, bevor pxyBootPlay (30 ms später) einsetzte. Sicherheitsnetz, falls die Szene doch nicht startet. */
+  const intro = on && !pxyBootQuiet(); if (intro) { document.body.classList.add('pxyin'); setTimeout(() => { if (!pxyBootOn()) document.body.classList.remove('pxyin'); }, PXY_BOOT_MS.fold + 1000); }
   track('pxy_mode', {on: on ? 1 : 0}); sfx('sel'); save(); pxyModeSync();
   if (typeof renderNav === 'function') renderNav(); if (typeof renderView === 'function') renderView();
+  if (intro) { const dev = document.querySelector('#view .device'); if (dev) dev.classList.add('pxyfold'); }
   if (on) setTimeout(pxyBootPlay, 30); else { if (_pxyBoot) pxyBootEnd(false); if (typeof _pxr !== 'undefined') _pxr.on = false; }   // v3.338: Gaming-Room endet mit dem Modus
   toast(on ? 'PXY-Modus an. Dein Pixelmon lebt hier ganz normal weiter. Beim Spielen im Vollbild hält alles an.' : 'PXY-Modus aus. Zurück im gewohnten Gerät.', 4200);
   return on;
@@ -64,7 +73,7 @@ function pxyBootPlay() {
   const box = document.querySelector('#lcdslot'); if (!box) return false;
   const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot'; cv.setAttribute('aria-label', 'PXY fährt hoch – antippen zum Überspringen'); cv.setAttribute('role', 'img');
-  box.appendChild(cv); const dev = document.querySelector('#view .device'); if (dev) { dev.classList.remove('pxyfold'); void dev.offsetWidth; dev.classList.add('pxyfold'); }
+  box.appendChild(cv); const dev = document.querySelector('#view .device'); if (dev && !dev.classList.contains('pxyfold')) { void dev.offsetWidth; dev.classList.add('pxyfold'); }   // v3.344: läuft schon seit pxyModeSet – nicht neu starten
   document.body.classList.add('pxyin');
   const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
   const parts = pxyBootPixels(size).map(q => ({ tx: ox + q.x, ty: oy + q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .45 }));

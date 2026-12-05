@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### N1 – Andis Nachträge nach dem Merge (v3.344, ~20:10)
+1. Nachträge · 2. 05.12.2026 · 3. neu `67-pxy-design.js`, `67-pxy-look.css`, `tests/pxy-design.test.js`; geändert `86-intro-vm.js` (`introWait`), `90-loop-boot.js`, `67-pxy-modus.js` (`pxypet`, CD-Startzustand), `74-patches-v3.33-v3.50.js` (`designSheet`: Knopf PXY), `30-state.js` (Migration v10), `40-ui-helpers.js` (Messung vor dem Klassenwechsel), `44-view-quests-clean.js` (`qcModalMark`), `44-view-quests.js`, `70-patches-v2.60-v2.83.js`, CSS `44-quests-clean.css`, `67-pxy-modus.css`, `69-retro-pc-intro.css`
+4. Pixel-Reiter flimmerte vor dem Intro; PXY-Stil nur am Gerät; keine PXY-Gestaltung; Quest-Fenster nur im Pixel-Stil; CDs kurz sichtbar; Fenster sprangen. 7. Andis Wünsche, Messfehler in `openModal` als Ursache des Springens (D-017).
+9. Neuer Knopf „PXY“ in „Gerät & Design“ ab Update 3. Nichts fällt weg.
+10. Playwright 390×844: Pixel-Reiter im PXY-Look, Design-Fenster, Clean-Fenster, CD-Deckkraft je Frame, Mess-Skript für Sprünge in allen Einstellungs-Unterseiten (vorher bis 93 px, jetzt 0 px außer am Seitenende und wenn ein Schalter Inhalt ein-/ausblendet).
+
 ### A3 – Andis Audit-Entscheidungen (v3.343, ~19:40)
 1. Nach dem Audit · 2. 05.12.2026 · 3. geändert `66-pixel-update.js` (Preise), `33-simulation-xp.js` (Schutz raus, Pause bei `pxyActive`), `67-pxy-konsole.js` (`simulate` vor dem Öffnen), `67-pxy-modus.js`, `43-view-pet.js` (Pflege-Knöpfe bleiben), `85-view-games.js` (Fokus-XP), Texte, Doku 26/27/21/09
 4. Schutz-Regel, teure Disketten, hohe Fokus-XP. 7. Andis Vorgaben (D-016), Fokus-Wert nach eigenem Ermessen (≈ 2–3 Quests).

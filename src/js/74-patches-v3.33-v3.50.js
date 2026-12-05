@@ -216,15 +216,19 @@ setInterval(() => { try { const p = S && S.pet; if (!p || p.dead || p.stage === 
 
 /* ===== v3.38: Gehäuse lange drücken → Gerät & Design, Änderungen erst mit „Speichern“ ===== */
 function designSheet() {
-  const st = S.settings; const orig = {frame: st.frame || 'egg', shellBy: Object.assign({}, st.shellBy), lcdBy: Object.assign({}, st.lcdBy), bg: st.bg, sky: st.petSky, shellPrintBy: Object.assign({}, st.shellPrintBy), shellPrintStrongBy: Object.assign({}, st.shellPrintStrongBy)}; let saved = false;
+  const st = S.settings; const orig = {frame: st.frame || 'egg', shellBy: Object.assign({}, st.shellBy), lcdBy: Object.assign({}, st.lcdBy), bg: st.bg, sky: st.petSky, shellPrintBy: Object.assign({}, st.shellPrintBy), shellPrintStrongBy: Object.assign({}, st.shellPrintStrongBy), pxyShell: st.pxyShell, pxyBg: st.pxyBg}; let saved = false; let dsView = typeof pxyModeOn === 'function' && pxyModeOn() ? 'pxy' : 'dev';
   const own = t => ITEMS.filter(i => i.type === t && (S.owned[i.id] || i.price === 0));
   const apply = () => { try { renderView(); } catch (e) { logErr('74:181', e); } };
   const draw = () => {
     const shells = own('shell'), lcds = own('lcd'), bgs = [...own('bg'), ...pbgList().map(b => ITEM[b.id]).filter(Boolean)];
     const grid = (arr, cur, key) => `<div class="dsgrid">${arr.map(i => `<button class="dsit ${cur === i.id ? 'on' : ''}" data-ds="${key}" data-id="${i.id}">${key === 'bg' && i.id.startsWith('bgf_') ? `<img src="${(pbgList().find(b => b.id === i.id) || {}).img}" alt="">` : icItem(i.id, 30)}<span>${esc(i.name)}</span></button>`).join('')}</div>`;
     const sh0 = document.querySelector('#modalRoot .sheet'), sy = sh0 && sh0.querySelector('.dsprev') ? sh0.scrollTop : 0; const old = document.querySelector('#view #devprev, #modalRoot #devprev'); if (old) old.id = 'devprev0';
-    const body = openModal('Gerät & Design', `<div class="devprev dsprev" id="devprev"></div><p class="hint" style="margin-top:0">Übernommen wird erst mit <b>Speichern</b>.</p>
-      <div class="field"><label>Gerät</label><div class="seg dsframe"><button data-dsf="egg" class="${st.frame !== 'console' ? 'on' : ''}">Ei</button><button data-dsf="console" class="${st.frame === 'console' ? 'on' : ''}">Konsole</button></div></div>
+    /* v3.344 (Andi): ab Update 3 dritter Knopf „PXY“ – Gehäuse und Hintergründe im PXY-Stil (67-pxy-design.js) */
+    const pxOk = typeof pxyUnlocked === 'function' && pxyUnlocked(), pxV = pxOk && dsView === 'pxy';
+    const segH = `<div class="field"><label>Gerät</label><div class="seg dsframe${pxOk ? ' dsf3' : ''}"><button data-dsf="egg" class="${!pxV && st.frame !== 'console' ? 'on' : ''}">Ei</button><button data-dsf="console" class="${!pxV && st.frame === 'console' ? 'on' : ''}">Konsole</button>${pxOk ? `<button data-dsf="pxy" class="${pxV ? 'on' : ''}">PXY</button>` : ''}</div></div>`;
+    const footH = `<div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`;
+    const body = openModal('Gerät & Design', pxV ? pxyDesignHtml(segH) + footH : `<div class="devprev dsprev" id="devprev"></div><p class="hint" style="margin-top:0">Übernommen wird erst mit <b>Speichern</b>.</p>
+      ${segH}
       <h4 class="sub">Gehäuse <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(shells, st.shell, 'shell')}
       <h4 class="sub">Display <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(lcds, st.lcd, 'lcd')}
       <h4 class="sub">Display-Hintergrund <small class="muted">(für beide)</small></h4>${grid(bgs, st.bg, 'bg')}
@@ -235,16 +239,17 @@ function designSheet() {
         ${cur !== 'none' ? `<div class="field mt dspk"><label>Wie kräftig?</label><div class="seg">${[['', 'Zart'], ['1', 'Deutlich']].map(([k, n]) => `<button class="${(st.shellPrintStrong ? '1' : '') === k ? 'on' : ''}" data-dspk="${k}">${n}</button>`).join('')}</div></div>` : ''}`; })()}
       <h4 class="sub">Außen-Hintergrund <small class="muted">(rund ums Gerät)</small></h4><div class="dssky">${pskySettingsHtml().replace('<label>Hintergrund Pixel-Ansicht</label>', '')}</div>
       <div class="dslinks"><button id="dsstk"><b>Sticker bekleben</b><small>Speichert dein Design</small></button><button id="dsshop"><b>Mehr im Shop</b><small>Gehäuse, Displays, Hintergründe</small></button></div>
-      <div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`, () => { if (!saved) { st.frame = orig.frame; st.shellBy = orig.shellBy; st.lcdBy = orig.lcdBy; st.bg = orig.bg; st.petSky = orig.sky; st.shellPrintBy = orig.shellPrintBy; st.shellPrintStrongBy = orig.shellPrintStrongBy; try { installFrameLooks(); } catch (e) { logErr('74:193', e); } apply(); } const o2 = document.getElementById('devprev0'); if (o2) o2.id = 'devprev'; });
+      <div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`, () => { if (!saved) { st.frame = orig.frame; st.shellBy = orig.shellBy; st.lcdBy = orig.lcdBy; st.bg = orig.bg; st.petSky = orig.sky; st.shellPrintBy = orig.shellPrintBy; st.shellPrintStrongBy = orig.shellPrintStrongBy; st.pxyShell = orig.pxyShell; st.pxyBg = orig.pxyBg; if (typeof pxyLookApply === 'function') pxyLookApply(); try { installFrameLooks(); } catch (e) { logErr('74:193', e); } apply(); } const o2 = document.getElementById('devprev0'); if (o2) o2.id = 'devprev'; });
     { const dp = $('#devprev', body); if (dp) devicePreview(dp); const sh1 = body.closest('.sheet'); if (sh1 && sy) sh1.scrollTop = sy; }
-    body.querySelectorAll('[data-dsf]').forEach(b => b.onclick = () => { st.frame = b.dataset.dsf; sfx('sel'); apply(); draw(); });
+    body.querySelectorAll('[data-dsf]').forEach(b => b.onclick = () => { if (b.dataset.dsf === 'pxy') dsView = 'pxy'; else { dsView = 'dev'; st.frame = b.dataset.dsf; } sfx('sel'); apply(); draw(); });
+    if (pxV) pxyDesignBind(body, draw);
     body.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { st[b.dataset.ds] = b.dataset.id; sfx('sel'); apply(); draw(); });
     body.querySelectorAll('[data-dsp]').forEach(b => b.onclick = () => { st.shellPrint = b.dataset.dsp; sfx('sel'); apply(); draw(); });
     body.querySelectorAll('[data-dspk]').forEach(b => b.onclick = () => { st.shellPrintStrong = !!b.dataset.dspk; sfx('sel'); apply(); draw(); }); /* v3.251: Muster zart/deutlich */
     $('#dsno', body).onclick = () => closeModal();
     $('#dsok', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); };
-    $('#dsstk', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); setTimeout(() => stkEditStart(), 80); }; /* v3.263: Design wird vor dem Bekleben übernommen – vorher setzte closeModal() alles zurück (saved war false) */
-    $('#dsshop', body).onclick = () => { closeModal(); S.ui.tab = 'shop'; renderNav(); renderView(); };
+    if (!pxV) $('#dsstk', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); setTimeout(() => stkEditStart(), 80); }; /* v3.263: Design wird vor dem Bekleben übernommen – vorher setzte closeModal() alles zurück (saved war false) */
+    if (!pxV) $('#dsshop', body).onclick = () => { closeModal(); S.ui.tab = 'shop'; renderNav(); renderView(); };
   };
   // st.shellBy/lcdBy sind Objekte – für die Vorschau Kopien bearbeiten, damit Abbrechen sauber zurücksetzt
   st.shellBy = Object.assign({}, st.shellBy); st.lcdBy = Object.assign({}, st.lcdBy); st.shellPrintBy = Object.assign({}, st.shellPrintBy); st.shellPrintStrongBy = Object.assign({}, st.shellPrintStrongBy); try { installFrameLooks(); } catch (e) { logErr('74:203', e); } draw();

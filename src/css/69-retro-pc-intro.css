@@ -38,3 +38,7 @@
 #rpc.ifade{opacity:0;transition:opacity .25s}
 @media (prefers-reduced-motion:reduce){#rpc .ivm.pop,#rpc .ivm .ivgo,#rpc .ivm .ivegg{animation:none}}
 #rpc.rm .ivm.pop,#rpc.rm .ivm .ivgo,#rpc.rm .ivm .ivegg{animation:none}
+
+/* v3.344: vor dem Intro bleibt die App unsichtbar (introWait, 86-intro-vm.js) – kein Aufblitzen des Pixel-Reiters */
+body.introwait{background:#0b0a08!important}
+body.introwait :is(#app,nav,#toasts,#modalRoot){visibility:hidden!important}

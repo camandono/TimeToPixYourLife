@@ -4,6 +4,16 @@
 
 ---
 
+## v3.344 – Andis Nachträge: PXY-Look, PXY-Designs, Clean-Fenster, kein Springen (05.12.2026)
+
+- **Kein Aufblitzen vor dem Intro:** Beim allerersten Start war kurz der Pixel-Reiter zu sehen, bevor der Retro-PC aufging. Die App bleibt jetzt unsichtbar (`body.introwait`), bis das Intro abhebt.
+- **PXY-Look im ganzen Pixel-Reiter:** Im PXY-Modus ist der komplette Pixel-Reiter dunkel und modern (Systemschrift, runde Flächen, feine Linien, Akzentfarbe des Gehäuses). Andere Reiter behalten den leichten PXY-Stil.
+- **PXY in „Gerät & Design“:** Ab Update 3 gibt es neben Ei und Konsole den Knopf „PXY“ mit 6 Gehäusen (Graphit, Mitternacht, Titan, Polar, Aurora, Glut) und Hintergründen für den Pixel-Reiter. Die Hintergründe sind vorerst 4 Platzhalter, Andis Bilder folgen. Im PXY-Modus öffnet das Fenster direkt den PXY-Bereich.
+- **Clean-Quests:** Die Fenster „Neue Quest“/„Quest bearbeiten“, „Favoriten“ und „Favorit“ erscheinen in der Clean-Ansicht im Clean-Stil.
+- **CD-Leiste:** Beim Einschalten des PXY-Modus waren die CDs kurz komplett zu sehen, bevor sie einfuhren. Jetzt starten CDs und Gerät sofort im Anfangszustand der Animation.
+- **Fenster springen nicht mehr:** Beim Antippen eines Schalters (z. B. in den Einstellungen) sprang das Fenster um bis zu 90 px. Ursache: die Lage des angetippten Elements wurde gemessen, nachdem die Schriftklasse kurz entfernt war. Jetzt wird vorher gemessen.
+- Spielstand: `S.settings.pxyShell`, `S.settings.pxyBg` (Migration v10, Schema 10). Test: `tests/pxy-design.test.js` (6 Tests).
+
 ## v3.343 – Andis Entscheidungen zum Audit: Disketten, PXY normal, Fokus-XP (05.12.2026)
 
 - **Disketten günstiger:** Update 3/4/5 kosten jetzt 130/150/170 Münzen (vorher 160/200/250). Update 1 und 2 bleiben 80/120.

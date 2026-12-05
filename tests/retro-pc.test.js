@@ -45,7 +45,7 @@ test('Tastenklang für alle Knöpfe nur mit Schalter', () => {
   assert.match(R('js/31-audio.js'), /if \(n === 'sel' && !quiet && S\.settings\.keysetGlobal && typeof rpcKeyGlobal === 'function' && rpcKeyGlobal\(\)\) return;/);
 });
 test('Spielstand: Standardwerte und Migration v4 für alte Stände', () => {
-  const st = R('js/30-state.js'); assert.match(st, /keyset: 'klack', keysetGlobal: false/); assert.match(st, /const SCHEMA_V = [4-9];/); /* v3.257: Schema 5 (Aussehen-Stufe) */
+  const st = R('js/30-state.js'); assert.match(st, /keyset: 'klack', keysetGlobal: false/); assert.match(st, /const SCHEMA_V = (?:[4-9]|1[0-9]);/); /* v3.257: Schema 5 (Aussehen-Stufe) */
   const ctx = {}; vm.createContext(ctx); vm.runInContext(st.slice(st.indexOf('const SCHEMA_V'), st.indexOf('function runMigrations')) + ';this.M = MIGRATIONS;', ctx);
   const m = ctx.M.find(x => x.v === 4); assert.ok(m);
   const old = { settings: { sound: true } }; m.run(old); assert.equal(old.settings.keyset, 'klack'); assert.equal(old.settings.keysetGlobal, false);

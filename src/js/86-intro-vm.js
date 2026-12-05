@@ -28,6 +28,12 @@ function introNeeded() {
   if (typeof window !== 'undefined' && window.PIXEL_NO_INTRO) return false;
   return !!(S && !S.onboard && !S.pet && !(S.saga && S.saga.introDone));
 }
+/* v3.344 (Andi): beim allerersten Start flimmerte kurz der Pixel-Reiter durch, bevor der Retro-PC aufging. bootCore setzt darum
+   body.introwait (App unsichtbar, dunkel), bis das Intro abhebt (introGo) oder endet. Sicherheitsnetz: nach 8 s ohne Retro-PC wieder sichtbar. */
+function introWait(on) {
+  if (typeof document === 'undefined' || !document.body) return; document.body.classList.toggle('introwait', !!on);
+  if (on) setTimeout(() => { if (!document.getElementById('rpc') && !_intro.on) document.body.classList.remove('introwait'); }, 8000);
+}
 function introT(f, ms) { _intro.T.push(setTimeout(() => { if (_intro.on) { try { f(); } catch (e) { logErr('86i:step', e); } } }, ms)); }
 function introClear() { _intro.T.forEach(clearTimeout); _intro.T = []; }
 function introKey() { if (!rpcQuiet() && typeof RPC_KEYSETS !== 'undefined') RPC_KEYSETS[rpcKeysetId()].play('key', 1 + Math.floor(Math.random() * 3)); }
@@ -95,7 +101,7 @@ function introSkip() { if (!_intro.on || _intro.phase === 'ready' || _intro.phas
   track('intro_skip', { phase: _intro.phase }); const scr = document.getElementById('rpcscr'); if (scr && !scr.querySelector('#introcon')) scr.innerHTML = `<div class="icon" id="introcon"><span class="rhdr">PX-OS 1.0 · CONSUETUDO IA 13</span>\n\n${esc(INTRO_CMD.map(c => c[0] + c[1]).join('\n'))}</div>`; introVm(true); }
 /* B2: Zoom in den Röhrenschirm, Phosphor-Blitz, dann ins Spiel */
 function introGo() {
-  if (!_intro.on || _intro.phase === 'zoom') return; _intro.phase = 'zoom'; introClear();
+  if (!_intro.on || _intro.phase === 'zoom') return; _intro.phase = 'zoom'; introClear(); introWait(false);
   const el = document.getElementById('rpc'), gl = document.getElementById('rpcglass'); if (!el || !gl) return introFinish();
   sfx('sel'); rpcPlay(.5, false, 1, () => { tone(180, 0.5, 'sawtooth', 0, sfxGain, 0.05, 900); rpcNoise(0.25, 0.25, 0.08, 3000); });
   if (rpcReduced()) { el.classList.add('ifade'); return introT(introFinish, 260); }   // kurze Fassung: nur ausblenden
@@ -109,7 +115,7 @@ function introGo() {
   introT(() => { introFinish(); const f = document.getElementById('introflash'); if (f) { f.classList.add('off'); setTimeout(() => f.remove(), INTRO_MS.reveal + 60); } }, INTRO_MS.zoom + INTRO_MS.flash);
 }
 function introFinish() {
-  const replay = _intro.replay; introClear(); _intro.on = false; _intro.phase = ''; _rpc.intro = false;
+  const replay = _intro.replay; introClear(); introWait(false); _intro.on = false; _intro.phase = ''; _rpc.intro = false;
   const el = document.getElementById('rpc'); if (el) { el.classList.remove('intro'); }
   if (typeof rpcExit === 'function') rpcExit(true);
   if (replay) return;
