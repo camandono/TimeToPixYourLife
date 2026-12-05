@@ -8,7 +8,7 @@ function logStamp(t) { const d = new Date(+t || 0), p = n => String(n).padStart(
 function logHorseN() { const G = sagaState(); return Math.min(LOG_HORSES, new Set((G.horses || []).map(h => h && h.id)).size); }
 function logEntries() { const G = sagaState(); return (Array.isArray(G.log) ? G.log : []).filter(e => e && typeof e.txt === 'string').slice().sort((a, b) => (+b.t || 0) - (+a.t || 0)); }
 function logRender(scr) {
-  scr = scr || document.getElementById('rpcscr'); if (!scr) return;
+  scr = scr || document.getElementById('rpcscr'); if (!scr) return; if (typeof buildSeen === 'function') buildSeen();
   const G = sagaState(), L = logEntries(), hn = logHorseN(), bl = typeof buildLast === 'function' ? buildLast() : null;
   const head = `<span class="rhdr">PX> TYPE LOGBUCH.TXT</span><p class="loginfo">${L.length} ${L.length === 1 ? 'Eintrag' : 'Einträge'}${G.trojan || hn ? ` · HOLZPFERDE ${hn}/${LOG_HORSES}` : ''}</p>`;
   const card = bl ? `<div class="logbuild ${esc(bl.cls)}"><b>${esc(bl.title)}</b><span>${esc(bl.line)}</span><small>${esc(bl.end)}</small></div>` : '';

@@ -71,6 +71,7 @@ function fwTick() {
     }
     fwWormTick(F);
     if (typeof trojanTick === 'function') trojanTick();   // v3.326: Besuche des Trojaners (66-trojaner.js)
+    if (typeof buildTick === 'function') buildTick();     // v3.334: Build-Log am Sonntag ab 18 Uhr (66-build-log.js)
   } catch (e) { logErr('66:tick', e); }
 }
 /* v3.198: Update verschlafen → der Virus-Wurm (99-dev-pixel-xfx-wurm.js) frisst sich EINMAL je Version durch Gerät und App.

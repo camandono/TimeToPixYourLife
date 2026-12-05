@@ -10,3 +10,7 @@
 #rpc .logempty{opacity:.75}
 #rpc .logbuild{display:flex;flex-direction:column;gap:2px;border:1px solid currentColor;padding:6px 8px}
 #rpc .logbuild small{opacity:.8}
+/* v3.334: Build-Log-Hinweiskarte auf dem Desktop (ruhig, kein Blinken) */
+#rpc .rbuild{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;width:100%;margin:4px 0 2px;padding:3px 8px;font-size:.85em;min-height:30px;align-items:center;text-align:left;background:transparent;color:inherit;font:inherit;border:1px solid currentColor;cursor:pointer;word-break:normal}
+#rpc .rbuild small{opacity:.75}
+#rpc .rbuild.warn b,#rpc .logbuild.warn b{text-decoration:underline dotted}

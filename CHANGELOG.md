@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.334 (Ideen-Runde 1): Build-Log – Wochenbericht jeden Sonntag ab 18 Uhr im Logbuch und als ruhige Karte am Retro-PC.
 - v3.333 (Ideen-Runde 1): System-Logbuch LOGBUCH.TXT am Retro-PC – Intro, Updates, Trojaner, Port, Meilensteine; Kapitel bleiben immer erhalten.
 - v3.332 (Q4): Quest-Ansicht „Clean“ in den Einstellungen wählbar (Gerät & Display), Zugänglichkeit geprüft (44-px-Ziele, Kontraste, Fokus).
 - v3.331 (Q3): Clean-Quests mit Checkliste, Wischen zum Überspringen, Mini-Quests, Kleinen Siegen, Schonmodus und Schnellknöpfen.

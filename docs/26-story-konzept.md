@@ -24,7 +24,7 @@
 | Q2 | Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv | fertig | v3.330 | Segment-Menü Alle/Offen/Erledigt + Filterfeld, Gruppierung Kategorien/Liste/Projekte mit Einklappen (gleicher Zustand wie Pixel), Fristen-Leiste, Archiv mit Zurückholen |
 | Q3 | Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus, Schnellknöpfe | fertig | v3.331 | Checkliste an der Karte, Wischen über `bindQuestSwipe` (auch `.qc-card`), Mini-Quests und Siege als ruhige Abschnitte, Schonmodus-Karte, vier Schnellknöpfe |
 | Q4 | Feinschliff, Zugänglichkeit, Schalter in den Einstellungen | fertig | v3.332 | Einstellungen → Gerät & Display „Quest-Ansicht“ (Pixel/Clean), alle Bedienelemente ≥ 44 px und beschriftet, Textkontraste getestet, Fokus bleibt nach Tastatur-Abhaken. Wechsel mit PXY folgt mit S5 (Clean gilt dann unverändert). |
-| R1 | Ideen-Runde 1: System-Logbuch, Build-Log, Holzpferd | in Arbeit | v3.333 | Logbuch fertig (`69-retro-pc-logbuch.js`); Build-Log und Holzpferd folgen |
+| R1 | Ideen-Runde 1: System-Logbuch, Build-Log, Holzpferd | in Arbeit | v3.333–v3.334 | Logbuch (`69-retro-pc-logbuch.js`) und Build-Log (`66-build-log.js`) fertig; Holzpferd folgt |
 | S5 | PXY-Modus (a Design, b Boot/Home, c Gaming-Room; B5–B9) | offen | | |
 | S6 | 3DPX an Update 4, Scan-Szene (B10) | offen | | |
 | S7 | Finale Update 5 (Ausbruch nur DEV) | offen | | |

@@ -139,7 +139,7 @@ function rpcGo(app) { // Programm wechseln (null = Desktop)
 function rpcDeskHtml() {
   const p = S.pet && !S.pet.dead && S.pet.stage > 0 ? S.pet : null, g = (i, n, attr) => `<button class="rico" ${attr}><span class="rig">${i}</span><span>${esc(n)}</span></button>`;
   return `<div class="rdsk"><div class="rlogo">PX-OS</div><div class="rsub">${p ? esc(String(p.name || 'PIXELMONSTER').toUpperCase()) + ' IST ONLINE' : 'KEIN PIXELMONSTER GEFUNDEN'}</div>
-    <div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g((a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic)) + (a.id === 'upd' && typeof fwShowBtn === 'function' && fwShowBtn() ? '<i class="rdue" aria-label="Update bereit">!</i>' : ''), a.name, `data-app="${a.id}"`)).join('')}</div>
+    ${typeof buildDeskCard === 'function' ? buildDeskCard() : ''}<div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g((a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic)) + (a.id === 'upd' && typeof fwShowBtn === 'function' && fwShowBtn() ? '<i class="rdue" aria-label="Update bereit">!</i>' : ''), a.name, `data-app="${a.id}"`)).join('')}</div>
     <div class="rgrp">DISKETTEN</div><div class="rgrid">${RPC_DISKS.map(d => g(rpcIcon(d.id === 'kapsel' ? 'kapsel' : 'disk'), d.name, `data-disk="${d.id}"`)).join('')}</div></div>${rpcConHtml()}`;
 }
 function rpcRender() {

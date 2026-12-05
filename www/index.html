@@ -2742,6 +2742,10 @@ body.pxyopen #app,body.pxyopen nav{visibility:hidden}
 #rpc .logempty{opacity:.75}
 #rpc .logbuild{display:flex;flex-direction:column;gap:2px;border:1px solid currentColor;padding:6px 8px}
 #rpc .logbuild small{opacity:.8}
+/* v3.334: Build-Log-Hinweiskarte auf dem Desktop (ruhig, kein Blinken) */
+#rpc .rbuild{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;width:100%;margin:4px 0 2px;padding:3px 8px;font-size:.85em;min-height:30px;align-items:center;text-align:left;background:transparent;color:inherit;font:inherit;border:1px solid currentColor;cursor:pointer;word-break:normal}
+#rpc .rbuild small{opacity:.75}
+#rpc .rbuild.warn b,#rpc .logbuild.warn b{text-decoration:underline dotted}
 /* ===== v3.325 Retro-PC: Updater + Wiedergabe + Update-Szenen B3 (69-retro-pc-updater.js) ===== */
 /* Szene läuft: Steuerknöpfe weg, nur Überspringen */
 #rpc.updbusy #rpcx,#rpc.updbusy #rpcback,#rpc.updbusy #rpcoff{visibility:hidden}
@@ -6870,7 +6874,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.333';
+const APP_VERSION = '3.334';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -23176,6 +23180,58 @@ if (typeof WALK_EXTRA !== 'undefined') {
 ACHIEVEMENTS.push(['chaos1', 'Totales Chaos', 'Du warst kurz weg – und dein Pixelmonster hat den Bildschirm zerlegt', s => (s.stats.chaos || 0) >= 1],
   ['chaos5', 'Aufräum-Profi', '5× das Chaos mit einem Tipp wieder heil gemacht', s => (s.stats.chaosFix || 0) >= 5]);
 FAQ.push(['Mein Pixelmonster macht draußen alles kaputt!', 'Keine Sorge, das ist nur Spaß und nur Optik: Ist der Magische Port offen und du lässt die App eine Weile liegen, wird deinem Pixelmonster langweilig. Dann schneidet es Knöpfe durch, zündet kleine Bomben, feuert eine Energiewelle ab, schlitzt mit dem Laserschwert einen glühenden Riss in den Bildschirm, ruft Meteoriten, dreht sich zum Wirbelsturm, legt Feuer und löscht mit Wasser, klaut Farben … Tipp einfach irgendwo hin – alles spult sich zurück und ist wieder ganz normal, nichts ist wirklich kaputt. Abschalten: Einstellungen → „Chaos draußen“.']);
+/* ================= BUILD-LOG: Wochenbericht (v3.334, Ideen-Runde 1 · D3.2) =================
+   docs/26-story-konzept.md §6.3. Jeden Sonntag ab 18:00 (oder beim ersten Öffnen danach) entsteht EIN Bericht für Mo–So
+   aus den vorhandenen Quest-Daten (weekStats). Anzeige: Logbuch (sagaLog 'build') und ruhige Hinweiskarte auf dem
+   Retro-PC-Desktop. Nie als Popup; während Snake, Fokus oder Intro wird nichts erzeugt (später nachgeholt).
+   Gespeichert in S.saga.flags (buildWeek = Montag der zuletzt berichteten Woche, buildLast = Bericht, buildSeen). */
+const BUILD_HOUR = 18;
+const BUILD_OK = 80, BUILD_PART = 50;   // Prozent der geplanten Tage vollständig erledigt
+const BUILD_END = {
+  ok: ['Saubere Woche. {name} kompiliert vor Stolz.', 'Alle Module grün. So darf es weitergehen.', 'Build bestanden. Der Retro-PC summt zufrieden.'],
+  part: ['Läuft. Ein paar Module fehlen noch, nächste Woche wird es runder.', 'Mehr als die Hälfte steht. Das ist ein solides Fundament.', 'Teilweise fertig heißt: es geht voran.'],
+  warn: ['Jeder Build zählt. Montag startet ein frischer Durchlauf.', 'Neue Woche, neuer Compiler-Lauf. Ein kleiner Schritt reicht für den Anfang.', 'Warnungen sind nur Hinweise. Du bist trotzdem dabeigeblieben.'],
+  maint: ['Wartungsfenster: Ausruhen gehört zum System. Gut, dass du auf dich achtest.', 'Geplante Wartung. Danach läuft alles wieder rund.']
+};
+/* Sonntag 18:00 der zuletzt fälligen Woche → Montag dieser Woche (Schlüssel 'YYYY-MM-DD'), sonst null */
+function buildDueMon(t = Date.now()) {
+  const d = new Date(t), sun = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay(), BUILD_HOUR, 0, 0, 0);
+  if (t < sun.getTime()) sun.setDate(sun.getDate() - 7);
+  return fmtD(new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() - 6));
+}
+function buildReport(mon) {
+  const W = weekStats(mon), sun = kAdd(mon, 6), prot = d => !!(S.hard[d] || (typeof isRest === 'function' && isRest(d)));
+  const plan = W.rows.filter(r => r.s > 0), full = plan.filter(r => r.n >= r.s).length;
+  const missed = plan.filter(r => r.n < r.s && !prot(r.d)).length;
+  const overdue = S.habits.filter(h => h.type === 'once' && h.due && h.due <= sun && !h.doneDate && !h.archived).length;
+  const warn = missed + overdue, pct = plan.length ? Math.round(full / plan.length * 100) : 100, soft = W.days.some(prot);
+  let cls = pct >= BUILD_OK ? 'ok' : pct >= BUILD_PART ? 'part' : 'warn'; if (cls !== 'ok' && soft) cls = 'maint';
+  const title = {ok: 'BUILD ERFOLGREICH', part: 'BUILD TEILWEISE', warn: 'BUILD MIT WARNUNGEN', maint: 'WARTUNGSFENSTER'}[cls];
+  const dd = k => { const x = fromKey(k); return x.getDate() + '.' + (x.getMonth() + 1) + '.'; };
+  const line = `Woche ${dd(mon)}–${dd(sun)}: ${full}/7 Tage${cls === 'maint' ? '' : ` · ${warn} ${warn === 1 ? 'Warnung' : 'Warnungen'}`}`;
+  const nm = String((S.pet && !S.pet.dead && S.pet.stage > 0 && S.pet.name) || 'Dein Pixelmonster').slice(0, 24);
+  const end = pick(BUILD_END[cls]).replace('{name}', nm);
+  return {mon, cls, title, line, end, full, warn, pct, at: now()};
+}
+function buildQuiet() { return (typeof snkActive === 'function' && snkActive()) || !!S.focus || (typeof introActive === 'function' && introActive()); }
+function buildTick(t = Date.now()) {
+  try {
+    const G = sagaState(); if (!G.introDone || !S.habits || !S.habits.length || buildQuiet()) return null;
+    const mon = buildDueMon(t); if (G.flags.buildWeek && G.flags.buildWeek >= mon) return null;
+    const first = Math.min(...S.habits.map(h => +h.created || Infinity)); if (!(first < fromKey(kAdd(mon, 7)).getTime())) return null;   // Woche vor dem ersten Quest: kein Bericht
+    const R = buildReport(mon); G.flags.buildWeek = mon; G.flags.buildLast = R; G.flags.buildSeen = 0;
+    sagaLog('build', {txt: `${R.title} · ${R.line}. ${R.end}`}); track('build_log', {cls: R.cls, pct: R.pct}); save();
+    return R;
+  } catch (e) { logErr('build:tick', e); return null; }
+}
+function buildLast() { const G = sagaState(), R = G.flags && G.flags.buildLast; return R && typeof R === 'object' && R.title ? R : null; }
+/* ruhige Hinweiskarte auf dem Retro-PC-Desktop, bis das Logbuch einmal geöffnet wurde */
+function buildDeskCard() {
+  const R = buildLast(), G = sagaState(); if (!R || G.flags.buildSeen) return '';
+  const short = `${R.full}/7 Tage${R.cls === 'maint' ? '' : ` · ${R.warn} ${R.warn === 1 ? 'Warnung' : 'Warnungen'}`}`;
+  return `<button type="button" class="rbuild ${esc(R.cls)}" data-app="log" aria-label="${esc(R.title)}, ${esc(short)}. Im Logbuch lesen"><b>${esc(R.title)}</b><span>${esc(short)} ›</span></button>`;
+}
+function buildSeen() { const G = sagaState(); if (buildLast() && !G.flags.buildSeen) { G.flags.buildSeen = 1; save(); } }
 /* ================= PIXEL-UPDATE (v3.184 · Konzept A, Schritt 1: Logik, Fenster, Virus-Flackern) =================
    Das GERÄT (Ei bzw. Konsole) braucht während der Entwicklung 5 Updates. Das Pixelmonster hilft nur beim Brennen.
    - Fällig: sobald das Pixelmonster Stufe 2/4/6/8/9 erreicht und das Gerät noch nicht so weit ist (immer nur das nächste).
@@ -23249,6 +23305,7 @@ function fwTick() {
     }
     fwWormTick(F);
     if (typeof trojanTick === 'function') trojanTick();   // v3.326: Besuche des Trojaners (66-trojaner.js)
+    if (typeof buildTick === 'function') buildTick();     // v3.334: Build-Log am Sonntag ab 18 Uhr (66-build-log.js)
   } catch (e) { logErr('66:tick', e); }
 }
 /* v3.198: Update verschlafen → der Virus-Wurm (99-dev-pixel-xfx-wurm.js) frisst sich EINMAL je Version durch Gerät und App.
@@ -26293,7 +26350,7 @@ function logStamp(t) { const d = new Date(+t || 0), p = n => String(n).padStart(
 function logHorseN() { const G = sagaState(); return Math.min(LOG_HORSES, new Set((G.horses || []).map(h => h && h.id)).size); }
 function logEntries() { const G = sagaState(); return (Array.isArray(G.log) ? G.log : []).filter(e => e && typeof e.txt === 'string').slice().sort((a, b) => (+b.t || 0) - (+a.t || 0)); }
 function logRender(scr) {
-  scr = scr || document.getElementById('rpcscr'); if (!scr) return;
+  scr = scr || document.getElementById('rpcscr'); if (!scr) return; if (typeof buildSeen === 'function') buildSeen();
   const G = sagaState(), L = logEntries(), hn = logHorseN(), bl = typeof buildLast === 'function' ? buildLast() : null;
   const head = `<span class="rhdr">PX> TYPE LOGBUCH.TXT</span><p class="loginfo">${L.length} ${L.length === 1 ? 'Eintrag' : 'Einträge'}${G.trojan || hn ? ` · HOLZPFERDE ${hn}/${LOG_HORSES}` : ''}</p>`;
   const card = bl ? `<div class="logbuild ${esc(bl.cls)}"><b>${esc(bl.title)}</b><span>${esc(bl.line)}</span><small>${esc(bl.end)}</small></div>` : '';
@@ -26745,7 +26802,7 @@ function rpcGo(app) { // Programm wechseln (null = Desktop)
 function rpcDeskHtml() {
   const p = S.pet && !S.pet.dead && S.pet.stage > 0 ? S.pet : null, g = (i, n, attr) => `<button class="rico" ${attr}><span class="rig">${i}</span><span>${esc(n)}</span></button>`;
   return `<div class="rdsk"><div class="rlogo">PX-OS</div><div class="rsub">${p ? esc(String(p.name || 'PIXELMONSTER').toUpperCase()) + ' IST ONLINE' : 'KEIN PIXELMONSTER GEFUNDEN'}</div>
-    <div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g((a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic)) + (a.id === 'upd' && typeof fwShowBtn === 'function' && fwShowBtn() ? '<i class="rdue" aria-label="Update bereit">!</i>' : ''), a.name, `data-app="${a.id}"`)).join('')}</div>
+    ${typeof buildDeskCard === 'function' ? buildDeskCard() : ''}<div class="rgrp">PROGRAMME</div><div class="rgrid">${RPC_APPS.map(a => g((a.id === 'mon' ? `<span class="rpet">${rpcPetHtml(32)}</span>` : rpcIcon(a.ic)) + (a.id === 'upd' && typeof fwShowBtn === 'function' && fwShowBtn() ? '<i class="rdue" aria-label="Update bereit">!</i>' : ''), a.name, `data-app="${a.id}"`)).join('')}</div>
     <div class="rgrp">DISKETTEN</div><div class="rgrid">${RPC_DISKS.map(d => g(rpcIcon(d.id === 'kapsel' ? 'kapsel' : 'disk'), d.name, `data-disk="${d.id}"`)).join('')}</div></div>${rpcConHtml()}`;
 }
 function rpcRender() {

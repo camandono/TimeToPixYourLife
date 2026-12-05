@@ -16,7 +16,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 
 ## 2. Bestand
 
-- **91 Testdateien** in `tests/` (Stand v3.333), **640 Tests** (v3.328: 89 Dateien, 629 Tests) (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
+- **92 Testdateien** in `tests/` (Stand v3.334), **643 Tests** (v3.328: 89 Dateien, 629 Tests) (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
 - Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
 - Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
 
@@ -57,7 +57,8 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 17:55 | v3.330 | `npm run verify` | 635/635 grün (+1 Q2-Test, Reihenfolge jetzt exakt inkl. Einklappen) |
 | 05.12. 18:25 | v3.331 | `npm run verify` | 636/636 grün (+1 Q3-Test) |
 | 05.12. 18:55 | v3.332 | `npm run verify` | 637/637 grün (+1 Q4-Test) |
-| 05.12. 19:25 | v3.333 | `npm run verify` | 640/640 grün (+3 `logbuch.test.js`) |
+| 05.12. 19:25 | v3.333 | `npm run verify` | 639/640, `trojaner.test.js` an Update-Start-Eintrag angepasst, Datei danach grün |
+| 05.12. 19:50 | v3.334 | `npm run verify` | 643/643 grün (+3 `build-log.test.js`) |
 | 05.12. 13:15 | v3.322 | GitHub-Workflow „APK bauen“ auf dem Branch | **grün** (Lauf 47521060662) |
 
 Zusätzlich Sichtprüfung in Chromium (Playwright, 400×800): Bereit-Schicht, Pause, Ergebnis-Fenster, Spielkarten, Pixel-Regen, Pixel-Hopser – keine JS-Fehler.

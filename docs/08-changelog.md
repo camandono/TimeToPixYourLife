@@ -4,6 +4,11 @@
 
 ---
 
+## v3.334 – Ideen-Runde 1: Build-Log (Wochenbericht) (05.12.2026)
+
+- Neu `66-build-log.js`: Jeden **Sonntag ab 18:00** (oder beim ersten Öffnen danach) entsteht ein Bericht für Mo–So aus `weekStats`: **BUILD ERFOLGREICH** (≥ 80 % der geplanten Tage vollständig), **BUILD TEILWEISE** (50–79 %), **BUILD MIT WARNUNGEN** (< 50 %), in Wochen mit Schonmodus/Ruhetag statt Fehler **WARTUNGSFENSTER**. Zeile „x/7 Tage · n Warnungen“ (verpasster Tag oder überfällige einmalige Quest), immer ein motivierender Schlusssatz.
+- Anzeige im Logbuch (Eintrag `build`, Bericht-Karte oben) und als **ruhige Karte auf dem Retro-PC-Desktop**, bis das Logbuch geöffnet wurde. Nie als Popup; während Snake, Fokus oder Intro wird nichts erzeugt (wird nachgeholt). Ein Bericht pro Woche, keiner für Wochen vor der ersten Quest.
+
 ## v3.333 – Ideen-Runde 1: System-Logbuch LOGBUCH.TXT am Retro-PC (05.12.2026)
 
 - Neues Retro-PC-Programm **„Logbuch“** (`69-retro-pc-logbuch.js`, CSS `69-retro-pc-logbuch.css`): zeigt `S.saga.log` als LOGBUCH.TXT, neueste zuerst, mit Datum/Uhrzeit und Zeichen je Art (`*` Kapitel, `!` Fehler, `~` Trojaner, `+` Holzpferd, `#` Bericht). Zähler „HOLZPFERDE x/12“, sobald der Trojaner da ist. Ruhig: kein Popup, kein Ton.

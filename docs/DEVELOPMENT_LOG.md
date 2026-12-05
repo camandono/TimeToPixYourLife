@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### R1b – Build-Log (v3.334, ~19:45)
+1. Ideen-Runde 1 · 2. 05.12.2026 · 3. neu `66-build-log.js`, `tests/build-log.test.js`; geändert `66-pixel-update.js` (`buildTick` in `fwTick`), `69-retro-pc.js` (Desktop-Karte), `69-retro-pc-logbuch.js` (gelesen-Markierung), CSS
+4. Kein Wochenbericht außer dem Wochenrückblick-Fenster. 7. Bericht im Retro-PC-Ton, gleiche Datenquelle `weekStats`.
+9. Sonntags ab 18 Uhr erscheint still ein Bericht. Nichts fällt weg.
+10. Playwright 390×844, 844×390 angesehen; Karte war zu hoch (schob die Programme unter die Konsole) – auf eine Zeile verkleinert.
+
 ### R1a – System-Logbuch (v3.333, ~19:20)
 1. Ideen-Runde 1 · 2. 05.12.2026 · 3. neu `69-retro-pc-logbuch.js`, `69-retro-pc-logbuch.css`, `tests/logbuch.test.js`; geändert `66-saga.js` (Kataloge, `sagaLogTrim`), `69-retro-pc.js` (Programm `log`), `69-retro-pc-updater.js` (Update-Start), `33-simulation-xp.js` (Meilenstein)
 4. `S.saga.log` wurde seit S4 geschrieben, aber nirgends angezeigt. 7. Programm „Logbuch“ am Retro-PC, Kapitel-Schutz beim Kürzen.
