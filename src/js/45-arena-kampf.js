@@ -90,6 +90,7 @@ function akFight(f) {
   A.ov.innerHTML = '<canvas id="akcv"></canvas><button class="akexit" id="akexit" aria-label="Arena verlassen"></button>';
   document.getElementById('akexit').onclick = akClose;
   A.cv = document.getElementById('akcv'); A.g = A.cv.getContext('2d'); A.off = document.createElement('canvas'); A.c = A.off.getContext('2d');
+  if (A.rs) window.removeEventListener('resize', A.rs);   // v3.321: „NOCHMAL“/neuer Kampf hängte sonst jedes Mal einen weiteren resize-Listener an
   A.rs = () => akSize(); window.addEventListener('resize', A.rs); akSize(); akReset(0);
   rkStart(A);   // Update 5: rundenbasiertes Menü (45-arena-rundenkampf.js)
   playMusic('battle'); A.raf = requestAnimationFrame(akFrame);

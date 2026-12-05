@@ -4,6 +4,15 @@
 
 ---
 
+## v3.321 – Arena: Listener-Leck behoben; Ergebnis-Fenster und Bereit-Schicht besser lesbar (05.12.2026)
+
+- **Fehler behoben – Arena** (`45-arena-kampf.js`, `akFight`): Jeder neue Kampf („NOCHMAL“ oder Zurück → KAMPF!) hängte einen weiteren `resize`-Listener an, nur der letzte wurde beim Verlassen entfernt. Jetzt wird der alte vorher abgemeldet. Test in `tests/arena-kampf.test.js` (schlug ohne die Korrektur fehl).
+- **Ergebnis-Fenster:** „Nochmal“ zeigt die Kosten (−10 Energie) und ist gesperrt, wenn die Energie nicht reicht – mit Hinweis, statt erst nach dem Tippen „Zu müde“ zu melden.
+- **Bereit-/Pause-Schicht:** größere Schrift mit Schatten, Starthinweis weiß und blinkt weniger stark (bessere Lesbarkeit auf kleinen Displays, geprüft bei 360×640).
+- Arena geprüft: Rundenkampf ist zugbasiert, Doppeltipps sind über `B.ph` abgesichert, `rkWin` läuft genau einmal. Eine Einbindung in den Spiel-Kern bringt keinen Mehrwert (Entscheidung D-008).
+
+---
+
 ## v3.320 – Spiel des Tages (05.12.2026)
 
 - **Neu: „Spiel des Tages“** (`85-spiele-kern.js`: `gkDaily`, `gkDailyPick`, `gkDailyTarget`, `gkDailyCheck`). Jeden Tag ist reihum ein anderes Minispiel dran, mit Tagesziel nach eigenem Können (70 % des Rekords, mindestens Bronze, höchstens Gold). Geschafft = einmal am Tag +10 Bonus-Münzen außerhalb des Spiele-Tagesdeckels. Anzeige oben im „Spielen“-Fenster (gelb, nach Erfolg grün), die Karte des Spiels ist hervorgehoben, das Ergebnis-Fenster meldet den Erfolg.

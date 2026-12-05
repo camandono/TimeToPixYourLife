@@ -31,7 +31,9 @@
 | V-05 | Stick Bridge: Perfekt-Serie | mittel | S | ✅ v3.316 |
 | V-06 | Pixel-Hopser: Rekord-Linie | mittel | S | ✅ v3.316 |
 | V-07 | Tägliche Herausforderung: Spiel des Tages mit Ziel nach Können und kleinem Bonus | hoch (Langzeitmotivation) | M | ✅ v3.320 (ohne „gleicher Zufall pro Tag“ – das hätte alle Spiele auf einen festen Zufallsgenerator umstellen müssen, siehe D-007) |
-| V-08 | Arena-Rundenkampf in den Spiel-Kern (Pause, Statistik) | mittel | M | 🔜 |
+| V-08 | Arena-Rundenkampf in den Spiel-Kern (Pause, Statistik) | gering (zugbasiert) | M | ❌ nach Prüfung verworfen (D-008); Listener-Leck behoben (B-007) |
+| V-15 | Ergebnis: Kosten auf „Nochmal“, gesperrt ohne Energie | mittel | S | ✅ v3.321 |
+| V-16 | Bereit-/Pause-Schicht besser lesbar | mittel | S | ✅ v3.321 |
 | V-09 | Schwierigkeitsstufen je Spiel | mittel | M | 🔜 |
 | V-10 | Pixel-Schnitt: Herz und Zeitlupen-Frucht | mittel | S | 🔜 |
 | V-11 | Pixel-Hopser: Münzen und Jetpack in der Luft | mittel | M | 🔜 |

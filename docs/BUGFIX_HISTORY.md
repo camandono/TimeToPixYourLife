@@ -30,6 +30,12 @@
 - **Ursache:** Die Spiele hängen „– Rekord!“ an die Ergebniszeile, der neue Kern-Block zeigt zusätzlich „NEUER REKORD!“.
 - **Korrektur:** `gameResult` entfernt den alten Zusatz, wenn der Kern einen Rekord meldet. Bei der Sichtprüfung per Screenshot gefunden.
 
+## B-007 – Arena: resize-Listener sammeln sich an (v3.321)
+- **Reproduktion:** Arena öffnen → KAMPF! → nach dem Sieg „NOCHMAL“ (oder Zurück → KAMPF!) mehrmals → Arena verlassen. Pro weiterem Kampf bleibt ein `resize`-Listener hängen; bei jeder Drehung des Handys läuft `akSize` mehrfach (bei offener Arena mehrfaches Neu-Ausmessen).
+- **Ursache:** `akFight` setzte `A.rs` neu, ohne den alten Listener abzumelden; `akClose` entfernte nur den letzten.
+- **Korrektur:** `akFight` meldet den alten `A.rs` vor dem neuen ab. Datei: `src/js/45-arena-kampf.js`.
+- **Test:** `tests/arena-kampf.test.js` „Mehrere Kämpfe … keine weiteren resize-Listener“ – ohne Korrektur rot (3 statt 1), mit Korrektur grün.
+
 ## B-006 – Test-Fehlschläge während der Arbeit (dokumentiert, keine Spielfehler)
 - v3.315: `tests/minispiele.test.js` „Stick Bridge … Absturz zeigt Ergebnis“ rot – das Spiel wartete jetzt im Bereit-Bildschirm. Test angepasst: tippt zuerst die Bereit-Schicht an (prüft weiter Absturz, Ergebnis, Rekord).
 - v3.316: eigener Test erwartete noch „Silber ab 25“ nach der Schwellen-Änderung auf 35 → angepasst. Ein Vergleich von Objekten aus dem jsdom-Fenster schlug mit `deepEqual` fehl (anderes Realm) → Vergleich über `JSON.stringify`.

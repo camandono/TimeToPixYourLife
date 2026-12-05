@@ -37,6 +37,11 @@
 - **Verworfen:** Gleicher Zufallswert für alle an einem Tag („Seed“). Dafür müssten alle fünf Spiele `Math.random`/`rnd` durch einen eigenen Zufallsgenerator ersetzen; ohne Online-Vergleich bringt das kaum Mehrwert.
 - **Ökonomie:** höchstens 10 Münzen am Tag zusätzlich, nur bei Erfolg; das Ziel wächst mit dem Können.
 
+## D-008 – Arena bleibt außerhalb des Spiel-Kerns (v3.321)
+- **Problem:** Vorschlag V-08 war, die Arena in den Spiel-Kern (Pause, Statistik) zu holen.
+- **Befund:** Der Rundenkampf ist zugbasiert; nichts passiert ohne Eingabe, Pause ist unnötig. Zustände (`intro → menu → act → over`, Finale) sind sauber getrennt, Eingaben nur in `menu` möglich, der Sieg wird genau einmal gewertet, Belohnung einmal je Tag und Gegner.
+- **Entscheidung:** nicht einbinden. Stattdessen den gefundenen echten Fehler (resize-Listener-Leck, B-007) beheben.
+
 ## D-006 – Neue Doku-Dateien als Einstieg, bestehende Doku bleibt Quelle (v3.319)
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.

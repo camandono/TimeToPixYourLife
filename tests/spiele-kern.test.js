@@ -166,3 +166,16 @@ test('v3.320 Spiel des Tages: Ziel nach Können, einmaliger Bonus, Anzeige', asy
   a.ev(`S.gameDaily.d = '2000-01-01'; null`); assert.notEqual(a.ev('gkDaily().d'), '2000-01-01', 'neuer Tag → neues Ziel');
   assert.deepEqual(a.jsErrors, []);
 });
+
+test('v3.321 Ergebnis-Fenster: „Nochmal“ zeigt die Kosten und ist ohne Energie gesperrt', async () => {
+  const a = await app();
+  a.ev(`S.pet.st.energy = 50; gameResult('bridge', 'Stick Bridge', '3 Punkte', 6, 6, 3, {score: 3}); null`);
+  let b = a.w.document.getElementById('again');
+  assert.match(b.textContent, /−10 Energie/); assert.equal(b.disabled, false);
+  a.ev(`S.pet.st.energy = 4; gameResult('bridge', 'Stick Bridge', '3 Punkte', 6, 6, 3, {score: 3}); null`);
+  b = a.w.document.getElementById('again');
+  assert.equal(b.disabled, true, 'zu müde → gesperrt');
+  assert.match(a.w.document.getElementById('mbody').textContent, /Zu müde für noch eine Runde/);
+  a.ev('closeModal()');
+  assert.deepEqual(a.jsErrors, []);
+});

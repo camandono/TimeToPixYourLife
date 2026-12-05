@@ -56,3 +56,16 @@ test('ohne Boss im Ring: drei zufällige Gegner zur Auswahl, Kampf läuft ohne F
   click(a, '#akexit');
   assert.equal(a.ev('_ak'), null);
 });
+
+test('v3.321: Mehrere Kämpfe hintereinander hängen keine weiteren resize-Listener an', async () => {
+  const a = await app();
+  a.ev(`window.__rs = 0; const _add = window.addEventListener, _rem = window.removeEventListener;
+    window.addEventListener = function (t, ...r) { if (t === 'resize') window.__rs++; return _add.call(this, t, ...r); };
+    window.removeEventListener = function (t, ...r) { if (t === 'resize') window.__rs--; return _rem.call(this, t, ...r); }; null`);
+  click(a, '.ringwrap'); click(a, '#akgo');
+  a.ev(`akFight(_ak.foe); akFight(_ak.foe); akPick(); null`); click(a, '#akgo');
+  assert.equal(a.ev('window.__rs'), 1, 'genau ein resize-Listener aktiv');
+  a.ev('akClose(); null');
+  assert.equal(a.ev('window.__rs'), 0, 'nach dem Schließen keiner mehr');
+  assert.deepEqual(a.jsErrors, []);
+});

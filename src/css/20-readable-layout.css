@@ -100,8 +100,9 @@ body.mopen #toasts{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .gov{position:absolute;inset:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(20,12,40,.62);color:#fff;text-align:center;font-size:12px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .gov[hidden]{display:none}
 .gov b.px{font-size:18px;color:#ffe14f;text-shadow:2px 2px 0 #000}
-.gov .gtap{font-size:9px;animation:gtapBlink 1s steps(2) infinite}
-@keyframes gtapBlink{50%{opacity:.25}}
+.gov span{font-size:13px;font-weight:700;text-shadow:1px 1px 0 #000}
+.gov .gtap{font-size:10px;color:#fff;animation:gtapBlink 1s steps(2) infinite}
+@keyframes gtapBlink{50%{opacity:.55}}
 .gpause{min-width:44px;min-height:32px;border:3px solid #000;background:#fff;color:#000;font-size:10px;cursor:pointer;box-shadow:2px 2px 0 #000}
 .gpause:disabled{opacity:.35}
 .gmed{display:inline-block;vertical-align:middle;margin-right:3px;border:2px solid #000;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--mh) 0 22%,var(--mc) 24% 100%);box-sizing:border-box;image-rendering:pixelated}

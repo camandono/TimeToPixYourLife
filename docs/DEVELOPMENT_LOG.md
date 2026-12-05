@@ -53,3 +53,9 @@
 7. Spiel des Tages mit Ziel nach Können, Bonus 10 Münzen einmal am Tag, Erfolg „Tagesform“. 8. D-007.
 9. `gkRecord` liefert zusätzlich `daily`; Tests der Medaillen setzen das Spiel des Tages fest (sonst vom Datum abhängig).
 10. neuer Test + Screenshot „Spielen“-Fenster (360×740). 11. 591/591 grün. 12. Ökonomie nur geschätzt, nicht mit `scripts/oekonomie-sim.js` simuliert.
+
+### C-007 – Arena-Prüfung, Listener-Leck, Ergebnis-Fenster (v3.321)
+1. C-007 · 2. 05.12.2026 · 3. `45-arena-kampf.js`, `85-view-games.js`, `20-readable-layout.css`, `tests/arena-kampf.test.js`, `tests/spiele-kern.test.js`
+4. Arena: Auswahl → Rundenkampf → Ergebnis; Ergebnis-Fenster mit „Nochmal“ ohne Kostenhinweis. 5. resize-Listener-Leck (B-007); „Nochmal“ führte bei leerer Energie nur zu einer Fehlermeldung.
+7. Listener vor dem Neuanlegen abmelden; „Nochmal (−10 Energie)“, gesperrt mit Hinweis; Bereit-Schicht lesbarer. 8. D-008.
+10. Neuer Arena-Test (vorher rot reproduziert, danach grün), neuer Ergebnis-Test, Screenshot 360×640. 11. 593/593 grün.
