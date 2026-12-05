@@ -4,6 +4,13 @@
 
 ---
 
+## v3.337 – Story S5b: echte CDs, PXY fährt hoch, CD-Laufwerk am Retro-PC (05.12.2026)
+
+- **CD-Regal wie echte CDs** (Andis Wunsch): silberne Datenseite mit Regenbogen-Schimmer, feine Rillen, klarer Innenring mit Loch, das Reiter-Bild als runder Aufdruck, ein wandernder Lichtglanz und kleine Glitzerpunkte. Name unter der CD, aktiver Reiter mit blauem Leuchtring. Bei „Bewegung reduzieren“ steht der Glanz still.
+- **B6 Umbau:** Beim Einschalten klappt das Gerät zur PXY um, die CDs gleiten drehend ins Regal.
+- **B7 Hochfahren:** Im Display ruhige Wellen und ein eigenes Pixel-Logo „PXY“ (keine fremden Marken). **B8:** Die Pixel des Pixelmons fliegen verstreut zusammen, dann blendet das Zimmer ein. Zusammen ca. 4 s, Antippen überspringt; nur im Pixel-Reiter, still bei reduzierter Bewegung, Snake, Fokus und Intro. Vorrang „scene“, solange es läuft.
+- **B5 CD-Laufwerk:** Nach der Installation von Update 3 (einmal, Wiedergabe jederzeit) schraubt das Pixelmon im Schirm ein CD-Laufwerk zusammen, die Schublade fährt mit einer CD aus. Das Laufwerk sitzt danach dauerhaft am Gehäuse des Retro-PCs. Karte „PXY“ mit **PXY STARTEN** (schaltet den Modus ein) oder **WEITER**. DEV: „CD-Laufwerk-Szene (Wiedergabe)“.
+
 ## v3.336 – Story S5a: PXY-Modus (Design und Schutz) (05.12.2026)
 
 - Neu `67-pxy-modus.js` + `67-pxy-modus.css`: Ab Update 3 schaltet „PXY“ im Funktionsmenü den **PXY-Modus** ein (`S.saga.pxyMode`). Das Gerät im Pixel-Reiter wird zur flachen, modernen PXY (ohne Kette, Aufdruck, Knöpfe), die Reiter-Leiste wird zum **CD-Regal** (runde Scheiben mit lesbaren Namen), alle Hauptreiter bekommen einen leichten PXY-Ton.

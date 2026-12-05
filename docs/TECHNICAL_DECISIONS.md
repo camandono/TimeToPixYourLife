@@ -49,6 +49,7 @@
 ## D-014 – Holzpferd: „nie in Fenstern“ heißt „in keinem Fenster außer den genannten Orten“ (v3.335)
 - **Problem:** §6.3 nennt 12 Orte, darunter Statistik, Tagebuch, Erfolge, Einstellungen, Hotel, Fotoalbum und Gameboard – das sind in der App Fenster. Gleichzeitig steht dort „nie in … Fenstern“.
 - **Lösung:** Die genannten Orte sind ausdrücklich erlaubt, jedes andere Fenster (Quest anlegen, Spiele, Bestätigungen, Tutor …) nicht. Erkannt wird der Ort über den Fenstertitel (`modalTitle`), die Reiter (`S.ui.tab`) und den Retro-PC-Zustand (`_rpc`). Öffnet sich über dem Pferd ein anderes Fenster, verschwindet es beim nächsten Takt leise (ohne Belohnung, zählt als Tageserscheinung).
+- **Bestätigt:** Andi am 05.12.2026 („ja passt“).
 
 ## D-013 – Clean-Quests: eine Quelle für Filter und Sortierung (v3.329)
 - **Problem:** Die Clean-Ansicht muss dieselben Quests in derselben Reihenfolge zeigen. Filter (`qf`) und Sortierung standen inline in `viewQuests`; eine Kopie würde irgendwann abweichen.

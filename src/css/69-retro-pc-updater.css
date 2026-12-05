@@ -111,3 +111,37 @@
 #rpc.rm .updhorse{display:none}
 #rpc.rm .updsv{animation:none;background:rgba(1,6,3,.92)}
 #rpc.rm .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%);visibility:visible}
+
+/* v3.337 (S5) B5: CD-Laufwerk am Gehäuse – schmaler Schacht mit Schublade, eine CD liegt darin (schillernd) */
+#rpc .rpccd{position:relative;flex:none;width:46px;height:12px;border-radius:2px;background:linear-gradient(180deg,#2a2c33,#43464f);box-shadow:inset 0 0 0 1px #15161a,0 1px 0 rgba(255,255,255,.35);overflow:visible}
+#rpc .rpccd::after{content:'';position:absolute;right:4px;top:4px;width:4px;height:3px;border-radius:1px;background:#3fdc6a;box-shadow:0 0 4px #3fdc6a}
+#rpc .rpccd > b{position:absolute;left:3px;right:10px;top:3px;height:6px;border-radius:1px;background:#1a1b20;transform-origin:top;transition:transform .45s cubic-bezier(.3,.9,.3,1.1)}
+#rpc .rpccd > b > i{position:absolute;left:50%;top:-2px;width:22px;height:9px;margin-left:-11px;border-radius:50%;opacity:0;transition:opacity .2s .25s;
+  background:radial-gradient(ellipse at 50% 50%,#1a1b20 0 12%,#e7eaf0 14% 22%,transparent 24%),conic-gradient(#eef1f6,#ff8fc3,#ffd86b,#8dffc4,#79c8ff,#b78cff,#eef1f6)}
+#rpc .rpccd.open > b{transform:translateY(7px) scaleY(2.2)}
+#rpc .rpccd.open > b > i{opacity:1}
+#rpc .rpccd.build{animation:rpccdgrow 2s steps(8) both}
+@keyframes rpccdgrow{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+#rpc .updcdm{display:flex;flex-direction:column;height:100%}
+#rpc .updcdbig{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;min-height:0;padding-bottom:40px}
+#rpc .updcdbay{position:relative;width:150px;height:40px;border:2px solid var(--ph);border-radius:3px;box-shadow:0 0 8px var(--phg),inset 0 0 0 3px rgba(0,0,0,.6);background:rgba(1,10,4,.7)}
+#rpc .updcdbay > s{position:absolute;right:10px;top:15px;width:8px;height:6px;background:var(--ph);box-shadow:0 0 6px var(--ph)}
+#rpc .updcdbay > b{position:absolute;left:8px;right:26px;top:14px;height:10px;border:1px solid var(--ph);background:#020803;transition:transform .45s cubic-bezier(.3,.9,.3,1.1),height .45s}
+#rpc .updcdbay > b > i{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;opacity:0;transform:scaleY(.22);transition:opacity .2s .2s;
+  background:radial-gradient(circle,#020803 0 9%,rgba(230,235,242,.9) 10% 17%,rgba(160,168,182,.7) 18% 30%,transparent 31%),
+    conic-gradient(from 200deg,#eef1f6,#b9bfcb 6%,#ff8fc3 11%,#ffd86b 15%,#8dffc4 19%,#79c8ff 23%,#b78cff 27%,#e9ecf2 33%,#9aa2b1 41%,#dfe3ea 49%,#ff8fc3 59%,#ffd86b 63%,#8dffc4 67%,#79c8ff 71%,#b78cff 75%,#f3f5f9 81%,#a7aebb 90%,#eef1f6);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+#rpc .updcdbig.build .updcdbay{animation:rpccdgrow 2s steps(10) both}
+#rpc .updcdbig.open .updcdbay > b{transform:translateY(18px);height:22px}
+#rpc .updcdbig.open .updcdbay > b > i{opacity:1}
+#rpc .updcdpet{position:relative;flex:none;width:84px;height:84px}
+#rpc .updcdpet canvas{position:absolute;left:0;top:0;width:84px;height:84px;image-rendering:pixelated;animation:updscrew .33s steps(2) infinite}
+#rpc .updcdpet .updtool{position:absolute;left:-6px;top:46px;width:18px;height:4px;background:linear-gradient(90deg,#ff5a3a 0 40%,#c9ced8 40%);transform:rotate(-25deg);transform-origin:right center;animation:updtool .33s steps(2) infinite}
+#rpc .updcdpet .updspark{position:absolute;left:-14px;top:42px;width:9px;height:9px;background:radial-gradient(circle,#fff 0 30%,#ffd23f 40%,transparent 70%);animation:rpcblink .16s steps(1) infinite}
+#rpc .updcdpet.look canvas,#rpc .updcdpet.look .updtool{animation:none}
+#rpc .updcdpet.look .updspark{display:none}
+#rpc .updcdtx{margin:14px 0 0;text-align:center;word-break:normal;overflow-wrap:normal}
+@media (max-height:520px){#rpc .updcdtx{margin-top:4px}#rpc .updcdbig{gap:10px}}
+@keyframes updscrew{50%{transform:translateY(-2px)}}
+@keyframes updtool{50%{transform:rotate(-45deg)}}
+@media (prefers-reduced-motion:reduce){#rpc .rpccd.build,#rpc .updcdbig .updcdbay,#rpc .updcdbay i,#rpc .updcdpet canvas,#rpc .updcdpet .updtool,#rpc .updcdpet .updspark{animation:none}}

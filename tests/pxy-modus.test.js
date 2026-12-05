@@ -10,7 +10,7 @@ const J = (a, code) => JSON.parse(a.ev(`JSON.stringify(${code})`));
 async function app(ver = 3) {
   const a = bootApp(); cleanup.push(a); await a.ready(); await sleep(30);
   a.ev(`S.onboard = true; S.pet = newPet('glut'); S.pet.stage = 4; S.pet.hatchAt = 0; closeModal(); S.saga = sagaDefault(); S.saga.introDone = true;
-    S.saga.chapter = ${ver}; S.saga.trojan = true; S.saga.port = true; S.fw = S.fw || {}; S.fw.ver = ${ver}; S.ui.tab = 'pet'; renderNav(); renderView(); null`);
+    S.saga.chapter = ${ver}; S.ui.obStep = 0; S.saga.trojan = true; S.saga.port = true; S.fw = S.fw || {}; S.fw.ver = ${ver}; S.ui.tab = 'pet'; renderNav(); renderView(); null`);
   return a;
 }
 
@@ -57,4 +57,45 @@ test('Zeit vor dem Einschalten zählt normal (pxySince), Speicherstand überlebt
   const since = J(a, 'S.saga.flags.pxySince');
   assert.equal(a.ev(`pxySafeAt(${since} - 1000)`), false); assert.equal(a.ev(`pxySafeAt(${since} + 1000)`), true);
   a.ev(`saveNow(); null`); assert.equal(J(a, `JSON.parse(localStorage.getItem(KEY)).saga.pxyMode`), true);
+});
+
+/* v3.337 (S5b): B6–B8 Hochfahren beim Einschalten, B5 CD-Laufwerk am Retro-PC */
+test('Einschalten im Pixel-Reiter spielt Umbau + Hochfahren (Vorrang „scene“), Antippen überspringt; nicht bei reduzierter Bewegung oder anderem Reiter', async () => {
+  const a = await app(3);
+  a.ev(`pxyModeSet(true); null`); await sleep(80);
+  assert.equal(a.ev(`pxyBootOn()`), true, 'Szene läuft');
+  assert.equal(a.ev(`!!document.querySelector('#lcdslot .pxyboot')`), true);
+  assert.ok(J(a, 'vrActive().map(x => x.who)').includes('scene'), 'Vorrang kennt die Szene');
+  a.ev(`document.querySelector('#lcdslot .pxyboot').dispatchEvent(new MouseEvent('pointerdown', {bubbles: true})); null`);
+  assert.equal(a.ev(`pxyBootOn() && !document.querySelector('#lcdslot .pxyboot.out')`), false, 'übersprungen');
+  assert.equal(a.ev(`document.body.classList.contains('pxyin')`), false);
+  assert.ok(J(a, 'pxyBootPixels(24).length') > 0, 'Pixelmon-Pixel für den Aufbau');
+
+  a.ev(`pxyModeSet(false); S.ui.tab = 'shop'; renderView(); pxyModeSet(true); null`); await sleep(60);
+  assert.equal(a.ev(`!!document.querySelector('.pxyboot')`), false, 'nicht außerhalb des Pixel-Reiters');
+
+  const b = bootApp(); cleanup.push(b); b.w.matchMedia = q => ({ matches: /reduce/.test(q), addListener() {}, addEventListener() {} });
+  await b.ready(); await sleep(30);
+  b.ev(`S.onboard = true; S.pet = newPet('glut'); S.pet.stage = 4; S.pet.hatchAt = 0; closeModal(); S.saga = sagaDefault(); S.saga.introDone = true; S.ui.obStep = 0; S.fw = S.fw || {}; S.fw.ver = 3; S.ui.tab = 'pet'; renderView(); pxyModeSet(true); null`);
+  await sleep(60);
+  assert.equal(b.ev(`!!document.querySelector('.pxyboot')`), false, 'reduzierte Bewegung: keine Szene');
+  assert.equal(b.ev(`document.body.classList.contains('pxymode')`), true, 'Modus trotzdem an');
+});
+
+test('B5: nach Update 3 baut das Pixelmon ein CD-Laufwerk an (einmal), Laufwerk bleibt, Karte startet den PXY-Modus', async () => {
+  const a = await app(3);
+  a.ev(`rpcModal(); rpcBootDone(); rpcGo('upd'); _upd.n = 3; _upd.replay = false; null`); await sleep(20);
+  assert.equal(a.ev(`updPxyScene(false)`), true);
+  assert.equal(a.ev(`_upd.phase`), 'cd');
+  assert.equal(a.ev(`!!document.querySelector('#rpc .rpccd.build')`), true, 'Laufwerk wächst ins Gehäuse');
+  assert.match(a.ev(`document.getElementById('rpcscr').textContent`), /PXY BRAUCHT CDs/);
+  assert.equal(a.ev(`updSkip()`), true, 'überspringbar');
+  assert.ok(J(a, 'S.saga.flags.cdScene') > 0, 'gesehen');
+  assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="pxy"]')`), true, 'Knopf PXY STARTEN');
+  assert.equal(a.ev(`updPxyScene(false)`), false, 'nur einmal');
+  a.ev(`document.querySelector('#rpc [data-upd="pxy"]').click(); null`); await sleep(400);
+  assert.equal(a.ev(`!!S.saga.pxyMode`), true, 'Karte schaltet den Modus ein');
+  a.ev(`pxyModeSet(false); rpcModal(); rpcBootDone(); null`); await sleep(20);
+  assert.equal(a.ev(`!!document.querySelector('#rpc .rpccd')`), true, 'Laufwerk bleibt am Retro-PC');
+  assert.equal(J(a, `STORY_STEPS[2].scene`), 'upd_pxy'); assert.equal(a.ev(`typeof UPD_SCENES.upd_pxy`), 'function');
 });

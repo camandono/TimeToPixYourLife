@@ -50,6 +50,7 @@ function vrActive() {
     if (S && S.walk) add('walk');
     if (fx && fx.source === 'game' && !(typeof _fwAnim !== 'undefined' && _fwAnim)) add(vrLaneKind(fx));
     if (typeof _say !== 'undefined' && _say && _say.text && _say.until > now()) add('bubble');
+    if (typeof pxyBootOn === 'function' && pxyBootOn()) add('scene');   // v3.337: PXY fährt hoch (67-pxy-modus.js, B7/B8)
   } catch (e) { logErr('vr:active', e); }
   return L;
 }

@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### S5b – Echte CDs, Hochfahren, CD-Laufwerk (v3.337, ~22:00)
+1. S5b · 2. 05.12.2026 · 3. geändert `67-pxy-modus.js` (B6–B8), `67-pxy-modus.css` (CDs, Umbau), `69-retro-pc-updater.js` (B5, `UPD_SCENES.upd_pxy`), `69-retro-pc.js` (Laufwerk im Gehäuse, DEV-Knopf), `39-vorrang.js` (Rang „scene“ beim Hochfahren), `docs/21-pxy-konsole.md`
+4. CDs waren flache graue Scheiben; Update 3 hatte keine eigene Szene. 7. Andis Wunsch „CDs richtig realistisch mit Glitzer“ umgesetzt; Szenen nach §4 B5–B8.
+9. Sichtbar schöner, nichts fällt weg. Ein neues Flag `S.saga.flags.cdScene` (in vorhandenem Objekt, keine Migration nötig).
+10. Playwright 390×844, 844×390, 360×640 und reduzierte Bewegung, Bildserien siehe §9 in docs/26.
+
 ### S5a – PXY-Modus: Design und Schutz (v3.336, ~21:00)
 1. S5a · 2. 05.12.2026 · 3. neu `67-pxy-modus.js`, `67-pxy-modus.css`, `tests/pxy-modus.test.js`; geändert `33-simulation-xp.js` (`pxySafeAt` in `stepSim`), `42-render-shell.js` (`pxyModeSync` in `renderNav`), `43-view-pet.js` (Knopf PXY schaltet den Modus, Leiste statt Pflege)
 4. PXY war nur Vollbild-Konsole. 7. Eigener Modus mit eigener Schutzregel statt `petPause` (Bedürfnisse sinken weiter).

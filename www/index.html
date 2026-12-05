@@ -2729,18 +2729,57 @@ body.pxymode #view .devtop .framesw{display:none}
 .pxyb{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #3a4054;background:#20232d;color:#e9ecf5;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 .pxyb.pri{background:#3f6fd8;border-color:#5b8cff}
 
-/* Reiter-Leiste als CD-Regal */
+/* Reiter-Leiste als CD-Regal – v3.337: echte CDs (Andis Wunsch): silberne Datenseite mit Regenbogen-Schimmer, feine Rillen,
+   klarer Innenring mit Loch, aufgedrucktes Bild als runder Aufdruck, wandernder Glanz und kleine Glitzerpunkte (still bei reduzierter Bewegung) */
 body.pxymode #nav.cartnav{background:linear-gradient(#20232c,#121318);border-top:3px solid #2f3442;box-shadow:0 -2px 0 #000}
-body.pxymode #nav.cartnav .cshell{clip-path:circle(50% at 50% 50%)!important;border-radius:50%;border:3px solid #0b0c10!important;
-  background:radial-gradient(circle at 50% 50%,#0b0c10 0 9%,#c9ced8 9.5% 13%,transparent 13.5%),conic-gradient(from 20deg,#dfe3ec,#9aa3b5,#f2f4f8,#b8c0d0,#dfe3ec)!important;filter:none!important;box-shadow:0 2px 0 #000!important}
+body.pxymode #nav.cartnav .cshell{inset:auto!important;left:50%!important;top:0!important;width:min(100%,60px)!important;height:auto!important;aspect-ratio:1;transform:translateX(-50%);
+  clip-path:none!important;border-radius:50%!important;border:0!important;filter:none!important;overflow:visible;
+  background:
+    radial-gradient(circle,rgba(0,0,0,0) 0 96%,rgba(255,255,255,.55) 97%,rgba(120,126,140,.9) 98.5%,rgba(0,0,0,0) 100%),
+    repeating-radial-gradient(circle,rgba(255,255,255,.10) 0 .6px,rgba(0,0,0,.06) .6px 1.3px),
+    conic-gradient(from 200deg,#eef1f6,#b9bfcb 6%,#ff8fc3 11%,#ffd86b 15%,#8dffc4 19%,#79c8ff 23%,#b78cff 27%,#e9ecf2 33%,#9aa2b1 41%,#dfe3ea 49%,
+      #ff8fc3 59%,#ffd86b 63%,#8dffc4 67%,#79c8ff 71%,#b78cff 75%,#f3f5f9 81%,#a7aebb 90%,#eef1f6)!important;
+  box-shadow:0 3px 0 #05060a,0 0 0 1px rgba(0,0,0,.55)!important}
+/* wandernder Glanz (zwei helle Keile wie Licht auf der CD) und Glitzer */
+body.pxymode #nav.cartnav .cshell::before{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 8%,rgba(255,255,255,.85) 12%,rgba(255,255,255,0) 17% 55%,rgba(255,255,255,.7) 61%,rgba(255,255,255,0) 66%);
+  -webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%);animation:pxycdshine 7s linear infinite}
+body.pxymode #nav.cartnav .cshell::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 78% 30%,#fff 0 1px,rgba(255,255,255,.6) 1.4px,transparent 2.6px),radial-gradient(circle at 22% 70%,#fff 0 1px,rgba(255,255,255,.5) 1.3px,transparent 2.4px),
+    radial-gradient(circle at 64% 86%,#fff 0 .8px,transparent 2px),radial-gradient(circle at 30% 18%,#fff 0 .8px,transparent 2px),radial-gradient(circle at 90% 62%,#fff 0 .7px,transparent 1.8px);
+  animation:pxycdglit 2.6s ease-in-out infinite}
+body.pxymode #nav.cartnav > button.cartb:nth-child(2n) .cshell::after{animation-delay:-1.1s}
+body.pxymode #nav.cartnav > button.cartb:nth-child(3n) .cshell::before{animation-delay:-2.4s}
+@keyframes pxycdshine{to{transform:rotate(360deg)}}
+@keyframes pxycdglit{0%,100%{opacity:.25}45%{opacity:1}60%{opacity:.5}}
 body.pxymode #nav.cartnav .cgrip{display:none}
-body.pxymode #nav.cartnav .clabel{border-radius:50%;inset:18% 18% auto 18%!important;width:auto;height:auto;aspect-ratio:1;top:18%!important;left:18%!important;right:18%!important;clip-path:circle(50% at 50% 50%);border:0!important;box-shadow:none!important;opacity:.92}
-body.pxymode #nav.cartnav .cname{color:#e9ecf5!important;text-shadow:none!important;background:rgba(10,11,16,.88);border-radius:8px;padding:1px 6px}
+/* Aufdruck: Reiter-Bild rund, mit klarem Innenring und Loch in der Mitte */
+body.pxymode #nav.cartnav .clabel{inset:auto!important;left:50%!important;top:50%!important;width:62%!important;height:auto!important;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;clip-path:none!important;border:0!important;padding:0!important;overflow:hidden;background:#fff8e6;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 0 2.5px rgba(0,0,0,.35)!important}
+body.pxymode #nav.cartnav .clabel::after{content:'';position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#0e1016 0 34%,rgba(255,255,255,.9) 36%,rgba(205,212,224,.55) 44%,rgba(255,255,255,.35) 70%,rgba(160,168,182,.75) 86%,rgba(255,255,255,.9) 92%,rgba(0,0,0,.3) 100%)}
+body.pxymode #nav.cartnav .clabel .qc-nav{margin-top:5px}
+body.pxymode #nav.cartnav .cname{top:auto!important;bottom:-15px!important;left:50%;right:auto;transform:translateX(-50%);color:#e9ecf5!important;text-shadow:none!important;background:rgba(10,11,16,.9);border-radius:8px;padding:1px 6px}
+body.pxymode #nav.cartnav > button.cartb.on .cshell{box-shadow:0 3px 0 #05060a,0 0 0 1px rgba(0,0,0,.55),0 0 0 3px #5b8cff,0 0 14px rgba(91,140,255,.55)!important}
+@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav .cshell::before,body.pxymode #nav.cartnav .cshell::after{animation:none}}
 
 /* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
 body.pxymode{background-color:#151720}
 body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
 body.pxymode .top{background:linear-gradient(#20232c,#171920)}
+
+/* v3.337 (S5b): B6 Umbau · B7/B8 Hochfahren im Display */
+#lcdslot .pxyboot{position:absolute;inset:0;width:100%;height:100%;z-index:6;image-rendering:pixelated;cursor:pointer;transition:opacity .35s ease-out}
+#lcdslot .pxyboot.out{opacity:0;pointer-events:none}
+body.pxymode #view .device.pxyfold{animation:pxyfold .55s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes pxyfold{0%{transform:scale(.9,.08);filter:brightness(2.2)}45%{transform:scale(1.03,.9);filter:brightness(1.4)}75%{transform:scale(.99,1.02)}100%{transform:none;filter:none}}
+body.pxyin #nav.cartnav > button.cartb .cshell{animation:pxycdin .6s cubic-bezier(.2,.9,.3,1.2) both}
+body.pxyin #nav.cartnav > button.cartb:nth-child(2) .cshell{animation-delay:.07s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(3) .cshell{animation-delay:.14s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(4) .cshell{animation-delay:.21s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s}
+@keyframes pxycdin{0%{transform:translate(-50%,70px) rotate(-200deg);opacity:0}100%{transform:translate(-50%,0) rotate(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyfold,body.pxyin #nav.cartnav > button.cartb .cshell{animation:none}}
 /* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
 #rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
 #rpc.intro #rpcpwr{pointer-events:none}
@@ -2910,6 +2949,40 @@ body.pxymode .top{background:linear-gradient(#20232c,#171920)}
 #rpc.rm .updhorse{display:none}
 #rpc.rm .updsv{animation:none;background:rgba(1,6,3,.92)}
 #rpc.rm .updsv .updsvt{left:50%;top:22%;transform:translateX(-50%);visibility:visible}
+
+/* v3.337 (S5) B5: CD-Laufwerk am Gehäuse – schmaler Schacht mit Schublade, eine CD liegt darin (schillernd) */
+#rpc .rpccd{position:relative;flex:none;width:46px;height:12px;border-radius:2px;background:linear-gradient(180deg,#2a2c33,#43464f);box-shadow:inset 0 0 0 1px #15161a,0 1px 0 rgba(255,255,255,.35);overflow:visible}
+#rpc .rpccd::after{content:'';position:absolute;right:4px;top:4px;width:4px;height:3px;border-radius:1px;background:#3fdc6a;box-shadow:0 0 4px #3fdc6a}
+#rpc .rpccd > b{position:absolute;left:3px;right:10px;top:3px;height:6px;border-radius:1px;background:#1a1b20;transform-origin:top;transition:transform .45s cubic-bezier(.3,.9,.3,1.1)}
+#rpc .rpccd > b > i{position:absolute;left:50%;top:-2px;width:22px;height:9px;margin-left:-11px;border-radius:50%;opacity:0;transition:opacity .2s .25s;
+  background:radial-gradient(ellipse at 50% 50%,#1a1b20 0 12%,#e7eaf0 14% 22%,transparent 24%),conic-gradient(#eef1f6,#ff8fc3,#ffd86b,#8dffc4,#79c8ff,#b78cff,#eef1f6)}
+#rpc .rpccd.open > b{transform:translateY(7px) scaleY(2.2)}
+#rpc .rpccd.open > b > i{opacity:1}
+#rpc .rpccd.build{animation:rpccdgrow 2s steps(8) both}
+@keyframes rpccdgrow{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+#rpc .updcdm{display:flex;flex-direction:column;height:100%}
+#rpc .updcdbig{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;min-height:0;padding-bottom:40px}
+#rpc .updcdbay{position:relative;width:150px;height:40px;border:2px solid var(--ph);border-radius:3px;box-shadow:0 0 8px var(--phg),inset 0 0 0 3px rgba(0,0,0,.6);background:rgba(1,10,4,.7)}
+#rpc .updcdbay > s{position:absolute;right:10px;top:15px;width:8px;height:6px;background:var(--ph);box-shadow:0 0 6px var(--ph)}
+#rpc .updcdbay > b{position:absolute;left:8px;right:26px;top:14px;height:10px;border:1px solid var(--ph);background:#020803;transition:transform .45s cubic-bezier(.3,.9,.3,1.1),height .45s}
+#rpc .updcdbay > b > i{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;opacity:0;transform:scaleY(.22);transition:opacity .2s .2s;
+  background:radial-gradient(circle,#020803 0 9%,rgba(230,235,242,.9) 10% 17%,rgba(160,168,182,.7) 18% 30%,transparent 31%),
+    conic-gradient(from 200deg,#eef1f6,#b9bfcb 6%,#ff8fc3 11%,#ffd86b 15%,#8dffc4 19%,#79c8ff 23%,#b78cff 27%,#e9ecf2 33%,#9aa2b1 41%,#dfe3ea 49%,#ff8fc3 59%,#ffd86b 63%,#8dffc4 67%,#79c8ff 71%,#b78cff 75%,#f3f5f9 81%,#a7aebb 90%,#eef1f6);
+  box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+#rpc .updcdbig.build .updcdbay{animation:rpccdgrow 2s steps(10) both}
+#rpc .updcdbig.open .updcdbay > b{transform:translateY(18px);height:22px}
+#rpc .updcdbig.open .updcdbay > b > i{opacity:1}
+#rpc .updcdpet{position:relative;flex:none;width:84px;height:84px}
+#rpc .updcdpet canvas{position:absolute;left:0;top:0;width:84px;height:84px;image-rendering:pixelated;animation:updscrew .33s steps(2) infinite}
+#rpc .updcdpet .updtool{position:absolute;left:-6px;top:46px;width:18px;height:4px;background:linear-gradient(90deg,#ff5a3a 0 40%,#c9ced8 40%);transform:rotate(-25deg);transform-origin:right center;animation:updtool .33s steps(2) infinite}
+#rpc .updcdpet .updspark{position:absolute;left:-14px;top:42px;width:9px;height:9px;background:radial-gradient(circle,#fff 0 30%,#ffd23f 40%,transparent 70%);animation:rpcblink .16s steps(1) infinite}
+#rpc .updcdpet.look canvas,#rpc .updcdpet.look .updtool{animation:none}
+#rpc .updcdpet.look .updspark{display:none}
+#rpc .updcdtx{margin:14px 0 0;text-align:center;word-break:normal;overflow-wrap:normal}
+@media (max-height:520px){#rpc .updcdtx{margin-top:4px}#rpc .updcdbig{gap:10px}}
+@keyframes updscrew{50%{transform:translateY(-2px)}}
+@keyframes updtool{50%{transform:rotate(-45deg)}}
+@media (prefers-reduced-motion:reduce){#rpc .rpccd.build,#rpc .updcdbig .updcdbay,#rpc .updcdbay i,#rpc .updcdpet canvas,#rpc .updcdpet .updtool,#rpc .updcdpet .updspark{animation:none}}
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
 body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpc{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#0b0a08;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
@@ -6925,7 +6998,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.336';
+const APP_VERSION = '3.337';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -12574,6 +12647,7 @@ function vrActive() {
     if (S && S.walk) add('walk');
     if (fx && fx.source === 'game' && !(typeof _fwAnim !== 'undefined' && _fwAnim)) add(vrLaneKind(fx));
     if (typeof _say !== 'undefined' && _say && _say.text && _say.until > now()) add('bubble');
+    if (typeof pxyBootOn === 'function' && pxyBootOn()) add('scene');   // v3.337: PXY fährt hoch (67-pxy-modus.js, B7/B8)
   } catch (e) { logErr('vr:active', e); }
   return L;
 }
@@ -25677,6 +25751,7 @@ function pxyModeSet(on) {
   if (!on && !G.flags.pxyFirstOff) { G.flags.pxyFirstOff = now(); sagaLog('pxy_off'); }
   track('pxy_mode', {on: on ? 1 : 0}); sfx('sel'); save(); pxyModeSync();
   if (typeof renderNav === 'function') renderNav(); if (typeof renderView === 'function') renderView();
+  if (on) setTimeout(pxyBootPlay, 30); else if (_pxyBoot) pxyBootEnd(false);
   toast(on ? 'PXY-Modus an. Bedürfnisse sinken weiter, aber dein Pixelmon wird hier nicht krank und verliert nichts.' : 'PXY-Modus aus. Zurück im gewohnten Gerät.', 4200);
   return on;
 }
@@ -25684,6 +25759,84 @@ function pxyModeSet(on) {
 function pxyModeBar() {
   if (!pxyModeOn()) return '';
   return `<div class="pxybar" role="region" aria-label="PXY-Modus"><div class="pxybt"><b>PXY-MODUS</b><span>Bedürfnisse sinken weiter. Dein Pixelmon wird hier nicht krank und verliert nichts.</span></div><div class="pxybb"><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>`;
+}
+
+/* ---------- v3.337 (S5b): B6 Umbau · B7 Hochfahren · B8 Pixelmon baut sich pixelig auf ----------
+   Läuft beim Einschalten des Modus (vom Nutzer ausgelöst, im Pixel-Reiter) – ~4,3 s, Antippen überspringt.
+   B6: Gerät klappt zur PXY um (CSS .pxyfold), CDs gleiten ins Regal (body.pxyin). B7: im Display ruhige Wellen + eigenes
+   Pixel-Logo „PXY“ (keine fremden Marken). B8: die Pixel des Pixelmons fliegen verstreut zusammen, dann blendet das Zimmer ein.
+   Bewegung reduzieren: nur der Modus-Wechsel, keine Szene. Still bei Snake, Fokus, Intro und außerhalb des Pixel-Reiters.
+   Vorrang: solange die Szene läuft, meldet vrActive „scene“ (pxyBootOn). */
+const PXY_BOOT_MS = { fold: 550, boot: 2000, build: 1500, fade: 350 };
+const PXY_LOGO = { P: ['1110', '1001', '1001', '1110', '1000', '1000', '1000'], X: ['10001', '10001', '01010', '00100', '01010', '10001', '10001'], Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'] };
+let _pxyBoot = null;
+function pxyBootOn() { return !!(_pxyBoot && _pxyBoot.cv && _pxyBoot.cv.isConnected); }
+function pxyBootQuiet() {
+  if (typeof pfxReduced === 'function' && pfxReduced()) return 'reduced';
+  if (!S.ui || S.ui.tab !== 'pet') return 'tab';
+  if (S.focus) return 'focus';
+  if (typeof snkActive === 'function' && snkActive()) return 'snake';
+  if ((typeof _intro !== 'undefined' && _intro && _intro.on) || (S.ui && S.ui.obStep)) return 'intro';
+  if (typeof screenCovered === 'function' && screenCovered()) return 'cover';
+  return '';
+}
+/* Pixel-Liste des Pixelmons (für B8); ohne Canvas (Tests) eine kleine Ersatzform */
+function pxyBootPixels(size) {
+  const p = S.pet; let cv = null;
+  try { cv = p && !p.dead && p.stage > 0 && typeof monsterThumb === 'function' ? monsterThumb(p.line, p.stage, p.shiny, size, 'happy', p.equip, p.look) : null; } catch (e) { logErr('pxyboot:spr', e); }
+  const ctx = cv && cv.getContext && cv.getContext('2d'); const L = [];
+  if (ctx) {
+    try { const d = ctx.getImageData(0, 0, size, size).data;
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const i = (y * size + x) * 4; if (d[i + 3] > 40) L.push({x, y, c: `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`}); }
+    } catch (e) { logErr('pxyboot:px', e); }
+  }
+  if (!L.length) for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) if ((x - 4.5) ** 2 + (y - 5) ** 2 < 20) L.push({x: x + (size - 10) / 2, y: y + (size - 10) / 2, c: '#9b6bff'});
+  return L;
+}
+function pxyBootEase(t) { t = Math.min(1, Math.max(0, t)); return 1 - Math.pow(1 - t, 3); }
+function pxyBootPlay() {
+  if (pxyBootOn() || pxyBootQuiet()) return false;
+  const box = document.querySelector('#lcdslot'); if (!box) return false;
+  const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot'; cv.setAttribute('aria-label', 'PXY fährt hoch – antippen zum Überspringen'); cv.setAttribute('role', 'img');
+  box.appendChild(cv); const dev = document.querySelector('#view .device'); if (dev) { dev.classList.remove('pxyfold'); void dev.offsetWidth; dev.classList.add('pxyfold'); }
+  document.body.classList.add('pxyin');
+  const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
+  const parts = pxyBootPixels(size).map(q => ({ tx: ox + q.x, ty: oy + q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .45 }));
+  const B = _pxyBoot = { cv, t0: performance.now(), raf: 0, parts, W, H, T: [] };
+  track('pxy_boot', {});
+  cv.addEventListener('pointerdown', e => { e.stopPropagation(); pxyBootEnd(true); });
+  B.T.push(setTimeout(() => document.body.classList.remove('pxyin'), PXY_BOOT_MS.fold + 900));
+  if (S.settings && S.settings.sound && !S.settings.mute) { try { [523, 659, 784].forEach((f, i) => tone(f, 0.35, 'sine', 0.6 + i * 0.18, sfxGain, 0.05)); } catch (e) { logErr('pxyboot:snd', e); } }
+  const step = now2 => { if (_pxyBoot !== B) return; if (!cv.isConnected) return pxyBootEnd(false); const t = now2 - B.t0; pxyBootDraw(B, t);
+    if (t >= PXY_BOOT_MS.fold + PXY_BOOT_MS.boot + PXY_BOOT_MS.build) return pxyBootEnd(false); B.raf = requestAnimationFrame(step); };
+  B.raf = requestAnimationFrame(step);
+  return true;
+}
+function pxyBootDraw(B, t) {
+  const c = B.cv.getContext && B.cv.getContext('2d'); if (!c) return; const { W, H } = B, F = PXY_BOOT_MS;
+  c.fillStyle = '#0b0c12'; c.fillRect(0, 0, W, H);
+  const tb = t - F.fold, wv = Math.max(0, Math.min(1, tb / 500));
+  for (let k = 0; k < 3; k++) {   // ruhige Wellen, je Zeile ein Pixel
+    c.fillStyle = ['#2a3f8f', '#3d5fd0', '#6a4fc9'][k]; c.globalAlpha = wv * (.55 - k * .12);
+    for (let x = 0; x < W; x++) { const y = Math.round(H * (.7 + k * .07) + Math.sin(x / (14 + k * 5) + t / (900 + k * 300) + k) * (3 + k)); c.fillRect(x, y, 1, H - y); }
+  }
+  c.globalAlpha = 1;
+  const logoA = Math.max(0, Math.min(1, (tb - 250) / 600)) * (tb > F.boot ? Math.max(0, 1 - (tb - F.boot) / 400) : 1);
+  if (logoA > 0) { const s = 2, gw = (4 + 1 + 5 + 1 + 5) * s, lx = Math.round((W - gw) / 2), ly = Math.round(H * .32 - 3.5 * s); let x = lx; c.globalAlpha = logoA;
+    for (const ch of ['P', 'X', 'Y']) { const g = PXY_LOGO[ch]; g.forEach((row, yy) => [...row].forEach((v, xx) => { if (v === '1') { c.fillStyle = yy < 3 ? '#cfe0ff' : '#8fb0ff'; c.fillRect(x + xx * s, ly + yy * s, s, s); } })); x += (g[0].length + 1) * s; }
+    const dots = Math.floor(tb / 260) % 4; for (let i = 0; i < 3; i++) { c.fillStyle = i < dots ? '#8fb0ff' : '#2b3350'; c.fillRect(Math.round(W / 2) - 5 + i * 4, ly + 9 * s, 2, 2); }
+    c.globalAlpha = 1; }
+  const tp = t - F.fold - F.boot + 200;
+  if (tp > 0) for (const q of B.parts) { const e = pxyBootEase((tp / F.build - q.d) / (1 - .45)); const x = Math.round(q.sx + (q.tx - q.sx) * e), y = Math.round(q.sy + (q.ty - q.sy) * e);
+    c.globalAlpha = Math.min(1, .25 + e); c.fillStyle = q.c; c.fillRect(x, y, 1, 1); }
+  c.globalAlpha = 1;
+}
+function pxyBootEnd(skipped) {
+  const B = _pxyBoot; if (!B) return; _pxyBoot = null; cancelAnimationFrame(B.raf); B.T.forEach(clearTimeout);
+  document.body.classList.remove('pxyin'); const dev = document.querySelector('#view .device'); if (dev) dev.classList.remove('pxyfold');
+  if (skipped) track('pxy_boot_skip', {});
+  const cv = B.cv; if (!cv.isConnected) return; cv.classList.add('out'); setTimeout(() => cv.remove(), PXY_BOOT_MS.fade + 30);
 }
 /* ================= PXY-SPIELE: Startbildschirm, Spieleliste, Lader, Schnittstelle (v3.299) =================
    Baut auf 67-pxy-konsole.js auf (Tasten, Display, pxyRegisterGame/pxyRun). Hier steht alles, was für MEHRERE Spiele gilt:
@@ -26554,9 +26707,9 @@ const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
 };
-const UPD_SCENES = { upd_saver: updSaverScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
+const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
 const UPD_FAIL_MS = { stall: 1800, horse: 1300, error: 1600, port: 1700 };   // v3.326 Kapitel 2: 99 % → Holzpferd → Fehler → Port
-const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port'];
+const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray'];
 const _upd = { phase: '', T: [], n: 0, replay: false, chain: false, show: null, after: '' };
 
 function updBusy() { return UPD_BUSY.includes(_upd.phase); }
@@ -26628,6 +26781,7 @@ function updAct(a, n) {
   if (a === 'exit') { const sh = _upd.show; _upd.show = null; _upd.phase = ''; rpcExit(); if (sh) setTimeout(sh, 520); return; }
   if (a === 'desk') { updEnd(); return rpcGo(_upd.after || 'upd'); }
   if (a === 'saver') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof saverStart === 'function') saverStart(); }, 160); }
+  if (a === 'pxy') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof pxyModeSet !== 'function') return; S.ui.tab = 'pet'; pxyModeSet(true); }, 260); }   // v3.337: B5-Karte → PXY-Modus
   if (a === 'rep') return updReplay(+n);
   if (a === 'port') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof walkStart === 'function' && typeof portalOn === 'function' && portalOn()) walkStart(); }, 200); }
 }
@@ -26717,6 +26871,7 @@ function updSkip() {
   else if (p === 'eject') { updClear(); updDiskGone(); updBusyUi(false); _upd.phase = ''; if (_upd.chain) updInstall(true); else updRender(); }
   else if (p === 'insert2' || p === 'install' || p === 'reboot') updInstallEnd();
   else if (p === 'sleep' || p === 'float') updSaverEnd();
+  else if (p === 'cd' || p === 'tray') updPxyEnd();
   else if (p === 'stall' || p === 'horse' || p === 'error' || p === 'port') updPortEnd();
   return true;
 }
@@ -26747,6 +26902,46 @@ function updSaverEnd() {
   card.innerHTML = `<b>✦ BILDSCHIRMSCHONER ✦</b><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text dreht sich in Chrom über dem ganzen Handy.</p><button type="button" class="updbtn pri" data-upd="saver">JETZT ANSEHEN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
   sv.appendChild(card); _upd.after = replay ? 'rep' : 'upd';
   const b = card.querySelector('[data-upd="saver"]'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
+}
+
+/* ---------- B5 Kapitel 3 (v3.337): das Pixelmon baut ein CD-Laufwerk an den Retro-PC (PXY nutzt CDs als Reiter) ----------
+   Nach der Installation von Update 3 (nur beim ersten Mal, S.saga.flags.cdScene; Wiedergabe jederzeit): Pixelmon steht am Gehäuse
+   und schraubt (Funken, Klacken), ein drittes Laufwerk wächst in die Front, die Schublade fährt mit einer CD aus und wieder ein.
+   ~3,8 s, ÜBERSPRINGEN wie alle Szenen. Danach Karte „PXY“ mit „PXY STARTEN“ (→ Modus, B6–B8) oder „WEITER“.
+   Das Laufwerk bleibt danach immer am Gehäuse (rpcHtml, ab pxyUnlocked). */
+const UPD_CD_MS = { build: 2200, tray: 1600 };
+function updCdDrive() {
+  let cd = document.querySelector('#rpc .rpccd'); if (cd) return cd;
+  const s2 = document.querySelector('#rpc .rpcslot.s2'); if (!s2) return null;
+  s2.insertAdjacentHTML('afterend', '<i class="rpccd" aria-hidden="true"><b><i></i></b></i>'); return document.querySelector('#rpc .rpccd');
+}
+function updPxyScene(replay) {
+  const G = typeof sagaState === 'function' ? sagaState() : null;
+  if (!replay && G && G.flags.cdScene) return false;
+  const scr = updScr(), el = document.getElementById('rpc'); if (!scr || !el) return false;
+  updClear(); _upd.phase = 'cd'; updBusyUi(true); track('upd_scene', { id: 'pxy', replay: replay ? 1 : 0 });
+  const nm = esc(((S.pet && S.pet.name) || 'DEIN PIXELMON').toUpperCase());
+  scr.innerHTML = `<div class="updm updcdm"><span class="rhdr">PX> HARDWARE · CD-LAUFWERK</span><p class="updcdtx">PXY BRAUCHT CDs.<br>${nm} BAUT EIN LAUFWERK AN …</p><div class="updcdbig" id="updcdbig"><div class="updcdbay"><b><i></i></b><s></s></div><div class="updcdpet">${rpcPetHtml(56)}<i class="updtool"></i><i class="updspark"></i></div></div></div>`;
+  hydrate(scr);
+  const cd = updCdDrive(), big = document.getElementById('updcdbig'); if (!cd || !big || rpcReduced()) { if (cd) cd.classList.remove('build', 'open'); return (updPxyEnd(), true); }
+  cd.classList.remove('open'); cd.classList.add('build'); big.classList.add('build');
+  const pet = big.querySelector('.updcdpet');
+  for (let i = 0; i < 6; i++) updT(() => rpcPlay(.5, false, 1, () => { tone(180 + (i % 2) * 60, 0.05, 'square', 0, sfxGain, 0.14); rpcNoise(0.04, 0.4, 0.15, 2400); }), 150 + i * 330);
+  updT(() => { _upd.phase = 'tray'; pet.classList.add('look'); cd.classList.remove('build'); cd.classList.add('open'); big.classList.remove('build'); big.classList.add('open');
+    rpcPlay(.4, true, 1, () => { tone(520, 0.12, 'triangle', 0, sfxGain, 0.08, 160); tone(780, 0.2, 'sine', 0.25, sfxGain, 0.06); }); }, UPD_CD_MS.build);
+  updT(() => { cd.classList.remove('open'); big.classList.remove('open'); }, UPD_CD_MS.build + UPD_CD_MS.tray - 500);
+  updT(updPxyEnd, UPD_CD_MS.build + UPD_CD_MS.tray);
+  return true;
+}
+function updPxyEnd() {
+  updClear(); updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
+  const cd = document.querySelector('#rpc .rpccd'); if (cd) cd.classList.remove('build', 'open');
+  if (!replay && typeof sagaState === 'function') { sagaState().flags.cdScene = now(); save(); }
+  sfx('fanfare'); const scr = updScr(); if (!scr) return;
+  const go = !replay && typeof pxyUnlocked === 'function' && pxyUnlocked();
+  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PXY ✦</b><p>PIXEL OS 3.0 bringt die PXY: modernes Gerät, CDs als Reiter. Dort wird dein Pixelmon nicht krank.</p>${go ? '<button type="button" class="updbtn pri" data-upd="pxy">PXY STARTEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
+  _upd.after = replay ? 'rep' : 'upd';
+  const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
 
 /* ---------- B4 Kapitel 2 „Das Update, das keins war“ (v3.326): 99 % → Holzpferd springt heraus → Fehler → Magischer Port ---------- */
@@ -26829,6 +27024,7 @@ function updDev(a) {
   else if (a === 'updins') go(() => { _upd.n = Math.max(1, fwState().due || fwState().ver || 1); updInstall(true); });
   else if (a === 'updsaver') go(() => { _upd.n = 1; _upd.replay = true; updSaverScene(true); });
   else if (a === 'updtrojan') go(() => { _upd.n = 2; _upd.replay = true; updInstall(true); });
+  else if (a === 'updpxy') go(() => { _upd.n = 3; _upd.replay = true; updPxyScene(true); });   // v3.337 B5
   else if (a === 'updopen') updOpen();
   return true;
 }
@@ -27106,7 +27302,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
   el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">VIRTUAL PIXEL MACHINE</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
     <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
       <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
-    <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">Consuetudo IA 13</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
+    <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i>${typeof pxyUnlocked === 'function' && pxyUnlocked() ? '<i class="rpccd" aria-hidden="true"><b><i></i></b></i>' : ''}<span class="rpcbadge">Consuetudo IA 13</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
     <div id="rpckbd" style="display:none">${rpcKbdHtml()}<div id="rpcmon"><div class="rmi">${rpcPetHtml(34)}</div></div></div>`;
   document.body.appendChild(el); hydrate(el); _rpc.bx = 0; _rpc.by = 0; _rpc.ballOut = false; _rpc.diskBusy = false;
   { // Tastatur: mehrere Finger gleichzeitig, und mit der Hand über die Tasten wischen tippt sie der Reihe nach (Glissando)
@@ -27139,7 +27335,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
 document.addEventListener('visibilitychange', () => { if (document.hidden) rpcHumStop(); else if (rpcOn() && _rpc.power && !_rpc.booting) rpcHumStart(); });
 
 /* ----- DEV-Pult: jede Animation einzeln startbar ----- */
-function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)') + B('rpc:updtrojan', 'Fehl-Update + Trojaner + Port (Wiedergabe)')); }
+function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)') + B('rpc:updpxy', 'CD-Laufwerk-Szene (Wiedergabe)') + B('rpc:updtrojan', 'Fehl-Update + Trojaner + Port (Wiedergabe)')); }
 function rpcSkipBoot() { if (_rpc.booting) rpcBootDone(); else if (!_rpc.power) { rpcBoot(); rpcBootDone(); } }
 function rpcDev(a) {
   if (a === 'intro') { if (rpcOn()) { _rpc.intro = false; rpcExit(true); } if (typeof introStart === 'function') introStart({replay: true}); return true; }   // v3.324: nur abspielen, Spielstand bleibt

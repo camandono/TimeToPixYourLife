@@ -25,15 +25,54 @@ body.pxymode #view .devtop .framesw{display:none}
 .pxyb{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #3a4054;background:#20232d;color:#e9ecf5;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 .pxyb.pri{background:#3f6fd8;border-color:#5b8cff}
 
-/* Reiter-Leiste als CD-Regal */
+/* Reiter-Leiste als CD-Regal – v3.337: echte CDs (Andis Wunsch): silberne Datenseite mit Regenbogen-Schimmer, feine Rillen,
+   klarer Innenring mit Loch, aufgedrucktes Bild als runder Aufdruck, wandernder Glanz und kleine Glitzerpunkte (still bei reduzierter Bewegung) */
 body.pxymode #nav.cartnav{background:linear-gradient(#20232c,#121318);border-top:3px solid #2f3442;box-shadow:0 -2px 0 #000}
-body.pxymode #nav.cartnav .cshell{clip-path:circle(50% at 50% 50%)!important;border-radius:50%;border:3px solid #0b0c10!important;
-  background:radial-gradient(circle at 50% 50%,#0b0c10 0 9%,#c9ced8 9.5% 13%,transparent 13.5%),conic-gradient(from 20deg,#dfe3ec,#9aa3b5,#f2f4f8,#b8c0d0,#dfe3ec)!important;filter:none!important;box-shadow:0 2px 0 #000!important}
+body.pxymode #nav.cartnav .cshell{inset:auto!important;left:50%!important;top:0!important;width:min(100%,60px)!important;height:auto!important;aspect-ratio:1;transform:translateX(-50%);
+  clip-path:none!important;border-radius:50%!important;border:0!important;filter:none!important;overflow:visible;
+  background:
+    radial-gradient(circle,rgba(0,0,0,0) 0 96%,rgba(255,255,255,.55) 97%,rgba(120,126,140,.9) 98.5%,rgba(0,0,0,0) 100%),
+    repeating-radial-gradient(circle,rgba(255,255,255,.10) 0 .6px,rgba(0,0,0,.06) .6px 1.3px),
+    conic-gradient(from 200deg,#eef1f6,#b9bfcb 6%,#ff8fc3 11%,#ffd86b 15%,#8dffc4 19%,#79c8ff 23%,#b78cff 27%,#e9ecf2 33%,#9aa2b1 41%,#dfe3ea 49%,
+      #ff8fc3 59%,#ffd86b 63%,#8dffc4 67%,#79c8ff 71%,#b78cff 75%,#f3f5f9 81%,#a7aebb 90%,#eef1f6)!important;
+  box-shadow:0 3px 0 #05060a,0 0 0 1px rgba(0,0,0,.55)!important}
+/* wandernder Glanz (zwei helle Keile wie Licht auf der CD) und Glitzer */
+body.pxymode #nav.cartnav .cshell::before{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from 0deg,rgba(255,255,255,0) 0 8%,rgba(255,255,255,.85) 12%,rgba(255,255,255,0) 17% 55%,rgba(255,255,255,.7) 61%,rgba(255,255,255,0) 66%);
+  -webkit-mask:radial-gradient(circle,transparent 0 30%,#000 31%);mask:radial-gradient(circle,transparent 0 30%,#000 31%);animation:pxycdshine 7s linear infinite}
+body.pxymode #nav.cartnav .cshell::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 78% 30%,#fff 0 1px,rgba(255,255,255,.6) 1.4px,transparent 2.6px),radial-gradient(circle at 22% 70%,#fff 0 1px,rgba(255,255,255,.5) 1.3px,transparent 2.4px),
+    radial-gradient(circle at 64% 86%,#fff 0 .8px,transparent 2px),radial-gradient(circle at 30% 18%,#fff 0 .8px,transparent 2px),radial-gradient(circle at 90% 62%,#fff 0 .7px,transparent 1.8px);
+  animation:pxycdglit 2.6s ease-in-out infinite}
+body.pxymode #nav.cartnav > button.cartb:nth-child(2n) .cshell::after{animation-delay:-1.1s}
+body.pxymode #nav.cartnav > button.cartb:nth-child(3n) .cshell::before{animation-delay:-2.4s}
+@keyframes pxycdshine{to{transform:rotate(360deg)}}
+@keyframes pxycdglit{0%,100%{opacity:.25}45%{opacity:1}60%{opacity:.5}}
 body.pxymode #nav.cartnav .cgrip{display:none}
-body.pxymode #nav.cartnav .clabel{border-radius:50%;inset:18% 18% auto 18%!important;width:auto;height:auto;aspect-ratio:1;top:18%!important;left:18%!important;right:18%!important;clip-path:circle(50% at 50% 50%);border:0!important;box-shadow:none!important;opacity:.92}
-body.pxymode #nav.cartnav .cname{color:#e9ecf5!important;text-shadow:none!important;background:rgba(10,11,16,.88);border-radius:8px;padding:1px 6px}
+/* Aufdruck: Reiter-Bild rund, mit klarem Innenring und Loch in der Mitte */
+body.pxymode #nav.cartnav .clabel{inset:auto!important;left:50%!important;top:50%!important;width:62%!important;height:auto!important;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;clip-path:none!important;border:0!important;padding:0!important;overflow:hidden;background:#fff8e6;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 0 2.5px rgba(0,0,0,.35)!important}
+body.pxymode #nav.cartnav .clabel::after{content:'';position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#0e1016 0 34%,rgba(255,255,255,.9) 36%,rgba(205,212,224,.55) 44%,rgba(255,255,255,.35) 70%,rgba(160,168,182,.75) 86%,rgba(255,255,255,.9) 92%,rgba(0,0,0,.3) 100%)}
+body.pxymode #nav.cartnav .clabel .qc-nav{margin-top:5px}
+body.pxymode #nav.cartnav .cname{top:auto!important;bottom:-15px!important;left:50%;right:auto;transform:translateX(-50%);color:#e9ecf5!important;text-shadow:none!important;background:rgba(10,11,16,.9);border-radius:8px;padding:1px 6px}
+body.pxymode #nav.cartnav > button.cartb.on .cshell{box-shadow:0 3px 0 #05060a,0 0 0 1px rgba(0,0,0,.55),0 0 0 3px #5b8cff,0 0 14px rgba(91,140,255,.55)!important}
+@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav .cshell::before,body.pxymode #nav.cartnav .cshell::after{animation:none}}
 
 /* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
 body.pxymode{background-color:#151720}
 body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
 body.pxymode .top{background:linear-gradient(#20232c,#171920)}
+
+/* v3.337 (S5b): B6 Umbau · B7/B8 Hochfahren im Display */
+#lcdslot .pxyboot{position:absolute;inset:0;width:100%;height:100%;z-index:6;image-rendering:pixelated;cursor:pointer;transition:opacity .35s ease-out}
+#lcdslot .pxyboot.out{opacity:0;pointer-events:none}
+body.pxymode #view .device.pxyfold{animation:pxyfold .55s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes pxyfold{0%{transform:scale(.9,.08);filter:brightness(2.2)}45%{transform:scale(1.03,.9);filter:brightness(1.4)}75%{transform:scale(.99,1.02)}100%{transform:none;filter:none}}
+body.pxyin #nav.cartnav > button.cartb .cshell{animation:pxycdin .6s cubic-bezier(.2,.9,.3,1.2) both}
+body.pxyin #nav.cartnav > button.cartb:nth-child(2) .cshell{animation-delay:.07s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(3) .cshell{animation-delay:.14s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(4) .cshell{animation-delay:.21s}
+body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s}
+@keyframes pxycdin{0%{transform:translate(-50%,70px) rotate(-200deg);opacity:0}100%{transform:translate(-50%,0) rotate(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyfold,body.pxyin #nav.cartnav > button.cartb .cshell{animation:none}}

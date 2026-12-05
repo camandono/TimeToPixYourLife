@@ -23,9 +23,9 @@ const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
 };
-const UPD_SCENES = { upd_saver: updSaverScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
+const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
 const UPD_FAIL_MS = { stall: 1800, horse: 1300, error: 1600, port: 1700 };   // v3.326 Kapitel 2: 99 % → Holzpferd → Fehler → Port
-const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port'];
+const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray'];
 const _upd = { phase: '', T: [], n: 0, replay: false, chain: false, show: null, after: '' };
 
 function updBusy() { return UPD_BUSY.includes(_upd.phase); }
@@ -97,6 +97,7 @@ function updAct(a, n) {
   if (a === 'exit') { const sh = _upd.show; _upd.show = null; _upd.phase = ''; rpcExit(); if (sh) setTimeout(sh, 520); return; }
   if (a === 'desk') { updEnd(); return rpcGo(_upd.after || 'upd'); }
   if (a === 'saver') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof saverStart === 'function') saverStart(); }, 160); }
+  if (a === 'pxy') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof pxyModeSet !== 'function') return; S.ui.tab = 'pet'; pxyModeSet(true); }, 260); }   // v3.337: B5-Karte → PXY-Modus
   if (a === 'rep') return updReplay(+n);
   if (a === 'port') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof walkStart === 'function' && typeof portalOn === 'function' && portalOn()) walkStart(); }, 200); }
 }
@@ -186,6 +187,7 @@ function updSkip() {
   else if (p === 'eject') { updClear(); updDiskGone(); updBusyUi(false); _upd.phase = ''; if (_upd.chain) updInstall(true); else updRender(); }
   else if (p === 'insert2' || p === 'install' || p === 'reboot') updInstallEnd();
   else if (p === 'sleep' || p === 'float') updSaverEnd();
+  else if (p === 'cd' || p === 'tray') updPxyEnd();
   else if (p === 'stall' || p === 'horse' || p === 'error' || p === 'port') updPortEnd();
   return true;
 }
@@ -216,6 +218,46 @@ function updSaverEnd() {
   card.innerHTML = `<b>✦ BILDSCHIRMSCHONER ✦</b><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text dreht sich in Chrom über dem ganzen Handy.</p><button type="button" class="updbtn pri" data-upd="saver">JETZT ANSEHEN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
   sv.appendChild(card); _upd.after = replay ? 'rep' : 'upd';
   const b = card.querySelector('[data-upd="saver"]'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
+}
+
+/* ---------- B5 Kapitel 3 (v3.337): das Pixelmon baut ein CD-Laufwerk an den Retro-PC (PXY nutzt CDs als Reiter) ----------
+   Nach der Installation von Update 3 (nur beim ersten Mal, S.saga.flags.cdScene; Wiedergabe jederzeit): Pixelmon steht am Gehäuse
+   und schraubt (Funken, Klacken), ein drittes Laufwerk wächst in die Front, die Schublade fährt mit einer CD aus und wieder ein.
+   ~3,8 s, ÜBERSPRINGEN wie alle Szenen. Danach Karte „PXY“ mit „PXY STARTEN“ (→ Modus, B6–B8) oder „WEITER“.
+   Das Laufwerk bleibt danach immer am Gehäuse (rpcHtml, ab pxyUnlocked). */
+const UPD_CD_MS = { build: 2200, tray: 1600 };
+function updCdDrive() {
+  let cd = document.querySelector('#rpc .rpccd'); if (cd) return cd;
+  const s2 = document.querySelector('#rpc .rpcslot.s2'); if (!s2) return null;
+  s2.insertAdjacentHTML('afterend', '<i class="rpccd" aria-hidden="true"><b><i></i></b></i>'); return document.querySelector('#rpc .rpccd');
+}
+function updPxyScene(replay) {
+  const G = typeof sagaState === 'function' ? sagaState() : null;
+  if (!replay && G && G.flags.cdScene) return false;
+  const scr = updScr(), el = document.getElementById('rpc'); if (!scr || !el) return false;
+  updClear(); _upd.phase = 'cd'; updBusyUi(true); track('upd_scene', { id: 'pxy', replay: replay ? 1 : 0 });
+  const nm = esc(((S.pet && S.pet.name) || 'DEIN PIXELMON').toUpperCase());
+  scr.innerHTML = `<div class="updm updcdm"><span class="rhdr">PX> HARDWARE · CD-LAUFWERK</span><p class="updcdtx">PXY BRAUCHT CDs.<br>${nm} BAUT EIN LAUFWERK AN …</p><div class="updcdbig" id="updcdbig"><div class="updcdbay"><b><i></i></b><s></s></div><div class="updcdpet">${rpcPetHtml(56)}<i class="updtool"></i><i class="updspark"></i></div></div></div>`;
+  hydrate(scr);
+  const cd = updCdDrive(), big = document.getElementById('updcdbig'); if (!cd || !big || rpcReduced()) { if (cd) cd.classList.remove('build', 'open'); return (updPxyEnd(), true); }
+  cd.classList.remove('open'); cd.classList.add('build'); big.classList.add('build');
+  const pet = big.querySelector('.updcdpet');
+  for (let i = 0; i < 6; i++) updT(() => rpcPlay(.5, false, 1, () => { tone(180 + (i % 2) * 60, 0.05, 'square', 0, sfxGain, 0.14); rpcNoise(0.04, 0.4, 0.15, 2400); }), 150 + i * 330);
+  updT(() => { _upd.phase = 'tray'; pet.classList.add('look'); cd.classList.remove('build'); cd.classList.add('open'); big.classList.remove('build'); big.classList.add('open');
+    rpcPlay(.4, true, 1, () => { tone(520, 0.12, 'triangle', 0, sfxGain, 0.08, 160); tone(780, 0.2, 'sine', 0.25, sfxGain, 0.06); }); }, UPD_CD_MS.build);
+  updT(() => { cd.classList.remove('open'); big.classList.remove('open'); }, UPD_CD_MS.build + UPD_CD_MS.tray - 500);
+  updT(updPxyEnd, UPD_CD_MS.build + UPD_CD_MS.tray);
+  return true;
+}
+function updPxyEnd() {
+  updClear(); updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
+  const cd = document.querySelector('#rpc .rpccd'); if (cd) cd.classList.remove('build', 'open');
+  if (!replay && typeof sagaState === 'function') { sagaState().flags.cdScene = now(); save(); }
+  sfx('fanfare'); const scr = updScr(); if (!scr) return;
+  const go = !replay && typeof pxyUnlocked === 'function' && pxyUnlocked();
+  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PXY ✦</b><p>PIXEL OS 3.0 bringt die PXY: modernes Gerät, CDs als Reiter. Dort wird dein Pixelmon nicht krank.</p>${go ? '<button type="button" class="updbtn pri" data-upd="pxy">PXY STARTEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
+  _upd.after = replay ? 'rep' : 'upd';
+  const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
 
 /* ---------- B4 Kapitel 2 „Das Update, das keins war“ (v3.326): 99 % → Holzpferd springt heraus → Fehler → Magischer Port ---------- */
@@ -298,6 +340,7 @@ function updDev(a) {
   else if (a === 'updins') go(() => { _upd.n = Math.max(1, fwState().due || fwState().ver || 1); updInstall(true); });
   else if (a === 'updsaver') go(() => { _upd.n = 1; _upd.replay = true; updSaverScene(true); });
   else if (a === 'updtrojan') go(() => { _upd.n = 2; _upd.replay = true; updInstall(true); });
+  else if (a === 'updpxy') go(() => { _upd.n = 3; _upd.replay = true; updPxyScene(true); });   // v3.337 B5
   else if (a === 'updopen') updOpen();
   return true;
 }
