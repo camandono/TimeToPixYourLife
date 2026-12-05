@@ -1389,13 +1389,13 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 #view .qc-due{color:var(--qc-dc);font-weight:600;white-space:nowrap}
 #view .qc-filter{display:flex;gap:8px;align-items:stretch;margin:2px 0 8px}
 #view .qc-seg{flex:1;display:flex;background:#e9ebf2;border-radius:12px;padding:3px;gap:2px;min-width:0}
-#view .qc .qc-seg button{flex:1;min-height:38px;border-radius:9px;font-size:14px;font-weight:600;color:var(--qc-sub);white-space:nowrap;padding:0 6px}
+#view .qc .qc-seg button{flex:1;min-height:44px;border-radius:9px;font-size:14px;font-weight:600;color:var(--qc-sub);white-space:nowrap;padding:0 6px}
 #view .qc .qc-seg button.on{background:var(--qc-card);color:var(--qc-ink);box-shadow:0 1px 2px rgba(20,24,40,.12)}
 #view .qc .qc-fbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--qc-card);border:1px solid #d5d9e3;font-weight:600;font-size:14px}
 #view .qc .qc-fbtn.on{border-color:var(--qc-acc);color:var(--qc-acc)}
 #view .qc-active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 #view .qc-pills{display:flex;flex-wrap:wrap;gap:6px}
-#view .qc .qc-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--qc-card);border:1px solid #d5d9e3;font-size:14px;color:var(--qc-ink)}
+#view .qc .qc-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--qc-card);border:1px solid #d5d9e3;font-size:14px;color:var(--qc-ink)}
 #view .qc .qc-pill.on{background:var(--qc-acc);border-color:var(--qc-acc);color:#fff}
 #view .qc .qc-pill.on .qc-dot{box-shadow:0 0 0 2px #fff}
 #view .qc-panel{background:var(--qc-card);border:1px solid var(--qc-line);border-radius:var(--qc-r);padding:12px;margin:0 0 10px;display:flex;flex-direction:column;gap:12px}
@@ -1416,7 +1416,7 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 #view .qc-folded .qc-ghb{margin-bottom:0;background:var(--qc-card);border:1px solid var(--qc-line);border-radius:12px;padding:6px 10px}
 #view .qc-prj{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 4px}
 #view .qc-archc .qc-name{color:var(--qc-sub)}
-#view .qc .qc-btn.qc-sm{min-height:40px;padding:0 10px;font-size:13px;flex:none}
+#view .qc .qc-btn.qc-sm{min-height:44px;padding:0 10px;font-size:13px;flex:none}
 
 /* Q3: Karte innen, Checkliste, Wischen */
 #view .qc-row{display:flex;align-items:center;gap:12px}
@@ -6858,7 +6858,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.331';
+const APP_VERSION = '3.332';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -13269,7 +13269,7 @@ function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const op
    Nur das AUSSEHEN ist neu: Filter und Reihenfolge kommen aus questFilter/questSort (44-view-quests.js), Abhaken/Zählen
    aus toggleHabit/incHabit (über bindQuests, gleiche data-Attribute). Keine Bilder, keine Sprites, keine Pixelschrift,
    keine Emojis – nur Systemschrift, Flächen und gezeichnete Linien-Symbole (inline SVG).
-   Schalter: S.settings.questDesign ('pixel' Standard | 'clean'), bis Q4 nur im Entwicklermodus.
+   Schalter: S.settings.questDesign ('pixel' Standard | 'clean'), Einstellungen → Gerät „Quest-Ansicht“ (v3.332) und DEV-Pult.
    Weiche: genau eine Stelle in renderView (42-render-shell.js) und das Reiter-Symbol in renderNav. */
 const QC_BG = '#f6f7fb';          // Seitenfläche der Clean-Ansicht (Kontrast-Bezug)
 const QC_ACC_DEF = '#4b5bd6';     // Akzent ohne Pixelmon
@@ -13315,6 +13315,12 @@ function qcIcon(name, size = 20, cls = '') { return `<svg class="qc-ic ${cls}" v
 /* ---- sanftes Abhaken-Feedback: zuletzt angetippter Haken pulsiert einmal ---- */
 let _qcPop = null;
 if (typeof document !== 'undefined') document.addEventListener('pointerdown', e => { const b = e.target && e.target.closest && e.target.closest('.qc [data-q], .qc [data-inc]'); if (b) _qcPop = {id: b.dataset.q || b.dataset.inc, t: Date.now()}; }, {capture: true, passive: true});
+/* Q4 Zugänglichkeit: Wer per Tastatur/Screenreader (click.detail 0) etwas auslöst, bleibt nach dem Neuaufbau auf demselben Knopf. */
+let _qcFocus = null;
+const QC_FOCUS_ATTR = ['data-q', 'data-inc', 'data-dec', 'data-ck', 'data-mini', 'data-fold', 'data-qc', 'data-qg', 'data-qp', 'id'];
+if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('.qc button'); if (!b || e.detail !== 0) return; const a = QC_FOCUS_ATTR.find(n => b.hasAttribute(n)); if (!a) return; const g = b.closest('.qc-group'), fb = g && g.querySelector('[data-fold]');
+  _qcFocus = {sel: `.qc button[${a}="${CSS.escape(b.getAttribute(a))}"]`, alt: fb && fb !== b ? `.qc button[data-fold="${CSS.escape(fb.dataset.fold)}"]` : '', t: Date.now()}; }, true); // alt: Gruppe klappt nach dem letzten Haken zu
+function qcFocusBack() { const F = _qcFocus; if (!F || Date.now() - F.t > 1500) return; setTimeout(() => { try { const el = document.querySelector(F.sel) || (F.alt && document.querySelector(F.alt)); if (el && (document.activeElement === document.body || !document.activeElement || !document.activeElement.isConnected)) el.focus({preventScroll: true}); } catch (e) { logErr('44c:fokus', e); } }, 0); }
 function qcPopFor(id) { if (!_qcPop || _qcPop.id !== id || Date.now() - _qcPop.t > 1500) return false; _qcPop = null; return true; }
 
 /* ---- Datenmodell: dieselben Quests in derselben Reihenfolge wie die Pixel-Ansicht ---- */
@@ -13443,6 +13449,7 @@ function viewQuestsClean() {
   }
   if (!hard) h += qcMiniHtml(k, false);
   h += qcWinsHtml(k);
+  qcFocusBack();
   return `<div class="qc" style="--qc-acc:${qcAccent()}">${h}</div>`;
 }
 /* Q3: Mini-Quests (gleiche Knöpfe wie die Pixel-Ansicht: #minifold, data-mini, #miniin/#miniadd, #miniedit, data-minidel) */
@@ -13460,7 +13467,7 @@ function qcWinsHtml(k) {
     ${wins.length ? `<ul class="qc-winl">${wins.map(w => `<li>${esc(w.t)}</li>`).join('')}</ul>` : '<p class="qc-note">Heute noch kein Sieg notiert. Wäsche gewaschen? Anruf erledigt? Das zählt.</p>'}
     <div class="qc-inrow"><button class="qc-btn qc-pri" id="winq2">${qcIcon('plus', 18)}<span>Sieg eintragen</span></button>${oldW ? `<button class="qc-btn" id="winarch">Archiv (${oldW})</button>` : ''}</div></section>`;
 }
-/* Entwickler-Schalter (bis Q4): Pixel ⇄ Clean */
+/* Schalter Pixel ⇄ Clean (Einstellungen und DEV-Pult) */
 function qcToggle(on) { S.settings.questDesign = (on === undefined ? !qcOn() : on) ? 'clean' : 'pixel'; save(); if (S.ui.tab === 'quests') renderView(); else renderNav(); return S.settings.questDesign; }
 /* v3.306: Zähler-Breite fest nach dem Ziel reserviert (Schrift stufenweise kleiner) – die Quest-Karte wird beim Hochzählen nicht mehr höher */
 function cntFix(v, target) {
@@ -30878,7 +30885,7 @@ function graveyardModal() {
 /* ================= EINSTELLUNGEN ================= */
 let verTaps = 0;
 let settingsSec = null;
-const SET_SECS = {'GERÄT': ['🎮', 'Gerät & Display', 'Rahmen, Gehäuse, Display-Farbe'], 'KLANG': ['🔊', 'Klang, Musik & Geräusche', 'Allgemein, Musik, Tasten, Pixelmonster-Geräusche'], 'ERINNERUNGEN': ['🔔', 'Erinnerungen', 'Quest- und Pixelmonster-Benachrichtigungen'], 'PIXELMONSTER': ['👾', 'Pixelmonster', 'Aussehen, Eigenleben, Sprechblasen, Morgenruhe, Draußen'], 'SCHLAF & TAG': ['😴', 'Schlaf & Tagesbeginn', 'Schlafenszeiten, Wochenende, wann ein neuer Tag beginnt'], 'PAUSE & SCHONUNG': ['🛟', 'Pause & Schonung', 'Normal, Schonmodus, Ruhemodus, Pause · Magische Bohne'], 'SENSOREN': ['📡', 'Sensoren & Daten', 'Schrittzähler, Health Connect, Wetter'], 'DATENSCHUTZ': ['🔒', 'Datenschutz', 'Tagebuch, Finanzen & Fotos mit Fingerabdruck schützen'], 'WIDGET': ['📱', 'Handy-Widget', 'Pixelmonster & Quests auf dem Startbildschirm'], 'BACKUP': ['💾', 'Backup', 'Automatisch sichern & wiederherstellen'], 'GEFAHRENZONE': ['⚠️', 'Zurücksetzen', 'Alles löschen und neu starten']};
+const SET_SECS = {'GERÄT': ['🎮', 'Gerät & Display', 'Rahmen, Gehäuse, Display-Farbe, Quest-Ansicht'], 'KLANG': ['🔊', 'Klang, Musik & Geräusche', 'Allgemein, Musik, Tasten, Pixelmonster-Geräusche'], 'ERINNERUNGEN': ['🔔', 'Erinnerungen', 'Quest- und Pixelmonster-Benachrichtigungen'], 'PIXELMONSTER': ['👾', 'Pixelmonster', 'Aussehen, Eigenleben, Sprechblasen, Morgenruhe, Draußen'], 'SCHLAF & TAG': ['😴', 'Schlaf & Tagesbeginn', 'Schlafenszeiten, Wochenende, wann ein neuer Tag beginnt'], 'PAUSE & SCHONUNG': ['🛟', 'Pause & Schonung', 'Normal, Schonmodus, Ruhemodus, Pause · Magische Bohne'], 'SENSOREN': ['📡', 'Sensoren & Daten', 'Schrittzähler, Health Connect, Wetter'], 'DATENSCHUTZ': ['🔒', 'Datenschutz', 'Tagebuch, Finanzen & Fotos mit Fingerabdruck schützen'], 'WIDGET': ['📱', 'Handy-Widget', 'Pixelmonster & Quests auf dem Startbildschirm'], 'BACKUP': ['💾', 'Backup', 'Automatisch sichern & wiederherstellen'], 'GEFAHRENZONE': ['⚠️', 'Zurücksetzen', 'Alles löschen und neu starten']};
 function devicePreview(box) {
   try { lcdPalette(); const cv = lcdSnapshot(); const url = cv.toDataURL();
     box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><img src="${url}" alt="" style="width:100%;height:100%;image-rendering:pixelated;display:block"></div>`)}</div><small>VORSCHAU</small>`;
@@ -30892,6 +30899,7 @@ function settingsModal() {
   const body = openModal('Einstellungen', `
    <div class="panel" style="margin:0 0 10px"><h3>GERÄT</h3><div class="devprev" id="devprev"></div><div class="stkset"><b>Sticker</b><small>Beklebe dein Ei und deine Konsole – jedes Gerät hat seine eigene Gestaltung.</small><button class="btn sm pri" id="setstk" style="width:100%;margin-top:6px">Sticker bekleben</button></div>${tog('bgTod', s.bgTod !== false, 'Hintergrund folgt der Tageszeit', 'Morgens rosa, abends orange, nachts dunkel mit Sternen – Fenster und Lampen leuchten')}${tog('bgMove', s.bgMove !== false, 'Bewegte Hintergründe', 'Wolken, Vögel, Schmetterlinge, Schnee, Blüten, Blasen und Sterne')}${tog('stkPixel', s.stkPixel === true, 'Sticker im Pixel-Look', 'Gezeichnete Sticker werden gepixelt, damit alles zum Pixelstil passt')}${tog('upgNotes', s.upgNotes !== false, 'Upgrade-Meldungen', 'Kurzer Hinweis, wenn ein Upgrade zum ersten Mal am Tag wirkt')}${tog('bgSeason', !!s.bgSeason, 'Hintergrund passt sich der Jahreszeit an', 'Im Winter Schnee auf allen Szenen, im Herbst Blätter, im Frühling Blüten')}
     <div class="field"><label>Bildschirmausrichtung</label><div class="seg">${['auto', 'portrait'].map(v => `<button data-orient="${v}" class="${s.orient === v ? 'on' : ''}">${v === 'auto' ? 'Auto (mit Querformat)' : 'Nur Hochformat'}</button>`).join('')}</div><small class="muted">Auto = Querformat auf Handys erlaubt. Nur Hochformat = App dreht sich nie.</small></div>
+    <div class="field"><label>Quest-Ansicht</label><div class="seg">${[['pixel', 'Pixel'], ['clean', 'Clean']].map(([v, t]) => `<button data-qdesign="${v}" class="${(s.questDesign || 'pixel') === v ? 'on' : ''}" aria-pressed="${(s.questDesign || 'pixel') === v}">${t}</button>`).join('')}</div><small class="muted">Clean = ruhiger, heller Quest-Reiter mit normaler Schrift. Gleiche Quests und Belohnungen, nur ein anderes Aussehen.</small></div>
     ${pskySettingsHtml()}${tog('pxyGlare', s.pxyGlare !== false, '🎮 PXY: Glas spiegelt beim Neigen', 'Dezenter Lichtreflex auf dem PXY-Display, folgt der Neigung des Handys. Steht still bei „Animationen entfernen“.')}<button class="btn ok" id="sdesign" style="width:100%;margin:6px 0">Ei/Konsole, Gehäuse, Display &amp; Hintergrund ändern</button><p class="hint" style="margin-top:2px">Tipp: Das geht auch, wenn du das Gehäuse auf der Pixel-Seite kurz gedrückt hältst.</p>${tog('showUpg', s.showUpg !== false, 'Upgrades im Zimmer anzeigen', 'Zeigt Klee, Kristall, Napf, Nachtlicht, Sessel, Futterautomat, Erste-Hilfe-Kasten und Putzroboter im Pixel-Bild. Aus = nur das Bild verschwindet, die Wirkung bleibt immer aktiv. Einzeln ausblenden oder verschieben: Aussehen &amp; Outfit → Upgrades im Zimmer')}${tog('showNav', !!s.showNav, 'Android-Tasten unten anzeigen', 'Zurück, Home und Übersicht bleiben dauerhaft sichtbar und bedienbar – wie bei anderen Apps. Aus = Vollbild (Tasten per Wischen vom Rand)')}<div style="display:none"><div class="field"><label>Rahmen</label><div class="seg"><button data-frame="egg" class="${s.frame !== 'console' ? 'on' : ''}">Ei-Handheld</button><button data-frame="console" class="${s.frame === 'console' ? 'on' : ''}">Taschen-Konsole</button></div></div>
     <div class="field"><label>Gehäuse</label><select id="sshell">${owned('shell').map(i => `<option value="${i.id}" ${s.shell === i.id ? 'selected' : ''}>${i.name}</option>`).join('')}</select></div>
     <div class="field"><label>Display</label><select id="slcd">${owned('lcd').map(i => `<option value="${i.id}" ${s.lcd === i.id ? 'selected' : ''}>${i.name}</option>`).join('')}</select></div></div></div>
@@ -30988,6 +30996,7 @@ function settingsModal() {
     else { s.diaryLockMode = 'bio'; if (s.diaryLock === undefined) s.diaryLock = true; }
     save(); settingsModal(); toast(m === 'pw' ? '🔑 Tagebuch ist jetzt per Passwort geschützt.' : '👆 Tagebuch ist wieder per Fingerabdruck/Gesicht geschützt.'); });
   body.querySelectorAll('[data-orient]').forEach(b => b.onclick = () => { s.orient = b.dataset.orient; sfx('sel'); save(); applyOrient(); settingsModal(); });
+  body.querySelectorAll('[data-qdesign]').forEach(b => b.onclick = () => { qcToggle(b.dataset.qdesign === 'clean'); track('quest_design', {v: S.settings.questDesign}); sfx('sel'); settingsModal(); }); // v3.332 (Q4)
   body.querySelectorAll('[data-tog]').forEach(b => b.onclick = async () => {
     const k = b.dataset.tog; audio();
     if (k === 'pz') { togglePetPause(); settingsModal(); return; }

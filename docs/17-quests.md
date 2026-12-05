@@ -208,12 +208,13 @@ Ereignis-Bindung: `bindQuests()` (aus `bindView` in 43 aufgerufen). Muster: `on(
 
 ### 6.1 Zwei Ansichten: Pixel und Clean (ab v3.329)
 
-`S.settings.questDesign` wählt die Ansicht (`'pixel'` Standard, `'clean'`). Die einzige Weiche steht in `renderView` (`42-render-shell.js`): `qcOn() ? viewQuestsClean() : viewQuests()`. Clean steht in `44-view-quests-clean.js` / `44-quests-clean.css` (Präfix `.qc-`, keine Bilder, Sprites, Pixelschrift oder Emojis, nur Linien-Symbole aus `qcIcon`). Aufbau und Etappen: `docs/26-story-konzept.md` §6.1.
+`S.settings.questDesign` wählt die Ansicht (`'pixel'` Standard, `'clean'`; Schalter: Einstellungen → Gerät & Display „Quest-Ansicht“, ab v3.332). Die einzige Weiche steht in `renderView` (`42-render-shell.js`): `qcOn() ? viewQuestsClean() : viewQuests()`. Clean steht in `44-view-quests-clean.js` / `44-quests-clean.css` (Präfix `.qc-`, keine Bilder, Sprites, Pixelschrift oder Emojis, nur Linien-Symbole aus `qcIcon`). Aufbau und Etappen: `docs/26-story-konzept.md` §6.1.
 
 **Regel: Neue Quest-Funktionen immer in BEIDEN Ansichten ergänzen.** Gemeinsam genutzt werden:
 - `questFilter(k)` und `questSort(k, 'cat'|'list')` – Filter und Reihenfolge (Test `tests/quests-clean.test.js` vergleicht beide Ansichten),
 - die `data-*`-Attribute (`data-q`, `data-inc`, `data-dec`, `data-edit`, `#addq`, `#favq` …), die `bindQuests` bindet – keine eigene Klick-Logik in Clean,
-- Zustand in `S.ui` (`questCat`, `qGroup`, `fold`), der beim Wechsel erhalten bleibt.
+- Zustand in `S.ui` (`questCat`, `qGroup`, `fold`, `questProj`, `miniOpen`), der beim Wechsel erhalten bleibt; nur `S.ui.qcPanel` (Filterfeld auf/zu) gehört allein zu Clean.
+- Clean-Regeln: keine Bilder/Sprites/Pixelschrift/Emojis, Knöpfe ≥ 44 px mit Text oder `aria-label`, Textfarben ≥ 4,5 : 1 (Test in `tests/quests-clean.test.js`).
 
 ---
 

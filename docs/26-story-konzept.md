@@ -23,7 +23,7 @@
 | Q1 | Clean-Quest Grundgerüst | fertig | v3.329 | `44-view-quests-clean.js`, `44-quests-clean.css`, Weiche in `renderView`, Schalter nur im DEV-Pult (System) |
 | Q2 | Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv | fertig | v3.330 | Segment-Menü Alle/Offen/Erledigt + Filterfeld, Gruppierung Kategorien/Liste/Projekte mit Einklappen (gleicher Zustand wie Pixel), Fristen-Leiste, Archiv mit Zurückholen |
 | Q3 | Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus, Schnellknöpfe | fertig | v3.331 | Checkliste an der Karte, Wischen über `bindQuestSwipe` (auch `.qc-card`), Mini-Quests und Siege als ruhige Abschnitte, Schonmodus-Karte, vier Schnellknöpfe |
-| Q4 | Feinschliff, Zugänglichkeit, Schalter in den Einstellungen | offen | | |
+| Q4 | Feinschliff, Zugänglichkeit, Schalter in den Einstellungen | fertig | v3.332 | Einstellungen → Gerät & Display „Quest-Ansicht“ (Pixel/Clean), alle Bedienelemente ≥ 44 px und beschriftet, Textkontraste getestet, Fokus bleibt nach Tastatur-Abhaken. Wechsel mit PXY folgt mit S5 (Clean gilt dann unverändert). |
 | R1 | Ideen-Runde 1: System-Logbuch, Build-Log, Holzpferd | offen | | |
 | S5 | PXY-Modus (a Design, b Boot/Home, c Gaming-Room; B5–B9) | offen | | |
 | S6 | 3DPX an Update 4, Scan-Szene (B10) | offen | | |
@@ -347,6 +347,7 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | Q1 | `44-quests-clean.css` (`.qc-chk.qc-pop`, `.qc-bar`) | Haken/Zähler in der Clean-Ansicht antippen | keine Szene (kurzes Feedback im Reiter) | 0,35 s Haken-Puls, 0,4 s Balken | 390×844, 844×390, 360×640 je oben, nach dem Abhaken (0,12 s) und ganz unten; reduzierte Bewegung 390×844 | Querformat: Kopf einzeilig (Knöpfe neben dem Titel, Balken aus, Karten zweispaltig), Ungültige `font`-Kurzschreibweise ersetzt, Reiter-Symbol als Linie | Feinschliff in Q4 |
 | Q2 | `44-quests-clean.css` (`.qc-chev`, Filterfeld) | Gruppe auf-/zuklappen, Filter öffnen | keine Szene | 0,2 s Pfeil-Drehung | 390×844, 844×390, 360×640: Standard, Filterfeld offen, Projekte, Fristen-Filter, Archiv, eingeklappte Gruppe; reduzierte Bewegung 360×640 | Knopf-Innenabstand (Reset war stärker), Querformat-Kopf: Knöpfe unter dem Titel | – |
 | Q3 | `44-quests-clean.css` (`.qc-card.swiping`), `77-repeat-skip.js` | Clean-Karte nach links wischen | keine Szene | folgt dem Finger, 0,15 s zurück | 390×844 vor und nach dem Loslassen (Hinweis „Überspringen“ rechts, Karte danach gestrichelt „heute übersprungen“); Schonmodus + wenig Energie 390×844 und 360×640 (reduzierte Bewegung); 844×390 Kopf mit Schnellknöpfen | Abschnitts-Untertitel dürfen umbrechen, Platzhalter gekürzt, Knopf „Ruhetag“ bleibt beschriftet (an = gefüllt) | – |
+| Q4 | `44-view-quests-clean.js` (`qcFocusBack`), `84-view-settings.js` | Schalter „Quest-Ansicht“, Tastatur-Abhaken | keine Szene | – | 390×844: Einstellungen Gerät & Display, Clean mit offenem Filterfeld, Bearbeiten-Modus, Fokus-Rahmen nach Enter; Messung aller Knöpfe (keiner unter 44 × 44 px) | Segment-Menü, Pillen und „Zurückholen“ auf 44 px; Fokus springt auf die Gruppe, wenn sie nach dem letzten Haken zuklappt | Wechsel mit PXY-Modus in S5 prüfen |
 
 ---
 

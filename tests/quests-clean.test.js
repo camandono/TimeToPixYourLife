@@ -166,3 +166,27 @@ test('Q3: Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus und Schnell
   assert.doesNotMatch(html, /\p{Extended_Pictographic}/u);
   assert.doesNotMatch(html, /<img|<canvas/);
 });
+
+test('Q4: Schalter in den Einstellungen, Textkontraste, Fokus bleibt nach Tastatur-Abhaken', async () => {
+  const a = await app();
+  a.ev(`settingsSec = 'GERÄT'; settingsModal(); null`);
+  assert.ok(a.ev(`!!document.querySelector('[data-qdesign="clean"]')`), 'Schalter sichtbar (nicht nur DEV)');
+  a.ev(`document.querySelector('[data-qdesign="clean"]').click(); null`); await sleep(20);
+  assert.equal(a.ev('S.settings.questDesign'), 'clean');
+  assert.ok(a.ev(`document.querySelector('[data-qdesign="clean"]').classList.contains('on')`));
+  a.ev(`document.querySelector('[data-qdesign="pixel"]').click(); null`); await sleep(20);
+  assert.equal(a.ev('S.settings.questDesign'), 'pixel');
+  a.ev(`closeModal(); null`);
+  // Textfarben aus dem CSS: ≥ 4,5 : 1 auf Karte (#fff) und Fläche (QC_BG)
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'css', '44-quests-clean.css'), 'utf8');
+  const v = n => (css.match(new RegExp(n + ':(#[0-9a-f]{6})', 'i')) || [])[1];
+  const cols = {ink: v('--qc-ink'), sub: v('--qc-sub'), over: (css.match(/qc-due-over\{--qc-dc:(#[0-9a-f]{6})/) || [])[1], today: (css.match(/qc-due-today\{--qc-dc:(#[0-9a-f]{6})/) || [])[1], soon: (css.match(/qc-due-soon\{--qc-dc:(#[0-9a-f]{6})/) || [])[1], fav: (css.match(/\.qc-fav\{[^}]*color:(#[0-9a-f]{6})/) || [])[1]};
+  for (const [n, c] of Object.entries(cols)) { assert.ok(c, n + ' gefunden'); for (const bg of ['#ffffff', a.ev('QC_BG')]) assert.ok(a.ev(`qcContrast('${c}', '${bg}')`) >= 4.5, `${n} ${c} auf ${bg}`); }
+  // Tastatur: nach dem Abhaken steht der Fokus wieder auf dem Haken (Liste klappt nicht zu)
+  a.ev(`S.settings.questDesign = 'clean'; S.ui.tab = 'quests'; S.ui.questCat = 'all'; S.ui.qGroup = 'list'; renderView(); null`);
+  a.ev(`const b = document.querySelector('#view .qc [data-q="h4"]'); b.focus(); b.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, detail: 0})); null`);
+  await sleep(30);
+  assert.equal(a.ev(`document.activeElement && document.activeElement.dataset.q`), 'h4');
+  // Bedienelemente beschriftet
+  assert.equal(a.ev(`[...document.querySelectorAll('#view .qc button')].filter(b => !(b.textContent.trim() || b.getAttribute('aria-label'))).length`), 0, 'jeder Knopf hat Text oder aria-label');
+});

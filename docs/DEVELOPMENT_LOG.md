@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### Q4 – Clean-Quest Feinschliff (v3.332, ~18:50)
+1. Q4 · 2. 05.12.2026 · 3. geändert `44-view-quests-clean.js` (Fokus-Rückgabe), `44-quests-clean.css` (44-px-Ziele), `84-view-settings.js` (Schalter), `tests/quests-clean.test.js`
+4. Clean nur im DEV-Pult. 7. Schalter für alle in den Einstellungen; Zugänglichkeit gemessen statt geschätzt (Playwright misst alle Knöpfe, Test prüft Kontraste aus dem CSS).
+9. Spieler können jetzt zwischen Pixel und Clean wählen. Standard bleibt Pixel.
+10. Fokus ging nach Tastatur-Abhaken verloren, wenn die Gruppe zuklappte – jetzt Überschrift als Ersatzziel.
+
 ### Q3 – Clean-Quest Rest-Funktionen (v3.331, ~18:20)
 1. Q3 · 2. 05.12.2026 · 3. geändert `44-view-quests-clean.js`, `44-quests-clean.css`, `77-repeat-skip.js` (Wisch-Bindung auch für `.qc-card`), `tests/quests-clean.test.js`
 4. Clean ohne Checkliste, Wischen, Mini-Quests, Siege, Schonmodus. 7. Alles über die bestehenden IDs/`data-*` und `bindQuests` – keine zweite Logik.

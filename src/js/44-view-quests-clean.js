@@ -3,7 +3,7 @@
    Nur das AUSSEHEN ist neu: Filter und Reihenfolge kommen aus questFilter/questSort (44-view-quests.js), Abhaken/Zählen
    aus toggleHabit/incHabit (über bindQuests, gleiche data-Attribute). Keine Bilder, keine Sprites, keine Pixelschrift,
    keine Emojis – nur Systemschrift, Flächen und gezeichnete Linien-Symbole (inline SVG).
-   Schalter: S.settings.questDesign ('pixel' Standard | 'clean'), bis Q4 nur im Entwicklermodus.
+   Schalter: S.settings.questDesign ('pixel' Standard | 'clean'), Einstellungen → Gerät „Quest-Ansicht“ (v3.332) und DEV-Pult.
    Weiche: genau eine Stelle in renderView (42-render-shell.js) und das Reiter-Symbol in renderNav. */
 const QC_BG = '#f6f7fb';          // Seitenfläche der Clean-Ansicht (Kontrast-Bezug)
 const QC_ACC_DEF = '#4b5bd6';     // Akzent ohne Pixelmon
@@ -49,6 +49,12 @@ function qcIcon(name, size = 20, cls = '') { return `<svg class="qc-ic ${cls}" v
 /* ---- sanftes Abhaken-Feedback: zuletzt angetippter Haken pulsiert einmal ---- */
 let _qcPop = null;
 if (typeof document !== 'undefined') document.addEventListener('pointerdown', e => { const b = e.target && e.target.closest && e.target.closest('.qc [data-q], .qc [data-inc]'); if (b) _qcPop = {id: b.dataset.q || b.dataset.inc, t: Date.now()}; }, {capture: true, passive: true});
+/* Q4 Zugänglichkeit: Wer per Tastatur/Screenreader (click.detail 0) etwas auslöst, bleibt nach dem Neuaufbau auf demselben Knopf. */
+let _qcFocus = null;
+const QC_FOCUS_ATTR = ['data-q', 'data-inc', 'data-dec', 'data-ck', 'data-mini', 'data-fold', 'data-qc', 'data-qg', 'data-qp', 'id'];
+if (typeof document !== 'undefined') document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('.qc button'); if (!b || e.detail !== 0) return; const a = QC_FOCUS_ATTR.find(n => b.hasAttribute(n)); if (!a) return; const g = b.closest('.qc-group'), fb = g && g.querySelector('[data-fold]');
+  _qcFocus = {sel: `.qc button[${a}="${CSS.escape(b.getAttribute(a))}"]`, alt: fb && fb !== b ? `.qc button[data-fold="${CSS.escape(fb.dataset.fold)}"]` : '', t: Date.now()}; }, true); // alt: Gruppe klappt nach dem letzten Haken zu
+function qcFocusBack() { const F = _qcFocus; if (!F || Date.now() - F.t > 1500) return; setTimeout(() => { try { const el = document.querySelector(F.sel) || (F.alt && document.querySelector(F.alt)); if (el && (document.activeElement === document.body || !document.activeElement || !document.activeElement.isConnected)) el.focus({preventScroll: true}); } catch (e) { logErr('44c:fokus', e); } }, 0); }
 function qcPopFor(id) { if (!_qcPop || _qcPop.id !== id || Date.now() - _qcPop.t > 1500) return false; _qcPop = null; return true; }
 
 /* ---- Datenmodell: dieselben Quests in derselben Reihenfolge wie die Pixel-Ansicht ---- */
@@ -177,6 +183,7 @@ function viewQuestsClean() {
   }
   if (!hard) h += qcMiniHtml(k, false);
   h += qcWinsHtml(k);
+  qcFocusBack();
   return `<div class="qc" style="--qc-acc:${qcAccent()}">${h}</div>`;
 }
 /* Q3: Mini-Quests (gleiche Knöpfe wie die Pixel-Ansicht: #minifold, data-mini, #miniin/#miniadd, #miniedit, data-minidel) */
@@ -194,5 +201,5 @@ function qcWinsHtml(k) {
     ${wins.length ? `<ul class="qc-winl">${wins.map(w => `<li>${esc(w.t)}</li>`).join('')}</ul>` : '<p class="qc-note">Heute noch kein Sieg notiert. Wäsche gewaschen? Anruf erledigt? Das zählt.</p>'}
     <div class="qc-inrow"><button class="qc-btn qc-pri" id="winq2">${qcIcon('plus', 18)}<span>Sieg eintragen</span></button>${oldW ? `<button class="qc-btn" id="winarch">Archiv (${oldW})</button>` : ''}</div></section>`;
 }
-/* Entwickler-Schalter (bis Q4): Pixel ⇄ Clean */
+/* Schalter Pixel ⇄ Clean (Einstellungen und DEV-Pult) */
 function qcToggle(on) { S.settings.questDesign = (on === undefined ? !qcOn() : on) ? 'clean' : 'pixel'; save(); if (S.ui.tab === 'quests') renderView(); else renderNav(); return S.settings.questDesign; }

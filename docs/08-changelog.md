@@ -4,6 +4,12 @@
 
 ---
 
+## v3.332 – Clean-Quest Q4: Feinschliff, Zugänglichkeit, Schalter in den Einstellungen (05.12.2026)
+
+- **Einstellungen → Gerät & Display → „Quest-Ansicht“**: Pixel oder Clean, für alle Spieler (vorher nur DEV-Pult). Ereignis `quest_design`.
+- **Zugänglichkeit**: alle Bedienelemente mindestens 44 × 44 px (Segment-Menü, Filter-Pillen, „Zurückholen“ vergrößert), jeder Knopf hat Text oder `aria-label`, Zustände über `aria-pressed`/`aria-expanded`. Textfarben (Schrift, Untertitel, Frist-Farben, Favoriten-Stern) haben ≥ 4,5 : 1 auf Karte und Fläche (Test).
+- **Fokus**: Wer per Tastatur oder Screenreader abhakt, bleibt nach dem Neuaufbau auf demselben Knopf; klappt die Gruppe nach dem letzten Haken zu, landet der Fokus auf ihrer Überschrift.
+
 ## v3.331 – Clean-Quest Q3: Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus, Schnellknöpfe (05.12.2026)
 
 - **Schnellknöpfe** unter dem Kopf: Fokus, Sieg, Kalender, Ruhetag (gefüllt, solange der Schonmodus läuft) – gleiche IDs wie die Pixel-Ansicht.

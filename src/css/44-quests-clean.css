@@ -68,13 +68,13 @@
 #view .qc-due{color:var(--qc-dc);font-weight:600;white-space:nowrap}
 #view .qc-filter{display:flex;gap:8px;align-items:stretch;margin:2px 0 8px}
 #view .qc-seg{flex:1;display:flex;background:#e9ebf2;border-radius:12px;padding:3px;gap:2px;min-width:0}
-#view .qc .qc-seg button{flex:1;min-height:38px;border-radius:9px;font-size:14px;font-weight:600;color:var(--qc-sub);white-space:nowrap;padding:0 6px}
+#view .qc .qc-seg button{flex:1;min-height:44px;border-radius:9px;font-size:14px;font-weight:600;color:var(--qc-sub);white-space:nowrap;padding:0 6px}
 #view .qc .qc-seg button.on{background:var(--qc-card);color:var(--qc-ink);box-shadow:0 1px 2px rgba(20,24,40,.12)}
 #view .qc .qc-fbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--qc-card);border:1px solid #d5d9e3;font-weight:600;font-size:14px}
 #view .qc .qc-fbtn.on{border-color:var(--qc-acc);color:var(--qc-acc)}
 #view .qc-active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 #view .qc-pills{display:flex;flex-wrap:wrap;gap:6px}
-#view .qc .qc-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--qc-card);border:1px solid #d5d9e3;font-size:14px;color:var(--qc-ink)}
+#view .qc .qc-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--qc-card);border:1px solid #d5d9e3;font-size:14px;color:var(--qc-ink)}
 #view .qc .qc-pill.on{background:var(--qc-acc);border-color:var(--qc-acc);color:#fff}
 #view .qc .qc-pill.on .qc-dot{box-shadow:0 0 0 2px #fff}
 #view .qc-panel{background:var(--qc-card);border:1px solid var(--qc-line);border-radius:var(--qc-r);padding:12px;margin:0 0 10px;display:flex;flex-direction:column;gap:12px}
@@ -95,7 +95,7 @@
 #view .qc-folded .qc-ghb{margin-bottom:0;background:var(--qc-card);border:1px solid var(--qc-line);border-radius:12px;padding:6px 10px}
 #view .qc-prj{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 4px}
 #view .qc-archc .qc-name{color:var(--qc-sub)}
-#view .qc .qc-btn.qc-sm{min-height:40px;padding:0 10px;font-size:13px;flex:none}
+#view .qc .qc-btn.qc-sm{min-height:44px;padding:0 10px;font-size:13px;flex:none}
 
 /* Q3: Karte innen, Checkliste, Wischen */
 #view .qc-row{display:flex;align-items:center;gap:12px}

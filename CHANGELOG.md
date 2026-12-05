@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.332 (Q4): Quest-Ansicht „Clean“ in den Einstellungen wählbar (Gerät & Display), Zugänglichkeit geprüft (44-px-Ziele, Kontraste, Fokus).
 - v3.331 (Q3): Clean-Quests mit Checkliste, Wischen zum Überspringen, Mini-Quests, Kleinen Siegen, Schonmodus und Schnellknöpfen.
 - v3.330 (Q2): Clean-Quests mit Segment-Menü, Filterfeld, Gruppierung nach Kategorien/Liste/Projekten, Einklappen, Fristen-Leiste, Favoriten-Stern und Archiv.
 - v3.329 (Q1): Quest-Reiter im Clean-Design, Grundgerüst (Kopf mit Fortschritt, ruhige Karten, Akzent aus der Pixelmon-Linie). Vorerst nur im Entwicklermodus umschaltbar.
