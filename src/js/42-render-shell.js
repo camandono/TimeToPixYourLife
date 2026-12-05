@@ -89,7 +89,7 @@ function renderView() {
   // neu in einem Puffer aufbauen und Icons vorzeichnen, dann in einem Rutsch tauschen (kein leerer Zwischenzustand)
   const sy = window.scrollY, sameTab = v.dataset.tab === t; v.style.minHeight = v.offsetHeight + 'px';
   const anc = sameTab ? viewAnchorGet(v) : null;   // v3.289: angetipptes Element merken (Abhaken: Liste sortiert um, Element bleibt unter dem Finger)
-  const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? viewQuests() : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
+  const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? (qcOn() ? viewQuestsClean() : viewQuests()) : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
   hydrate(nv); v.replaceChildren(...nv.childNodes); v.dataset.tab = t;
   bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) { window.scrollTo(0, sy); viewAnchorKeep(v, anc); }
 

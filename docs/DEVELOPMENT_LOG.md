@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### Q1 – Clean-Quest Grundgerüst (v3.329, ~17:20)
+1. Q1 · 2. 05.12.2026 · 3. neu `44-view-quests-clean.js`, `44-quests-clean.css`, `tests/quests-clean.test.js`; geändert `44-view-quests.js` (`questFilter`/`questSort`), `42-render-shell.js` (Weiche), `30-state.js` (Feld + Migration v9), `75-patches-v3.51-v3.64.js` (Reiter-Symbol), `95-dev-pixel-menu.js` (Schalter)
+4. Nur Pixel-Quest-Reiter. 7. Zweite Ansicht im Clean-Design mit derselben Logik; Filter/Sortierung aus einer Quelle, damit beide nie auseinanderlaufen.
+9. Für Spieler unverändert (Standard „pixel“). Filter, Gruppierung und Einklappen bleiben in `S.ui`.
+10. Playwright 390×844, 844×390, 360×640, reduzierte Bewegung angesehen. Archiv, Fristen-Farben, Mini-Quests, Siege, Schonmodus kommen in Q2/Q3.
+
 ### G2 – Gameboard (v3.328, ~19:20)
 1. G2 · 2. 05.12.2026 · 3. geändert `85-spiele-register.js` (Gameboard-Baustein), `50-quest-calendar-diary-stats.js` (Bereich „Spiele“); neu `src/css/85-gameboard.css`
 4. Spiele-Ergebnisse nur im Spielen-Fenster und als Zähler „Minispiele“ unter Pflege. 7. Eigener Bereich mit Rekord, Verlauf, Runden, Archiv.

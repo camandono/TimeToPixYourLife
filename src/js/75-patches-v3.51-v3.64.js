@@ -40,8 +40,8 @@ let _cartAnimT = 0;
   document.querySelectorAll('#nav > button[data-tab]').forEach(b => { const id = b.dataset.tab; const col = CART_COL[id] || CART_COL.more; const name = (TABS.find(t => t[0] === id) || [])[1] || id;
     const extras = [...b.querySelectorAll('.dot, .navlk')].map(x => x.outerHTML).join('');
     b.classList.add('cartb'); b.style.setProperty('--cc', col[0]); b.style.setProperty('--cd', col[1]); b.style.setProperty('--cl', col[2]);
-    b.innerHTML = `<span class="cshell"><span class="cgrip"></span><span class="clabel"><canvas width="${CW}" height="${CH}"></canvas></span><span class="cname">${esc(name)}</span></span>${extras}`;
-    cartArt(b.querySelector('canvas'), id); });
+    b.innerHTML = `<span class="cshell"><span class="cgrip"></span><span class="clabel">${id === 'quests' && typeof qcOn === 'function' && qcOn() ? qcIcon('quests', 30, 'qc-nav') : `<canvas width="${CW}" height="${CH}"></canvas>`}</span><span class="cname">${esc(name)}</span></span>${extras}`;
+    const cv = b.querySelector('canvas'); if (cv) cartArt(cv, id); }); // v3.329: Clean-Quests zeigen ein Linien-Symbol statt Pixel-Etikett
   document.getElementById('nav').classList.add('cartnav'); } catch (e) { logErr('75:45', e); } return r; }; }
 // Klack beim Einstecken
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#nav.cartnav > button'); if (b && !b.classList.contains('on')) { try { tone(140, .04, 'square', 0, sfxGain, .18); setTimeout(() => tone(90, .05, 'square', 0, sfxGain, .2), 50); } catch (er) { logErr('75:47', er); } if (S && S.settings.vib && navigator.vibrate) try { navigator.vibrate(12); } catch (er) { logErr('75:47', er); } } }, true);

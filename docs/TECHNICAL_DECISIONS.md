@@ -46,6 +46,10 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-013 – Clean-Quests: eine Quelle für Filter und Sortierung (v3.329)
+- **Problem:** Die Clean-Ansicht muss dieselben Quests in derselben Reihenfolge zeigen. Filter (`qf`) und Sortierung standen inline in `viewQuests`; eine Kopie würde irgendwann abweichen.
+- **Lösung:** `questFilter(k)` und `questSort(k, 'cat'|'list')` in `44-view-quests.js`; `viewQuests` und `viewQuestsClean` rufen beide auf. Die Clean-Karten nutzen dieselben `data-q`/`data-inc`/`data-dec`/`data-edit`-Attribute, darum bindet `bindQuests` beide Ansichten ohne zweite Logik. Die Weiche sitzt nur in `renderView`. Akzent = Linienfarbe, schrittweise um 8 % abgedunkelt, bis der Kontrast zu `QC_BG` ≥ 4,5 : 1 ist (damit auch weiße Schrift auf dem Akzent).
+
 ## D-012 – Spiele-Register abgeleitet, Altdaten beim Lesen zuordnen (v3.327)
 - **Problem:** Das Konzept nennt ein `GAME_REGISTRY`; `GAME_META` (Minispiele) und `PXY_GAME_LIST` gibt es schon. Alte Spiel-Ereignisse haben nur einen Titel.
 - **Lösung:** `gameRegistry()` leitet die Einträge aus beiden Listen plus `GAME_RETIRED` ab – ein neues Spiel bleibt ein Eintrag an der gewohnten Stelle. Entfernte Spiele kommen nicht in `GAME_META`, weil dort jeder Schlüssel bei Medaillen, „Allrounder“ und Spiel des Tages zählt. Alte Ereignisse werden beim Lesen über `GAME_ALIAS` zugeordnet statt per Migration: nichts wird umgeschrieben, Fehler in der Tabelle lassen sich später ohne Datenverlust korrigieren.

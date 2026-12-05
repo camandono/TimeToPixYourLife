@@ -20,7 +20,7 @@
 | S4 | Trojaner, Fehl-Update, Port (B4) | fertig | v3.326 | `66-trojaner.js`, Fehl-Szene in `69-retro-pc-updater.js`, `sagaLog` in `66-saga.js`, `tests/trojaner.test.js` |
 | G1 | Spiele-Register, stabile IDs, einheitliches Ereignis, Altdaten | fertig | v3.327 | `85-spiele-register.js` leitet das Register aus `GAME_META` + `PXY_GAME_LIST` + `GAME_RETIRED` ab (7.1), `tests/spiele-register.test.js` |
 | G2 | Gameboard im Statistik-Reiter | fertig | v3.328 | Bereich „Spiele“ im Statistik-Fenster, `gameBoardHtml()`, `85-gameboard.css` |
-| Q1 | Clean-Quest Grundgerüst | offen | | |
+| Q1 | Clean-Quest Grundgerüst | fertig | v3.329 | `44-view-quests-clean.js`, `44-quests-clean.css`, Weiche in `renderView`, Schalter nur im DEV-Pult (System) |
 | Q2 | Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv | offen | | |
 | Q3 | Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus, Schnellknöpfe | offen | | |
 | Q4 | Feinschliff, Zugänglichkeit, Schalter in den Einstellungen | offen | | |
@@ -344,6 +344,7 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | B3c | `69-retro-pc-updater.js` (`updSaverScene`) | erstes Update 1 / Wiedergabe Kapitel 1 | cover | 1,7 s Einschlafen + 5,2 s Schweben, Antippen oder Überspringen kürzt | 390×844, 844×390, 360×640 zu 10,5 / 12 / 14,2 / 15,5 s und Endkarte; reduziert Endkarte | Kurzfassung zeigte die Karte nicht (Rückgabewert) – behoben; Wortbruch in der Karte behoben | – |
 | B4 | `69-retro-pc-updater.js` (`updStall`, `updHorse`, `updError`, `updPort`, `updPortEnd`), CSS dazu | Update 2 „EINLEGEN & INSTALLIEREN“ / Wiedergabe Kapitel 2 | cover | Installer 5,4 s bis 99 % + 1,8 s Hängen + 1,3 s Pferd + 1,6 s Fehler + 1,7 s Port, überspringbar | 390×844, 844×390, 360×640 zu 1,2 / 4 / 5,6 / 6,2 / 6,7 / 7,3 / 7,7 / 8 / 8,3 / 8,7 / 9,3 / 10,2 / 10,8 / 11,5 / 12,3 s und Endkarte; reduziert 0,2 / 0,9 s + Karte | Paket-Name brach mitten im Wort (jetzt zweizeilig); Fehlertext-Umbruch; Karte deckte das Pixelmonster (Karte eingerückt); quer: Karte lag über dem Port (Port links, Karte rechts) | Pferd im höchsten Punkt des Sprungs nicht einzeln abgefangen (Frames davor/danach geprüft) |
 | B4b | `66-trojaner.js` (`trojanLcdDraw`) | Besuch des Trojaners im Display (Plan in `trojanTick`), DEV „Trojaner läuft“ | effect (nur wenn `vrMay('effect')`) | 2,6 s | Ei 390×844 zu 0,1 / 0,6 / 1,2 / 1,8 / 2,4 s | – | Konsole (Gehäuse) nicht einzeln angesehen |
+| Q1 | `44-quests-clean.css` (`.qc-chk.qc-pop`, `.qc-bar`) | Haken/Zähler in der Clean-Ansicht antippen | keine Szene (kurzes Feedback im Reiter) | 0,35 s Haken-Puls, 0,4 s Balken | 390×844, 844×390, 360×640 je oben, nach dem Abhaken (0,12 s) und ganz unten; reduzierte Bewegung 390×844 | Querformat: Kopf einzeilig (Knöpfe neben dem Titel, Balken aus, Karten zweispaltig), Ungültige `font`-Kurzschreibweise ersetzt, Reiter-Symbol als Linie | Feinschliff in Q4 |
 
 ---
 
@@ -354,7 +355,7 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | O1 | Arbeitsmodus (Schnell oder Qualität) und Reihenfolge der Etappen | an Andi gefragt (05.12.2026) |
 | O2 | Neue Retro-PC-Story und bestehendes Story-Buch (`S.story`, Episoden, Bücher) verknüpfen? Bis zur Antwort getrennt. | offen |
 | O3 | G1: `GAME_META` zum gemeinsamen Register ausbauen statt ein zweites `GAME_REGISTRY` anzulegen | erledigt (v3.327): `gameRegistry()` wird aus `GAME_META`, `PXY_GAME_LIST` und `GAME_RETIRED` abgeleitet; entfernte Spiele stehen bewusst nicht in `GAME_META` (Medaillen, Spiel des Tages) |
-| O4 | Gameboard und Medaillen: Medaillen auf der Gameboard-Karte zeigen? | vorläufig ja (v3.328): kleine Medaillen-Reihe bei den Minispielen, mit einer Zeile entfernbar – Andi fragen |
+| O4 | Gameboard und Medaillen: Medaillen auf der Gameboard-Karte zeigen? | entschieden (Andi, 05.12.2026): ja, Medaillen-Reihe bei den Minispielen bleibt |
 | O5 | Basis: Die Arbeit setzt auf dem Stand der noch nicht gemergten Minispiel-Überarbeitung (v3.322) auf. Wird die vorher geändert, muss nachgezogen werden. | Hinweis |
 | O6 | `docs/23-patch-abbau.md` fehlt im Repo, obwohl der Changelog sie nennt | Hinweis |
 | O7 | Ausbruch für normale Spieler (Kapitel 5) | bewusst nur DEV, später entscheiden |

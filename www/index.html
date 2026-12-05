@@ -1319,6 +1319,84 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 /* v3.228 neue Kacheln */
  .morepanel .menu button.mt-notes{background:linear-gradient(90deg,#fff 0 calc(100% - 60px),rgba(255,255,255,0) 100%),repeating-linear-gradient(transparent 0 8px,rgba(199,154,26,.35) 8px 9px) 0 12px/100% 100%,#fffbe0!important}
  .morepanel .menu button.mt-data{background:linear-gradient(var(--mo),var(--mo)) right 10px bottom 8px/26px 6px no-repeat,linear-gradient(var(--mo),var(--mo)) right 10px bottom 17px/26px 6px no-repeat,linear-gradient(var(--mo),var(--mo)) right 10px bottom 26px/26px 6px no-repeat,#fff!important}
+/* v3.329 (Q1): Quest-Reiter im Clean-Design – hell, Systemschrift, keine Bilder/Pixel-Icons. Präfix .qc-, Variablen --qc-*.
+   Akzent (--qc-acc) kommt aus der Pixelmon-Linie und ist schon auf ≥ 4,5 : 1 gegen --qc-bg abgedunkelt (44-view-quests-clean.js). */
+#view .qc{--qc-bg:#f6f7fb;--qc-card:#ffffff;--qc-ink:#1d2130;--qc-sub:#5a6072;--qc-line:#e3e6ee;--qc-r:16px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.4;color:var(--qc-ink);
+  background:var(--qc-bg);border-radius:20px;padding:18px 14px 22px;margin:4px 0 12px;-webkit-font-smoothing:antialiased;text-align:left}
+#view .qc *{box-sizing:border-box}
+#view .qc button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-shadow:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
+#view .qc button:focus-visible{outline:2px solid var(--qc-acc);outline-offset:2px}
+#view .qc .qc-ic{display:block;flex:none}
+
+/* Kopf */
+#view .qc-head{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t r" "m r" "b b" "a a";column-gap:12px;align-items:center;margin-bottom:18px}
+#view .qc-title{grid-area:t;min-width:0}
+#view .qc-title h2{font-family:inherit;font-size:28px;font-weight:700;line-height:1.15;margin:0;color:var(--qc-ink);letter-spacing:-.01em;text-shadow:none}
+#view .qc-date{display:block;color:var(--qc-sub);font-size:14px;margin-top:2px}
+#view .qc-motto{grid-area:m;margin:6px 0 0;color:var(--qc-sub);font-size:14px}
+#view .qc-ring{grid-area:r;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--qc-acc) calc(var(--qc-p) * 1%),var(--qc-line) 0)}
+#view .qc-ring>span{width:54px;height:54px;border-radius:50%;background:var(--qc-bg);display:grid;place-content:center;text-align:center;line-height:1.05}
+#view .qc-ring b{font-size:19px;font-weight:700}
+#view .qc-ring small{font-size:11px;color:var(--qc-sub)}
+#view .qc-bar{grid-area:b;height:6px;border-radius:3px;background:var(--qc-line);margin:12px 0 14px;overflow:hidden}
+#view .qc-bar i{display:block;height:100%;border-radius:3px;background:var(--qc-acc);transition:width .4s ease}
+#view .qc-actions{grid-area:a;display:flex;gap:8px}
+#view .qc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;
+  background:var(--qc-card);border:1px solid #d5d9e3;color:var(--qc-ink);font-weight:600;font-size:15px;position:relative}
+#view .qc .qc-btn:not(.qc-pri){background:var(--qc-card);border:1px solid #d5d9e3}
+#view .qc .qc-btn.qc-pri{background:var(--qc-acc);border-color:var(--qc-acc);color:#fff;flex:1}
+#view .qc-badge{font-style:normal;font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--qc-acc);color:#fff;display:inline-grid;place-items:center}
+
+/* Gruppen und Karten */
+#view .qc-group{margin-top:16px}
+#view .qc-gh{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;color:var(--qc-sub);text-transform:none;letter-spacing:0;text-shadow:none}
+#view .qc-gh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view .qc-gh small{font-size:12px;font-weight:500}
+#view .qc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--qc-cat);flex:none}
+#view .qc-list{display:flex;flex-direction:column;gap:8px}
+#view .qc-card{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 10px;border-radius:var(--qc-r);background:var(--qc-card);
+  border:1px solid var(--qc-line);transition:opacity .25s ease,background-color .25s ease}
+#view .qc .qc-chk{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid #b9bfce;color:transparent;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+#view .qc .qc-chk.qc-cnt{color:var(--qc-acc);border-color:var(--qc-acc)}
+#view .qc .qc-chk.on{background:var(--qc-acc);border-color:var(--qc-acc);color:#fff}
+#view .qc .qc-chk.qc-pop{animation:qcPop .35s ease}
+@keyframes qcPop{0%{transform:scale(.88)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+#view .qc .qc-body{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;text-align:left;gap:2px}
+#view .qc-name{font-weight:600;font-size:16px;color:var(--qc-ink);overflow-wrap:anywhere}
+#view .qc-info{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--qc-sub);min-width:0}
+#view .qc-side{display:flex;align-items:center;gap:6px;flex:none}
+#view .qc-streak{display:inline-flex;align-items:center;gap:3px;color:var(--qc-acc);font-size:14px}
+#view .qc-streak b{font-weight:700}
+#view .qc .qc-dec{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--qc-sub)}
+#view .qc-done .qc-name{color:var(--qc-sub);text-decoration:line-through;text-decoration-thickness:1px}
+#view .qc-done{background:#fbfbfd}
+#view .qc-free{background:transparent;border-style:dashed}
+#view .qc-free .qc-name{color:var(--qc-sub)}
+
+/* leere Zustände: nur Text */
+#view .qc-empty{background:var(--qc-card);border:1px solid var(--qc-line);border-radius:var(--qc-r);padding:20px 16px;text-align:center}
+#view .qc-empty b{font-size:17px}
+#view .qc-empty p{color:var(--qc-sub);margin:6px 0 14px}
+#view .qc-none{color:var(--qc-sub);text-align:center;margin:20px 0}
+
+/* Reiter-Symbol unten (Linien-Symbol statt Pixel-Icon) */
+#nav .clabel .qc-nav{display:block;margin:2px auto 0;color:#3b3f52}
+#nav button.on .clabel .qc-nav{color:#1d2130}
+
+@media (prefers-reduced-motion:reduce){
+  #view .qc *,#view .qc{transition:none!important;animation:none!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #view .qc{padding:12px 14px 16px}
+  #view .qc-head{grid-template-columns:1fr auto auto;grid-template-areas:"t a r" "m a r";margin-bottom:10px}
+  #view .qc-bar{display:none}
+  #view .qc-title h2{font-size:22px}
+  #view .qc .qc-btn.qc-pri{flex:none}
+  #view .qc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
 /* ===== v3.28 ===== */
 .trait{grid-template-columns:34px 92px 1fr 50px}.trait .tl{padding:4px 1px;letter-spacing:-.5px}
 .charstats span[data-ct]{cursor:help}
@@ -6693,7 +6771,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.328';
+const APP_VERSION = '3.329';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -10895,14 +10973,14 @@ function defaultState() {
     hard: {}, mini: {}, checkin: {}, wins: [], chestDay: '', ach: {}, moods: {}, money: [], fixed: [], fixedApplied: {}, budgets: {}, goals: [], seen: {}, tut: {},
     events: [], xpBoostUntil: 0, coinBoost: 0, focus: null, walk: null, pol: {day: '', n: 0, lastItch: ''}, fw: null, firewall: {on: true, log: []}, recapSeen: '', onboard: false, lastOpen: dkey(), dev: false,
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
-    settings: {life: true, restless: false, saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
+    settings: {life: true, restless: false, questDesign: 'pixel', saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
     gameStats: {}, gameDaily: null, saga: sagaDefault(), ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
    Ein unlesbarer Stand wird NIE einfach überschrieben: er wird vorher unter KEY+'_corrupt' gerettet. */
-const SCHEMA_V = 8; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
+const SCHEMA_V = 9; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
 /* Einmalige Umbauten für alte Spielstände. Jeder Eintrag läuft genau einmal pro Spielstand (schema < v).
    Beispiel:  {v: 2, name: 'Quest-Feld umbenannt', run: s => s.habits.forEach(h => { h.xx = h.yy; })} */
 const MIGRATIONS = [
@@ -10940,6 +11018,9 @@ const MIGRATIONS = [
     if (ev.some(e => e && e.k === 'dpx_open')) G.flags.keep_dpx = 1;
     if (st.onboard || st.pet || (Array.isArray(st.habits) && st.habits.length)) G.introDone = true;
     G.flags.migrated = 8;
+  }},
+  {v: 9, name: 'Quest-Design-Schalter (pixel | clean) anlegen', run: st => { // v3.329
+    st.settings = st.settings || {}; if (!['pixel', 'clean'].includes(st.settings.questDesign)) st.settings.questDesign = 'pixel';
   }}
 ];
 /* v3.323: Spielstand der Retro-PC-Story (docs/26-story-konzept.md). NICHT S.story – das gehört zum Story-Buch (stState). */
@@ -12856,7 +12937,7 @@ function renderView() {
   // neu in einem Puffer aufbauen und Icons vorzeichnen, dann in einem Rutsch tauschen (kein leerer Zwischenzustand)
   const sy = window.scrollY, sameTab = v.dataset.tab === t; v.style.minHeight = v.offsetHeight + 'px';
   const anc = sameTab ? viewAnchorGet(v) : null;   // v3.289: angetipptes Element merken (Abhaken: Liste sortiert um, Element bleibt unter dem Finger)
-  const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? viewQuests() : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
+  const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? (qcOn() ? viewQuestsClean() : viewQuests()) : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
   hydrate(nv); v.replaceChildren(...nv.childNodes); v.dataset.tab = t;
   bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) { window.scrollTo(0, sy); viewAnchorKeep(v, anc); }
 
@@ -13096,10 +13177,111 @@ function batt(level, sm) { const n = ENERGY[level] ? ENERGY[level][1] : 0; retur
 function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof fwShowBtn === 'function' && fwShowBtn()) L.unshift(['upd', 'Update', 'floppy', ['#3a3550', '#f6f1ff', '#ffcf3f'], '#ffcf3f']);   /* v3.325: Update bereit → Updater am Retro-PC */ if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Port zu' : 'Port', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); if (typeof storyUnlocked === 'function' && storyUnlocked('dpx')) L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Port; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
 function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const open = foldGet('updfn', !!S.walk);
   return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span>${L[0][0] === 'upd' ? '<b class="updfndue">UPDATE BEREIT</b>' : ''}<em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }
+/* ================= VIEW: QUESTS im Clean-Design (v3.329, Etappe Q1) =================
+   docs/26-story-konzept.md §6.1 · docs/17-quests.md §6.
+   Nur das AUSSEHEN ist neu: Filter und Reihenfolge kommen aus questFilter/questSort (44-view-quests.js), Abhaken/Zählen
+   aus toggleHabit/incHabit (über bindQuests, gleiche data-Attribute). Keine Bilder, keine Sprites, keine Pixelschrift,
+   keine Emojis – nur Systemschrift, Flächen und gezeichnete Linien-Symbole (inline SVG).
+   Schalter: S.settings.questDesign ('pixel' Standard | 'clean'), bis Q4 nur im Entwicklermodus.
+   Weiche: genau eine Stelle in renderView (42-render-shell.js) und das Reiter-Symbol in renderNav. */
+const QC_BG = '#f6f7fb';          // Seitenfläche der Clean-Ansicht (Kontrast-Bezug)
+const QC_ACC_DEF = '#4b5bd6';     // Akzent ohne Pixelmon
+const QC_MIN_CONTRAST = 4.5;
+const qcOn = () => !!(S.settings && S.settings.questDesign === 'clean');
+
+/* ---- Farbe: Akzent = Linie des Pixelmons, automatisch abgedunkelt bis Kontrast ≥ 4,5 : 1 ---- */
+function qcRgb(hex) { const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim()); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function qcHex(rgb) { return '#' + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
+function qcLum(hex) { const c = qcRgb(hex); if (!c) return 1; const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); }
+function qcContrast(a, b) { const x = qcLum(a), y = qcLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function qcAccentOf(hex, bg = QC_BG) {
+  let c = qcRgb(hex) || qcRgb(QC_ACC_DEF);
+  for (let i = 0; i < 40 && qcContrast(qcHex(c), bg) < QC_MIN_CONTRAST; i++) c = c.map(v => v * .92);
+  return qcHex(c);
+}
+function qcAccent() { const p = S.pet, L = p && typeof LINES !== 'undefined' && LINES[p.line]; return qcAccentOf(L ? L.base : QC_ACC_DEF); }
+
+/* ---- Linien-Symbole (24er Raster, Strich = currentColor) ---- */
+const QC_ICONS = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  star: '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
+  flame: '<path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.3 2.6-5 3.4-8.4 1.9 1.3 2.6 3 2.6 4.6 1-.6 1.8-1.8 2-3.2 2 1.6 4 4 4 7 0 3.2-2.4 5.6-6 5.6z"/>',
+  quests: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 10.5l1.5 1.5 3-3M8.5 16.5l1.5 1.5 3-3M15 11h1.5M15 17h1.5"/>',
+};
+function qcIcon(name, size = 20, cls = '') { return `<svg class="qc-ic ${cls}" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${QC_ICONS[name] || ''}</svg>`; }
+
+/* ---- sanftes Abhaken-Feedback: zuletzt angetippter Haken pulsiert einmal ---- */
+let _qcPop = null;
+if (typeof document !== 'undefined') document.addEventListener('pointerdown', e => { const b = e.target && e.target.closest && e.target.closest('.qc [data-q], .qc [data-inc]'); if (b) _qcPop = {id: b.dataset.q || b.dataset.inc, t: Date.now()}; }, {capture: true, passive: true});
+function qcPopFor(id) { if (!_qcPop || _qcPop.id !== id || Date.now() - _qcPop.t > 1500) return false; _qcPop = null; return true; }
+
+/* ---- Datenmodell: dieselben Quests in derselben Reihenfolge wie die Pixel-Ansicht ---- */
+function qcGroups(k = dkey()) {
+  const qf = questFilter(k), vis = x => x.type !== 'once' || !x.doneDate || x.doneDate === k;
+  if (S.ui.qGroup === 'list') { const hs = S.habits.filter(x => CAT[x.cat] && qf(x)).filter(vis).sort(questSort(k, 'list')); return hs.length ? [{id: 'list', name: 'Alle Quests', col: '', list: hs}] : []; }
+  return CATS.map(c => ({id: c.id, name: c.name, col: c.col, list: S.habits.filter(x => x.cat === c.id && qf(x)).filter(vis).sort(questSort(k, 'cat'))})).filter(g => g.list.length);
+}
+function qcMotto(n, dn) {
+  if (!n) return 'Für heute ist nichts geplant.';
+  if (dn >= n) return 'Alles erledigt. Schön gemacht.';
+  const r = dn / n; return r === 0 ? 'Ein erster Haken reicht für den Anfang.' : r < .5 ? 'Guter Start. Eins nach dem anderen.' : r < .75 ? 'Mehr als die Hälfte ist geschafft.' : 'Fast geschafft.';
+}
+function qcInfo(h, k, sch) {
+  const c = CAT[h.cat] || {}, bits = [], done = x => doneOn(x, k);
+  if (!sch) bits.push(freeTxt(h));
+  else if (h.type === 'once') bits.push(h.due && !done(h) ? 'Einmalig · ' + dueText(kDays(k, h.due)) : 'Einmalig');
+  else bits.push(repLabel(h));
+  if (h.type === 'count') { const v = (h.log || {})[k] || 0; bits.push(h.target ? `${v} von ${h.target}${h.unit ? ' ' + h.unit : ''}` : `${v}${h.unit ? ' ' + h.unit : ''}`); }
+  if (c.short || c.name) bits.push(c.short || c.name);
+  return bits.map(esc).join(' · ');
+}
+function qcRow(h, k) {
+  const sch = isSched(h, k), done = doneOn(h, k), st = h.type === 'once' ? 0 : streakOf(h), pop = qcPopFor(h.id), col = (CAT[h.cat] || {}).col || '#9aa0b4';
+  const name = esc(h.name), cnt = h.type === 'count';
+  const chk = cnt
+    ? `<button class="qc-chk qc-cnt ${done ? 'on' : ''} ${pop ? 'qc-pop' : ''}" data-inc="${h.id}" aria-label="${name}: eins dazuzählen">${qcIcon(done ? 'check' : 'plus', 22)}</button>`
+    : `<button class="qc-chk ${done ? 'on' : ''} ${pop ? 'qc-pop' : ''}" data-q="${h.id}" aria-pressed="${done}" aria-label="${name}: ${done ? 'erledigt, antippen zum Zurücknehmen' : 'abhaken'}">${qcIcon('check', 22)}</button>`;
+  const side = `${cnt ? `<button class="qc-dec" data-dec="${h.id}" aria-label="${name}: eins abziehen">${qcIcon('minus', 18)}</button>` : ''}${st ? `<span class="qc-streak" title="Serie: ${st} ${st === 1 ? 'Tag' : 'Tage'}">${qcIcon('flame', 16)}<b>${st}</b></span>` : ''}`;
+  return `<div class="qc-card ${done ? 'qc-done' : ''} ${sch ? '' : 'qc-free'}" data-hid="${h.id}" style="--qc-cat:${col}">${chk}<button class="qc-body" data-edit="${h.id}" aria-label="${name}: Details"><b class="qc-name">${name}</b><span class="qc-info"><i class="qc-dot"></i>${qcInfo(h, k, sch)}</span></button>${side ? `<span class="qc-side">${side}</span>` : ''}</div>`;
+}
+function viewQuestsClean() {
+  const k = dkey(), d = fromKey(k);
+  if (S.ui.questCat === 'archive' && !S.habits.some(x => x.archived)) S.ui.questCat = 'all';
+  const today = S.habits.filter(h => isSched(h, k)), dn = today.filter(h => doneOn(h, k)).length, n = today.length;
+  const pct = n ? Math.round(dn / n * 100) : 0, favN = favList().length;
+  let date = ''; try { date = d.toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long'}); } catch (e) { logErr('44c:datum', e); date = WD[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
+  let h = `<header class="qc-head">
+    <div class="qc-title"><h2>Heute</h2><span class="qc-date">${esc(date)}</span></div>
+    <div class="qc-ring" style="--qc-p:${pct}" role="img" aria-label="${dn} von ${n} Quests erledigt"><span><b>${dn}</b><small>von ${n}</small></span></div>
+    <p class="qc-motto">${qcMotto(n, dn)}</p>
+    <div class="qc-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <div class="qc-actions"><button class="qc-btn qc-pri" id="addq">${qcIcon('plus', 18)}<span>Neue Quest</span></button><button class="qc-btn" id="favq">${qcIcon('star', 18)}<span>Favoriten</span>${favN ? `<em class="qc-badge">${favN}</em>` : ''}</button></div>
+  </header>`;
+  if (!S.habits.length) {
+    h += `<section class="qc-empty"><b>Noch keine Quests</b><p>Leg ein paar kleine Gewohnheiten an. Jede erledigte Quest macht dein Pixelmonster stärker.</p><button class="qc-btn qc-pri" id="addq2">Quests auswählen</button></section>`;
+  } else {
+    const G = qcGroups(k);
+    h += G.length ? G.map(g => { const gd = g.list.filter(x => doneOn(x, k)).length; return `<section class="qc-group" style="--qc-cat:${g.col || 'var(--qc-acc)'}"><h3 class="qc-gh"><i class="qc-dot"></i><span>${esc(g.name)}</span><small>${gd} von ${g.list.length}</small></h3><div class="qc-list">${g.list.map(x => qcRow(x, k)).join('')}</div></section>`; }).join('')
+      : '<p class="qc-none">Keine Quests in dieser Auswahl.</p>';
+  }
+  return `<div class="qc" style="--qc-acc:${qcAccent()}">${h}</div>`;
+}
+/* Entwickler-Schalter (bis Q4): Pixel ⇄ Clean */
+function qcToggle(on) { S.settings.questDesign = (on === undefined ? !qcOn() : on) ? 'clean' : 'pixel'; save(); if (S.ui.tab === 'quests') renderView(); else renderNav(); return S.settings.questDesign; }
 /* v3.306: Zähler-Breite fest nach dem Ziel reserviert (Schrift stufenweise kleiner) – die Quest-Karte wird beim Hochzählen nicht mehr höher */
 function cntFix(v, target) {
   const d = String(Math.max(+v || 0, +target || 0)).length, len = target ? d * 2 + 1 : Math.max(4, d), fs = len <= 7 ? 9 : len <= 9 ? 8 : len <= 11 ? 7 : 6, w = Math.ceil(len * fs + 4);
   return `font-size:${fs}px;width:${w}px;min-width:${w}px;white-space:nowrap`;
+}
+/* v3.329 (Q1): Filter und Sortierung der Quest-Liste – EINE Quelle für die Pixel- und die Clean-Ansicht (gleiche Quests, gleiche Reihenfolge). */
+function questFilter(k = dkey()) {
+  return x => (S.ui.questCat === 'archive' ? !!x.archived : !x.archived) && (S.ui.questCat === 'all' || S.ui.questCat === 'archive' || S.ui.questCat === x.cat || (S.ui.questCat === 'open' && isSched(x, k) && !doneOn(x, k)) || (S.ui.questCat === 'done' && !x.archived && doneOn(x, k)) || (S.ui.questCat === 'fav' && favOf(x)) || (S.ui.questCat === 'due' && x.type === 'once' && x.due && !x.doneDate && !x.archived)) && (!S.ui.questProj || x.project === S.ui.questProj);
+}
+function questSort(k = dkey(), mode = 'cat') {
+  return mode === 'list' ? (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a))
+    : (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b));
 }
 /* ================= VIEW: QUESTS ================= */
 function viewQuests() {
@@ -13138,7 +13320,7 @@ function viewQuests() {
   if (S.ui.questProj && !projList(true).includes(S.ui.questProj)) S.ui.questProj = '';
   if (!S.habits.length) h += `<div class="panel qboard"><div class="qbcork"><span class="qbnote" style="--r:-4deg"><i></i>Wasser trinken</span><span class="qbnote n2" style="--r:3deg"><i></i>10 Min. lesen</span><span class="qbnote n3" style="--r:-2deg"><i></i>Spaziergang</span>${S.pet && S.pet.stage > 0 && !S.pet.dead ? `<span class="qbpet">${icPet(S.pet, 56, 'happy')}</span>` : ''}</div><b class="px">DEIN QUEST-BRETT</b><p>Noch hängt hier nichts. Such dir ein paar kleine Quests aus – jede abgehakte macht dein Pixelmonster stärker.</p><button class="btn pri" id="addq2">Quests auswählen</button></div>`; // v3.201 thematisch statt leerem Kasten
   const p = S.pet;
-  const qf = x => (S.ui.questCat === 'archive' ? !!x.archived : !x.archived) && (S.ui.questCat === 'all' || S.ui.questCat === 'archive' || S.ui.questCat === x.cat || (S.ui.questCat === 'open' && isSched(x, k) && !doneOn(x, k)) || (S.ui.questCat === 'done' && !x.archived && doneOn(x, k)) || (S.ui.questCat === 'fav' && favOf(x)) || (S.ui.questCat === 'due' && x.type === 'once' && x.due && !x.doneDate && !x.archived)) && (!S.ui.questProj || x.project === S.ui.questProj);
+  const qf = questFilter(k); // v3.329: gemeinsam mit der Clean-Ansicht (44-view-quests-clean.js)
   const arch = S.ui.questCat === 'archive';
   const byProj = !arch && S.ui.qGroup === 'proj' && projList(true).length;
   if (arch) h += viewQuestsArchive();
@@ -13146,7 +13328,7 @@ function viewQuests() {
   if (byProj) h += viewQuestsByProject(k, qf);
   if (!byProj && !arch && S.ui.qGroup === 'list') { // v3.29: alle Quests als eine Liste – schnell durchgehen und abhaken
     let hs = S.habits.filter(x => CAT[x.cat] && qf(x)).filter(x => x.type !== 'once' || !x.doneDate || x.doneDate === k);
-    hs.sort((a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a)));
+    hs.sort(questSort(k, 'list'));
     const dn = hs.filter(x => doneOn(x, k)).length;
     h += hs.length ? `<div class="catsec qflat" style="--cc:#7a5cd0"><div class="cathead"><span class="grow"><b>Alle Quests</b><small>sortiert: fällig zuerst, Erledigtes unten</small></span><span class="cprog"><b>${dn}/${hs.length}</b></span></div><div class="catbody">${hs.map(qRow).join('')}</div></div>` : '<p class="muted center">Keine Quests in diesem Filter.</p>';
   }
@@ -13156,7 +13338,7 @@ function viewQuests() {
   if (!byProj && !arch && S.ui.qGroup !== 'list') CATS.forEach(c => {
     let hs = S.habits.filter(x => x.cat === c.id && qf(x)); if (!hs.length) return;
     hs = hs.filter(x => x.type !== 'once' || !x.doneDate || x.doneDate === k);
-    hs.sort((a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b)));
+    hs.sort(questSort(k, 'cat'));
     const openQ = hs.filter(x => isSched(x, k) && !doneOn(x, k));
     const folded = !foldGet('q_' + c.id, qMany ? c.id === qFirstOpen : openQ.length > 0); const dn = hs.filter(x => doneOn(x, k)).length; // v3.257: Klapp-Konzept (40-klappen.js)
     const catSum = folded ? `<span class="catsum">${openQ.length ? `${openQ.length} offen · als Nächstes: ${esc(openQ[0].name)}` : dn ? '✓ für heute erledigt' : 'heute nichts geplant'}</span>` : '';
@@ -29324,8 +29506,8 @@ let _cartAnimT = 0;
   document.querySelectorAll('#nav > button[data-tab]').forEach(b => { const id = b.dataset.tab; const col = CART_COL[id] || CART_COL.more; const name = (TABS.find(t => t[0] === id) || [])[1] || id;
     const extras = [...b.querySelectorAll('.dot, .navlk')].map(x => x.outerHTML).join('');
     b.classList.add('cartb'); b.style.setProperty('--cc', col[0]); b.style.setProperty('--cd', col[1]); b.style.setProperty('--cl', col[2]);
-    b.innerHTML = `<span class="cshell"><span class="cgrip"></span><span class="clabel"><canvas width="${CW}" height="${CH}"></canvas></span><span class="cname">${esc(name)}</span></span>${extras}`;
-    cartArt(b.querySelector('canvas'), id); });
+    b.innerHTML = `<span class="cshell"><span class="cgrip"></span><span class="clabel">${id === 'quests' && typeof qcOn === 'function' && qcOn() ? qcIcon('quests', 30, 'qc-nav') : `<canvas width="${CW}" height="${CH}"></canvas>`}</span><span class="cname">${esc(name)}</span></span>${extras}`;
+    const cv = b.querySelector('canvas'); if (cv) cartArt(cv, id); }); // v3.329: Clean-Quests zeigen ein Linien-Symbol statt Pixel-Etikett
   document.getElementById('nav').classList.add('cartnav'); } catch (e) { logErr('75:45', e); } return r; }; }
 // Klack beim Einstecken
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#nav.cartnav > button'); if (b && !b.classList.contains('on')) { try { tone(140, .04, 'square', 0, sfxGain, .18); setTimeout(() => tone(90, .05, 'square', 0, sfxGain, .2), 50); } catch (er) { logErr('75:47', er); } if (S && S.settings.vib && navigator.vibrate) try { navigator.vibrate(12); } catch (er) { logErr('75:47', er); } } }, true);
@@ -32147,6 +32329,7 @@ function devPultSystemHtml() {
     + g('Test-Wetter', `<select id="dpwx" class="devsel">${['<option value="">Echtes Wetter</option>'].concat(Object.entries(wx).map(([k, v]) => `<option value="${k}" ${S.ui.wxForce === k ? 'selected' : ''}>${v.i} ${v.n}</option>`)).join('')}</select>` + B('wxset', 'Setzen'))
     + g('Pult', B('ghost', (DEV_PULT.ghost !== false ? '✓ ' : '') + 'Durchsichtig beim Abspielen') + B('devmenu', '⚙️ Entwickler-Menü') + B('stopall', '■ Alles stoppen'))
     + g('PXY-Konsole', B('pxy', '🎮 PXY öffnen'))
+    + (typeof qcOn === 'function' ? g('Quest-Design (Clean, Etappe Q1)', B('qcdesign', (qcOn() ? '✓ Clean' : 'Pixel') + ' · umschalten')) : '')
     + '<p class="dp-hint">Ein-/Ausschalten des Entwicklermodus nur im Reiter Mehr.</p>';
 }
 /* Läuft gerade etwas, das man sehen will? Dann wird das Fenster durchsichtig und der DEV-Knopf zum Stopp-Knopf. */
@@ -32207,6 +32390,7 @@ function devPixelMenuBind() {
     if (a === 'btheal') { if (typeof _cz !== 'undefined' && _cz && typeof czRestore === 'function') czRestore('user'); if (typeof walkDevStop === 'function') walkDevStop(); return; }
     if (a === 'devmenu') { DEV_PULT.open = false; devPultRefresh(); return devModal(); }
     if (a === 'wxset') { const v = ($('#dpwx') || {}).value || null; S.ui.wxForce = v; if (typeof _wxLastKind !== 'undefined') _wxLastKind = null; save(); if (typeof wxReact === 'function') wxReact(); renderView(); return toast(v ? 'Test-Wetter: ' + WX[v].n : 'Echtes Wetter aktiv.'); }
+    if (a === 'qcdesign') { qcToggle(); toast('Quest-Design: ' + (qcOn() ? 'Clean' : 'Pixel')); return devPultRefresh(); }   // v3.329 (Q1)
     if (a === 'pxy') { DEV_PULT.open = false; devPultRefresh(); return pxyOpen(); }   // v3.296: echte PXY-Konsole statt des alten DEV-Farbschemas
     if (a.startsWith('fw:') || a === 'polsnap' || a === 'politch') DEV_PULT.runAt = Date.now();
     if (a.startsWith('fw:')) return fwDev(a.slice(3));

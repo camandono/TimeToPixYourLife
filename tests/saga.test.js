@@ -80,7 +80,7 @@ test('Update installieren: Update 1 → Schoner-Fenster, Update 2 → Port offen
 
 test('Migration Altstand „neu“ (Stufe 0, nichts benutzt): nichts frei, kein Port, Intro bleibt übersprungen (schon eingerichtet)', async () => {
   const a = await loadOld(`S.pet.stage = 0; S.fw = null`);
-  assert.equal(J(a, 'S.schema'), 8);
+  assert.equal(J(a, 'S.schema'), J(a, 'SCHEMA_V')) // v3.329: aktuelles Schema (v9 Quest-Design);
   assert.equal(J(a, 'S.saga.chapter'), 0); assert.equal(J(a, 'S.saga.port'), false); assert.equal(J(a, 'S.saga.introDone'), true);
   const u = unlocked(a); assert.deepEqual([u.saver, u.port, u.pxy, u.dpx], [false, false, false, false]);
   assert.equal(J(a, 'S.saga.flags.keep_pxy || 0'), 0, 'PXY nie geöffnet → kommt mit Update 3');
@@ -113,7 +113,7 @@ test('Migration Altstand Stufe 9 (alle Updates): alles frei, Kapitel 5', async (
 test('Neuer Spielstand: S.saga mit Standardwerten, Intro noch nicht gesehen; S.story (Story-Buch) bleibt unberührt', async () => {
   const a = boot({}); await a.ready();
   assert.deepEqual(J(a, 'S.saga'), {chapter: 0, trojan: false, port: false, pxyMode: false, introDone: false, log: [], horses: [], flags: {}});
-  assert.equal(J(a, 'S.schema'), 8);
+  assert.equal(J(a, 'S.schema'), J(a, 'SCHEMA_V')) // v3.329: aktuelles Schema (v9 Quest-Design);
   a.ev('stState(); null'); assert.equal(J(a, 'typeof S.story.pages'), 'object', 'Story-Buch nutzt weiter S.story');
 });
 

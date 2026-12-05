@@ -173,7 +173,8 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `41-game-logic.js` | QUESTS: LOGIK |
 | `42-render-shell.js` | RENDER: TOP + NAV (v3.289: `viewAnchorGet`/`viewAnchorKeep` – angetipptes Element behält beim Neuaufbau seine Bildschirm-Lage) |
 | `43-view-pet.js` | VIEW: MONSTER |
-| `44-view-quests.js` | VIEW: QUESTS |
+| `44-view-quests.js` | VIEW: QUESTS (v3.329: `questFilter`/`questSort` als gemeinsame Quelle für Pixel- und Clean-Ansicht) |
+| `44-view-quests-clean.js` | v3.329 (Q1): QUEST-REITER IM CLEAN-DESIGN (`viewQuestsClean`, `qcRow`, `qcGroups`), Akzent aus der Pixelmon-Linie mit Kontrast ≥ 4,5 (`qcAccent`, `qcAccentOf`, `qcContrast`), Linien-Symbole (`qcIcon`), Schalter `qcOn`/`qcToggle` (`S.settings.questDesign`) |
 | `45-view-arena.js` | VIEW: ARENA |
 | `45-arena-kampf.js` | ARENA-KAMPF (Prototyp): Arena-Bild oben antippen → Boss-Auswahl → Vollbild-Kampf mit den Zerstörungs-Animationen (`akOpen`, `akPick`, `akFight`, `akAtk`); nur Optik, ändert den Spielstand nicht |
 | `45-arena-moves.js` | ARENA-RUNDENKAMPF Daten (Update 5): Status (`RK_STATUS`), Fähigkeiten je Rasse (`RK_MOVES`), Boss-Sets je Gegner-Aussehen (`RK_BOSS`), Item-Regeln (`RK_TOY_FX`, `RK_SPECIAL_FX`) |
@@ -307,6 +308,7 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `67-pxy-konsole.css` | PXY-Konsole (v3.296): Vollbild `#pxy`, Gehäuse, Steuerkreuz aus einem Stück, Nub, Symboltasten, Display mit Glas-Reflex; v3.300: Schultertasten, Vollbild-Knopf und Vollbild-Tasten |
 | `69-retro-pc-intro.css` | Intro Kapitel 0 (v3.324): `#rpc.intro`, VM-Fenster `.ivm` (seit v3.325 auch vom Updater genutzt), Segment-Balken, Start-Knopf, Zoom `.izoom`, Phosphor-Blitz `#introflash`, Kurzfassung `.ifade` |
 | `69-retro-pc-updater.css` | Updater + Update-Szenen (v3.325): `#rpc.updbusy`, `#updskip`, rotes `!` (`.rdue`), Updater-Schirm `.updm`, Diskette am Laufwerk `.upddisk`, Laufwerkslampe, Schoner-Szene `.updsv`, Wiedergabe `.reprow`, Kopf-Hinweis `.updfndue` |
+| `44-quests-clean.css` | Clean-Quests (v3.329): hell, Systemschrift, Präfix `.qc-`, Variablen `--qc-*`, Reiter-Symbol `.qc-nav` |
 | `85-gameboard.css` | Gameboard (v3.328): Kopfkarte `.gbsum`, Zeilen `.gbrow`, Säulen-Verlauf `.gbspark`, Archiv `.gbarch` |
 | `70-firewall.css` | Firewall-Minispiel |
 | `71-krypto.css` | Privat-Fenster / Verschlüsselung (v3.255) |

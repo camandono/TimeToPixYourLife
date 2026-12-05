@@ -4,6 +4,16 @@
 
 ---
 
+## v3.329 – Clean-Quest Q1: Grundgerüst des Quest-Reiters im Clean-Design (05.12.2026)
+
+- Neue Ansicht `viewQuestsClean()` (`44-view-quests-clean.js`, CSS `44-quests-clean.css`): hell, Systemschrift, keine Bilder, Sprites, Pixelschrift oder Emojis, nur gezeichnete Linien-Symbole (inline SVG).
+- Kopf: „Heute“ mit Datum, Fortschrittsring „x von y“, Motivationssatz, Balken, Knöpfe **Neue Quest** und **Favoriten**.
+- Karten: großer runder Haken links (Zähl-Quests: Plus, rechts Minus), Name, eine Zeile Zusatzinfo (Wiederholung bzw. Frist, Zählstand, Kategorie mit Farbpunkt), rechts die Serie. Antippen öffnet die Quest. Gruppen nach Kategorie oder als Liste (`S.ui.qGroup`).
+- Akzentfarbe aus der Pixelmon-Linie, automatisch abgedunkelt bis Kontrast ≥ 4,5 : 1 (alle 12 Linien geprüft).
+- Gleiche Quests, gleiche Reihenfolge, gleiche Logik: Filter und Sortierung jetzt als `questFilter`/`questSort` in `44-view-quests.js`, beide Ansichten nutzen sie; Abhaken/Zählen über `bindQuests` → `toggleHabit`/`incHabit`.
+- Neues Speicherfeld `S.settings.questDesign` (`'pixel'` Standard | `'clean'`), Migration v9. Schalter vorerst nur im DEV-Pult (System). Reiter-Kassette „Quests“ zeigt bei Clean ein Linien-Symbol.
+- Gameboard: Medaillen-Reihe bleibt (Andi, O4 entschieden).
+
 ## v3.328 – Gameboard G2: Bereich „Spiele“ im Statistik-Fenster (05.12.2026)
 
 - Neuer Bereich **„Spiele“** in der Statistik (`ST_TABS`), Inhalt aus `gameBoardHtml()` (`85-spiele-register.js`, CSS `85-gameboard.css`) im Stil der Statistik-Karten.
