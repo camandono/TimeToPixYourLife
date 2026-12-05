@@ -167,3 +167,18 @@ test('Audit v3.341: Schutz gilt nur, solange der PXY-Modus wirklich gilt (gesper
   a.ev(`S.fw.ver = 2; S.dev = false; delete S.saga.flags.keep_pxy; null`);   // z. B. DEV aus oder alter Stand: Modus nicht freigeschaltet
   assert.equal(a.ev(`pxyModeOn()`), false); assert.equal(a.ev(`pxySafeAt(now() + 1000)`), false, 'kein Schutz ohne sichtbaren Modus');
 });
+
+/* v3.342 (Andi): Updates zusätzlich mit Mindest-Spieltagen 3/12/35/70/90 seit dem ersten Start */
+test('Mindest-Tage: Update wird erst fällig, wenn Stufe UND Spieltag erreicht sind; Anzeige „frühestens in …“; DEV ohne Wartezeit', async () => {
+  const a = await app(0);
+  a.ev(`S.dev = false; S.fw = { ver: 0, due: 0, dueAt: 0, code: 0, blank: false, ready: 0, virusSince: 0, said: {}, wormN: 0 }; S.pet.stage = 2; S.created = now(); fwTick(); null`);
+  assert.equal(J(a, 'S.fw.due'), 0, 'Tag 1: noch nicht fällig');
+  assert.equal(J(a, 'fwWaitDays(1)'), 2);
+  assert.match(a.ev(`S.fw.due = 0; fwShopHtml()`), /frühestens in 2 Tagen/, 'Shop-Feld nennt die Wartezeit');
+  a.ev(`S.created = now() - 2 * 864e5 - 60000; fwTick(); null`);
+  assert.equal(J(a, 'S.fw.due'), 1, 'ab Tag 3 fällig');
+  a.ev(`S.fw = { ver: 2, due: 0, dueAt: 0, code: 0, blank: false, ready: 0, virusSince: 0, said: {}, wormN: 0 }; S.pet.stage = 6; S.created = now() - 10 * 864e5; fwTick(); null`);
+  assert.equal(J(a, 'S.fw.due'), 0, 'Update 3 wartet bis Tag 35'); assert.equal(J(a, 'fwWaitDays(3)'), 24);
+  a.ev(`S.dev = true; fwTick(); null`); assert.equal(J(a, 'S.fw.due'), 3, 'Entwicklermodus ohne Wartezeit');
+  a.ev(`S.dev = false; delete S.created; S.fw.due = 0; fwTick(); null`); assert.equal(J(a, 'S.fw.due'), 3, 'alter Stand ohne Startdatum: keine Wartezeit');
+});

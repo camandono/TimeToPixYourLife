@@ -1,5 +1,5 @@
 /* ================= BILDSCHIRMSCHONER (v3.265, Wunsch von Andi) =================
-   3D-Text-Schoner mit Chrom-Schrift („Send Pix“ als Standardtext) – Teil von Update 1 (PIXEL-OS 1.0, seit v3.323 – vorher Update 2).
+   3D-Text-Schoner mit Chrom-Schrift („Send Pix“ als Standardtext) – Teil von Update 1 (Pixel OS 1.0, seit v3.323 – vorher Update 2).
    - Knopf „Schoner“ im Bereich UPDATE-FUNKTIONEN (unter den Bedürfnissen), direkt neben „Port“ (updFnList in 43-view-pet.js).
    - Der Schoner liegt über dem GANZEN Handy-Bildschirm (Vollbild, position:fixed am <body>) – nicht im Gerät/LCD. Beenden: antippen, Esc, Zurück-Taste.
    - Der Text ist änderbar (Fenster „Bildschirmschoner“, Einstellungen S.settings.saverText/saverAnim/saverSpeed).
@@ -50,7 +50,7 @@ function saverSysBars(hide) {
   } catch (e) { logErr('67:bars', e); }
 }
 function saverStart() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (PIXEL-OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
   if (saverActive()) return;
   if (!saverLoad()) return toast('Der Bildschirmschoner konnte nicht geladen werden.', 3500);
   const c = saverCfg(), sp = SAVER_SPEEDS.find(x => x[0] === c.speed) || SAVER_SPEEDS[1];
@@ -88,7 +88,7 @@ function saverStart() {
 }
 
 function saverModal() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (PIXEL-OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
   const c = saverCfg();
   // 3 gespeicherte Presets laden
   const presets = (S.settings.saverPresets && Array.isArray(S.settings.saverPresets)) ? S.settings.saverPresets : ['', '', ''];
@@ -125,11 +125,11 @@ function saverModal() {
 function saverUnlockShow() {
   if (!saverUnlocked() || (S.ui && S.ui.saverShown)) return; S.ui.saverShown = 1; save(); sfx('fanfare');
   const body = openModal('Neu freigeschaltet!', `<div class="center">${ic('saver', SAVER_COLS, 96)}
-    <p class="bigtxt">✦ BILDSCHIRMSCHONER ✦</p><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text („${SAVER_TEXT}“, änderbar) dreht sich in Chrom über dem ganzen Handy-Bildschirm.</p>
+    <p class="bigtxt">✦ BILDSCHIRMSCHONER ✦</p><p>Pixel OS 1.0 bringt einen 3D-Schoner mit: Dein Text („${SAVER_TEXT}“, änderbar) dreht sich in Chrom über dem ganzen Handy-Bildschirm.</p>
     <p class="muted">Starten: Knopf „Schoner“ unter den Bedürfnissen, neben dem Port.</p></div>
     <button class="btn ok" id="svtry" style="width:100%">Jetzt ansehen</button><button class="btn" id="svlater" style="width:100%;margin-top:8px">Später</button>`);
   $('#svtry', body).onclick = () => saverStart();
   $('#svlater', body).onclick = () => closeModal();
 }
 
-FAQ.push(['Was ist der Bildschirmschoner?', 'Ab dem ersten Pixel-Update (PIXEL-OS 1.0) gibt es den Knopf „Schoner“ unter den Bedürfnissen, neben dem Port. Er zeigt deinen Text als drehenden Chrom-Schriftzug in 3D über dem ganzen Handy-Bildschirm – ein Bildschirmschoner für dein Telefon. Der Standardtext ist „Send Pix“; im Fenster kannst du Text, Bewegung und Tempo ändern. Beenden: irgendwo tippen oder „Zurück“.']);
+FAQ.push(['Was ist der Bildschirmschoner?', 'Ab dem ersten Pixel-Update (Pixel OS 1.0) gibt es den Knopf „Schoner“ unter den Bedürfnissen, neben dem Port. Er zeigt deinen Text als drehenden Chrom-Schriftzug in 3D über dem ganzen Handy-Bildschirm – ein Bildschirmschoner für dein Telefon. Der Standardtext ist „Send Pix“; im Fenster kannst du Text, Bewegung und Tempo ändern. Beenden: irgendwo tippen oder „Zurück“.']);

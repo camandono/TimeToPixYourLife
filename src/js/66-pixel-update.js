@@ -17,11 +17,11 @@
    Ein Zwischenupdate ist eine Zeile mehr: ver fortlaufend, stage aufsteigend. unlock = Schlüssel für storyUnlocked() (66-saga.js),
    show = Fenster nach der Installation, teaser = Vorschau im Update-Feld, os = Pixel-OS-Version danach, fails = Update scheitert (Kapitel 2, Trojaner – Szene ab S4). */
 const STORY_STEPS = [
-  { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver',  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
-  { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port',  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
-  { ver: 3, stage: 6, need: 30, price: 160, name: 'PXY',     os: '3.0', unlock: 'pxy',    scene: 'upd_pxy',    teaser: 'PXY' },
-  { ver: 4, stage: 8, need: 40, price: 200, name: '3DPX',    os: '4.0', unlock: 'dpx',    scene: 'upd_dpx',    teaser: '3DPX' },
-  { ver: 5, stage: 9, need: 50, price: 250, name: 'Finale',  os: '5.0', unlock: 'finale', scene: 'upd_finale' }
+  { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver', minDay: 3,  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
+  { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port', minDay: 12,  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
+  { ver: 3, stage: 6, need: 30, price: 160, name: 'PXY',     os: '3.0', unlock: 'pxy', minDay: 35,    scene: 'upd_pxy',    teaser: 'PXY' },
+  { ver: 4, stage: 8, need: 40, price: 200, name: '3DPX',    os: '4.0', unlock: 'dpx', minDay: 70,    scene: 'upd_dpx',    teaser: '3DPX' },
+  { ver: 5, stage: 9, need: 50, price: 250, name: 'Finale',  os: '5.0', unlock: 'finale', minDay: 90, scene: 'upd_finale' }
 ];
 const FW_STAGES = STORY_STEPS.map(s => s.stage);         // Update n wird fällig bei Stufe FW_STAGES[n-1]
 const FW_NEED = STORY_STEPS.map(s => s.need);            // Codezeilen je Update
@@ -30,6 +30,11 @@ const FW_OS0 = '0.9';                                    // Pixel OS vor dem ers
 /* Vorschau im Update-Feld: was das nächste Update freischaltet. Update 2 (Trojaner) und das Finale bleiben eine Überraschung (kein teaser). */
 const fwTeaser = n => { const st = STORY_STEPS[n - 1]; return st && st.teaser ? `<p class="fwl fwteaser">&gt; Update ${n} schaltet frei: ✦ ${st.teaser} ✦</p>` : ''; };
 const fwOsTag = ver => { const st = STORY_STEPS[ver - 1]; return fwOs(ver) + (st && st.fails ? ' · BESCHÄDIGT' : ''); };   // v3.326: nach dem Fehl-Update (Kapitel 2)
+/* v3.342 (Andi, Audit-Vorschlag 1): Update n wird erst fällig, wenn die Stufe erreicht ist UND seit dem ersten Start
+   mindestens minDay Tage vergangen sind (Tag 1 = Tag des ersten Starts, S.created). Die Entwicklung des Pixelmons bleibt unverändert.
+   Ohne S.created (sehr alte Stände) oder im Entwicklermodus gibt es keine Wartezeit. */
+function fwPlayDay() { const c = +((typeof S !== 'undefined' && S && S.created) || 0); return c > 0 ? kDays(fmtD(new Date(c)), dkey()) + 1 : Infinity; }
+function fwWaitDays(n) { const st = STORY_STEPS[n - 1]; if (!st || !st.minDay || (typeof S !== 'undefined' && S && S.dev)) return 0; const d = fwPlayDay(); return d === Infinity ? 0 : Math.max(0, st.minDay - d); }
 const fwOs = ver => { const st = STORY_STEPS[Math.min(ver, STORY_STEPS.length) - 1]; return st ? st.os : FW_OS0; };
 const FW_GRACE_MS = 3 * 86400000;                        // Schonfrist
 const FW_CODE = { E: 1, D: 1, C: 2, B: 3, A: 3, S: 3, resist: 1, foe_win: 5 };
@@ -61,7 +66,7 @@ function fwTick() {
     if (!S || !S.settings) return; const F = fwState(), p = S.pet, t = now(), dt = _fwLast ? t - _fwLast : 0; _fwLast = t;
     if (F.due && S.petPause && dt > 0 && dt < 3600000) F.dueAt += dt;          // Pause: Schonfrist ruht
     const n = F.ver + 1;
-    if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1]) {
+    if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1] && !fwWaitDays(n)) {
       F.due = n; F.dueAt = t; F.virusSince = 0; track('fw_due', { n }); save();
       if (S.ui && S.ui.tab === 'pet') setTimeout(() => petSay([pick(['Hm … mein System ist veraltet. Update?', 'Pling! Ein Pixel-Update ist da. Hilfst du mir?', 'Mein Gerät will ein Update. Tipp mal oben links!']), 'look'], true), 800);
     }
@@ -119,7 +124,7 @@ function fwInstallDone(viaRpc) {   // viaRpc (v3.325): der Updater zeigt die Fre
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
   const step = typeof sagaOnInstall === 'function' ? sagaOnInstall(n) : STORY_STEPS[n - 1];   // v3.323: Kapitel + Freischaltung aus der Story-Tabelle
   const failed = !!(step && step.fails);   // v3.326: Update 2 scheitert (Trojaner) – zählt trotzdem als erledigt, sonst bliebe es ewig fällig
-  sfx(failed ? 'no' : 'evolve'); save(); closeModal(); toast(failed ? `Update ${n} fehlgeschlagen – aber ein Magischer Port ist offen!` : `Update ${n} installiert · PIXEL-OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
+  sfx(failed ? 'no' : 'evolve'); save(); closeModal(); toast(failed ? `Update ${n} fehlgeschlagen – aber ein Magischer Port ist offen!` : `Update ${n} installiert · Pixel OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
   if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay([failed ? 'Huch! Was war das für ein Pferd?' : 'Ahh, viel besser! Danke fürs Update!', failed ? 'look' : 'happy'], true), 900); }
   const show = !viaRpc && step && step.show && globalThis[step.show]; if (typeof show === 'function') setTimeout(show, 4200);   // Update 1 → Schoner, Update 2 → Magischer Port
   _fwLast = 0; setTimeout(fwTick, 400); renderView(); return step;
@@ -254,7 +259,7 @@ function fwInstallTop(c, t) {
   for (let x = 0; x < W; x++) { const y1 = Math.round(40 + Math.sin(x / 13 + .6) * 4), y2 = Math.round(47 + Math.sin(x / 9 + 2.2) * 3);  // zwei Hügel
     pfxRect(c, x, y1, 1, H - y1, '#3f9a2a'); pfxRect(c, x, y2, 1, H - y2, '#62c43c'); if (x % 7 === 0) pfxPx(c, x, y2 + 2, '#8ae25a'); }
   if (t < 6.2) {
-    const tw = pfxText(c, 'PIXEL-OS', 0, -20, 'k', null); pfxText(c, 'PIXEL-OS', Math.round((W - tw) / 2), 12, '#1a1030', '#ffffff');
+    const tw = pfxText(c, 'PIXEL OS', 0, -20, 'k', null); pfxText(c, 'PIXEL OS', Math.round((W - tw) / 2), 12, '#1a1030', '#ffffff');
     const vs = 'UPDATE ' + n + '.0', vw = pfxText(c, vs, 0, -20, 'k', null); pfxText(c, vs, Math.round((W - vw) / 2), 19, '#ff8fd0', '#1a1030');
     const bx = 18, by = 29, bw = 44; pfxRect(c, bx - 1, by - 1, bw + 2, 7, '#ffffff'); pfxRect(c, bx, by, bw, 5, '#1a1030');
     if (t < 2.6) { const p = red ? 10 : Math.floor(t * 30) % (bw + 12) - 12; for (let k = 0; k < 3; k++) { const x = bx + p + k * 4; if (x >= bx && x + 3 <= bx + bw) pfxRect(c, x, by + 1, 3, 3, '#3fa9ff'); } } // drei wandernde Blöcke
@@ -310,12 +315,12 @@ function fwIcon(kind, burned) { // Pixel-Icon des Datenträgers als Bild (gebran
 function fwShopHtml() { // eigenes Feld im Shop-Bereich „Gerät“ (kein normales Item – zählt nicht zur Sammlung)
   const F = fwState(), M = fwMedium(), n = F.due, price = n ? FW_PRICE[n - 1] : 0, next = FW_STAGES[F.ver];
   let body;
-  if (F.ver >= FW_STAGES.length) body = `<p class="fwl">&gt; Alle ${FW_STAGES.length} Updates installiert.</p><p class="fwl ok">&gt; PIXEL-OS ist topaktuell ✓</p>`;
-  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${fwTeaser(F.ver + 1)}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
+  if (F.ver >= FW_STAGES.length) body = `<p class="fwl">&gt; Alle ${FW_STAGES.length} Updates installiert.</p><p class="fwl ok">&gt; Pixel OS ist topaktuell ✓</p>`;
+  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})${fwWaitDays(F.ver + 1) ? ` · frühestens in ${fwWaitDays(F.ver + 1)} Tag${fwWaitDays(F.ver + 1) > 1 ? 'en' : ''}` : ''}</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${fwTeaser(F.ver + 1)}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
   else if (F.ready) body = `<p>${M.n} mit Update ${n}.0 ist gebrannt.</p><button class="btn ok" id="fwshopgo">Einstecken &amp; installieren</button>`;
   else if (F.blank) body = `<p>Leere ${M.n} liegt im Rucksack. Code: ${Math.min(F.code, FW_NEED[n - 1])}/${FW_NEED[n - 1]} Zeilen.</p><button class="btn ok" id="fwshopgo">Zum Update</button>`;
   else body = `<p>Für Update ${n}.0 brauchst du eine leere ${M.n}.</p><button class="btn pri" id="fwshopbuy" ${S.coins < price ? 'disabled' : ''}>Kaufen (${price})</button>`;
-  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">PIXEL-OS ${fwOs(F.ver)}</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
+  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">Pixel OS ${fwOs(F.ver)}</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
 }
 function fwShopBind(root) {
   const b = (root || document).querySelector('#fwshopbuy'), g = (root || document).querySelector('#fwshopgo');
@@ -327,7 +332,7 @@ function fwBagHtml() { // Bereich „Gerät“ im Rucksack
   return `<h4 class="sub">Gerät</h4><div class="baglist"><button class="bagit" id="fwbag"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}" width="34"><span class="grow"><b>${t}</b><small>${d}</small></span><i>›</i></button></div>`;
 }
 ACHIEVEMENTS.push(['fw1', 'Erstes Update', 'Ein Pixel-Update selbst installiert', s => (s.stats.fwInstalls || 0) >= 1],
-  ['fw5', 'Topaktuell', 'Gerät auf PIXEL-OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
+  ['fw5', 'Topaktuell', 'Gerät auf Pixel OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
   ['fwclean', 'Virenfrei', 'Ein Update installiert, bevor ein Virus kam', s => (s.stats.fwClean || 0) >= 1],
   ['fwcure', 'Antivirus', 'Einen Virus mit einem Update besiegt', s => (s.stats.fwCured || 0) >= 1]);
 FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', `Dein Gerät (Ei oder Konsole) braucht ${FW_STAGES.length} Updates, fällig bei Stufe ${FW_STAGES.slice(0, -1).join(', ')} und ${FW_STAGES[FW_STAGES.length - 1]}. Update 1 bringt den Bildschirmschoner, Update 3 die PXY, Update 4 3DPX – und Update 2 hat eine Überraschung. Oben links im Zimmer blinkt dann eine Diskette, und unter UPDATE-FUNKTIONEN erscheint der Knopf „Update“. Beides öffnet den Retro-PC im Programm „Updater“. Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und eine leere 5¼″-Diskette (Updater oder Shop → Gerät). Dein Pixelmonster tippt den Code und brennt ihn, du legst die Diskette ein, und die PIXEL-VM installiert das Update. Szenen, die du schon gesehen hast, findest du im Retro-PC unter „Wiedergabe“. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.`]);

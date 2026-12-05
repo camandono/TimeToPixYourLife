@@ -23,7 +23,7 @@ function fakeSaver(a, { ok = true } = {}) {
       start: o => { window.__sv.calls.push(o); if (!${ok}) return false; window.__sv.run = true; document.body.classList.add('SS3dTextActive'); return true; } }; null`);
 }
 
-test('Freischaltung: erst mit Update 1 (PIXEL-OS 1.0, Story-Tabelle) – Entwicklermodus sofort', () => {
+test('Freischaltung: erst mit Update 1 (Pixel OS 1.0, Story-Tabelle) – Entwicklermodus sofort', () => {
   const a = app();
   for (const [ver, exp] of [[0, false], [1, true], [2, true], [5, true]]) { a.ev(`fwState().ver = ${ver}; null`); assert.equal(J(a, 'saverUnlocked()'), exp, 'ver ' + ver); }
   a.ev(`fwState().ver = 0; S.dev = true; null`); assert.equal(J(a, 'saverUnlocked()'), true, 'DEV');
@@ -68,7 +68,7 @@ test('Gesperrt: Fenster und Start melden die Sperre (kein Schoner vor Update 1)'
   const a = app(); a.ev(`fwState().ver = 0; null`); fakeSaver(a);
   a.ev(`saverModal(); saverStart(); null`);
   assert.notEqual(J(a, `(document.querySelector('#modalRoot h2 span') || {}).textContent || ''`), 'Bildschirmschoner', 'Einstellungsfenster bleibt zu');
-  assert.equal(J(a, '__sv.calls.length'), 0, 'kein Start'); assert.match(J(a, `document.getElementById('toasts').textContent`), /PIXEL-OS 1\.0/);
+  assert.equal(J(a, '__sv.calls.length'), 0, 'kein Start'); assert.match(J(a, `document.getElementById('toasts').textContent`), /Pixel OS 1\.0/);
 });
 
 test('Start: übergibt Text, Bewegung, Tempo und Hinweis an das Bündel; Fenster schließt; Pause blockiert den Knopf nicht', () => {

@@ -42,7 +42,7 @@ Das **Gerät** (Konsole bzw. Ei) braucht während der Entwicklung des Pixelmonst
 ### Fälligkeit genau (Gerät-Logik)
 - Das Gerät hat eine Version `S.fw.ver` (0–5). Update Nr. *n* wird fällig, sobald **irgendein** Pixelmonster die passende Stufe erreicht (*n* = 1…5 ↔ Stufe 2, 4, 6, 8, 9) **und** das Gerät noch unter Version *n* ist.
 - Beispiel: Das erste Pixelmonster stirbt auf Stufe 5 (Gerät v2). Das neue Ei braucht bis Stufe 6 nichts, dann wird Update 3 fällig.
-- Hat das Gerät alle 5 Updates, ist die Funktion erledigt. Danach gibt es nur noch die Anzeige „PIXEL-OS v5.0“ und einen Erfolg.
+- Hat das Gerät alle 5 Updates, ist die Funktion erledigt. Danach gibt es nur noch die Anzeige „Pixel OS v5.0“ und einen Erfolg.
 - Es ist immer nur **ein** Update gleichzeitig fällig. Springt ein Monster über zwei Stufen, folgt das nächste Update direkt nach der Installation.
 - Die Schonfrist (3 Tage) läuft ab Fälligkeit. Urlaubs-/Pausenmodus hält sie an.
 - Gehäuse-Wechsel (Ei ↔ Konsole) ändert nichts an der Version. Es ist „dasselbe Gerät in anderer Form“, nur der Datenträger sieht anders aus.
@@ -73,7 +73,7 @@ Das **Gerät** (Konsole bzw. Ei) braucht während der Entwicklung des Pixelmonst
 ### Installieren
 - Auswählen: Symbol im Zimmer (dieselbe Stelle) **und** Rucksack mit Knopf „Einstecken“ (grün). ✅
 - Einsteck-Animation außen am Gehäuse (Konsole von oben, Ei seitlich), Klick, kurzes Wackeln.
-- **Installationsbildschirm** im LCD (6–8 s): **selbst gezeichnete** grüne Pixel-Hügel, blauer Himmel, weiße Pixelwolken. Das ist eine Anspielung, kein Nachbau des bekannten Fotos und ohne fremdes Logo. Dazu „PIXEL-OS“ plus Version, der typische Balken mit 3 wandernden Blöcken, dann Prozentbalken und Sprüche wie „Treiber für Kuscheln werden installiert …“. Zum Schluss Neustart, das Pixelmonster streckt sich.
+- **Installationsbildschirm** im LCD (6–8 s): **selbst gezeichnete** grüne Pixel-Hügel, blauer Himmel, weiße Pixelwolken. Das ist eine Anspielung, kein Nachbau des bekannten Fotos und ohne fremdes Logo. Dazu „Pixel OS“ plus Version, der typische Balken mit 3 wandernden Blöcken, dann Prozentbalken und Sprüche wie „Treiber für Kuscheln werden installiert …“. Zum Schluss Neustart, das Pixelmonster streckt sich.
 - Ein laufendes Virus-Flackern endet mit der Installation (kurze „Bildschirm wird wieder klar“-Szene).
 
 ### Virus-Flackern (erste Version)

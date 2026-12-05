@@ -46,6 +46,11 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-015 – Story-Tempo über Mindest-Spieltage statt langsamerer Entwicklung (v3.342)
+- **Problem:** Das Audit (docs/27) zeigt: Updates kommen etwa doppelt so schnell wie das Zielbild (Update 1 am 1.–2. Tag).
+- **Lösung:** `STORY_STEPS[].minDay` (3/12/35/70/90); `fwTick` macht ein Update erst fällig, wenn Stufe und Spieltag (`fwPlayDay`, Tag 1 = `S.created`) erreicht sind. `STAGE_XP` bleibt, damit sich das Wachsen des Pixelmons und bestehende Stände nicht ändern.
+- **Entschieden:** Andi am 05.12.2026 (Entscheidungskarte, Option „Mindest-Tage zusätzlich“). Ohne `S.created` und im Entwicklermodus keine Wartezeit.
+
 ## D-014 – Holzpferd: „nie in Fenstern“ heißt „in keinem Fenster außer den genannten Orten“ (v3.335)
 - **Problem:** §6.3 nennt 12 Orte, darunter Statistik, Tagebuch, Erfolge, Einstellungen, Hotel, Fotoalbum und Gameboard – das sind in der App Fenster. Gleichzeitig steht dort „nie in … Fenstern“.
 - **Lösung:** Die genannten Orte sind ausdrücklich erlaubt, jedes andere Fenster (Quest anlegen, Spiele, Bestätigungen, Tutor …) nicht. Erkannt wird der Ort über den Fenstertitel (`modalTitle`), die Reiter (`S.ui.tab`) und den Retro-PC-Zustand (`_rpc`). Öffnet sich über dem Pferd ein anderes Fenster, verschwindet es beim nächsten Takt leise (ohne Belohnung, zählt als Tageserscheinung).

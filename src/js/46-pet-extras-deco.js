@@ -105,7 +105,7 @@ function decoThumb(id) { const cv = document.createElement('canvas'); cv.width =
 
 /* ================= EASTER EGG: BLUESCREEN-STREICH ================= */
 let bsodOn = false;
-function bsodHTML() { return `<div class="bsod" id="bsod"><p>Ein Problem wurde festgestellt. PIXEL-OS wurde heruntergefahren, um Schäden an Ihrem Pixelmonster zu verhindern.</p><p>MONSTER_IRQL_NOT_LESS_OR_EQUAL</p><p>Wenn Sie diesen Fehlerbildschirm zum ersten Mal sehen, starten Sie Ihr Pixelmonster neu. Wenn er erneut angezeigt wird, füttern Sie es und geben Sie ihm eine Umarmung.</p><p>Technische Information:</p><p>*** STOP: 0x000000PX (0xC0FFEE42, 0x0000BEEF, 0xF00D, 0x00000000)</p><p class="blink">Tippen, um neu zu starten_</p></div>`; }
+function bsodHTML() { return `<div class="bsod" id="bsod"><p>Ein Problem wurde festgestellt. Pixel OS wurde heruntergefahren, um Schäden an Ihrem Pixelmonster zu verhindern.</p><p>MONSTER_IRQL_NOT_LESS_OR_EQUAL</p><p>Wenn Sie diesen Fehlerbildschirm zum ersten Mal sehen, starten Sie Ihr Pixelmonster neu. Wenn er erneut angezeigt wird, füttern Sie es und geben Sie ihm eine Umarmung.</p><p>Technische Information:</p><p>*** STOP: 0x000000PX (0xC0FFEE42, 0x0000BEEF, 0xF00D, 0x00000000)</p><p class="blink">Tippen, um neu zu starten_</p></div>`; }
 function mountBsod() { const box = $('#lcdslot'); if (!box || !bsodOn || $('#bsod')) return; box.insertAdjacentHTML('beforeend', bsodHTML()); $('#bsod').onclick = e => { e.stopPropagation(); bsodPrank(); }; }
 function triggerBsod(force) {
   const p = S.pet; if (!p || p.stage === 0 || p.dead) return toast('Dafür braucht es ein geschlüpftes Pixelmonster.');

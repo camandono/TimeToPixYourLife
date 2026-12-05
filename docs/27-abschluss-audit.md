@@ -68,7 +68,9 @@ Annahmen: 5 tägliche Quests (D, C, C, B, E). **Aktiv** = 70 % erledigt, Spiel-&
 | Texte | **Behoben:** Fokus-Ergebnis nannte immer das Limit 60, auch mit Fokus-Lampe (90). |
 | Ausbruch | bleibt Entwicklermodus (O7), DEV-Knopf auf der Finale-Karte. |
 
-## 5. Vorschläge (nicht umgesetzt – Entscheidung Andi)
+## 5. Vorschläge (Entscheidung Andi)
+
+> **Vorschlag 1 umgesetzt (v3.342, Andi):** Mindest-Spieltage 3/12/35/70/90. Neue Update-Tage laut Rechnung: aktiv 3 / 12 / 35 / 70 / 90, gelegentlich 3 / 12 / 37 / 101 / 151. Vorschläge 2–4 offen.
 
 1. **Story-Tempo:** Updates kommen heute viel früher als im Zielbild (Update 1 schon am 1.–2. Tag). Vorschlag: Update n wird erst fällig, wenn die Stufe erreicht ist **und** seit dem ersten Start mindestens 3 / 12 / 35 / 70 / 90 Tage vergangen sind. Die Entwicklung des Pixelmons bleibt dabei unverändert. Alternative: `STAGE_XP` ab Stufe 2 anheben (ändert die ganze Entwicklung).
 2. **Datenträger für gelegentliche Spieler** (Update 3–5 kosten 5–8 Tage Münzen): Preise 160/200/250 auf z. B. 130/150/170 senken oder je Update einen Rabatt, wenn der Code schon lange bereitliegt.

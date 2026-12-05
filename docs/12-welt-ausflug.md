@@ -14,7 +14,7 @@ Code: `src/js/65-welt-ausflug.js` · Stil: `src/css/65-welt-ausflug.css` · Einh
 ## Magischer Port (v3.258, ersetzt die Holztür)
 - Datei `65-welt-portal.js`. Zimmer: `walkPortalDraw(ctx, open, t)` zeichnet das Tor im Pixel-Stil (Mitte `PORTAL_POS`, Tipp-Bereich bleibt `WALK_DOOR`), `walkRoomPetAt` zieht das Pixelmonster als Spirale hinein bzw. lässt es herauspurzeln.
 - Draußen: `walkPortalArrive` öffnet ein echtes Tor über einer freien Fläche (Zustand `portal`), das Pixelmonster fällt heraus und wächst dabei kurz (`walkPortalPopScale`). Heimweg: `walkPortalLeave` öffnet das Tor neben ihm (Zustand `suck`, `walkPortalSuckDraw`), danach Phase `enter` im Zimmer.
-- Freischaltung `portalUnlocked()` (PIXEL-OS 1.0, Entwicklermodus, oder schon einmal draußen gewesen), `portalOn()` beachtet zusätzlich den Schalter „Magischer Port“. Start: Knopf „Port“ unter dem Display oder Ausflug-Fenster. Freischalt-Fenster `portalUnlockShow()` nach Update 1.0.
+- Freischaltung `portalUnlocked()` (Pixel OS 1.0, Entwicklermodus, oder schon einmal draußen gewesen), `portalOn()` beachtet zusätzlich den Schalter „Magischer Port“. Start: Knopf „Port“ unter dem Display oder Ausflug-Fenster. Freischalt-Fenster `portalUnlockShow()` nach Update 1.0.
 
 ## Ablauf (Phasen in `_wk.phase`)
 | Phase | Wo | Was |

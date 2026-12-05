@@ -53,7 +53,7 @@ function simulate(C, T, days = 260) {
 
 test('Level-Kurve und Belohnungs-Regeln aus den Code-Werten (Bericht docs/27)', async () => {
   const a = bootApp(); cleanup.push(a); await a.ready(); await sleep(20);
-  const C = J(a, `({ RANKS, STAGE_XP, PLAY_XP_CAP, STREAK_BONUS_DAYS, STREAK_BONUS_STEP, XP_MULT_CAP, FW_CODE, FW_NEED, FW_PRICE, GAME_COIN_DAY, GK_DAILY_BONUS, HORSE_REW_MAX, FW_STAGES })`);
+  const C = J(a, `({ RANKS, STAGE_XP, PLAY_XP_CAP, STREAK_BONUS_DAYS, STREAK_BONUS_STEP, XP_MULT_CAP, FW_CODE, FW_NEED, FW_PRICE, GAME_COIN_DAY, GK_DAILY_BONUS, HORSE_REW_MAX, FW_STAGES, MIN_DAY: STORY_STEPS.map(s => s.minDay) })`);
   assert.deepEqual(C.FW_STAGES, [2, 4, 6, 8, 9], 'Update-Stufen');
   assert.equal(C.PLAY_XP_CAP, 30); assert.equal(C.GAME_COIN_DAY, 40);
   const res = {};
@@ -66,6 +66,11 @@ test('Level-Kurve und Belohnungs-Regeln aus den Code-Werten (Bericht docs/27)', 
     assert.ok(o.gameShare <= .25, `${k}: Minispiele ≤ 25 % der XP`);
   }
   assert.ok(Math.max(...C.FW_PRICE) <= 4 * res.aktiv.coinsPerDay, 'aktiv: teuerster Datenträger ≤ 4 Tage Münzen (gelegentlich: siehe Bericht, Vorschlag)');
+  // v3.342: Update n kommt am Tag max(Stufe erreicht, minDay) – Zielbild docs/26 §8 (aktiv) als untere Grenze
+  const upd = o => [2, 4, 6, 8, 9].map((s, i) => Math.max(o.stageDay[s] ?? Infinity, C.MIN_DAY[i]));
+  console.log('#   Update-Tage aktiv: ' + upd(res.aktiv).join(' / ') + ' · gelegentlich: ' + upd(res.gelegentlich).join(' / '));
+  assert.deepEqual(C.MIN_DAY, [3, 12, 35, 70, 90], 'Mindest-Tage (Andi, 05.12.2026)');
+  upd(res.aktiv).forEach((d, i) => assert.ok(d >= [3, 12, 35, 70, 90][i], 'aktiv: Update ' + (i + 1) + ' nicht vor dem Zielbild'));
   const horseDay = 5 / 2.5;   // ab Tag 4 ein Pferd alle 2–3 Tage, je 5 Münzen (höchstens HORSE_REW_MAX am Tag)
   console.log(`#   Holzpferd ≈ ${horseDay} Münzen/Tag = ${(horseDay / res.aktiv.coinsPerDay * 100).toFixed(1)} % (aktiv)`);
   assert.ok(horseDay < .03 * res.aktiv.coinsPerDay, 'Holzpferd < 3 % der Tagesmünzen (aktiv)');

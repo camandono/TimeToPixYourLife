@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### A2 – Story-Tempo und „Pixel OS“ (v3.342, ~19:20)
+1. Nach dem Audit · 2. 05.12.2026 · 3. geändert `66-pixel-update.js` (`minDay`, `fwPlayDay`, `fwWaitDays`, Fälligkeit), `69-retro-pc-updater.js` (Anzeige), Schreibweise in 5 Dateien, Tests
+4. Updates kamen zu früh. 7. Mindest-Spieltage (D-015), Schreibweise nach O9.
+9. Updates kommen später, das Pixelmon wächst gleich schnell. Nichts fällt weg.
+10. Rechnung zeigt Update-Tage aktiv 3/12/35/70/90.
+
 ### A – Abschluss-Audit (v3.341, ~00:10)
 1. Abschluss-Audit · 2. 05./06.12.2026 · 3. neu `docs/27-abschluss-audit.md`, `tests/audit-kurve.test.js`; geändert `67-pxy-modus.js` (`pxySafeAt`), `60-focus-snake.js` (Limit-Text)
 4. Kein Gesamtbild der Belohnungen. 7. Rechnung als Test aus den echten Code-Werten, damit sie bei jeder Änderung mitläuft.

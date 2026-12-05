@@ -4,6 +4,11 @@
 
 ---
 
+## v3.342 – Story-Tempo und Schreibweise „Pixel OS“ (05.12.2026)
+
+- **Andis Entscheidung zum Audit:** Update 1–5 werden erst fällig, wenn die Stufe erreicht ist **und** seit dem ersten Start mindestens **3 / 12 / 35 / 70 / 90 Tage** vergangen sind (`STORY_STEPS[].minDay`). Die Entwicklung des Pixelmons bleibt unverändert, Programmcode sammelt sich weiter im Vorrat. Updater und Shop-Feld zeigen „frühestens in n Tagen“. Schon fällige oder installierte Updates bleiben, alte Stände ohne Startdatum und der Entwicklermodus warten nicht.
+- **Schreibweise (O9):** überall „Pixel OS“, in Großbuchstaben-Schirmen „PIXEL OS“ (statt „PIXEL-OS“). „PX-OS“ (System des Retro-PCs) bleibt.
+
 ## v3.341 – Abschluss-Audit der Story (05.12.2026)
 
 - Neu `docs/27-abschluss-audit.md` und `tests/audit-kurve.test.js`: alle XP- und Münzquellen mit Deckeln, Kurve gegen die Update-Stufen aus den Code-Werten, Zusammenspiel der Pixelmon-Funktionen, Vorschläge.

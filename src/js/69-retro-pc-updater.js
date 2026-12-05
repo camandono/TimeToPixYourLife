@@ -18,7 +18,7 @@
    - Vorrang: läuft im Vollbild-Retro-PC (body.rpcopen → Rang „cover“), dahinter ruht alles.
    - Tests: tests/updater.test.js. Diese Datei kommt beim Verkleben vor 69-retro-pc.js: oben keine Konstanten von dort benutzen. */
 const UPD_MS = { insert: 900, burn: 7200, eject: 700, install: 5200, reboot: 1400, sleep: 1700, float: 5200 };
-const UPD_CODE = ['LOAD PIXEL-OS', 'COPY SCHONER.SYS', 'SET CHROM 100', 'POKE 53280,0', 'CALL TEXT.DREHEN', 'WENN MÜDE, DANN SCHONER', 'GOTO 10'];
+const UPD_CODE = ['LOAD PIXEL OS', 'COPY SCHONER.SYS', 'SET CHROM 100', 'POKE 53280,0', 'CALL TEXT.DREHEN', 'WENN MÜDE, DANN SCHONER', 'GOTO 10'];
 const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
@@ -72,10 +72,10 @@ function updRender(scr) {
   const bar = (v, max) => { const k = Math.round(Math.min(1, v / Math.max(1, max)) * 10); return `<span class="updseg">${'<i class="on"></i>'.repeat(k)}${updSegs(10 - k)}</span>`; };
   const row = (ok, t, body) => `<div class="updrow${ok ? ' ok' : ''}"><b>${ok ? '[✓]' : '[ ]'} ${t}</b>${body}</div>`;
   const btn = (id, t, on = true, cls = '') => `<button type="button" class="updbtn ${cls}" data-upd="${id}"${on ? '' : ' disabled'}>${t}</button>`;
-  let h = `<div class="updm"><span class="rhdr">PX> PIXEL-UPDATER</span><div class="updos">PIXEL-OS ${fwOsTag(F.ver)} · PIXEL-VM</div>`;
-  if (_upd.phase === 'done' && _upd.n) h += `<p class="updok">UPDATE ${_upd.n} INSTALLIERT · PIXEL-OS ${fwOs(_upd.n)} ✓</p>${btn('exit', 'ZURÜCK ZUM PIXELMONSTER', true, 'pri')}`;
-  else if (F.ver >= total) h += `<p class="updok">ALLE ${total} UPDATES INSTALLIERT.<br>PIXEL-OS IST TOPAKTUELL ✓</p>`;
-  else if (!n) h += `<p>KEIN UPDATE FÄLLIG.</p><p>NÄCHSTES BEI STUFE ${next} (${esc(STAGE_NAMES[next] || '')}).</p><p>CODE IM VORRAT: ${F.code} ZEILEN</p><p class="updhint">Quests erledigen bringt Programmcode.</p>`;
+  let h = `<div class="updm"><span class="rhdr">PX> PIXEL-UPDATER</span><div class="updos">PIXEL OS ${fwOsTag(F.ver)} · PIXEL-VM</div>`;
+  if (_upd.phase === 'done' && _upd.n) h += `<p class="updok">UPDATE ${_upd.n} INSTALLIERT · PIXEL OS ${fwOs(_upd.n)} ✓</p>${btn('exit', 'ZURÜCK ZUM PIXELMONSTER', true, 'pri')}`;
+  else if (F.ver >= total) h += `<p class="updok">ALLE ${total} UPDATES INSTALLIERT.<br>PIXEL OS IST TOPAKTUELL ✓</p>`;
+  else if (!n) h += `<p>KEIN UPDATE FÄLLIG.</p><p>NÄCHSTES BEI STUFE ${next} (${esc(STAGE_NAMES[next] || '')})${fwWaitDays(F.ver + 1) ? `, FRÜHESTENS IN ${fwWaitDays(F.ver + 1)} TAG${fwWaitDays(F.ver + 1) > 1 ? 'EN' : ''}` : ''}.</p><p>CODE IM VORRAT: ${F.code} ZEILEN</p><p class="updhint">Quests erledigen bringt Programmcode.</p>`;
   else {
     const need = FW_NEED[n - 1], price = FW_PRICE[n - 1];
     h += F.virusSince ? `<p class="updwarn">! VIRUS – DAS DISPLAY FLACKERT, BIS UPDATE ${n} DRAUF IST</p>` : `<p>UPDATE ${n} IST FÄLLIG. OHNE UPDATE KOMMT IN ${esc(fwFmt(fwLeft()).toUpperCase())} EIN VIRUS.${S.petPause ? ' (PAUSE: ZEIT RUHT)' : ''}</p>`;
@@ -219,7 +219,7 @@ function updSaverEnd() {
   if (!sv) { scr.innerHTML = '<div class="updsv"></div>'; sv = scr.querySelector('.updsv'); }
   sv.classList.add('float', 'end');
   const card = document.createElement('div'); card.className = 'updunl';
-  card.innerHTML = `<b>✦ BILDSCHIRMSCHONER ✦</b><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text dreht sich in Chrom über dem ganzen Handy.</p><button type="button" class="updbtn pri" data-upd="saver">JETZT ANSEHEN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
+  card.innerHTML = `<b>✦ BILDSCHIRMSCHONER ✦</b><p>PIXEL OS 1.0 bringt einen 3D-Schoner mit: Dein Text dreht sich in Chrom über dem ganzen Handy.</p><button type="button" class="updbtn pri" data-upd="saver">JETZT ANSEHEN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
   sv.appendChild(card); _upd.after = replay ? 'rep' : 'upd';
   const b = card.querySelector('[data-upd="saver"]'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
@@ -413,7 +413,7 @@ function updPortEnd() {
   let box = scr.querySelector('.updport'); if (!box) { box = document.createElement('div'); box.className = 'updport'; box.innerHTML = '<canvas width="32" height="32" aria-hidden="true"></canvas>'; scr.appendChild(box); updPortAnim(box.firstChild, 1); }
   box.classList.add('end'); const pet = document.querySelector('#rpc .updpet'); if (pet) { pet.classList.remove('scared'); pet.classList.add('curious'); }
   const card = document.createElement('div'); card.className = 'updunl port';
-  card.innerHTML = `<b>✦ MAGISCHER PORT ✦</b><p>Update ${_upd.n} ist schiefgegangen: Ein frecher Trojaner ist eingezogen. Er hat einen Port nach draußen geöffnet – und der bleibt offen.</p><small>PIXEL-OS ${fwOs(_upd.n)} · BESCHÄDIGT</small><button type="button" class="updbtn pri" data-upd="port">PORT AUSPROBIEREN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
+  card.innerHTML = `<b>✦ MAGISCHER PORT ✦</b><p>Update ${_upd.n} ist schiefgegangen: Ein frecher Trojaner ist eingezogen. Er hat einen Port nach draußen geöffnet – und der bleibt offen.</p><small>PIXEL OS ${fwOs(_upd.n)} · BESCHÄDIGT</small><button type="button" class="updbtn pri" data-upd="port">PORT AUSPROBIEREN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
   scr.appendChild(card); _upd.after = _upd.replay ? 'rep' : 'upd';
   try { card.querySelector('[data-upd="port"]').focus({ preventScroll: true }); } catch (e) { logErr('69u:focus2', e); }
 }

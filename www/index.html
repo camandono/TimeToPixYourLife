@@ -7031,7 +7031,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.341';
+const APP_VERSION = '3.342';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -14878,7 +14878,7 @@ function decoThumb(id) { const cv = document.createElement('canvas'); cv.width =
 
 /* ================= EASTER EGG: BLUESCREEN-STREICH ================= */
 let bsodOn = false;
-function bsodHTML() { return `<div class="bsod" id="bsod"><p>Ein Problem wurde festgestellt. PIXEL-OS wurde heruntergefahren, um Schäden an Ihrem Pixelmonster zu verhindern.</p><p>MONSTER_IRQL_NOT_LESS_OR_EQUAL</p><p>Wenn Sie diesen Fehlerbildschirm zum ersten Mal sehen, starten Sie Ihr Pixelmonster neu. Wenn er erneut angezeigt wird, füttern Sie es und geben Sie ihm eine Umarmung.</p><p>Technische Information:</p><p>*** STOP: 0x000000PX (0xC0FFEE42, 0x0000BEEF, 0xF00D, 0x00000000)</p><p class="blink">Tippen, um neu zu starten_</p></div>`; }
+function bsodHTML() { return `<div class="bsod" id="bsod"><p>Ein Problem wurde festgestellt. Pixel OS wurde heruntergefahren, um Schäden an Ihrem Pixelmonster zu verhindern.</p><p>MONSTER_IRQL_NOT_LESS_OR_EQUAL</p><p>Wenn Sie diesen Fehlerbildschirm zum ersten Mal sehen, starten Sie Ihr Pixelmonster neu. Wenn er erneut angezeigt wird, füttern Sie es und geben Sie ihm eine Umarmung.</p><p>Technische Information:</p><p>*** STOP: 0x000000PX (0xC0FFEE42, 0x0000BEEF, 0xF00D, 0x00000000)</p><p class="blink">Tippen, um neu zu starten_</p></div>`; }
 function mountBsod() { const box = $('#lcdslot'); if (!box || !bsodOn || $('#bsod')) return; box.insertAdjacentHTML('beforeend', bsodHTML()); $('#bsod').onclick = e => { e.stopPropagation(); bsodPrank(); }; }
 function triggerBsod(force) {
   const p = S.pet; if (!p || p.stage === 0 || p.dead) return toast('Dafür braucht es ein geschlüpftes Pixelmonster.');
@@ -23502,11 +23502,11 @@ ACHIEVEMENTS.push(['horses12', 'Pferdeflüsterer', 'Alle 12 versteckten Holzpfer
    Ein Zwischenupdate ist eine Zeile mehr: ver fortlaufend, stage aufsteigend. unlock = Schlüssel für storyUnlocked() (66-saga.js),
    show = Fenster nach der Installation, teaser = Vorschau im Update-Feld, os = Pixel-OS-Version danach, fails = Update scheitert (Kapitel 2, Trojaner – Szene ab S4). */
 const STORY_STEPS = [
-  { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver',  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
-  { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port',  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
-  { ver: 3, stage: 6, need: 30, price: 160, name: 'PXY',     os: '3.0', unlock: 'pxy',    scene: 'upd_pxy',    teaser: 'PXY' },
-  { ver: 4, stage: 8, need: 40, price: 200, name: '3DPX',    os: '4.0', unlock: 'dpx',    scene: 'upd_dpx',    teaser: '3DPX' },
-  { ver: 5, stage: 9, need: 50, price: 250, name: 'Finale',  os: '5.0', unlock: 'finale', scene: 'upd_finale' }
+  { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver', minDay: 3,  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
+  { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port', minDay: 12,  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
+  { ver: 3, stage: 6, need: 30, price: 160, name: 'PXY',     os: '3.0', unlock: 'pxy', minDay: 35,    scene: 'upd_pxy',    teaser: 'PXY' },
+  { ver: 4, stage: 8, need: 40, price: 200, name: '3DPX',    os: '4.0', unlock: 'dpx', minDay: 70,    scene: 'upd_dpx',    teaser: '3DPX' },
+  { ver: 5, stage: 9, need: 50, price: 250, name: 'Finale',  os: '5.0', unlock: 'finale', minDay: 90, scene: 'upd_finale' }
 ];
 const FW_STAGES = STORY_STEPS.map(s => s.stage);         // Update n wird fällig bei Stufe FW_STAGES[n-1]
 const FW_NEED = STORY_STEPS.map(s => s.need);            // Codezeilen je Update
@@ -23515,6 +23515,11 @@ const FW_OS0 = '0.9';                                    // Pixel OS vor dem ers
 /* Vorschau im Update-Feld: was das nächste Update freischaltet. Update 2 (Trojaner) und das Finale bleiben eine Überraschung (kein teaser). */
 const fwTeaser = n => { const st = STORY_STEPS[n - 1]; return st && st.teaser ? `<p class="fwl fwteaser">&gt; Update ${n} schaltet frei: ✦ ${st.teaser} ✦</p>` : ''; };
 const fwOsTag = ver => { const st = STORY_STEPS[ver - 1]; return fwOs(ver) + (st && st.fails ? ' · BESCHÄDIGT' : ''); };   // v3.326: nach dem Fehl-Update (Kapitel 2)
+/* v3.342 (Andi, Audit-Vorschlag 1): Update n wird erst fällig, wenn die Stufe erreicht ist UND seit dem ersten Start
+   mindestens minDay Tage vergangen sind (Tag 1 = Tag des ersten Starts, S.created). Die Entwicklung des Pixelmons bleibt unverändert.
+   Ohne S.created (sehr alte Stände) oder im Entwicklermodus gibt es keine Wartezeit. */
+function fwPlayDay() { const c = +((typeof S !== 'undefined' && S && S.created) || 0); return c > 0 ? kDays(fmtD(new Date(c)), dkey()) + 1 : Infinity; }
+function fwWaitDays(n) { const st = STORY_STEPS[n - 1]; if (!st || !st.minDay || (typeof S !== 'undefined' && S && S.dev)) return 0; const d = fwPlayDay(); return d === Infinity ? 0 : Math.max(0, st.minDay - d); }
 const fwOs = ver => { const st = STORY_STEPS[Math.min(ver, STORY_STEPS.length) - 1]; return st ? st.os : FW_OS0; };
 const FW_GRACE_MS = 3 * 86400000;                        // Schonfrist
 const FW_CODE = { E: 1, D: 1, C: 2, B: 3, A: 3, S: 3, resist: 1, foe_win: 5 };
@@ -23546,7 +23551,7 @@ function fwTick() {
     if (!S || !S.settings) return; const F = fwState(), p = S.pet, t = now(), dt = _fwLast ? t - _fwLast : 0; _fwLast = t;
     if (F.due && S.petPause && dt > 0 && dt < 3600000) F.dueAt += dt;          // Pause: Schonfrist ruht
     const n = F.ver + 1;
-    if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1]) {
+    if (!F.due && n <= FW_STAGES.length && p && !p.dead && p.stage >= FW_STAGES[n - 1] && !fwWaitDays(n)) {
       F.due = n; F.dueAt = t; F.virusSince = 0; track('fw_due', { n }); save();
       if (S.ui && S.ui.tab === 'pet') setTimeout(() => petSay([pick(['Hm … mein System ist veraltet. Update?', 'Pling! Ein Pixel-Update ist da. Hilfst du mir?', 'Mein Gerät will ein Update. Tipp mal oben links!']), 'look'], true), 800);
     }
@@ -23604,7 +23609,7 @@ function fwInstallDone(viaRpc) {   // viaRpc (v3.325): der Updater zeigt die Fre
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
   const step = typeof sagaOnInstall === 'function' ? sagaOnInstall(n) : STORY_STEPS[n - 1];   // v3.323: Kapitel + Freischaltung aus der Story-Tabelle
   const failed = !!(step && step.fails);   // v3.326: Update 2 scheitert (Trojaner) – zählt trotzdem als erledigt, sonst bliebe es ewig fällig
-  sfx(failed ? 'no' : 'evolve'); save(); closeModal(); toast(failed ? `Update ${n} fehlgeschlagen – aber ein Magischer Port ist offen!` : `Update ${n} installiert · PIXEL-OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
+  sfx(failed ? 'no' : 'evolve'); save(); closeModal(); toast(failed ? `Update ${n} fehlgeschlagen – aber ein Magischer Port ist offen!` : `Update ${n} installiert · Pixel OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
   if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay([failed ? 'Huch! Was war das für ein Pferd?' : 'Ahh, viel besser! Danke fürs Update!', failed ? 'look' : 'happy'], true), 900); }
   const show = !viaRpc && step && step.show && globalThis[step.show]; if (typeof show === 'function') setTimeout(show, 4200);   // Update 1 → Schoner, Update 2 → Magischer Port
   _fwLast = 0; setTimeout(fwTick, 400); renderView(); return step;
@@ -23739,7 +23744,7 @@ function fwInstallTop(c, t) {
   for (let x = 0; x < W; x++) { const y1 = Math.round(40 + Math.sin(x / 13 + .6) * 4), y2 = Math.round(47 + Math.sin(x / 9 + 2.2) * 3);  // zwei Hügel
     pfxRect(c, x, y1, 1, H - y1, '#3f9a2a'); pfxRect(c, x, y2, 1, H - y2, '#62c43c'); if (x % 7 === 0) pfxPx(c, x, y2 + 2, '#8ae25a'); }
   if (t < 6.2) {
-    const tw = pfxText(c, 'PIXEL-OS', 0, -20, 'k', null); pfxText(c, 'PIXEL-OS', Math.round((W - tw) / 2), 12, '#1a1030', '#ffffff');
+    const tw = pfxText(c, 'PIXEL OS', 0, -20, 'k', null); pfxText(c, 'PIXEL OS', Math.round((W - tw) / 2), 12, '#1a1030', '#ffffff');
     const vs = 'UPDATE ' + n + '.0', vw = pfxText(c, vs, 0, -20, 'k', null); pfxText(c, vs, Math.round((W - vw) / 2), 19, '#ff8fd0', '#1a1030');
     const bx = 18, by = 29, bw = 44; pfxRect(c, bx - 1, by - 1, bw + 2, 7, '#ffffff'); pfxRect(c, bx, by, bw, 5, '#1a1030');
     if (t < 2.6) { const p = red ? 10 : Math.floor(t * 30) % (bw + 12) - 12; for (let k = 0; k < 3; k++) { const x = bx + p + k * 4; if (x >= bx && x + 3 <= bx + bw) pfxRect(c, x, by + 1, 3, 3, '#3fa9ff'); } } // drei wandernde Blöcke
@@ -23795,12 +23800,12 @@ function fwIcon(kind, burned) { // Pixel-Icon des Datenträgers als Bild (gebran
 function fwShopHtml() { // eigenes Feld im Shop-Bereich „Gerät“ (kein normales Item – zählt nicht zur Sammlung)
   const F = fwState(), M = fwMedium(), n = F.due, price = n ? FW_PRICE[n - 1] : 0, next = FW_STAGES[F.ver];
   let body;
-  if (F.ver >= FW_STAGES.length) body = `<p class="fwl">&gt; Alle ${FW_STAGES.length} Updates installiert.</p><p class="fwl ok">&gt; PIXEL-OS ist topaktuell ✓</p>`;
-  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${fwTeaser(F.ver + 1)}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
+  if (F.ver >= FW_STAGES.length) body = `<p class="fwl">&gt; Alle ${FW_STAGES.length} Updates installiert.</p><p class="fwl ok">&gt; Pixel OS ist topaktuell ✓</p>`;
+  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})${fwWaitDays(F.ver + 1) ? ` · frühestens in ${fwWaitDays(F.ver + 1)} Tag${fwWaitDays(F.ver + 1) > 1 ? 'en' : ''}` : ''}</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${fwTeaser(F.ver + 1)}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
   else if (F.ready) body = `<p>${M.n} mit Update ${n}.0 ist gebrannt.</p><button class="btn ok" id="fwshopgo">Einstecken &amp; installieren</button>`;
   else if (F.blank) body = `<p>Leere ${M.n} liegt im Rucksack. Code: ${Math.min(F.code, FW_NEED[n - 1])}/${FW_NEED[n - 1]} Zeilen.</p><button class="btn ok" id="fwshopgo">Zum Update</button>`;
   else body = `<p>Für Update ${n}.0 brauchst du eine leere ${M.n}.</p><button class="btn pri" id="fwshopbuy" ${S.coins < price ? 'disabled' : ''}>Kaufen (${price})</button>`;
-  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">PIXEL-OS ${fwOs(F.ver)}</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
+  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">Pixel OS ${fwOs(F.ver)}</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
 }
 function fwShopBind(root) {
   const b = (root || document).querySelector('#fwshopbuy'), g = (root || document).querySelector('#fwshopgo');
@@ -23812,7 +23817,7 @@ function fwBagHtml() { // Bereich „Gerät“ im Rucksack
   return `<h4 class="sub">Gerät</h4><div class="baglist"><button class="bagit" id="fwbag"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}" width="34"><span class="grow"><b>${t}</b><small>${d}</small></span><i>›</i></button></div>`;
 }
 ACHIEVEMENTS.push(['fw1', 'Erstes Update', 'Ein Pixel-Update selbst installiert', s => (s.stats.fwInstalls || 0) >= 1],
-  ['fw5', 'Topaktuell', 'Gerät auf PIXEL-OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
+  ['fw5', 'Topaktuell', 'Gerät auf Pixel OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
   ['fwclean', 'Virenfrei', 'Ein Update installiert, bevor ein Virus kam', s => (s.stats.fwClean || 0) >= 1],
   ['fwcure', 'Antivirus', 'Einen Virus mit einem Update besiegt', s => (s.stats.fwCured || 0) >= 1]);
 FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', `Dein Gerät (Ei oder Konsole) braucht ${FW_STAGES.length} Updates, fällig bei Stufe ${FW_STAGES.slice(0, -1).join(', ')} und ${FW_STAGES[FW_STAGES.length - 1]}. Update 1 bringt den Bildschirmschoner, Update 3 die PXY, Update 4 3DPX – und Update 2 hat eine Überraschung. Oben links im Zimmer blinkt dann eine Diskette, und unter UPDATE-FUNKTIONEN erscheint der Knopf „Update“. Beides öffnet den Retro-PC im Programm „Updater“. Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und eine leere 5¼″-Diskette (Updater oder Shop → Gerät). Dein Pixelmonster tippt den Code und brennt ihn, du legst die Diskette ein, und die PIXEL-VM installiert das Update. Szenen, die du schon gesehen hast, findest du im Retro-PC unter „Wiedergabe“. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.`]);
@@ -25181,7 +25186,7 @@ function dpxClose() {
   if (typeof saverSysBars === 'function') saverSysBars(false);
 }
 /* ================= BILDSCHIRMSCHONER (v3.265, Wunsch von Andi) =================
-   3D-Text-Schoner mit Chrom-Schrift („Send Pix“ als Standardtext) – Teil von Update 1 (PIXEL-OS 1.0, seit v3.323 – vorher Update 2).
+   3D-Text-Schoner mit Chrom-Schrift („Send Pix“ als Standardtext) – Teil von Update 1 (Pixel OS 1.0, seit v3.323 – vorher Update 2).
    - Knopf „Schoner“ im Bereich UPDATE-FUNKTIONEN (unter den Bedürfnissen), direkt neben „Port“ (updFnList in 43-view-pet.js).
    - Der Schoner liegt über dem GANZEN Handy-Bildschirm (Vollbild, position:fixed am <body>) – nicht im Gerät/LCD. Beenden: antippen, Esc, Zurück-Taste.
    - Der Text ist änderbar (Fenster „Bildschirmschoner“, Einstellungen S.settings.saverText/saverAnim/saverSpeed).
@@ -25232,7 +25237,7 @@ function saverSysBars(hide) {
   } catch (e) { logErr('67:bars', e); }
 }
 function saverStart() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (PIXEL-OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
   if (saverActive()) return;
   if (!saverLoad()) return toast('Der Bildschirmschoner konnte nicht geladen werden.', 3500);
   const c = saverCfg(), sp = SAVER_SPEEDS.find(x => x[0] === c.speed) || SAVER_SPEEDS[1];
@@ -25270,7 +25275,7 @@ function saverStart() {
 }
 
 function saverModal() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (PIXEL-OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
   const c = saverCfg();
   // 3 gespeicherte Presets laden
   const presets = (S.settings.saverPresets && Array.isArray(S.settings.saverPresets)) ? S.settings.saverPresets : ['', '', ''];
@@ -25307,14 +25312,14 @@ function saverModal() {
 function saverUnlockShow() {
   if (!saverUnlocked() || (S.ui && S.ui.saverShown)) return; S.ui.saverShown = 1; save(); sfx('fanfare');
   const body = openModal('Neu freigeschaltet!', `<div class="center">${ic('saver', SAVER_COLS, 96)}
-    <p class="bigtxt">✦ BILDSCHIRMSCHONER ✦</p><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text („${SAVER_TEXT}“, änderbar) dreht sich in Chrom über dem ganzen Handy-Bildschirm.</p>
+    <p class="bigtxt">✦ BILDSCHIRMSCHONER ✦</p><p>Pixel OS 1.0 bringt einen 3D-Schoner mit: Dein Text („${SAVER_TEXT}“, änderbar) dreht sich in Chrom über dem ganzen Handy-Bildschirm.</p>
     <p class="muted">Starten: Knopf „Schoner“ unter den Bedürfnissen, neben dem Port.</p></div>
     <button class="btn ok" id="svtry" style="width:100%">Jetzt ansehen</button><button class="btn" id="svlater" style="width:100%;margin-top:8px">Später</button>`);
   $('#svtry', body).onclick = () => saverStart();
   $('#svlater', body).onclick = () => closeModal();
 }
 
-FAQ.push(['Was ist der Bildschirmschoner?', 'Ab dem ersten Pixel-Update (PIXEL-OS 1.0) gibt es den Knopf „Schoner“ unter den Bedürfnissen, neben dem Port. Er zeigt deinen Text als drehenden Chrom-Schriftzug in 3D über dem ganzen Handy-Bildschirm – ein Bildschirmschoner für dein Telefon. Der Standardtext ist „Send Pix“; im Fenster kannst du Text, Bewegung und Tempo ändern. Beenden: irgendwo tippen oder „Zurück“.']);
+FAQ.push(['Was ist der Bildschirmschoner?', 'Ab dem ersten Pixel-Update (Pixel OS 1.0) gibt es den Knopf „Schoner“ unter den Bedürfnissen, neben dem Port. Er zeigt deinen Text als drehenden Chrom-Schriftzug in 3D über dem ganzen Handy-Bildschirm – ein Bildschirmschoner für dein Telefon. Der Standardtext ist „Send Pix“; im Fenster kannst du Text, Bewegung und Tempo ändern. Beenden: irgendwo tippen oder „Zurück“.']);
 /* ================= PXY-GAMING-ROOM (v3.338, Story S5c · B9) =================
    docs/26-story-konzept.md §3 Kapitel 3, §4 B9. Im PXY-Modus zeigt der Knopf „Gaming-Room“ im Display eine kleine Szene:
    Das Pixelmon sitzt auf einem Gaming-Stuhl vor einem Bildschirm und zockt (kleines Rennspiel läuft), jubelt ab und zu
@@ -26818,7 +26823,7 @@ function logRender(scr) {
    - Vorrang: läuft im Vollbild-Retro-PC (body.rpcopen → Rang „cover“), dahinter ruht alles.
    - Tests: tests/updater.test.js. Diese Datei kommt beim Verkleben vor 69-retro-pc.js: oben keine Konstanten von dort benutzen. */
 const UPD_MS = { insert: 900, burn: 7200, eject: 700, install: 5200, reboot: 1400, sleep: 1700, float: 5200 };
-const UPD_CODE = ['LOAD PIXEL-OS', 'COPY SCHONER.SYS', 'SET CHROM 100', 'POKE 53280,0', 'CALL TEXT.DREHEN', 'WENN MÜDE, DANN SCHONER', 'GOTO 10'];
+const UPD_CODE = ['LOAD PIXEL OS', 'COPY SCHONER.SYS', 'SET CHROM 100', 'POKE 53280,0', 'CALL TEXT.DREHEN', 'WENN MÜDE, DANN SCHONER', 'GOTO 10'];
 const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
@@ -26872,10 +26877,10 @@ function updRender(scr) {
   const bar = (v, max) => { const k = Math.round(Math.min(1, v / Math.max(1, max)) * 10); return `<span class="updseg">${'<i class="on"></i>'.repeat(k)}${updSegs(10 - k)}</span>`; };
   const row = (ok, t, body) => `<div class="updrow${ok ? ' ok' : ''}"><b>${ok ? '[✓]' : '[ ]'} ${t}</b>${body}</div>`;
   const btn = (id, t, on = true, cls = '') => `<button type="button" class="updbtn ${cls}" data-upd="${id}"${on ? '' : ' disabled'}>${t}</button>`;
-  let h = `<div class="updm"><span class="rhdr">PX> PIXEL-UPDATER</span><div class="updos">PIXEL-OS ${fwOsTag(F.ver)} · PIXEL-VM</div>`;
-  if (_upd.phase === 'done' && _upd.n) h += `<p class="updok">UPDATE ${_upd.n} INSTALLIERT · PIXEL-OS ${fwOs(_upd.n)} ✓</p>${btn('exit', 'ZURÜCK ZUM PIXELMONSTER', true, 'pri')}`;
-  else if (F.ver >= total) h += `<p class="updok">ALLE ${total} UPDATES INSTALLIERT.<br>PIXEL-OS IST TOPAKTUELL ✓</p>`;
-  else if (!n) h += `<p>KEIN UPDATE FÄLLIG.</p><p>NÄCHSTES BEI STUFE ${next} (${esc(STAGE_NAMES[next] || '')}).</p><p>CODE IM VORRAT: ${F.code} ZEILEN</p><p class="updhint">Quests erledigen bringt Programmcode.</p>`;
+  let h = `<div class="updm"><span class="rhdr">PX> PIXEL-UPDATER</span><div class="updos">PIXEL OS ${fwOsTag(F.ver)} · PIXEL-VM</div>`;
+  if (_upd.phase === 'done' && _upd.n) h += `<p class="updok">UPDATE ${_upd.n} INSTALLIERT · PIXEL OS ${fwOs(_upd.n)} ✓</p>${btn('exit', 'ZURÜCK ZUM PIXELMONSTER', true, 'pri')}`;
+  else if (F.ver >= total) h += `<p class="updok">ALLE ${total} UPDATES INSTALLIERT.<br>PIXEL OS IST TOPAKTUELL ✓</p>`;
+  else if (!n) h += `<p>KEIN UPDATE FÄLLIG.</p><p>NÄCHSTES BEI STUFE ${next} (${esc(STAGE_NAMES[next] || '')})${fwWaitDays(F.ver + 1) ? `, FRÜHESTENS IN ${fwWaitDays(F.ver + 1)} TAG${fwWaitDays(F.ver + 1) > 1 ? 'EN' : ''}` : ''}.</p><p>CODE IM VORRAT: ${F.code} ZEILEN</p><p class="updhint">Quests erledigen bringt Programmcode.</p>`;
   else {
     const need = FW_NEED[n - 1], price = FW_PRICE[n - 1];
     h += F.virusSince ? `<p class="updwarn">! VIRUS – DAS DISPLAY FLACKERT, BIS UPDATE ${n} DRAUF IST</p>` : `<p>UPDATE ${n} IST FÄLLIG. OHNE UPDATE KOMMT IN ${esc(fwFmt(fwLeft()).toUpperCase())} EIN VIRUS.${S.petPause ? ' (PAUSE: ZEIT RUHT)' : ''}</p>`;
@@ -27019,7 +27024,7 @@ function updSaverEnd() {
   if (!sv) { scr.innerHTML = '<div class="updsv"></div>'; sv = scr.querySelector('.updsv'); }
   sv.classList.add('float', 'end');
   const card = document.createElement('div'); card.className = 'updunl';
-  card.innerHTML = `<b>✦ BILDSCHIRMSCHONER ✦</b><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text dreht sich in Chrom über dem ganzen Handy.</p><button type="button" class="updbtn pri" data-upd="saver">JETZT ANSEHEN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
+  card.innerHTML = `<b>✦ BILDSCHIRMSCHONER ✦</b><p>PIXEL OS 1.0 bringt einen 3D-Schoner mit: Dein Text dreht sich in Chrom über dem ganzen Handy.</p><button type="button" class="updbtn pri" data-upd="saver">JETZT ANSEHEN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
   sv.appendChild(card); _upd.after = replay ? 'rep' : 'upd';
   const b = card.querySelector('[data-upd="saver"]'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
@@ -27213,7 +27218,7 @@ function updPortEnd() {
   let box = scr.querySelector('.updport'); if (!box) { box = document.createElement('div'); box.className = 'updport'; box.innerHTML = '<canvas width="32" height="32" aria-hidden="true"></canvas>'; scr.appendChild(box); updPortAnim(box.firstChild, 1); }
   box.classList.add('end'); const pet = document.querySelector('#rpc .updpet'); if (pet) { pet.classList.remove('scared'); pet.classList.add('curious'); }
   const card = document.createElement('div'); card.className = 'updunl port';
-  card.innerHTML = `<b>✦ MAGISCHER PORT ✦</b><p>Update ${_upd.n} ist schiefgegangen: Ein frecher Trojaner ist eingezogen. Er hat einen Port nach draußen geöffnet – und der bleibt offen.</p><small>PIXEL-OS ${fwOs(_upd.n)} · BESCHÄDIGT</small><button type="button" class="updbtn pri" data-upd="port">PORT AUSPROBIEREN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
+  card.innerHTML = `<b>✦ MAGISCHER PORT ✦</b><p>Update ${_upd.n} ist schiefgegangen: Ein frecher Trojaner ist eingezogen. Er hat einen Port nach draußen geöffnet – und der bleibt offen.</p><small>PIXEL OS ${fwOs(_upd.n)} · BESCHÄDIGT</small><button type="button" class="updbtn pri" data-upd="port">PORT AUSPROBIEREN</button><button type="button" class="updbtn" data-upd="desk">WEITER</button>`;
   scr.appendChild(card); _upd.after = _upd.replay ? 'rep' : 'upd';
   try { card.querySelector('[data-upd="port"]').focus({ preventScroll: true }); } catch (e) { logErr('69u:focus2', e); }
 }
@@ -33371,7 +33376,7 @@ const DEV_PIXEL_CONTENT = [
   { id: 'fx-gewitter', kind: 'animation', group: 'display', title: '⛈️ Pixel-Gewitter', description: 'Himmel wird dunkel, Wolken, Regen, vier Blitze mit Donner (je näher, desto kürzer die Pause). Monster zuckt zusammen, wird beim Einschlag angekokelt, der Regen wäscht den Ruß ab, Regenbogen. Ohne grelle Vollblitze bei „Bewegung reduzieren“.', tags: ['display', 'weather', 'lightning'], runner: 'pfx', handler: 'fx-gewitter', trigger: ['user_request'], weight: 1, cooldown: 900, priority: 2 },
   { id: 'power', kind: 'animation', group: 'display', title: '⚡ Energieüberladung', description: 'Die Konsole überlädt von selbst: erst ein leises Knistern, dann sprühen Funken, Lichtbögen springen über Rahmen, LED und Tasten, das Gehäuse zittert und qualmt – kurze Stille, dann knallt es und der B-Knopf springt aus der Fassung, hüpft davon und schnappt am Ende wieder ein. Außen auf der Konsole, realistisch statt Pixel; das Pixelmon horcht, erschrickt und hustet. Ohne Wackeln und Stroboskop bei „Bewegung reduzieren“.', tags: ['display', 'konsole', 'strom', 'chaos'], runner: 'pfx', handler: 'power', trigger: ['user_request'], weight: 1, cooldown: 900, priority: 2 },
   { id: 'chickens', kind: 'animation', group: 'display', title: '🐔 Hühner-Apokalypse', description: 'Hühner rennen durchs Display und flattern vom oberen Rand herunter, Eier platzen als Spiegeleier am Boden, ein Riesenhuhn stapft durchs Bild und eine Henne brütet auf dem Kopf des Pixelmons.', tags: ['display', 'chaos', 'chickens'], runner: 'pfx', handler: 'chickens', trigger: ['user_request'], weight: 1, cooldown: 900, priority: 2 },
-  { id: 'bsod', kind: 'animation', group: 'display', title: '💙 Bluescreen-Streich', description: 'Easter Egg: Das Display stürzt mit einem blauen Fehlerbildschirm ab („PIXEL-OS wurde heruntergefahren …“). Antippen startet neu – das Pixelmon lacht sich kaputt: Reingelegt! Im Spiel kommt er einmalig in den ersten 30 Minuten nach dem Schlüpfen.', tags: ['display', 'prank', 'easter-egg'], runner: 'display', handler: 'bsod' },
+  { id: 'bsod', kind: 'animation', group: 'display', title: '💙 Bluescreen-Streich', description: 'Easter Egg: Das Display stürzt mit einem blauen Fehlerbildschirm ab („Pixel OS wurde heruntergefahren …“). Antippen startet neu – das Pixelmon lacht sich kaputt: Reingelegt! Im Spiel kommt er einmalig in den ersten 30 Minuten nach dem Schlüpfen.', tags: ['display', 'prank', 'easter-egg'], runner: 'display', handler: 'bsod' },
   { id: 'slime', kind: 'animation', group: 'display', title: '🟢 Schleim-Invasion', description: 'Es tropft von der Menüleiste, sechs bunte Schleimlinge hüpfen von beiden Seiten herein, ein großer Schleim springt dem Pixelmon auf den Kopf und Schleim steigt vom Boden auf – dann schüttelt es alles ab und die Bande hüpft davon. Ohne Wellen bei „Bewegung reduzieren“.', tags: ['display', 'chaos', 'slime'], runner: 'pfx', handler: 'slime', trigger: ['user_request'], weight: 1, cooldown: 900, priority: 2 },
   { id: 'meteors', kind: 'animation', group: 'display', title: '🪨 Meteoriten-Chaos', description: 'Schwere Felsbrocken stürzen fast senkrecht ins Display: erst blinkt eine rote Warnmarke am Boden, dann Einschlag mit Blitz, Staub, Trümmern und einem qualmenden Krater. Zwei Brocken zielen aufs Pixelmon – es springt zur Seite.', tags: ['display', 'space', 'chaos', 'danger'], runner: 'pfx', handler: 'meteors', trigger: ['user_request'], weight: 1, cooldown: 600, priority: 2 },
   { id: 'fx-flut', kind: 'animation', group: 'display', title: '🌊 Bildschirm-Flut', description: 'Regen, Display läuft voll Wasser, Monster „unda the woter“ ruft um Hilfe – mit vielen Luftblasen, Fisch, Strudel, Trockenschütteln. Neigen lässt das Wasser schwappen.', tags: ['display', 'weather', 'water'], runner: 'pfx', handler: 'fx-flood', trigger: ['weather_storm'], weight: 1, cooldown: 900, priority: 2 },

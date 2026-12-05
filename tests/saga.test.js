@@ -72,7 +72,7 @@ test('Update installieren: Update 1 → Schoner-Fenster, Update 2 → Port offen
     saverUnlockShow = () => __shown.push('saver'); portalUnlockShow = () => __shown.push('port'); null`);
   a.ev('fwState().due = 1; fwState().ready = 1; fwInstallDone(); null');
   assert.equal(J(a, 'S.saga.chapter'), 1); assert.equal(J(a, 'saverUnlocked()'), true); assert.equal(J(a, 'portalUnlocked()'), false);
-  assert.match(J(a, `document.getElementById('toasts').textContent`), /Update 1 installiert · PIXEL-OS 1\.0/);
+  assert.match(J(a, `document.getElementById('toasts').textContent`), /Update 1 installiert · Pixel OS 1\.0/);
   a.ev('fwState().due = 2; fwState().ready = 2; fwInstallDone(); null');
   assert.equal(J(a, 'S.saga.chapter'), 2); assert.equal(J(a, 'S.saga.port'), true); assert.equal(J(a, 'portalUnlocked()'), true);
   assert.equal(J(a, 'S.saga.trojan'), true);
