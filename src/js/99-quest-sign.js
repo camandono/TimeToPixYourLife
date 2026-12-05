@@ -57,7 +57,7 @@ function qsGoto(h) {
   };
   let el = show(); if (!el) { S.ui.questCat = 'all'; S.ui.questProj = ''; el = show(); }
   save(); if (!el) return;
-  try { el.scrollIntoView({block: 'center', behavior: pfxReduced() ? 'auto' : 'smooth'}); } catch (e) { logErr('qsign:scroll', e); }
+  try { el.scrollIntoView({block: 'center', behavior: (typeof pfxReduced === 'function' && pfxReduced().uiTrans) ? 'auto' : 'smooth'}); } catch (e) { logErr('qsign:scroll', e); }
   el.classList.remove('qjump'); void el.offsetWidth; el.classList.add('qjump'); sfx('sel');
   // Die Ansicht wird kurz danach evtl. noch einmal neu gebaut (Kopfzeile, Hinweise) – Markierung dann auf die neue Karte übertragen
   const card = () => document.querySelector(`#view [data-hid="${h.id}"]`);

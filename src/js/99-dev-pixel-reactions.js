@@ -303,7 +303,8 @@ Object.assign(PFX_DEFS, {
     },
     back(c, t, a) {
       pfxBackShadow(c, t, a);
-      if (!pfxReduced() && t > 0.3 && t < 3.9 && pfxTick(t, 6) % 3 !== 2) pfxRingBorder(c, 'r', pfxTick(t, 6));
+      const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
+      if (!part && t > 0.3 && t < 3.9 && pfxTick(t, 6) % 3 !== 2) pfxRingBorder(c, 'r', pfxTick(t, 6));
     },
     front(c, t, a) {
       if (t > 0.2 && t < 4.0) { pfxAnger(c, t, a, 1); pfxAnger(c, t + 0.1, a, -1); }

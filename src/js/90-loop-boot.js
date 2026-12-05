@@ -19,7 +19,6 @@ function slowTick() {
   if (p && p.dead && !$('#mod') && S.ui.tab === 'pet' && !$('#newegg')) renderView();
   if (++_tickN % 4 === 0) save();
 }
-/* boot() = Hooks davor → bootCore() → Hooks danach. Neue Start-Erweiterungen: hooks.before('boot', fn) / hooks.after('boot', fn) */
 function boot() { hooks.runBefore('boot'); bootCore(); hooks.runAfter('boot'); }
 function bootCore() {
   try { installFrameLooks(); } catch (e) { logErr('90:22', e); }
@@ -42,6 +41,11 @@ function bootCore() {
   if (!S.pet && !S.onboard) welcome(); else if (!S.pet) eggModal();
   try { fixedApply(); } catch (e) { logErr('90:40', e); } scheduleNotifs(); checkAch(); save();
 }
+
+// Onboarding & Accessibility hooks
+hooks.after('boot', () => { try { onboardingInit(); } catch (e) { logErr('90:onboard', e); } });
+hooks.after('boot', () => { try { a11yInit(); } catch (e) { logErr('90:a11y', e); } });
+
 const lcdCanvas = document.createElement('canvas'); lcdCanvas.width = W; lcdCanvas.height = H;
 function startApp() { load(); setupLCD(lcdCanvas); boot(); APP_READY = true; }
 /* Liegen Ereignisse/Fotos in IndexedDB (async), erst laden, dann starten. Sonst wie früher sofort und synchron. */
@@ -56,6 +60,31 @@ setTimeout(renderLoop, 0); // erst nach dem Laden ALLER Skripte starten: später
 setInterval(slowTick, 15000);
 document.addEventListener('visibilitychange', () => { if (!APP_READY) return; if (!document.hidden) { slowTick(); bgMusic(); } else { stopMusic(); if (S) S.lastActive = now(); saveNow(); try { scheduleNotifs(); } catch (e) { logErr('90:47', e); } } });
 window.addEventListener('pagehide', saveNow);
+
+/* Central cleanup on unload/hide to prevent memory leaks from RAF, intervals, and event listeners */
+let _cleanupDone = false;
+function _cleanupApp() {
+  if (_cleanupDone) return; _cleanupDone = true;
+  // Clear all tracked intervals/timeouts (if any module registers them via _registerTimer)
+  if (window._pyTimers) window._pyTimers.forEach(t => clearTimeout(t));
+  if (window._pyIntervals) window._pyIntervals.forEach(t => clearInterval(t));
+  // Cancel any pending RAF (modules should use lifeStart/pfxStart which handle their own cleanup)
+  if (window._pyRAF) window._pyRAF.forEach(id => cancelAnimationFrame(id));
+  // Clear icon caches to free canvas memory
+  if (typeof _iconCache !== 'undefined' && _iconCache.clear) _iconCache.clear();
+  if (typeof _itemIconCache !== 'undefined' && _itemIconCache.clear) _itemIconCache.clear();
+  // Clear error log save timer
+  if (typeof _errSaveT !== 'undefined') clearTimeout(_errSaveT);
+  // Clear resize timer
+  if (typeof _resizeTimer !== 'undefined') clearTimeout(_resizeTimer);
+  // Clear kbComfort timers
+  if (typeof revT !== 'undefined') clearTimeout(revT);
+}
+window.addEventListener('pagehide', _cleanupApp);
+window.addEventListener('beforeunload', _cleanupApp);
+// Also clean up when tab is hidden for extended period
+document.addEventListener('visibilitychange', () => { if (document.hidden) setTimeout(_cleanupApp, 5 * 60 * 1000); });
+
 try { const CA = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (CA) { CA.addListener('pause', () => { try { saveNow(); } catch (e) { logErr('90:49', e); } }); CA.addListener('resume', () => { try { simulate(); renderTop(); renderView(); } catch (e) { logErr('90:49', e); } }); } } catch (e) { logErr('90:49', e); }
 const firstTouch = () => { if (!APP_READY) return; audio(); bgMusic(); window.removeEventListener('pointerdown', firstTouch); }; window.addEventListener('pointerdown', firstTouch);
 try { if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) window.Capacitor.Plugins.App.addListener('backButton', () => appBack()); } catch (e) { logErr('90:51', e); }

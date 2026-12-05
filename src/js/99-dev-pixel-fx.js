@@ -37,7 +37,25 @@ function pfxTick(t, fps = 12) { return Math.floor(Math.max(0, t) * fps); } // �
 function pfxArc(t, t0, len, h) { // Sprungbogen 0…h (positiv = nach oben); außerhalb [t0,t0+len] → 0
   const k = (t - t0) / len; return k <= 0 || k >= 1 ? 0 : 4 * h * k * (1 - k);
 }
-function pfxReduced() { try { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { logErr('pfx:reduced', e); return false; } }
+function pfxReduced() {
+  try {
+    const sys = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (sys) return {all: true, petIdle: true, uiTrans: true, particles: true, screenShake: true, combatFx: true, destruction: true, saver3d: true, tv: true};
+    const s = (typeof S !== 'undefined' && S.settings) || {};
+    return {
+      all: false,
+      petIdle: s.m_petIdle === false,
+      uiTrans: s.m_uiTrans === false,
+      particles: s.m_particles === false,
+      screenShake: s.m_screenShake === false,
+      combatFx: s.m_combatFx === false,
+      destruction: s.m_destruction === false,
+      saver3d: s.m_3dSaver === false,
+      tv: s.m_tv === false,
+    };
+  } catch (e) { logErr('pfx:reduced', e); return {all: false, petIdle: false, uiTrans: false, particles: false, screenShake: false, combatFx: false, destruction: false, saver3d: false, tv: false}; }
+}
+function pfxReducedAny() { const r = pfxReduced(); return r.all || r.petIdle || r.uiTrans || r.particles || r.screenShake || r.combatFx || r.destruction || r.saver3d || r.tv; }
 const pfxPx = (c, x, y, col) => P(c, x, y, PFX_PAL[col] || col);
 const pfxRect = (c, x, y, w, h, col) => R(c, x, y, w, h, PFX_PAL[col] || col);
 
@@ -165,7 +183,8 @@ function pfxPose(def, elapsed, pet, geo) {
   const out = Object.assign({ dx: 0, dy: 0, mood: null, squash: 0, armsUp: false, step: false }, def.pose ? def.pose(t, { pet, g, room, big: pet.stage >= 4 }) : {});
   if (def.face) { try { Object.assign(out, def.face(t, out)); } catch (e) { logErr('pfx:face', e); } } // v3.130 Gesichtsteile
   def._last = out;
-  if (pfxReduced()) { out.dx = 0; out.dy = 0; out.squash = 0; out.rot = 0; }
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const idle = red && (red.all || red.petIdle);
+  if (idle) { out.dx = 0; out.dy = 0; out.squash = 0; out.rot = 0; }
   out.dy = Math.max(-room, out.dy);                                  // nie in die Menüleiste springen
   const half = def.reach ? Math.max(g.brx, g.rx) : g.brx, minX = def.reach ? half + 1 : g.brx + 4, maxX = def.reach ? 79 - half - 1 : 76 - g.brx; // reach: bis an die Display-Wand (Gehäuse-Effekte)
   out.dx = clamp(Math.round(pet.x) + Math.round(out.dx), minX, maxX) - Math.round(pet.x);

@@ -21,8 +21,11 @@ function baseWeight(st) { return 5 + st * 3; }
    · Uhr zurückgestellt (lastTick liegt mehr als 1 Std. in der Zukunft): nicht bis dahin einfrieren, sondern ab jetzt weiterrechnen.
    · Zufall in stepSim über simRand() – Tests setzen SIM_RNG auf einen festen Startwert. */
 const SIM_STEP = 6e5, SIM_MAX_DAYS = 30, AWAY_SAFE_H = 7 * 24;
-let SIM_RNG = null; // Test-Haken: Funktion () => Zahl in [0,1); null = Math.random
-const simRand = () => SIM_RNG ? SIM_RNG() : Math.random();
+let SIM_RNG = null; // Test-Haken: Funktion () => Zahl in [0,1); null = globaler PRNG
+/* Test-Haken: PRNG state für reproduzierbare Simulationen.
+   In Tests: setGlobalPRNGSeed(fixedValue) vor simulate() oder SIM_RNG = customFn.
+   Im normalen Betrieb: nutzt globalen PRNG (seed = Date.now() beim Start). */
+const simRand = () => SIM_RNG ? SIM_RNG() : _globalPRNG.next();
 function simulate(toT = now()) {
   const p = S.pet; if (!p) return;
   if (p.dead || p.stage === 0 || S.petPause) { p.lastTick = toT; return; } // Pause: Zeit steht still
@@ -85,7 +88,7 @@ function die(p, cause, t = now()) {
 
 /* ================= XP / MÜNZEN / EIGENSCHAFTEN ================= */
 const petLive = p => p && !p.dead && p.stage > 0;
-function addCoins(n, why) { if (!Number.isFinite(+n)) { logErr('coins:nan', String(why || n)); return 0; } n = +n; /* v3.246: nie „NaN Münzen“ */ if (n > 0 && upgUse('muenzmagnet')) n *= 1.05; n = Math.round(n); S.coins += n; if (n > 0) S.stats.coinsEarned += n; return n; }
+function addCoins(n, why) { if (!Number.isFinite(+n)) { logErr('coins:nan', String(why || n)); return 0; } n = +n; /* v3.246: nie „NaN Münzen“ */ if (n > 0 && upgUse('muenzmagnet')) n *= 1.05; n = Math.round(n); S.coins += n; if (n > 0) { S.stats.coinsEarned += n; try { const btn = $('#coinsbtn'); if (btn) { const r = btn.getBoundingClientRect(); microCoinBurst(r.left + r.width / 2, r.top); } } catch (e) { logErr('addCoins:micro', e); } } return n; }
 function takeCoins(n) { n = +n; if (!Number.isFinite(n)) { logErr('coins:take-nan', String(n)); return 0; } /* v3.255 */ const c0 = S.coins; S.coins = Math.max(0, S.coins - Math.max(0, n)); return c0 - S.coins; }
 function gearBonus() { const p = S.pet; if (!p) return 0; return Math.min(0.3, Object.values(p.equip || {}).reduce((a, id) => a + (id && ITEM[id] && ITEM[id].rar ? RAR[ITEM[id].rar].b : 0), 0)); }
 function petPower(p = S.pet) { if (!p || p.stage === 0) return 0; const tl = Object.values(p.traits || {}).reduce((a, x) => a + traitLv(x), 0); return Math.round(p.stage * 100 + tl * 40 + Object.values(p.equip || {}).filter(Boolean).length * 60); }
@@ -99,7 +102,7 @@ function xpAdjust(p, d) {
   return real;
 }
 function xpMult(p) { let m = 1 + gearBonus(); if (has('xpkristall')) m += 0.1; if (p.st.discipline >= 75) m += 0.1; m = Math.min(XP_MULT_CAP, m); if (S.xpBoostUntil > now()) m *= 2; return m; }
-function gainXP(n) { const p = S.pet; if (!petLive(p) || n <= 0) return 0; return xpAdjust(p, Math.round(n * xpMult(p))); }
+function gainXP(n) { const p = S.pet; if (!petLive(p) || n <= 0) return 0; const gained = xpAdjust(p, Math.round(n * xpMult(p))); if (gained > 0) { try { const v = $('#view'); if (v) { const r = v.getBoundingClientRect(); microXpFloat(r.left + 50, r.top + 50, gained); } } catch (e) { logErr('gainXP:micro', e); } } return gained; }
 /* Freundschaft: alle 50 Punkte eine Stufe. v3.256 (Ökonomie-Simulation): Geschenk 20 × Stufe, höchstens BOND_COIN_MAX – vorher unbegrenzt
    (quadratisch wachsend: nach einem Jahr eifrigem Spielen über 200.000 Münzen allein daraus). Jede Stufe zahlt nur EINMAL aus (p.bondPaid),
    auch wenn die Bindung durch Rückgängig kurz darunter fällt und wieder steigt. */

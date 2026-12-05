@@ -119,5 +119,6 @@ test('Bau: Bündel ist genau einmal eingebettet, ohne „</script“; Teaser im 
   const v = fs.readFileSync(path.join(root, 'src', 'vendor', 'sstext3d.min.js'), 'utf8'); assert.doesNotMatch(v, /<\/script/i);
   const upd = fs.readFileSync(path.join(root, 'src', 'js', '66-pixel-update.js'), 'utf8');
   assert.match(upd, /n === 2 && typeof saverUnlockShow === 'function'/); assert.match(upd, /Update 2\.0 schaltet frei: ✦ BILDSCHIRMSCHONER ✦/);
-const back = fs.readFileSync(path.join(root, 'src', 'js', '74-patches-v3.33-v3.50.js'), 'utf8');
-assert.match(back, /function appBack\(\) \{\n  if \(typeof snkBack[^\n]*\n  if \(typeof _cz[^\n]*\n  if \(typeof saverActive === 'function' && saverActive\(\)\) \{ saverStop\(\); return; \}/);});
+  const back = fs.readFileSync(path.join(root, 'src', 'js', '74-patches-v3.33-v3.50.js'), 'utf8');
+  assert.match(back, /function appBack\(\) \{\n  if \(typeof snkBack[^\n]*\n  if \(typeof _cz[^\n]*\n  if \(typeof saverActive === 'function' && saverActive\(\)\) \{ saverStop\(\); return; \}/);
+});

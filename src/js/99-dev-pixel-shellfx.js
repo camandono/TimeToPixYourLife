@@ -139,7 +139,7 @@ function shxSpring(ctx, x, y, w, h, turns = 6) { // Druckfeder (Spirale seitlich
 
 /* ---------- Teilchen ---------- */
 function shxSparks(st, x, y, n, o = {}) {
-  if (!st || st.dead) return; const k = pfxReduced() ? .45 : 1, cnt = Math.max(1, Math.round(n * k)), r = st.rnd;
+  if (!st || st.dead) return; const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles); const k = part ? .45 : 1, cnt = Math.max(1, Math.round(n * k)), r = st.rnd;
   for (let i = 0; i < cnt && st.sp.length < SHX_MAX_SPARKS; i++) {
     const ang = (o.ang == null ? -Math.PI / 2 : o.ang) + (r() - .5) * (o.spread == null ? Math.PI * 2 : o.spread), sp = (o.speed ? o.speed[0] + r() * (o.speed[1] - o.speed[0]) : 160 + r() * 360) * st.g.sc;
     const life = o.life ? o.life[0] + r() * (o.life[1] - o.life[0]) : .4 + r() * .6;
@@ -151,11 +151,11 @@ function shxSmoke(st, x, y, o = {}) {
   st.sm.push({ x, y, vx: ((o.vx == null ? 0 : o.vx) + (r() - .5) * 26) * sc, vy: -(o.up || 34 + r() * 34) * sc, r: (o.r || 9 + r() * 7) * sc, grow: (o.grow || 18 + r() * 14) * sc, age: 0, life: o.life || 1.6 + r() * 1.3, a: o.a == null ? .5 : o.a, tone: o.tone == null ? 70 + Math.floor(r() * 26) : o.tone, ph: r() * 6.28 });
 }
 function shxRing(st, x, y, o = {}) { st.rings.push({ x, y, t0: st.t, dur: o.dur || .5, r1: (o.r || 240) * st.g.sc, w: o.w || 3, a: o.a == null ? .55 : o.a }); }
-function shxFlash(st, x, y, o = {}) { st.flashes.push({ x, y, t0: st.t, dur: o.dur || .22, r: (o.r || 230) * st.g.sc, a: (o.a == null ? .9 : o.a) * (pfxReduced() ? .3 : 1), col: o.col || [190, 220, 255] }); }
+function shxFlash(st, x, y, o = {}) { const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles); st.flashes.push({ x, y, t0: st.t, dur: o.dur || .22, r: (o.r || 230) * st.g.sc, a: (o.a == null ? .9 : o.a) * (part ? .3 : 1), col: o.col || [190, 220, 255] }); }
 function shxArc(st, a, b, o = {}) { // Lichtbogen auf der Oberfläche zwischen zwei Messpunkten (g.hot-Schlüssel) – b = null → springt ins Freie
   st.arcs.push(Object.assign({ a, b, t0: st.t, dur: .18 + st.rnd() * .22, seed: Math.floor(st.rnd() * 1e6), w: 1.5, out: null }, o));
 }
-function shxShake(st, amp) { st.shake = pfxReduced() ? 0 : amp; }
+function shxShake(st, amp) { const red = typeof pfxReduced === 'function' && pfxReduced(); const shake = red && (red.all || red.screenShake); st.shake = shake ? 0 : amp; }
 
 /* ---------- Knopf, der aus dem Gerät springt (echtes Aussehen des Knopfes als fliegende Kopie) ---------- */
 function shxPopLaunch(st, g, idx, o = {}) { // idx = Nummer unter den sichtbaren Knöpfen (g.btnEls)

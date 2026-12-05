@@ -12,7 +12,8 @@
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
   { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
-  { id: 'pixel-hopper', name: 'PIXEL HOPPER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
+  { id: 'pixel-hopper', name: 'PIXEL HOPPER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] },   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
+  { id: 'pixel-pong', name: 'PIXEL PONG', sub: 'Klassiker für zwei – oder gegen das Pixelmonster', libs: [], col: ['#ff6b6b', '#4ecdc4', '#ffe66d'] },  // v3.314: Cartridge-Spiel (LCD)
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 
@@ -59,7 +60,7 @@ function pxyApiExtra(id) {
   return {
     id, mount: pxyMount, petFace: pxyPetFace, petName: () => (S.pet && S.pet.name) || 'Pixelmonster', petLine: () => (S.pet && S.pet.line) || 'glut', rivals: pxyRivals,
     store: pxyStore(id), reward: r => pxyReward(id, r), sound: pxySoundOk, volume: () => clamp(+(S.settings && S.settings.vol) || .7, 0, 1),
-    reduced: () => typeof pfxReduced === 'function' && pfxReduced(), asset: p => PXY_GAME_BASE + id + '/assets/' + p, quit: () => pxyStopGame()
+    reduced: () => { const r = typeof pfxReduced === 'function' && pfxReduced(); return r && (r.all || r.particles); }, asset: p => PXY_GAME_BASE + id + '/assets/' + p, quit: () => pxyStopGame()
   };
 }
 

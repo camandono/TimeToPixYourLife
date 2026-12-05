@@ -67,6 +67,33 @@ Der Fernseher hat eine **Senderliste**. Jede `.mp4` in `src/media/tv/` ist ein S
 4. Alles nativ im 80×64-LCD-Raster zeichnen (`pfxPx`, `pfxRect`, `pfxSpr`, `pfxText`), kein Fullscreen-Canvas-Overlay mehr.
 5. Positionen aus echter Monster-Geometrie (`pfxAnchor`) ableiten.
 6. **Raster-Maße:** 80×64 Pixel. Menüleiste = Zeilen 0–7, Trennlinie = Zeile 8, Zeichenfläche = Zeile `PFX_TOP` (= **9**) bis 63. Obergrenze immer über `PFX_TOP` schreiben, nie als nackte Zahl; volle Flächen `H - PFX_TOP` hoch (55 Zeilen).
-6. `line` (Abschluss-Satz) und `endAnim` (Animation danach) definieren.
-7. `cleanup` für eventuelle DOM-Elemente.
-8. Build + Lint laufen lassen; betroffene Tests nach jeder Änderung, vor der Abgabe die volle Suite `npm run verify` – Pflicht (`docs/01-regeln.md`, Abschnitt 0).
+7. `line` (Abschluss-Satz) und `endAnim` (Animation danach) definieren.
+8. `cleanup` für eventuelle DOM-Elemente.
+9. **Granulare Bewegung respektieren:** In jedem Effekt `const red = pfxReduced(); const part = red && (red.all || red.particles); const shake = red && (red.all || red.screenShake);` nutzen. System-Setting `prefers-reduced-motion` hat Vorrang.
+10. Build + Lint laufen lassen; betroffene Tests nach jeder Änderung, vor der Abgabe die volle Suite `npm run verify` – Pflicht (`docs/01-regeln.md`, Abschnitt 0).
+
+## Granulare Bewegungskontrolle (v3.313+)
+
+Einstellungspfad: **Einstellungen → Animationen & Effekte** (8 Schalter) + **System: „Animationen entfernen“ (Android Bedienungshilfen)**.
+
+| Schalter (`S.settings`) | Pixel-FX Property | Betrifft |
+|---|---|---|
+| `m_petIdle` | `pfxReduced().petIdle` | Leerlauf-Atmung, Blickbewegungen, sanftes Wiegen |
+| `m_uiTrans` | `pfxReduced().uiTrans` | Panel/Tab/Modal-Ein-/Ausblenden (`scrollIntoView({behavior})`) |
+| `m_particles` | `pfxReduced().particles` | Funken, Sternchen, Blasen, Konfetti, Partikel in Effekten |
+| `m_screenShake` | `pfxReduced().screenShake` | Bildschirm-Wackeln (`shxShake`, `view.zapshake`) |
+| `m_combatFx` | `pfxReduced().combatFx` | Arena-Angriffsanimationen, Schadenszahlen, Status-Effekte |
+| `m_destruction` | `pfxReduced().destruction` | Magisches Tor: Zerstörung draußen (Bazooka, Laser, Knabbern) |
+| `m_3dSaver` | `pfxReduced().saver3d` | Three.js-Bildschirmschoner |
+| `m_tv` | `pfxReduced().tv` | Fernsehabend: Video-Rauschen, Scanlinien |
+
+**Abfrage-Muster in Effekten:**
+```js
+const red = typeof pfxReduced === 'function' && pfxReduced();
+const part = red && (red.all || red.particles);
+const shake = red && (red.all || red.screenShake);
+if (part) { /* reduzierte Partikel */ }
+if (shake) { /* kein Wackeln */ }
+```
+
+Der Helper `pfxReducedAny()` prüft, ob **irgendeine** Kategorie reduziert ist.

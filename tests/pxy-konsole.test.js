@@ -10,10 +10,11 @@ const SRC = R('js/67-pxy-konsole.js');
 
 function load(settings, opt = {}) {
   const errs = [];
+  const reducedObj = opt.reduced ? {all: true, petIdle: true, uiTrans: true, particles: true, screenShake: true, combatFx: true, destruction: true, saver3d: true, tv: true} : {all: false, petIdle: false, uiTrans: false, particles: false, screenShake: false, combatFx: false, destruction: false, saver3d: false, tv: false};
   const ctx = {
     S: { settings: settings || {} }, logErr: (w, e) => errs.push([w, e]), track() {}, tone() {}, sfxGain: null, audio: () => false,
     navigator: {}, requestAnimationFrame: () => 1, cancelAnimationFrame() {}, setTimeout, Math, console,
-    pfxReduced: () => !!opt.reduced,
+    pfxReduced: () => reducedObj,
     document: { getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], hidden: false, body: { classList: { add() {}, remove() {} } } }
   };
   vm.createContext(ctx);

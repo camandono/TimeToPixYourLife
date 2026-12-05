@@ -40,6 +40,265 @@ const allMini = () => MINI_QUESTS.filter(m => !(S.miniHidden || []).includes(m.i
 const miniName = id => ((MINI_QUESTS.concat(S.customMini || [])).find(m => m.id === id) || {}).name || id;
 // markMini: die lebende Fassung (mit Beleg S.miniRew) steht in 70-patches-v2.60-v2.83.js – Tests: tests/mini.test.js
 
+/* ================= QUEST-KETTEN (v3.314+) =================
+ * Quest-Ketten sind mehrstufige Quests: eine Haupt-Quest mit mehreren Teilschritten.
+ * Jeder Schritt ist eine eigene Quest (type: 'check' oder 'count'), die nacheinander freigeschaltet wird.
+ * Abschluss der Kette gibt Bonus-XP und -Münzen.
+ * Datenstruktur: h.chain = {steps: [{name, cat, rank, type, target?, unit?, step?}, ...], current: 0, bonusXP, bonusCoins}
+ */
+function chainStart(h) {
+  if (!h.chain || !h.chain.steps || !h.chain.steps.length) return;
+  const step = h.chain.steps[h.chain.current || 0];
+  if (!step) return;
+  const newHabit = {
+    id: uid(), name: step.name, cat: step.cat || h.cat, rank: step.rank || h.rank,
+    type: step.type || 'check', target: step.target, unit: step.unit, step: step.step,
+    days: step.days, rep: step.rep, mini: step.mini, project: h.project,
+    created: dkey(), log: {}, chainParent: h.id, chainIndex: h.chain.current
+  };
+  S.habits.unshift(newHabit);
+  track('chain_start', {parent: h.id, step: h.chain.current, name: step.name});
+  sfx('ok');
+  toast(`🔗 Quest-Kette: <b>${esc(step.name)}</b> freigeschaltet!`);
+  afterChange();
+}
+function chainAdvance(parentId) {
+  const parent = S.habits.find(x => x.id === parentId);
+  if (!parent || !parent.chain) return;
+  const next = (parent.chain.current || 0) + 1;
+  if (next >= parent.chain.steps.length) {
+    // Kette abgeschlossen
+    const bxp = parent.chain.bonusXP || 50, bcoins = parent.chain.bonusCoins || 100;
+    gainXP(bxp); addCoins(bcoins);
+    track('chain_complete', {parent: parentId, xp: bxp, coins: bcoins});
+    sfx('chest');
+    toast(`🏁 Quest-Kette <b>${esc(parent.name)}</b> abgeschlossen! +${bxp} XP · +${bcoins} Münzen`);
+    parent.chainDone = dkey();
+    parent.chain = null; // Kette verbraucht
+  } else {
+    parent.chain.current = next;
+    chainStart(parent);
+  }
+  afterChange();
+}
+function chainCheckOnComplete(h) {
+  if (h.chainParent) {
+    const parent = S.habits.find(x => x.id === h.chainParent);
+    if (parent && parent.chain && parent.chain.current === h.chainIndex) {
+      chainAdvance(h.chainParent);
+    }
+  }
+}
+
+/* ================= MINIGAME MASTERY (v3.314+) =================
+ * Mastery levels per minigame: Bronze (100), Silver (500), Gold (2000), Platinum (5000)
+ * Each level unlocks cosmetic rewards: trails, particle effects, LCD borders
+ * Based on high scores tracked in S.stats
+ */
+const MG_MASTERY = {
+  catch:   {name: 'Pixel-Regen',   stat: 'bestCatch',   thresholds: [100, 500, 2000, 5000]},
+  bridge:  {name: 'Stick Bridge',  stat: 'bestBridge',  thresholds: [50,  200,  800,  2000]},
+  snake:   {name: 'Pixel-Snake',   stat: 'bestSnake',   thresholds: [20,  80,   300,  800]},
+  slice:   {name: 'Pixel-Schnitt', stat: 'bestSlice',   thresholds: [150, 600,  2000, 5000]},
+  doodle:  {name: 'Pixel-Hopser',  stat: 'bestDoodle',  thresholds: [500, 2000, 5000, 10000]},
+};
+const MG_MASTERY_NAMES = ['Bronze', 'Silber', 'Gold', 'Platin'];
+const MG_MASTERY_ICONS = ['🥉', '🥈', '🥇', '💎'];
+const MG_MASTERY_COLORS = ['#cd7f32', '#c0c0c0', '#ffd700', '#e5e4e2'];
+const MG_REWARDS = {
+  catch:   {0: 'trail:drop', 1: 'trail:bubble', 2: 'effect:splash', 3: 'border:water'},
+  bridge:  {0: 'trail:wood', 1: 'trail:leaf', 2: 'effect:bridge', 3: 'border:wood'},
+  snake:   {0: 'trail:scale', 1: 'trail:apple', 2: 'effect:venom', 3: 'border:jungle'},
+  slice:   {0: 'trail:slice', 1: 'trail:juice', 2: 'effect:combo', 3: 'border:kitchen'},
+  doodle:  {0: 'trail:cloud', 1: 'trail:star', 2: 'effect:orbit', 3: 'border:space'},
+};
+
+function mgMasteryLevel(gameId) {
+  const mg = MG_MASTERY[gameId]; if (!mg) return -1;
+  const score = S.stats[mg.stat] || 0;
+  for (let i = mg.thresholds.length - 1; i >= 0; i--) if (score >= mg.thresholds[i]) return i;
+  return -1;
+}
+function mgMasteryProgress(gameId) {
+  const mg = MG_MASTERY[gameId]; if (!mg) return {level: -1, next: 0, pct: 0};
+  const score = S.stats[mg.stat] || 0;
+  const level = mgMasteryLevel(gameId);
+  if (level >= 3) return {level: 3, next: mg.thresholds[3], pct: 100};
+  const next = mg.thresholds[level + 1];
+  const prev = level >= 0 ? mg.thresholds[level] : 0;
+  const pct = next > prev ? Math.round((score - prev) / (next - prev) * 100) : 100;
+  return {level, next, pct: clamp(pct, 0, 100)};
+}
+function mgCheckMastery(gameId, newScore) {
+  const mg = MG_MASTERY[gameId]; if (!mg) return;
+  const oldLevel = mgMasteryLevel(gameId);
+  S.stats[mg.stat] = Math.max(S.stats[mg.stat] || 0, newScore);
+  const newLevel = mgMasteryLevel(gameId);
+  if (newLevel > oldLevel) {
+    // Meisteraufstieg!
+    for (let l = oldLevel + 1; l <= newLevel; l++) {
+      const reward = MG_REWARDS[gameId]?.[l];
+      if (reward) {
+        S.owned['mg_' + gameId + '_' + reward.split(':')[1]] = true;
+        S.seen['mg_' + gameId + '_' + reward.split(':')[1]] = false;
+      }
+      track('mg_mastery', {game: gameId, level: l, name: MG_MASTERY_NAMES[l]});
+    }
+    sfx('fanfare');
+    const name = MG_MASTERY[gameId].name;
+    const lvlName = MG_MASTERY_NAMES[newLevel];
+    const icon = MG_MASTERY_ICONS[newLevel];
+    toast(`${icon} <b>${name}</b>: ${lvlName} erreicht!`, 4000);
+    if (typeof lifeSoon === 'function') lifeSoon('mastery', 800);
+  }
+}
+function mgMasteryHtml(gameId) {
+  const mg = MG_MASTERY[gameId]; if (!mg) return '';
+  const prog = mgMasteryProgress(gameId);
+  if (prog.level < 0) return `<div class="mgm"><span class="muted">Noch nicht gespielt</span></div>`;
+  const lvl = prog.level; const name = MG_MASTERY_NAMES[lvl]; const icon = MG_MASTERY_ICONS[lvl];
+  const color = MG_MASTERY_COLORS[lvl];
+  const nextTxt = lvl >= 3 ? 'MAXIMAL' : `Nächste: ${MG_MASTERY_NAMES[lvl + 1]} (${prog.next} ${mg.stat === 'bestDoodle' ? 'm' : 'Punkte'})`;
+  return `<div class="mgm" style="--mgc:${color}"><div class="mgmhead"><span class="mgmic">${icon}</span><span class="mgmname">${name}</span></div>
+    <div class="mgmbar"><i style="width:${prog.pct}%"></i></div>
+    <div class="mgmtxt"><small>${prog.pct}% · ${nextTxt}</small></div></div>`;
+}
+
+/* ================= SMART QUEST SUGGESTIONS (v3.314+) =================
+ * Analysiert erledigte Quests, Tageszeit, Pixelmon-Bedürfnisse → schlägt 3 kontextuelle Quests vor
+ * Wird angezeigt wenn Quest-Brett leer ist oder über "Vorschläge"-Button
+ */
+const SQ_TEMPLATES = {
+  morning: [
+    {cat: 'health', name: 'Ein Glas Wasser trinken', type: 'check', rank: 'E'},
+    {cat: 'health', name: 'Kurzes Dehnen', type: 'check', rank: 'E'},
+    {cat: 'mind', name: '3 tiefe Atemzüge', type: 'check', rank: 'E'},
+    {cat: 'fit', name: '5 Minuten spazieren', type: 'check', rank: 'D'},
+    {cat: 'food', name: 'Gesundes Frühstück', type: 'check', rank: 'D'},
+  ],
+  day: [
+    {cat: 'learn', name: '15 Minuten lernen/lesen', type: 'check', rank: 'C'},
+    {cat: 'crea', name: 'Etwas Kreatives machen', type: 'check', rank: 'C'},
+    {cat: 'social', name: 'Jemandem schreiben', type: 'check', rank: 'D'},
+    {cat: 'home', name: 'Eine Sache wegräumen', type: 'check', rank: 'D'},
+    {cat: 'fit', name: 'Kurzes Workout', type: 'count', target: 10, unit: 'Min', rank: 'C'},
+  ],
+  evening: [
+    {cat: 'mind', name: 'Tagebuch schreiben', type: 'check', rank: 'D'},
+    {cat: 'health', name: 'Zähne putzen & Pflege', type: 'check', rank: 'E'},
+    {cat: 'social', name: 'Danke sagen / Kontakt pflegen', type: 'check', rank: 'D'},
+    {cat: 'crea', name: 'Entspannung: Musik/Zeichnen', type: 'check', rank: 'D'},
+    {cat: 'home', name: 'Morgen vorbereiten', type: 'check', rank: 'D'},
+  ],
+  lowEnergy: [
+    {cat: 'health', name: 'Ein Glas Wasser', type: 'check', rank: 'E'},
+    {cat: 'mind', name: '3 Atemzüge', type: 'check', rank: 'E'},
+    {cat: 'crea', name: 'Ein Lied hören', type: 'check', rank: 'E'},
+  ],
+  petHungry: [
+    {cat: 'food', name: 'Pixelmonster füttern', type: 'check', rank: 'D'},
+    {cat: 'food', name: 'Kochen für das Pixelmonster', type: 'check', rank: 'C'},
+  ],
+  petTired: [
+    {cat: 'health', name: 'Pixelmonster schlafen legen', type: 'check', rank: 'D'},
+    {cat: 'mind', name: 'Gute-Nacht-Geschichte', type: 'check', rank: 'E'},
+  ],
+  petDirty: [
+    {cat: 'home', name: 'Pixelmonster baden', type: 'check', rank: 'D'},
+    {cat: 'home', name: 'Häufchen wegmachen', type: 'check', rank: 'E'},
+  ],
+  petBored: [
+    {cat: 'crea', name: 'Mit Pixelmonster spielen', type: 'check', rank: 'D'},
+    {cat: 'fit', name: 'Spaziergang mit Pixelmonster', type: 'check', rank: 'C'},
+  ],
+  streak: [
+    {cat: 'fit', name: 'Serie fortsetzen: Bewegung', type: 'check', rank: 'C'},
+    {cat: 'learn', name: 'Serie fortsetzen: Lernen', type: 'check', rank: 'C'},
+  ],
+};
+
+function sqGetTimeBucket() {
+  const h = new Date().getHours();
+  if (h < 11) return 'morning';
+  if (h < 17) return 'day';
+  return 'evening';
+}
+function sqAnalyze() {
+  const p = S.pet;
+  const k = dkey();
+  const doneToday = S.habits.filter(h => doneOn(h, k)).map(h => h.cat);
+  const doneCats = new Set(doneToday);
+  const petNeeds = [];
+  if (p && p.stage > 0 && !p.dead) {
+    if ((p.st?.hunger || 100) < 40) petNeeds.push('petHungry');
+    if ((p.st?.energy || 100) < 30) petNeeds.push('petTired');
+    if ((p.st?.hygiene || 100) < 40) petNeeds.push('petDirty');
+    if ((p.st?.fun || 100) < 40) petNeeds.push('petBored');
+  }
+  const lowEn = lowEnergy();
+  const timeBucket = sqGetTimeBucket();
+  const recentCats = {};
+  const weekAgo = kAdd(k, -7);
+  S.habits.forEach(h => {
+    Object.keys(h.log || {}).forEach(d => {
+      if (d >= weekAgo && d <= k && h.log[d]) recentCats[h.cat] = (recentCats[h.cat] || 0) + 1;
+    });
+  });
+  const topCat = Object.entries(recentCats).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const hasStreak = S.habits.some(h => streakOf(h) >= 3);
+  return {doneCats, petNeeds, lowEn, timeBucket, topCat, hasStreak};
+}
+function sqScoreTemplate(tpl, ctx) {
+  let score = 0;
+  if (ctx.doneCats.has(tpl.cat)) score -= 50; // schon gemacht
+  if (tpl.cat === ctx.topCat) score += 20; // Lieblingskategorie
+  if (ctx.lowEn && tpl.rank === 'E') score += 30; // einfache Quests bei wenig Energie
+  if (ctx.petNeeds.includes('petHungry') && tpl.cat === 'food') score += 40;
+  if (ctx.petNeeds.includes('petTired') && tpl.cat === 'health') score += 30;
+  if (ctx.petNeeds.includes('petDirty') && tpl.cat === 'home') score += 30;
+  if (ctx.petNeeds.includes('petBored') && (tpl.cat === 'crea' || tpl.cat === 'fit')) score += 35;
+  if (ctx.hasStreak && (tpl.cat === 'fit' || tpl.cat === 'learn')) score += 15;
+  // Zeit-Bonus
+  const timeTemplates = SQ_TEMPLATES[ctx.timeBucket] || [];
+  if (timeTemplates.some(t => t.cat === tpl.cat && t.name === tpl.name)) score += 25;
+  // Anti-Duplikat zu heutigen Quests
+  const todayNames = S.habits.filter(h => isSched(h, k)).map(h => h.name.toLowerCase());
+  if (todayNames.includes(tpl.name.toLowerCase())) score -= 100;
+  return score;
+}
+function sqGetSuggestions(count = 3) {
+  const ctx = sqAnalyze();
+  const pool = [
+    ...SQ_TEMPLATES[ctx.timeBucket],
+    ...(ctx.lowEn ? SQ_TEMPLATES.lowEnergy : []),
+    ...ctx.petNeeds.flatMap(n => SQ_TEMPLATES[n] || []),
+  ].filter((tpl, i, arr) => arr.findIndex(t => t.name === tpl.name && t.cat === tpl.cat) === i); // deduplicate
+  return pool.map(tpl => ({...tpl, score: sqScoreTemplate(tpl, ctx)}))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count);
+}
+function sqCreateFromTemplate(tpl) {
+  const h = {
+    id: uid(), name: tpl.name, cat: tpl.cat, rank: tpl.rank,
+    type: tpl.type || 'check', target: tpl.target, unit: tpl.unit, step: tpl.step,
+    days: tpl.days, rep: tpl.rep, mini: tpl.mini, project: '',
+    created: dkey(), log: {}, smartSuggested: true,
+  };
+  S.habits.unshift(h);
+  track('smart_quest_add', {name: tpl.name, cat: tpl.cat, rank: tpl.rank});
+  sfx('ok');
+  toast(`💡 Vorschlag: <b>${esc(tpl.name)}</b> hinzugefügt!`);
+  afterChange();
+}
+function sqShowModal() {
+  const sug = sqGetSuggestions(3);
+  if (!sug.length) return toast('Keine passenden Vorschläge gefunden.');
+  const body = openModal('💡 Quest-Vorschläge', `<p class="muted">Basierend auf Tageszeit, deinem Pixelmonster & deinen Gewohnheiten:</p>
+    <div class="grid2">${sug.map((s, i) => `<button class="shopit" data-sq="${i}">${catIc(CAT[s.cat], 28)}<div class="grow"><b class="px">${esc(s.name)}</b><br><small>${CAT[s.cat]?.short || s.cat} · ${RANKS[s.rank]?.name || s.rank}</small></div></button>`).join('')}</div>
+    <p class="hint center mt">Tippe eine Karte, um sie als Quest anzulegen.</p>`);
+  body.querySelectorAll('[data-sq]').forEach((b, i) => { b.onclick = () => { closeModal(); sqCreateFromTemplate(sug[i]); }; });
+}
+
 /* ================= GEGNER: LOGIK ================= */
 const addictTotal = f => (f.cleanPast || 0) + Math.max(0, kDays(f.runStart, dkey()));
 const addictTarget = f => ADDICT_TIERS[Math.min(f.tier || 0, ADDICT_TIERS.length - 1)] * ((f.tier || 0) >= ADDICT_TIERS.length ? Math.pow(2, f.tier - ADDICT_TIERS.length + 1) : 1);
@@ -89,5 +348,189 @@ function openChest(paid) {
   const cb = openModal('Glückstruhe', chestHtml(coins, loot)); // v3.215: Schatzkammer statt leerer Fläche
   if (cb) cb.addEventListener('click', () => closeModal()); // v3.69: Tippen irgendwo im Truhen-Fenster schließt es
   checkAch(); renderView();
+}
+
+
+/* ================= MICRO-ANIMATIONS (v3.314+) ================= */
+/* Button press scale animation */
+function microBtnPress(el) {
+  if (!el || (typeof pfxReduced === 'function' && pfxReduced().uiTrans)) return;
+  el.classList.add('btn-press');
+  el.addEventListener('animationend', () => el.classList.remove('btn-press'), { once: true });
+}
+
+/* Quest check bounce animation */
+function microQuestBounce(el) {
+  if (!el || (typeof pfxReduced === 'function' && pfxReduced().particles)) return;
+  el.classList.add('quest-bounce');
+  el.addEventListener('animationend', () => el.classList.remove('quest-bounce'), { once: true });
+}
+
+/* Coin burst particle effect */
+function microCoinBurst(x, y, count = 5) {
+  if (typeof pfxReduced === 'function' && pfxReduced().particles) return;
+  const container = document.getElementById('view') || document.body;
+  for (let i = 0; i < count; i++) {
+    const coin = document.createElement('i');
+    coin.className = 'coin-burst';
+    coin.textContent = '💰';
+    coin.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-size:18px;pointer-events:none;z-index:100;--tx:${(Math.random()-0.5)*120}px;--ty:${-30-Math.random()*40}px;`;
+    container.appendChild(coin);
+    coin.addEventListener('animationend', () => coin.remove(), { once: true });
+  }
+}
+
+/* XP number float animation */
+function microXpFloat(x, y, amount) {
+  if (typeof pfxReduced === 'function' && pfxReduced().particles) return;
+  const container = document.getElementById('view') || document.body;
+  const el = document.createElement('span');
+  el.className = 'xp-float';
+  el.textContent = `+${amount} XP`;
+  el.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-family:var(--pf);font-size:16px;color:#5ce1e6;pointer-events:none;z-index:100;text-shadow:1px 1px 0 #000,-1px 0 0 #000;`;
+  container.appendChild(el);
+  el.addEventListener('animationend', () => el.remove(), { once: true });
+}
+
+/* Attach micro-animations to common buttons */
+function microAttachAll() {
+  document.querySelectorAll('button:not(.no-micro), .opt, .chip, .qhbtn, .favrow .tgl, .ngbtn, .qmorebtn').forEach(btn => {
+    btn.addEventListener('mousedown', () => microBtnPress(btn), { passive: true });
+    btn.addEventListener('touchstart', () => microBtnPress(btn), { passive: true });
+  });
+  document.querySelectorAll('.habit .chk, .mini .chk').forEach(chk => {
+    chk.addEventListener('change', () => microQuestBounce(chk.closest('.habit, .mini')), { passive: true });
+  });
+}
+
+/* ================= ONBOARDING TUTORIAL (v3.314+) ================= */
+const ONBOARDING_STEPS = [
+  { id: 'pet', selector: '#nav [data-tab=pet]', title: 'Dein Pixelmonster', text: 'Hier siehst du dein Pixelmonster. Tippe es an, füttere es und spiele mit ihm!', position: 'bottom' },
+  { id: 'quests', selector: '#nav [data-tab=quests]', title: 'Quests', text: 'Erledige tägliche Quests für XP und Münzen. Streaks geben Bonus!', position: 'bottom' },
+  { id: 'draussen', selector: '#nav [data-tab=draussen]', title: 'Draußen', text: 'Schicke dein Monster auf Ausflüge. Es bringt Fotos und Fundstücke mit!', position: 'bottom' },
+  { id: 'arena', selector: '#nav [data-tab=arena]', title: 'Arena', text: 'Kämpfe gegen Bosse. Nutze Elementar-Schwächen für mehr Schaden!', position: 'bottom' },
+  { id: 'shop', selector: '#nav [data-tab=shop]', title: 'Shop', text: 'Kaufe Futter, Spielzeug und Upgrades. Sammle alle Items!', position: 'bottom' },
+  { id: 'settings', selector: '#nav [data-tab=settings]', title: 'Einstellungen', text: 'Passe Animationen, Benachrichtigungen und mehr an.', position: 'bottom' },
+];
+
+function onboardingInit() {
+  if (S.onboardingDone) return;
+  if (!S.onboardingStep) S.onboardingStep = 0;
+  onboardingShowStep();
+}
+
+function onboardingShowStep() {
+  const step = ONBOARDING_STEPS[S.onboardingStep];
+  if (!step) return onboardingComplete();
+
+  const target = document.querySelector(step.selector);
+  if (!target) return onboardingNext();
+
+  // Remove existing
+  document.querySelectorAll('.onboarding-overlay, .onboarding-spotlight').forEach(el => el.remove());
+
+  // Create overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'onboarding-overlay active';
+
+  // Create spotlight
+  const spotlight = document.createElement('div');
+  spotlight.className = 'onboarding-spotlight';
+  const rect = target.getBoundingClientRect();
+  spotlight.style.cssText = `left:${rect.left-4}px;top:${rect.top-4}px;width:${rect.width+8}px;height:${rect.height+8}px;`;
+  document.body.appendChild(spotlight);
+
+  // Create step tooltip
+  const tooltip = document.createElement('div');
+  tooltip.className = `onboarding-step ${step.position}`;
+  tooltip.innerHTML = `
+    <h3>${step.title}</h3>
+    <p>${step.text}</p>
+    <button data-onb-next>Weiter ${S.onboardingStep === ONBOARDING_STEPS.length - 1 ? '✓' : '→'}</button>
+  `;
+  overlay.appendChild(tooltip);
+  document.body.appendChild(overlay);
+
+  // Position tooltip
+  const tipRect = tooltip.getBoundingClientRect();
+  if (step.position === 'bottom') {
+    tooltip.style.left = `${rect.left + rect.width/2 - tipRect.width/2}px`;
+    tooltip.style.top = `${rect.bottom + 12}px`;
+  }
+
+  tooltip.querySelector('[data-onb-next]').addEventListener('click', () => {
+    onboardingNext();
+  });
+}
+
+function onboardingNext() {
+  S.onboardingStep++;
+  if (S.onboardingStep >= ONBOARDING_STEPS.length) {
+    onboardingComplete();
+  } else {
+    onboardingShowStep();
+  }
+}
+
+function onboardingComplete() {
+  document.querySelectorAll('.onboarding-overlay, .onboarding-spotlight').forEach(el => el.remove());
+  S.onboardingDone = true;
+  S.onboardingStep = 0;
+  save();
+  toast('Willkommen bei Pixel You! 🎮');
+}
+
+/* ================= ACCESSIBILITY HELPERS (v3.314+) ================= */
+/* High contrast mode toggle */
+function a11yHighContrast(enabled) {
+  document.body.classList.toggle('high-contrast', enabled);
+  S.settings.highContrast = enabled;
+  save();
+}
+
+/* Text size scaling */
+function a11yTextSize(size) {
+  document.documentElement.classList.remove('text-sm', 'text-lg', 'text-xl');
+  if (size !== 'normal') document.documentElement.classList.add(`text-${size}`);
+  S.settings.textSize = size;
+  save();
+}
+
+/* Reduced data mode */
+function a11yReducedData(enabled) {
+  S.settings.reducedData = enabled;
+  const indicator = document.getElementById('reduced-data-indicator') || (() => {
+    const el = document.createElement('div');
+    el.id = 'reduced-data-indicator';
+    el.className = 'reduced-data-indicator';
+    el.textContent = '📶 Datensparmodus aktiv';
+    document.body.appendChild(el);
+    return el;
+  })();
+  indicator.classList.toggle('visible', enabled);
+  save();
+}
+
+/* Screen reader announcements */
+function a11yAnnounce(message, polite = true) {
+  let region = document.getElementById('a11y-live');
+  if (!region) {
+    region = document.createElement('div');
+    region.id = 'a11y-live';
+    region.setAttribute('role', polite ? 'status' : 'alert');
+    region.setAttribute('aria-live', polite ? 'polite' : 'assertive');
+    region.setAttribute('aria-atomic', 'true');
+    region.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;';
+    document.body.appendChild(region);
+  }
+  region.textContent = '';
+  setTimeout(() => { region.textContent = message; }, 50);
+}
+
+/* Initialize accessibility settings on boot */
+function a11yInit() {
+  if (S.settings.highContrast) a11yHighContrast(true);
+  if (S.settings.textSize && S.settings.textSize !== 'normal') a11yTextSize(S.settings.textSize);
+  if (S.settings.reducedData) a11yReducedData(true);
 }
 

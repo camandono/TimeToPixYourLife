@@ -57,3 +57,16 @@ const hooks = (() => {
     count: n => (B[n] || []).length + (A[n] || []).length,
   };
 })();
+
+/* Central timer/RAF registry for cleanup on unload/hide */
+window._pyTimers = [];
+window._pyIntervals = [];
+window._pyRAF = [];
+
+/* Helpers for modules to register timers/RAF for automatic cleanup */
+function pySetTimeout(fn, ms) { const id = setTimeout(fn, ms); window._pyTimers.push(id); return id; }
+function pySetInterval(fn, ms) { const id = setInterval(fn, ms); window._pyIntervals.push(id); return id; }
+function pyRequestAnimationFrame(fn) { const id = requestAnimationFrame(fn); window._pyRAF.push(id); return id; }
+function pyClearTimeout(id) { clearTimeout(id); const i = window._pyTimers.indexOf(id); if (i >= 0) window._pyTimers.splice(i, 1); }
+function pyClearInterval(id) { clearInterval(id); const i = window._pyIntervals.indexOf(id); if (i >= 0) window._pyIntervals.splice(i, 1); }
+function pyCancelAnimationFrame(id) { cancelAnimationFrame(id); const i = window._pyRAF.indexOf(id); if (i >= 0) window._pyRAF.splice(i, 1); }

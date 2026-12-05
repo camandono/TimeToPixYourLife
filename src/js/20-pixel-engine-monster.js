@@ -23,7 +23,7 @@ function drawSpr(ctx, name, x, y, cols = [], scale = 1, flip = false) {
     ctx.fillStyle = C(map[ch]); ctx.fillRect(x + xx * scale, y + j * scale, scale, scale);
   }
 }
-const _iconCache = new Map();
+const _iconCache = new LRUCache(500);
 function iconCanvas(name, cols, size = 10, scale = 3) {
   if (SPR[name]) size = Math.max(size, SPR[name].length, ...SPR[name].map(r => r.length));
   const key = name + '|' + (cols || []).join(',') + '|' + size + '|' + scale; const hit = _iconCache.get(key); if (hit) return hit;
@@ -36,7 +36,9 @@ function _iconCanvas(name, cols, size, scale) {
 }
 class PixBuf {
   constructor() { this.m = new Map(); }
-  set(x, y, c) { if (c) this.m.set(Math.round(x) + ',' + Math.round(y), c); }
+  static MAX_PIXELS = 50000; // Prevent unbounded growth
+  static _prune(map) { if (map.size > PixBuf.MAX_PIXELS) { const keys = map.keys(); let removed = 0; for (const k of keys) { map.delete(k); if (++removed >= map.size * 0.3) break; } } }
+  set(x, y, c) { if (c) this.m.set(Math.round(x) + ',' + Math.round(y), c); if (this.m.size > PixBuf.MAX_PIXELS) PixBuf._prune(this.m); }
   has(x, y) { return this.m.has(Math.round(x) + ',' + Math.round(y)); }
   del(x, y) { this.m.delete(Math.round(x) + ',' + Math.round(y)); }
   ell(cx, cy, rx, ry, c) { for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) { const dx = (x - cx) / (rx + .35), dy = (y - cy) / (ry + .35); if (dx * dx + dy * dy <= 1) this.set(x, y, c); } }
@@ -57,7 +59,7 @@ class PixBuf {
   line(x0, y0, x1, y1, c, w = 1) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; this.set(x, y, c); if (w > 1) { this.set(x + 1, y, c); this.set(x, y + 1, c); } } }
   outline(c) { const add = []; for (const k of this.m.keys()) { const [x, y] = k.split(',').map(Number); for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) if (!this.m.has((x + dx) + ',' + (y + dy))) add.push([x + dx, y + dy]); } add.forEach(([x, y]) => this.set(x, y, c)); return this; }
   draw(ctx, ox, oy) { for (const [k, c] of this.m) { const i = k.indexOf(','); ctx.fillStyle = C(c); ctx.fillRect(ox + +k.slice(0, i), oy + +k.slice(i + 1), 1, 1); } }
-  merge(o) { for (const [k, c] of o.m) this.m.set(k, c); return this; }
+  merge(o) { for (const [k, c] of o.m) this.m.set(k, c); if (this.m.size > PixBuf.MAX_PIXELS) PixBuf._prune(this.m); return this; }
 }
 
 /* ================= MONSTER ================= */

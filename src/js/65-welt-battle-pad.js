@@ -129,7 +129,7 @@ function btAttack() {
   const o = btPet(), e = btCur(); if (!e) return; if (!o) return btNoPet(); const ts = performance.now();
   if (!btCatOn(e.cat)) { sfx('no'); return btSay(e.cat.kind === 'zerstoerung' ? 'Zerstörung ist ausgeschaltet (Einstellungen → Draußen).' : 'Friedliche Animationen sind ausgeschaltet (Einstellungen).'); }
   if (e.run === 'cz') {
-    if (typeof pfxReduced === 'function' && pfxReduced()) { sfx('no'); return btSay('Bei „Animationen entfernen“ gibt es keine Angriffe.'); }
+    const red = typeof pfxReduced === 'function' && pfxReduced(); if (red && (red.all || red.destruction)) { sfx('no'); return btSay('Bei „Animationen entfernen“ gibt es keine Angriffe.'); }
     if (typeof _cz !== 'undefined' && _cz) { if (!_cz.mini || _cz.restore) { czRestore('user'); return btSay('Erst wird alles wieder heil …'); } sfx('no'); return btSay('Noch dran – gleich wieder.'); }
     if (!btCan(o)) { sfx('no'); return btSay('Erst landen – dann angreifen.'); }
     let tg = null; try { const L = czTargets({ free: false }); tg = btPickTarget(L, o.x, o.y - o.hh / 2, o.dir || 1, taktRect); } catch (er) { logErr('bt:target', er); }

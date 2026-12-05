@@ -97,16 +97,52 @@ async function migrateExtras() {
 /* Schreiben der Extras – von saveNow() aufgerufen. Gibt true zurück, wenn der Aufruf übernommen wurde (Ergebnis kommt asynchron). */
 let _xQueue = Promise.resolve(), _xFailAt = 0, _xDirtyPrev = false, _xPrevBusy = false;
 /* Sicherheitskopie von Ereignissen/Fotos (aus dem bereits geschriebenen Stand, höchstens alle 30 Min., nur nach Änderungen).
-   Wird am Ende von saveNow() im 'idb'-Modus aufgerufen. */
+   Wird am Ende von saveNow() im 'idb'-Modus aufgerufen.
+   v3.313+: Rotation – behält die letzten 5 Versionen mit Zeitstempeln in IndexedDB. */
+const EXTRA_BACKUP_ROTATION_MAX = 5;
 function rotateExtraPrev() {
   if (XMODE !== 'idb' || _xPrevBusy) return;
   const key = KEY; let t0 = 0; try { t0 = +localStorage.getItem(key + '_xprevat') || 0; } catch (e) { logErr('idb:prevat', e); }
   if (t0 && (!_xDirtyPrev || now() - t0 < 30 * 6e4)) return;
   _xPrevBusy = true; _xDirtyPrev = false;
   _xQueue = _xQueue.then(async () => {
-    for (const x of ['_ev', '_ph']) { const v = await idbGet(key + x); if (Array.isArray(v)) await idbPut(key + x + '_prev', v); }
-    localStorage.setItem(key + '_xprevat', String(now()));
+    const nowMs = now();
+    // Bestehende Rotation laden
+    let rotation = [];
+    try { rotation = await idbGet(key + '_rotation'); } catch (e) { rotation = []; }
+    if (!Array.isArray(rotation)) rotation = [];
+    // Aktuelle Daten holen und zur Rotation hinzufügen
+    for (const x of ['_ev', '_ph']) {
+      const v = await idbGet(key + x);
+      if (Array.isArray(v)) {
+        rotation.unshift({ suffix: x, data: v, at: nowMs });
+      }
+    }
+    // Auf Maximum beschränken
+    if (rotation.length > EXTRA_BACKUP_ROTATION_MAX) rotation = rotation.slice(0, EXTRA_BACKUP_ROTATION_MAX);
+    // Speichern
+    await idbPut(key + '_rotation', rotation);
+    // Kompatibilität: _prev = neueste Version
+    for (const x of ['_ev', '_ph']) {
+      const v = await idbGet(key + x);
+      if (Array.isArray(v)) await idbPut(key + x + '_prev', v);
+    }
+    localStorage.setItem(key + '_xprevat', String(nowMs));
   }).catch(e => { _xDirtyPrev = true; logErr('idb:prev', e); }).then(() => { _xPrevBusy = false; });
+}
+
+/* Liste aller rotierten Extras-Backups für die UI */
+async function listExtraBackups() {
+  if (XMODE !== 'idb') return [];
+  try { const r = await idbGet(KEY + '_rotation'); return Array.isArray(r) ? r : []; } catch (e) { return []; }
+}
+
+/* Bestimmtes Extras-Backup aus der Rotation laden */
+async function loadExtraBackup(index) {
+  if (XMODE !== 'idb') return null;
+  const rotation = await listExtraBackups();
+  if (index < 0 || index >= rotation.length) return null;
+  return rotation[index];
 }
 function writeExtraIdb(suffix, value, onOk) {
   const key = KEY + suffix;

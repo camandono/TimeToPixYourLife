@@ -101,9 +101,9 @@ test('Display · Gewitter: Blitze nacheinander, je näher desto kürzer der Donn
     assert.equal(b.end[0], 40); }
   // Einschlag nie direkt auf dem Monster
   const x = w.ev('pfxStormStrikeX({ x: null }, { ox: 20, g: { brx: 8 } })'); assert.ok(Math.abs(x - 20) >= 8, 'neben, nicht auf dem Monster');
-  // Blitzmuster: Vollblitz (3) nur ohne „Bewegung reduzieren“
-  assert.equal(w.ev('pfxReduced = () => false; pfxStormFlash(PFX_STORM_STRIKES[3].t + 0.01).lv'), 3);
-  assert.equal(w.ev('pfxReduced = () => true; pfxStormFlash(PFX_STORM_STRIKES[3].t + 0.01).lv'), 1, 'reduziert: kein greller Vollblitz');
+  // Blitzmuster: Vollblitz (3) nur ohne „Bewegung reduzieren“ (granular: particles)
+  assert.equal(w.ev('pfxReduced = () => ({all: false, particles: false}); pfxStormFlash(PFX_STORM_STRIKES[3].t + 0.01).lv'), 3);
+  assert.equal(w.ev('pfxReduced = () => ({all: true, particles: true}); pfxStormFlash(PFX_STORM_STRIKES[3].t + 0.01).lv'), 1, 'reduziert: kein greller Vollblitz');
   // Wolken ziehen weg, Regenbogen erst danach, Katalog nur manuell
   assert.ok(w.ev('PFX_STORM.bow[0] > PFX_STORM.clear[0]'));
   const cat = src('98-dev-pixel-content.js'); assert.match(cat, /id: 'fx-gewitter'[^\n]*trigger: \['user_request'\]/);

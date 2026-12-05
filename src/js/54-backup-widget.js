@@ -2,6 +2,7 @@
 const capP = n => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[n];
 const isNativeApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const BK_DIR = 'PixelYou';
+const fmtDateTime = t => { const d = new Date(t); return deDate(fmtD(d)) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 function bkCfg() { const B = S.backup || (S.backup = {}); for (const [k, v] of Object.entries({auto: 'weekly', last: 0, keep: 6, file: '', err: '', where: ''})) if (B[k] === undefined) B[k] = v; return B; }
 function backupText() { return JSON.stringify({app: 'pixelyou', v: 2, at: now(), data: S}); }
 /** Inhalt für Datei/Teilen/Code: mit eingerichtetem Backup-Passwort verschlüsselt (37-krypto.js, v3.255), sonst wie bisher Klartext-JSON */
@@ -128,7 +129,11 @@ function backupPanelHTML() {
       <p class="hint">Die Dateien landen im Handy-Ordner <b>Dokumente/PixelYou</b> und bleiben auch erhalten, wenn die App gelöscht wird${bkEncOn() ? ' – verschlüsselt' : ' – <b>unverschlüsselt</b> (siehe Verschlüsselung)'}. Die ${B.keep} neuesten werden behalten.</p>` : ''}
     <div class="devgrid">${nat ? '<button class="btn pri" id="bknow">💾 Jetzt sichern</button>' : ''}<button class="btn" id="bkshare">${nat ? '📤 Teilen (Drive, Mail…)' : '📋 Backup-Code kopieren'}</button><button class="btn" id="bkfile">📂 Aus Datei laden</button><button class="btn" id="simp">⌨️ Code einfügen</button></div>
     <div class="devgrid mt"><button class="btn sm" id="errlog">🪲 Fehlerprotokoll kopieren</button>${hasRescued() ? '<button class="btn sm" id="rescued">🛟 Geretteten Stand kopieren</button>' : ''}</div>
-    <div id="bk"></div></div>`;
+    <div id="bk"></div></div>
+    <div class="panel" style="margin:0 0 10px"><h3>SICHERUNGS-VERSIONEN</h3>
+      <div id="rotCore"><small class="muted">Lädt …</small></div>
+      <div id="rotExtra"><small class="muted">Lädt …</small></div>
+    </div>`;
 }
 function bindBackupPanel(body, rerender) {
   fillStorageInfo(body); bindBkCryptPanel(body, rerender);
@@ -139,6 +144,72 @@ function bindBackupPanel(body, rerender) {
   on2('#errlog', () => copyText(errLogText(), 'Fehlerprotokoll kopiert – schick es mir bei Problemen.'));
   on2('#rescued', () => copyText(rescuedText(), 'Geretteter Stand kopiert – an einen sicheren Ort einfügen.'));
   on2('#simp', () => { $('#bk').innerHTML = `<textarea rows="4" id="bkin" placeholder="Backup-Code oder Datei-Inhalt hier einfügen"></textarea><button class="btn pri mt" id="bkgo">Wiederherstellen</button>`; $('#bkgo').onclick = () => bkOpenText($('#bkin').value, ''); });
+
+  // Rotations-Backups laden und anzeigen
+  fillRotationInfo(body);
+}
+async function fillRotationInfo(body) {
+  const coreEl = body.querySelector('#rotCore');
+  const extraEl = body.querySelector('#rotExtra');
+  if (!coreEl || !extraEl) return;
+
+  // Core (localStorage) Rotation
+  try {
+    const coreRotation = listPrevBackups ? listPrevBackups() : [];
+    if (coreRotation.length) {
+      coreEl.innerHTML = '<b>📦 Kern-Daten (localStorage)</b><small class="muted">Die letzten 5 automatischen Sicherungen des Spielstands</small>' +
+        coreRotation.map((b, i) => `<div class="rotitem"><span>${i === 0 ? '⭐ ' : ''}${esc(fmtDateTime(b.at))}</span><button class="btn sm" data-rotcore="${i}">Laden</button></div>`).join('');
+      coreEl.querySelectorAll('[data-rotcore]').forEach(btn => {
+        btn.onclick = async () => {
+          const idx = +btn.dataset.rotcore;
+          const data = loadPrevBackup ? loadPrevBackup(idx) : null;
+          if (data) {
+            if (confirm('Kern-Daten aus dieser Sicherung wiederherstellen? Der aktuelle Stand wird vorher gesichert.')) {
+              restoreBackup(data);
+            }
+          } else toast('Sicherung konnte nicht geladen werden.');
+        };
+      });
+    } else {
+      coreEl.innerHTML = '<b>📦 Kern-Daten (localStorage)</b><small class="muted">Noch keine automatischen Sicherungen vorhanden.</small>';
+    }
+  } catch (e) {
+    logErr('rotCore', e);
+    coreEl.innerHTML = '<b>📦 Kern-Daten (localStorage)</b><small class="muted">Fehler beim Laden.</small>';
+  }
+
+  // Extra (IndexedDB) Rotation
+  try {
+    if (typeof listExtraBackups === 'function') {
+      const extraRotation = await listExtraBackups();
+      if (extraRotation.length) {
+        extraEl.innerHTML = '<b>🗄️ Fotos & Verlauf (IndexedDB)</b><small class="muted">Die letzten 5 automatischen Sicherungen von Ereignissen und Fotos</small>' +
+          extraRotation.map((b, i) => `<div class="rotitem"><span>${i === 0 ? '⭐ ' : ''}${esc(fmtDateTime(b.at))} · ${b.suffix === '_ev' ? 'Ereignisse' : 'Fotos'} (${b.data.length} Einträge)</span><button class="btn sm" data-rotextra="${i}">Laden</button></div>`).join('');
+        extraEl.querySelectorAll('[data-rotextra]').forEach(btn => {
+          btn.onclick = async () => {
+            const idx = +btn.dataset.rotextra;
+            const backup = await loadExtraBackup(idx);
+            if (backup && backup.data) {
+              if (confirm(`${backup.suffix === '_ev' ? 'Ereignisse' : 'Fotos'} aus dieser Sicherung wiederherstellen?`)) {
+                const key = KEY + backup.suffix;
+                await idbPut(key, backup.data);
+                saveNow();
+                toast(`${backup.suffix === '_ev' ? 'Ereignisse' : 'Fotos'} wiederhergestellt.`);
+                rerender();
+              }
+            } else toast('Sicherung konnte nicht geladen werden.');
+          };
+        });
+      } else {
+        extraEl.innerHTML = '<b>🗄️ Fotos & Verlauf (IndexedDB)</b><small class="muted">Noch keine automatischen Sicherungen vorhanden (läuft erst nach Änderungen, max. alle 30 Min.).</small>';
+      }
+    } else {
+      extraEl.innerHTML = '<b>🗄️ Fotos & Verlauf (IndexedDB)</b><small class="muted">IndexedDB nicht verfügbar.</small>';
+    }
+  } catch (e) {
+    logErr('rotExtra', e);
+    extraEl.innerHTML = '<b>🗄️ Fotos & Verlauf (IndexedDB)</b><small class="muted">Fehler beim Laden.</small>';
+  }
 }
 
 /* ----- Widget auf dem Startbildschirm ----- */

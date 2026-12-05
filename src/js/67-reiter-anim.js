@@ -37,7 +37,8 @@ function raBoom(st, x, y, size, src) {
   const bits = []; if (src && src.width) { const n = 4, sw = src.width / n, sh = src.height / n, cs = size / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) bits.push({ sx: i * sw, sy: j * sh, sw, sh, x: x + (i - 1.5) * cs, y: y + (j - 1.5) * cs, vx: (i - 1.5) * (120 + Math.random() * 150), vy: (j - 1.5) * 100 - 170 - Math.random() * 120, r: (Math.random() - .5) * 14 }); }
   st.boom = { x, y, size, src, bits, t0: performance.now(), word: pick(typeof WALK_ZAP_BOOM !== 'undefined' ? WALK_ZAP_BOOM : ['BUMM!']) };
   raPuff(st, x, y, 36, ['#ffe14f', '#ff8fc7', '#ffffff', '#5ce1e6', '#ff3d6d', '#ff8a00'], 160); raSnd('shatter');
-  if (!(typeof pfxReduced === 'function' && pfxReduced())) { const v = document.getElementById('view'); if (v) { v.classList.remove('zapshake'); void v.offsetWidth; v.classList.add('zapshake'); setTimeout(() => v.classList.remove('zapshake'), 420); } }
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const shake = red && (red.all || red.screenShake);
+  if (!shake) { const v = document.getElementById('view'); if (v) { v.classList.remove('zapshake'); void v.offsetWidth; v.classList.add('zapshake'); setTimeout(() => v.classList.remove('zapshake'), 420); } }
 }
 function raBoomDraw(c, st, ts) {
   const B = st.boom; if (!B) return; const e = (ts - B.t0) / 1000, k = st.k; if (e > 1.4) { st.boom = null; return; }
@@ -239,7 +240,8 @@ function raClean(user) {
    an die Gehäuseform geschnitten (border-radius: inherit + overflow), nur transform-Animation, räumt sich nach 1,6 s selbst weg. */
 function raShine(sweep = true) {
   const dv = document.querySelector('.device'); if (!dv) return; dv.classList.remove('shiny'); dv.style.removeProperty('--shine');   // Altlast (v3.204–v3.241) entfernen
-  if (!sweep || (typeof pfxReduced === 'function' && pfxReduced())) return;
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
+  if (!sweep || part) return;
   const old = dv.querySelector('.raglint'); if (old) old.remove();
   const g = document.createElement('i'); g.className = 'raglint'; g.setAttribute('aria-hidden', 'true'); g.innerHTML = '<b></b>'; dv.appendChild(g); setTimeout(() => g.remove(), 1700);
 }

@@ -125,9 +125,9 @@ function polStick(c, P) {
 
 /* ---------- Blitz über den ganzen Bildschirm ---------- */
 function polFlash() {
-  const red = typeof pfxReduced === 'function' && pfxReduced(), f = document.createElement('div'); f.id = 'polflash'; f.className = 'polflash' + (red ? ' soft' : '');
+  const red = typeof pfxReduced === 'function' && pfxReduced(), reduced = red && (red.all || red.particles), f = document.createElement('div'); f.id = 'polflash'; f.className = 'polflash' + (reduced ? ' soft' : '');
   document.body.appendChild(f); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('go'))); setTimeout(() => f.remove(), 900);
-  sfx('shutter'); if (!red && S.settings.vib && navigator.vibrate) try { navigator.vibrate(25); } catch (e) { logErr('57:vib', e); }
+  sfx('shutter'); if (!reduced && S.settings.vib && navigator.vibrate) try { navigator.vibrate(25); } catch (e) { logErr('57:vib', e); }
 }
 
 /* ---------- Pixel-FX: Kamera, Blitz, Foto im LCD ---------- */

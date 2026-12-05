@@ -804,7 +804,7 @@ function walkZapDraw(c, o, ts, b, px, py) {
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const dx = i - 1.5, dy = j - 1.5; Z.bits.push({ sx: i * 12, sy: j * 12, x: Z.x + dx * cs, y: Z.y + dy * cs, vx: dx * (120 + Math.random() * 160) + (Math.random() - .5) * 80, vy: dy * 110 - 160 - Math.random() * 140, r: (Math.random() - .5) * 14 }); }
     walkPuff(o, Z.x, Z.y, 40, ['#ffe14f', '#ff8fc7', '#ffffff', '#5ce1e6', '#ff3d6d', '#ff8a00']); for (let i = 0; i < 10; i++) o.fx.push({ x: Z.x + (Math.random() - .5) * S0 * .6, y: Z.y + (Math.random() - .5) * S0 * .4, vx: (Math.random() - .5) * 40, vy: -20 - Math.random() * 30, g: -10, life: .9 + Math.random() * .5, c: i % 2 ? '#8a8aa0' : '#b9b9cc' });
     walkSnd('shatter', true); S.stats.zaps = (S.stats.zaps || 0) + 1; if (typeof checkAch === 'function') checkAch();
-    if (!(typeof pfxReduced === 'function' && pfxReduced())) { const v = document.getElementById('view'); if (v) { v.classList.remove('zapshake'); void v.offsetWidth; v.classList.add('zapshake'); setTimeout(() => v.classList.remove('zapshake'), 420); } }
+    const red = typeof pfxReduced === 'function' && pfxReduced(); if (!(red && (red.all || red.screenShake))) { const v = document.getElementById('view'); if (v) { v.classList.remove('zapshake'); void v.offsetWidth; v.classList.add('zapshake'); setTimeout(() => v.classList.remove('zapshake'), 420); } }
   }
   if (!Z.shared && Z.bits.length && t >= T.boom) {                                                            // Brocken fliegen, drehen, fallen
     const e = t - T.boom; c.save(); c.globalAlpha = Math.max(0, 1 - e / 1.3);

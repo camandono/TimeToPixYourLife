@@ -1,0 +1,7 @@
+{
+  "id": "pixel-pong",
+  "name": "PIXEL PONG",
+  "author": "Andi (camandono)",
+  "libs": [],
+  "entry": "src/pxy-main.js"
+}

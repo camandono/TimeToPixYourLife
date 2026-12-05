@@ -821,7 +821,8 @@ function pfxStormState() { const st = _pfx; if (!st) return null; if (!st.storm)
 function pfxStormFlash(t) { // aktuelle Blitzhelligkeit 0…3 (bei reduzierter Bewegung höchstens 1)
   let lv = 0, cur = -1, idx = -1;
   PFX_STORM_STRIKES.forEach((s, i) => { const k = Math.floor((t - s.t) * 14), pat = PFX_STORM_FLASH[s.kind]; if (k >= 0 && k < pat.length) { lv = Math.max(lv, pat[k]); cur = i; idx = k; } });
-  return { lv: pfxReduced() ? Math.min(lv, 1) : lv, i: cur, idx };
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
+  return { lv: part ? Math.min(lv, 1) : lv, i: cur, idx };
 }
 function pfxStormReact(t) { // läuft gerade eine Donner-Reaktion? → { kind, u } (Sekunden seit Donner)
   for (const s of PFX_STORM_STRIKES) { const u = t - s.t - s.delay, len = { far: 0.5, mid: 0.6, near: 0.9, hit: 0 }[s.kind]; if (u >= 0 && u < len) return { kind: s.kind, u }; }
@@ -1172,7 +1173,8 @@ function pfxGltAmt(t) { // Stärke des Fehlers 0…1
 }
 function pfxGltSweepY(t) { const P = PFX_GLT; return t < P.reboot ? PFX_TOP : t >= P.clean ? H : PFX_TOP + Math.round((H - PFX_TOP) * (t - P.reboot) / (P.clean - P.reboot)); } // Neustart-Balken
 function pfxGltSlices(c, t, amt, y0) { // Streifen des fertigen Frames seitlich verschieben (nur unterhalb von y0, nie in der Menüleiste)
-  const st = _pfx; if (!st || amt <= 0 || pfxReduced() || !c || !c.canvas) return;
+  const st = _pfx; const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
+  if (!st || amt <= 0 || part || !c || !c.canvas) return;
   if (!st.gltSnap) { st.gltSnap = document.createElement('canvas'); st.gltSnap.width = W; st.gltSnap.height = H; }
   const snap = st.gltSnap, sc = snap.getContext('2d'), top = Math.max(PFX_TOP, y0); if (!sc || top >= H - 1) return;
   sc.clearRect(0, 0, W, H); sc.drawImage(c.canvas, 0, 0);
@@ -1343,7 +1345,7 @@ function pfxTvNoSignal(T) { // Datei fehlt/nicht abspielbar: flackerndes, leicht
   const cx = cv.getContext('2d'); T.snow = { cx, id: cx ? cx.createImageData(96, 72) : null, k: -1 };
 }
 function pfxTvSnow(T, t) { // alle 1/14 s neue Körnung, warm-sandig getönt, Helligkeit schwankt leicht
-  const sn = T.snow; if (!sn || !sn.id) return; const k = pfxReduced() ? 0 : pfxTick(t, 14); if (k === sn.k) return; sn.k = k;
+  const sn = T.snow; if (!sn || !sn.id) return; const red = typeof pfxReduced === 'function' && pfxReduced(); const tv = red && (red.all || red.tv); const k = tv ? 0 : pfxTick(t, 14); if (k === sn.k) return; sn.k = k;
   const d = sn.id.data, fl = 0.85 + Math.random() * 0.3;
   for (let i = 0; i < d.length; i += 4) { const v = (35 + Math.random() * 170) * fl; d[i] = Math.min(255, v); d[i + 1] = Math.min(255, v * 0.94); d[i + 2] = Math.min(255, v * 0.78); d[i + 3] = 255; }
   sn.cx.putImageData(sn.id, 0, 0);
@@ -1358,7 +1360,7 @@ function pfxTvMount(st, T) {
   const box = document.querySelector('#lcdslot'); if (!box) return false;
   if (!T.ov) {
     const ov = document.createElement('div'), scr = document.createElement('div'), v = document.createElement('video'), sc = document.createElement('div'), fr = document.createElement('canvas'), hz = pfxTvHole(4 / 3);
-    ov.className = 'fxtv'; scr.className = 'tvscr' + (pfxReduced() ? '' : ' on'); sc.className = 'tvscan'; fr.className = 'tvframe'; fr.width = W; fr.height = H;
+    ov.className = 'fxtv'; const red = typeof pfxReduced === 'function' && pfxReduced(); const tv = red && (red.all || red.tv); scr.className = 'tvscr' + (tv ? '' : ' on'); sc.className = 'tvscan'; fr.className = 'tvframe'; fr.width = W; fr.height = H;
     v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.loop = false; v.disablePictureInPicture = true;
     v.addEventListener('loadedmetadata', () => { if (T.v !== v || !(v.videoWidth > 0 && v.videoHeight > 0)) return; T.hole = pfxTvHole(v.videoWidth / v.videoHeight); pfxTvBox(scr, T.hole); pfxTvFrame(fr, T.hole); }); // Rahmen an das Videoformat anpassen
     v.addEventListener('error', () => { if (T.v !== v) return; T.fail = true; pfxTvNoSignal(T); });

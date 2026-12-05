@@ -103,10 +103,10 @@ function pfxWurmPixel(c, t, A) { // Pixel-Wurm (Kopf + 7 Glieder), ab 6,2 s gro�
    Läuft als oberste LCD-Ebene (def.top → pfxTopLayer), also NACH Menüleiste, Upgrades, Spielzeug und Besucher. */
 function pfxWurmBlack(c, t, A) {
   const P = PFX_WURM; if (t < P.eatEnd || t >= P.dark) return; // aus bleibt der Bildschirm bis zum Schluss (Schnapp → dunkel → alles heil)
-  const red = pfxReduced(), tk = pfxTick(t, 18), rnd = pfxRng(tk * 17 + 3), black = (x, y, w, h) => pfxRect(c, x, y, w, h, '#000000');
+  const red = typeof pfxReduced === 'function' && pfxReduced(), tk = pfxTick(t, 18), rnd = pfxRng(tk * 17 + 3), black = (x, y, w, h) => pfxRect(c, x, y, w, h, '#000000');
   if (t < P.off) { // Flackern: erst einzelne Störbänder, dann immer öfter ganze Bilder schwarz
     const k = (t - P.eatEnd) / (P.off - P.eatEnd);
-    if (red) { c.save(); c.fillStyle = `rgba(0,0,0,${(k * .9).toFixed(3)})`; c.fillRect(0, 0, W, H); c.restore(); return; }
+    if (red && (red.all || red.particles)) { c.save(); c.fillStyle = `rgba(0,0,0,${(k * .9).toFixed(3)})`; c.fillRect(0, 0, W, H); c.restore(); return; }
     if (rnd() < .12 + .8 * k * k) { black(0, 0, W, H); if (rnd() < .5) pfxRect(c, 0, Math.floor(rnd() * H), W, 1, PFX_WURM_GLITCH[Math.floor(rnd() * 4)]); return; }
     const n = 2 + Math.round(k * 5); for (let i = 0; i < n; i++) { const y = Math.floor(rnd() * H), h = 1 + Math.floor(rnd() * (3 + k * 6)); black(0, y, W, h); if (rnd() < .6) pfxRect(c, Math.floor(rnd() * W), y, 6 + Math.floor(rnd() * 30), 1, PFX_WURM_GLITCH[Math.floor(rnd() * 4)]); }
     return;
@@ -143,7 +143,7 @@ function pfxWurmWord(A, g, x, y, txt, col, big) { A.words.push({ p: pfxWurmRel(g
 function pfxWurmDrool(st, A, g, head, t, dt) { // v3.160: Schleimtropfen fallen vom Maul und bleiben als Pfützen liegen (bis alles heil ist)
   if (head && t >= A.nextDrop && A.drops.length < 40) { A.nextDrop = t + .32 + st.rnd() * .3; const r = pfxWurmRel(g, head[0], head[1] + 8 * g.sc); A.drops.push({ x: r[0], y: r[1], y0: r[1], v: 0, fall: 14 + st.rnd() * 30, land: false, s: .7 + st.rnd() * .6 }); }
   let splats = 0; A.drops.forEach(d => { if (d.land) return; d.v += 520 * dt; d.y += d.v * dt; if (d.y - d.y0 >= d.fall) { d.y = d.y0 + d.fall; d.land = true; splats++; } });
-  if (splats && !pfxReduced() && st.rnd() < .35 && typeof sfx === 'function') sfx('splat');
+  if (splats && !(typeof pfxReduced === 'function' && pfxReduced().particles) && st.rnd() < .35 && typeof sfx === 'function') sfx('splat');
 }
 function pfxWurmDrawSlime(ctx, g, A) {
   A.drops.forEach(d => { const [x, y] = pfxWurmAbs(g, [d.x, d.y]), s = d.s * g.sc;
@@ -177,10 +177,10 @@ function pfxWurmTrailPts(A, g, spacing) { // Glieder entlang der Kriechspur (ger
   return out;
 }
 function pfxWurmMaw(ctx, t, g, A) { // dreht sich zu uns – Maul wächst über den ganzen Bildschirm – SCHNAPP – dunkel
-  const P = PFX_WURM, W2 = innerWidth, H2 = innerHeight, cx = W2 / 2, cy = H2 * .45, full = Math.hypot(W2, H2) * .62, red = pfxReduced();
+  const P = PFX_WURM, W2 = innerWidth, H2 = innerHeight, cx = W2 / 2, cy = H2 * .45, full = Math.hypot(W2, H2) * .62, red = typeof pfxReduced === 'function' && pfxReduced();
   if (t >= P.snap) { const a = t < P.dark ? 1 : clamp(1 - (t - P.dark) / (P.back - P.dark), 0, 1); if (a > 0) { ctx.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`; ctx.fillRect(0, 0, W2, H2); } return; }
-  const u = red ? 1 : clamp((t - P.maw) / (P.snap - P.maw - .12), 0, 1), e = u * u * (3 - 2 * u), R = 28 * g.sc + (full - 28 * g.sc) * e;
-  const fade = red ? clamp((t - P.maw) / .3, 0, 1) : 1; ctx.save(); ctx.globalAlpha = fade;
+  const u = (red && (red.all || red.particles)) ? 1 : clamp((t - P.maw) / (P.snap - P.maw - .12), 0, 1), e = u * u * (3 - 2 * u), R = 28 * g.sc + (full - 28 * g.sc) * e;
+  const fade = (red && (red.all || red.particles)) ? clamp((t - P.maw) / .3, 0, 1) : 1; ctx.save(); ctx.globalAlpha = fade;
   const skin = ctx.createRadialGradient(cx - R * .3, cy - R * .4, R * .2, cx, cy, R * 1.5); skin.addColorStop(0, '#c8ff8a'); skin.addColorStop(.6, '#4fb02e'); skin.addColorStop(1, '#123a0c');
   ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(cx, cy, R * 1.45, 0, 6.29); ctx.fill();
   const thr = ctx.createRadialGradient(cx, cy + R * .1, 0, cx, cy, R); thr.addColorStop(0, '#1a0006'); thr.addColorStop(.55, '#6a0c22'); thr.addColorStop(1, '#c2304e');
@@ -400,7 +400,7 @@ function pfxWurmAct(st, A, g, tg, ka, t, dt) {
     }
     case 'swat': { // 5 Schwanzpeitsche: Ausholen, durchziehen, Schockwelle – Text wackelt, Buchstaben fliegen
       const hz = r.width >= r.height, S0 = hz ? [r.left - 22 * u, c[1] - 16 * u] : [c[0] - 22 * u, r.top - 22 * u], S1 = hz ? [r.right + 22 * u, c[1] + 4 * u] : [c[0] + 22 * u, r.bottom + 14 * u];
-      if (tg.s.shakeUntil && t < tg.s.shakeUntil && !pfxReduced()) dom({ translate: `${Math.round(Math.sin(t * 60) * 3 * (tg.s.shakeUntil - t) / .45)}px 3px` });
+      if (tg.s.shakeUntil && t < tg.s.shakeUntil && !(typeof pfxReduced === 'function' && pfxReduced().screenShake)) dom({ translate: `${Math.round(Math.sin(t * 60) * 3 * (tg.s.shakeUntil - t) / .45)}px 3px` });
       if (ka < .3) return R(S0, 1, .3);
       if (ka < .56) {
         once('hit', ka >= .42, () => {
@@ -447,7 +447,7 @@ function pfxWurmAct(st, A, g, tg, ka, t, dt) {
       if (ka < .22) return R(at(-16), .7, .3);
       if (ka < .84) {
         once('start', true, () => { pfxWurmSfx('zap'); word('VIRUS!', '#3dfff0'); A.glitches.push({ el, until: t + (.84 - ka) * 1.4 }); });
-        if (!pfxReduced()) { const rr = pfxRng(pfxTick(t, 12) * 7 + 3); dom({ translate: `${((rr() * 2 - 1) * 3.5).toFixed(1)}px 0px`, filter: `drop-shadow(${(rr() * 4 - 2).toFixed(1)}px 0 #ff3df0) drop-shadow(${(rr() * 4 - 2).toFixed(1)}px 0 #3dfff0)`, transition: 'none' }); }
+        if (!(typeof pfxReduced === 'function' && pfxReduced().particles)) { const rr = pfxRng(pfxTick(t, 12) * 7 + 3); dom({ translate: `${((rr() * 2 - 1) * 3.5).toFixed(1)}px 0px`, filter: `drop-shadow(${(rr() * 4 - 2).toFixed(1)}px 0 #ff3df0) drop-shadow(${(rr() * 4 - 2).toFixed(1)}px 0 #3dfff0)`, transition: 'none' }); }
         const p = at(-4); return R([p[0] + Math.sin(t * 9) * 3 * u, p[1]], 1, .5);
       }
       once('end', true, () => dom({ translate: '', filter: 'drop-shadow(1.5px 0 #ff3df0) drop-shadow(-1.5px 0 #3dfff0) saturate(1.4)' }));
@@ -514,7 +514,7 @@ function pfxWurmLook(st, A, g, t) { // Umschauen: Route für Ebene 3 planen, dam
 function pfxWurmLeap(st, A, g, t) { // Sprung: Körper staucht sich zusammen (Feder), springt im Bogen von der Konsole auf die App und wird dabei größer
   const P = PFX_WURM, tc = .6, S = A.leapFrom || (A.leapFrom = A.hp.slice()), Ld = A.route && A.route[0] ? A.route[0].ap : [innerWidth / 2, innerHeight * .55];
   if (t < P.leap + tc) { A.crouch = pfxWurmEase((t - P.leap) / tc); A.sc = 1; return A.hp; }
-  const f = clamp((t - P.leap - tc) / (P.land - P.leap - tc), 0, 1), arc = pfxReduced() ? 0 : Math.max(60 * g.sc, Math.hypot(Ld[0] - S[0], Ld[1] - S[1]) * .35);
+  const f = clamp((t - P.leap - tc) / (P.land - P.leap - tc), 0, 1), arc = (typeof pfxReduced === 'function' && pfxReduced().particles) ? 0 : Math.max(60 * g.sc, Math.hypot(Ld[0] - S[0], Ld[1] - S[1]) * .35);
   A.crouch = Math.max(0, 1 - f * 4); A.sc = 1 + .35 * pfxWurmEase(f); A.hp = [S[0] + (Ld[0] - S[0]) * f, S[1] + (Ld[1] - S[1]) * f - 4 * f * (1 - f) * arc]; A.airT = f;
   return A.hp;
 }
@@ -588,7 +588,7 @@ PFX_DEFS['wurm'] = {
     while (A.said < PFX_WURM_SAY.length && t >= PFX_WURM_SAY[A.said][0]) { petSay([PFX_WURM_SAY[A.said][1], null], true); A.said++; }
     A.eyes = { l: a.eyeL, r: a.eyeR, y: a.eye, tier: a.tier }; // Augenposition des Pixelmons (für den Blackout)
     pfxWurmHoles(c, t, A); pfxWurmPixel(c, t, A);
-    if (t >= P.brk && t < P.brk + .3 && !pfxReduced()) pfxDither(c, 0, PFX_TOP, W, H - PFX_TOP, 'w', t < P.brk + .1 ? 2 : 1); // Glas splittert: kurzer Blitz
+    if (t >= P.brk && t < P.brk + .3 && !(typeof pfxReduced === 'function' && pfxReduced().particles)) pfxDither(c, 0, PFX_TOP, W, H - PFX_TOP, 'w', t < P.brk + .1 ? 2 : 1); // Glas splittert: kurzer Blitz
     if (t >= P.brk && !st.shx && typeof shxStart === 'function') { st.shx = shxStart(st, { frame: pfxWurmFrame, under: pfxWurmUnder }); st.shx.measureMs = 150; st.shx.dprMax = 1.5; } // v3.185: Gehäuse nur alle 150 ms vermessen (Scrollen ist gesperrt)
   },
   cleanup(st) { if (st.shx) shxStop(st.shx); pfxWurmRestore(st.wurm); pfxWurmUnlock(st.wurm); }
@@ -611,7 +611,7 @@ function pfxWurmFrame(st, g, t, dt) { // Logik je Bild (Gehäuse-Canvas): Kopfpo
   if ((t >= P.shell + .3 && t < P.look) || (t >= P.land && t < P.stare)) pfxWurmDrool(st, A, g, head, t, dt); else pfxWurmDrool(st, A, g, null, t, dt);
   A.letters = A.letters.filter(L => t - L.t0 < 2.5); A.letters.forEach(L => { L.vy += 900 * dt; L.x += L.vx * dt; L.y += L.vy * dt; L.rot += L.vr * dt; });
   pfxWurmPhys(A, dt); pfxWurmParts(A, dt);
-  const shaking = !pfxReduced() && t < A.shakeUntil; st.shake = shaking ? A.shakeAmp : 0; // Konsole wackelt …
+  const shaking = !(typeof pfxReduced === 'function' && pfxReduced().screenShake) && t < A.shakeUntil; st.shake = shaking ? A.shakeAmp : 0; // Konsole wackelt …
   if (t >= P.land - .1 && !A.healed) { const ap = document.getElementById('app'); if (ap && (shaking || A.appShaken)) { A.appShaken = shaking; pfxWurmDom(A, ap, { translate: shaking ? `${((Math.sin(t * 71) + Math.sin(t * 43 + 1.3) * .7) * A.shakeAmp * .5).toFixed(2)}px ${((Math.sin(t * 59 + .4) + Math.sin(t * 97) * .5) * A.shakeAmp * .5).toFixed(2)}px` : '' }); } } // … ab der Landung die ganze App
   if (t >= P.snap && !A.healed) { A.healed = true; pfxWurmRestore(A); A.bites = []; A.letters = []; A.words = []; A.drops = []; A.eaten.clear(); A.parts = []; A.slimes = []; A.swats = []; A.glitches = []; A.cracks = []; A.gcracks = []; A.shot = null; A.bulge = null; st.sp = []; st.sm = []; } // im Dunkeln ist alles wieder heil
 }

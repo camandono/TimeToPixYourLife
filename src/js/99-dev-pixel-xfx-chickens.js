@@ -79,7 +79,8 @@ function pfxChkLayEgg(c, t, a, A) { // Ei fällt neben dem Pixelmon und wird zum
 }
 function pfxChkFeathers(c, t) { // rieseln von der Menüleiste herunter; Menge steigt bis Mitte, fällt zum Ende
   if (t < 2.0 || t > 10.0) return;
-  const n = Math.round(24 * pfxChkEase((t - 2.0) / 3.0) * (1 - pfxChkEase((t - 8.6) / 1.4))), tw = pfxReduced() ? 0 : t;
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
+  const n = Math.round(24 * pfxChkEase((t - 2.0) / 3.0) * (1 - pfxChkEase((t - 8.6) / 1.4))), tw = part ? 0 : t;
   for (let i = 0; i < n; i++) { const f = PFX_CHK_FEATHERS[i], y = PFX_TOP + Math.floor((t * f.v + f.y0) % 52), x = Math.round(f.x + Math.sin(tw * 1.8 + f.ph) * 3); pfxChkPut(c, x, y, 'w'); pfxChkPut(c, x + 1, y, i % 3 ? 'c' : 's'); }
 }
 const pfxChkStomp = t => t >= PFX_CHK.giant + 0.4 && t < PFX_CHK.giantEnd && (t - PFX_CHK.giant - 0.4) % PFX_CHK.step < 0.12; // Schrittmoment des Riesenhuhns

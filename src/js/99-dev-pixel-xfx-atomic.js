@@ -32,7 +32,7 @@ function pfxAtomState(pet, g) {
   }
   return st.atom;
 }
-function pfxAtomFlash(t) { const k = Math.floor((t - PFX_ATOM.boom) * 14); if (k < 0 || k >= PFX_ATOM_FLASH.length) return 0; return pfxReduced() ? Math.min(PFX_ATOM_FLASH[k], 1) : PFX_ATOM_FLASH[k]; }
+function pfxAtomFlash(t) { const k = Math.floor((t - PFX_ATOM.boom) * 14); if (k < 0 || k >= PFX_ATOM_FLASH.length) return 0; const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles); return part ? Math.min(PFX_ATOM_FLASH[k], 1) : PFX_ATOM_FLASH[k]; }
 function pfxAtomCough(t) { if (t < 5.0 || t >= PFX_ATOM.clear) return -1; const c = (t - 5.0) % 1.3; return c < 0.45 ? c / 0.45 : -1; } // 0…1 innerhalb eines Hustenstoßes, sonst −1
 const pfxAtomSootLv = t => t < PFX_ATOM.soot ? 0 : t < 8.4 ? (t - PFX_ATOM.soot) / 2.6 : t < PFX_ATOM.shake ? 1 : t < 12.3 ? 1 - (t - PFX_ATOM.shake) / 1.2 : 0;
 function pfxAtomDark(t) { // Qualmdichte 0…3,4: baut sich ab dem Fallout auf, verzieht sich ab „clear“
@@ -79,7 +79,8 @@ function pfxAtomGlow(c, t, A) { // Feuerschein: radial um die Einschlagstelle, i
 }
 function pfxAtomMushroom(c, t, A) {
   const P = PFX_ATOM; if (t < P.boom) return;
-  const tk = pfxReduced() ? 0 : pfxTick(t, 8), e1 = pfxAtomEase((t - P.boom) / 1.0), q = pfxAtomEase((t - P.boom - 0.15) / 3.0);
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
+  const tk = part ? 0 : pfxTick(t, 8), e1 = pfxAtomEase((t - P.boom) / 1.0), q = pfxAtomEase((t - P.boom - 0.15) / 3.0);
   const pal = pfxAtomPal(1 - clamp((t - 2.2) / 5.5, 0, 1)), fade = clamp((t - 8.2) / 2.2, 0, 1); if (fade >= 1) return;
   const cx = A.tx + Math.round(Math.sin(t * 1.1)), rx = 6 + 9 * e1, ry = 6 + 3 * e1, cy = Math.round(GROUND - 5 - q * (GROUND - 5 - 26)), dark = [pal[1], pal[2], pal[3], pal[3]];
   pfxAtomBlob(c, cx, GROUND + 1, 8 + q * 5, 3, ['#e9c48c', '#b9a58a', '#8a7a68', '#5a4a3a'], tk, fade); // Staubfuß am Boden
@@ -141,7 +142,8 @@ function pfxAtomDebris(c, t, A) { // Trümmer fliegen beim Einschlag der Welle a
 /* Fallout: Qualm als Dither-Schleier (oben dichter) + aufsteigende Rauchwolken, alles HINTER dem Pixelmon */
 function pfxAtomSmoke(c, t) {
   const d = pfxAtomDark(t); if (d <= 0.02) return;
-  const tk = pfxReduced() ? 0 : pfxTick(t, 5);
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
+  const tk = part ? 0 : pfxTick(t, 5);
   for (let b = 0; b < 4; b++) {
     const lv = clamp(Math.floor(d + (3 - b) * 0.35 - 0.2), 0, 4), y0 = PFX_TOP + b * 14, hh = b === 3 ? H - PFX_TOP - 42 : 14; if (!lv) continue;
     if (lv >= 4) pfxRect(c, 0, y0, W, hh, '#1c1b22'); else pfxDither(c, 0, y0, W, hh, '#1c1b22', lv, tk); // oben fast schwarz, unten gerastert

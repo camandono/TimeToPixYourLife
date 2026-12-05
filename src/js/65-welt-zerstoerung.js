@@ -37,7 +37,7 @@ function czCanStart(o, w) {
   if (!S || !S.settings || S.settings.chaos === false || S.settings.magicDoor === false) return false;
   if (!w || w.phase !== 'out' || !o || o.hidden || o.modal || !o.plat || !['stand', 'walk'].includes(o.st) || o.act || w.gr || w.pr) return false;
   if (document.hidden || document.querySelector('#mod .sheet') || document.body.classList.contains('stkedit') || (typeof _pol !== 'undefined' && _pol) || (typeof _wkDev !== 'undefined' && _wkDev)) return false;
-  if (typeof pfxReduced === 'function' && pfxReduced()) return false;
+  const red = typeof pfxReduced === 'function' && pfxReduced(); if (red && (red.all || red.destruction)) return false;
   return true;
 }
 function czStart(o, ts, opt = {}) {

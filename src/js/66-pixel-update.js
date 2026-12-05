@@ -141,13 +141,13 @@ function fwLcdDraw(ctx) {
 }
 let _fwGlitch = { next: 0, until: 0, seed: 1 };
 function fwVirusDraw(ctx) { // dauerhaftes, maßvolles Flackern: Scanlinien (wandern höchstens 2,5×/s) + alle 4–8 s ein kurzer Störer
-  const C = FW_VIRUS_CFG, t = performance.now(), red = typeof pfxReduced === 'function' && pfxReduced(), ph = Math.floor(t / C.shimmerMs) % 2;
+  const C = FW_VIRUS_CFG, t = performance.now(), red = typeof pfxReduced === 'function' && pfxReduced(), ph = Math.floor(t / C.shimmerMs) % 2, part = red && (red.all || red.particles);
   ctx.save(); ctx.globalAlpha = C.scan; ctx.fillStyle = '#000'; for (let y = 9 + (red ? 0 : ph); y < H; y += 2) ctx.fillRect(0, y, W, 1); ctx.restore();
   if (!_fwGlitch.next) _fwGlitch.next = t + rint(C.glitchEvery[0], C.glitchEvery[1]);
   if (t >= _fwGlitch.next) { _fwGlitch.until = t + rint(C.glitchLen[0], C.glitchLen[1]); _fwGlitch.next = t + rint(C.glitchEvery[0], C.glitchEvery[1]); _fwGlitch.seed = Math.floor(Math.random() * 1e6); }
   if (t < _fwGlitch.until) {
     let s = _fwGlitch.seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    if (red) { ctx.save(); ctx.globalAlpha = .12; ctx.fillStyle = '#000'; ctx.fillRect(0, 9, W, H - 9); ctx.restore(); return; }
+    if (part) { ctx.save(); ctx.globalAlpha = .12; ctx.fillStyle = '#000'; ctx.fillRect(0, 9, W, H - 9); ctx.restore(); return; }
     for (let k = 0; k < 2; k++) { const y = 10 + Math.floor(rnd() * (H - 16)), h = 2 + Math.floor(rnd() * 4), dx = (rnd() < .5 ? -1 : 1) * (2 + Math.floor(rnd() * 4));
       try { ctx.drawImage(ctx.canvas, 0, y, W, h, dx * (ctx.canvas.width / W), y, W, h); } catch (e) { logErr('66:glitch', e); }
       ctx.save(); ctx.globalAlpha = .28; ctx.fillStyle = rnd() < .5 ? '#ff3da8' : '#3fe0ff'; ctx.fillRect(0, y, W, h); ctx.restore(); }
@@ -208,11 +208,11 @@ function fwBurnPose(t) {
   return { armR: 1, armL: .3, mouth: 'wide', mouthOpen: 1, cheek: 1, dy: t < 7.4 ? -1 : 0 };                                        // hält es hoch
 }
 function fwBurnRoom(c, t) { // v3.194 eigene Technik-Werkstatt statt Zimmer (kein Holz): Platine an der Wand, Metallboden, Lampe, Kabel
-  const red = typeof pfxReduced === 'function' && pfxReduced(), fy = GROUND - 2;
+  const red = typeof pfxReduced === 'function' && pfxReduced(), part = red && (red.all || red.particles), fy = GROUND - 2;
   pfxRect(c, 0, 9, W, fy - 9, '#141b38');                                                                               // Wand
   pfxRect(c, 0, 9, W, 2, '#0c1128'); pfxDither(c, 0, 11, W, 4, '#0c1128', 2);
   [[6, 14, 18], [24, 20, 30], [52, 13, 22], [64, 24, 14]].forEach(([x, y, l]) => { pfxRect(c, x, y, l, 1, '#243366'); pfxRect(c, x + l - 1, y, 1, 6, '#243366'); pfxPx(c, x, y, '#3a52a0'); pfxPx(c, x + l - 1, y + 6, '#3a52a0'); }); // Leiterbahnen
-  for (let k = 0; k < 5; k++) { const x = 8 + k * 15, y = 31 + (k % 2) * 4, on = red ? k % 2 : (pfxTick(t, 3 + k) + k) % 3 === 0; pfxPx(c, x, y, on ? (k % 2 ? '#4cff8a' : '#ff5ab0') : '#2a3560'); } // Status-Lämpchen
+  for (let k = 0; k < 5; k++) { const x = 8 + k * 15, y = 31 + (k % 2) * 4, on = part ? k % 2 : (pfxTick(t, 3 + k) + k) % 3 === 0; pfxPx(c, x, y, on ? (k % 2 ? '#4cff8a' : '#ff5ab0') : '#2a3560'); } // Status-Lämpchen
   pfxRect(c, 33, 9, 14, 1, '#2a3560'); pfxRect(c, 38, 10, 4, 2, '#3a4578'); pfxRect(c, 37, 12, 6, 1, '#ffe27a');           // Deckenlampe
   pfxDither(c, 26, 13, 28, fy - 13, '#2a3a74', 1);                                                                        // Lichtkegel
   pfxRect(c, 0, fy, W, H - fy, '#262b44');                                                                                // Metallboden
@@ -242,7 +242,7 @@ function fwBurnFront(c, t, a) {
 }
 /* Installationsbildschirm (über allem im LCD): eigene Pixel-Landschaft – Anspielung, kein Nachbau eines bekannten Bildes, kein Fremd-Logo */
 function fwInstallTop(c, t) {
-  const n = fwState().ready || 1, red = typeof pfxReduced === 'function' && pfxReduced();
+  const n = fwState().ready || 1, red = typeof pfxReduced === 'function' && pfxReduced(), part = red && (red.all || red.particles);
   ['#2f78d8', '#3f8ae6', '#5aa2f0', '#7cbaf6', '#a2d2fb'].forEach((col, i) => pfxRect(c, 0, i * 8, W, 8, col));                        // Himmel
   for (let k = 0; k < 3; k++) { const cx = Math.round((k * 31 + t * (3 + k)) % (W + 24)) - 12, cy = 6 + k * 7; pfxRect(c, cx, cy, 12, 3, 'w'); pfxRect(c, cx + 2, cy - 2, 6, 2, 'w'); pfxRect(c, cx + 7, cy - 1, 4, 1, 'w'); } // Wolken
   for (let x = 0; x < W; x++) { const y1 = Math.round(40 + Math.sin(x / 13 + .6) * 4), y2 = Math.round(47 + Math.sin(x / 9 + 2.2) * 3);  // zwei Hügel
@@ -251,19 +251,19 @@ function fwInstallTop(c, t) {
     const tw = pfxText(c, 'PIXEL-OS', 0, -20, 'k', null); pfxText(c, 'PIXEL-OS', Math.round((W - tw) / 2), 12, '#1a1030', '#ffffff');
     const vs = 'UPDATE ' + n + '.0', vw = pfxText(c, vs, 0, -20, 'k', null); pfxText(c, vs, Math.round((W - vw) / 2), 19, '#ff8fd0', '#1a1030');
     const bx = 18, by = 29, bw = 44; pfxRect(c, bx - 1, by - 1, bw + 2, 7, '#ffffff'); pfxRect(c, bx, by, bw, 5, '#1a1030');
-    if (t < 2.6) { const p = red ? 10 : Math.floor(t * 30) % (bw + 12) - 12; for (let k = 0; k < 3; k++) { const x = bx + p + k * 4; if (x >= bx && x + 3 <= bx + bw) pfxRect(c, x, by + 1, 3, 3, '#3fa9ff'); } } // drei wandernde Blöcke
+    if (t < 2.6) { const p = part ? 10 : Math.floor(t * 30) % (bw + 12) - 12; for (let k = 0; k < 3; k++) { const x = bx + p + k * 4; if (x >= bx && x + 3 <= bx + bw) pfxRect(c, x, by + 1, 3, 3, '#3fa9ff'); } } // drei wandernde Blöcke
     else { const pr = clamp((t - 2.6) / 3.2, 0, 1); pfxRect(c, bx + 1, by + 1, Math.round((bw - 2) * pr), 3, '#3fbf55');
       const lines = ['KUSCHEL-TREIBER', 'PIXEL POLIEREN', fwState().virusSince ? 'VIRUS ENTFERNEN' : 'FARBEN AUFFRISCHEN', 'NICHT AUSSCHALTEN'], L = lines[Math.min(3, Math.floor((t - 2.6) / .8))];
       const lw = pfxText(c, L, 0, -20, 'k', null); pfxText(c, L, Math.round((W - lw) / 2), 37, '#1a1030', '#ffffff');
       const ps = Math.round(pr * 100) + '%', pw = pfxText(c, ps, 0, -20, 'k', null); pfxText(c, ps, Math.round((W - pw) / 2), 56, '#1a1030', '#ffffff'); }
   } else if (t < 6.9) { pfxDither(c, 0, 0, W, H, 'k', Math.min(3, 1 + Math.floor((t - 6.2) * 5)), 0); const nw = pfxText(c, 'NEUSTART', 0, -20, 'k', null); pfxText(c, 'NEUSTART', Math.round((W - nw) / 2), 29, '#ffffff', null); }
-  else { pfxRect(c, 0, 0, W, H, '#000000'); if (!red && t > 7.15 && t < 7.3) pfxRect(c, 0, 0, W, H, '#ffffff'); }
+  else { pfxRect(c, 0, 0, W, H, '#000000'); if (!part && t > 7.15 && t < 7.3) pfxRect(c, 0, 0, W, H, '#ffffff'); }
   if (t > 7.4 && _fwAnim) _fwAnim.done = true;
 }
 /* Einstecken außen am Gehäuse: Kassette fliegt von oben in den Schacht (Konsole), Diskette von rechts in den Schlitz (Ei) */
 function fwInsertFx(done) {
   const dv = document.querySelector('#view .device'); if (!dv) return done();
-  const r = dv.getBoundingClientRect(), kind = fwMedium().k, red = typeof pfxReduced === 'function' && pfxReduced();
+  const r = dv.getBoundingClientRect(), kind = fwMedium().k, red = typeof pfxReduced === 'function' && pfxReduced(), shake = red && (red.all || red.screenShake);
   const cv = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d;
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:75;image-rendering:pixelated'; document.body.appendChild(cv);
   const c = cv.getContext('2d'); c.scale(d, d); c.imageSmoothingEnabled = false;
@@ -282,7 +282,7 @@ function fwInsertFx(done) {
     c.save(); c.beginPath(); if (kind === 'cart') c.rect(0, 0, innerWidth, end.clipY); else c.rect(0, 0, end.clipX, innerHeight); c.clip();
     art.forEach((row, j) => [...row].forEach((ch, i) => { if (col[ch]) { c.fillStyle = col[ch]; c.fillRect(Math.round(x + i * k), Math.round(y + j * k), k, k); } })); c.restore();
     if (e < 1) return requestAnimationFrame(frame);
-    cv.remove(); sfx('clink'); if (!red) { dv.classList.add('fwshake'); setTimeout(() => dv.classList.remove('fwshake'), 380); } setTimeout(done, red ? 50 : 420);
+    cv.remove(); sfx('clink'); if (!shake) { dv.classList.add('fwshake'); setTimeout(() => dv.classList.remove('fwshake'), 380); } setTimeout(done, shake ? 50 : 420);
   };
   sfx('swoosh'); requestAnimationFrame(frame);
 }

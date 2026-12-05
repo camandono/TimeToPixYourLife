@@ -30,8 +30,9 @@ function addCustomCat(name, trait, col, icon) {
   S.customCats = S.customCats || []; const c = {id: 'cc_' + uid().slice(0, 6), name, short: name.length > 11 ? name.slice(0, 10) + '.' : name, col, icon, trait, tk: trait.slice(0, 3).toUpperCase(), desc: 'Eigene Kategorie', custom: true};
   S.customCats.push(c); registerCustomCats(); [S.pet, ...(S.hotel || [])].filter(Boolean).forEach(p => { p.traits = p.traits || {}; if (p.traits[c.id] == null) p.traits[c.id] = 0; }); track('category', {name}); save(); return c; }
 function catIc(c, size = 22) { return ic(c.icon, [c.col, shade(c.col, -.3), c.col], size); }
-const _itemIconCache = new Map();
-function itemIcon(id) { const it0 = ITEM[id]; const pk = it0 && ACC_SLOTS.includes(it0.type) && S.pet ? S.pet.line + S.pet.stage + JSON.stringify(S.pet.look || {}) : ''; const key = id + '|' + ((S.tint || {})[id] || '') + '|' + pk; if (_itemIconCache.has(key)) return _itemIconCache.get(key); const r = _itemIcon(id); _itemIconCache.set(key, r); return r; }
+
+const _itemIconCache = new LRUCache(300);
+function itemIcon(id) { const it0 = ITEM[id]; const pk = it0 && ACC_SLOTS.includes(it0.type) && S.pet ? S.pet.line + S.pet.stage + JSON.stringify(S.pet.look || {}) : ''; const key = id + '|' + ((S.tint || {})[id] || '') + '|' + pk; const hit = _itemIconCache.get(key); if (hit) return hit; const r = _itemIcon(id); _itemIconCache.set(key, r); return r; }
 function _itemIcon(id) {
   const it = ITEM[id]; if (!it) return iconCanvas('help', ['#ccc']);
   if (ACC_SLOTS.includes(it.type)) return accThumb(id);

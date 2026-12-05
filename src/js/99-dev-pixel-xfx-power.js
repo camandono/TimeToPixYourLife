@@ -15,7 +15,9 @@ function pfxPwrVib(p) { if (S.settings.vib && navigator.vibrate) { try { navigat
 function pfxPwrPick(r, arr) { return arr[Math.floor(r() * arr.length) % arr.length]; }
 
 function pfxPwrFrame(st, g, t, dt) {
-  const P = PFX_PWR, W = st.owner.pw || (st.owner.pw = { acc: {}, banged: false, back: false, snapT: -9 }), r = st.rnd, red = pfxReduced(), keys = Object.keys(g.hot);
+  const P = PFX_PWR, W = st.owner.pw || (st.owner.pw = { acc: {}, banged: false, back: false, snapT: -9 }), r = st.rnd;
+  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles); const shakeRed = red && (red.all || red.screenShake);
+  const keys = Object.keys(g.hot);
   const k = Math.max(0, Math.min(1, (t - P.start) / (P.crit - P.start))), pre = t < P.black, lvl = pre ? k * k * (3 - 2 * k) : 0, since = t - P.bang;
   const idx = Math.min(P.btn, g.btnEls.length - 1), bkey = 'btn' + idx;
   // ---- Aufbau (vor dem Knall)

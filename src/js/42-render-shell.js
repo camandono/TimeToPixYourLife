@@ -77,6 +77,13 @@ function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 
   const sel = viewAnchorSel(T.el); if (!sel) return null;
   const host = v.querySelector(sel); if (!host) return null; return { sel, y: host.getBoundingClientRect().top }; } catch (e) { logErr('42:anchor', e); return null; } }
 function viewAnchorKeep(v, A) { if (!A) return; try { const el = v.querySelector(A.sel); if (!el) return; const dy = el.getBoundingClientRect().top - A.y; if (Math.abs(dy) > 1) window.scrollTo(0, window.scrollY + dy); } catch (e) { logErr('42:anchorkeep', e); } }
+/* ================= VIRTUAL DOM RENDERING ================= */
+/* v3.313+: renderView nutzt jetzt Virtual DOM für effizientes Diffing/Patching.
+   Die View-Funktionen (viewPet, viewQuests, etc.) geben weiterhin HTML-Strings zurück
+   für Rückwärtskompatibilität. Wir nutzen vdom_vnodeFromHTML für die Migration. */
+
+let _viewVNode = null; // Cached VNode für Diffing
+
 function renderView() {
   const _sttip = document.getElementById('sttip'); if (_sttip) _sttip.style.display = 'none'; document.querySelectorAll('.tipbub').forEach(el => el.remove());
   const v = $('#view');
@@ -84,14 +91,22 @@ function renderView() {
   document.body.classList.toggle('focuslock', !!S.focus);
   if (!['all', 'open', 'done', 'fav', 'due', 'archive'].includes(S.ui.questCat) && !CATS.some(c => c.id === S.ui.questCat)) S.ui.questCat = 'all';
   if (!v) return; const t = S.ui.tab; if (S.pet && S.pet.traits !== S.traits) linkTraits();
+
   // waagerechte Scroll-Positionen (Chips, Unterreiter …) merken und nach dem Neuaufbau zurücksetzen
   const hs = v.dataset.tab === t ? hsGrab(v) : [];
   // neu in einem Puffer aufbauen und Icons vorzeichnen, dann in einem Rutsch tauschen (kein leerer Zwischenzustand)
   const sy = window.scrollY, sameTab = v.dataset.tab === t; v.style.minHeight = v.offsetHeight + 'px';
-  const anc = sameTab ? viewAnchorGet(v) : null;   // v3.289: angetipptes Element merken (Abhaken: Liste sortiert um, Element bleibt unter dem Finger)
-  const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? viewQuests() : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
-  hydrate(nv); v.replaceChildren(...nv.childNodes); v.dataset.tab = t;
-  bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) { window.scrollTo(0, sy); viewAnchorKeep(v, anc); }
+  const anc = sameTab ? viewAnchorGet(v) : null;   // v3.289: angetipptes Element merken
+
+  // HTML-String aus View-Funktionen holen (wie bisher)
+  const html = t === 'pet' ? viewPet() : t === 'quests' ? viewQuests() : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore();
+
+  // Virtual DOM: HTML -> VNode -> Diff/Patch
+  const newVNode = vdom_vnodeFromHTML(html);
+  _viewVNode = vdom_render(newVNode, v, _viewVNode);
+
+  bindView(t); renderNav(); v.style.minHeight = ''; v.dataset.tab = t;
+  if (sameTab) { window.scrollTo(0, sy); viewAnchorKeep(v, anc); }
 
   try { if (stkEditing) { if (S.ui.tab !== 'pet') { stkEditing = false; stkToolbar(); } else { stkBind(); stkToolbar(); } } } catch (e) { logErr('42:40', e); }
   if (hs.length) hsPut($('#view'), hs);
@@ -100,6 +115,7 @@ function renderView() {
   try { focusLockMarks(); } catch (e) { logErr('42:focusLock', e); }
   try { pixelBanners(); } catch (e) { logErr('42:banners', e); }
   try { toyBtnSync(); } catch (e) { logErr('42:toyBtn', e); }
+  try { microAttachAll(); } catch (e) { logErr('42:micro', e); }
   checkVersionNews();
 }
 
