@@ -1,6 +1,6 @@
 /* Pixelmon-Verhaltenskatalog: stabile IDs, Kategorie und Ausführung getrennt halten. */
 function devAnyAnimationActive() {
-  return !!((_pfx && _pfx.source !== 'game') || _devCrazy || _devCrazyCd || (typeof bsodOn !== 'undefined' && bsodOn));
+  return !!((_pfx && _pfx.source !== 'game') || _devCrazy || _devCrazyCd || (typeof bsodOn !== 'undefined' && bsodOn) || (typeof _ausb !== 'undefined' && !!_ausb));
 }
 
 /* group = nur Menü-/Test-Gruppe (display = 16 Display-Effekte, alltag = Alltagsszenen, reaktion = Reaktionen); kind bleibt Animation/Reaktion.

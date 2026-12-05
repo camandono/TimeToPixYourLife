@@ -621,7 +621,8 @@ let _wkDev = null; // gewünschte Aktion, läuft beim nächsten „Nachdenken“
 const WALK_DEV_NAMES = { hop2: ['↗️', 'Fläche wechseln'], rope: ['🪝', 'Enterhaken'], spring: ['🌀', 'Sprungfeder (hoch/weit)'], chute: ['🪂', 'Fallschirm (nach unten)'], golf: ['⛳', 'Golf (5 Löcher)'], zap: ['🔫', 'Gegner-Alarm (Laser)'], look: ['👀', 'Umschauen'], wave: ['👋', 'Winken'], sit: ['🪑', 'Sitzen'],
   edge: ['🦵', 'Kante, Baumelbeine'], yawn: ['🥱', 'Gähnen'], hop: ['⬆️', 'Hüpfen'], stretch: ['🙆', 'Strecken'], scratch: ['🤚', 'Kratzen'], whistle: ['🎶', 'Pfeifen'],
   butterfly: ['🦋', 'Schmetterling'], coffee: ['☕', 'Kaffeepause'], dance: ['💃', 'Tänzchen'], nap: ['💤', 'Nickerchen'], gaze: ['🔭', 'Aussicht'], count: ['🪙', 'Münzen zählen'],
-  read: ['📋', 'Quest lesen'], hide: ['🫣', 'Verstecken (Tab-Leiste)'], cheer: ['🎉', 'Jubel (Quest)'], hold: ['😱', 'Festhalten (Scrollen)'] };
+  read: ['📋', 'Quest lesen'], hide: ['🫣', 'Verstecken (Tab-Leiste)'], cheer: ['🎉', 'Jubel (Quest)'], hold: ['😱', 'Festhalten (Scrollen)'],
+  ausbruch: ['🔨', 'Ausbruch in die echte Welt (3D)'] };   // v3.308: 65-welt-ausbruch.js
 function walkDevList() {
   const out = [{ id: 'door', ico: '🌀', name: S.walk ? 'Tor schließen' : 'Tor öffnen', desc: 'Magisches Tor öffnen bzw. schließen' }, { id: 'meter', ico: '📈', name: (typeof _takt !== 'undefined' && _takt.meter) ? 'Leistungsmesser aus' : 'Leistungsmesser an', desc: 'Bildzeit, laufende Schleifen, Speicher (v3.243)' }];
   Object.keys(WALK_DEV_NAMES).forEach(n => out.push({ id: n, ico: WALK_DEV_NAMES[n][0], name: WALK_DEV_NAMES[n][1], desc: 'Draußen: ' + WALK_DEV_NAMES[n][1] }));
@@ -650,6 +651,7 @@ function walkDevRun(o, id, ts) {
   if (n === 'chute') { _wkDev = null; const q = o.plats.filter(x => x.key !== pl.key && x.y > pl.y + 120 && walkSpot(o, x, x.w / 2) != null).sort((a, b) => b.y - a.y)[0]; if (q) { const off = walkSpot(o, q, clamp(o.x - q.x1, 0, q.w)); walkChute(o, q, ts, q.x1 + (off ?? q.w / 2), q.y); return true; } toast('Keine tiefere Ebene für den Fallschirm.'); return false; }
   if (n === 'hop2') { _wkDev = null; const c = walkReach(o).filter(r => !r.rope && !r.spring); if (c.length) { walkJump(o, pick(c).q, ts); return true; } walkPoof(o); return true; }
   if (n === 'golf') { _wkDev = null; o.golfAt = -9e9; walkGolfStart(o, ts); return true; }
+  if (n === 'ausbruch') { _wkDev = null; return walkAusbruchStart(o, ts); }   // v3.308: Glas bricht, 3D-Pixelmon kommt heraus (nur DEV)
   if (n === 'zap') { _wkDev = null; if (!walkZapStart(o, ts)) toast('Gerade kein freier Platz für einen Gegner.'); return true; }
   if ((typeof WALK_EXTRA !== 'undefined' && WALK_EXTRA[n])) { _wkDev = null; if (!walkExtraStart(o, n, ts, true)) toast('Gerade kein passender Platz dafür – gleich nochmal versuchen.'); return true; } /* v3.224 */
   if (!fits(pl)) { const q = o.plats.filter(fits).sort((a, b) => Math.hypot(a.x1 + a.w / 2 - o.x, a.y - o.y) - Math.hypot(b.x1 + b.w / 2 - o.x, b.y - o.y))[0];
