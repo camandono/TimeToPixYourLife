@@ -6,7 +6,7 @@
    verliert keine Gesundheit, macht keine Pflegefehler und stirbt nicht (pxySafeAt in stepSim, 33-simulation-xp.js).
    Verlassen jederzeit (Leiste im Pixel-Reiter). Das Vollbild der PXY-Konsole (pxyOpen) bleibt als „Spiele“ erreichbar. */
 function pxyModeOn() { return !!(typeof S !== 'undefined' && S && S.saga && S.saga.pxyMode) && typeof pxyUnlocked === 'function' && pxyUnlocked(); }
-function pxySafeAt(t) { const G = typeof S !== 'undefined' && S && S.saga; return !!(G && G.pxyMode && (+t || 0) >= (+((G.flags || {}).pxySince) || 0)); }
+function pxySafeAt(t) { const G = typeof S !== 'undefined' && S && S.saga; return !!(G && G.pxyMode && pxyModeOn() && (+t || 0) >= (+((G.flags || {}).pxySince) || 0)); }   // v3.341 (Audit): Schutz nur, solange der Modus auch sichtbar gilt
 function pxyModeSync() { if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('pxymode', pxyModeOn()); }
 function pxyModeSet(on) {
   on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;

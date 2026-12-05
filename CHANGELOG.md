@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.341 (Audit): Abschluss-Audit mit Rechnung der Level-Kurve (`docs/27-abschluss-audit.md`); zwei kleine Fehler behoben.
 - v3.340 (S7): Finale nach Update 5 – Holzpferd-Rätsel, Port leuchtet, Pixel OS 5.0; Ausbruch bleibt Entwicklermodus.
 - v3.339 (S6): Update 4 scannt dein Pixelmon – Laser, Pixel werden zu Würfeln, die 3D-Figur dreht sich; danach 3DPX öffnen.
 - v3.338 (S5c): Gaming-Room im PXY-Modus – das Pixelmon zockt, jubelt oder ärgert sich; Bildschirm antippen öffnet Pixel Racing und Pixel Runner.

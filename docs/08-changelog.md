@@ -4,6 +4,11 @@
 
 ---
 
+## v3.341 – Abschluss-Audit der Story (05.12.2026)
+
+- Neu `docs/27-abschluss-audit.md` und `tests/audit-kurve.test.js`: alle XP- und Münzquellen mit Deckeln, Kurve gegen die Update-Stufen aus den Code-Werten, Zusammenspiel der Pixelmon-Funktionen, Vorschläge.
+- Behoben: PXY-Schutz galt auch, wenn der Modus nicht (mehr) freigeschaltet war – jetzt nur bei sichtbarem Modus. Fokus-Ergebnis nennt das richtige Tageslimit (90 mit Fokus-Lampe).
+
 ## v3.340 – Story S7: Finale Kapitel 5 (05.12.2026)
 
 - Nach der Installation von **Update 5** (einmal, Wiedergabe jederzeit): **PIXEL OS 5.0 · ALLE SYSTEME BEREIT**. Das Holzpferd trabt herein und stellt ein freundliches Rätsel („Es hat einen Port, aber keinen Hafen …“), verrät die Antwort („… dein Handy!“) und trabt hinaus. Hinter dem Pixelmon leuchtet der Port, Pixel steigen auf. Etwa 6,6 s, überspringbar, bei „Bewegung reduzieren“ gleich die Karte.

@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### A – Abschluss-Audit (v3.341, ~00:10)
+1. Abschluss-Audit · 2. 05./06.12.2026 · 3. neu `docs/27-abschluss-audit.md`, `tests/audit-kurve.test.js`; geändert `67-pxy-modus.js` (`pxySafeAt`), `60-focus-snake.js` (Limit-Text)
+4. Kein Gesamtbild der Belohnungen. 7. Rechnung als Test aus den echten Code-Werten, damit sie bei jeder Änderung mitläuft.
+9. Zwei kleine Fehler behoben; Balance nur als Vorschlag.
+10. Ergebnis: Spiel ist etwa doppelt so schnell wie das Zielbild in docs/26 §8 (FAQ „3–4 Monate“ passt zum Code).
+
 ### S7 – Finale Kapitel 5 (v3.340, ~23:40)
 1. S7 · 2. 05.12.2026 · 3. geändert `69-retro-pc-updater.js` (Finale, Logbuch dpx/finale), `69-retro-pc.js` (DEV-Knopf), CSS, `tests/pxy-modus.test.js`
 4. Update 5 hatte keine Szene, Logbuch-Kataloge „dpx“/„finale“ wurden nie geschrieben. 7. Story-Szene ohne Ausbruch, Ausbruch nur als DEV-Knopf.

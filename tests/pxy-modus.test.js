@@ -159,3 +159,11 @@ test('S7: nach Update 5 Finale-Szene (Holzpferd-Rätsel, Port leuchtet), einmal,
   assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="ausb"]')`), true, 'DEV: Ausbruch-Knopf');
   assert.equal(J(a, `S.saga.log.filter(e => e.k === 'finale').length`), 1, 'Wiedergabe schreibt nichts');
 });
+
+test('Audit v3.341: Schutz gilt nur, solange der PXY-Modus wirklich gilt (gesperrt = kein unsichtbarer Schutz)', async () => {
+  const a = await app(3);
+  a.ev(`pxyModeSet(true); null`);
+  assert.equal(a.ev(`pxySafeAt(now() + 1000)`), true);
+  a.ev(`S.fw.ver = 2; S.dev = false; delete S.saga.flags.keep_pxy; null`);   // z. B. DEV aus oder alter Stand: Modus nicht freigeschaltet
+  assert.equal(a.ev(`pxyModeOn()`), false); assert.equal(a.ev(`pxySafeAt(now() + 1000)`), false, 'kein Schutz ohne sichtbaren Modus');
+});

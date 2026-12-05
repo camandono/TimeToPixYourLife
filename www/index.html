@@ -7031,7 +7031,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.340';
+const APP_VERSION = '3.341';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -16920,7 +16920,7 @@ function focusDone(m, fx, coins, lp) {
   _studyFx = []; _studyLastMs = -1;
   openModal('Lerneinheit geschafft!', `<div class="center">${live ? icPet(p, 96) : ic('clock', ['#fff'], 80)}<p class="bigtxt">🎓 ${m} Minuten fokussiert!</p>
     <div class="kgrid">${[['XP', '+' + fx], ['Intellekt', '+' + lp], ['Münzen', '+' + coins], ['Fokus gesamt', S.stats.focusMin + ' Min']].map(([a, b]) => `<div class="kt"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-    <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (60) ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
+    <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (' + (has('fokuslampe') ? 90 : 60) + ') ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
   readable($('#mbody'));
 }
 /* ================= ERZIEHEN: BENIMM-MOMENTE & TRICK-SCHULE (v3.92) ================= */
@@ -25856,7 +25856,7 @@ function pxyClose() {
    verliert keine Gesundheit, macht keine Pflegefehler und stirbt nicht (pxySafeAt in stepSim, 33-simulation-xp.js).
    Verlassen jederzeit (Leiste im Pixel-Reiter). Das Vollbild der PXY-Konsole (pxyOpen) bleibt als „Spiele“ erreichbar. */
 function pxyModeOn() { return !!(typeof S !== 'undefined' && S && S.saga && S.saga.pxyMode) && typeof pxyUnlocked === 'function' && pxyUnlocked(); }
-function pxySafeAt(t) { const G = typeof S !== 'undefined' && S && S.saga; return !!(G && G.pxyMode && (+t || 0) >= (+((G.flags || {}).pxySince) || 0)); }
+function pxySafeAt(t) { const G = typeof S !== 'undefined' && S && S.saga; return !!(G && G.pxyMode && pxyModeOn() && (+t || 0) >= (+((G.flags || {}).pxySince) || 0)); }   // v3.341 (Audit): Schutz nur, solange der Modus auch sichtbar gilt
 function pxyModeSync() { if (typeof document !== 'undefined' && document.body) document.body.classList.toggle('pxymode', pxyModeOn()); }
 function pxyModeSet(on) {
   on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;
