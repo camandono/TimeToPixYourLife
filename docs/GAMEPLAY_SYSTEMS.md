@@ -35,6 +35,7 @@ Der Spieler erledigt **Quests** (echte Gewohnheiten) → bekommt Münzen und XP 
 **Snake:** Menü → Bereit (700 ms) → läuft ⇄ Pause → Zerfall → Ergebnis.
 
 **Rekorde und Statistik:** `S.stats.bestX` (für Erfolge) und `S.gameStats[id]` (Runden, Rekord, letzte Runde, Summe, Medaille). Ein Ergebnis wird genau einmal je Runde eingetragen (`gameResult` → `gkRecord`).
+**Spiel des Tages (v3.320):** ein Spiel pro Tag mit Ziel nach Können (70 % des Rekords, Bronze bis Gold); geschafft = +10 Münzen einmal am Tag.
 **Belohnung je Runde:** Münzen (Tagesdeckel 40 über alle Spiele), Laune, XP (Tageslimit für Spiel & Pflege), Freundschaft +2. **Medaillen-Bonus** 5/10/20 Münzen einmalig je Spiel und Stufe.
 
 ## 4. Sonderfälle

@@ -59,12 +59,14 @@ function gkStat(id) {
 function gkMedalFor(id, score) { const m = GAME_META[id]; if (!m) return 0; let r = 0; m.medals.forEach((v, i) => { if (score >= v) r = i + 1; }); return r; }
 /* Ergebnis eintragen. Rückgabe für das Ergebnis-Fenster. */
 function gkRecord(id, score) {
-  score = Math.max(0, Math.round(+score || 0)); const prev = GK.id === id ? GK.prevBest : gkStat(id).best, o = gkStat(id);   // Rekord VOR dieser Runde (die Spiele schreiben bestX schon vorher)
+  score = Math.max(0, Math.round(+score || 0)); if (!GAME_META[id]) return {score, prev: 0, rec: false, medal: 0, newMedal: 0, bonus: 0, best: score, plays: 0, daily: 0};   // unbekanntes Spiel (z. B. Ökonomie-Simulation): nichts speichern
+  const prev = GK.id === id ? GK.prevBest : gkStat(id).best, o = gkStat(id);   // Rekord VOR dieser Runde (die Spiele schreiben bestX schon vorher)
   o.plays++; o.last = score; o.total += score; o.at = now(); o.best = Math.max(o.best, score);
   const meta = GAME_META[id]; if (meta) S.stats[meta.best] = Math.max(+S.stats[meta.best] || 0, score);
   const med = gkMedalFor(id, score), was = o.medal || 0; let bonus = 0;
   if (med > was) { for (let k = was + 1; k <= med; k++) bonus += MEDALS[k].bonus; o.medal = med; if (bonus) addCoins(bonus); }
-  return {score, prev, rec: score > prev && score > 0, medal: med, newMedal: med > was ? med : 0, bonus, best: o.best, plays: o.plays};
+  const daily = gkDailyCheck(id, score);   // v3.320
+  return {score, prev, rec: score > prev && score > 0, medal: med, newMedal: med > was ? med : 0, bonus, best: o.best, plays: o.plays, daily};
 }
 function gkNextGoal(id) { const m = GAME_META[id], o = gkStat(id); if (!m) return null; const i = m.medals.findIndex(v => o.best < v); return i < 0 ? null : {medal: i + 1, at: m.medals[i]}; }
 function gkMedalHtml(n, size = 14) { const M = MEDALS[n]; return `<span class="gmed${M ? '' : ' off'}" style="--mc:${M ? M.col : '#55506a'};--mh:${M ? M.hi : '#7a7590'};width:${size}px;height:${size}px" title="${M ? M.name : 'noch keine Medaille'}"></span>`; }
@@ -80,8 +82,29 @@ function gkCardInfo(id) {
 function gkResultHtml(id, r) {
   const m = GAME_META[id]; if (!m || !r) return ''; const u = m.unit === 'm' ? ' m' : '', g = gkNextGoal(id);
   const head = r.rec ? `<p class="grec">NEUER REKORD!${r.prev ? ` <span class="muted">(vorher ${r.prev}${u})</span>` : ''}</p>` : `<p class="muted">Rekord: ${r.best}${u}${r.prev && r.score < r.prev ? ` · noch ${r.prev - r.score + 1}${u} bis zum neuen Rekord` : ''}</p>`;
+  const daily = r.daily ? `<p class="gnewmed">Spiel des Tages geschafft! <b>+${r.daily} Bonus-Münzen</b></p>` : '';
   const med = r.newMedal ? `<p class="gnewmed">${gkMedalHtml(r.newMedal, 22)} ${MEDALS[r.newMedal].name}-Medaille! <b>+${r.bonus} Bonus-Münzen</b></p>` : '';
-  return `${head}${med}<p class="gstat">${gkMedalRow(id)}${g ? `<span class="muted">Nächstes Ziel: ${MEDALS[g.medal].name} ab ${g.at}${u}</span>` : '<span class="muted">Alle Medaillen geholt!</span>'}</p>`;
+  return `${head}${med}${daily}<p class="gstat">${gkMedalRow(id)}${g ? `<span class="muted">Nächstes Ziel: ${MEDALS[g.medal].name} ab ${g.at}${u}</span>` : '<span class="muted">Alle Medaillen geholt!</span>'}</p>`;
+}
+
+/* ---------- Tages-Herausforderung (v3.320) ----------
+   Jeden Tag ist ein anderes Minispiel „Spiel des Tages“ mit einem Tagesziel. Wer es schafft, bekommt einmal am Tag GK_DAILY_BONUS Münzen
+   (außerhalb des Spiele-Tagesdeckels, wie die Medaillen). Das Ziel richtet sich nach dem eigenen Können: 70 % des Rekords, aber nie
+   unter Bronze und nie über Gold – Anfänger haben ein erreichbares Ziel, Könner kein geschenktes. Das Spiel wechselt reihum nach Datum.
+   Gespeichert: S.gameDaily = {d, id, target, done}. */
+const GK_DAILY_BONUS = 10;
+function gkDailyPick(day) { const ids = Object.keys(GAME_META); let h = 0; for (const ch of String(day)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ids[h % ids.length]; }
+function gkDailyTarget(id) { const m = GAME_META[id], best = gkStat(id).best; return clamp(Math.round(best * 0.7), m.medals[0], m.medals[2]); }
+function gkDaily() {
+  const d = dkey(); let o = S.gameDaily;
+  if (!o || typeof o !== 'object' || o.d !== d || !GAME_META[o.id]) { const id = gkDailyPick(d); o = S.gameDaily = {d, id, target: gkDailyTarget(id), done: false}; }
+  return o;
+}
+/* nach einer Runde: geschafft? → einmal Bonus. Rückgabe: Münzen (0, wenn nicht geschafft oder schon erledigt) */
+function gkDailyCheck(id, score) { const o = gkDaily(); if (o.done || o.id !== id || score < o.target) return 0; o.done = true; addCoins(GK_DAILY_BONUS); S.stats.dailyGames = (S.stats.dailyGames || 0) + 1; return GK_DAILY_BONUS; }
+function gkDailyHtml() {
+  const o = gkDaily(), m = GAME_META[o.id], u = m.unit === 'm' ? ' m' : ' ' + m.unit;
+  return `<div class="gdaily${o.done ? ' done' : ''}"><b class="px">SPIEL DES TAGES</b><span>${esc(m.name)}: erreiche <b>${o.target}${u}</b> · ${o.done ? '✓ geschafft – morgen gibt es ein neues Ziel' : '+' + GK_DAILY_BONUS + ' Bonus-Münzen'}</span></div>`;
 }
 
 /* ---------- Bereit-/Pause-Schicht über der Spielfläche ---------- */
@@ -112,5 +135,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) gkPau
 /* ---------- Erfolge ---------- */
 ACHIEVEMENTS.push(['medal1', 'Auf dem Treppchen', 'Erste Medaille in einem Minispiel', s => Object.values(s.gameStats || {}).some(o => (o.medal || 0) >= 1)],
   ['gold1', 'Goldene Pfote', 'Eine Gold-Medaille in einem Minispiel', s => Object.values(s.gameStats || {}).some(o => (o.medal || 0) >= 3)],
-  ['medal5', 'Allrounder', 'In allen fünf Minispielen eine Medaille', s => Object.keys(GAME_META).every(k => ((s.gameStats || {})[k] || {}).medal >= 1)]);
-{ const g = typeof ACH_GROUPS !== 'undefined' && ACH_GROUPS.find(x => x[0] === 'care'); if (g) g[3].push('medal1', 'gold1', 'medal5'); }
+  ['medal5', 'Allrounder', 'In allen fünf Minispielen eine Medaille', s => Object.keys(GAME_META).every(k => ((s.gameStats || {})[k] || {}).medal >= 1)],
+  ['daily7', 'Tagesform', '7× das Spiel des Tages geschafft', s => (s.stats.dailyGames || 0) >= 7]);
+{ const g = typeof ACH_GROUPS !== 'undefined' && ACH_GROUPS.find(x => x[0] === 'care'); if (g) g[3].push('medal1', 'gold1', 'medal5', 'daily7'); }

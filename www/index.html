@@ -427,6 +427,10 @@ body.mopen #toasts{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .grec{font-family:var(--pf);font-size:11px;color:#e8352e;margin:4px 0;animation:grecPulse .6s steps(2) 4}
 @keyframes grecPulse{50%{transform:scale(1.08)}}
 .gnewmed{font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.gdaily{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;padding:8px 10px;border:3px solid #000;background:#fff3a8;box-shadow:3px 3px 0 #000}
+.gdaily b.px{font-size:9px;color:#b8410e}
+.gdaily.done{background:#c9f5c9}
+.gamecard.gtoday{outline:3px dashed #ff9f1a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.gov .gtap,.grec{animation:none}}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal i{aspect-ratio:1;border:2px solid var(--line);background:#fff;display:block}
@@ -6516,7 +6520,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.319';
+const APP_VERSION = '3.320';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -10719,7 +10723,7 @@ function defaultState() {
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
-    gameStats: {}, ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
+    gameStats: {}, gameDaily: null, ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
@@ -12866,7 +12870,7 @@ function gamesModal() {
   if (!needAlive()) return; const p = S.pet;
   const card = (id, title, desc, spr, cols, extra = '') => `<button class="gamecard" data-game="${id}">${ic(spr, cols, 48)}<div class="grow"><b class="px" style="font-size:9px">${title}</b><br>${desc}${extra}</div></button>`;
   const toys = ITEMS.filter(i => i.type === 'toy' && S.owned[i.id]);
-  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie. · Medaillen: ${gkMedalTotal().have} von ${gkMedalTotal().max}</p>
+  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie. · Medaillen: ${gkMedalTotal().have} von ${gkMedalTotal().max}</p>${gkDailyHtml()}
    ${card('catch', 'PIXEL-REGEN', 'Fang mit deinem Pixelmonster das Essen vom Himmel. Weich Häufchen und Steinen aus!', 'apple', ['#ff3d3d', '#3fb950'], gkCardInfo('catch'))}
    ${card('bridge', 'STICK BRIDGE', 'Halte gedrückt, bis der Stock lang genug ist, und lass los: Dein Pixelmonster läuft mit Rucksack über die Brücke. Roter Punkt = perfekt!', 'bridge', ['#8a5a2a', '#e0a85a', '#3fb950'], gkCardInfo('bridge'))}
    ${card('snake', 'PIXEL-SNAKE', 'Snake direkt auf dem Display von Ei oder Konsole: wischen oder Steuerkreuz, Snacks futtern, wachsen – und nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], gkCardInfo('snake'))}
@@ -12874,7 +12878,7 @@ function gamesModal() {
     ${card('doodle', 'PIXEL-HOPSER', 'Neige dein Handy und hüpfe von Wolke zu Wolke, immer höher bis ins Weltall!', 'star', ['#ffd23f', '#ffe14f', '#fff'], gkCardInfo('doodle'))}
    <div class="minigames"><button class="gamecard mg" data-mg="coin"><canvas class="mgcoin" width="40" height="40"></canvas><b class="px">MÜNZWURF</b><small>Kopf oder Zahl?</small></button><button class="gamecard mg" data-mg="dice"><canvas class="mgdice" width="21" height="21"></canvas><b class="px">WÜRFELN</b><small>1 oder 2 Würfel</small></button></div>
    <h4 class="sub">Spielzeug</h4>${toys.length ? `<div class="grid3">${toys.map(i => { const cd = (p.toyCd[i.id] || 0) > now(); return `<button class="shopit" data-toy="${i.id}" style="${cd ? 'opacity:.5' : ''}">${icItem(i.id)}<span class="nm">${esc(i.name)}</span><span class="pr">${cd ? 'PAUSE' : '+' + i.eff.f + ' LAUNE'}</span></button>`; }).join('')}</div>` : '<p class="muted">Noch kein Spielzeug – schau im Shop.</p>'}`);
-  body.querySelectorAll('[data-game]').forEach(b => b.onclick = () => startGame(b.dataset.game)); body.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { sfx('sel'); b.dataset.mg === 'coin' ? coinModal() : diceModal(); }); { const mc = body.querySelector('.mgcoin'); if (mc) { const x = mc.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(coinFace('k'), 0, 0); } } { const dc = body.querySelector('canvas.mgdice'); if (dc) drawPixelDie(dc.getContext('2d')); }
+  body.querySelectorAll('[data-game]').forEach(b => { if (b.dataset.game === gkDaily().id) b.classList.add('gtoday'); b.onclick = () => startGame(b.dataset.game); }); body.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { sfx('sel'); b.dataset.mg === 'coin' ? coinModal() : diceModal(); }); { const mc = body.querySelector('.mgcoin'); if (mc) { const x = mc.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(coinFace('k'), 0, 0); } } { const dc = body.querySelector('canvas.mgdice'); if (dc) drawPixelDie(dc.getContext('2d')); }
   body.querySelectorAll('[data-toy]').forEach(b => b.onclick = () => useToy(b.dataset.toy));
 }
 /* v3.213: Check-in-Kopf – kleine Szene je Energie (Nacht/Tag/Sonne) mit dem Pixelmonster */
@@ -30100,12 +30104,14 @@ function gkStat(id) {
 function gkMedalFor(id, score) { const m = GAME_META[id]; if (!m) return 0; let r = 0; m.medals.forEach((v, i) => { if (score >= v) r = i + 1; }); return r; }
 /* Ergebnis eintragen. Rückgabe für das Ergebnis-Fenster. */
 function gkRecord(id, score) {
-  score = Math.max(0, Math.round(+score || 0)); const prev = GK.id === id ? GK.prevBest : gkStat(id).best, o = gkStat(id);   // Rekord VOR dieser Runde (die Spiele schreiben bestX schon vorher)
+  score = Math.max(0, Math.round(+score || 0)); if (!GAME_META[id]) return {score, prev: 0, rec: false, medal: 0, newMedal: 0, bonus: 0, best: score, plays: 0, daily: 0};   // unbekanntes Spiel (z. B. Ökonomie-Simulation): nichts speichern
+  const prev = GK.id === id ? GK.prevBest : gkStat(id).best, o = gkStat(id);   // Rekord VOR dieser Runde (die Spiele schreiben bestX schon vorher)
   o.plays++; o.last = score; o.total += score; o.at = now(); o.best = Math.max(o.best, score);
   const meta = GAME_META[id]; if (meta) S.stats[meta.best] = Math.max(+S.stats[meta.best] || 0, score);
   const med = gkMedalFor(id, score), was = o.medal || 0; let bonus = 0;
   if (med > was) { for (let k = was + 1; k <= med; k++) bonus += MEDALS[k].bonus; o.medal = med; if (bonus) addCoins(bonus); }
-  return {score, prev, rec: score > prev && score > 0, medal: med, newMedal: med > was ? med : 0, bonus, best: o.best, plays: o.plays};
+  const daily = gkDailyCheck(id, score);   // v3.320
+  return {score, prev, rec: score > prev && score > 0, medal: med, newMedal: med > was ? med : 0, bonus, best: o.best, plays: o.plays, daily};
 }
 function gkNextGoal(id) { const m = GAME_META[id], o = gkStat(id); if (!m) return null; const i = m.medals.findIndex(v => o.best < v); return i < 0 ? null : {medal: i + 1, at: m.medals[i]}; }
 function gkMedalHtml(n, size = 14) { const M = MEDALS[n]; return `<span class="gmed${M ? '' : ' off'}" style="--mc:${M ? M.col : '#55506a'};--mh:${M ? M.hi : '#7a7590'};width:${size}px;height:${size}px" title="${M ? M.name : 'noch keine Medaille'}"></span>`; }
@@ -30121,8 +30127,29 @@ function gkCardInfo(id) {
 function gkResultHtml(id, r) {
   const m = GAME_META[id]; if (!m || !r) return ''; const u = m.unit === 'm' ? ' m' : '', g = gkNextGoal(id);
   const head = r.rec ? `<p class="grec">NEUER REKORD!${r.prev ? ` <span class="muted">(vorher ${r.prev}${u})</span>` : ''}</p>` : `<p class="muted">Rekord: ${r.best}${u}${r.prev && r.score < r.prev ? ` · noch ${r.prev - r.score + 1}${u} bis zum neuen Rekord` : ''}</p>`;
+  const daily = r.daily ? `<p class="gnewmed">Spiel des Tages geschafft! <b>+${r.daily} Bonus-Münzen</b></p>` : '';
   const med = r.newMedal ? `<p class="gnewmed">${gkMedalHtml(r.newMedal, 22)} ${MEDALS[r.newMedal].name}-Medaille! <b>+${r.bonus} Bonus-Münzen</b></p>` : '';
-  return `${head}${med}<p class="gstat">${gkMedalRow(id)}${g ? `<span class="muted">Nächstes Ziel: ${MEDALS[g.medal].name} ab ${g.at}${u}</span>` : '<span class="muted">Alle Medaillen geholt!</span>'}</p>`;
+  return `${head}${med}${daily}<p class="gstat">${gkMedalRow(id)}${g ? `<span class="muted">Nächstes Ziel: ${MEDALS[g.medal].name} ab ${g.at}${u}</span>` : '<span class="muted">Alle Medaillen geholt!</span>'}</p>`;
+}
+
+/* ---------- Tages-Herausforderung (v3.320) ----------
+   Jeden Tag ist ein anderes Minispiel „Spiel des Tages“ mit einem Tagesziel. Wer es schafft, bekommt einmal am Tag GK_DAILY_BONUS Münzen
+   (außerhalb des Spiele-Tagesdeckels, wie die Medaillen). Das Ziel richtet sich nach dem eigenen Können: 70 % des Rekords, aber nie
+   unter Bronze und nie über Gold – Anfänger haben ein erreichbares Ziel, Könner kein geschenktes. Das Spiel wechselt reihum nach Datum.
+   Gespeichert: S.gameDaily = {d, id, target, done}. */
+const GK_DAILY_BONUS = 10;
+function gkDailyPick(day) { const ids = Object.keys(GAME_META); let h = 0; for (const ch of String(day)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ids[h % ids.length]; }
+function gkDailyTarget(id) { const m = GAME_META[id], best = gkStat(id).best; return clamp(Math.round(best * 0.7), m.medals[0], m.medals[2]); }
+function gkDaily() {
+  const d = dkey(); let o = S.gameDaily;
+  if (!o || typeof o !== 'object' || o.d !== d || !GAME_META[o.id]) { const id = gkDailyPick(d); o = S.gameDaily = {d, id, target: gkDailyTarget(id), done: false}; }
+  return o;
+}
+/* nach einer Runde: geschafft? → einmal Bonus. Rückgabe: Münzen (0, wenn nicht geschafft oder schon erledigt) */
+function gkDailyCheck(id, score) { const o = gkDaily(); if (o.done || o.id !== id || score < o.target) return 0; o.done = true; addCoins(GK_DAILY_BONUS); S.stats.dailyGames = (S.stats.dailyGames || 0) + 1; return GK_DAILY_BONUS; }
+function gkDailyHtml() {
+  const o = gkDaily(), m = GAME_META[o.id], u = m.unit === 'm' ? ' m' : ' ' + m.unit;
+  return `<div class="gdaily${o.done ? ' done' : ''}"><b class="px">SPIEL DES TAGES</b><span>${esc(m.name)}: erreiche <b>${o.target}${u}</b> · ${o.done ? '✓ geschafft – morgen gibt es ein neues Ziel' : '+' + GK_DAILY_BONUS + ' Bonus-Münzen'}</span></div>`;
 }
 
 /* ---------- Bereit-/Pause-Schicht über der Spielfläche ---------- */
@@ -30153,8 +30180,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) gkPau
 /* ---------- Erfolge ---------- */
 ACHIEVEMENTS.push(['medal1', 'Auf dem Treppchen', 'Erste Medaille in einem Minispiel', s => Object.values(s.gameStats || {}).some(o => (o.medal || 0) >= 1)],
   ['gold1', 'Goldene Pfote', 'Eine Gold-Medaille in einem Minispiel', s => Object.values(s.gameStats || {}).some(o => (o.medal || 0) >= 3)],
-  ['medal5', 'Allrounder', 'In allen fünf Minispielen eine Medaille', s => Object.keys(GAME_META).every(k => ((s.gameStats || {})[k] || {}).medal >= 1)]);
-{ const g = typeof ACH_GROUPS !== 'undefined' && ACH_GROUPS.find(x => x[0] === 'care'); if (g) g[3].push('medal1', 'gold1', 'medal5'); }
+  ['medal5', 'Allrounder', 'In allen fünf Minispielen eine Medaille', s => Object.keys(GAME_META).every(k => ((s.gameStats || {})[k] || {}).medal >= 1)],
+  ['daily7', 'Tagesform', '7× das Spiel des Tages geschafft', s => (s.stats.dailyGames || 0) >= 7]);
+{ const g = typeof ACH_GROUPS !== 'undefined' && ACH_GROUPS.find(x => x[0] === 'care'); if (g) g[3].push('medal1', 'gold1', 'medal5', 'daily7'); }
 /* ================= PIXEL-REGEN (gameCatch) – seit v3.316 eigene Datei (vorher in 85-view-games.js) =================
  * Essen fällt vom Himmel, das Pixelmonster fängt es (Finger ziehen). Häufchen und Steine kosten ein Leben, nach 3 ist Schluss.
  * v3.315: Fangen entlang des ganzen Fallwegs eines Bildes (catchHit) – vorher flog Essen bei schnellem Regen oder ruckelndem Bild

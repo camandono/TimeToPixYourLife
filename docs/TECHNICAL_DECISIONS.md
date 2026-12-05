@@ -31,6 +31,12 @@
 - **Problem:** Der Auftrag verlangt Zwischenstände; die Arbeitsumgebung erlaubt nur einen Arbeitsbranch.
 - **Lösung:** PR 2 sammelt alle Etappen, jede als eigener Commit mit eigener Versionsnummer und Changelog-Eintrag. So bleibt jeder Schritt einzeln nachvollziehbar und rückgängig zu machen.
 
+## D-007 – Spiel des Tages ohne festen Tages-Zufall (v3.320)
+- **Problem:** Eine Tages-Herausforderung soll motivieren, ohne die Ökonomie zu sprengen und ohne alle Spiele umzubauen.
+- **Lösung:** Ein Spiel pro Tag (Hash aus dem Datum), Ziel aus dem eigenen Rekord (70 %, Bronze bis Gold), 10 Münzen einmal am Tag.
+- **Verworfen:** Gleicher Zufallswert für alle an einem Tag („Seed“). Dafür müssten alle fünf Spiele `Math.random`/`rnd` durch einen eigenen Zufallsgenerator ersetzen; ohne Online-Vergleich bringt das kaum Mehrwert.
+- **Ökonomie:** höchstens 10 Münzen am Tag zusätzlich, nur bei Erfolg; das Ziel wächst mit dem Können.
+
 ## D-006 – Neue Doku-Dateien als Einstieg, bestehende Doku bleibt Quelle (v3.319)
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.

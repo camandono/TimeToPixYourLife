@@ -7,7 +7,8 @@ const { bootApp, sleep } = require('./helpers/app');
 
 const cleanup = [];
 test.after(() => cleanup.forEach(a => { try { a.close(); } catch (e) { /* schon zu */ } }));
-async function app() { const a = bootApp(); cleanup.push(a); await a.ready(); a.ev(`S.pet = newPet('glut'); S.pet.stage = 2; S.pet.dead = false; S.pet.st.energy = 100; null`); return a; }
+// Spiel des Tages hängt vom Datum ab – für die übrigen Tests fest auf ein unerreichbares Ziel setzen (v3.320)
+async function app() { const a = bootApp(); cleanup.push(a); await a.ready(); a.ev(`S.pet = newPet('glut'); S.pet.stage = 2; S.pet.dead = false; S.pet.st.energy = 100; S.gameDaily = {d: dkey(), id: 'snake', target: 9999, done: false}; null`); return a; }
 const $ = (a, id) => a.w.document.getElementById(id);
 const tap = (a, el) => el.dispatchEvent(new a.w.MouseEvent('pointerdown', { bubbles: true, cancelable: true }));
 
@@ -133,5 +134,35 @@ test('v3.316 Pixel-Regen läuft nach dem Start und endet ohne Fehler', async () 
   assert.match(a.w.document.getElementById('ghud1').textContent, /PUNKTE \d+/);
   assert.match(a.w.document.getElementById('ghud2').textContent, /♥/);
   a.ev('closeModal()'); await sleep(100);
+  assert.deepEqual(a.jsErrors, []);
+});
+
+test('v3.320 Spiel des Tages: Ziel nach Können, einmaliger Bonus, Anzeige', async () => {
+  const a = await app();
+  a.ev(`S.gameDaily = null; S.gameStats = {}; null`);
+  const ids = a.ev('JSON.stringify(Object.keys(GAME_META))');
+  const o = a.ev('JSON.stringify(gkDaily())'); const d = JSON.parse(o);
+  assert.ok(JSON.parse(ids).includes(d.id), 'ein bekanntes Spiel'); assert.equal(d.done, false);
+  assert.equal(a.ev(`gkDailyPick('2026-12-05') === gkDailyPick('2026-12-05')`), true, 'gleicher Tag → gleiches Spiel');
+  const picks = new Set(); for (let i = 1; i <= 28; i++) picks.add(a.ev(`gkDailyPick('2026-02-${String(i).padStart(2, '0')}')`));
+  assert.ok(picks.size >= 4, 'über einen Monat wechseln die Spiele');
+  // Ziel: Anfänger → Bronze, Könner → 70 % des Rekords, nie über Gold
+  assert.equal(a.ev(`gkDailyTarget('bridge')`), 6);
+  a.ev(`S.stats.bestBridge = 20; null`); assert.equal(a.ev(`gkDailyTarget('bridge')`), 14);
+  a.ev(`S.stats.bestBridge = 500; null`); assert.equal(a.ev(`gkDailyTarget('bridge')`), 30);
+  a.ev(`S.gameDaily = {d: dkey(), id: 'catch', target: 10, done: false}; null`);
+  const c0 = a.ev('S.coins');
+  assert.equal(a.ev(`gkRecord('catch', 9).daily`), 0, 'knapp verfehlt');
+  assert.equal(a.ev(`gkRecord('catch', 11).daily`), 10, 'geschafft');
+  assert.equal(a.ev(`gkRecord('catch', 30).daily`), 0, 'nur einmal am Tag');
+  assert.equal(a.ev(`gkRecord('slice', 99).daily`), 0, 'anderes Spiel zählt nicht');
+  assert.equal(a.ev('S.stats.dailyGames'), 1);
+  assert.ok(a.ev('S.coins') - c0 >= 10);
+  a.ev('gamesModal()');
+  const txt = a.w.document.getElementById('mbody').textContent;
+  assert.match(txt, /SPIEL DES TAGES/); assert.match(txt, /geschafft/);
+  assert.ok(a.w.document.querySelector('.gamecard.gtoday[data-game="catch"]'), 'Karte des Tages hervorgehoben');
+  a.ev('closeModal()');
+  a.ev(`S.gameDaily.d = '2000-01-01'; null`); assert.notEqual(a.ev('gkDaily().d'), '2000-01-01', 'neuer Tag → neues Ziel');
   assert.deepEqual(a.jsErrors, []);
 });

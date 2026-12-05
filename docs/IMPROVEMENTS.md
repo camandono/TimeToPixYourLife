@@ -30,7 +30,7 @@
 | V-04 | Pixel-Regen: Serie ×2/×3 und Herz | hoch | S | ✅ v3.316 |
 | V-05 | Stick Bridge: Perfekt-Serie | mittel | S | ✅ v3.316 |
 | V-06 | Pixel-Hopser: Rekord-Linie | mittel | S | ✅ v3.316 |
-| V-07 | Tägliche Herausforderung je Spiel (gleicher Zufall pro Tag, Tagesziel, kleiner Bonus) | hoch (Langzeitmotivation) | M | 🔜 als Nächstes |
+| V-07 | Tägliche Herausforderung: Spiel des Tages mit Ziel nach Können und kleinem Bonus | hoch (Langzeitmotivation) | M | ✅ v3.320 (ohne „gleicher Zufall pro Tag“ – das hätte alle Spiele auf einen festen Zufallsgenerator umstellen müssen, siehe D-007) |
 | V-08 | Arena-Rundenkampf in den Spiel-Kern (Pause, Statistik) | mittel | M | 🔜 |
 | V-09 | Schwierigkeitsstufen je Spiel | mittel | M | 🔜 |
 | V-10 | Pixel-Schnitt: Herz und Zeitlupen-Frucht | mittel | S | 🔜 |

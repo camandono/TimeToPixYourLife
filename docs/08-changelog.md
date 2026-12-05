@@ -4,6 +4,15 @@
 
 ---
 
+## v3.320 – Spiel des Tages (05.12.2026)
+
+- **Neu: „Spiel des Tages“** (`85-spiele-kern.js`: `gkDaily`, `gkDailyPick`, `gkDailyTarget`, `gkDailyCheck`). Jeden Tag ist reihum ein anderes Minispiel dran, mit Tagesziel nach eigenem Können (70 % des Rekords, mindestens Bronze, höchstens Gold). Geschafft = einmal am Tag +10 Bonus-Münzen außerhalb des Spiele-Tagesdeckels. Anzeige oben im „Spielen“-Fenster (gelb, nach Erfolg grün), die Karte des Spiels ist hervorgehoben, das Ergebnis-Fenster meldet den Erfolg.
+- `gkRecord` speichert nichts mehr für unbekannte Spiel-IDs (z. B. `'guess'` aus `scripts/oekonomie-sim.js` und `tests/rules.test.js`), damit `S.gameStats` sauber bleibt.
+- Neuer Erfolg „Tagesform“ (7× geschafft), Zähler `S.stats.dailyGames`, Spielstand `S.gameDaily = {d, id, target, done}` (ohne Migration).
+- Tests: `tests/spiele-kern.test.js` +1 Test (Auswahl je Tag, Ziel-Formel, Bonus nur einmal, anderes Spiel zählt nicht, Anzeige, Tageswechsel). Die übrigen Kern-Tests setzen das Spiel des Tages fest, weil es vom Datum abhängt.
+
+---
+
 ## v3.319 – Doku-Dateien nach Andis Vorgabe (05.12.2026)
 
 - `README.md`: Spielkonzept, Voraussetzungen, Installation, Start, Test, Android-Bau, Tabelle der Überblicks-Dokumente.

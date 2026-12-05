@@ -62,6 +62,13 @@ Gemeinsam für alle:
 | Anzeige | `gkCardInfo(id)` (Spielkarte), `gkResultHtml(id, r)` (Ergebnis), `gkMedalTotal()` (Summe im „Spielen“-Fenster). |
 | Erfolge | `medal1` Auf dem Treppchen, `gold1` Goldene Pfote, `medal5` Allrounder (Gruppe „Pflege & Spiel“). |
 
+## 3a. Spiel des Tages (v3.320)
+
+- `gkDailyPick(tag)`: Spiel des Tages aus dem Datum (Hash über `dkey()`), reihum über alle Spiele in `GAME_META`.
+- `gkDailyTarget(id)`: Ziel = 70 % des eigenen Rekords, begrenzt auf Bronze … Gold. Wird beim ersten Aufruf des Tages festgelegt.
+- `gkDailyCheck(id, score)` (aus `gkRecord`): erreicht → einmal am Tag `GK_DAILY_BONUS` = 10 Münzen außerhalb des Tagesdeckels, `S.stats.dailyGames`++.
+- Anzeige: `gkDailyHtml()` oben im „Spielen“-Fenster, Karte mit Klasse `gtoday`, Zeile im Ergebnis. Erfolg `daily7` „Tagesform“.
+
 ## 4. Ein neues Minispiel einbauen
 
 1. Neue Datei `src/js/85-spiele-NAME.js` mit `function gameNAME()`. Dateikarte in `docs/03-dateien-und-bau.md` ergänzen (Lint prüft).

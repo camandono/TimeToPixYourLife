@@ -42,7 +42,14 @@
 7. 11 Wrapper in die Originalfunktionen gefaltet (`try … finally` bei frühen Ausstiegen). 8. D-004.
 9. `moneyModal`/`lookModal`: Extras nur noch bei geöffnetem Fenster (bewusst). 10./11. 590/590 grün.
 12. Zentrale Wrapper (`render`, `openModal`, `closeModal` …) bleiben vorerst.
-**12:20** GitHub-Workflow „APK bauen“ für den Branch gestartet (Android-Bau prüfen).
+**12:20** GitHub-Workflow „APK bauen“ für den Branch gestartet (Android-Bau prüfen). **~12:35 Ergebnis: grün** – Lint, alle Tests, Capacitor-Android-Bau und APK erfolgreich (Lauf 47519019135, Stand v3.318).
 
 ### C-005 – Doku-Dateien nach Andis Vorgabe (v3.319)
 `README.md` erweitert, neu `CHANGELOG.md`, `docs/PROJECT_ARCHITECTURE.md`, `docs/GAMEPLAY_SYSTEMS.md`, `docs/TECHNICAL_DECISIONS.md`, `docs/BUGFIX_HISTORY.md`, `docs/TESTING.md`, `docs/IMPROVEMENTS.md`, dieses Protokoll. Entscheidung D-006.
+
+### C-006 – Spiel des Tages (v3.320)
+1. C-006 · 2. 05.12.2026 · 3. `85-spiele-kern.js`, `43-view-pet.js`, `30-state.js`, `20-readable-layout.css`, `tests/spiele-kern.test.js`, Doku
+4. Keine Tagesmotivation in den Minispielen. 5. Langzeitmotivation fehlt (IMPROVEMENTS V-07).
+7. Spiel des Tages mit Ziel nach Können, Bonus 10 Münzen einmal am Tag, Erfolg „Tagesform“. 8. D-007.
+9. `gkRecord` liefert zusätzlich `daily`; Tests der Medaillen setzen das Spiel des Tages fest (sonst vom Datum abhängig).
+10. neuer Test + Screenshot „Spielen“-Fenster (360×740). 11. 591/591 grün. 12. Ökonomie nur geschätzt, nicht mit `scripts/oekonomie-sim.js` simuliert.
