@@ -47,6 +47,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 12:50 | v3.321 | `npm run verify` | 593/593 grün |
 | 05.12. 12:58 | v3.322 | Kuschel-Test ohne Korrektur (Reproduktion) | 1 rot (3 statt 0 Listener) – erwartet |
 | 05.12. 13:00 | v3.322 | `npm run verify` | 594/594 grün |
+| 05.12. 13:15 | v3.322 | GitHub-Workflow „APK bauen“ auf dem Branch | **grün** (Lauf 47521060662) |
 
 Zusätzlich Sichtprüfung in Chromium (Playwright, 400×800): Bereit-Schicht, Pause, Ergebnis-Fenster, Spielkarten, Pixel-Regen, Pixel-Hopser – keine JS-Fehler.
 

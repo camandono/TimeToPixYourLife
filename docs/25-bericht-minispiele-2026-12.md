@@ -72,7 +72,7 @@ D-001 bis D-008 in `docs/TECHNICAL_DECISIONS.md`. Kernpunkte: Rahmen statt Neusc
 ## 12. Build-Ergebnis
 
 - `node scripts/build.js`: erfolgreich (136 JS-Dateien, ~10 MB `www/index.html`).
-- GitHub-Workflow „APK bauen“ (Lint, alle Tests, Capacitor-Android-Bau, APK) auf dem Branch: **grün** für v3.318 (Lauf 47519019135). Der Lauf für den Endstand ist im PR verlinkt.
+- GitHub-Workflow „APK bauen“ (Lint, alle Tests, Capacitor-Android-Bau, APK) auf dem Branch: **grün** für v3.318 (Lauf 47519019135) und für den Endstand v3.322 (Lauf 47521060662). Die APK liegt dort unter „Artifacts“.
 
 ## 13. Dokumentationsübersicht
 
