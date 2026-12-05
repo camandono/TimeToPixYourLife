@@ -82,3 +82,20 @@ test('Clean-Quests: Fenster „Neue Quest“ und „Favoriten“ im Clean-Stil, 
   a.ev(`closeModal(); S.settings.questDesign = 'pixel'; habitModal(); null`);
   assert.equal(J(a, `document.querySelector('#modalRoot .sheet').classList.contains('qcm')`), false, 'Pixel-Ansicht bleibt Pixel');
 });
+
+test('v3.345: PXY-Leiste als eigener Klapp-Bereich über den Bedürfnissen, moderne Symbole und digitale Anzeigen nur im Modus', async () => {
+  const a = await app(3);
+  a.ev('pxyModeSet(true); null');
+  assert.equal(J(a, `(() => { const b = document.querySelector('#view .pxybar'), n = document.querySelector('#view .needpanel'); return !!(b && n && (b.compareDocumentPosition(n) & 4) && !n.contains(b)); })()`), true, 'Leiste steht vor (über) dem Bedürfnis-Kasten');
+  assert.equal(J(a, `!!document.querySelector('#view .pxybar [data-act="pxyend"]')`), true, 'Standard: aufgeklappt');
+  a.ev(`document.querySelector('#view [data-pxyfold]').click(); null`);
+  assert.equal(J(a, `!!document.querySelector('#view .pxybar [data-act="pxyend"]')`), false, 'zugeklappt');
+  assert.equal(J(a, `!!document.querySelector('#view .pxybar [data-pxyfold]')`), true, 'Kopf bleibt sichtbar');
+  assert.equal(J(a, `document.querySelectorAll('#view .xpbtn .pxib svg').length`), 4, 'Erleben: moderne Symbole');
+  assert.ok(J(a, `document.querySelectorAll('#view .trait .tic svg').length`) > 0, 'Charakter: moderne Symbole');
+  assert.equal(J(a, `!!document.querySelector('#view .pxdig')`), true, 'Entwicklung: digitale Anzeige');
+  assert.match(J(a, `document.querySelector('#view .trait .tl').textContent`), /^LV \d\d$/);
+  a.ev('pxyModeSet(false); null');
+  assert.equal(J(a, `document.querySelectorAll('#view .pxi').length`), 0, 'ohne Modus keine neuen Symbole');
+  assert.equal(J(a, `!!document.querySelector('#view .pxdig')`), false);
+});

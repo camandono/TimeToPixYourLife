@@ -273,11 +273,12 @@ function checkBirthday() { try {
 /* ================= ERLEBEN-PANEL ================= */
 function erlebenPanel(p) {
   const tripTxt = S.walk ? `Port offen · ${fmtLeft(walkRem())}` : S.trip ? `Unterwegs: ${fmtLeft(S.trip.start + S.trip.dur * 6e4 - now())}` : (typeof compActive === 'function' && compActive()) ? `${esc(COMPANIONS[S.companion.id].n)} ist da · ${compHours()}` : tripsLeft() ? 'Reisen & Souvenirs' : 'Morgen wieder ✈';
+  const pxL = typeof pxLook === 'function' && pxLook(), I = (n, c, spr, cols) => pxL ? `<span class="pxib" style="--pi:${c}">${pxIcon(n, 26)}</span>` : ic(spr, cols, 30);   // v3.345: PXY-Modus moderne Symbole
   return `<div class="panel erlpanel">${secHead('ERLEBEN', '')}<div class="xpgrid">
-    <button class="xpbtn" data-xp="trip" style="--tc:#7ad3ff">${ic('suitcase', ['#c96a3a', '#ffcf3f'], 30)}<b>AUSFLUG</b><small id="triptxt">${tripTxt}</small></button>
-    <button class="xpbtn" data-xp="garden" style="--tc:#a8e06a"><canvas width="32" height="32" class="gardic" style="width:30px;height:30px;image-rendering:pixelated"></canvas><b>GARTEN</b><small>${(() => { const n = gardenReady(); const G = gardenState(); const g = G.beds.filter((b, i) => b && i < G.open).length; return n ? `✨ ${n} erntereif!` : g ? `${g} ${g === 1 ? 'Pflanze wächst' : 'Pflanzen wachsen'}` : 'Jede Quest gießt 💧'; })()}</small></button>
-    <button class="xpbtn" data-xp="photo" style="--tc:#ffc66e">${ic('camera', ['#3a3a4a', '#5ce1e6'], 30)}<b>FOTO</b><small>${S.photos.length} im Album</small></button>
-    <button class="xpbtn" data-xp="friends" style="--tc:#c9a8ff">${ic('people', ['#ff8fc7', '#5ce1e6'], 30)}<b>FREUNDE</b><small>${S.friends.length} ${S.friends.length === 1 ? 'Freund' : 'Freunde'} im Buch</small></button></div></div>`;
+    <button class="xpbtn" data-xp="trip" style="--tc:#7ad3ff">${I('suitcase', '#7ad3ff', 'suitcase', ['#c96a3a', '#ffcf3f'])}<b>AUSFLUG</b><small id="triptxt">${tripTxt}</small></button>
+    <button class="xpbtn" data-xp="garden" style="--tc:#a8e06a">${pxL ? I('sprout', '#a8e06a') : '<canvas width="32" height="32" class="gardic" style="width:30px;height:30px;image-rendering:pixelated"></canvas>'}<b>GARTEN</b><small>${(() => { const n = gardenReady(); const G = gardenState(); const g = G.beds.filter((b, i) => b && i < G.open).length; return n ? `✨ ${n} erntereif!` : g ? `${g} ${g === 1 ? 'Pflanze wächst' : 'Pflanzen wachsen'}` : 'Jede Quest gießt 💧'; })()}</small></button>
+    <button class="xpbtn" data-xp="photo" style="--tc:#ffc66e">${I('camera', '#ffc66e', 'camera', ['#3a3a4a', '#5ce1e6'])}<b>FOTO</b><small>${S.photos.length} im Album</small></button>
+    <button class="xpbtn" data-xp="friends" style="--tc:#c9a8ff">${I('people', '#c9a8ff', 'people', ['#ff8fc7', '#5ce1e6'])}<b>FREUNDE</b><small>${S.friends.length} ${S.friends.length === 1 ? 'Freund' : 'Freunde'} im Buch</small></button></div></div>`;
 }
 function photoChoice() {
   if (S.trip && S.pet && !S.pet.dead) { sfx('no'); return toast(`✈️ ${esc(S.pet.name || 'Dein Pixelmonster')} ist gerade auf Ausflug – das geht wieder, wenn es zurück ist.`); }

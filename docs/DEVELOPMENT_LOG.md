@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### N2 – PXY-Modus digital (v3.345, ~21:30)
+1. Nachträge · 2. 05.12.2026 · 3. geändert `43-view-pet.js` (Reihenfolge `updFnList`, PXY-Leiste über den Bedürfnissen, Symbole/Anzeigen im Modus), `46-pet-extras-deco.js` (Erleben-Symbole), `67-pxy-modus.js` (`pxyModeBar` aufklappbar), `67-pxy-design.js` (`PXI`, `pxIcon`, `pxCatIcon`, `pxLook`), CSS `67-pxy-look.css`, `67-pxy-modus.css`
+4. Pixel-Symbole und Pixel-Balken auch im PXY-Modus; Leiste im Bedürfnis-Kasten. 7. Andis Wünsche; Pflege-Symbole bleiben (Andi: benutzerfreundlich).
+9. Nur im PXY-Modus sichtbar. Nichts fällt weg.
+10. Playwright 390×844: Bedürfnisse zu/auf mit Hinweis, Pflege-Tasten, Erleben, Entwicklung, Charakter.
+
 ### N1 – Andis Nachträge nach dem Merge (v3.344, ~20:10)
 1. Nachträge · 2. 05.12.2026 · 3. neu `67-pxy-design.js`, `67-pxy-look.css`, `tests/pxy-design.test.js`; geändert `86-intro-vm.js` (`introWait`), `90-loop-boot.js`, `67-pxy-modus.js` (`pxypet`, CD-Startzustand), `74-patches-v3.33-v3.50.js` (`designSheet`: Knopf PXY), `30-state.js` (Migration v10), `40-ui-helpers.js` (Messung vor dem Klassenwechsel), `44-view-quests-clean.js` (`qcModalMark`), `44-view-quests.js`, `70-patches-v2.60-v2.83.js`, CSS `44-quests-clean.css`, `67-pxy-modus.css`, `69-retro-pc-intro.css`
 4. Pixel-Reiter flimmerte vor dem Intro; PXY-Stil nur am Gerät; keine PXY-Gestaltung; Quest-Fenster nur im Pixel-Stil; CDs kurz sichtbar; Fenster sprangen. 7. Andis Wünsche, Messfehler in `openModal` als Ursache des Springens (D-017).

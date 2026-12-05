@@ -32,7 +32,10 @@ function pxyModeSet(on) {
 /* Leiste im Pixel-Reiter (nur im Modus) */
 function pxyModeBar() {
   if (!pxyModeOn()) return '';
-  return `<div class="pxybar" role="region" aria-label="PXY-Modus"><div class="pxybt"><b>PXY-MODUS</b><span>Dein Pixelmon lebt hier ganz normal weiter. Beim Spielen im Vollbild hält alles an.</span></div><div class="pxybb"><button type="button" class="pxyb${typeof pxyRoomOn === 'function' && pxyRoomOn() ? ' on' : ''}" data-act="pxyroom" aria-pressed="${typeof pxyRoomOn === 'function' && pxyRoomOn() ? 'true' : 'false'}">Gaming-Room</button><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>`;
+  /* v3.345 (Andi): eigener, aufklappbarer Bereich über den Bedürfnissen (Klappe „pxybar“, Standard offen) */
+  const open = typeof foldGet === 'function' ? foldGet('pxybar', true) : true, room = typeof pxyRoomOn === 'function' && pxyRoomOn();
+  return `<div class="pxybar${open ? ' open' : ''}" role="region" aria-label="PXY-Modus"><button type="button" class="pxybh" data-pxyfold="1" aria-expanded="${open}"><i class="pxyled" aria-hidden="true"></i><b>PXY-MODUS</b><span class="pxybst">${room ? 'Gaming-Room' : 'aktiv'}</span><em aria-hidden="true">${open ? '▾' : '▸'}</em></button>`
+    + (open ? `<div class="pxybody"><p class="pxybt">Dein Pixelmon lebt hier ganz normal weiter. Beim Spielen im Vollbild hält alles an.</p><div class="pxybb"><button type="button" class="pxyb${room ? ' on' : ''}" data-act="pxyroom" aria-pressed="${room ? 'true' : 'false'}">Gaming-Room</button><button type="button" class="pxyb pri" data-act="pxy">Spiele</button><button type="button" class="pxyb" data-act="pxyend">PXY beenden</button></div></div>` : '') + '</div>';
 }
 
 /* ---------- v3.337 (S5b): B6 Umbau · B7 Hochfahren · B8 Pixelmon baut sich pixelig auf ----------

@@ -4,6 +4,16 @@
 
 ---
 
+## v3.345 – PXY-Modus digital: Anzeigen, Tasten, Symbole (05.12.2026)
+
+- **CD-Leiste:** Die gewählte CD hebt sich wie bisher an und dreht sich zusätzlich langsam (6 s je Umdrehung, still bei reduzierter Bewegung).
+- **Update-Funktionen:** Reihenfolge wie die Story: PX-OS, Schoner, Port, PXY (dann 3DPX). Der PXY-Knopf heißt immer „PXY“ (vorher im Modus „Spiele“).
+- **PXY-Leiste:** eigener, aufklappbarer Bereich über den Bedürfnissen (Klappe `pxybar`, Standard offen) mit Gaming-Room, Spiele, PXY beenden.
+- **Bedürfnisse im PXY-Modus:** digitale LED-Anzeigen (Säulen mit Zahl, aufgeklappt LED-Leisten), Hinweis-Kasten dunkel statt Pixel-Kasten.
+- **Pflege-Knöpfe im PXY-Modus:** kräftiger Rahmen wie Tasten einer PXY (Kante, Druck, Farbkante); Symbole bleiben.
+- **Erleben, Entwicklung, Charakter im PXY-Modus:** moderne Linien-Symbole (`PXI`, `pxIcon` in `67-pxy-design.js`) statt Pixel-Symbolen; Entwicklung mit digitaler Anzeige XP/Ziel/Fortschritt; Charakter mit LED-Leiste und digitaler Stufe („LV 01“).
+- Test: `tests/pxy-design.test.js` +1, `tests/pxy-modus.test.js` angepasst (Name „PXY“, Reihenfolge).
+
 ## v3.344 – Andis Nachträge: PXY-Look, PXY-Designs, Clean-Fenster, kein Springen (05.12.2026)
 
 - **Kein Aufblitzen vor dem Intro:** Beim allerersten Start war kurz der Pixel-Reiter zu sehen, bevor der Retro-PC aufging. Die App bleibt jetzt unsichtbar (`body.introwait`), bis das Intro abhebt.

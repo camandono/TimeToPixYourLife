@@ -30,6 +30,7 @@
 | S7 | Finale Update 5 (Ausbruch nur DEV) | fertig | v3.340 | `updFinaleScene` (`UPD_SCENES.upd_finale`): Holzpferd-Rätsel, Port leuchtet, Pixel OS 5.0; Ausbruch-Knopf nur mit DEV (`walkDevGo('ausbruch')`); Logbuch „dpx“/„finale“; Test in `pxy-modus.test.js` |
 | A | Abschluss-Audit (XP/Belohnungen, Pixelmon-Funktionen) und weitere Animationen | fertig | v3.341 | Bericht `docs/27-abschluss-audit.md`, Rechnung `tests/audit-kurve.test.js`; 2 kleine Fehler behoben; Story-Tempo per Mindest-Spieltagen umgesetzt (v3.342, D-015); offen: Datenträgerpreise, Dauer-PXY, Fokus-XP |
 | N1 | Nachträge: Pixel-Reiter im PXY-Look, PXY-Designs (6 Gehäuse, 4 Hintergrund-Platzhalter), Clean-Fenster, kein Aufblitzen (Intro, CDs), kein Springen | fertig | v3.344 | `67-pxy-design.js`, `67-pxy-look.css`, `tests/pxy-design.test.js`, D-017 |
+| N2 | PXY-Modus digital: LED-Anzeigen, PXY-Tasten, moderne Symbole, PXY-Leiste aufklappbar über den Bedürfnissen, Update-Knöpfe in Story-Reihenfolge | fertig | v3.345 | `67-pxy-design.js` (`pxIcon`), `67-pxy-look.css` |
 
 **Reihenfolge laut Plan:** S1 → S2 → S3 → S4 → G1 → G2 → Q1 … Q4 → Ideen-Runde 1 → S5 → S6 → S7 → Abschluss-Audit. Q und G hängen nicht an der Story und dürfen früher oder parallel laufen.
 
