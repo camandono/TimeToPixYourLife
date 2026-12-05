@@ -1343,7 +1343,7 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 #view .qc-bar{grid-area:b;height:6px;border-radius:3px;background:var(--qc-line);margin:12px 0 14px;overflow:hidden}
 #view .qc-bar i{display:block;height:100%;border-radius:3px;background:var(--qc-acc);transition:width .4s ease}
 #view .qc-actions{grid-area:a;display:flex;gap:8px}
-#view .qc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;
+#view .qc .qc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:12px;
   background:var(--qc-card);border:1px solid #d5d9e3;color:var(--qc-ink);font-weight:600;font-size:15px;position:relative}
 #view .qc .qc-btn:not(.qc-pri){background:var(--qc-card);border:1px solid #d5d9e3}
 #view .qc .qc-btn.qc-pri{background:var(--qc-acc);border-color:var(--qc-acc);color:#fff;flex:1}
@@ -1352,7 +1352,7 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 /* Gruppen und Karten */
 #view .qc-group{margin-top:16px}
 #view .qc-gh{display:flex;align-items:center;gap:8px;margin:0 4px 8px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;color:var(--qc-sub);text-transform:none;letter-spacing:0;text-shadow:none}
-#view .qc-gh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view .qc-gh>span:not(.qc-gn){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #view .qc-gh small{font-size:12px;font-weight:500}
 #view .qc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--qc-cat);flex:none}
 #view .qc-list{display:flex;flex-direction:column;gap:8px}
@@ -1376,6 +1376,48 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 #view .qc-free{background:transparent;border-style:dashed}
 #view .qc-free .qc-name{color:var(--qc-sub)}
 
+/* Q2: Fristen-Leiste, Segment-Menü, Filterfeld */
+#view .qc .qc-duebar{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;margin:0 0 12px;border-radius:14px;text-align:left;
+  background:var(--qc-card);border:1px solid var(--qc-line);border-left:4px solid var(--qc-dc,#a15c00);color:var(--qc-dc,#a15c00)}
+#view .qc-dtx{flex:1;min-width:0;display:flex;flex-direction:column;color:var(--qc-ink)}
+#view .qc-dtx b{font-weight:600;color:var(--qc-dc,#a15c00)}
+#view .qc-dtx small{font-size:13px;color:var(--qc-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view .qc .qc-due-over{--qc-dc:#b3261e}
+#view .qc .qc-due-today{--qc-dc:#a14a00}
+#view .qc .qc-due-soon{--qc-dc:#7a5b00}
+#view .qc .qc-due-ok{--qc-dc:#3d6b3a}
+#view .qc-due{color:var(--qc-dc);font-weight:600;white-space:nowrap}
+#view .qc-filter{display:flex;gap:8px;align-items:stretch;margin:2px 0 8px}
+#view .qc-seg{flex:1;display:flex;background:#e9ebf2;border-radius:12px;padding:3px;gap:2px;min-width:0}
+#view .qc .qc-seg button{flex:1;min-height:38px;border-radius:9px;font-size:14px;font-weight:600;color:var(--qc-sub);white-space:nowrap;padding:0 6px}
+#view .qc .qc-seg button.on{background:var(--qc-card);color:var(--qc-ink);box-shadow:0 1px 2px rgba(20,24,40,.12)}
+#view .qc .qc-fbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--qc-card);border:1px solid #d5d9e3;font-weight:600;font-size:14px}
+#view .qc .qc-fbtn.on{border-color:var(--qc-acc);color:var(--qc-acc)}
+#view .qc-active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#view .qc-pills{display:flex;flex-wrap:wrap;gap:6px}
+#view .qc .qc-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--qc-card);border:1px solid #d5d9e3;font-size:14px;color:var(--qc-ink)}
+#view .qc .qc-pill.on{background:var(--qc-acc);border-color:var(--qc-acc);color:#fff}
+#view .qc .qc-pill.on .qc-dot{box-shadow:0 0 0 2px #fff}
+#view .qc-panel{background:var(--qc-card);border:1px solid var(--qc-line);border-radius:var(--qc-r);padding:12px;margin:0 0 10px;display:flex;flex-direction:column;gap:12px}
+#view .qc-prow>b{display:block;font-size:12px;font-weight:600;color:var(--qc-sub);margin:0 0 6px}
+#view .qc-seg-s{flex:none}
+#view .qc .qc-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;color:var(--qc-acc);font-weight:600;font-size:14px;align-self:flex-start}
+#view .qc-note{color:var(--qc-sub);font-size:13px;margin:0 4px 8px}
+#view .qc-fav{display:inline-block;vertical-align:-2px;margin-left:6px;color:#8a6a00}
+#view .qc-fav .qc-ic{display:inline-block}
+
+/* Q2: einklappbare Gruppen, Projekte, Archiv */
+#view .qc .qc-ghb{width:100%;min-height:44px;text-align:left;margin:0 0 6px;padding:0 4px}
+#view .qc-gn{flex:1;min-width:0;display:flex;flex-direction:column}
+#view .qc-gn>small{font-weight:400;font-size:12px;color:var(--qc-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view .qc-gn{white-space:normal}
+#view .qc .qc-chev{transition:transform .2s ease;transform:rotate(90deg);color:var(--qc-sub)}
+#view .qc-folded .qc-chev{transform:none}
+#view .qc-folded .qc-ghb{margin-bottom:0;background:var(--qc-card);border:1px solid var(--qc-line);border-radius:12px;padding:6px 10px}
+#view .qc-prj{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0 4px}
+#view .qc-archc .qc-name{color:var(--qc-sub)}
+#view .qc .qc-btn.qc-sm{min-height:40px;padding:0 10px;font-size:13px;flex:none}
+
 /* leere Zustände: nur Text */
 #view .qc-empty{background:var(--qc-card);border:1px solid var(--qc-line);border-radius:var(--qc-r);padding:20px 16px;text-align:center}
 #view .qc-empty b{font-size:17px}
@@ -1391,10 +1433,10 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 }
 @media (orientation:landscape) and (max-height:500px){
   #view .qc{padding:12px 14px 16px}
-  #view .qc-head{grid-template-columns:1fr auto auto;grid-template-areas:"t a r" "m a r";margin-bottom:10px}
+  #view .qc-head{grid-template-areas:"t r" "m r" "a a";margin-bottom:10px}
+  #view .qc-actions{margin-top:10px}
   #view .qc-bar{display:none}
   #view .qc-title h2{font-size:22px}
-  #view .qc .qc-btn.qc-pri{flex:none}
   #view .qc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 }
 /* ===== v3.28 ===== */
@@ -6771,7 +6813,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.329';
+const APP_VERSION = '3.330';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -13208,6 +13250,13 @@ const QC_ICONS = {
   minus: '<path d="M5 12h14"/>',
   star: '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
   flame: '<path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.3 2.6-5 3.4-8.4 1.9 1.3 2.6 3 2.6 4.6 1-.6 1.8-1.8 2-3.2 2 1.6 4 4 4 7 0 3.2-2.4 5.6-6 5.6z"/>',
+  sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  folder: '<path d="M3.5 7.5a2 2 0 012-2h4l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/>',
+  box: '<path d="M4 8h16v11a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19zM3 4.5h18V8H3zM10 12h4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  undo: '<path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 010 10h-2"/>',
   quests: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 10.5l1.5 1.5 3-3M8.5 16.5l1.5 1.5 3-3M15 11h1.5M15 17h1.5"/>',
 };
 function qcIcon(name, size = 20, cls = '') { return `<svg class="qc-ic ${cls}" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${QC_ICONS[name] || ''}</svg>`; }
@@ -13220,8 +13269,67 @@ function qcPopFor(id) { if (!_qcPop || _qcPop.id !== id || Date.now() - _qcPop.t
 /* ---- Datenmodell: dieselben Quests in derselben Reihenfolge wie die Pixel-Ansicht ---- */
 function qcGroups(k = dkey()) {
   const qf = questFilter(k), vis = x => x.type !== 'once' || !x.doneDate || x.doneDate === k;
-  if (S.ui.qGroup === 'list') { const hs = S.habits.filter(x => CAT[x.cat] && qf(x)).filter(vis).sort(questSort(k, 'list')); return hs.length ? [{id: 'list', name: 'Alle Quests', col: '', list: hs}] : []; }
-  return CATS.map(c => ({id: c.id, name: c.name, col: c.col, list: S.habits.filter(x => x.cat === c.id && qf(x)).filter(vis).sort(questSort(k, 'cat'))})).filter(g => g.list.length);
+  if (S.ui.questCat === 'archive') { const L = S.habits.filter(x => x.archived && CAT[x.cat]).sort((a, b) => String(b.archived).localeCompare(String(a.archived))); return L.length ? [{id: 'archive', kind: 'archive', name: 'Archiv', col: '', list: L}] : []; }
+  if (S.ui.qGroup === 'proj' && projList(true).length) { // wie viewQuestsByProject (71-patches-v2.80.js)
+    const names = projList(true).filter(n => !S.ui.questProj || n === S.ui.questProj), G = names.map(n => [n, S.habits.filter(x => x.project === n)]);
+    if (!S.ui.questProj) G.push(['', S.habits.filter(x => !x.project)]);
+    return G.map(([n, all]) => { const list = all.filter(qf).filter(vis).sort(questSort(k, 'proj')); if (!list.length && (n === '' || S.ui.questCat !== 'all')) return null;
+      const fk = 'p:' + n, folded = !foldGet('q_' + fk, !(list.length > 0 && !list.some(x => isSched(x, k) && !doneOn(x, k))));
+      return {id: fk, kind: 'proj', proj: n, name: n || 'Ohne Projekt', col: n ? projCol(n) : '#8a80a0', list, folded}; }).filter(Boolean);
+  }
+  if (S.ui.qGroup === 'list') { const hs = S.habits.filter(x => CAT[x.cat] && qf(x)).filter(vis).sort(questSort(k, 'list')); return hs.length ? [{id: 'list', kind: 'list', name: 'Alle Quests', col: '', list: hs}] : []; }
+  const qVis = S.habits.filter(x => CAT[x.cat] && qf(x) && vis(x)), many = qVis.length > FOLD_MANY_Q, first = (CATS.find(c => qVis.some(x => x.cat === c.id && isSched(x, k) && !doneOn(x, k))) || {}).id;
+  return CATS.map(c => { const list = S.habits.filter(x => x.cat === c.id && qf(x)).filter(vis).sort(questSort(k, 'cat')); if (!list.length) return null;
+    const open = list.filter(x => isSched(x, k) && !doneOn(x, k)); // Einklapp-Regel wie die Pixel-Ansicht (40-klappen.js)
+    return {id: c.id, kind: 'cat', name: c.name, col: c.col, list, folded: !foldGet('q_' + c.id, many ? c.id === first : open.length > 0)}; }).filter(Boolean);
+}
+const QC_FILTER_NAMES = {all: 'Alle', open: 'Offen', done: 'Erledigt', due: 'Fristen', fav: 'Favoriten', archive: 'Archiv'};
+function qcFilterName(id) { return QC_FILTER_NAMES[id] || (CAT[id] || {}).short || (CAT[id] || {}).name || id; }
+function qcPill(attr, val, label, on, extra = '') { return `<button class="qc-pill ${on ? 'on' : ''}" ${attr}="${esc(val)}" aria-pressed="${on}">${extra}<span>${esc(label)}</span></button>`; }
+function qcFilterHtml() {
+  const qc = S.ui.questCat, base = ['all', 'open', 'done'].includes(qc), P = projList(true), panel = !!S.ui.qcPanel;
+  const dueN = dueItems().filter(x => x.kind === 'q').length, favAny = S.habits.some(x => favOf(x)), archN = S.habits.filter(x => x.archived).length;
+  const extraN = (base ? 0 : 1) + (S.ui.questProj ? 1 : 0);
+  let h = `<div class="qc-filter"><div class="qc-seg" role="group" aria-label="Quests anzeigen">${['all', 'open', 'done'].map(id => `<button data-qc="${id}" class="${qc === id ? 'on' : ''}" aria-pressed="${qc === id}">${QC_FILTER_NAMES[id]}</button>`).join('')}</div>
+    <button class="qc-fbtn ${panel ? 'on' : ''}" id="qcfilt" aria-expanded="${panel}">${qcIcon('sliders', 18)}<span>Filter</span>${extraN ? `<em class="qc-badge">${extraN}</em>` : ''}</button></div>`;
+  if (!base || S.ui.questProj) h += `<div class="qc-active">${!base ? `<button class="qc-pill on" data-qc="all" aria-label="Filter ${esc(qcFilterName(qc))} entfernen"><span>${esc(qcFilterName(qc))}</span>${qcIcon('x', 14)}</button>` : ''}${S.ui.questProj ? `<button class="qc-pill on" data-qp="${esc(S.ui.questProj)}" style="--qc-cat:${projCol(S.ui.questProj)}" aria-label="Projekt-Filter entfernen"><i class="qc-dot"></i><span>${esc(S.ui.questProj)}</span>${qcIcon('x', 14)}</button>` : ''}</div>`;
+  if (panel) {
+    const show = [dueN ? qcPill('data-qc', 'due', `Fristen (${dueN})`, qc === 'due') : '', favAny ? qcPill('data-qc', 'fav', 'Favoriten', qc === 'fav') : '',
+      ...CATS.filter(c => S.habits.some(x => x.cat === c.id)).map(c => `<button class="qc-pill ${qc === c.id ? 'on' : ''}" data-qc="${c.id}" style="--qc-cat:${c.col}" aria-pressed="${qc === c.id}"><i class="qc-dot"></i><span>${esc(c.short || c.name)}</span></button>`),
+      archN ? qcPill('data-qc', 'archive', `Archiv (${archN})`, qc === 'archive') : ''].join('');
+    const grp = S.ui.qGroup === 'list' ? 'list' : S.ui.qGroup === 'proj' && P.length ? 'proj' : 'cat';
+    h += `<div class="qc-panel"><div class="qc-prow"><b>Anzeigen</b><div class="qc-pills">${show}</div></div>
+      ${P.length ? `<div class="qc-prow"><b>Projekt</b><div class="qc-pills">${P.map(n => `<button class="qc-pill ${S.ui.questProj === n ? 'on' : ''}" data-qp="${esc(n)}" style="--qc-cat:${projCol(n)}" aria-pressed="${S.ui.questProj === n}"><i class="qc-dot"></i><span>${esc(n)}</span></button>`).join('')}</div></div>` : ''}
+      <div class="qc-prow"><b>Gruppieren</b><div class="qc-seg qc-seg-s">${[['cat', 'Kategorien'], ['list', 'Liste'], ...(P.length ? [['proj', 'Projekte']] : [])].map(([id, t]) => `<button data-qg="${id}" class="${grp === id ? 'on' : ''}" aria-pressed="${grp === id}">${t}</button>`).join('')}</div></div>
+      <button class="qc-link" id="projman">${qcIcon('folder', 16)}<span>${P.length ? 'Projekte verwalten' : 'Projekt anlegen'}</span></button></div>`;
+  }
+  return h;
+}
+function qcDueHtml() {
+  const W = dueWorst(); if (!W) return ''; const {A, w} = W, st = dueState(w), x = A[0];
+  return `<button class="qc-duebar qc-due-${st}" data-qc="${dueItems().some(y => y.kind === 'q') ? 'due' : 'all'}">${qcIcon('clock', 20)}<span class="qc-dtx"><b>${w < 0 ? 'Frist abgelaufen' : w === 0 ? 'Heute fällig' : 'Frist naht'}</b><small>${x.kind === 'p' ? 'Projekt ' : ''}${esc(x.name)} · ${dueText(x.d)}${A.length > 1 ? ` · +${A.length - 1} weitere` : ''}</small></span>${qcIcon('chev', 18)}</button>`;
+}
+function qcProjSub(n, list, k) {
+  const m = projMeta(n), P = projProgress(n), bits = [];
+  if (m && m.goal) bits.push(m.goal);
+  if (P.tasks.length) bits.push(`${P.tDone} von ${P.tasks.length} Aufgaben`);
+  if (m && m.due && !m.doneAt) bits.push(dueText(kDays(k, m.due)));
+  return bits.join(' · ');
+}
+function qcGroupHtml(g, k) {
+  const gd = g.list.filter(x => doneOn(x, k)).length, open = g.list.filter(x => isSched(x, k) && !doneOn(x, k));
+  if (g.kind === 'archive') return `<section class="qc-group qc-arch"><h3 class="qc-gh">${qcIcon('box', 16)}<span>Archiv</span><small>${g.list.length}</small></h3><p class="qc-note">Archivierte Quests stehen nicht mehr an und reißen keine Serie.</p><div class="qc-list">${g.list.map(x => qcArchRow(x)).join('')}</div></section>`;
+  const foldable = g.kind === 'cat' || g.kind === 'proj', sum = g.folded ? (open.length ? `${open.length} offen · als Nächstes: ${esc(open[0].name)}` : gd ? 'Für heute erledigt' : 'Heute nichts geplant') : '';
+  const sub = g.kind === 'proj' && g.proj ? qcProjSub(g.proj, g.list, k) : '';
+  const head = foldable
+    ? `<button class="qc-gh qc-ghb" data-fold="${esc(g.id)}" data-folded="${g.folded ? 1 : 0}" aria-expanded="${!g.folded}">${qcIcon('chev', 16, 'qc-chev')}<i class="qc-dot"></i><span class="qc-gn">${esc(g.name)}${sub ? `<small>${esc(sub)}</small>` : ''}${sum ? `<small class="qc-sum">${sum}</small>` : ''}</span><small>${gd} von ${g.list.length}</small></button>`
+    : `<h3 class="qc-gh"><i class="qc-dot"></i><span>${esc(g.name)}</span><small>${gd} von ${g.list.length}</small></h3>`;
+  const body = g.folded ? '' : `<div class="qc-list">${g.list.length ? g.list.map(x => qcRow(x, k)).join('') : '<p class="qc-note">Keine Quests im aktuellen Filter.</p>'}${g.kind === 'proj' && g.proj ? `<div class="qc-prj"><button class="qc-link" data-pjnew="${esc(g.proj)}">${qcIcon('plus', 16)}<span>Quest in „${esc(g.proj)}“</span></button><button class="qc-link" data-pjd="${esc(g.proj)}">${qcIcon('folder', 16)}<span>Projekt-Details</span></button></div>` : ''}</div>`;
+  return `<section class="qc-group ${g.folded ? 'qc-folded' : ''}" style="--qc-cat:${g.col || 'var(--qc-acc)'}">${head}${body}</section>`;
+}
+function qcArchRow(x) {
+  const col = (CAT[x.cat] || {}).col || '#9aa0b4', when = /^\d{4}-\d{2}-\d{2}$/.test(String(x.archived)) ? 'archiviert am ' + deDate(x.archived) : 'archiviert';
+  return `<div class="qc-card qc-archc" data-aid="${x.id}" style="--qc-cat:${col}"><button class="qc-body" data-edit="${x.id}" aria-label="${esc(x.name)}: Details"><b class="qc-name">${esc(x.name)}</b><span class="qc-info"><i class="qc-dot"></i>${esc(when)}${x.best ? ' · Rekord ' + (+x.best || 0) : ''}</span></button><button class="qc-btn qc-sm" data-unarch="${x.id}">${qcIcon('undo', 16)}<span>Zurückholen</span></button></div>`;
 }
 function qcMotto(n, dn) {
   if (!n) return 'Für heute ist nichts geplant.';
@@ -13231,11 +13339,12 @@ function qcMotto(n, dn) {
 function qcInfo(h, k, sch) {
   const c = CAT[h.cat] || {}, bits = [], done = x => doneOn(x, k);
   if (!sch) bits.push(freeTxt(h));
-  else if (h.type === 'once') bits.push(h.due && !done(h) ? 'Einmalig · ' + dueText(kDays(k, h.due)) : 'Einmalig');
+  else if (h.type === 'once') bits.push('Einmalig');
   else bits.push(repLabel(h));
   if (h.type === 'count') { const v = (h.log || {})[k] || 0; bits.push(h.target ? `${v} von ${h.target}${h.unit ? ' ' + h.unit : ''}` : `${v}${h.unit ? ' ' + h.unit : ''}`); }
-  if (c.short || c.name) bits.push(c.short || c.name);
-  return bits.map(esc).join(' · ');
+  if (h.project && S.ui.qGroup !== 'proj') bits.push(h.project); else if (c.short || c.name) bits.push(c.short || c.name);
+  let due = ''; if (h.type === 'once' && h.due && !done(h)) { const dd = kDays(k, h.due); due = `<span class="qc-due qc-due-${dueState(dd)}">${esc(dueText(dd))}</span>`; }
+  return (due ? due + ' · ' : '') + bits.map(esc).join(' · ');
 }
 function qcRow(h, k) {
   const sch = isSched(h, k), done = doneOn(h, k), st = h.type === 'once' ? 0 : streakOf(h), pop = qcPopFor(h.id), col = (CAT[h.cat] || {}).col || '#9aa0b4';
@@ -13244,7 +13353,7 @@ function qcRow(h, k) {
     ? `<button class="qc-chk qc-cnt ${done ? 'on' : ''} ${pop ? 'qc-pop' : ''}" data-inc="${h.id}" aria-label="${name}: eins dazuzählen">${qcIcon(done ? 'check' : 'plus', 22)}</button>`
     : `<button class="qc-chk ${done ? 'on' : ''} ${pop ? 'qc-pop' : ''}" data-q="${h.id}" aria-pressed="${done}" aria-label="${name}: ${done ? 'erledigt, antippen zum Zurücknehmen' : 'abhaken'}">${qcIcon('check', 22)}</button>`;
   const side = `${cnt ? `<button class="qc-dec" data-dec="${h.id}" aria-label="${name}: eins abziehen">${qcIcon('minus', 18)}</button>` : ''}${st ? `<span class="qc-streak" title="Serie: ${st} ${st === 1 ? 'Tag' : 'Tage'}">${qcIcon('flame', 16)}<b>${st}</b></span>` : ''}`;
-  return `<div class="qc-card ${done ? 'qc-done' : ''} ${sch ? '' : 'qc-free'}" data-hid="${h.id}" style="--qc-cat:${col}">${chk}<button class="qc-body" data-edit="${h.id}" aria-label="${name}: Details"><b class="qc-name">${name}</b><span class="qc-info"><i class="qc-dot"></i>${qcInfo(h, k, sch)}</span></button>${side ? `<span class="qc-side">${side}</span>` : ''}</div>`;
+  return `<div class="qc-card ${done ? 'qc-done' : ''} ${sch ? '' : 'qc-free'}" data-hid="${h.id}" style="--qc-cat:${col}">${chk}<button class="qc-body" data-edit="${h.id}" aria-label="${name}: Details"><b class="qc-name">${name}${favOf(h) ? `<span class="qc-fav" title="Favorit" aria-label="Favorit">${qcIcon('star', 14)}</span>` : ''}</b><span class="qc-info"><i class="qc-dot"></i>${qcInfo(h, k, sch)}</span></button>${side ? `<span class="qc-side">${side}</span>` : ''}</div>`;
 }
 function viewQuestsClean() {
   const k = dkey(), d = fromKey(k);
@@ -13262,9 +13371,11 @@ function viewQuestsClean() {
   if (!S.habits.length) {
     h += `<section class="qc-empty"><b>Noch keine Quests</b><p>Leg ein paar kleine Gewohnheiten an. Jede erledigte Quest macht dein Pixelmonster stärker.</p><button class="qc-btn qc-pri" id="addq2">Quests auswählen</button></section>`;
   } else {
+    if (S.ui.questProj && !projList(true).includes(S.ui.questProj)) S.ui.questProj = '';
+    h += qcDueHtml() + qcFilterHtml();
     const G = qcGroups(k);
-    h += G.length ? G.map(g => { const gd = g.list.filter(x => doneOn(x, k)).length; return `<section class="qc-group" style="--qc-cat:${g.col || 'var(--qc-acc)'}"><h3 class="qc-gh"><i class="qc-dot"></i><span>${esc(g.name)}</span><small>${gd} von ${g.list.length}</small></h3><div class="qc-list">${g.list.map(x => qcRow(x, k)).join('')}</div></section>`; }).join('')
-      : '<p class="qc-none">Keine Quests in dieser Auswahl.</p>';
+    h += G.length ? G.map(g => qcGroupHtml(g, k)).join('')
+      : `<p class="qc-none">${S.ui.questCat === 'done' ? 'Noch nichts abgehakt. Der erste Haken ist der schwerste.' : 'Keine Quests in dieser Auswahl.'}</p>`;
   }
   return `<div class="qc" style="--qc-acc:${qcAccent()}">${h}</div>`;
 }
@@ -13279,9 +13390,10 @@ function cntFix(v, target) {
 function questFilter(k = dkey()) {
   return x => (S.ui.questCat === 'archive' ? !!x.archived : !x.archived) && (S.ui.questCat === 'all' || S.ui.questCat === 'archive' || S.ui.questCat === x.cat || (S.ui.questCat === 'open' && isSched(x, k) && !doneOn(x, k)) || (S.ui.questCat === 'done' && !x.archived && doneOn(x, k)) || (S.ui.questCat === 'fav' && favOf(x)) || (S.ui.questCat === 'due' && x.type === 'once' && x.due && !x.doneDate && !x.archived)) && (!S.ui.questProj || x.project === S.ui.questProj);
 }
-function questSort(k = dkey(), mode = 'cat') {
-  return mode === 'list' ? (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a))
-    : (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b));
+function questSort(k = dkey(), mode = 'cat') { // 'cat' | 'list' | 'proj' (v3.330)
+  if (mode === 'list') return (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a));
+  const cat = (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b));
+  return mode === 'proj' ? (a, b) => cat(a, b) || (a.cat || '').localeCompare(b.cat || '') : cat;
 }
 /* ================= VIEW: QUESTS ================= */
 function viewQuests() {
@@ -13403,7 +13515,7 @@ function bindQuests() {
   on('#miniadd', () => { const v = ($('#miniin').value || '').trim(); if (!v) return; S.customMini = S.customMini || []; S.customMini.push({id: 'c' + uid(), name: v.slice(0, 40)}); track('mini_new', {name: v}); sfx('ok'); save(); renderView(); });
   on('[data-minidel]', b => { const id = b.dataset.minidel; if (id.startsWith('c')) S.customMini = (S.customMini || []).filter(m => m.id !== id); else { S.miniHidden = S.miniHidden || []; S.miniHidden.push(id); } track('mini_del', {name: miniName(id)}); save(); renderView(); }); on('[data-ck]', b => { const [id, i] = b.dataset.ck.split('|'); toggleCheckItem(id, +i); });
   on('[data-qc]', b => { S.ui.questCat = b.dataset.qc; save(); renderView(); }); on('[data-qp]', b => { S.ui.questProj = S.ui.questProj === b.dataset.qp ? '' : b.dataset.qp; sfx('sel'); save(); renderView(); }); on('#projman', () => projModal()); on('[data-qg]', b => { S.ui.qGroup = b.dataset.qg; sfx('sel'); save(); renderView(); if (b.dataset.qg === 'proj') tutor('proj'); }); on('[data-pjd]', b => projDetail(b.dataset.pjd)); on('[data-pjnew]', b => habitModal(null, {project: b.dataset.pjnew, cat: S.habits.find(x => x.project === b.dataset.pjnew)?.cat || 'fit'})); on('[data-fold]', b => { foldSet('q_' + b.dataset.fold, b.dataset.folded === '1'); sfx('sel'); renderView(); }); /* v3.257: Zustand nur für heute (40-klappen.js) */
-  on('#hardday', hardModal); on('#hardend', hardModal);
+  on('#hardday', hardModal); on('#hardend', hardModal); on('#qcfilt', () => { S.ui.qcPanel = !S.ui.qcPanel; sfx('sel'); renderView(); }); /* v3.330: Filterfeld der Clean-Ansicht */
   bindQuestSwipe();
 }
 function winArchive() {
@@ -27670,7 +27782,7 @@ function projSub(n) { const m = projMeta(n), P = projProgress(n); const bits = [
 function viewQuestsByProject(k, filt) {
   let h = ''; const names = projList(true).filter(n => !S.ui.questProj || n === S.ui.questProj); const groups = names.map(n => [n, S.habits.filter(x => x.project === n)]); if (!S.ui.questProj) groups.push(['', S.habits.filter(x => !x.project)]);
   groups.forEach(([n, all]) => { let hs = all.filter(filt).filter(x => x.type !== 'once' || !x.doneDate || x.doneDate === k); if (!hs.length && (n === '' || S.ui.questCat !== 'all')) return;
-    hs.sort((a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b)) || (a.cat || '').localeCompare(b.cat || ''));
+    hs.sort(questSort(k, 'proj')); // v3.330: gemeinsam mit der Clean-Ansicht
     const col = n ? projCol(n) : '#8a80a0'; const fk = 'p:' + n; const folded = !foldGet('q_' + fk, !(hs.length > 0 && !hs.some(x => isSched(x, k) && !doneOn(x, k)))); /* v3.257: Zustand nur für heute (40-klappen.js) */ const dn = hs.filter(x => doneOn(x, k)).length; const m = n ? projMeta(n) : null; const P = n ? projProgress(n) : null;
     const pct = P && P.tasks.length ? Math.round(P.tDone / P.tasks.length * 100) : null;
     h += `<div class="catsec pjsec" style="--cc:${col}"><div class="pjhd"><button class="cathead" data-fold="${esc(fk)}" data-folded="${folded ? 1 : 0}"><span class="qxic pjic"><i class="pjfold"></i></span><span class="grow"><b>${n ? esc(n).toUpperCase() : 'OHNE PROJEKT'}</b><small>${n ? esc(m && m.goal ? m.goal : projSub(n)) : 'Quests ohne Projekt'}</small>${n && m && m.due && !m.doneAt ? dueChip(m.due) : ''}</span><span class="cprog"><span class="cpips">${hs.slice(0, 8).map((_, i) => `<i class="${i < dn ? 'on' : ''}"></i>`).join('')}</span><b>${dn}/${hs.length}</b></span><em>${folded ? '▸' : '▾'}</em></button>${n ? `<button class="pjmore" data-pjd="${esc(n)}" aria-label="Projekt öffnen">⋯</button>` : ''}</div>

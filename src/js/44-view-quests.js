@@ -7,9 +7,10 @@ function cntFix(v, target) {
 function questFilter(k = dkey()) {
   return x => (S.ui.questCat === 'archive' ? !!x.archived : !x.archived) && (S.ui.questCat === 'all' || S.ui.questCat === 'archive' || S.ui.questCat === x.cat || (S.ui.questCat === 'open' && isSched(x, k) && !doneOn(x, k)) || (S.ui.questCat === 'done' && !x.archived && doneOn(x, k)) || (S.ui.questCat === 'fav' && favOf(x)) || (S.ui.questCat === 'due' && x.type === 'once' && x.due && !x.doneDate && !x.archived)) && (!S.ui.questProj || x.project === S.ui.questProj);
 }
-function questSort(k = dkey(), mode = 'cat') {
-  return mode === 'list' ? (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a))
-    : (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b));
+function questSort(k = dkey(), mode = 'cat') { // 'cat' | 'list' | 'proj' (v3.330)
+  if (mode === 'list') return (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (todRank(a) - todRank(b)) || (!!favOf(b) - !!favOf(a));
+  const cat = (a, b) => (isSched(b, k) - isSched(a, k)) || (doneOn(a, k) - doneOn(b, k)) || (!!favOf(b) - !!favOf(a)) || (todRank(a) - todRank(b));
+  return mode === 'proj' ? (a, b) => cat(a, b) || (a.cat || '').localeCompare(b.cat || '') : cat;
 }
 /* ================= VIEW: QUESTS ================= */
 function viewQuests() {
@@ -131,7 +132,7 @@ function bindQuests() {
   on('#miniadd', () => { const v = ($('#miniin').value || '').trim(); if (!v) return; S.customMini = S.customMini || []; S.customMini.push({id: 'c' + uid(), name: v.slice(0, 40)}); track('mini_new', {name: v}); sfx('ok'); save(); renderView(); });
   on('[data-minidel]', b => { const id = b.dataset.minidel; if (id.startsWith('c')) S.customMini = (S.customMini || []).filter(m => m.id !== id); else { S.miniHidden = S.miniHidden || []; S.miniHidden.push(id); } track('mini_del', {name: miniName(id)}); save(); renderView(); }); on('[data-ck]', b => { const [id, i] = b.dataset.ck.split('|'); toggleCheckItem(id, +i); });
   on('[data-qc]', b => { S.ui.questCat = b.dataset.qc; save(); renderView(); }); on('[data-qp]', b => { S.ui.questProj = S.ui.questProj === b.dataset.qp ? '' : b.dataset.qp; sfx('sel'); save(); renderView(); }); on('#projman', () => projModal()); on('[data-qg]', b => { S.ui.qGroup = b.dataset.qg; sfx('sel'); save(); renderView(); if (b.dataset.qg === 'proj') tutor('proj'); }); on('[data-pjd]', b => projDetail(b.dataset.pjd)); on('[data-pjnew]', b => habitModal(null, {project: b.dataset.pjnew, cat: S.habits.find(x => x.project === b.dataset.pjnew)?.cat || 'fit'})); on('[data-fold]', b => { foldSet('q_' + b.dataset.fold, b.dataset.folded === '1'); sfx('sel'); renderView(); }); /* v3.257: Zustand nur für heute (40-klappen.js) */
-  on('#hardday', hardModal); on('#hardend', hardModal);
+  on('#hardday', hardModal); on('#hardend', hardModal); on('#qcfilt', () => { S.ui.qcPanel = !S.ui.qcPanel; sfx('sel'); renderView(); }); /* v3.330: Filterfeld der Clean-Ansicht */
   bindQuestSwipe();
 }
 function winArchive() {

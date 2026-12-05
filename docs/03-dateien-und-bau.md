@@ -173,8 +173,8 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `41-game-logic.js` | QUESTS: LOGIK |
 | `42-render-shell.js` | RENDER: TOP + NAV (v3.289: `viewAnchorGet`/`viewAnchorKeep` – angetipptes Element behält beim Neuaufbau seine Bildschirm-Lage) |
 | `43-view-pet.js` | VIEW: MONSTER |
-| `44-view-quests.js` | VIEW: QUESTS (v3.329: `questFilter`/`questSort` als gemeinsame Quelle für Pixel- und Clean-Ansicht) |
-| `44-view-quests-clean.js` | v3.329 (Q1): QUEST-REITER IM CLEAN-DESIGN (`viewQuestsClean`, `qcRow`, `qcGroups`), Akzent aus der Pixelmon-Linie mit Kontrast ≥ 4,5 (`qcAccent`, `qcAccentOf`, `qcContrast`), Linien-Symbole (`qcIcon`), Schalter `qcOn`/`qcToggle` (`S.settings.questDesign`) |
+| `44-view-quests.js` | VIEW: QUESTS (v3.329: `questFilter`/`questSort` als gemeinsame Quelle für Pixel- und Clean-Ansicht; v3.330: `questSort(k, 'proj')` auch für `viewQuestsByProject`) |
+| `44-view-quests-clean.js` | v3.329 (Q1) + v3.330 (Q2): QUEST-REITER IM CLEAN-DESIGN (`viewQuestsClean`, `qcRow`, `qcGroups`, `qcGroupHtml`, `qcArchRow`, Segment-Menü und Filterfeld `qcFilterHtml`, Fristen-Leiste `qcDueHtml`), Akzent aus der Pixelmon-Linie mit Kontrast ≥ 4,5 (`qcAccent`, `qcAccentOf`, `qcContrast`), Linien-Symbole (`qcIcon`), Schalter `qcOn`/`qcToggle` (`S.settings.questDesign`) |
 | `45-view-arena.js` | VIEW: ARENA |
 | `45-arena-kampf.js` | ARENA-KAMPF (Prototyp): Arena-Bild oben antippen → Boss-Auswahl → Vollbild-Kampf mit den Zerstörungs-Animationen (`akOpen`, `akPick`, `akFight`, `akAtk`); nur Optik, ändert den Spielstand nicht |
 | `45-arena-moves.js` | ARENA-RUNDENKAMPF Daten (Update 5): Status (`RK_STATUS`), Fähigkeiten je Rasse (`RK_MOVES`), Boss-Sets je Gegner-Aussehen (`RK_BOSS`), Item-Regeln (`RK_TOY_FX`, `RK_SPECIAL_FX`) |

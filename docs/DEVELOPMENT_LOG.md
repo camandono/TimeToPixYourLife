@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### Q2 – Clean-Quest Filter und Gruppen (v3.330, ~17:50)
+1. Q2 · 2. 05.12.2026 · 3. geändert `44-view-quests-clean.js`, `44-quests-clean.css`, `44-view-quests.js` (`questSort` 'proj', `#qcfilt` in `bindQuests`), `71-patches-v2.80.js` (`viewQuestsByProject` nutzt `questSort`), `tests/quests-clean.test.js`
+4. Clean zeigte nur Kategorien/Liste ohne Filter. 7. Filter, Projekte, Fristen, Archiv, Einklappen – alles über die vorhandenen `S.ui`-Felder und `bindQuests`.
+9. Pixel-Ansicht unverändert. Einklapp-Zustand gilt in beiden Ansichten.
+10. Playwright 390×844, 844×390, 360×640 (reduzierte Bewegung) in sechs Zuständen angesehen; zwei Fehler gefunden und behoben (Knopf-Innenabstand, Querformat-Kopf).
+
 ### Q1 – Clean-Quest Grundgerüst (v3.329, ~17:20)
 1. Q1 · 2. 05.12.2026 · 3. neu `44-view-quests-clean.js`, `44-quests-clean.css`, `tests/quests-clean.test.js`; geändert `44-view-quests.js` (`questFilter`/`questSort`), `42-render-shell.js` (Weiche), `30-state.js` (Feld + Migration v9), `75-patches-v3.51-v3.64.js` (Reiter-Symbol), `95-dev-pixel-menu.js` (Schalter)
 4. Nur Pixel-Quest-Reiter. 7. Zweite Ansicht im Clean-Design mit derselben Logik; Filter/Sortierung aus einer Quelle, damit beide nie auseinanderlaufen.

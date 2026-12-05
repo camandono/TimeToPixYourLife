@@ -4,6 +4,15 @@
 
 ---
 
+## v3.330 – Clean-Quest Q2: Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv (05.12.2026)
+
+- Ruhiges **Segment-Menü** Alle / Offen / Erledigt plus Knopf **Filter**: Feld mit Fristen, Favoriten, Kategorien, Archiv, Projekt und Gruppierung (Kategorien / Liste / Projekte), Link „Projekte verwalten“. Aktive Zusatzfilter stehen als entfernbare Pille unter dem Menü.
+- **Gruppen einklappbar** mit derselben Regel und demselben Zustand (`S.ui.fold`) wie die Pixel-Ansicht; eingeklappt steht „x offen · als Nächstes: …“.
+- **Projekte**: Gruppen je Projekt mit Ziel, Aufgaben-Stand und Frist, darunter „Quest in …“ und „Projekt-Details“. Reihenfolge über `questSort(k, 'proj')`, das jetzt auch `viewQuestsByProject` nutzt.
+- **Fristen**: Leiste oben (antippen → Filter Fristen), Frist-Text an der Karte farbig (abgelaufen, heute, bald) mit ausreichendem Kontrast.
+- **Favoriten**: kleiner Linien-Stern am Namen. **Archiv**: eigene Liste mit „Zurückholen“.
+- Alle Knöpfe binden über `bindQuests` (`data-qc`, `data-qp`, `data-qg`, `data-fold`, `data-unarch`, `data-pjnew`, `data-pjd`, `#projman`), neu nur `#qcfilt` (Filterfeld auf/zu, `S.ui.qcPanel`).
+
 ## v3.329 – Clean-Quest Q1: Grundgerüst des Quest-Reiters im Clean-Design (05.12.2026)
 
 - Neue Ansicht `viewQuestsClean()` (`44-view-quests-clean.js`, CSS `44-quests-clean.css`): hell, Systemschrift, keine Bilder, Sprites, Pixelschrift oder Emojis, nur gezeichnete Linien-Symbole (inline SVG).

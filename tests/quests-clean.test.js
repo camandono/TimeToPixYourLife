@@ -27,23 +27,23 @@ test('Clean zeigt dieselben Quests in derselben Reihenfolge wie die Pixel-Ansich
     a.ev(`S.ui.questCat = '${cat}'; S.ui.qGroup = '${grp}'; S.ui.fold = {}; null`);
     const pix = ids(a.ev('viewQuests()'), 'item q qcard'), cl = ids(a.ev('viewQuestsClean()'), 'qc-card');
     assert.ok(cl.length > 0, cat + '/' + grp + ' nicht leer');
-    if (grp === 'list') assert.deepEqual(cl, pix, cat + '/' + grp);
-    else { // Kategorie-Ansicht: Pixel klappt erledigte Kategorien ein → Clean enthält Pixel als Teilfolge, Reihenfolge gleich
-      assert.deepEqual(cl.filter(x => pix.includes(x)), pix, cat + '/' + grp); }
+    assert.deepEqual(cl, pix, cat + '/' + grp + ' (gleiche Einklapp-Regel)');
   }
   // Kategorien: Morgens vor Abends, Erledigtes unten (gemeinsame Sortierung questSort)
   a.ev(`S.ui.questCat = 'all'; S.ui.qGroup = 'cat'; null`);
   const fit = ids(a.ev('viewQuestsClean()'), 'qc-card').filter(x => ['h2', 'h3', 'h7'].includes(x));
   assert.deepEqual(fit, ['h3', 'h2', 'h7']);
   assert.ok(!ids(a.ev('viewQuestsClean()'), 'qc-card').includes('h8'), 'archivierte Quest nicht unter ALLE');
-  // Archiv (eigene Darstellung kommt in Q2): dieselbe Menge wie die Pixel-Ansicht
+  // Archiv: dieselbe Menge und Reihenfolge wie die Pixel-Ansicht
   a.ev(`S.ui.questCat = 'archive'; null`);
-  assert.deepEqual(ids(a.ev('viewQuestsClean()'), 'qc-card'), [...a.ev('viewQuests()').matchAll(/data-aid="([^"]+)"/g)].map(m => m[1]));
+  const aid = h => [...h.matchAll(/data-aid="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(aid(a.ev('viewQuestsClean()')), aid(a.ev('viewQuests()')));
+  assert.deepEqual(aid(a.ev('viewQuestsClean()')), ['h8']);
 });
 
 test('Abhaken und Zählen laufen über dieselbe Logik (toggleHabit/incHabit)', async () => {
   const a = await app();
-  a.ev(`S.settings.questDesign = 'clean'; S.ui.tab = 'quests'; S.ui.questCat = 'all'; renderView(); null`);
+  a.ev(`S.settings.questDesign = 'clean'; S.ui.tab = 'quests'; S.ui.questCat = 'all'; S.ui.qGroup = 'list'; renderView(); null`); // Liste: erledigte Kategorie klappt sonst zu
   assert.ok(a.ev(`!!document.querySelector('#view .qc')`), 'Clean-Ansicht aktiv');
   assert.equal(a.ev(`doneOn(S.habits.find(h => h.id === 'h4'), dkey())`), false);
   a.ev(`document.querySelector('#view .qc [data-q="h4"]').click(); null`); await sleep(20);
@@ -97,4 +97,41 @@ test('Speicherfeld questDesign: Standard pixel, Migration v9, Weiche nur über d
   assert.equal(a.ev(`(() => { const st = {settings: {questDesign: '<x>'}}; runMigrations(st, 8); return st.settings.questDesign; })()`), 'pixel');
   a.ev(`S.ui.tab = 'quests'; renderView(); null`);
   assert.ok(a.ev(`!document.querySelector('#view .qc')`), 'Standard: Pixel-Ansicht');
+});
+
+test('Q2: Projekte, Fristen, Favoriten und Einklappen wie in der Pixel-Ansicht', async () => {
+  const a = await app();
+  a.ev(`S.habits.find(h => h.id === 'h2').project = 'Umzug'; S.habits.find(h => h.id === 'h5').project = 'Umzug'; S.habits.find(h => h.id === 'h6').project = 'Ruhe';
+    S.projects = {Umzug: {col: '#e06a3a', goal: 'Bis März'}, Ruhe: {col: '#2f9be0'}}; null`);
+  for (const [cat, proj] of [['all', ''], ['open', ''], ['all', 'Umzug'], ['due', ''], ['fit', '']]) {
+    a.ev(`S.ui.questCat = '${cat}'; S.ui.qGroup = 'proj'; S.ui.questProj = '${proj}'; S.ui.fold = {}; null`);
+    assert.deepEqual(ids(a.ev('viewQuestsClean()'), 'qc-card'), ids(a.ev('viewQuests()'), 'item q qcard'), cat + '/' + proj);
+  }
+  // Einklappen teilt den Zustand (S.ui.fold) mit der Pixel-Ansicht
+  a.ev(`S.ui.questCat = 'all'; S.ui.qGroup = 'cat'; S.ui.questProj = ''; S.ui.fold = {}; S.settings.questDesign = 'clean'; S.ui.tab = 'quests'; renderView(); null`);
+  assert.ok(a.ev(`!!document.querySelector('#view .qc [data-q="h3"]')`));
+  a.ev(`document.querySelector('#view .qc [data-fold="fit"]').click(); null`); await sleep(20);
+  assert.ok(a.ev(`!document.querySelector('#view .qc [data-q="h3"]')`), 'Fitness eingeklappt');
+  assert.match(a.ev(`document.querySelector('#view .qc [data-fold="fit"]').textContent`), /offen · als Nächstes: Liegestütze/);
+  a.ev(`qcToggle(false); null`);
+  assert.ok(a.ev(`!document.querySelector('#view [data-q="h3"]')`), 'auch in Pixel eingeklappt');
+  a.ev(`qcToggle(true); document.querySelector('#view .qc [data-fold="fit"]').click(); null`); await sleep(20);
+  // Segment-Menü und Filterfeld setzen dieselben S.ui-Felder
+  a.ev(`document.querySelector('#view .qc [data-qc="open"]').click(); null`); await sleep(20);
+  assert.equal(a.ev('S.ui.questCat'), 'open');
+  assert.ok(a.ev(`!document.querySelector('#view .qc-panel')`));
+  a.ev(`document.querySelector('#qcfilt').click(); null`); await sleep(20);
+  assert.ok(a.ev(`!!document.querySelector('#view .qc-panel [data-qc="due"]') && !!document.querySelector('#view .qc-panel [data-qp="Umzug"]') && !!document.querySelector('#view .qc-panel [data-qg="proj"]')`));
+  a.ev(`document.querySelector('#view .qc-panel [data-qp="Umzug"]').click(); null`); await sleep(20);
+  assert.equal(a.ev('S.ui.questProj'), 'Umzug');
+  assert.ok(a.ev(`!!document.querySelector('#view .qc-active [data-qp="Umzug"]')`), 'aktiver Projekt-Filter sichtbar und entfernbar');
+  // Fristen-Leiste und Frist-Text an der Karte, Favorit-Stern
+  a.ev(`S.ui.questProj = ''; S.ui.questCat = 'all'; S.favs = [Object.assign({fid: 'f1'}, S.habits.find(h => h.id === 'h4'))]; S.habits.find(h => h.id === 'h4').favId = 'f1'; renderView(); null`);
+  assert.match(a.ev(`document.querySelector('#view .qc-duebar').textContent`), /Frist naht.*Steuer/);
+  assert.match(a.ev(`document.querySelector('#view .qc-card[data-hid="h5"] .qc-due').textContent`), /noch 2 Tage/);
+  assert.ok(a.ev(`!!document.querySelector('#view .qc-card[data-hid="h4"] .qc-fav svg')`), 'Favorit als Linien-Stern');
+  // Archiv: Zurückholen über dieselbe Logik
+  a.ev(`S.ui.questCat = 'archive'; renderView(); document.querySelector('#view .qc [data-unarch="h8"]').click(); null`); await sleep(20);
+  assert.equal(a.ev(`!!S.habits.find(h => h.id === 'h8').archived`), false);
+  assert.doesNotMatch(a.ev(`document.querySelector('#view .qc').outerHTML`), /\p{Extended_Pictographic}/u);
 });

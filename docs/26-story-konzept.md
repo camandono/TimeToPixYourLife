@@ -21,7 +21,7 @@
 | G1 | Spiele-Register, stabile IDs, einheitliches Ereignis, Altdaten | fertig | v3.327 | `85-spiele-register.js` leitet das Register aus `GAME_META` + `PXY_GAME_LIST` + `GAME_RETIRED` ab (7.1), `tests/spiele-register.test.js` |
 | G2 | Gameboard im Statistik-Reiter | fertig | v3.328 | Bereich „Spiele“ im Statistik-Fenster, `gameBoardHtml()`, `85-gameboard.css` |
 | Q1 | Clean-Quest Grundgerüst | fertig | v3.329 | `44-view-quests-clean.js`, `44-quests-clean.css`, Weiche in `renderView`, Schalter nur im DEV-Pult (System) |
-| Q2 | Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv | offen | | |
+| Q2 | Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv | fertig | v3.330 | Segment-Menü Alle/Offen/Erledigt + Filterfeld, Gruppierung Kategorien/Liste/Projekte mit Einklappen (gleicher Zustand wie Pixel), Fristen-Leiste, Archiv mit Zurückholen |
 | Q3 | Checkliste, Wischen, Mini-Quests, Kleine Siege, Schonmodus, Schnellknöpfe | offen | | |
 | Q4 | Feinschliff, Zugänglichkeit, Schalter in den Einstellungen | offen | | |
 | R1 | Ideen-Runde 1: System-Logbuch, Build-Log, Holzpferd | offen | | |
@@ -345,6 +345,7 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | B4 | `69-retro-pc-updater.js` (`updStall`, `updHorse`, `updError`, `updPort`, `updPortEnd`), CSS dazu | Update 2 „EINLEGEN & INSTALLIEREN“ / Wiedergabe Kapitel 2 | cover | Installer 5,4 s bis 99 % + 1,8 s Hängen + 1,3 s Pferd + 1,6 s Fehler + 1,7 s Port, überspringbar | 390×844, 844×390, 360×640 zu 1,2 / 4 / 5,6 / 6,2 / 6,7 / 7,3 / 7,7 / 8 / 8,3 / 8,7 / 9,3 / 10,2 / 10,8 / 11,5 / 12,3 s und Endkarte; reduziert 0,2 / 0,9 s + Karte | Paket-Name brach mitten im Wort (jetzt zweizeilig); Fehlertext-Umbruch; Karte deckte das Pixelmonster (Karte eingerückt); quer: Karte lag über dem Port (Port links, Karte rechts) | Pferd im höchsten Punkt des Sprungs nicht einzeln abgefangen (Frames davor/danach geprüft) |
 | B4b | `66-trojaner.js` (`trojanLcdDraw`) | Besuch des Trojaners im Display (Plan in `trojanTick`), DEV „Trojaner läuft“ | effect (nur wenn `vrMay('effect')`) | 2,6 s | Ei 390×844 zu 0,1 / 0,6 / 1,2 / 1,8 / 2,4 s | – | Konsole (Gehäuse) nicht einzeln angesehen |
 | Q1 | `44-quests-clean.css` (`.qc-chk.qc-pop`, `.qc-bar`) | Haken/Zähler in der Clean-Ansicht antippen | keine Szene (kurzes Feedback im Reiter) | 0,35 s Haken-Puls, 0,4 s Balken | 390×844, 844×390, 360×640 je oben, nach dem Abhaken (0,12 s) und ganz unten; reduzierte Bewegung 390×844 | Querformat: Kopf einzeilig (Knöpfe neben dem Titel, Balken aus, Karten zweispaltig), Ungültige `font`-Kurzschreibweise ersetzt, Reiter-Symbol als Linie | Feinschliff in Q4 |
+| Q2 | `44-quests-clean.css` (`.qc-chev`, Filterfeld) | Gruppe auf-/zuklappen, Filter öffnen | keine Szene | 0,2 s Pfeil-Drehung | 390×844, 844×390, 360×640: Standard, Filterfeld offen, Projekte, Fristen-Filter, Archiv, eingeklappte Gruppe; reduzierte Bewegung 360×640 | Knopf-Innenabstand (Reset war stärker), Querformat-Kopf: Knöpfe unter dem Titel | – |
 
 ---
 
