@@ -2109,7 +2109,7 @@ nav button .dot.ddot.dc-over{background:#ff3d3d;animation:qdblink2 1.2s steps(2)
 @keyframes tvoff{0%{transform:scale(1,1);filter:brightness(1)}55%{transform:scale(1,.006);filter:brightness(5)}100%{transform:scale(0,.006);filter:brightness(5);opacity:0}}
 @keyframes tvdot{0%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){.fxtv .tvscan,.fxtv .tvnosig span,.fxtv .tvnosig::after{animation:none}.fxtv .tvscr.on,.fxtv .tvscr.off{animation-duration:.01s;animation-delay:0s}.fxtv .tvdot{display:none}}
-/* v3.172 Magische Tür: Overlay-Figur über der Oberfläche (unter Fenstern z=50, über der Tab-Leiste z=20) */
+/* v3.172 Magischer Port (früher Holztür): Overlay-Figur über der Oberfläche (unter Fenstern z=50, über der Tab-Leiste z=20) */
 #walkcv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;image-rendering:pixelated}
 .walkpress{transform:translateY(2px)!important;filter:brightness(.9)!important}
 /* v3.196 Gegner-Alarm: kurzes Wackeln der Seite bei der Sprengung (nicht bei „Bewegung reduzieren“) */
@@ -6521,7 +6521,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.322';
+const APP_VERSION = '3.323';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -6894,7 +6894,7 @@ const SPR = {
 bridge:["..........","..........","..........","kkkkkkkkkk","k22w22222k","kkkkkkkkkk","k33k..k33k","k11k..k11k","k11k..k11k","kkkk..kkkk"], /* v3.309 Stick Bridge: Stock als Brücke zwischen zwei Inseln (1 Erde, 2 Stock, 3 Gras) */
 rucksack:["....kkkk....","...k....k...",".kkkkkkkkkk.","k11w1111111k","k1w11111112k","k2222332222k","k1111331111k","k1kkkkkkkk1k","k1k232322k1k","k1k223222k1k","k1kkkkkkkk1k","k1111111111k",".kkkkkkkkkk."], /* v3.262 Rucksack (Andi): Griff, Klappe mit Schnalle (3), Vordertasche mit Herz – 1 Stoff, 2 Schatten, 3 Akzent */
 saver:["1111111111","1222222221","12w2222321","1222222221","1223w22221","1222222w21","1222222221","1111111111","...1111...","..111111.."], /* v3.265 Bildschirmschoner: Monitor (1) mit dunklem Schirm (2), Glitzer (3/w) */
-portal:["...1331...",".13222231.",".32222223.","1222332221","3223ww3223","3223ww3223","1222332221",".32222223.",".13222231.","...1331..."], /* v3.257 Magisches Tor: Funkenring (1/3) um dunklen Wirbel (2) */
+portal:["...1331...",".13222231.",".32222223.","1222332221","3223ww3223","3223ww3223","1222332221",".32222223.",".13222231.","...1331..."], /* v3.257 Magischer Port: Funkenring (1/3) um dunklen Wirbel (2) */
 fussball:["..kkkkkk..",".kww11wwk.","kwww11wwwk","k1wwwwww1k","k1ww11ww1k","kww1111wwk","kwww11wwwk",".k1wwww1k.","..kkkkkk..",".........."], /* v3.257: klarer Fußball (Flicken oben, Mitte, Seiten, unten) */
 schwamm:["..........",".kkkkkkkk.",".k1w1111k.",".k1211211k",".k1112111k",".k2111121k",".k1121111k",".k3333333k",".kkkkkkkk.",".........."],
 tshirt:["..kk..kk..",".k11kk11k.","k11111111k","kk111111kk",".k111111k.",".k11w111k.",".k1w2w11k.",".k111111k.",".kkkkkkkk.",".........."],
@@ -10724,12 +10724,12 @@ function defaultState() {
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
-    gameStats: {}, gameDaily: null, ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
+    gameStats: {}, gameDaily: null, saga: sagaDefault(), ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
    Ein unlesbarer Stand wird NIE einfach überschrieben: er wird vorher unter KEY+'_corrupt' gerettet. */
-const SCHEMA_V = 7; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
+const SCHEMA_V = 8; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
 /* Einmalige Umbauten für alte Spielstände. Jeder Eintrag läuft genau einmal pro Spielstand (schema < v).
    Beispiel:  {v: 2, name: 'Quest-Feld umbenannt', run: s => s.habits.forEach(h => { h.xx = h.yy; })} */
 const MIGRATIONS = [
@@ -10752,8 +10752,25 @@ const MIGRATIONS = [
   }},
   {v: 7, name: 'Orientierung-Einstellung: auto/portrait für Querformat-Sperre', run: st => { // v3.294
     st.settings = st.settings || {}; if (!st.settings.orient) st.settings.orient = 'auto'; // 'auto' | 'portrait'
+  }},
+  {v: 8, name: 'Retro-PC-Story (S.saga): Kapitel nach Pixel-Update, Port/PXY/3DPX behalten, Intro überspringen', run: st => { // v3.323
+    /* Neue Zuordnung (docs/26-story-konzept.md): Update 1 Schoner · 2 Port · 3 PXY · 4 3DPX · 5 Finale. Wer etwas schon hatte, verliert es nicht:
+       – Port: vorher ab Update 1 oder nach einem Ausflug → bleibt offen. – PXY und 3DPX waren immer da: wer sie geöffnet/gespielt hat, behält sie.
+       – Schoner: vorher ab Update 2, jetzt ab Update 1 → niemand verliert ihn. Bestehende Spielstände sehen das Intro (Kapitel 0) nicht. */
+    const G = st.saga = Object.assign(sagaDefault(), st.saga && typeof st.saga === 'object' ? st.saga : {});
+    G.flags = G.flags && typeof G.flags === 'object' ? G.flags : {};
+    const ver = Math.max(0, Math.min(5, (st.fw && +st.fw.ver) || 0)), ev = Array.isArray(st.events) ? st.events : [];
+    G.chapter = Math.max(+G.chapter || 0, ver);
+    if (ver >= 2) G.trojan = true;
+    if (ver >= 1 || ((st.stats && +st.stats.walks) || 0) > 0) G.port = true;
+    if (ev.some(e => e && e.k === 'pxy_open') || (st.pxy && typeof st.pxy === 'object')) G.flags.keep_pxy = 1;
+    if (ev.some(e => e && e.k === 'dpx_open')) G.flags.keep_dpx = 1;
+    if (st.onboard || st.pet || (Array.isArray(st.habits) && st.habits.length)) G.introDone = true;
+    G.flags.migrated = 8;
   }}
 ];
+/* v3.323: Spielstand der Retro-PC-Story (docs/26-story-konzept.md). NICHT S.story – das gehört zum Story-Buch (stState). */
+function sagaDefault() { return {chapter: 0, trojan: false, port: false, pxyMode: false, introDone: false, log: [], horses: [], flags: {}}; }
 function runMigrations(state, from, list = MIGRATIONS) {
   const done = [];
   list.filter(m => m.v > from).sort((x, y) => x.v - y.v).forEach(m => {
@@ -10973,7 +10990,7 @@ function sfxPlay(n) {
     case 'wee': tone(500, 0.35, 'triangle', 0, sfxGain, 0.16, 500, 1); break; // Mini-UFO
     case 'drum': noise(0.09, 0, 0.16); tone(140, 0.12, 'triangle', 0, sfxGain, 0.3, -60); break; // Trommel
     case 'swoosh': noise(0.18, 0, 0.1); tone(300, 0.2, 'triangle', 0, sfxGain, 0.15, 700); break;
-    case 'portal': noise(0.6, 0, 0.05); tone(110, 0.7, 'sawtooth', 0, sfxGain, 0.06, 160, 1); tone(440, 0.5, 'triangle', 0.15, sfxGain, 0.08, 500); break; // v3.257 Magisches Tor: Knistern, tiefes Brummen, aufsteigender Ton
+    case 'portal': noise(0.6, 0, 0.05); tone(110, 0.7, 'sawtooth', 0, sfxGain, 0.06, 160, 1); tone(440, 0.5, 'triangle', 0.15, sfxGain, 0.08, 500); break; // v3.257 Magischer Port: Knistern, tiefes Brummen, aufsteigender Ton
     case 'gasp': tone(700, 0.08, 'square', 0, sfxGain, 0.25, 500); tone(1200, 0.12, 'p25', 0.08, sfxGain, 0.2, -200); break;
     case 'hmm': tone(330, 0.16, 'triangle', 0, sfxGain, 0.2, 60); tone(440, 0.12, 'triangle', 0.18, sfxGain, 0.2, 90); break;
     case 'grr': tone(110, 0.28, 'sawtooth', 0, sfxGain, 0.22, -20, 1); break;
@@ -11009,7 +11026,7 @@ function sfxPlay(n) {
     case 'burp': tone(118, 0.34, 'sawtooth', 0, sfxGain, 0.2, -50); tone(92, 0.2, 'square', 0.12, sfxGain, 0.12, -20); noise(0.18, 0.04, 0.06); break; // Rülpser (Virus-Wurm)
     case 'splat': noise(0.07, 0, 0.16); tone(210, 0.07, 'square', 0, sfxGain, 0.12, -150); break; // Schleimtropfen
     case 'switch': tone(1800, 0.02, 'square', 0, sfxGain, 0.2); tone(900, 0.03, 'square', 0.035, sfxGain, 0.16); break; // v3.181 Lichtschalter: Klick-Klack
-    case 'creak': tone(140, 0.55, 'sawtooth', 0, sfxGain, 0.08, 90, 1); tone(210, 0.35, 'triangle', 0.25, sfxGain, 0.06, -60); break; // v3.181 Tür knarrt (Magisches Tor)
+    case 'creak': tone(140, 0.55, 'sawtooth', 0, sfxGain, 0.08, 90, 1); tone(210, 0.35, 'triangle', 0.25, sfxGain, 0.06, -60); break; // v3.181 Tür knarrt (Magischer Port)
     case 'water': for (let i = 0; i < 5; i++) tone(700 + Math.random() * 500, 0.05, 'sine', i * 0.07, sfxGain, 0.12, 300); noise(0.4, 0, 0.05); break; // v3.181 Gießen: Plätschern
     case 'pluck': tone(330, 0.06, 'triangle', 0, sfxGain, 0.2, -120); noise(0.05, 0.02, 0.06); break; // v3.181 Samen in die Erde
     case 'shutter': tone(2600, 0.02, 'square', 0, sfxGain, 0.2); noise(0.06, 0.01, 0.18); tone(1200, 0.03, 'square', 0.06, sfxGain, 0.12); break; // v3.182 Polaroid: Auslöser-Klick
@@ -11373,7 +11390,7 @@ function petPos() { const p = S.pet; const g = speciesGeo(p.stage, p.line); retu
 function onPet(pt, pp, pad = 2) { const g = pp.g; const dx = pt.x - pp.x, dy = pt.y - pp.y; return (Math.abs(dx) < g.brx + pad && dy > -g.bry - pad && dy < g.bottom + pad) || (Math.abs(dx) < g.rx + pad && Math.abs(dy - g.hy) < g.ry + pad); }
 function onLcdDown(pt) {
   if (typeof pfxTap === 'function' && pfxTap(pt)) return; // Pixel-FX mit Tipp-Interaktion (v3.170: „illuminati“ – OK/ABBRECHEN)
-  if (typeof walkLcdTap === 'function' && walkLcdTap(pt)) return; // v3.172: Magisches Tor – Schließen-Knopf, sonst Tipp schlucken
+  if (typeof walkLcdTap === 'function' && walkLcdTap(pt)) return; // v3.172: Magischer Port – Schließen-Knopf, sonst Tipp schlucken
   if (typeof fwLcdTap === 'function' && fwLcdTap(pt)) return; // v3.184: Pixel-Update-Symbol
   if (danceTapStop(pt)) return;  // Tanz läuft: Antippen beendet ihn
   if (toyTapHit(pt)) return;     // Spielzeug getroffen: Ball schießen / hüpfen
@@ -11465,7 +11482,7 @@ function render() {
   if (!p) { drawMenuBar(ctx); if (FRAME % 12 < 8) { const eb = new PixBuf(); eb.ell(0, 0, 7, 9, '#ffffff'); eb.outline('#8a80a0'); eb.draw(ctx, 40, 34); txt(ctx, '?', 38, 31, '#8a80a0'); } txt(ctx, 'TIPP!', 30, 52, '#1a1030'); return; }
   if (S.trip && !p.dead) { drawAway(ctx); drawMenuBar(ctx); return; }
   if (S.focus && p.stage > 0 && !p.dead && !(anim && anim.type === 'evolve')) { drawStudy(ctx, p); drawMenuBar(ctx); return; }
-  if (S.walk && p.stage > 0 && !p.dead && typeof walkRoomTick === 'function' && walkRoomTick(ctx, p)) return; // v3.172: Magisches Tor – Zimmer-Phasen (65-welt-ausflug.js)
+  if (S.walk && p.stage > 0 && !p.dead && typeof walkRoomTick === 'function' && walkRoomTick(ctx, p)) return; // v3.172: Magischer Port – Zimmer-Phasen (65-welt-ausflug.js)
   p.poops.forEach((q, i) => { drawSpr(ctx, 'poop', q.x - 2, q.y - 9, ['#8a5a2a']); if ((FRAME + i) % 6 < 3) { P(ctx, q.x + 1, q.y - 12, '#9a9a9a'); P(ctx, q.x + 3, q.y - 13, '#9a9a9a'); } else { P(ctx, q.x + 2, q.y - 12, '#9a9a9a'); P(ctx, q.x, q.y - 13, '#9a9a9a'); } });
   if (p.stage > 0 && !p.dead && typeof sceneTick === 'function') { sceneTick(); if (_scn.id) { drawSceneFrame(ctx, p); if (typeof weatherFront === 'function') weatherFront(ctx, null); drawMenuBar(ctx); return; } }
   if (p.stage === 0) {
@@ -11615,7 +11632,7 @@ function drawSkull(ctx, x, y) { const b = new PixBuf(); b.ell(0, 0, 2, 2, '#ffff
 function activeEvent(k = dkey()) { const md = k.slice(5); return EVENTS.find(e => e.from <= e.to ? (md >= e.from && md <= e.to) : (md >= e.from || md <= e.to)) || null; }
 
 /* ================= PFLEGE-AKTIONEN ================= */
-function needAlive() { const p = S.pet; if (!p) return false; if (S.trip && !p.dead) { toast('Dein Pixelmonster ist gerade auf Ausflug.'); return false; } if (S.walk && !p.dead) { toast('🌀 Dein Pixelmonster ist draußen unterwegs – schließ das magische Tor im Display, dann kommt es heim.'); return false; } if (p.dead) { toast('Dein Pixelmonster ist gestorben. Hol dir ein neues Ei.'); return false; } if (p.stage === 0) { toast('Erst muss das Ei schlüpfen – tipp drauf!'); return false; } return true; }
+function needAlive() { const p = S.pet; if (!p) return false; if (S.trip && !p.dead) { toast('Dein Pixelmonster ist gerade auf Ausflug.'); return false; } if (S.walk && !p.dead) { toast('🌀 Dein Pixelmonster ist draußen unterwegs – schließ den Magischen Port im Display, dann kommt es heim.'); return false; } if (p.dead) { toast('Dein Pixelmonster ist gestorben. Hol dir ein neues Ei.'); return false; } if (p.stage === 0) { toast('Erst muss das Ei schlüpfen – tipp drauf!'); return false; } return true; }
 function asleepBlock() { const p = S.pet; if (p.lightOff) { toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft.'); sfx('no'); return true; } return false; }
 function feed(id) { try {
   const p = S.pet, it = ITEM[id]; if (!needAlive() || asleepBlock()) return;
@@ -12110,7 +12127,7 @@ function motionAcc(min) { if (performance.now() - _mot.t > 250 || _mot.m < min) 
      dev     80  DEV-Testpult-Animation, verrückte DEV-Ereignisse, Bluescreen
      update  70  Pixel-Update (Brennen, Einstecken, Installieren)
      polaroid 60 Sofortbild-Überraschung
-     walk    50  Magisches Tor / Ausflug (inkl. Golf und Szenen draußen)
+     walk    50  Magischer Port / Ausflug (inkl. Golf und Szenen draußen)
      effect  40  Display-Effekt im Spiel (99-pixel-lifefx.js)
      scene   30  Alltagsszene (Pixelmon-Leben, Spur 1, kind 'animation')
      reaction 20 Reaktion (Spur 1–2)
@@ -12900,10 +12917,10 @@ const ENERGY = {low: ['Wenig', 1], normal: ['Normal', 2], high: ['Volle Power', 
 function batt(level, sm) { const n = ENERGY[level] ? ENERGY[level][1] : 0; return `<span class="batt ${level || ''} ${sm ? 'sm' : ''}"><span class="bb">${[1, 2, 3].map(i => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span><span class="tip"></span></span>`; }
 
 
-/* v3.258 (Andi): Funktionen aus den Pixel-Updates (bisher das Magische Tor) stehen NICHT zwischen den Bedürfnissen, sondern darunter
+/* v3.258 (Andi): Funktionen aus den Pixel-Updates (bisher der Magische Port) stehen NICHT zwischen den Bedürfnissen, sondern darunter
    in einem eigenen, einklappbaren Bereich – getrennt durch eine feine Linie. Standard: zu (die Bedürfnisse bleiben wie gewohnt).
    Klappzustand wie bei Quests/Shop nur für den laufenden Tag (40-klappen.js). */
-function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Tor zu' : 'Tor', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Tor; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
+function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Port zu' : 'Port', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); if (typeof storyUnlocked === 'function' && storyUnlocked('dpx')) L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Port; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
 function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const open = foldGet('updfn', !!S.walk);
   return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span><em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }
 /* v3.306: Zähler-Breite fest nach dem Ziel reserviert (Schrift stufenweise kleiner) – die Quest-Karte wird beim Hochzählen nicht mehr höher */
@@ -14297,7 +14314,7 @@ function checkBirthday() { try {
 
 /* ================= ERLEBEN-PANEL ================= */
 function erlebenPanel(p) {
-  const tripTxt = S.walk ? `Tor offen · ${fmtLeft(walkRem())}` : S.trip ? `Unterwegs: ${fmtLeft(S.trip.start + S.trip.dur * 6e4 - now())}` : (typeof compActive === 'function' && compActive()) ? `${esc(COMPANIONS[S.companion.id].n)} ist da · ${compHours()}` : tripsLeft() ? 'Reisen & Souvenirs' : 'Morgen wieder ✈';
+  const tripTxt = S.walk ? `Port offen · ${fmtLeft(walkRem())}` : S.trip ? `Unterwegs: ${fmtLeft(S.trip.start + S.trip.dur * 6e4 - now())}` : (typeof compActive === 'function' && compActive()) ? `${esc(COMPANIONS[S.companion.id].n)} ist da · ${compHours()}` : tripsLeft() ? 'Reisen & Souvenirs' : 'Morgen wieder ✈';
   return `<div class="panel erlpanel">${secHead('ERLEBEN', '')}<div class="xpgrid">
     <button class="xpbtn" data-xp="trip" style="--tc:#7ad3ff">${ic('suitcase', ['#c96a3a', '#ffcf3f'], 30)}<b>AUSFLUG</b><small id="triptxt">${tripTxt}</small></button>
     <button class="xpbtn" data-xp="garden" style="--tc:#a8e06a"><canvas width="32" height="32" class="gardic" style="width:30px;height:30px;image-rendering:pixelated"></canvas><b>GARTEN</b><small>${(() => { const n = gardenReady(); const G = gardenState(); const g = G.beds.filter((b, i) => b && i < G.open).length; return n ? `✨ ${n} erntereif!` : g ? `${g} ${g === 1 ? 'Pflanze wächst' : 'Pflanzen wachsen'}` : 'Jede Quest gießt 💧'; })()}</small></button>
@@ -16699,7 +16716,7 @@ function triggerShake(src) {
 }
 window.addEventListener('devicemotion', e => {
   const a = e.accelerationIncludingGravity || e.acceleration; if (!a || a.x == null) return;
-  const t = now(); const cur = [a.x, a.y, a.z]; if (_shk.prev) { const d = Math.abs(cur[0] - _shk.prev[0]) + Math.abs(cur[1] - _shk.prev[1]) + Math.abs(cur[2] - _shk.prev[2]); if (d > 22) { _shk.hits = _shk.hits.filter(x => t - x < 900); _shk.hits.push(t); if (_shk.hits.length >= 4) { _shk.hits = []; if (!(S && S.walk)) triggerShake('motion'); /* v3.259: draußen (Magisches Tor) reagiert nur das Pixelmonster draußen (walkMotion), nicht das Display */ } } }
+  const t = now(); const cur = [a.x, a.y, a.z]; if (_shk.prev) { const d = Math.abs(cur[0] - _shk.prev[0]) + Math.abs(cur[1] - _shk.prev[1]) + Math.abs(cur[2] - _shk.prev[2]); if (d > 22) { _shk.hits = _shk.hits.filter(x => t - x < 900); _shk.hits.push(t); if (_shk.hits.length >= 4) { _shk.hits = []; if (!(S && S.walk)) triggerShake('motion'); /* v3.259: draußen (Magischer Port) reagiert nur das Pixelmonster draußen (walkMotion), nicht das Display */ } } }
   _shk.prev = cur;
 });
 function drawShaken(ctx, p, g, at) {
@@ -17719,7 +17736,7 @@ function soundLab() {
 }
 
 /* ================= AUSSEN-ARTEN: FRIEDLICH · ZERSTÖRUNG (v3.269) =================
-   Wunsch von Andi: Die Animationen DRAUSSEN (Magisches Tor) sollen nach Art getrennt und je Art ein- und ausschaltbar sein –
+   Wunsch von Andi: Die Animationen DRAUSSEN (Magischer Port) sollen nach Art getrennt und je Art ein- und ausschaltbar sein –
    auch für spätere Updates. Es gibt dafür EINE Stelle (diese Datei); die Animationen selbst bleiben, wo sie sind.
    Arten:
      basis        – Laufen, Springen, Gesten (walk, hop2, look, wave, sit, yawn, hop, stretch, scratch, whistle, edge, gaze, count,
@@ -17757,7 +17774,7 @@ function walkKindOn(kind) {
 /* Darf diese Animation von selbst starten? */
 function walkActAllowed(n) { return walkKindOn(walkKindOf(n)); }
 /* ================= AUSBRUCH IN DIE ECHTE WELT (v3.308, Wunsch von Andi) – nur Entwicklermodus =================
-   Das Magische Tor wurde schon durchquert, das Pixelmonster ist draußen. Jetzt der nächste Schritt: Es springt (erst nach oben,
+   Der Magische Port wurde schon durchquert, das Pixelmonster ist draußen. Jetzt der nächste Schritt: Es springt (erst nach oben,
    dann auf DICH zu, immer größer) gegen das echte Glas des Handys. Erster Aufprall: kleine Risse, es prallt benommen zurück.
    Zweiter Anlauf: das Glas zerspringt, Scherben fliegen dir entgegen, ein Loch entsteht. Das Pixelmonster rutscht durchs Loch
    und kommt als 3D-FIGUR heraus (dieselben Bauteile wie 3DPX: `_dpx.drv.buildPixelmonDriver`, Farben `DPX_COL`) – nach der
@@ -17768,7 +17785,7 @@ function walkActAllowed(n) { return walkKindOn(walkKindOf(n)); }
    - Ebenen (alle pointer-events: none, die App bleibt bedienbar): Rück-Leinwand (Loch, Pixel-Sprite, Risse) · WebGL-Leinwand
      (3D-Figur, durchsichtig) · Vorder-Leinwand (Scherben, Funken, Blitze). Dazu ein kleiner ■-Knopf oben rechts (Esc geht auch).
    - Die 2D-Figur draußen ist währenddessen unsichtbar (`o.hidden`) und wird danach per `walkPoof` zurückgesetzt. Endet der
-     Ausflug (Tor zu, Zeit um), räumt die Animation sofort auf.
+     Ausflug (Port zu, Zeit um), räumt die Animation sofort auf.
    - Zeiten (Sekunden) stehen in AUSB; die Verweildauer der 3D-Figur ist AUSB.stay (v3.310: 10,4 s). Auftauchen (v3.311, 2,3 s): Spähen → Ducken → Absprung mit Salto → Landung (AUSB.eCrouch/eBlast/eImpact). Szenen der Figur: AUSB_ACT, Sprechblasen AUSB_SAY, Emotes AUSB_EMO. */
 const AUSB = { crouch: .6, hit1: 1.45, rec1: 2.25, crouch2: 2.85, hit2: 3.4, brk: 3.75, shrink: 4.3, emerge: 4.55, emergeDur: 2.3, eCrouch: .6, eBlast: 1.0, eImpact: 1.75, stay: 10.4, leaveDur: .85, closeDur: .8 };
 let _ausb = null;
@@ -18143,8 +18160,8 @@ function ausbDraw(a, t) {
   const fl = (t0, dur, mx) => t >= t0 && t < t0 + dur ? mx * (1 - (t - t0) / dur) : 0, fa = Math.max(fl(T.hit1, .22, .5), fl(T.hit2, .45, .95), fl(T.emerge + T.eBlast, .35, .75), fl(T.emerge + T.eImpact + .22, .2, .22));
   if (fa > 0) { fc.fillStyle = `rgba(255,255,255,${fa.toFixed(3)})`; fc.fillRect(0, 0, vw, vh); }
 }
-/* ================= WELT-AUSFLUG „MAGISCHE TÜR“ (v3.172 Prototyp, v3.177 „Leben draußen“) =================
-   Ausflug-Variante ohne Reise: Im Zimmer erscheint eine magische Tür nach draußen. Das Pixelmon öffnet sie, geht hinaus und
+/* ================= WELT-AUSFLUG „MAGISCHER PORT“ (v3.172 Prototyp, v3.177 „Leben draußen“) =================
+   Ausflug-Variante ohne Reise: Im Zimmer erscheint ein Magischer Port nach draußen. Das Pixelmon öffnet sie, geht hinaus und
    läuft als kleine Figur über die ECHTE Oberfläche (Konsole, Tasten, Panels, Tab-Leiste) – bis die Tür per Knopf im Zimmer
    geschlossen wird oder nach WALK_CFG.dur (10 Min.) von selbst. Dann kommt es durch die Tür zurück.
    - Spielstand: S.walk = {start, dur} (null = kein Spaziergang). Laufzeit-Zustand steht nur in _wk (nicht gespeichert).
@@ -18288,15 +18305,15 @@ const walkSay = t => `${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} ${t}`
 function walkStart() {
   const p = S.pet;
   if (S.walk || !needAlive()) return;
-  if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Das Magische Tor geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
-  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Das Magische Tor öffnet sich erst mit dem ersten Pixel-Update (Shop → Gerät).'); }   // v3.257
+  if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Der Magische Port geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
+  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Shop → Gerät).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
-  const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Das Tor geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
+  const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
   closeModal(); anim = null; S.walk = { start: now(), dur: WALK_CFG.dur };
   _wk = { phase: here ? 'door' : 'out', t0: performance.now() }; sfx('bling'); save();
   if (here) renderView(); else walkOverlayStart(null, true);
-  if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Sanduhr neben dem Tor oder das Tor selbst antippen.', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
-  toast(`🌀 Ein magisches Tor öffnet sich! ${esc(p.name || 'Dein Pixelmonster')} darf nach draußen.`, 3500);
+  if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Sanduhr neben dem Port oder den Port selbst antippen.', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
+  toast(`🌀 Ein Magischer Port öffnet sich! ${esc(p.name || 'Dein Pixelmonster')} darf nach draußen.`, 3500);
 }
 function walkClose(reason) {
   const w = _wk; if (!w || !S.walk) return;
@@ -18322,7 +18339,7 @@ function walkResume() { // App neu gestartet, während die Tür offen war → Fi
   if (!p || p.dead || p.stage === 0 || walkRem() <= 0) { S.walk = null; return save(); }
   _wk = { phase: 'out', t0: performance.now() }; walkOverlayStart(null);
 }
-/* v3.267: Zimmer-Ansicht (Display im Pixelmonster-Reiter) sichtbar? Nur dort laufen die Zimmer-Phasen (Tor auf, hineinlaufen, herauspurzeln). */
+/* v3.267: Zimmer-Ansicht (Display im Pixelmonster-Reiter) sichtbar? Nur dort laufen die Zimmer-Phasen (Port auf, hineinlaufen, herauspurzeln). */
 function walkRoomVisible() { return !!(S && S.ui && S.ui.tab === 'pet' && lcd && lcd.isConnected && !(typeof screenCovered === 'function' && screenCovered())); }
 function walkTick() {
   try {
@@ -18335,7 +18352,7 @@ function walkTick() {
     if (typeof czHold === 'function' && czHold()) S.walk.dur += 1000;   // v3.242: solange zerstört ist, läuft die Tür-Zeit nicht ab (sonst wäre beim Zurückkommen schon alles weg)
     if (!p || p.dead || p.stage === 0 || S.trip || S.focus || S.petPause || p.sleeping || p.lightOff) return walkFinish('abort');
     const rem = walkRem(); if (rem <= 0 && ['door', 'go', 'out'].includes(_wk.phase)) return walkClose('time');
-    if (rem <= WALK_CFG.warnMs && !_wk.warn) { _wk.warn = 1; toast('🌀 Noch eine Minute – dann schließt sich das Tor.'); }
+    if (rem <= WALK_CFG.warnMs && !_wk.warn) { _wk.warn = 1; toast('🌀 Noch eine Minute – dann schließt sich der Port.'); }
   } catch (e) { logErr('65:tick', e); }
 }
 setInterval(walkTick, 1000);
@@ -18344,12 +18361,12 @@ hooks.after('boot', walkResume);
 /* ---------- Ausflug-Fenster ---------- */
 function walkDoorCard() {
   if (S.settings.magicDoor === false) return ''; // v3.187: in den Einstellungen ausblendbar
-  if (!portalUnlocked()) return `<div class="tool" style="--tc:#8a7aa8;width:100%;margin:8px 0;opacity:.85"><span style="font-size:30px">🔒</span><span><b>MAGISCHES TOR</b><small>Wird mit dem ersten Pixel-Update (PIXEL-OS 1.0) freigeschaltet – Shop → Gerät.</small></span></div>`; // v3.257
-  return `<button class="tool" style="--tc:#ff9a1f;width:100%;margin:8px 0" id="walkgo"><span style="font-size:30px">🌀</span><span><b>MAGISCHES TOR</b><small>${walkSay('springt')} durchs Tor und streift bis zu ${WALK_CFG.dur / 6e4} Min. durch die App – bis du das Tor wieder schließt. Kostet nichts.</small></span></button>`;
+  if (!portalUnlocked()) return `<div class="tool" style="--tc:#8a7aa8;width:100%;margin:8px 0;opacity:.85"><span style="font-size:30px">🔒</span><span><b>MAGISCHER PORT</b><small>Öffnet sich mit dem zweiten Pixel-Update – Shop → Gerät.</small></span></div>`; // v3.257
+  return `<button class="tool" style="--tc:#ff9a1f;width:100%;margin:8px 0" id="walkgo"><span style="font-size:30px">🌀</span><span><b>MAGISCHER PORT</b><small>${walkSay('springt')} durch den Port und streift bis zu ${WALK_CFG.dur / 6e4} Min. durch die App – bis du das Tor wieder schließt. Kostet nichts.</small></span></button>`;
 }
 function walkBind(body) { const b = $('#walkgo', body); if (b) b.onclick = walkStart; return body; }
 function walkModal() {
-  const body = openModal('Magisches Tor', `<div class="center"><canvas id="wkdoorcv" width="32" height="32" style="width:96px;height:96px;image-rendering:pixelated"></canvas><p class="bigtxt">${walkSay('ist draußen unterwegs')}</p><p>Das Tor schließt sich in <b>${fmtLeft(walkRem())}</b>.</p><p class="muted">Pflege geht erst wieder, wenn das Tor zu ist. DEV-Animationen ruhen so lange.</p></div><button class="btn" id="walkend" style="width:100%">Tor jetzt schließen</button>`);
+  const body = openModal('Magischer Port', `<div class="center"><canvas id="wkdoorcv" width="32" height="32" style="width:96px;height:96px;image-rendering:pixelated"></canvas><p class="bigtxt">${walkSay('ist draußen unterwegs')}</p><p>Der Port schließt sich in <b>${fmtLeft(walkRem())}</b>.</p><p class="muted">Pflege geht erst wieder, wenn der Port zu ist. DEV-Animationen ruhen so lange.</p></div><button class="btn" id="walkend" style="width:100%">Tor jetzt schließen</button>`);
   { const cv = $('#wkdoorcv', body), c = cv && cv.getContext('2d'); if (c) { c.imageSmoothingEnabled = false; c.translate(-(PORTAL_POS.cx - 16), -(PORTAL_POS.cy - 16)); try { walkPortalDraw(c, 1, performance.now() / 1000); } catch (e) { logErr('65:doorcv', e); } } }   // v3.243: echte Pixel-Tür statt Emoji
   $('#walkend', body).onclick = () => { closeModal(); walkClose('user'); }; return body;
 }
@@ -18358,7 +18375,7 @@ function walkModal() {
 /* v3.185: Tür neu gezeichnet – Bogenrahmen in der Gehäusefarbe mit leuchtenden Runen, Holz-Türblatt mit Scharnieren und Knauf;
    dahinter das INNENLEBEN des Geräts (Platine, Leiterbahnen, Chips, Kondensator, blinkende LEDs) mit magischem Schimmer und
    kreisenden Funken. open = 0 (zu) … 1 (offen), rev = 0…1 Erscheinen von unten nach oben. */
-/* v3.257: Die Holztür ist durch das Magische Tor ersetzt (walkPortalDraw, 65-welt-portal.js). */
+/* v3.257: Die Holztür ist durch den Magischen Port ersetzt (walkPortalDraw, 65-welt-portal.js). */
 function walkBtnDraw(ctx, t) { // v3.227: Sanduhr an der Wand neben der Tür – Sand oben = Restzeit, rieselt; unter 1 Min. rot und blinkend
   const b = WALK_BTN, pal = LCD_MODE, left = clamp(walkRem() / S.walk.dur, 0, 1), soon = walkRem() < WALK_CFG.warnMs, blink = soon && FRAME % 8 < 4;
   const K = pal ? LCD_PAL[0] : '#1a1030', WD = pal ? LCD_PAL[1] : '#8a5427', WL = pal ? LCD_PAL[2] : '#c98a54', GL = pal ? LCD_PAL[3] : '#dff1ff', SA = pal ? LCD_PAL[1] : (soon ? (blink ? '#ffffff' : '#ff5a6e') : '#ffcf3f');
@@ -18455,7 +18472,7 @@ function walkOverlayStart(d, via) {   // via (v3.267): ohne Zimmer-Ansicht trotz
   document.addEventListener('contextmenu', w.onCtx, { capture: true });
   document.addEventListener('click', w.onClick, { capture: true });
   walkScan(o, o.last, true);
-  if ((d || via) && walkPortalArrive(o, o.last)) { /* v3.257: fällt irgendwo aus einem zweiten Tor (65-welt-portal.js) */ }
+  if ((d || via) && walkPortalArrive(o, o.last)) { /* v3.257: fällt irgendwo aus einem zweiten Port (65-welt-portal.js) */ }
   else if (d) { // aus der Tür springen (Rückfall, wenn keine Fläche frei ist): Landeplatz = nächste passende Fläche
     const c = o.plats.filter(q => q.y >= d.y - 140 && walkSpot(o, q, q.w / 2) != null).sort((a, b) => Math.hypot(a.x1 + a.w / 2 - d.x, a.y - d.y) - Math.hypot(b.x1 + b.w / 2 - d.x, b.y - d.y))[0] || o.plats[0];
     o.x = d.x; o.y = d.y; if (c) { if (c.y - d.y > WALK_CFG.chuteMin * .8 && Math.random() < .75) { const off = walkSpot(o, c, clamp(d.x - c.x1, 0, c.w)); walkChute(o, c, o.last, c.x1 + (off ?? c.w / 2), c.y); } else walkJump(o, c, o.last, .8, 36); } else o.st = 'fall'; /* v3.231: aus der Tür oft am Fallschirm */
@@ -18769,7 +18786,7 @@ const WALK_DEV_NAMES = { hop2: ['↗️', 'Fläche wechseln'], rope: ['🪝', 'E
   read: ['📋', 'Quest lesen'], hide: ['🫣', 'Verstecken (Tab-Leiste)'], cheer: ['🎉', 'Jubel (Quest)'], hold: ['😱', 'Festhalten (Scrollen)'],
   ausbruch: ['🔨', 'Ausbruch in die echte Welt (3D)'] };   // v3.308: 65-welt-ausbruch.js
 function walkDevList() {
-  const out = [{ id: 'door', ico: '🌀', name: S.walk ? 'Tor schließen' : 'Tor öffnen', desc: 'Magisches Tor öffnen bzw. schließen' }, { id: 'meter', ico: '📈', name: (typeof _takt !== 'undefined' && _takt.meter) ? 'Leistungsmesser aus' : 'Leistungsmesser an', desc: 'Bildzeit, laufende Schleifen, Speicher (v3.243)' }];
+  const out = [{ id: 'door', ico: '🌀', name: S.walk ? 'Port schließen' : 'Port öffnen', desc: 'Magischen Port öffnen bzw. schließen' }, { id: 'meter', ico: '📈', name: (typeof _takt !== 'undefined' && _takt.meter) ? 'Leistungsmesser aus' : 'Leistungsmesser an', desc: 'Bildzeit, laufende Schleifen, Speicher (v3.243)' }];
   Object.keys(WALK_DEV_NAMES).forEach(n => out.push({ id: n, ico: WALK_DEV_NAMES[n][0], name: WALK_DEV_NAMES[n][1], desc: 'Draußen: ' + WALK_DEV_NAMES[n][1] }));
   if (typeof polStartOutside === 'function') out.push({ id: 'pol:snap', ico: '📸', name: 'Polaroid: Foto von dir', desc: 'Sofortbild draußen' }, { id: 'pol:itch', ico: '🍑', name: 'Polaroid: Mich juckt\'s', desc: 'Fragt erst, dann Foto' });
   walkSceneIds().forEach(h => { const it = (typeof DEV_PIXEL_CONTENT !== 'undefined' ? DEV_PIXEL_CONTENT : []).find(x => x.handler === h && x.group === 'alltag'); const t = it ? it.title : h; const m = String(t).match(/^(\p{Extended_Pictographic}️?)\s*/u);
@@ -18780,7 +18797,7 @@ function walkDevGo(id) {
   if (id === 'door') { if (S.walk) walkClose('user'); else walkStart(); return; }
   if (id === 'meter') { if (typeof taktMeter === 'function') taktMeter(!_takt.meter); return; }
   _wkDev = id;
-  if (!S.walk) { walkStart(); if (S.walk) toast('🌀 Das Tor geht auf – die Aktion startet, sobald das Pixelmonster draußen ist.', 2200); return; }
+  if (!S.walk) { walkStart(); if (S.walk) toast('🌀 Der Port geht auf – die Aktion startet, sobald das Pixelmonster draußen ist.', 2200); return; }
   const o = _wk && _wk.o; if (o && o.plat && ['stand', 'walk'].includes(o.st)) { o.idleUntil = 0; o.tx = null; o.act = null; }
 }
 function walkDevStop() { _wkDev = null; const o = _wk && _wk.o; if (!o) return; if (o.st === 'golf') walkGolfEnd(o, true); o.act = null; o.tx = null; o.after = null; o.afterAct = null; }
@@ -19015,7 +19032,7 @@ function walkPress(o, el) { // Taste unter dem Pixelmonster wird sichtbar einged
 /* v3.257: Neigung des Handys (−1…1), erst ab ~12° – gleiche Quelle wie im Display (_tilt) */
 function walkTilt() { return (typeof _tilt !== 'undefined' && now() - _tilt.t < 1500 && Math.abs(_tilt.g) > 12) ? Math.sign(_tilt.g) * Math.min(1, (Math.abs(_tilt.g) - 12) / 25) : 0; }
 /* v3.258 Schwung fürs Pixelmonster: robust – erst ab 6 m/s² taumelt es (rutscht ein Stück), erst ab 15 m/s² verliert es den Halt und
-   fliegt wie geworfen (höchstens alle 2,5 s). Nur stehend/laufend ohne Animation, nicht bei Zerstörung, Tor oder in der Hand. */
+   fliegt wie geworfen (höchstens alle 2,5 s). Nur stehend/laufend ohne Animation, nicht bei Zerstörung, Port oder in der Hand. */
 function walkMotion(o, w, ts) {
   if (typeof motionAcc !== 'function' || w.phase !== 'out' || !o.plat || !['stand', 'walk'].includes(o.st) || o.act || o.modal || (typeof _cz !== 'undefined' && _cz)) return;
   const [ax, ay] = motionAcc(6); if (!ax && !ay) return; const m = Math.hypot(ax, ay);
@@ -19250,14 +19267,14 @@ function walkDraw(o, w, p, ts) {
   o.fx.forEach(q => { c.globalAlpha = Math.min(1, q.life * 2); c.fillStyle = q.c; c.fillRect(Math.round(q.x), Math.round(q.y), b, b); }); c.globalAlpha = 1;
 }
 /* v3.187: Erfolge + Hilfe für den Ausflug */
-ACHIEVEMENTS.push(['door1', 'Durch das Tor', 'Erster Ausflug durch das Magische Tor', s => (s.stats.walks || 0) >= 1],
-  ['door10', 'Weltenbummler', '10 Ausflüge durch das Magische Tor', s => (s.stats.walks || 0) >= 10],
+ACHIEVEMENTS.push(['door1', 'Durch den Port', 'Erster Ausflug durch den Magischen Port', s => (s.stats.walks || 0) >= 1],
+  ['door10', 'Weltenbummler', '10 Ausflüge durch den Magischen Port', s => (s.stats.walks || 0) >= 10],
   ['golf1', 'Einlochen!', 'Dein Pixelmonster hat draußen eine Runde Golf gespielt', s => (s.stats.golf || 0) >= 1],
   ['rope10', 'Kletterass', '10× mit Seil und Haken hochgezogen', s => (s.stats.ropes || 0) >= 10],
   ['zap1', 'Pixel-Laser', 'Dein Pixelmonster hat draußen einen Gegner weggepustet', s => (s.stats.zaps || 0) >= 1]);
-FAQ.push(['Was ist die Magisches Tor?', 'Knopf „Tor“ unter dem Display (ab dem ersten Pixel-Update): Dein Pixelmonster öffnet ein Funken-Tor im Display und läuft bis zu 10 Minuten frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Tor oder das Tor im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magisches Tor“.']);
+FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft bis zu 10 Minuten frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Port oder den Port im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magischer Port“.']);
 /* ================= BATTLE CONTROLLER (v3.298, komplett neu – Wunsch von Andi: „so einfach wie möglich, wie ein Spiel“) =================
-   Ersetzt Battle Engine (Combo-Pad), Battle Controller (zwei Sticks, Fadenkreuz) und Battle Pilot. Nur draußen sinnvoll (Magisches Tor offen).
+   Ersetzt Battle Engine (Combo-Pad), Battle Controller (zwei Sticks, Fadenkreuz) und Battle Pilot. Nur draußen sinnvoll (Magischer Port offen).
    Aufruf: Rucksack-Blase 1× tippen → „Battle Controller“ (walkBagMenu unten) · Spielwiese „🎮 Pad“ · DEV-Pult → Draußen.
    - FENSTER wie bisher: an der Kopfzeile verschiebbar, Deckkraft-Regler (30–100 %), „_“ klappt ein, „✕“/Zurück schließt.
      Lage/Deckkraft bleiben in S.settings.bc (Objekt gab es schon, neue Felder über Standardwerte – kein Schema-Sprung).
@@ -19347,7 +19364,7 @@ function btPickTarget(L, x, y, dir, rectOf) {
 /* ---------- Pixelmonster steuern ---------- */
 function btPet() { return typeof walkOut === 'function' && walkOut() ? _wk.o : null; }
 function btCan(o) { return !!(o && !o.hidden && o.plat && ['stand', 'walk'].includes(o.st) && !(typeof _cz !== 'undefined' && _cz) && !(o.modal && !o.plat.mod)); }
-function btNoPet() { sfx('no'); btSay(S.walk ? 'Gleich … das Pixelmonster kommt gerade raus.' : 'Das Magische Tor ist zu – öffne es zuerst.'); }
+function btNoPet() { sfx('no'); btSay(S.walk ? 'Gleich … das Pixelmonster kommt gerade raus.' : 'Der Magische Port ist zu – öffne ihn zuerst.'); }
 function btUp() {
   const o = btPet(); if (!o) return btNoPet(); const ts = performance.now();
   if (btCan(o)) {
@@ -19409,7 +19426,7 @@ function btSay(t, ms) { _bt.msg = t; _bt.msgT = performance.now() + (ms || BT.sa
 function btLine() {
   const el = document.querySelector('#btlpad .btline'); if (!el) return; const ts = performance.now(); if (ts < _bt.lineT) return; _bt.lineT = ts + BT.lineMs;
   const o = btPet(); let t = _bt.msg;
-  if (ts > _bt.msgT) t = !o ? (S.walk ? 'Das Pixelmonster kommt …' : 'Tor zu – öffne das Magische Tor.') : o.plat && o.plat.el ? 'Steht auf: ' + btName(o.plat.el) : o.st === 'jump' ? 'Sprung! ▲ = Doppelsprung' : 'In der Luft …';
+  if (ts > _bt.msgT) t = !o ? (S.walk ? 'Das Pixelmonster kommt …' : 'Port zu – öffne den Magischen Port.') : o.plat && o.plat.el ? 'Steht auf: ' + btName(o.plat.el) : o.st === 'jump' ? 'Sprung! ▲ = Doppelsprung' : 'In der Luft …';
   if (t !== _bt.line) { _bt.line = t; el.textContent = t; }
 }
 function btPadHtml() {
@@ -19490,7 +19507,7 @@ function btOpen() {
     document.addEventListener('keydown', btKeyDown); document.addEventListener('keyup', btKeyUp);
   }
   _bt.open = true; _bt.hold = 0; _bt.dbl = false; btRender(); sfx('sel'); taktAdd('bt', btTick);
-  btSay(btPet() ? '▲ springen · ◀ ▶ laufen · ▼ runter · A angreifen' : 'Das Magische Tor ist zu – öffne es zuerst.', 5000);
+  btSay(btPet() ? '▲ springen · ◀ ▶ laufen · ▼ runter · A angreifen' : 'Der Magische Port ist zu – öffne ihn zuerst.', 5000);
 }
 function btClose() {
   if (!_bt.open && !document.getElementById('btlpad')) return; _bt.open = false; _bt.hold = 0; taktDel('bt');
@@ -19518,9 +19535,9 @@ function walkBagMenu() {   /* v3.282 Rucksack im Pixelstil · v3.298: Fach „Ba
   $('#bgtoy', body).onclick = () => walkToyPicker();
   $('#bgbe', body).onclick = () => btOpen();
 }
-if (typeof FAQ !== 'undefined') FAQ.push(['Was ist der Battle Controller?', 'Ein kleines Spiel-Pad für draußen (Magisches Tor offen): Rucksack-Blase antippen → „Battle Controller“. Mit dem Steuerkreuz bewegst du dein Pixelmonster über die App: ▲ springt (nochmal ▲ in der Luft = Doppelsprung), ◀ ▶ laufen, ▼ fällt eine Ebene tiefer. Rechts wählst du wie im Rollenspiel eine Kategorie (Kampf, Magie, Aktion, Item) und einen Eintrag – der große A-Knopf führt ihn aus. Angriffe treffen das nächste Element in Blickrichtung und heilen sich danach von selbst. Oben verschieben, Regler = Deckkraft, „_“ klappt ein.']);
+if (typeof FAQ !== 'undefined') FAQ.push(['Was ist der Battle Controller?', 'Ein kleines Spiel-Pad für draußen (Magischer Port offen): Rucksack-Blase antippen → „Battle Controller“. Mit dem Steuerkreuz bewegst du dein Pixelmonster über die App: ▲ springt (nochmal ▲ in der Luft = Doppelsprung), ◀ ▶ laufen, ▼ fällt eine Ebene tiefer. Rechts wählst du wie im Rollenspiel eine Kategorie (Kampf, Magie, Aktion, Item) und einen Eintrag – der große A-Knopf führt ihn aus. Angriffe treffen das nächste Element in Blickrichtung und heilen sich danach von selbst. Oben verschieben, Regler = Deckkraft, „_“ klappt ein.']);
 /* ================= AUSSEN-ANIMATIONEN (v3.224) =================
-   Das Pixelmonster ist DRAUSSEN (Magisches Tor, 65-welt-ausflug.js) und macht dort besondere Dinge – Wunsch von Andi (29.11.2026):
+   Das Pixelmonster ist DRAUSSEN (Magischer Port, 65-welt-ausflug.js) und macht dort besondere Dinge – Wunsch von Andi (29.11.2026):
      putzen      – seilt sich am Gerät ab und schrubbt Ei/Konsole mit einem echten Schwamm, danach glänzt das Gehäuse
      bazooka     – irgendein Boss (alle aus FOES + eigene) taucht irgendwo auf → Bazooka, Rakete, KAWUMM
      zettel      – der Zettel-Assistent erscheint irgendwo und will helfen → „Ich bin schon sein Partner!“ + Flip-Flop
@@ -19853,7 +19870,7 @@ function walkToyPicker() {
   const sh = $('#wtshop', body); if (sh) sh.onclick = () => { closeModal(); S.ui.tab = 'shop'; S.ui.shopGrp = 'toy'; renderNav(); renderView(); };
 }
 /* ================= KNABBERN, KRÜMEL & TRAMPOLIN (v3.241) =================
-   Das Pixelmonster ist DRAUSSEN (Magisches Tor, 65-welt-ausflug.js) und geht jetzt auch an die Dinge heran, die es dort erkennt:
+   Das Pixelmonster ist DRAUSSEN (Magischer Port, 65-welt-ausflug.js) und geht jetzt auch an die Dinge heran, die es dort erkennt:
      nibble    – knabbert die Ecke eines Knopfes / einer Karte an (drei Bisse). Der Biss ist ECHT zu sehen: ein Zahnabdruck, durch den man
                  den Hintergrund sieht. Nur Optik – der Knopf bleibt unverändert und voll klickbar (die Maske schluckt keine Berührung).
                  Aus dem Biss fallen Krümel (echte Physik: Schwerkraft, Aufprall, liegen auf Flächen, rollen über die Kante, scrollen mit).
@@ -20017,13 +20034,13 @@ Object.assign(WALK_DEV_NAMES, { nibble: ['🦷', 'Knabbern (Bissspur + Krümel)'
 ACHIEVEMENTS.push(['nibble1', 'Knusper, knusper', 'Dein Pixelmonster hat draußen etwas angeknabbert', s => (s.stats.nibbles || 0) >= 1],
   ['nibble20', 'Krümelmonster', '20× draußen etwas angeknabbert', s => (s.stats.nibbles || 0) >= 20],
   ['tramp1', 'Gummihopser', 'Dein Pixelmonster ist draußen auf einem Knopf Trampolin gesprungen', s => (s.stats.tramps || 0) >= 1]);
-FAQ.push(['Warum knabbert mein Pixelmonster draußen an Knöpfen?', 'Wenn es Hunger hat oder einfach Lust, knabbert dein Pixelmonster draußen (Magisches Tor) an der Ecke eines Knopfes oder einer Karte – dort bleibt kurz ein Zahnabdruck, Krümel fallen und bleiben auf Flächen liegen. Der Knopf bleibt dabei unverändert und ganz normal antippbar; nach etwa einer halben Minute wächst der Biss wieder zu. Knöpfe federn außerdem wie Gummi (es hüpft darauf Trampolin), Fortschrittsbalken sind rutschig wie Eis, und weiche Karten schlucken den Aufprall.']);
+FAQ.push(['Warum knabbert mein Pixelmonster draußen an Knöpfen?', 'Wenn es Hunger hat oder einfach Lust, knabbert dein Pixelmonster draußen (Magischer Port) an der Ecke eines Knopfes oder einer Karte – dort bleibt kurz ein Zahnabdruck, Krümel fallen und bleiben auf Flächen liegen. Der Knopf bleibt dabei unverändert und ganz normal antippbar; nach etwa einer halben Minute wächst der Biss wieder zu. Knöpfe federn außerdem wie Gummi (es hüpft darauf Trampolin), Fortschrittsbalken sind rutschig wie Eis, und weiche Karten schlucken den Aufprall.']);
 /* ================= MAGISCHES PORTAL (v3.257, Wunsch von Andi) =================
-   Ersetzt die Holztür des Ausflugs: Im Display öffnet sich ein rundes Funken-Tor (Pixel-Stil, LCD-Pixel), das Pixelmonster
+   Ersetzt die Holztür des Ausflugs: Im Display öffnet sich ein runder Funken-Port (Pixel-Stil, LCD-Pixel), das Pixelmonster
    wird hineingezogen (Spirale, schrumpft), und IRGENDWO auf der App öffnet sich ein zweites Portal – diesmal „echt“ gezeichnet
    (weich, leuchtend, Funkenregen) –, aus dem es herausfällt. Heimweg genauso rückwärts: draußen öffnet sich ein Portal neben
    dem Pixelmonster und saugt es ein, im Display purzelt es aus dem Pixel-Portal.
-   - Freischaltung: mit dem ersten Pixel-Update (PIXEL-OS 1.0); im Entwicklermodus sofort; wer schon draußen war, behält es.
+   - Freischaltung (v3.323): mit Update 2 (Kapitel 2, storyUnlocked('port')); im Entwicklermodus sofort; wer schon draußen war, behält es.
    - Zimmer: walkPortalDraw(ctx, open, t) – open 0…1 (0 = zu). Mitte PORTAL_POS (LCD-Pixel), Tipp-Bereich bleibt WALK_DOOR.
    - Draußen: o.portal = {x, y, R, t0, mode:'out'|'in', closeAt}; Zustände o.st 'portal' (wartet im Portal) und 'suck' (wird eingesaugt).
    Ablauf und Zeiten stehen in walkPortalTick; Zeichnen in walkPortalOverlay (über dem Pixelmonster) und walkPortalSuckDraw. */
@@ -20031,11 +20048,7 @@ const PORTAL_POS = { cx: WALK_DOOR.x + Math.floor(WALK_DOOR.w / 2), cy: GROUND -
 const PORTAL_CFG = { openMs: 550, popMs: 260, outCloseMs: 1300, suckMs: 950, above: 70 };
 const PORTAL_COLS = ['#ff7a00', '#ffb238', '#ffe14f', '#ff4d1a', '#fff1c2'];
 
-function portalUnlocked() {
-  if (!S) return false; if (S.dev) return true;   // Entwicklermodus: sofort
-  if ((S.stats && S.stats.walks) > 0) return true;   // wer schon draußen war, verliert nichts
-  return !!(S.fw && S.fw.ver >= 1);
-}
+function portalUnlocked() { return typeof storyUnlocked === 'function' && storyUnlocked('port'); }   // v3.323: Story-Tabelle (Kapitel 2, Update 2) – 66-saga.js
 function portalOn() { return portalUnlocked() && S.settings.magicDoor !== false; }
 
 /* ---------- Zimmer: Pixel-Portal ---------- */
@@ -20143,14 +20156,14 @@ function walkPortalOverlay(c, o, ts) {
     c.strokeStyle = `rgba(255,${Math.round(170 + 80 * f)},80,${f.toFixed(2)})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x - s.vx * .02, y - (s.vy + 520 * e) * .02); c.stroke(); });
   c.restore();
 }
-FAQ.push(['Was ist das Magische Tor?', 'Ab dem ersten Pixel-Update (PIXEL-OS 1.0) kann dein Pixelmonster durch ein Funken-Tor nach draußen: Es wird im Display hineingezogen und fällt irgendwo in der App aus einem zweiten Tor. Dort läuft es bis zu zehn Minuten frei herum. Zurückrufen: Sanduhr oder Tor im Display antippen. Starten: Knopf „Tor“ unter dem Display.']);
-/* Freischaltung (nach Update 1.0): Fenster mit sich öffnendem Pixel-Tor, „Jetzt ausprobieren“ startet den Ausflug. */
+FAQ.push(['Was ist der Magische Port?', 'Seit dem zweiten Pixel-Update steht ein Magischer Port offen, durch den dein Pixelmonster nach draußen kann: Es wird im Display hineingezogen und fällt irgendwo in der App aus einem zweiten Port. Dort läuft es bis zu zehn Minuten frei herum. Zurückrufen: Sanduhr oder Port im Display antippen. Starten: Knopf „Port“ unter dem Display.']);
+/* Freischaltung (nach Update 2, v3.323): Fenster mit sich öffnendem Pixel-Port, „Jetzt ausprobieren“ startet den Ausflug. */
 function portalUnlockShow() {
   if (!portalUnlocked() || (S.ui && S.ui.portalShown)) return; S.ui.portalShown = 1; save(); sfx('fanfare');
   const nm = esc((S.pet && S.pet.name) || 'Dein Pixelmonster');
   const body = openModal('Neu freigeschaltet!', `<div class="center"><canvas id="ptcv" width="32" height="32" style="width:128px;height:128px;image-rendering:pixelated;background:#1a1030;border:3px solid #000;box-shadow:4px 4px 0 #000"></canvas>
-    <p class="bigtxt">✦ MAGISCHES TOR ✦</p><p>PIXEL-OS 1.0 hat etwas im Gerät geweckt: ein Funken-Tor nach draußen. ${nm} springt hinein und fällt irgendwo in der App wieder heraus – und streift dann bis zu zehn Minuten frei herum.</p>
-    <p class="muted">Starten: Knopf „Tor“ unter dem Display. Zurückrufen: Sanduhr oder Tor im Display antippen.</p></div>
+    <p class="bigtxt">✦ MAGISCHER PORT ✦</p><p>Update 2 hat eine Lücke ins System gerissen – und sie bleibt offen: einen Funken-Port nach draußen. ${nm} springt hinein und fällt irgendwo in der App wieder heraus – und streift dann bis zu zehn Minuten frei herum.</p>
+    <p class="muted">Starten: Knopf „Port“ unter dem Display. Zurückrufen: Sanduhr oder Port im Display antippen.</p></div>
     <button class="btn ok" id="pttry" style="width:100%">Jetzt ausprobieren</button><button class="btn" id="ptlater" style="width:100%;margin-top:8px">Später</button>`);
   const cv = $('#ptcv', body), c = cv && cv.getContext('2d'), t0 = performance.now();
   const loop = () => { if (!cv || !cv.isConnected) return; c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 32, 32); c.translate(-(PORTAL_POS.cx - 16), -(PORTAL_POS.cy - 16));
@@ -20525,7 +20538,7 @@ document.addEventListener('pointerdown', e => {
 }, { capture: true });
 document.addEventListener('click', e => { if (_ot.sup > 0 && performance.now() - _ot.sup < 450) { e.preventDefault(); e.stopPropagation(); _ot.sup = 0; } }, { capture: true });
 setInterval(() => { try { if (S && (outToysN() || _ot.cv)) otEnsure(); } catch (e) { logErr('ot:ensure', e); } }, 1000);
-FAQ.push(['Was passiert mit Spielzeug, das ich draußen zuwerfe?', 'Ist dein Pixelmonster draußen (Magisches Tor), tippst du auf die schwebende Spiel-Blase und wirfst ihm ein Spielzeug zu. Fängt es das Spielzeug, wird es „echt“ – weich gezeichnet mit Licht und Schatten. Danach bleibt das Spielzeug draußen auf der App liegen – bis zu 5 Stück: Es fällt, rollt (auf dem Ei die Rundung hinunter) und federt, scrollt mit und fällt beim Reiterwechsel auf die nächste Fläche. Antippen lässt es reagieren wie im Zimmer, den Ball kickst du weg. „AUFRÄUMEN“ am Gerät räumt drinnen und draußen auf; sonst räumt dein Pixelmonster nach einem Tag selbst auf.']);
+FAQ.push(['Was passiert mit Spielzeug, das ich draußen zuwerfe?', 'Ist dein Pixelmonster draußen (Magischer Port), tippst du auf die schwebende Spiel-Blase und wirfst ihm ein Spielzeug zu. Fängt es das Spielzeug, wird es „echt“ – weich gezeichnet mit Licht und Schatten. Danach bleibt das Spielzeug draußen auf der App liegen – bis zu 5 Stück: Es fällt, rollt (auf dem Ei die Rundung hinunter) und federt, scrollt mit und fällt beim Reiterwechsel auf die nächste Fläche. Antippen lässt es reagieren wie im Zimmer, den Ball kickst du weg. „AUFRÄUMEN“ am Gerät räumt drinnen und draußen auf; sonst räumt dein Pixelmonster nach einem Tag selbst auf.']);
 /* ================= ZERSTÖRUNG: DIE 19 AKTIONEN (CZ_DO) (v3.274 modular) =================
    Jede Aktion: { dur, start(C, ts) → Zustand | null, step(C, A, o, t, dt, ts) → true = fertig, draw?(c, A, o, ts, x, y, layer) }.
    Dazu Zauber-Strahl (czCast), WILD-Extraknall (czExtraBoom) und Explosion (czBoom). Neue Aktion = Eintrag in CZ_DO + CZ_ACTS/CZ_NAMES (config). */
@@ -22218,7 +22231,7 @@ function czSurf(q, x) { if (!q.el || !q.el.isConnected || !czSolid(q.el)) return
 const _czForm = { ts: 0, m: new Map() };
 function czForm(el) { const t = performance.now(); if (t - _czForm.ts > 30) { _czForm.ts = t; _czForm.m.clear(); } if (!_czForm.m.has(el)) _czForm.m.set(el, typeof formOf === 'function' ? formOf(el) : null); return _czForm.m.get(el); }
 /* ================= ZERSTÖRUNG DRAUSSEN „PIXEL-CHAOS“ (v3.242, Wunsch von Andi 30.11.2026) =================
-   Idee wie bei den Strichmännchen-Videos (Figur gegen den Bildschirm): Ist die Magisches Tor an und das Pixelmonster draußen, und
+   Idee wie bei den Strichmännchen-Videos (Figur gegen den Bildschirm): Ist der Magische Port an und das Pixelmonster draußen, und
    du lässt die App eine Weile in Ruhe (CZ_CFG.idleMs ohne Berührung), fängt es an, den GANZEN Bildschirm auseinanderzunehmen –
    Schritt für Schritt immer wilder: mit dem Messer Knöpfe durchschneiden, Schrauben lösen, Bomben zünden, eine Energiewelle
    abfeuern, Feuer legen, mit Wasser löschen, Farben klauen, Ranken wachsen lassen, Blitze, Schwerelosigkeit, Graffiti.
@@ -22594,7 +22607,7 @@ if (typeof WALK_EXTRA !== 'undefined') {
 }
 ACHIEVEMENTS.push(['chaos1', 'Totales Chaos', 'Du warst kurz weg – und dein Pixelmonster hat den Bildschirm zerlegt', s => (s.stats.chaos || 0) >= 1],
   ['chaos5', 'Aufräum-Profi', '5× das Chaos mit einem Tipp wieder heil gemacht', s => (s.stats.chaosFix || 0) >= 5]);
-FAQ.push(['Mein Pixelmonster macht draußen alles kaputt!', 'Keine Sorge, das ist nur Spaß und nur Optik: Ist das Magische Tor offen und du lässt die App eine Weile liegen, wird deinem Pixelmonster langweilig. Dann schneidet es Knöpfe durch, zündet kleine Bomben, feuert eine Energiewelle ab, schlitzt mit dem Laserschwert einen glühenden Riss in den Bildschirm, ruft Meteoriten, dreht sich zum Wirbelsturm, legt Feuer und löscht mit Wasser, klaut Farben … Tipp einfach irgendwo hin – alles spult sich zurück und ist wieder ganz normal, nichts ist wirklich kaputt. Abschalten: Einstellungen → „Chaos draußen“.']);
+FAQ.push(['Mein Pixelmonster macht draußen alles kaputt!', 'Keine Sorge, das ist nur Spaß und nur Optik: Ist der Magische Port offen und du lässt die App eine Weile liegen, wird deinem Pixelmonster langweilig. Dann schneidet es Knöpfe durch, zündet kleine Bomben, feuert eine Energiewelle ab, schlitzt mit dem Laserschwert einen glühenden Riss in den Bildschirm, ruft Meteoriten, dreht sich zum Wirbelsturm, legt Feuer und löscht mit Wasser, klaut Farben … Tipp einfach irgendwo hin – alles spult sich zurück und ist wieder ganz normal, nichts ist wirklich kaputt. Abschalten: Einstellungen → „Chaos draußen“.']);
 /* ================= PIXEL-UPDATE (v3.184 · Konzept A, Schritt 1: Logik, Fenster, Virus-Flackern) =================
    Das GERÄT (Ei bzw. Konsole) braucht während der Entwicklung 5 Updates. Das Pixelmonster hilft nur beim Brennen.
    - Fällig: sobald das Pixelmonster Stufe 2/4/6/8/9 erreicht und das Gerät noch nicht so weit ist (immer nur das nächste).
@@ -22608,9 +22621,23 @@ FAQ.push(['Mein Pixelmonster macht draußen alles kaputt!', 'Keine Sorge, das is
    - Schritt 3 (v3.187): Feld im Shop → Gerät (fwShopHtml), Bereich „Gerät“ im Rucksack (fwBagHtml), Erfolge, FAQ.
    Spielstand: S.fw = { ver, due, dueAt, code, blank, ready, virusSince, said } · Migration v2 schenkt bestehenden Spielständen
    die Updates passend zur Stufe. Doku: docs/13-konzept-naechste-features.md (A). */
-const FW_STAGES = [2, 4, 6, 8, 9];                       // Update n wird fällig bei Stufe FW_STAGES[n-1]
-const FW_NEED = [10, 20, 30, 40, 50];                    // Codezeilen je Update
-const FW_PRICE = [80, 120, 160, 200, 250];               // leerer Datenträger je Update
+/* v3.323: STORY-TABELLE – die EINZIGE Quelle für Stufen, Programmcode, Preis und Freischaltung der Updates (docs/26-story-konzept.md, §4).
+   Ein Zwischenupdate ist eine Zeile mehr: ver fortlaufend, stage aufsteigend. unlock = Schlüssel für storyUnlocked() (66-saga.js),
+   show = Fenster nach der Installation, teaser = Vorschau im Update-Feld, os = Pixel-OS-Version danach, fails = Update scheitert (Kapitel 2, Trojaner – Szene ab S4). */
+const STORY_STEPS = [
+  { ver: 1, stage: 2, need: 10, price: 80,  name: 'Schoner', os: '1.0', unlock: 'saver',  scene: 'upd_saver',  show: 'saverUnlockShow', teaser: 'BILDSCHIRMSCHONER' },
+  { ver: 2, stage: 4, need: 20, price: 120, name: 'Trojaner', os: '1.0', unlock: 'port',  scene: 'upd_trojan', show: 'portalUnlockShow', fails: true },
+  { ver: 3, stage: 6, need: 30, price: 160, name: 'PXY',     os: '3.0', unlock: 'pxy',    scene: 'upd_pxy',    teaser: 'PXY' },
+  { ver: 4, stage: 8, need: 40, price: 200, name: '3DPX',    os: '4.0', unlock: 'dpx',    scene: 'upd_dpx',    teaser: '3DPX' },
+  { ver: 5, stage: 9, need: 50, price: 250, name: 'Finale',  os: '5.0', unlock: 'finale', scene: 'upd_finale' }
+];
+const FW_STAGES = STORY_STEPS.map(s => s.stage);         // Update n wird fällig bei Stufe FW_STAGES[n-1]
+const FW_NEED = STORY_STEPS.map(s => s.need);            // Codezeilen je Update
+const FW_PRICE = STORY_STEPS.map(s => s.price);          // leerer Datenträger je Update
+const FW_OS0 = '0.9';                                    // Pixel OS vor dem ersten Update
+/* Vorschau im Update-Feld: was das nächste Update freischaltet. Update 2 (Trojaner) und das Finale bleiben eine Überraschung (kein teaser). */
+const fwTeaser = n => { const st = STORY_STEPS[n - 1]; return st && st.teaser ? `<p class="fwl fwteaser">&gt; Update ${n} schaltet frei: ✦ ${st.teaser} ✦</p>` : ''; };
+const fwOs = ver => { const st = STORY_STEPS[Math.min(ver, STORY_STEPS.length) - 1]; return st ? st.os : FW_OS0; };
 const FW_GRACE_MS = 3 * 86400000;                        // Schonfrist
 const FW_CODE = { E: 1, D: 1, C: 2, B: 3, A: 3, S: 3, resist: 1, foe_win: 5 };
 const FW_VIRUS_CFG = { scan: .1, glitchEvery: [4000, 8000], glitchLen: [150, 400], shimmerMs: 400, sayPerDay: 2 };
@@ -22693,10 +22720,10 @@ function fwInstallDone() {
   const F = fwState(); if (!F.ready) return; const n = F.ready, wasVirus = !!F.virusSince;
   F.ver = n; F.ready = 0; F.due = 0; F.dueAt = 0; F.virusSince = 0; track('fw_install', { n, virus: wasVirus ? 1 : 0 }); if (wasVirus) track('virus_off', { n });
   const st = S.stats; st.fwInstalls = (st.fwInstalls || 0) + 1; if (wasVirus) st.fwCured = (st.fwCured || 0) + 1; else st.fwClean = (st.fwClean || 0) + 1; if (typeof checkAch === 'function') checkAch();
-  sfx('evolve'); save(); closeModal(); toast(`PIXEL-OS ${n}.0 installiert${wasVirus ? ' – das Flackern ist weg!' : '!'}`, 3500);
+  const step = typeof sagaOnInstall === 'function' ? sagaOnInstall(n) : STORY_STEPS[n - 1];   // v3.323: Kapitel + Freischaltung aus der Story-Tabelle
+  sfx('evolve'); save(); closeModal(); toast(`Update ${n} installiert · PIXEL-OS ${fwOs(n)}${wasVirus ? ' – das Flackern ist weg!' : ''}`, 3500);
   if (S.pet && !S.pet.dead) { anim = { type: 'happy', t0: now() }; setTimeout(() => petSay(['Ahh, viel besser! Danke fürs Update!', 'happy'], true), 900); }
-  if (n === 1 && typeof portalUnlockShow === 'function') setTimeout(portalUnlockShow, 4200);   // v3.257: Update 1.0 schaltet das Magische Tor frei
-  if (n === 2 && typeof saverUnlockShow === 'function') setTimeout(saverUnlockShow, 4200);   // v3.265: Update 2.0 schaltet den Bildschirmschoner frei
+  const show = step && step.show && globalThis[step.show]; if (typeof show === 'function') setTimeout(show, 4200);   // Update 1 → Schoner, Update 2 → Magischer Port
   _fwLast = 0; setTimeout(fwTick, 400); renderView();
 }
 
@@ -22705,8 +22732,8 @@ function fwModal() {
   const F = fwState(), M = fwMedium(), n = F.due, need = n ? FW_NEED[n - 1] : 0, price = n ? FW_PRICE[n - 1] : 0, next = FW_STAGES[F.ver];
   const bar = (v, max) => `<div class="fwbar"><i style="width:${Math.min(100, Math.round(v / Math.max(1, max) * 100))}%"></i></div>`;
   const step = (ok, title, body) => `<div class="fwstep ${ok ? 'ok' : ''}"><b>${ok ? '✓' : '•'} ${title}</b>${body}</div>`;
-  let html = `<div class="center"><div class="fwver">PIXEL-OS v${F.ver}.0</div><small class="muted">Gerät: ${S.settings.frame === 'console' ? 'Konsole' : 'Ei'} · Datenträger: ${M.n}</small></div>`;
-  if (F.ver >= FW_STAGES.length) html += `<p class="center">Alle 5 Updates installiert. Dein Gerät ist topaktuell!</p>`;
+  let html = `<div class="center"><div class="fwver">PIXEL-OS ${fwOs(F.ver)}</div><small class="muted">Gerät: ${S.settings.frame === 'console' ? 'Konsole' : 'Ei'} · Datenträger: ${M.n}</small></div>`;
+  if (F.ver >= FW_STAGES.length) html += `<p class="center">Alle ${FW_STAGES.length} Updates installiert. Dein Gerät ist topaktuell!</p>`;
   else if (!n) html += `<p class="center">Alles aktuell. Das nächste Update wird fällig, wenn dein Pixelmonster <b>Stufe ${next}</b> (${STAGE_NAMES[next]}) erreicht.</p><p class="center muted">Programmcode im Vorrat: <b>${F.code}</b> Zeilen (Quests erledigen bringt Code).</p>`;
   else {
     html += F.virusSince ? `<p class="center fwwarn">Virus! Das Display flackert, bis Update ${n}.0 drauf ist.</p>` : `<p class="center">Update <b>${n}.0</b> ist fällig. Ohne Update kommt in <b>${fwFmt(fwLeft())}</b> ein Virus.${S.petPause ? ' (Pause: Zeit ruht)' : ''}</p>`;
@@ -22900,12 +22927,12 @@ function fwIcon(kind, burned) { // Pixel-Icon des Datenträgers als Bild (gebran
 function fwShopHtml() { // eigenes Feld im Shop-Bereich „Gerät“ (kein normales Item – zählt nicht zur Sammlung)
   const F = fwState(), M = fwMedium(), n = F.due, price = n ? FW_PRICE[n - 1] : 0, next = FW_STAGES[F.ver];
   let body;
-  if (F.ver >= FW_STAGES.length) body = '<p class="fwl">&gt; Alle 5 Updates installiert.</p><p class="fwl ok">&gt; PIXEL-OS ist topaktuell ✓</p>';
-  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${F.ver === 0 ? '<p class="fwl fwteaser">&gt; Update 1.0 schaltet frei: ✦ MAGISCHES TOR ✦</p>' : F.ver === 1 ? '<p class="fwl fwteaser">&gt; Update 2.0 schaltet frei: ✦ BILDSCHIRMSCHONER ✦</p>' : ''}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
+  if (F.ver >= FW_STAGES.length) body = `<p class="fwl">&gt; Alle ${FW_STAGES.length} Updates installiert.</p><p class="fwl ok">&gt; PIXEL-OS ist topaktuell ✓</p>`;
+  else if (!n) body = `<p class="fwl">&gt; Kein Update fällig.</p><p class="fwl">&gt; Nächstes bei Stufe ${next} (${esc(STAGE_NAMES[next] || '')})</p><p class="fwl">&gt; Code im Vorrat: <b>${F.code}</b> Zeilen<i class="fwcur">_</i></p>${fwTeaser(F.ver + 1)}`; /* v3.257: als Terminal lesbar statt lila auf Holz */
   else if (F.ready) body = `<p>${M.n} mit Update ${n}.0 ist gebrannt.</p><button class="btn ok" id="fwshopgo">Einstecken &amp; installieren</button>`;
   else if (F.blank) body = `<p>Leere ${M.n} liegt im Rucksack. Code: ${Math.min(F.code, FW_NEED[n - 1])}/${FW_NEED[n - 1]} Zeilen.</p><button class="btn ok" id="fwshopgo">Zum Update</button>`;
   else body = `<p>Für Update ${n}.0 brauchst du eine leere ${M.n}.</p><button class="btn pri" id="fwshopbuy" ${S.coins < price ? 'disabled' : ''}>Kaufen (${price})</button>`;
-  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">PIXEL-OS v${F.ver}.0</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
+  return `<div class="panel fwshop"><h3><span>PIXEL-UPDATE</span><span class="pill fwver">PIXEL-OS ${fwOs(F.ver)}</span></h3><div class="row" style="gap:10px;align-items:center"><img class="fwico" alt="" src="${fwIcon(M.k, !!F.ready)}"><div class="grow">${body}</div></div></div>`;
 }
 function fwShopBind(root) {
   const b = (root || document).querySelector('#fwshopbuy'), g = (root || document).querySelector('#fwshopgo');
@@ -22920,7 +22947,39 @@ ACHIEVEMENTS.push(['fw1', 'Erstes Update', 'Ein Pixel-Update selbst installiert'
   ['fw5', 'Topaktuell', 'Gerät auf PIXEL-OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
   ['fwclean', 'Virenfrei', 'Ein Update installiert, bevor ein Virus kam', s => (s.stats.fwClean || 0) >= 1],
   ['fwcure', 'Antivirus', 'Einen Virus mit einem Update besiegt', s => (s.stats.fwCured || 0) >= 1]);
-FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', 'Dein Gerät (Ei oder Konsole) braucht 5 Updates, fällig bei Stufe 2, 4, 6, 8 und 9. Oben links im Zimmer blinkt dann ein Symbol (Diskette beim Ei, Kassette bei der Konsole). Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und einen leeren Datenträger (Update-Fenster oder Shop → Gerät). Dein Pixelmonster brennt den Code darauf, du steckst ihn ein, und es wird installiert. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.']);
+FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', `Dein Gerät (Ei oder Konsole) braucht ${FW_STAGES.length} Updates, fällig bei Stufe ${FW_STAGES.slice(0, -1).join(', ')} und ${FW_STAGES[FW_STAGES.length - 1]}. Update 1 bringt den Bildschirmschoner, Update 3 die PXY, Update 4 3DPX – und Update 2 hat eine Überraschung. Oben links im Zimmer blinkt dann ein Symbol (Diskette beim Ei, Kassette bei der Konsole). Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und einen leeren Datenträger (Update-Fenster oder Shop → Gerät). Dein Pixelmonster brennt den Code darauf, du steckst ihn ein, und es wird installiert. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.`]);
+/* ================= RETRO-PC-STORY „SAGA“ (v3.323, Etappe S1) =================
+   Die Story „Retro-PC bis 3D“ (docs/26-story-konzept.md): Im Keller steht der Retro-PC „Consuetudo IA 13“, darauf läuft eine
+   virtuelle Maschine mit Pixel OS, und dort lebt das Pixelmonster. Alles, was sich später verändert, kommt als Pixel-Update.
+   - Die Stufen, Preise und Freischaltungen stehen NUR in STORY_STEPS (66-pixel-update.js). Hier wird daraus gelesen.
+   - Spielstand: S.saga = {chapter, trojan, port, pxyMode, introDone, log, horses, flags} (sagaDefault in 30-state.js, Migration v8).
+     NICHT S.story: das ist das Story-Buch („Die Geschichte deines Pixelmonsters“, stState in 72-patches-v3.13-v3.23.js).
+   - storyUnlocked(key): eine Stelle für alle Freischaltungen (saver, port, pxy, dpx, finale). Entwicklermodus: alles offen.
+     Wer etwas vor der Story schon hatte, behält es (S.saga.flags.keep_<key>, gesetzt von Migration v8).
+   - sagaOnInstall(n): nach der Installation von Update n (fwInstallDone) Kapitel weiterzählen und die Freischaltung setzen. */
+
+function sagaState() {
+  if (!S.saga || typeof S.saga !== 'object') S.saga = sagaDefault();
+  const G = S.saga, D = sagaDefault();
+  Object.keys(D).forEach(k => { if (G[k] === undefined || G[k] === null) G[k] = D[k]; });
+  if (!Array.isArray(G.log)) G.log = []; if (!Array.isArray(G.horses)) G.horses = []; if (typeof G.flags !== 'object') G.flags = {};
+  return G;
+}
+/* Erste Zeile der Story-Tabelle, die diesen Schlüssel freischaltet (oder null) */
+function storyStep(key) { return STORY_STEPS.find(s => s.unlock === key) || null; }
+function storyUnlocked(key) {
+  if (typeof S === 'undefined' || !S) return false; if (S.dev) return true;
+  const st = storyStep(key); if (!st) return false;
+  const G = sagaState(); if (G.flags['keep_' + key]) return true;
+  if (key === 'port') return !!G.port || ((S.stats && S.stats.walks) || 0) > 0;   // Port: offen seit Kapitel 2 – wer schon draußen war, behält ihn
+  return !!(S.fw && S.fw.ver >= st.ver);
+}
+function sagaOnInstall(n) {
+  const st = STORY_STEPS[n - 1]; if (!st) return null; const G = sagaState();
+  G.chapter = Math.max(G.chapter || 0, n);
+  if (st.unlock === 'port') { G.port = true; G.trojan = true; }   // ab S4: eigene Trojaner-Szene (Update scheitert bei 99 %)
+  return st;
+}
 /* v3.301 – 3DPX: Vollbild-3D-Ansicht aller 12 Pixelmon-Linien (Knopf „3DPX“ bei den Bedürfnissen, `updFnList` in 43-view-pet.js).
    Schwarzer Hintergrund, Drehen mit dem Finger (Trägheit), Zwei-Finger-Zoom, Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen.
    three.js kommt lazy aus games/lib/three.js (wie bei PXY); die Figuren sind die Bauteile aus pixelmonDrivers.ts (Typen entfernt, in dpxMakeDriver gekapselt). */
@@ -24135,22 +24194,22 @@ function dpxClose() {
   if (typeof saverSysBars === 'function') saverSysBars(false);
 }
 /* ================= BILDSCHIRMSCHONER (v3.265, Wunsch von Andi) =================
-   3D-Text-Schoner mit Chrom-Schrift („Send Pix“ als Standardtext) – Teil von Update 2.0 (PIXEL-OS 2.0).
-   - Knopf „Schoner“ im Bereich UPDATE-FUNKTIONEN (unter den Bedürfnissen), direkt neben „Tor“ (updFnList in 43-view-pet.js).
+   3D-Text-Schoner mit Chrom-Schrift („Send Pix“ als Standardtext) – Teil von Update 1 (PIXEL-OS 1.0, seit v3.323 – vorher Update 2).
+   - Knopf „Schoner“ im Bereich UPDATE-FUNKTIONEN (unter den Bedürfnissen), direkt neben „Port“ (updFnList in 43-view-pet.js).
    - Der Schoner liegt über dem GANZEN Handy-Bildschirm (Vollbild, position:fixed am <body>) – nicht im Gerät/LCD. Beenden: antippen, Esc, Zurück-Taste.
    - Der Text ist änderbar (Fenster „Bildschirmschoner“, Einstellungen S.settings.saverText/saverAnim/saverSpeed).
    - Die 3D-Engine (three.js + sstext3d.scr, ISC) steckt als fertiges Bündel in src/vendor/sstext3d.min.js. build.js bettet sie als
      unausgeführtes Skript-Element (Typ octet-stream, Kennung vendorSaver3d) ein; sie wird erst beim ersten Start geladen (saverLoad) – App-Start bleibt schnell.
      Neu bauen nur, wenn tools/sstext3d/saver.js geändert wird (siehe tools/sstext3d/build.js).
    - Solange der Schoner läuft, gilt body.SS3dTextActive → screenCovered() (39-vorrang.js): nichts läuft im Hintergrund (Rang „cover“), das Display steht still.
-   - Freischaltung: S.fw.ver >= 2 (Update 2.0 installiert); im Entwicklermodus sofort. Hinweis-Fenster nach der Installation: saverUnlockShow. */
+   - Freischaltung: storyUnlocked('saver') = Update 1 (Story-Tabelle, 66-saga.js); im Entwicklermodus sofort. Hinweis-Fenster nach der Installation: saverUnlockShow. */
 const SAVER_TEXT = 'Send Pix';
 const SAVER_ANIMS = [['spin', 'Drehen'], ['seesaw', 'Wippen'], ['wobble', 'Wackeln'], ['tumble', 'Purzeln']];
 const SAVER_SPEEDS = [['slow', 'Langsam', 1.7], ['normal', 'Normal', 1], ['fast', 'Schnell', 0.55]];   // Faktor = Dauer einer Drehung (kleiner = schneller)
 const SAVER_FONTSIZES = [['small', 'Klein'], ['normal', 'Normal'], ['large', 'Groß']];
 const SAVER_COLS = ['#7ad7ff', '#1a1030', '#ffe14f'];
 
-function saverUnlocked() { if (!S) return false; if (S.dev) return true; return !!(S.fw && S.fw.ver >= 2); }
+function saverUnlocked() { return typeof storyUnlocked === 'function' && storyUnlocked('saver'); }   // v3.323: Update 1 (Story-Tabelle, 66-saga.js)
 /* Einstellungen immer geprüft lesen (alte Spielstände, Backups): Text ≤ 20 Zeichen, Bewegung/Tempo/Schriftgröße nur aus der Liste */
 function saverCfg() {
   const s = (S && S.settings) || {};
@@ -24186,7 +24245,7 @@ function saverSysBars(hide) {
   } catch (e) { logErr('67:bars', e); }
 }
 function saverStart() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem zweiten Pixel-Update (PIXEL-OS 2.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (PIXEL-OS 1.0) – Shop → Gerät.'); }
   if (saverActive()) return;
   if (!saverLoad()) return toast('Der Bildschirmschoner konnte nicht geladen werden.', 3500);
   const c = saverCfg(), sp = SAVER_SPEEDS.find(x => x[0] === c.speed) || SAVER_SPEEDS[1];
@@ -24224,7 +24283,7 @@ function saverStart() {
 }
 
 function saverModal() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem zweiten Pixel-Update (PIXEL-OS 2.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (PIXEL-OS 1.0) – Shop → Gerät.'); }
   const c = saverCfg();
   // 3 gespeicherte Presets laden
   const presets = (S.settings.saverPresets && Array.isArray(S.settings.saverPresets)) ? S.settings.saverPresets : ['', '', ''];
@@ -24257,18 +24316,18 @@ function saverModal() {
   $('#svgo', body).onclick = () => { keep(); saverStart(); };
 }
 
-/* Freischaltung (nach Update 2.0): Fenster „Neu freigeschaltet!“ */
+/* Freischaltung (nach Update 1, v3.323): Fenster „Neu freigeschaltet!“ */
 function saverUnlockShow() {
   if (!saverUnlocked() || (S.ui && S.ui.saverShown)) return; S.ui.saverShown = 1; save(); sfx('fanfare');
   const body = openModal('Neu freigeschaltet!', `<div class="center">${ic('saver', SAVER_COLS, 96)}
-    <p class="bigtxt">✦ BILDSCHIRMSCHONER ✦</p><p>PIXEL-OS 2.0 bringt einen 3D-Schoner mit: Dein Text („${SAVER_TEXT}“, änderbar) dreht sich in Chrom über dem ganzen Handy-Bildschirm.</p>
-    <p class="muted">Starten: Knopf „Schoner“ unter den Bedürfnissen, neben dem Tor.</p></div>
+    <p class="bigtxt">✦ BILDSCHIRMSCHONER ✦</p><p>PIXEL-OS 1.0 bringt einen 3D-Schoner mit: Dein Text („${SAVER_TEXT}“, änderbar) dreht sich in Chrom über dem ganzen Handy-Bildschirm.</p>
+    <p class="muted">Starten: Knopf „Schoner“ unter den Bedürfnissen, neben dem Port.</p></div>
     <button class="btn ok" id="svtry" style="width:100%">Jetzt ansehen</button><button class="btn" id="svlater" style="width:100%;margin-top:8px">Später</button>`);
   $('#svtry', body).onclick = () => saverStart();
   $('#svlater', body).onclick = () => closeModal();
 }
 
-FAQ.push(['Was ist der Bildschirmschoner?', 'Ab dem zweiten Pixel-Update (PIXEL-OS 2.0) gibt es den Knopf „Schoner“ unter den Bedürfnissen, neben dem Tor. Er zeigt deinen Text als drehenden Chrom-Schriftzug in 3D über dem ganzen Handy-Bildschirm – ein Bildschirmschoner für dein Telefon. Der Standardtext ist „Send Pix“; im Fenster kannst du Text, Bewegung und Tempo ändern. Beenden: irgendwo tippen oder „Zurück“.']);
+FAQ.push(['Was ist der Bildschirmschoner?', 'Ab dem ersten Pixel-Update (PIXEL-OS 1.0) gibt es den Knopf „Schoner“ unter den Bedürfnissen, neben dem Port. Er zeigt deinen Text als drehenden Chrom-Schriftzug in 3D über dem ganzen Handy-Bildschirm – ein Bildschirmschoner für dein Telefon. Der Standardtext ist „Send Pix“; im Fenster kannst du Text, Bewegung und Tempo ändern. Beenden: irgendwo tippen oder „Zurück“.']);
 /* ================= PXY-KONSOLE (v3.296, Wunsch von Andi) =================
    Vorbereitung für ein späteres Update: Auf der PXY laufen später Jump-and-Run- und Kart-Spiele mit eigener, größerer Grafik.
    Heute gibt es die Konsole selbst – Gehäuse, Tasten, Display mit Platzhalter-Bild und Glas, das beim Neigen das Licht spiegelt.
@@ -24316,7 +24375,7 @@ const PXY_GAMES = {};
 const _pxy = { down: new Set(), ax: 0, ay: 0, pax: 0, pay: 0, subs: [], game: null, gameId: '', loop: 0, last: 0, rot: false, k: 1,
   tilt: { x: 0, y: 0, tx: 0, ty: 0, bx: null, by: null, raf: 0 }, gp: { raf: 0, prev: {} }, off: [], off2: null };
 
-function pxyUnlocked() { return true; }   // später z. B. an ein Pixel-Update koppeln
+function pxyUnlocked() { return typeof storyUnlocked === 'function' && storyUnlocked('pxy'); }   // v3.323: Update 3 (Story-Tabelle, 66-saga.js); wer die PXY schon kannte, behält sie
 function pxyActive() { return typeof document !== 'undefined' && !!document.getElementById('pxy'); }
 function pxyGlareOn() { const s = (typeof S !== 'undefined' && S && S.settings) || {}; return s.pxyGlare !== false && !(typeof pfxReduced === 'function' && pfxReduced()); }
 
@@ -24733,7 +24792,7 @@ function pxyClose() {
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
   { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
-  { id: 'pixel-hopper', name: 'PIXEL HOPPER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
+  { id: 'pixel-hopper', name: 'PIXEL RUNNER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 
@@ -24862,7 +24921,7 @@ function pxyCoverRacing(w, h) {
   R(0, 0, w, 1, 'rgba(255,255,255,.35)'); R(0, 0, 1, h, 'rgba(255,255,255,.2)'); R(w - 1, 0, 1, h, 'rgba(0,0,0,.35)');
   return { cv, ok: fontOk };
 }
-function pxyCoverHopper(w, h) {   // v3.307: Cover „Pixel Hopper“ – Bonbon-Himmel, drei Spuren, Pixelmonster von hinten, Gegner und Stern, Logo, PXY-Leiste
+function pxyCoverHopper(w, h) {   // v3.307: Cover „Pixel Runner“ (bis v3.322 „Pixel Hopper“) – Bonbon-Himmel, drei Spuren, Pixelmonster von hinten, Gegner und Stern, Logo, PXY-Leiste
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
   const R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
   const HZ = 80, cx = w / 2;
@@ -24893,7 +24952,7 @@ function pxyCoverHopper(w, h) {   // v3.307: Cover „Pixel Hopper“ – Bonbon
   c.textAlign = 'center'; c.textBaseline = 'top';
   const logo = (t, y, sz, c1, c2) => { c.font = sz + 'px "Press Start 2P", monospace'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = '#150a30'; c.strokeText(t, cx + 1, y + 2); c.fillStyle = '#24dbe5'; c.fillText(t, cx + 2, y + 3);
     const g = c.createLinearGradient(0, y, 0, y + sz); g.addColorStop(0, c1); g.addColorStop(1, c2); c.lineWidth = 3; c.strokeStyle = '#150a30'; c.strokeText(t, cx, y); c.fillStyle = g; c.fillText(t, cx, y); };
-  logo('PIXEL', 8, 15, '#fff7a8', '#ffb02e'); logo('HOPPER', 28, 12, '#c8ffc0', '#3fcf68');
+  logo('PIXEL', 8, 15, '#fff7a8', '#ffb02e'); logo('RUNNER', 28, 12, '#c8ffc0', '#3fcf68');
   R(0, h - 12, w, 12, '#0b0c10'); R(0, h - 12, w, 1, '#3b4050');
   c.font = '6px "Press Start 2P", monospace'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#e6e9ef'; c.fillText('PXY', 5, h - 5);
   ['#58d26b', '#ffd335', '#24dbe5', '#ff4fa3'].forEach((cl, i) => R(w - 30 + i * 6, h - 8, 4, 4, cl));
@@ -25197,7 +25256,7 @@ setInterval(raTick, RA_CFG.tickMs);
 /* DEV-Pult: Liste für die Knöpfe */
 function raDevList() { return [{ id: 'putzen', ico: '🧽', name: 'Pixel: Gehäuse putzen', tab: 'pet' }].concat(Object.entries(RA_DEFS).map(([id, d]) => ({ id, ico: d.ico, name: d.name, tab: d.tab }))); }
 function raDevGo(id) {
-  const it = raDevList().find(x => x.id === id); if (!it) return; if (S.walk) return toast('Erst das magische Tor schließen.');
+  const it = raDevList().find(x => x.id === id); if (!it) return; if (S.walk) return toast('Erst den Magischen Port schließen.');
   if (typeof closeModal === 'function') closeModal(); if (S.ui.tab !== it.tab) { S.ui.tab = it.tab; renderView(); }
   setTimeout(() => { const ok = id === 'putzen' ? raClean(true) : raStart(id, true); if (!ok) toast(id === 'putzen' ? 'Geht gerade nicht (Pixelmonster wach im Pixel-Reiter?).' : 'Geht gerade nicht – passendes Ziel sichtbar? (Gegner, Artikel, Kacheln)'); }, 450);
 }
@@ -25207,7 +25266,7 @@ ACHIEVEMENTS.push(['clean1', 'Blitzblank', 'Dein Pixelmonster hat das Gehäuse g
 /* ================= ZUFALLS-TAKT & STOPP-KNOPF (v3.226) =================
    Wunsch von Andi: Alle Animationen (außer Bluescreen und Virus-Wurm) dürfen auch einfach so ab und zu laufen – etwa alle
    15–30 Minuten eine. Was läuft, hängt davon ab, wo das Pixelmonster gerade ist:
-     draußen (Magisches Tor)  → eine Außen-Animation (WALK_EXTRA, 65-welt-extras.js)
+     draußen (Magischer Port)  → eine Außen-Animation (WALK_EXTRA, 65-welt-extras.js)
      Pixel-Reiter (drinnen)  → ein Display-Effekt oder eine Alltagsszene (Katalog DEV_PIXEL_CONTENT, Gruppen display/alltag)
      anderer Reiter          → die Reiter-Animation dieses Reiters (RA_DEFS, 67-reiter-anim.js)
    Nie, solange ein Fenster offen ist, du gerade tippst (15 s), das Pixelmonster schläft oder die Vorrang-Regel es verbietet.
@@ -25249,7 +25308,7 @@ function rndTick(force) {
 }
 setInterval(() => { try { rndTick(false); } catch (e) { logErr('rnd:tick', e); } }, RND_CFG.checkMs);
 /* v3.258 WILD-Modus (Einstellungen → Pixelmonster → Lebendigkeit „Wild“): Test „kein Stillstand“ – man ist nur kurz in der App,
-   also läuft dauernd etwas. Öfter prüfen (alle 3 s), und ist das Magische Tor frei, geht das Pixelmonster nach kurzer Ruhe von selbst
+   also läuft dauernd etwas. Öfter prüfen (alle 3 s), und ist der Magische Port frei, geht das Pixelmonster nach kurzer Ruhe von selbst
    hinaus (dort zerstört es nach wenigen Sekunden, siehe CZ_WILD in 65-welt-zerstoerung.js). */
 function wildOn() { return !!(S && S.settings && S.settings.lifeFx === 'wild' && rndOn()); }
 setInterval(() => { try {
@@ -25811,7 +25870,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
   el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">VIRTUAL PIXEL MACHINE</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
     <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
       <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
-    <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">PX 286</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
+    <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">Consuetudo IA 13</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
     <div id="rpckbd" style="display:none">${rpcKbdHtml()}<div id="rpcmon"><div class="rmi">${rpcPetHtml(34)}</div></div></div>`;
   document.body.appendChild(el); hydrate(el); _rpc.bx = 0; _rpc.by = 0; _rpc.ballOut = false; _rpc.diskBusy = false;
   { // Tastatur: mehrere Finger gleichzeitig, und mit der Hand über die Tasten wischen tippt sie der Reihe nach (Glissando)
@@ -25885,7 +25944,7 @@ function rpcConCmd(c, nm) {
    damit Zerstörung und Pixelmonster stabile Elemente sehen). „✏️ Bauen“ bricht die Zerstörung ab und geht zurück.
    Programm „Spielwiese“ im Retro-PC (PX-OS): Der PC geht aus und es erscheint eine leere Vollbild-Fläche (ohne Reiter-Leiste und
    ohne Android-Leisten). Oben eine kleine Werkzeugleiste: Elemente gezielt erzeugen (Knopf, Kachel, Shop-Item, Panel, Chip, Text)
-   oder „🎲 ×10“ zufällig; „👾“ holt das Pixelmonster heraus (Magisches Tor), „🎮“ öffnet den Battle Controller,
+   oder „🎲 ×10“ zufällig; „👾“ holt das Pixelmonster heraus (Magischer Port), „🎮“ öffnet den Battle Controller,
    „🧹“ leert, „↺“ lädt die letzte Szene, „‹ PX-OS“ führt zurück in den PC. Die Elemente lassen sich mit dem Finger verschieben.
    Technik: Die Spielwiese wird IN #view gezeichnet (renderView → playRender, 42-render-shell.js) und benutzt dieselben Klassen wie die
    App (.btn, .mt, .shopit, .panel, .chip …) – Zerstörung, Physik und Pixelmonster wirken dort ohne Sonderlogik.
@@ -26077,7 +26136,7 @@ const QUEST_DISC = 8, QUEST_DISC_DAY = 30;
 function questDiscToday(k = dkey()) { return (S.habits || []).reduce((n, h) => n + ((h.rew && h.rew[k] && h.rew[k].list) || []).reduce((m, e) => m + (e.disc || 0), 0), 0); }
 function grantHabit(h, isPlus) {
   if (typeof lifeQuestNote === 'function') lifeQuestNote(h); // v3.159: Spruch passend zur Kategorie (sobald du beim Pixelmon bist)
-  if (typeof walkCheer === 'function') walkCheer(); // v3.177: Pixelmonster draußen (Magisches Tor) jubelt mit
+  if (typeof walkCheer === 'function') walkCheer(); // v3.177: Pixelmonster draußen (Magischer Port) jubelt mit
   const k = dkey(), p = S.pet; h.rew = h.rew || {}; h.undo = h.undo || {};
   const R = h.rew[k] = h.rew[k] || {xp: 0, coins: 0, n: 0, list: []}; R.list = R.list || [];
   const u = h.undo[k] && h.undo[k].length ? h.undo[k].pop() : null;
@@ -29918,7 +29977,7 @@ function settingsModal() {
      <div class="row mt" style="gap:6px"><button class="btn sm" id="ntest">🔔 Test senden</button><button class="btn sm" id="nnext">📋 Nächste anzeigen</button></div><div id="nlist"></div>`; })() : ''}
     ${tog('n_inapp', n.petInApp, 'Hinweise in der App')}
     <p class="hint">Push-Nachrichten bei geschlossener App funktionieren in der installierten APK.</p></div>
-   <div class="panel" style="margin:0 0 10px"><h3>PIXELMONSTER</h3>${stageLookPicker()}${tog('life', s.life !== false, '✨ Eigenleben', 'Dein Pixelmonster reagiert selbst, gähnt, schaut sich um und macht passend zu Tageszeit, Wetter und Laune kleine Alltagsszenen (Frühstück, Duschen, Lesen …) – mit Geräuschen')}${s.life !== false ? tog('rndAnim', s.rndAnim !== false, '🎲 Zufällige Animationen', 'Etwa alle 15–30 Minuten spielt das Pixelmonster von selbst eine Animation – drinnen, im jeweiligen Reiter oder draußen. Längere lassen sich mit „■ Stopp“ beenden.') : ''}${s.life !== false ? tog('restless', s.restless === true, '⚡ Unruhig-Modus', 'Dein Pixelmonster ist aufgedreht: viel mehr Gesten, Reaktionen und Szenen, es läuft hektischer und schneller herum, plappert mehr und ist auch draußen flotter unterwegs. Große Display-Effekte bleiben gleich selten.') : ''}${s.life !== false ? `<div class="field"><label>Lebendigkeit (Display-Effekte im Spiel)</label><div class="optrow">${[['ruhig', '😌 Ruhig'], ['normal', '🙂 Normal'], ['wild', '🤪 Wild']].map(([v, n]) => `<button data-lifefx="${v}" class="opt ${(s.lifeFx || 'normal') === v ? 'on' : ''}${v === 'wild' ? ' wildbtn' : ''}">${n}</button>`).join('')}</div><p class="hint" style="margin-top:4px">${{ruhig: 'Keine großen Effekte – nur kleine Reaktionen und Alltagsszenen.', normal: 'Ab und zu ein passender Effekt: Gewitter bei echtem Gewitter, Sternschnuppen nach einem perfekten Tag, Fernsehabend am Ruhetag … höchstens einer pro Tag.', wild: '🔥 TEST „Kein Stillstand“: Dein Pixelmonster ist DURCHGEHEND beschäftigt – alle paar Sekunden eine Animation, mit freigeschaltetem Magischen Tor geht es von selbst hinaus und nimmt den Bildschirm komplett auseinander (Tippen macht alles heil). Dazu ganz selten Chaos-Effekte im Display.'}[s.lifeFx || 'normal']}</p></div>` : ''}${tog('talk', s.talk !== false, 'Sprechblasen', 'Dein Pixelmonster sagt ab und zu etwas – bei Hunger, Freude oder einfach so')}${s.talk !== false ? `<div class="field" style="margin:4px 0 6px"><label>Gesprächigkeit</label><select id="stalk">${Object.entries(TALK_LVL).map(([k, v]) => `<option value="${k}" ${(s.talkLvl || 'normal') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>` + tog('talkName', s.talkName !== false, 'Mit Namen ansprechen', S.profile && S.profile.name ? `Ab und zu sagt es „${esc(S.profile.name)}“ zu dir` : 'Trag im Profil deinen Namen ein, dann spricht es dich damit an') : ''}${tog('morning', s.morningCalm !== false, '☀️ Morgenruhe', 'Nach dem Aufwachen erinnert dich dein Pixelmonster, das Handy erst mal wegzulegen. Solange sinken seine Bedürfnisse nicht.')}${s.morningCalm !== false ? `<div class="field"><label>Dauer nach dem Aufwachen</label><div class="optrow">${[30, 60, 90].map(m => `<button data-mornm="${m}" class="opt ${(s.morningMin || 60) === m ? 'on' : ''}">${m} Min.</button>`).join('')}</div></div>` : ''}<h4 class="sub">🚪 DRAUSSEN (MAGISCHES TOR)</h4>${tog('magicDoor', s.magicDoor !== false, 'Magisches Tor', 'Ausflug-Karte „Magisches Tor“: dein Pixelmonster läuft eine Weile frei durch die App')}${tog('walkPeace', s.walkPeace !== false, 'Friedliche Animationen draußen', 'Beschäftigungen draußen: Schmetterling, Kaffee, Tanzen, Golf, Putzen, Münzen, Alltagsszenen und mehr – ohne sie läuft und hüpft dein Pixelmonster nur')}${tog('chaos', s.chaos !== false, 'Zerstörung draußen', 'Lässt du die App bei offenem Magischem Tor eine Weile liegen, nimmt dein Pixelmonster den Bildschirm auseinander – auch Bazooka, Laser und Knabbern gehören dazu. Nur Spaß, ein Tipp macht alles wieder heil')}${tog('polaroid', s.polaroid !== false, 'Polaroid-Überraschungen', 'Ab und zu macht dein Pixelmonster ein Sofortbild – mit Kamera-Freigabe von dir, sonst ein Strichmännchen. Manchmal juckt es auch …')}</div>
+   <div class="panel" style="margin:0 0 10px"><h3>PIXELMONSTER</h3>${stageLookPicker()}${tog('life', s.life !== false, '✨ Eigenleben', 'Dein Pixelmonster reagiert selbst, gähnt, schaut sich um und macht passend zu Tageszeit, Wetter und Laune kleine Alltagsszenen (Frühstück, Duschen, Lesen …) – mit Geräuschen')}${s.life !== false ? tog('rndAnim', s.rndAnim !== false, '🎲 Zufällige Animationen', 'Etwa alle 15–30 Minuten spielt das Pixelmonster von selbst eine Animation – drinnen, im jeweiligen Reiter oder draußen. Längere lassen sich mit „■ Stopp“ beenden.') : ''}${s.life !== false ? tog('restless', s.restless === true, '⚡ Unruhig-Modus', 'Dein Pixelmonster ist aufgedreht: viel mehr Gesten, Reaktionen und Szenen, es läuft hektischer und schneller herum, plappert mehr und ist auch draußen flotter unterwegs. Große Display-Effekte bleiben gleich selten.') : ''}${s.life !== false ? `<div class="field"><label>Lebendigkeit (Display-Effekte im Spiel)</label><div class="optrow">${[['ruhig', '😌 Ruhig'], ['normal', '🙂 Normal'], ['wild', '🤪 Wild']].map(([v, n]) => `<button data-lifefx="${v}" class="opt ${(s.lifeFx || 'normal') === v ? 'on' : ''}${v === 'wild' ? ' wildbtn' : ''}">${n}</button>`).join('')}</div><p class="hint" style="margin-top:4px">${{ruhig: 'Keine großen Effekte – nur kleine Reaktionen und Alltagsszenen.', normal: 'Ab und zu ein passender Effekt: Gewitter bei echtem Gewitter, Sternschnuppen nach einem perfekten Tag, Fernsehabend am Ruhetag … höchstens einer pro Tag.', wild: '🔥 TEST „Kein Stillstand“: Dein Pixelmonster ist DURCHGEHEND beschäftigt – alle paar Sekunden eine Animation, mit freigeschaltetem Magischen Port geht es von selbst hinaus und nimmt den Bildschirm komplett auseinander (Tippen macht alles heil). Dazu ganz selten Chaos-Effekte im Display.'}[s.lifeFx || 'normal']}</p></div>` : ''}${tog('talk', s.talk !== false, 'Sprechblasen', 'Dein Pixelmonster sagt ab und zu etwas – bei Hunger, Freude oder einfach so')}${s.talk !== false ? `<div class="field" style="margin:4px 0 6px"><label>Gesprächigkeit</label><select id="stalk">${Object.entries(TALK_LVL).map(([k, v]) => `<option value="${k}" ${(s.talkLvl || 'normal') === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>` + tog('talkName', s.talkName !== false, 'Mit Namen ansprechen', S.profile && S.profile.name ? `Ab und zu sagt es „${esc(S.profile.name)}“ zu dir` : 'Trag im Profil deinen Namen ein, dann spricht es dich damit an') : ''}${tog('morning', s.morningCalm !== false, '☀️ Morgenruhe', 'Nach dem Aufwachen erinnert dich dein Pixelmonster, das Handy erst mal wegzulegen. Solange sinken seine Bedürfnisse nicht.')}${s.morningCalm !== false ? `<div class="field"><label>Dauer nach dem Aufwachen</label><div class="optrow">${[30, 60, 90].map(m => `<button data-mornm="${m}" class="opt ${(s.morningMin || 60) === m ? 'on' : ''}">${m} Min.</button>`).join('')}</div></div>` : ''}<h4 class="sub">🚪 DRAUSSEN (MAGISCHER PORT)</h4>${tog('magicDoor', s.magicDoor !== false, 'Magischer Port', 'Ausflug-Karte „Magischer Port“: dein Pixelmonster läuft eine Weile frei durch die App')}${tog('walkPeace', s.walkPeace !== false, 'Friedliche Animationen draußen', 'Beschäftigungen draußen: Schmetterling, Kaffee, Tanzen, Golf, Putzen, Münzen, Alltagsszenen und mehr – ohne sie läuft und hüpft dein Pixelmonster nur')}${tog('chaos', s.chaos !== false, 'Zerstörung draußen', 'Lässt du die App bei offenem Magischem Port eine Weile liegen, nimmt dein Pixelmonster den Bildschirm auseinander – auch Bazooka, Laser und Knabbern gehören dazu. Nur Spaß, ein Tipp macht alles wieder heil')}${tog('polaroid', s.polaroid !== false, 'Polaroid-Überraschungen', 'Ab und zu macht dein Pixelmonster ein Sofortbild – mit Kamera-Freigabe von dir, sonst ein Strichmännchen. Manchmal juckt es auch …')}</div>
    <div class="panel" style="margin:0 0 10px"><h3>SCHLAF & TAG</h3>${(() => { sleepCfg(); const pre = [['Frühaufsteher', 1290, 330], ['Standard', 1320, 420], ['Spät', 1410, 480], ['Nachteule', 30, 540]]; return `<div class="sleepbox"><label>😴 Schlafrhythmus deines Pixelmonsters</label><small class="muted">Es schläft, wenn du schläfst. Passe es an deinen Rhythmus an.</small>
       <div class="chips wrapchips" style="margin:6px 0">${pre.map(([n, b, w]) => `<button class="chip ${s.bedM === b && s.wakeM === w ? 'on' : ''}" data-slp="${b}|${w}">${n} ${toHM(b)}–${toHM(w)}</button>`).join('')}</div>
       <div class="row" style="gap:8px"><div class="field grow"><label>Schlafen</label><input type="time" step="900" id="sbedm" value="${toHM(s.bedM)}"></div><div class="field grow"><label>Aufwachen</label><input type="time" step="900" id="swakem" value="${toHM(s.wakeM)}"></div></div>
@@ -31237,7 +31296,7 @@ function devCrazyFloodStart(){devCrazyStart('flood');}
    v3.209: Reiter „🎬 Reiter“ (Reiter-Animationen) und „🧰 System“ (Update/Virus/Wurm, Polaroid, Test-Wetter, Pult-Einstellungen). Läuft etwas, wird
    das Fenster fast unsichtbar und durchlässig (.ghost, abschaltbar), der DEV-Knopf wird zu „■ STOPP“. „_“ klappt das Fenster ein.
    v3.272: Reiter „Draußen“ zeigt oben den Block „Battle Engine“ (Fernbedienung öffnen · Alles heil); alle Kampf-/Zerstörungsaktionen (zap, bazooka, cz_*, chaos) stehen darunter als Kacheln.
-   v3.179: Reiter „Draußen“ – Beschäftigungen der Magischen Tür (65-welt-ausflug.js: walkDevList/walkDevGo), nicht im Katalog. */
+   v3.179: Reiter „Draußen“ – Beschäftigungen des Magischen Ports (65-welt-ausflug.js: walkDevList/walkDevGo), nicht im Katalog. */
 let _devPixelMenuLaunching = false;
 const DEV_PULT = { tab: 'display', last: null };
 function devPultShort(title) { return String(title).replace(/^Alltag · /, '').replace(/ · .*$/, '').replace(/\s*\(alt.*\)$/, ''); }
@@ -31709,7 +31768,7 @@ function pfxCanRun() {
 function pfxStart(id, opts = {}) {
   const def = PFX_DEFS[id]; if (!def) return false;
   if (opts.source !== 'game' && !S.dev) { toast('Nur im Entwicklermodus.'); return false; }
-  if (S.walk) { toast('🌀 Während des Spaziergangs ruhen die DEV-Animationen – erst das magische Tor schließen.'); return false; }
+  if (S.walk) { toast('🌀 Während des Spaziergangs ruhen die DEV-Animationen – erst den Magischen Port schließen.'); return false; }
   if (!pfxCanRun()) { toast('Dafür braucht es ein wach geschlüpftes Pixelmonster im Pixel-Reiter.'); return false; }
   if (typeof devAnyAnimationActive === 'function' && devAnyAnimationActive()) { toast('Bitte erst die laufende Animation beenden.'); return false; }
   if (_pfx && _pfx.source === 'game') pfxEnd('interrupt'); // automatisches Pixelmon-Leben macht Platz (DEV-Test oder neues Spielverhalten)
@@ -36226,7 +36285,7 @@ function renderMs() { return restlessOn() ? RESTLESS.renderMs : 120; }
 const _life = { lane: -1, item: null, lastEnd: 0, nextIdle: 0, nextSceneCheck: 0, lastScene: 0, sceneAt: {}, input: 0, hidden: 0, tiltHeld: 0, timers: [], booted: false };
 
 function lifeOn() { return !!(S && S.settings && S.settings.life !== false); }
-/* v3.267: Pixelmon ist draußen (Magisches Tor) → in der Pixel-Welt passiert NICHTS (keine Besuche, Szenen, Reaktionen, Sprüche, Reiter-Animationen). Eine Stelle für alle Auslöser. */
+/* v3.267: Pixelmon ist draußen (Magischer Port) → in der Pixel-Welt passiert NICHTS (keine Besuche, Szenen, Reaktionen, Sprüche, Reiter-Animationen). Eine Stelle für alle Auslöser. */
 function pixelWorldPaused() { return !!(S && S.walk); }   // Funktion (hochgezogen): boot() läuft schon vor Datei 99
 function lifeItem(id) { return typeof devPixelContentById === 'function' ? devPixelContentById(id) : null; }
 function lifeItemByHandler(h) { return DEV_PIXEL_CONTENT.find(it => it.handler === h && it.runner === 'pfx') || null; }
@@ -36235,7 +36294,7 @@ function lifeMeta(id) { return LIFE_META[id] || { tilt: 'yield', snd: null }; }
 /* Läuft gerade etwas, das kein Pixelmon-Verhalten verträgt? (unabhängig von _pfx selbst) */
 function lifeBusy() {
   if (typeof screenCovered === 'function' && screenCovered()) return true;                     // v3.257: Retro-PC/verborgen – nichts im Hintergrund
-  if (S && S.walk) return true;                                                              // Magisches Tor (v3.172): Pixelmon ist draußen, keine Zimmer-Reaktionen
+  if (S && S.walk) return true;                                                              // Magischer Port (v3.172): Pixelmon ist draußen, keine Zimmer-Reaktionen
   if (typeof sceneActive === 'function' && sceneActive()) return true;                       // alte Tagesszenen (62)
   if (typeof discoOn !== 'undefined' && discoOn) return true;
   if (typeof bsodOn !== 'undefined' && bsodOn) return true;
@@ -36600,7 +36659,7 @@ function babyTalk(text, p) {
 }
 /* ================= STROMSCHLAG BEIM LADEKABEL (v3.262, Wunsch von Andi) =================
    Steckst du das Ladekabel ins Handy, bekommt das Pixelmonster einen Stromschlag – im Display (Pixel-Stil) und, wenn es gerade
-   durchs Magische Tor draußen ist, auch draußen (echt gezeichnet: Lichtbögen, Blitzen, Ruß, Rauch).
+   durch den Magischen Port draußen ist, auch draußen (echt gezeichnet: Lichtbögen, Blitzen, Ruß, Rauch).
    Erkennung: Battery Status API (navigator.getBattery, Ereignis chargingchange – „lädt“ wird wahr). Nur bei sichtbarer App,
    höchstens alle 20 s. Ohne diese Schnittstelle passiert einfach nichts.
    Display: PFX_DEFS.stromschlag (Zappeln, Lichtbögen, Blitzlicht, abstehende Haare, danach Ruß und Rauch, benommen).
@@ -36680,7 +36739,7 @@ function walkShockDraw(c, o, ts, x, y) {
    v3.183 Reaktionsfoto: Beim ERSTEN Haar-Bild (S.pol.react) und erteilter Kamera-Freigabe fotografiert die Frontkamera heimlich
    dein Gesicht, während sich das Obst-Foto entwickelt. Danach (weggewischt/weggeworfen/gespeichert) kommt es als zweite Karte.
    Im DEV-Pult jedes Mal (zum Testen). Ohne Freigabe: nichts. Bild bleibt auf dem Gerät, gespeichert nur mit „Ins Tagebuch“.
-   Auch DRAUSSEN (Magisches Tor): dieselben PFX-Defs laufen über walkScene() auf der Figur-Fläche (polStartOutside), danach dieselbe Karte.
+   Auch DRAUSSEN (Magischer Port): dieselben PFX-Defs laufen über walkScene() auf der Figur-Fläche (polStartOutside), danach dieselbe Karte.
    Datei heißt 99-…, weil sie PFX_DEFS (99-dev-pixel-fx.js) schon beim Laden braucht. */
 const POL_CFG = { chance: .04, itchShare: .35, minFun: 55, hours: [8, 22] };
 let _pol = null;   // laufender Ablauf: { kind, cam, shot, flashed, ready, img, cap }

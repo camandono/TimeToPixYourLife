@@ -1,5 +1,5 @@
 /* ================= AUSSEN-ANIMATIONEN (v3.224) =================
-   Das Pixelmonster ist DRAUSSEN (Magisches Tor, 65-welt-ausflug.js) und macht dort besondere Dinge – Wunsch von Andi (29.11.2026):
+   Das Pixelmonster ist DRAUSSEN (Magischer Port, 65-welt-ausflug.js) und macht dort besondere Dinge – Wunsch von Andi (29.11.2026):
      putzen      – seilt sich am Gerät ab und schrubbt Ei/Konsole mit einem echten Schwamm, danach glänzt das Gehäuse
      bazooka     – irgendein Boss (alle aus FOES + eigene) taucht irgendwo auf → Bazooka, Rakete, KAWUMM
      zettel      – der Zettel-Assistent erscheint irgendwo und will helfen → „Ich bin schon sein Partner!“ + Flip-Flop

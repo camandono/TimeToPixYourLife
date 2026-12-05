@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | A | Pixel-Update (Kassette / Mini-Diskette, Virus-Flackern) | ✅ Schritt 1 v3.184 (Logik, Fenster, Flackern) + Schritt 2 v3.186 (Brennen, Einstecken, Installationsbildschirm) + Schritt 3 v3.187 (Shop, Rucksack, Erfolge, Hilfe) – **fertig** | groß | Quests, Shop, Stufen, LCD |
 | B | Soundkatalog erweitern + Ruhe-Regel | ✅ v3.180 (Ruhezone, Pegel, weicher Klang) + v3.181 (neue Geräusche, Abwechslung, Prüfliste); offen: Wetter-Umgebungsgeräusche | mittel | `31-audio.js`, `64` (PSND), `99-pixel-life.js` |
-| C | Ausflug in die App-Welt (Magische Tür) – **Überarbeitung** | ✅ **gebaut in v3.177/v3.178** (+ Alltagsszenen draußen, Fenster-Mitfahren, Enterhaken; Doku `docs/12-welt-ausflug.md`), Gerätetest offen | mittel–groß | `65-welt-ausflug.js` |
+| C | Ausflug in die App-Welt (Magischer Port) – **Überarbeitung** | ✅ **gebaut in v3.177/v3.178** (+ Alltagsszenen draußen, Fenster-Mitfahren, Enterhaken; Doku `docs/12-welt-ausflug.md`), Gerätetest offen | mittel–groß | `65-welt-ausflug.js` |
 | D | Polaroid-Überraschungsfoto | ✅ **gebaut in v3.182** + Variante „Mich juckt's“, auch draußen | mittel | Kamera (`fx-spiegel`), Fotos, Tagebuch |
 | E | Golf als Beschäftigung während des Ausflugs | ✅ **gebaut in v3.179** (Runde ca. 30–40 s statt 1,5–2,5 Min.) | klein–mittel | C |
 
@@ -147,7 +147,7 @@ Fälligkeit je Stufe und Geräteversion; neues Ei erbt die Geräteversion; Schon
 | Ei antippen – `34 onLcdDown` | war Standard-Klick | ✅ neu: Klopfen von innen (`knock`), < 1 Min. vor dem Schlüpfen Knistern (`crackle`), Gruppe „Ei“ |
 | Bedürfnisse (Hunger, Laune, Energie) – `62 needTalk` | nur Spruch | ✅ neu: Magenknurren, Seufzen, Gähnen (Gruppe „Bedürfnisse“, nur im Pixel-Reiter) |
 | Garten gießen / pflanzen – `52` | Standard-OK | ✅ neu: `water` (Plätschern), `pluck` (Erde); Ernte bleibt Fanfare |
-| Magische Tür – `65` | Bling | ✅ neu: Tür knarrt beim Öffnen und Schließen (`creak`) |
+| Magischer Port – `65` | Bling | ✅ neu: Tür knarrt beim Öffnen und Schließen (`creak`) |
 | Shop, Look-Editor, Rucksack – `80`, `82`, `81` | 9 / 12 / vorhanden | ✅ passt |
 | Minispiele, Arena – `85`, `45` | vorhanden | ✅ passt |
 | Quests – `44` | 13 Klick-Töne | ✅ Ruhezone: Vibration statt Ton, Abhaken leise |
@@ -160,7 +160,7 @@ Fälligkeit je Stufe und Geräteversion; neues Ei erbt die Geräteversion; Schon
 
 ---
 
-## C. Ausflug in die App-Welt („Leben draußen“) – Überarbeitung der Magischen Tür
+## C. Ausflug in die App-Welt („Leben draußen“) – Überarbeitung des Magischen Ports
 
 > v3.172 enthält schon einen ersten Prototyp (`docs/12-welt-ausflug.md`: Tür im Zimmer, Figur läuft auf Oberkanten, 10 Min., Schließen-Knopf). Laut Andi ist er **noch ungetestet und nicht durchdacht**. Dieser Abschnitt ist das neue Zielbild, der Prototyp wird dahin umgebaut.
 
@@ -223,7 +223,7 @@ Test am Handy, automatische Tests, Hilfe/FAQ, Hinweis beim ersten Mal, Einstellu
 - **Sofortbild-Karte:** entwickelt sich in ~3 s von dunkel zu bunt, leicht schräg; **wegwischen** (zur Seite ziehen) oder Knöpfe „Wegwerfen“ (rot) / „Ins Tagebuch“ (grün).
 - **Kommentare danach:** gespeichert/weggewischt je eigene Sprüche. „Mich juckt's“ weggewischt: „Und?! Ist da was?“ → „Ein HAAR?! … *zupf* … AUA!“ → „Danke. Das bleibt unter uns, ja?“. Ins Tagebuch: „NEIN! Doch nicht ins Tagebuch!!“ → „… na gut. Aber nur, weil du's bist.“
 - **Reaktionsfoto (v3.183, Andis Wunsch):** Beim **ersten** „Mich juckt's“ **mit** Kamera-Freigabe (auch wenn die Animation vorher schon ohne Freigabe kam) läuft die Frontkamera mit, während sich das Obst-Foto entwickelt, und knipst nach ~2,3 s dein Gesicht (Kamera danach sofort aus). Nach dem Wegwischen/Speichern des Obst-Fotos: „Hehe … und weißt du was?“ → zweite Karte mit deinem Gesicht („Erwischt beim Gucken!“), ebenfalls wegwischen oder ins Tagebuch; danach die Haar-Kommentare. Merker `S.pol.react` wird erst gesetzt, wenn wirklich geknipst wurde. Im DEV-Pult jedes Mal.
-- **Draußen** (Magische Tür): dieselben Animationen auf der Figur (`walkScene` mit der PFX-Def), danach dieselbe Karte; Fallen/Fenster/Heimweg brechen ab (keine Karte).
+- **Draußen** (Magischer Port): dieselben Animationen auf der Figur (`walkScene` mit der PFX-Def), danach dieselbe Karte; Fallen/Fenster/Heimweg brechen ab (keine Karte).
 - **DEV-Pult:** Zeile „📸 Polaroid“ / „🍑 Mich juckt's“ (drinnen), im Reiter „Draußen“ zwei Kacheln.
 - Ereignisse: `polaroid_shot`, `polaroid_itch` (yes 0/1), `polaroid_done` (how: swipe/toss/save). Tests: `tests/polaroid.test.js`.
 

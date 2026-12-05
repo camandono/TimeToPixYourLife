@@ -45,3 +45,8 @@
 ## D-006 – Neue Doku-Dateien als Einstieg, bestehende Doku bleibt Quelle (v3.319)
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
+
+## D-009 – Story-Tabelle und eigenes Objekt `S.saga` (v3.323)
+- **Problem:** Stufen, Preise und Freischaltungen der Pixel-Updates standen verstreut (`FW_STAGES` usw., `ver >= 1/2` in drei Dateien, PXY/3DPX immer an). Die Story „Retro-PC bis 3D“ braucht eine Stelle, an der Zwischenupdates und neue Zuordnungen ohne Umbau gehen.
+- **Lösung:** `STORY_STEPS` in `66-pixel-update.js` (dort, weil die alten Konstanten daraus abgeleitet werden und der Test `pixel-update` die Datei allein lädt). Freischaltung nur über `storyUnlocked(key)` (`66-saga.js`). Story-Zustand in `S.saga`, weil `S.story` schon das Story-Buch ist.
+- **Bestandsschutz:** Migration v8 setzt `flags.keep_<key>` statt die Regel aufzuweichen; die Regel selbst bleibt sauber an der Tabelle.

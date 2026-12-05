@@ -266,7 +266,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
   el.innerHTML = `<div class="rpcwin"><i class="rpcwico" aria-hidden="true"></i><span id="rpctitle">VIRTUAL PIXEL MACHINE</span><button type="button" id="rpcx" aria-label="Retro-PC schließen">✕</button></div>
     <div class="rpcmonc"><div id="rpcglass" class="${_rpc.phos}"><div id="rpcscr"></div><button id="rpcon">EINSCHALTEN</button><i class="rdot"></i></div>
       <div class="rpcctl"><button type="button" id="rpcback">&lt; DESKTOP</button><button type="button" id="rpcphos">GRÜN</button><span class="rpcbrand" aria-hidden="true">PIXEL YOU<small>PX-OS</small></span><i class="rpcknob" aria-hidden="true"></i><i class="rpcknob" aria-hidden="true"></i><i class="rpcled" aria-hidden="true"></i><button type="button" id="rpcoff">AUS</button></div></div>
-    <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">PX 286</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
+    <div class="rpcbase" aria-hidden="true"><i class="rpcslot"></i><i class="rpcslot s2"></i><span class="rpcbadge">Consuetudo IA 13</span><button type="button" id="rpcpwr" tabindex="-1" aria-label="Netzschalter"></button></div>
     <div id="rpckbd" style="display:none">${rpcKbdHtml()}<div id="rpcmon"><div class="rmi">${rpcPetHtml(34)}</div></div></div>`;
   document.body.appendChild(el); hydrate(el); _rpc.bx = 0; _rpc.by = 0; _rpc.ballOut = false; _rpc.diskBusy = false;
   { // Tastatur: mehrere Finger gleichzeitig, und mit der Hand über die Tasten wischen tippt sie der Reihe nach (Glissando)

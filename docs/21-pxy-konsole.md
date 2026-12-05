@@ -7,7 +7,7 @@
 
 ## 1. Was es ist
 
-- Knopf **„PXY“** im Bereich **UPDATE-FUNKTIONEN** (unter den Bedürfnissen), direkt neben „Schoner“ (`updFnList` in `43-view-pet.js`). Immer sichtbar (`pxyUnlocked()` → `true`; später kann man ihn an ein Pixel-Update koppeln).
+- Knopf **„PXY“** im Bereich **UPDATE-FUNKTIONEN** (unter den Bedürfnissen), direkt neben „Schoner“ (`updFnList` in `43-view-pet.js`). Sichtbar ab Update 3 (`pxyUnlocked()` → `storyUnlocked('pxy')`, Story-Tabelle `STORY_STEPS`, v3.323). Wer die PXY vorher schon geöffnet oder gespielt hat, behält den Knopf (`S.saga.flags.keep_pxy`, Migration v8).
 - Öffnet eine **eigene Vollbild-Ansicht** `#pxy` am `<body>` (wie Schoner und Retro-PC). Ei und Konsole auf dem Pixel-Reiter bleiben unverändert.
 - Solange sie offen ist: `body.pxyopen` → `screenCovered()` (`39-vorrang.js`) → im Hintergrund läuft nichts (Rang `cover`). Beim Öffnen werden laufende Szenen/Effekte beendet (`rpcQuietBehind`) und die Android-Leisten ausgeblendet (`saverSysBars`).
 - **Schließen:** HOME-Taste, Android-Zurück (`appBack`, `74-patches-v3.33-v3.50.js`), Esc auf einer Tastatur.
@@ -103,7 +103,7 @@ Kart-Rennen im Pixelmon-Universum auf dem **Pixelwald-Ring** (rund 860 m). Bild 
 - **Steuerung:** ✕ Gas, □ oder ▼ Bremse, Nub/Kreuz lenken (im Vollbild: Analog-Stick, nach unten = Bremse), L Blick zurück, △ zurücksetzen, SELECT Kamera, START Pause.
 - **Belohnung:** 8–30 Münzen je nach Platz (im Tageslimit der Minispiele), Bestzeit im Spiel-Speicher.
 
-### 6.2 Pixel Hopper (v3.307)
+### 6.2 Pixel Runner (v3.307 als „Pixel Hopper“, angezeigter Name seit v3.323; ID bleibt `pixel-hopper`)
 
 Zweites Spiel: Endlos-Läufer in **drei Spuren** (Original „Super Hopper“ von Andi, auf Pixel You umgestellt). Quelle `tools/games/pixel-hopper/src/` (`pxy-main.ts` Ablauf, `hud.ts` Menüs/HUD mit Präfix `ph-`, `sfx.ts` Töne); Renderer, 3D-Figur und Typen kommen aus `tools/games/pixel-racing/src/…`.
 

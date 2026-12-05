@@ -1,5 +1,5 @@
 /* ================= BATTLE CONTROLLER (v3.298, komplett neu – Wunsch von Andi: „so einfach wie möglich, wie ein Spiel“) =================
-   Ersetzt Battle Engine (Combo-Pad), Battle Controller (zwei Sticks, Fadenkreuz) und Battle Pilot. Nur draußen sinnvoll (Magisches Tor offen).
+   Ersetzt Battle Engine (Combo-Pad), Battle Controller (zwei Sticks, Fadenkreuz) und Battle Pilot. Nur draußen sinnvoll (Magischer Port offen).
    Aufruf: Rucksack-Blase 1× tippen → „Battle Controller“ (walkBagMenu unten) · Spielwiese „🎮 Pad“ · DEV-Pult → Draußen.
    - FENSTER wie bisher: an der Kopfzeile verschiebbar, Deckkraft-Regler (30–100 %), „_“ klappt ein, „✕“/Zurück schließt.
      Lage/Deckkraft bleiben in S.settings.bc (Objekt gab es schon, neue Felder über Standardwerte – kein Schema-Sprung).
@@ -89,7 +89,7 @@ function btPickTarget(L, x, y, dir, rectOf) {
 /* ---------- Pixelmonster steuern ---------- */
 function btPet() { return typeof walkOut === 'function' && walkOut() ? _wk.o : null; }
 function btCan(o) { return !!(o && !o.hidden && o.plat && ['stand', 'walk'].includes(o.st) && !(typeof _cz !== 'undefined' && _cz) && !(o.modal && !o.plat.mod)); }
-function btNoPet() { sfx('no'); btSay(S.walk ? 'Gleich … das Pixelmonster kommt gerade raus.' : 'Das Magische Tor ist zu – öffne es zuerst.'); }
+function btNoPet() { sfx('no'); btSay(S.walk ? 'Gleich … das Pixelmonster kommt gerade raus.' : 'Der Magische Port ist zu – öffne ihn zuerst.'); }
 function btUp() {
   const o = btPet(); if (!o) return btNoPet(); const ts = performance.now();
   if (btCan(o)) {
@@ -151,7 +151,7 @@ function btSay(t, ms) { _bt.msg = t; _bt.msgT = performance.now() + (ms || BT.sa
 function btLine() {
   const el = document.querySelector('#btlpad .btline'); if (!el) return; const ts = performance.now(); if (ts < _bt.lineT) return; _bt.lineT = ts + BT.lineMs;
   const o = btPet(); let t = _bt.msg;
-  if (ts > _bt.msgT) t = !o ? (S.walk ? 'Das Pixelmonster kommt …' : 'Tor zu – öffne das Magische Tor.') : o.plat && o.plat.el ? 'Steht auf: ' + btName(o.plat.el) : o.st === 'jump' ? 'Sprung! ▲ = Doppelsprung' : 'In der Luft …';
+  if (ts > _bt.msgT) t = !o ? (S.walk ? 'Das Pixelmonster kommt …' : 'Port zu – öffne den Magischen Port.') : o.plat && o.plat.el ? 'Steht auf: ' + btName(o.plat.el) : o.st === 'jump' ? 'Sprung! ▲ = Doppelsprung' : 'In der Luft …';
   if (t !== _bt.line) { _bt.line = t; el.textContent = t; }
 }
 function btPadHtml() {
@@ -232,7 +232,7 @@ function btOpen() {
     document.addEventListener('keydown', btKeyDown); document.addEventListener('keyup', btKeyUp);
   }
   _bt.open = true; _bt.hold = 0; _bt.dbl = false; btRender(); sfx('sel'); taktAdd('bt', btTick);
-  btSay(btPet() ? '▲ springen · ◀ ▶ laufen · ▼ runter · A angreifen' : 'Das Magische Tor ist zu – öffne es zuerst.', 5000);
+  btSay(btPet() ? '▲ springen · ◀ ▶ laufen · ▼ runter · A angreifen' : 'Der Magische Port ist zu – öffne ihn zuerst.', 5000);
 }
 function btClose() {
   if (!_bt.open && !document.getElementById('btlpad')) return; _bt.open = false; _bt.hold = 0; taktDel('bt');
@@ -260,4 +260,4 @@ function walkBagMenu() {   /* v3.282 Rucksack im Pixelstil · v3.298: Fach „Ba
   $('#bgtoy', body).onclick = () => walkToyPicker();
   $('#bgbe', body).onclick = () => btOpen();
 }
-if (typeof FAQ !== 'undefined') FAQ.push(['Was ist der Battle Controller?', 'Ein kleines Spiel-Pad für draußen (Magisches Tor offen): Rucksack-Blase antippen → „Battle Controller“. Mit dem Steuerkreuz bewegst du dein Pixelmonster über die App: ▲ springt (nochmal ▲ in der Luft = Doppelsprung), ◀ ▶ laufen, ▼ fällt eine Ebene tiefer. Rechts wählst du wie im Rollenspiel eine Kategorie (Kampf, Magie, Aktion, Item) und einen Eintrag – der große A-Knopf führt ihn aus. Angriffe treffen das nächste Element in Blickrichtung und heilen sich danach von selbst. Oben verschieben, Regler = Deckkraft, „_“ klappt ein.']);
+if (typeof FAQ !== 'undefined') FAQ.push(['Was ist der Battle Controller?', 'Ein kleines Spiel-Pad für draußen (Magischer Port offen): Rucksack-Blase antippen → „Battle Controller“. Mit dem Steuerkreuz bewegst du dein Pixelmonster über die App: ▲ springt (nochmal ▲ in der Luft = Doppelsprung), ◀ ▶ laufen, ▼ fällt eine Ebene tiefer. Rechts wählst du wie im Rollenspiel eine Kategorie (Kampf, Magie, Aktion, Item) und einen Eintrag – der große A-Knopf führt ihn aus. Angriffe treffen das nächste Element in Blickrichtung und heilen sich danach von selbst. Oben verschieben, Regler = Deckkraft, „_“ klappt ein.']);

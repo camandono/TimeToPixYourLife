@@ -68,7 +68,7 @@ PixelYou/
 │   ├── 09-algorithmen.md       # Algorithmen: XP, Münzen, Quests, Arena, Beute
 │   ├── 10-sprechblasen.md      # Sprechblasen, Babysprache, Quest-Schild
 │   ├── 11-konzept-verbesserungen.md # Älteres Verbesserungskonzept
-│   ├── 12-welt-ausflug.md      # Magische Tür / Leben draußen / Golf
+│   ├── 12-welt-ausflug.md      # Magischer Port / Leben draußen / Golf
 │   ├── 13-konzept-naechste-features.md # Konzept A–E (Pixel-Update, Sounds, Polaroid …)
 │   ├── 14-arbeitsprotokoll.md  # Protokoll laufender (geplanter) Aufträge
 │   ├── 15-offene-fragen.md     # Fragen an Andi aus unbeaufsichtigten Läufen

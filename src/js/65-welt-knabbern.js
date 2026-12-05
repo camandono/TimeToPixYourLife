@@ -1,5 +1,5 @@
 /* ================= KNABBERN, KRÜMEL & TRAMPOLIN (v3.241) =================
-   Das Pixelmonster ist DRAUSSEN (Magisches Tor, 65-welt-ausflug.js) und geht jetzt auch an die Dinge heran, die es dort erkennt:
+   Das Pixelmonster ist DRAUSSEN (Magischer Port, 65-welt-ausflug.js) und geht jetzt auch an die Dinge heran, die es dort erkennt:
      nibble    – knabbert die Ecke eines Knopfes / einer Karte an (drei Bisse). Der Biss ist ECHT zu sehen: ein Zahnabdruck, durch den man
                  den Hintergrund sieht. Nur Optik – der Knopf bleibt unverändert und voll klickbar (die Maske schluckt keine Berührung).
                  Aus dem Biss fallen Krümel (echte Physik: Schwerkraft, Aufprall, liegen auf Flächen, rollen über die Kante, scrollen mit).
@@ -163,4 +163,4 @@ Object.assign(WALK_DEV_NAMES, { nibble: ['🦷', 'Knabbern (Bissspur + Krümel)'
 ACHIEVEMENTS.push(['nibble1', 'Knusper, knusper', 'Dein Pixelmonster hat draußen etwas angeknabbert', s => (s.stats.nibbles || 0) >= 1],
   ['nibble20', 'Krümelmonster', '20× draußen etwas angeknabbert', s => (s.stats.nibbles || 0) >= 20],
   ['tramp1', 'Gummihopser', 'Dein Pixelmonster ist draußen auf einem Knopf Trampolin gesprungen', s => (s.stats.tramps || 0) >= 1]);
-FAQ.push(['Warum knabbert mein Pixelmonster draußen an Knöpfen?', 'Wenn es Hunger hat oder einfach Lust, knabbert dein Pixelmonster draußen (Magisches Tor) an der Ecke eines Knopfes oder einer Karte – dort bleibt kurz ein Zahnabdruck, Krümel fallen und bleiben auf Flächen liegen. Der Knopf bleibt dabei unverändert und ganz normal antippbar; nach etwa einer halben Minute wächst der Biss wieder zu. Knöpfe federn außerdem wie Gummi (es hüpft darauf Trampolin), Fortschrittsbalken sind rutschig wie Eis, und weiche Karten schlucken den Aufprall.']);
+FAQ.push(['Warum knabbert mein Pixelmonster draußen an Knöpfen?', 'Wenn es Hunger hat oder einfach Lust, knabbert dein Pixelmonster draußen (Magischer Port) an der Ecke eines Knopfes oder einer Karte – dort bleibt kurz ein Zahnabdruck, Krümel fallen und bleiben auf Flächen liegen. Der Knopf bleibt dabei unverändert und ganz normal antippbar; nach etwa einer halben Minute wächst der Biss wieder zu. Knöpfe federn außerdem wie Gummi (es hüpft darauf Trampolin), Fortschrittsbalken sind rutschig wie Eis, und weiche Karten schlucken den Aufprall.']);

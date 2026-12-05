@@ -12,7 +12,7 @@
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
   { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
-  { id: 'pixel-hopper', name: 'PIXEL HOPPER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
+  { id: 'pixel-hopper', name: 'PIXEL RUNNER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 
@@ -141,7 +141,7 @@ function pxyCoverRacing(w, h) {
   R(0, 0, w, 1, 'rgba(255,255,255,.35)'); R(0, 0, 1, h, 'rgba(255,255,255,.2)'); R(w - 1, 0, 1, h, 'rgba(0,0,0,.35)');
   return { cv, ok: fontOk };
 }
-function pxyCoverHopper(w, h) {   // v3.307: Cover „Pixel Hopper“ – Bonbon-Himmel, drei Spuren, Pixelmonster von hinten, Gegner und Stern, Logo, PXY-Leiste
+function pxyCoverHopper(w, h) {   // v3.307: Cover „Pixel Runner“ (bis v3.322 „Pixel Hopper“) – Bonbon-Himmel, drei Spuren, Pixelmonster von hinten, Gegner und Stern, Logo, PXY-Leiste
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
   const R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(hh)); };
   const HZ = 80, cx = w / 2;
@@ -172,7 +172,7 @@ function pxyCoverHopper(w, h) {   // v3.307: Cover „Pixel Hopper“ – Bonbon
   c.textAlign = 'center'; c.textBaseline = 'top';
   const logo = (t, y, sz, c1, c2) => { c.font = sz + 'px "Press Start 2P", monospace'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = '#150a30'; c.strokeText(t, cx + 1, y + 2); c.fillStyle = '#24dbe5'; c.fillText(t, cx + 2, y + 3);
     const g = c.createLinearGradient(0, y, 0, y + sz); g.addColorStop(0, c1); g.addColorStop(1, c2); c.lineWidth = 3; c.strokeStyle = '#150a30'; c.strokeText(t, cx, y); c.fillStyle = g; c.fillText(t, cx, y); };
-  logo('PIXEL', 8, 15, '#fff7a8', '#ffb02e'); logo('HOPPER', 28, 12, '#c8ffc0', '#3fcf68');
+  logo('PIXEL', 8, 15, '#fff7a8', '#ffb02e'); logo('RUNNER', 28, 12, '#c8ffc0', '#3fcf68');
   R(0, h - 12, w, 12, '#0b0c10'); R(0, h - 12, w, 1, '#3b4050');
   c.font = '6px "Press Start 2P", monospace'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#e6e9ef'; c.fillText('PXY', 5, h - 5);
   ['#58d26b', '#ffd335', '#24dbe5', '#ff4fa3'].forEach((cl, i) => R(w - 30 + i * 6, h - 8, 4, 4, cl));

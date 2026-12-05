@@ -564,7 +564,7 @@ class PixelHopper {
 
 let game: PixelHopper | null = null;
 const def: PxyGameDef = {
-  name: 'Pixel Hopper',
+  name: 'Pixel Runner',
   start(api) {
     game = new PixelHopper(api);
   },

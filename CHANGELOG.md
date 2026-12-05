@@ -2,6 +2,15 @@
 
 > Zusammenfassung in zeitlicher Reihenfolge (neueste oben). **Das vollständige Versionsarchiv mit allen Einzelheiten ist [`docs/08-changelog.md`](docs/08-changelog.md)** (ein Eintrag je Version, der Lint prüft dort die Versionsnummer). Fehler im Detail: [`docs/BUGFIX_HISTORY.md`](docs/BUGFIX_HISTORY.md), Arbeitsablauf: [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).
 
+## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
+
+### Neue Funktionen
+- v3.323 (S1): Story-Tabelle `STORY_STEPS` als einzige Quelle für die fünf Pixel-Updates, `storyUnlocked()` für alle Freischaltungen, Spielstand `S.saga` (Migration v8).
+
+### Verbesserungen und Änderungen an bestehenden Systemen
+- v3.323: Neue Freischaltungen: Schoner ab Update 1, Magischer Port ab Update 2, PXY ab Update 3, 3DPX ab Update 4. Bestehende Spieler behalten, was sie hatten.
+- v3.323: Namen „Magischer Port“ (statt Magische Tür/Magisches Tor), „Consuetudo IA 13“ (statt PX 286), „Pixel Runner“ (statt Pixel Hopper, ID bleibt).
+
 ## Überarbeitung vom 05.12.2026 (v3.314 – v3.319)
 
 ### Neue Funktionen

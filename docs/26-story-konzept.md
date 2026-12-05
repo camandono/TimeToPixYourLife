@@ -14,7 +14,7 @@
 | Etappe | Inhalt | Status | Version | Bemerkung |
 |---|---|---|---|---|
 | K | Konzeptdatei (diese Datei), Verlinkung, Regel in `docs/01` | fertig | – | reine Doku, keine Versionsänderung |
-| S1 | Story-Tabelle, Freischaltungen, Migration, Umbenennungen (Magischer Port, Consuetudo IA 13, Pixel Runner) | offen | | |
+| S1 | Story-Tabelle, Freischaltungen, Migration, Umbenennungen (Magischer Port, Consuetudo IA 13, Pixel Runner) | fertig | v3.323 | `STORY_STEPS`, `66-saga.js`, Migration v8, `tests/saga.test.js` |
 | S2 | Intro Kapitel 0 (B1, B2) | offen | | |
 | S3 | Updates am Retro-PC, Updater, Wiedergabe (B3) | offen | | |
 | S4 | Trojaner, Fehl-Update, Port (B4) | offen | | |
@@ -300,6 +300,8 @@ Kennzeichnung: **Runde 1** = jetzt bauen · **Runde 2** = als Nächstes, noch ni
 
 ### 7.2 Weitere Befunde
 
+> Stand vor v3.323. Seit S1 sind Namen und Freischaltungen umgestellt (siehe Changelog v3.323).
+
 - **Namen heute:** Der Retro-PC trägt die Plakette „PX 286“ (`69-retro-pc.js`, `docs/18`). Die Update-Texte sagen „PIXEL-OS 1.0“. Das Tor heißt in der Oberfläche „Magisches Tor“ (`65-welt-portal.js`), der Ausflug „Magische Tür“ (u. a. `65-welt-ausflug.js`).
 - **Freischaltungen heute:** `portalUnlocked()` ab Update 1, `saverUnlocked()` ab `S.fw.ver >= 2`, `pxyUnlocked()` gibt immer `true` zurück.
 - **Zwei ähnliche Spielnamen:** „Pixel-Hopser“ (App-Spiel `doodle`) und „PIXEL HOPPER“ (PXY-Spiel `pixel-hopper`). Nur das PXY-Spiel wird zu „Pixel Runner“.
@@ -350,3 +352,7 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 | O5 | Basis: Die Arbeit setzt auf dem Stand der noch nicht gemergten Minispiel-Überarbeitung (v3.322) auf. Wird die vorher geändert, muss nachgezogen werden. | Hinweis |
 | O6 | `docs/23-patch-abbau.md` fehlt im Repo, obwohl der Changelog sie nennt | Hinweis |
 | O7 | Ausbruch für normale Spieler (Kapitel 5) | bewusst nur DEV, später entscheiden |
+| O8 | Übergang bis S4: Update 2 installiert vorerst normal und öffnet dabei den Port (Text „Update 2 hat eine Lücke ins System gerissen“). Das Scheitern bei 99 % mit Trojaner-Szene kommt in S4. | Hinweis (S1) |
+| O9 | Schreibweise: Die App zeigt „PIXEL-OS“ (mit Bindestrich, Pixelschrift), das Konzept sagt „Pixel OS“. Vorschlag: in der Oberfläche „PIXEL-OS“ lassen und nur das Konzept angleichen. | offen |
+| O10 | Spieler mit Update 1 hatten den Port schon. Bei ihrem Update 2 läuft später (S4) trotzdem die Trojaner-Szene, der Port ist dann schon offen. | Hinweis (S1) |
+| O11 | Retro-PC im Querformat: Die untere Leiste mit der Plakette liegt außerhalb des Bildes (war schon vor v3.323 so). | offen |

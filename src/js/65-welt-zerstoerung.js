@@ -1,5 +1,5 @@
 /* ================= ZERSTÖRUNG DRAUSSEN „PIXEL-CHAOS“ (v3.242, Wunsch von Andi 30.11.2026) =================
-   Idee wie bei den Strichmännchen-Videos (Figur gegen den Bildschirm): Ist die Magisches Tor an und das Pixelmonster draußen, und
+   Idee wie bei den Strichmännchen-Videos (Figur gegen den Bildschirm): Ist der Magische Port an und das Pixelmonster draußen, und
    du lässt die App eine Weile in Ruhe (CZ_CFG.idleMs ohne Berührung), fängt es an, den GANZEN Bildschirm auseinanderzunehmen –
    Schritt für Schritt immer wilder: mit dem Messer Knöpfe durchschneiden, Schrauben lösen, Bomben zünden, eine Energiewelle
    abfeuern, Feuer legen, mit Wasser löschen, Farben klauen, Ranken wachsen lassen, Blitze, Schwerelosigkeit, Graffiti.
@@ -375,4 +375,4 @@ if (typeof WALK_EXTRA !== 'undefined') {
 }
 ACHIEVEMENTS.push(['chaos1', 'Totales Chaos', 'Du warst kurz weg – und dein Pixelmonster hat den Bildschirm zerlegt', s => (s.stats.chaos || 0) >= 1],
   ['chaos5', 'Aufräum-Profi', '5× das Chaos mit einem Tipp wieder heil gemacht', s => (s.stats.chaosFix || 0) >= 5]);
-FAQ.push(['Mein Pixelmonster macht draußen alles kaputt!', 'Keine Sorge, das ist nur Spaß und nur Optik: Ist das Magische Tor offen und du lässt die App eine Weile liegen, wird deinem Pixelmonster langweilig. Dann schneidet es Knöpfe durch, zündet kleine Bomben, feuert eine Energiewelle ab, schlitzt mit dem Laserschwert einen glühenden Riss in den Bildschirm, ruft Meteoriten, dreht sich zum Wirbelsturm, legt Feuer und löscht mit Wasser, klaut Farben … Tipp einfach irgendwo hin – alles spult sich zurück und ist wieder ganz normal, nichts ist wirklich kaputt. Abschalten: Einstellungen → „Chaos draußen“.']);
+FAQ.push(['Mein Pixelmonster macht draußen alles kaputt!', 'Keine Sorge, das ist nur Spaß und nur Optik: Ist der Magische Port offen und du lässt die App eine Weile liegen, wird deinem Pixelmonster langweilig. Dann schneidet es Knöpfe durch, zündet kleine Bomben, feuert eine Energiewelle ab, schlitzt mit dem Laserschwert einen glühenden Riss in den Bildschirm, ruft Meteoriten, dreht sich zum Wirbelsturm, legt Feuer und löscht mit Wasser, klaut Farben … Tipp einfach irgendwo hin – alles spult sich zurück und ist wieder ganz normal, nichts ist wirklich kaputt. Abschalten: Einstellungen → „Chaos draußen“.']);

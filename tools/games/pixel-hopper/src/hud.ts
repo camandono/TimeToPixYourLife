@@ -89,7 +89,7 @@ export class Hud {
   }
 
   title(sub: string) {
-    return `<div class="ph-title"><b>PIXEL HOPPER</b><i>${esc(sub)}</i></div>`;
+    return `<div class="ph-title"><b>PIXEL RUNNER</b><i>${esc(sub)}</i></div>`;
   }
 
   menu(title: string, items: MenuItem[], sel: number, hint = '', opts: { top?: string; bottom?: boolean } = {}) {

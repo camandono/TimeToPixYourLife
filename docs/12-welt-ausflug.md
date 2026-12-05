@@ -1,20 +1,20 @@
-# Welt-Ausflug „Magische Tür“ (v3.172 Prototyp · v3.177 „Leben draußen“ · v3.178 Szenen, Fenster, Enterhaken · v3.179 Golf, DEV-Reiter)
+# Welt-Ausflug „Magischer Port“ (v3.172 Prototyp · v3.177 „Leben draußen“ · v3.178 Szenen, Fenster, Enterhaken · v3.179 Golf, DEV-Reiter)
 
-Ausflug-Variante ohne Reise: Das Pixelmon öffnet eine magische Tür im Zimmer, geht hinaus und bewegt sich als kleine Figur **frei in der App** (alle Reiter, auch auf offenen Fenstern), bis die Tür geschlossen wird – spätestens nach **10 Minuten**. Es beschäftigt sich selbst, nutzt sinnvolle Stehpunkte und **stört die Bedienung nie** (Quests abhaken, scrollen, tippen geht ganz normal).
+Ausflug-Variante ohne Reise: Das Pixelmon öffnet ein Magischer Port im Zimmer, geht hinaus und bewegt sich als kleine Figur **frei in der App** (alle Reiter, auch auf offenen Fenstern), bis die Tür geschlossen wird – spätestens nach **10 Minuten**. Es beschäftigt sich selbst, nutzt sinnvolle Stehpunkte und **stört die Bedienung nie** (Quests abhaken, scrollen, tippen geht ganz normal).
 
 Code: `src/js/65-welt-ausflug.js` · Stil: `src/css/65-welt-ausflug.css` · Einhängepunkte siehe unten.
 
 ## So bedient man es
-1. **Erleben → AUSFLUG** öffnen. Oben steht die Karte **🚪 MAGISCHE TÜR** (kostet nichts, zählt nicht als Reise, keine Energie).
+1. **Erleben → AUSFLUG** öffnen. Oben steht die Karte **🌀 MAGISCHER PORT** (kostet nichts, zählt nicht als Reise, keine Energie).
 2. Im Zimmer erscheint rechts die Tür (materialisiert, schwingt auf). Das Pixelmon geht hin, winkt und verschwindet hinein.
 3. Draußen streift eine **halb so große** Figur umher. Sie ist **nicht antippbar** (Tipps gehen an die App darunter); kommt der Finger nah, hüpft sie zur Seite. **Ausnahme (v3.239):** ca. 0,4 s ruhig draufhalten = **hochnehmen**, siehe „Hochnehmen & Werfen“.
 4. **Schließen-Knopf** im Zimmer (Tür-Symbol unter der Menüleiste, rechts; darunter ein Balken mit der Restzeit, blinkt in der letzten Minute). Alternativ Ausflug-Fenster → „Tür jetzt schließen“ oder Ablauf der 10 Minuten.
 5. Das Pixelmon springt zur Tür zurück, kommt ins Zimmer, die Tür schließt sich und löst sich auf. Belohnung: **Laune +10**, bei ≥ 2 Min. **Freundschaft +1**, `S.stats.walks` +1, Ereignis `walk`.
 
-## Magisches Tor (v3.258, ersetzt die Holztür)
+## Magischer Port (v3.258, ersetzt die Holztür)
 - Datei `65-welt-portal.js`. Zimmer: `walkPortalDraw(ctx, open, t)` zeichnet das Tor im Pixel-Stil (Mitte `PORTAL_POS`, Tipp-Bereich bleibt `WALK_DOOR`), `walkRoomPetAt` zieht das Pixelmonster als Spirale hinein bzw. lässt es herauspurzeln.
 - Draußen: `walkPortalArrive` öffnet ein echtes Tor über einer freien Fläche (Zustand `portal`), das Pixelmonster fällt heraus und wächst dabei kurz (`walkPortalPopScale`). Heimweg: `walkPortalLeave` öffnet das Tor neben ihm (Zustand `suck`, `walkPortalSuckDraw`), danach Phase `enter` im Zimmer.
-- Freischaltung `portalUnlocked()` (PIXEL-OS 1.0, Entwicklermodus, oder schon einmal draußen gewesen), `portalOn()` beachtet zusätzlich den Schalter „Magisches Tor“. Start: Knopf „Tor“ unter dem Display oder Ausflug-Fenster. Freischalt-Fenster `portalUnlockShow()` nach Update 1.0.
+- Freischaltung `portalUnlocked()` (PIXEL-OS 1.0, Entwicklermodus, oder schon einmal draußen gewesen), `portalOn()` beachtet zusätzlich den Schalter „Magischer Port“. Start: Knopf „Port“ unter dem Display oder Ausflug-Fenster. Freischalt-Fenster `portalUnlockShow()` nach Update 1.0.
 
 ## Ablauf (Phasen in `_wk.phase`)
 | Phase | Wo | Was |
@@ -140,7 +140,7 @@ Solange `S.walk` gesetzt ist: `pfxCanRun()` = false, `lifeBusy()` = true (keine 
 - Nicht auf einem echten Gerät getestet: Tempo, Größe (`k` = halbe LCD-Skala, 2–4) und Sprungweiten bitte mit dem Auge prüfen.
 - Einfaches Wegfinden (gierig in Richtung Tür, sonst Zauber-Hüpfer); keine Wände, keine Leitern.
 - Figur ist nicht gespiegelt (wie im Zimmer, Blickrichtung über `turn`). Eigene Ausflug-Sounds folgen mit dem Soundkatalog (Konzept B).
-- ✅ v3.187: Hilfe/FAQ, Hinweis beim ersten Mal, Einstellung „Magische Tür“ zum Ausblenden, Erfolge (Durch die Tür, Weltenbummler, Einlochen!, Kletterass). Offen: Test auf dem echten Handy.
+- ✅ v3.187: Hilfe/FAQ, Hinweis beim ersten Mal, Einstellung „Magischer Port“ zum Ausblenden, Erfolge (Durch die Tür, Weltenbummler, Einlochen!, Kletterass). Offen: Test auf dem echten Handy.
 - Tests: `tests/walk.test.js` (ohne jsdom: feste Aktionsliste, Tabu-Logik, nichts abfangen außer beim Halten, Jubel-Hook, Hochnehmen/Wurfgeschwindigkeit, Hindernis-Physik, neue Stehpunkte). v3.177 zusätzlich im Handy-Format (393×852, Touch) in Chrome geprüft: Laufen, Verstecken, Fenster, Quest-Reiter, Abhaken, Ausweichen, Scrollen, Heimkehr.
 - Nächster Schritt: Golf als Beschäftigung (Konzept E, `docs/13-…`).
 - Ideen: Münzen/Souvenirs finden, Besucher treffen, Wetter draußen, Golf (geplant, E).

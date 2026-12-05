@@ -1,7 +1,7 @@
 /* ================= ZUFALLS-TAKT & STOPP-KNOPF (v3.226) =================
    Wunsch von Andi: Alle Animationen (außer Bluescreen und Virus-Wurm) dürfen auch einfach so ab und zu laufen – etwa alle
    15–30 Minuten eine. Was läuft, hängt davon ab, wo das Pixelmonster gerade ist:
-     draußen (Magisches Tor)  → eine Außen-Animation (WALK_EXTRA, 65-welt-extras.js)
+     draußen (Magischer Port)  → eine Außen-Animation (WALK_EXTRA, 65-welt-extras.js)
      Pixel-Reiter (drinnen)  → ein Display-Effekt oder eine Alltagsszene (Katalog DEV_PIXEL_CONTENT, Gruppen display/alltag)
      anderer Reiter          → die Reiter-Animation dieses Reiters (RA_DEFS, 67-reiter-anim.js)
    Nie, solange ein Fenster offen ist, du gerade tippst (15 s), das Pixelmonster schläft oder die Vorrang-Regel es verbietet.
@@ -43,7 +43,7 @@ function rndTick(force) {
 }
 setInterval(() => { try { rndTick(false); } catch (e) { logErr('rnd:tick', e); } }, RND_CFG.checkMs);
 /* v3.258 WILD-Modus (Einstellungen → Pixelmonster → Lebendigkeit „Wild“): Test „kein Stillstand“ – man ist nur kurz in der App,
-   also läuft dauernd etwas. Öfter prüfen (alle 3 s), und ist das Magische Tor frei, geht das Pixelmonster nach kurzer Ruhe von selbst
+   also läuft dauernd etwas. Öfter prüfen (alle 3 s), und ist der Magische Port frei, geht das Pixelmonster nach kurzer Ruhe von selbst
    hinaus (dort zerstört es nach wenigen Sekunden, siehe CZ_WILD in 65-welt-zerstoerung.js). */
 function wildOn() { return !!(S && S.settings && S.settings.lifeFx === 'wild' && rndOn()); }
 setInterval(() => { try {

@@ -18,7 +18,7 @@ Der Spieler erledigt **Quests** (echte Gewohnheiten) → bekommt Münzen und XP 
 | Arena | Gegner = schlechte Gewohnheiten, Rundenkampf | `45-*` | `docs/22` |
 | Erfolge | `ACHIEVEMENTS`, Prüfung bei Änderungen (`checkAch`) | `13`, `72`, `83` | – |
 | Minispiele | 5 Spiele mit gemeinsamem Spiel-Kern | `85-*` | `docs/24` |
-| Ausflug / Welt | Magisches Tor, Spielzeug draußen, Zerstörung | `65-*` | `docs/12` |
+| Ausflug / Welt | Magischer Port, Spielzeug draußen, Zerstörung | `65-*` | `docs/12` |
 | Fokus | Timer sperrt Pflege/Spiele, XP und Münzen am Ende | `85-view-games.js` | `docs/09` |
 
 ## 3. Minispiele (Kurzfassung, Details in `docs/24-minispiele.md`)

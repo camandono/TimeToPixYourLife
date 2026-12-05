@@ -191,7 +191,7 @@ function pfxCanRun() {
 function pfxStart(id, opts = {}) {
   const def = PFX_DEFS[id]; if (!def) return false;
   if (opts.source !== 'game' && !S.dev) { toast('Nur im Entwicklermodus.'); return false; }
-  if (S.walk) { toast('🌀 Während des Spaziergangs ruhen die DEV-Animationen – erst das magische Tor schließen.'); return false; }
+  if (S.walk) { toast('🌀 Während des Spaziergangs ruhen die DEV-Animationen – erst den Magischen Port schließen.'); return false; }
   if (!pfxCanRun()) { toast('Dafür braucht es ein wach geschlüpftes Pixelmonster im Pixel-Reiter.'); return false; }
   if (typeof devAnyAnimationActive === 'function' && devAnyAnimationActive()) { toast('Bitte erst die laufende Animation beenden.'); return false; }
   if (_pfx && _pfx.source === 'game') pfxEnd('interrupt'); // automatisches Pixelmon-Leben macht Platz (DEV-Test oder neues Spielverhalten)

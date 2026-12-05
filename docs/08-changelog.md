@@ -4,6 +4,17 @@
 
 ---
 
+## v3.323 – Story S1: Story-Tabelle, neue Freischaltungen, Magischer Port (05.12.2026)
+
+- **Story-Tabelle** `STORY_STEPS` (`66-pixel-update.js`) ist jetzt die einzige Quelle für Stufen (2/4/6/8/9), Programmcode (10–50), Datenträger-Preis (80–250) und Freischaltung der fünf Pixel-Updates. `FW_STAGES`, `FW_NEED`, `FW_PRICE` werden daraus abgeleitet; ein Zwischenupdate ist eine Zeile mehr (Test). Werte unverändert.
+- **Neue Datei `66-saga.js`:** `storyUnlocked(key)` – eine Stelle für alle Freischaltungen, `sagaState()`, `sagaOnInstall(n)`.
+- **Neue Zuordnung** (Konzept `docs/26-story-konzept.md`): Update 1 → Bildschirmschoner (vorher Update 2), Update 2 → Magischer Port (vorher Update 1; ab S4 als Trojaner-Szene), Update 3 → PXY (vorher immer da), Update 4 → 3DPX (vorher immer da). Die Update-Vorschau verrät Update 2 nicht mehr (Überraschung).
+- **Spielstand:** neues Objekt `S.saga`, Migration v8, `SCHEMA_V` 8. Bestehende Spieler verlieren nichts: Port bleibt offen, wenn sie ihn hatten; PXY und 3DPX bleiben, wenn sie sie schon geöffnet oder gespielt haben; das künftige Intro wird übersprungen.
+- **Namen:** „Magische Tür“/„Magisches Tor“ heißt überall **„Magischer Port“** (Knopf „Port“), die Plakette am Retro-PC **„Consuetudo IA 13“** statt „PX 286“, das PXY-Spiel **„Pixel Runner“** statt „Pixel Hopper“ (ID `pixel-hopper` bleibt, Rekorde bleiben). Interne Namen (`portal*`, `walk*`) unverändert.
+- **Tests:** neu `tests/saga.test.js` (Tabelle, Zwischenupdate, Freischaltungen, Installation, 4 Altstände, neuer Stand, Namen); `bildschirmschoner` und `pxy-konsole` an die neue Zuordnung angepasst.
+
+---
+
 ## v3.322 – Zweite Prüfrunde: Listener-Leck beim Kuscheln behoben (05.12.2026)
 
 - **Fehler behoben – Kuscheln** (`61-training-cuddle.js`, `cuddleRun`): Jede Kuschel-Runde hängte einen `mouseup`-Listener an `window`, der nie entfernt wurde. Er meldet sich jetzt beim ersten `mouseup` nach dem Schließen des Fensters ab. Neuer Test `tests/listener-lecks.test.js` (ohne Korrektur: 3 Listener nach 3 Runden, mit Korrektur: 0).

@@ -11,7 +11,7 @@
      dev     80  DEV-Testpult-Animation, verrückte DEV-Ereignisse, Bluescreen
      update  70  Pixel-Update (Brennen, Einstecken, Installieren)
      polaroid 60 Sofortbild-Überraschung
-     walk    50  Magisches Tor / Ausflug (inkl. Golf und Szenen draußen)
+     walk    50  Magischer Port / Ausflug (inkl. Golf und Szenen draußen)
      effect  40  Display-Effekt im Spiel (99-pixel-lifefx.js)
      scene   30  Alltagsszene (Pixelmon-Leben, Spur 1, kind 'animation')
      reaction 20 Reaktion (Spur 1–2)

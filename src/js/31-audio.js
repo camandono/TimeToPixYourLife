@@ -82,7 +82,7 @@ function sfxPlay(n) {
     case 'wee': tone(500, 0.35, 'triangle', 0, sfxGain, 0.16, 500, 1); break; // Mini-UFO
     case 'drum': noise(0.09, 0, 0.16); tone(140, 0.12, 'triangle', 0, sfxGain, 0.3, -60); break; // Trommel
     case 'swoosh': noise(0.18, 0, 0.1); tone(300, 0.2, 'triangle', 0, sfxGain, 0.15, 700); break;
-    case 'portal': noise(0.6, 0, 0.05); tone(110, 0.7, 'sawtooth', 0, sfxGain, 0.06, 160, 1); tone(440, 0.5, 'triangle', 0.15, sfxGain, 0.08, 500); break; // v3.257 Magisches Tor: Knistern, tiefes Brummen, aufsteigender Ton
+    case 'portal': noise(0.6, 0, 0.05); tone(110, 0.7, 'sawtooth', 0, sfxGain, 0.06, 160, 1); tone(440, 0.5, 'triangle', 0.15, sfxGain, 0.08, 500); break; // v3.257 Magischer Port: Knistern, tiefes Brummen, aufsteigender Ton
     case 'gasp': tone(700, 0.08, 'square', 0, sfxGain, 0.25, 500); tone(1200, 0.12, 'p25', 0.08, sfxGain, 0.2, -200); break;
     case 'hmm': tone(330, 0.16, 'triangle', 0, sfxGain, 0.2, 60); tone(440, 0.12, 'triangle', 0.18, sfxGain, 0.2, 90); break;
     case 'grr': tone(110, 0.28, 'sawtooth', 0, sfxGain, 0.22, -20, 1); break;
@@ -118,7 +118,7 @@ function sfxPlay(n) {
     case 'burp': tone(118, 0.34, 'sawtooth', 0, sfxGain, 0.2, -50); tone(92, 0.2, 'square', 0.12, sfxGain, 0.12, -20); noise(0.18, 0.04, 0.06); break; // Rülpser (Virus-Wurm)
     case 'splat': noise(0.07, 0, 0.16); tone(210, 0.07, 'square', 0, sfxGain, 0.12, -150); break; // Schleimtropfen
     case 'switch': tone(1800, 0.02, 'square', 0, sfxGain, 0.2); tone(900, 0.03, 'square', 0.035, sfxGain, 0.16); break; // v3.181 Lichtschalter: Klick-Klack
-    case 'creak': tone(140, 0.55, 'sawtooth', 0, sfxGain, 0.08, 90, 1); tone(210, 0.35, 'triangle', 0.25, sfxGain, 0.06, -60); break; // v3.181 Tür knarrt (Magisches Tor)
+    case 'creak': tone(140, 0.55, 'sawtooth', 0, sfxGain, 0.08, 90, 1); tone(210, 0.35, 'triangle', 0.25, sfxGain, 0.06, -60); break; // v3.181 Tür knarrt (Magischer Port)
     case 'water': for (let i = 0; i < 5; i++) tone(700 + Math.random() * 500, 0.05, 'sine', i * 0.07, sfxGain, 0.12, 300); noise(0.4, 0, 0.05); break; // v3.181 Gießen: Plätschern
     case 'pluck': tone(330, 0.06, 'triangle', 0, sfxGain, 0.2, -120); noise(0.05, 0.02, 0.06); break; // v3.181 Samen in die Erde
     case 'shutter': tone(2600, 0.02, 'square', 0, sfxGain, 0.2); noise(0.06, 0.01, 0.18); tone(1200, 0.03, 'square', 0.06, sfxGain, 0.12); break; // v3.182 Polaroid: Auslöser-Klick

@@ -10,7 +10,7 @@
    v3.183 Reaktionsfoto: Beim ERSTEN Haar-Bild (S.pol.react) und erteilter Kamera-Freigabe fotografiert die Frontkamera heimlich
    dein Gesicht, während sich das Obst-Foto entwickelt. Danach (weggewischt/weggeworfen/gespeichert) kommt es als zweite Karte.
    Im DEV-Pult jedes Mal (zum Testen). Ohne Freigabe: nichts. Bild bleibt auf dem Gerät, gespeichert nur mit „Ins Tagebuch“.
-   Auch DRAUSSEN (Magisches Tor): dieselben PFX-Defs laufen über walkScene() auf der Figur-Fläche (polStartOutside), danach dieselbe Karte.
+   Auch DRAUSSEN (Magischer Port): dieselben PFX-Defs laufen über walkScene() auf der Figur-Fläche (polStartOutside), danach dieselbe Karte.
    Datei heißt 99-…, weil sie PFX_DEFS (99-dev-pixel-fx.js) schon beim Laden braucht. */
 const POL_CFG = { chance: .04, itchShare: .35, minFun: 55, hours: [8, 22] };
 let _pol = null;   // laufender Ablauf: { kind, cam, shot, flashed, ready, img, cap }

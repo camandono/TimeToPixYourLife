@@ -6,7 +6,7 @@
    v3.209: Reiter „🎬 Reiter“ (Reiter-Animationen) und „🧰 System“ (Update/Virus/Wurm, Polaroid, Test-Wetter, Pult-Einstellungen). Läuft etwas, wird
    das Fenster fast unsichtbar und durchlässig (.ghost, abschaltbar), der DEV-Knopf wird zu „■ STOPP“. „_“ klappt das Fenster ein.
    v3.272: Reiter „Draußen“ zeigt oben den Block „Battle Engine“ (Fernbedienung öffnen · Alles heil); alle Kampf-/Zerstörungsaktionen (zap, bazooka, cz_*, chaos) stehen darunter als Kacheln.
-   v3.179: Reiter „Draußen“ – Beschäftigungen der Magischen Tür (65-welt-ausflug.js: walkDevList/walkDevGo), nicht im Katalog. */
+   v3.179: Reiter „Draußen“ – Beschäftigungen des Magischen Ports (65-welt-ausflug.js: walkDevList/walkDevGo), nicht im Katalog. */
 let _devPixelMenuLaunching = false;
 const DEV_PULT = { tab: 'display', last: null };
 function devPultShort(title) { return String(title).replace(/^Alltag · /, '').replace(/ · .*$/, '').replace(/\s*\(alt.*\)$/, ''); }

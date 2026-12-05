@@ -3,7 +3,7 @@ const SPR = {
 bridge:["..........","..........","..........","kkkkkkkkkk","k22w22222k","kkkkkkkkkk","k33k..k33k","k11k..k11k","k11k..k11k","kkkk..kkkk"], /* v3.309 Stick Bridge: Stock als Brücke zwischen zwei Inseln (1 Erde, 2 Stock, 3 Gras) */
 rucksack:["....kkkk....","...k....k...",".kkkkkkkkkk.","k11w1111111k","k1w11111112k","k2222332222k","k1111331111k","k1kkkkkkkk1k","k1k232322k1k","k1k223222k1k","k1kkkkkkkk1k","k1111111111k",".kkkkkkkkkk."], /* v3.262 Rucksack (Andi): Griff, Klappe mit Schnalle (3), Vordertasche mit Herz – 1 Stoff, 2 Schatten, 3 Akzent */
 saver:["1111111111","1222222221","12w2222321","1222222221","1223w22221","1222222w21","1222222221","1111111111","...1111...","..111111.."], /* v3.265 Bildschirmschoner: Monitor (1) mit dunklem Schirm (2), Glitzer (3/w) */
-portal:["...1331...",".13222231.",".32222223.","1222332221","3223ww3223","3223ww3223","1222332221",".32222223.",".13222231.","...1331..."], /* v3.257 Magisches Tor: Funkenring (1/3) um dunklen Wirbel (2) */
+portal:["...1331...",".13222231.",".32222223.","1222332221","3223ww3223","3223ww3223","1222332221",".32222223.",".13222231.","...1331..."], /* v3.257 Magischer Port: Funkenring (1/3) um dunklen Wirbel (2) */
 fussball:["..kkkkkk..",".kww11wwk.","kwww11wwwk","k1wwwwww1k","k1ww11ww1k","kww1111wwk","kwww11wwwk",".k1wwww1k.","..kkkkkk..",".........."], /* v3.257: klarer Fußball (Flicken oben, Mitte, Seiten, unten) */
 schwamm:["..........",".kkkkkkkk.",".k1w1111k.",".k1211211k",".k1112111k",".k2111121k",".k1121111k",".k3333333k",".kkkkkkkk.",".........."],
 tshirt:["..kk..kk..",".k11kk11k.","k11111111k","kk111111kk",".k111111k.",".k11w111k.",".k1w2w11k.",".k111111k.",".kkkkkkkk.",".........."],

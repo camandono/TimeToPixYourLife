@@ -34,7 +34,7 @@ Der Quellcode in `src/` wird von `scripts/build.js` zu **einer** Datei `www/inde
 | `40–46` | UI + Hauptansichten: UI-Helfer, Spiellogik, Kopf/Navigation, Monster-, Quest-, Arena-Ansicht, Deko & Extras |
 | `50–54` | Statistik, Tagebuch, Schrittzähler, Garten, Lebenskalender, Backup & Widget |
 | `60–64` | Fokus-Modus, Snake, Tricks/Kuscheln, Sprechblasen, Tagebuch-Sperre, Finanzen, Wetter, Hilfe, Berechtigungen, Sounds |
-| `65` | Außenwelt (Magisches Tor, Spielzeug, Battle Controller, Portal) und Zerstörung: 8 Bausteine `65-welt-zerstoerung-*.js` + Ablauf `65-welt-zerstoerung.js` |
+| `65` | Außenwelt (Magischer Port, Spielzeug, Battle Controller, Portal) und Zerstörung: 8 Bausteine `65-welt-zerstoerung-*.js` + Ablauf `65-welt-zerstoerung.js` |
 | `70–76` | Nachträgliche Erweiterungen/Patches (in Reihenfolge belassen!) |
 | `78` | Neue Wesen Mondfuchs + Mega-Roboter (`78-wesen-fuchs-robo.js`, v3.162), Dino + Häufchen (`78-wesen-urzeit-haufen.js`, v3.302) |
 | `80–89` | Ansichten: Shop, Mehr, Aussehen-Editor, Statistik/Geld/Erfolge, Einstellungen, Spiele, Lebenszyklus, Entwickler |

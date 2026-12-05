@@ -70,3 +70,9 @@
 
 **14:30 Start.** Arbeitsbranch `claude/project-thread-7pt0pj` auf Basis der Minispiel-Überarbeitung (`claude/project-thread-p5qhj8`, v3.322), weil sich das Gameboard mit `GAME_META`/`S.gameStats` überschneidet.
 **K – Konzeptdatei:** `docs/26-story-konzept.md` angelegt (Nummer 26, da 24/25 belegt): Bestand, Entscheidungen, Story, Technik, Animationen, Clean-Quests, Gameboard, vollständige Ideenliste, Status-Tabelle, Fertig-Kriterien, Abgleich mit dem Code, Offene Punkte. Verlinkt in `docs/00`, `docs/README.md`; Regel in `docs/01` §8 ergänzt. Reine Doku, keine Versionsänderung. Lint grün.
+
+### S1 – Story-Tabelle, Freischaltungen, Migration, Namen (v3.323, ~15:20)
+1. S1 · 2. 05.12.2026 · 3. neu `src/js/66-saga.js`, `tests/saga.test.js`; geändert `66-pixel-update.js`, `30-state.js`, `43-view-pet.js`, `65-welt-portal.js`, `67-bildschirmschoner.js`, `67-pxy-konsole.js`, `67-pxy-spiele.js`, `69-retro-pc.js`, `src/games/pixel-hopper/game.js` (+ Quelle in `tools/games/pixel-hopper`), Texte in ~25 Dateien, Doku
+4. Stufen und Freischaltungen verteilt, PXY/3DPX immer an, alte Namen. 7. `STORY_STEPS`, `storyUnlocked`, `S.saga`, Migration v8, Umbenennungen. 8. D-009.
+9. Neue Spieler bekommen Schoner/Port/PXY/3DPX erst mit Update 1/2/3/4; bestehende behalten alles. Update 2 öffnet bis S4 den Port ohne Trojaner-Szene.
+10. `npm run verify` 604/604 grün; Plakette im Retro-PC per Playwright bei 360×640, 390×844, 844×390 angesehen. 12. Spiel-Datei `pixel-hopper/game.js` nur im Text geändert (nicht neu gebaut, damit sich der Rest nicht ändert).

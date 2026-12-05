@@ -127,7 +127,7 @@ const QUEST_DISC = 8, QUEST_DISC_DAY = 30;
 function questDiscToday(k = dkey()) { return (S.habits || []).reduce((n, h) => n + ((h.rew && h.rew[k] && h.rew[k].list) || []).reduce((m, e) => m + (e.disc || 0), 0), 0); }
 function grantHabit(h, isPlus) {
   if (typeof lifeQuestNote === 'function') lifeQuestNote(h); // v3.159: Spruch passend zur Kategorie (sobald du beim Pixelmon bist)
-  if (typeof walkCheer === 'function') walkCheer(); // v3.177: Pixelmonster draußen (Magisches Tor) jubelt mit
+  if (typeof walkCheer === 'function') walkCheer(); // v3.177: Pixelmonster draußen (Magischer Port) jubelt mit
   const k = dkey(), p = S.pet; h.rew = h.rew || {}; h.undo = h.undo || {};
   const R = h.rew[k] = h.rew[k] || {xp: 0, coins: 0, n: 0, list: []}; R.list = R.list || [];
   const u = h.undo[k] && h.undo[k].length ? h.undo[k].pop() : null;

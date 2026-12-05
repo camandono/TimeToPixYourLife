@@ -65,7 +65,7 @@ test('Schalter: Reflex Standard an (`!== false`), aus per Einstellung oder „An
   assert.equal(load().api.pxyGlareOn(), true);
   assert.equal(load({ pxyGlare: false }).api.pxyGlareOn(), false);
   assert.equal(load({}, { reduced: true }).api.pxyGlareOn(), false);
-  assert.equal(load().api.pxyUnlocked(), true);
+  assert.equal(load().api.pxyUnlocked(), false, 'v3.323: ohne Story-Tabelle gesperrt – Freischaltung über storyUnlocked(\'pxy\'), siehe saga.test.js');
 });
 
 test('Maßstab: Gehäuse passt hinein, Display bekommt ganze Gerätepixel je Pixel-Ebenen-Pixel', () => {

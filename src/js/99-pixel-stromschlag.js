@@ -1,6 +1,6 @@
 /* ================= STROMSCHLAG BEIM LADEKABEL (v3.262, Wunsch von Andi) =================
    Steckst du das Ladekabel ins Handy, bekommt das Pixelmonster einen Stromschlag – im Display (Pixel-Stil) und, wenn es gerade
-   durchs Magische Tor draußen ist, auch draußen (echt gezeichnet: Lichtbögen, Blitzen, Ruß, Rauch).
+   durch den Magischen Port draußen ist, auch draußen (echt gezeichnet: Lichtbögen, Blitzen, Ruß, Rauch).
    Erkennung: Battery Status API (navigator.getBattery, Ereignis chargingchange – „lädt“ wird wahr). Nur bei sichtbarer App,
    höchstens alle 20 s. Ohne diese Schnittstelle passiert einfach nichts.
    Display: PFX_DEFS.stromschlag (Zappeln, Lichtbögen, Blitzlicht, abstehende Haare, danach Ruß und Rauch, benommen).
