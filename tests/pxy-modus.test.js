@@ -141,3 +141,21 @@ test('S6: 3DPX-Knopf erst ab Update 4; nach Update 4 Scan-Szene (einmal, übersp
   a.ev(`updSkip(); null`);
   assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="dpx"]')`), false, 'Wiedergabe: nur WEITER');
 });
+
+/* v3.340 (S7): Finale Kapitel 5 – Story-Szene, Pixel OS 5.0, Ausbruch nur DEV */
+test('S7: nach Update 5 Finale-Szene (Holzpferd-Rätsel, Port leuchtet), einmal, Logbuch „finale“, Ausbruch-Knopf nur im Entwicklermodus', async () => {
+  const a = await app(3);
+  a.ev(`S.fw.ver = 5; S.saga.chapter = 5; S.dev = false; null`);
+  assert.equal(J(a, `STORY_STEPS[4].scene`), 'upd_finale'); assert.equal(J(a, `fwOs(5)`), '5.0');
+  a.ev(`rpcModal(); rpcBootDone(); rpcGo('upd'); _upd.n = 5; _upd.replay = false; null`); await sleep(20);
+  assert.equal(a.ev(`updFinaleScene(false)`), true);
+  assert.match(a.ev(`document.getElementById('rpcscr').textContent`), /PIXEL OS 5\.0[\s\S]*ALLE SYSTEME BEREIT/);
+  assert.equal(a.ev(`updSkip()`), true, 'überspringbar');
+  assert.ok(J(a, 'S.saga.flags.finaleScene') > 0);
+  assert.equal(J(a, `S.saga.log.filter(e => e.k === 'finale').length`), 1, 'Logbuch-Kapitel');
+  assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="ausb"]')`), false, 'kein Ausbruch für normale Spieler');
+  assert.equal(a.ev(`updFinaleScene(false)`), false, 'nur einmal');
+  a.ev(`S.dev = true; _upd.replay = true; updFinaleScene(true); updSkip(); null`);
+  assert.equal(a.ev(`!!document.querySelector('#rpc [data-upd="ausb"]')`), true, 'DEV: Ausbruch-Knopf');
+  assert.equal(J(a, `S.saga.log.filter(e => e.k === 'finale').length`), 1, 'Wiedergabe schreibt nichts');
+});

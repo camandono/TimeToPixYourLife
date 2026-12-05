@@ -4,6 +4,12 @@
 
 ---
 
+## v3.340 – Story S7: Finale Kapitel 5 (05.12.2026)
+
+- Nach der Installation von **Update 5** (einmal, Wiedergabe jederzeit): **PIXEL OS 5.0 · ALLE SYSTEME BEREIT**. Das Holzpferd trabt herein und stellt ein freundliches Rätsel („Es hat einen Port, aber keinen Hafen …“), verrät die Antwort („… dein Handy!“) und trabt hinaus. Hinter dem Pixelmon leuchtet der Port, Pixel steigen auf. Etwa 6,6 s, überspringbar, bei „Bewegung reduzieren“ gleich die Karte.
+- Karte „PIXEL OS 5.0“: Kapitel 5 geschafft. Der **Ausbruch bleibt Entwicklermodus**: nur mit DEV zeigt die Karte „AUSBRUCH (DEV)“. Das Spiel geht danach normal weiter.
+- Logbuch: Kapitel-Einträge „3DPX“ (Update 4) und „Finale“ (Update 5) werden jetzt wirklich geschrieben (Kataloge gab es schon). DEV: „Finale Kapitel 5 (Wiedergabe)“.
+
 ## v3.339 – Story S6: 3D-Scan bei Update 4 (05.12.2026)
 
 - **B10 Scan zu 3D:** Nach der Installation von Update 4 (einmal, Wiedergabe jederzeit) zeigt der Retro-PC „SCANNER · 3D“: Ein Laser läuft über dein Pixelmon, darüber werden die Pixel zu kleinen Würfeln, dann dreht sich die Figur als Voxel-Figur (4 Würfel tief) einmal um sich selbst. Etwa 5 s, überspringbar, bei „Bewegung reduzieren“ gleich die Karte.

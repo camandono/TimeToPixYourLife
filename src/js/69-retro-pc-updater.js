@@ -23,9 +23,9 @@ const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
 };
-const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene, upd_dpx: updDpxScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
+const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene, upd_dpx: updDpxScene, upd_finale: updFinaleScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
 const UPD_FAIL_MS = { stall: 1800, horse: 1300, error: 1600, port: 1700 };   // v3.326 Kapitel 2: 99 % → Holzpferd → Fehler → Port
-const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray', 'scan', 'spin'];
+const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray', 'scan', 'spin', 'ready', 'riddle', 'answer'];
 const _upd = { phase: '', T: [], n: 0, replay: false, chain: false, show: null, after: '' };
 
 function updBusy() { return UPD_BUSY.includes(_upd.phase); }
@@ -99,6 +99,7 @@ function updAct(a, n) {
   if (a === 'saver') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof saverStart === 'function') saverStart(); }, 160); }
   if (a === 'pxy') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof pxyModeSet !== 'function') return; S.ui.tab = 'pet'; pxyModeSet(true); }, 260); }   // v3.337: B5-Karte → PXY-Modus
   if (a === 'dpx') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof dpxOpen === 'function') dpxOpen(); }, 260); }   // v3.339: B10-Karte → 3DPX
+  if (a === 'ausb') { updEnd(); rpcExit(true); return setTimeout(() => { if (S.dev && typeof walkDevGo === 'function') walkDevGo('ausbruch'); }, 260); }   // v3.340: Ausbruch bleibt DEV
   if (a === 'rep') return updReplay(+n);
   if (a === 'port') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof walkStart === 'function' && typeof portalOn === 'function' && portalOn()) walkStart(); }, 200); }
 }
@@ -190,6 +191,7 @@ function updSkip() {
   else if (p === 'sleep' || p === 'float') updSaverEnd();
   else if (p === 'cd' || p === 'tray') updPxyEnd();
   else if (p === 'scan' || p === 'spin') updDpxEnd();
+  else if (p === 'ready' || p === 'riddle' || p === 'answer') updFinaleEnd();
   else if (p === 'stall' || p === 'horse' || p === 'error' || p === 'port') updPortEnd();
   return true;
 }
@@ -316,10 +318,45 @@ function updDpxScene(replay) {
 }
 function updDpxEnd() {
   updClear(); cancelAnimationFrame(_updDpx.raf); _updDpx.raf = 0; _updDpx.px = null; updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
-  if (!replay && typeof sagaState === 'function') { sagaState().flags.dpxScene = now(); save(); }
+  if (!replay && typeof sagaState === 'function') { const G = sagaState(); if (!G.flags.dpxScene && typeof sagaLog === 'function') sagaLog('dpx'); G.flags.dpxScene = now(); save(); }
   sfx('fanfare'); const scr = updScr(); if (!scr) return;
   const go = !replay && typeof storyUnlocked === 'function' && storyUnlocked('dpx');
   scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ 3DPX ✦</b><p>PIXEL OS 4.0 bringt 3DPX: Dein Pixelmon und alle Linien als 3D-Figuren zum Drehen.</p>${go ? '<button type="button" class="updbtn pri" data-upd="dpx">3DPX ÖFFNEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
+  _upd.after = replay ? 'rep' : 'upd';
+  const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
+}
+
+/* ---------- Kapitel 5 „Der Port öffnet sich“ (v3.340, S7): Finale-Szene nach Update 5 ----------
+   PIXEL OS 5.0 meldet „ALLE SYSTEME BEREIT“, das Holzpferd trabt herein und stellt freundlich ein Rätsel, verrät die Antwort,
+   trabt wieder hinaus; hinter dem Pixelmon leuchtet der Port, Pixel steigen auf (Vorgeschmack, kein Ausbruch).
+   ~6,6 s, ÜBERSPRINGEN; Bewegung reduzieren: gleich die Karte. Einmal (S.saga.flags.finaleScene), Logbuch „finale“.
+   Der Ausbruch selbst bleibt Entwicklermodus: nur mit S.dev zeigt die Karte „AUSBRUCH (DEV)“ (walkDevGo('ausbruch')). */
+const UPD_FIN_MS = { ready: 1100, riddle: 3200, answer: 2300 };
+const UPD_RIDDLE = { q: 'RÄTSEL! ES HAT EINEN PORT, ABER KEINEN HAFEN. ES PASST IN DEINE TASCHE – UND EIN GANZES ZUHAUSE PASST HINEIN. WAS IST ES?', a: '… DEIN HANDY! DA WOHNT IHR. BIS BALD, ADMIN.' };
+function updFinaleScene(replay) {
+  const G = typeof sagaState === 'function' ? sagaState() : null;
+  if (!replay && G && G.flags.finaleScene) return false;
+  const scr = updScr(); if (!scr) return false;
+  updClear(); _upd.phase = 'ready'; updBusyUi(true); track('upd_scene', { id: 'finale', replay: replay ? 1 : 0 });
+  scr.innerHTML = `<div class="updm updfin"><span class="rhdr">PX> PIXEL OS 5.0</span><p class="updcdtx">ALLE SYSTEME BEREIT.</p><div class="updfinst"><div class="updport fin" aria-hidden="true"><canvas width="32" height="32"></canvas></div><div class="updfinpet" aria-hidden="true">${rpcPetHtml(56)}</div><img class="updfinh" alt="" src="${typeof trojanIcon === 'function' ? trojanIcon(4) : ''}"><div class="updfinsay" id="updfinsay" role="status"></div><i class="updfinpx" aria-hidden="true"></i></div></div>`;
+  hydrate(scr);
+  if (rpcReduced()) return (updFinaleEnd(), true);
+  rpcPlay(.4, true, 1, () => [523, 659, 784].forEach((f, i) => tone(f, 0.2, 'sine', i * 0.15, sfxGain, 0.06)));
+  const st = scr.querySelector('.updfinst'), say = document.getElementById('updfinsay');
+  updT(() => { _upd.phase = 'riddle'; st.classList.add('horse'); say.textContent = 'HOLZPFERD.EXE: ' + UPD_RIDDLE.q; say.classList.add('on');
+    rpcPlay(.5, false, 1, () => [392, 523, 659].forEach((f, i) => tone(f, 0.06, 'square', i * 0.08, sfxGain, 0.1))); }, UPD_FIN_MS.ready);
+  updT(() => { _upd.phase = 'answer'; say.textContent = 'HOLZPFERD.EXE: ' + UPD_RIDDLE.a; st.classList.add('away', 'glow');
+    updPortAnim(st.querySelector('.updport canvas'), UPD_FIN_MS.answer);
+    rpcPlay(.5, true, 1, () => [330, 440, 554, 659, 880].forEach((f, i) => tone(f, 0.22, 'triangle', i * 0.12, sfxGain, 0.08))); }, UPD_FIN_MS.ready + UPD_FIN_MS.riddle);
+  updT(updFinaleEnd, UPD_FIN_MS.ready + UPD_FIN_MS.riddle + UPD_FIN_MS.answer);
+  return true;
+}
+function updFinaleEnd() {
+  updClear(); updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
+  if (!replay && typeof sagaState === 'function') { const G = sagaState(); if (!G.flags.finaleScene && typeof sagaLog === 'function') sagaLog('finale'); G.flags.finaleScene = now(); save(); }
+  sfx('fanfare'); const scr = updScr(); if (!scr) return;
+  const dev = !!S.dev && typeof walkDevGo === 'function';
+  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PIXEL OS 5.0 ✦</b><p>Kapitel 5 geschafft: Schoner, Port, PXY und 3DPX laufen. Der Port leuchtet weiter … was wohl dahinter wartet?</p><button type="button" class="updbtn pri" data-upd="desk">WEITER</button>${dev ? '<button type="button" class="updbtn" data-upd="ausb">AUSBRUCH (DEV)</button>' : ''}</div></div>`;
   _upd.after = replay ? 'rep' : 'upd';
   const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
@@ -406,6 +443,7 @@ function updDev(a) {
   else if (a === 'updtrojan') go(() => { _upd.n = 2; _upd.replay = true; updInstall(true); });
   else if (a === 'updpxy') go(() => { _upd.n = 3; _upd.replay = true; updPxyScene(true); });   // v3.337 B5
   else if (a === 'upddpx') go(() => { _upd.n = 4; _upd.replay = true; updDpxScene(true); });   // v3.339 B10
+  else if (a === 'updfinale') go(() => { _upd.n = 5; _upd.replay = true; updFinaleScene(true); });   // v3.340 Finale
   else if (a === 'updopen') updOpen();
   return true;
 }

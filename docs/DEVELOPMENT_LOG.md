@@ -103,6 +103,12 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### S7 – Finale Kapitel 5 (v3.340, ~23:40)
+1. S7 · 2. 05.12.2026 · 3. geändert `69-retro-pc-updater.js` (Finale, Logbuch dpx/finale), `69-retro-pc.js` (DEV-Knopf), CSS, `tests/pxy-modus.test.js`
+4. Update 5 hatte keine Szene, Logbuch-Kataloge „dpx“/„finale“ wurden nie geschrieben. 7. Story-Szene ohne Ausbruch, Ausbruch nur als DEV-Knopf.
+9. Neue Szene, nichts fällt weg. Neues Flag `S.saga.flags.finaleScene` (vorhandenes Objekt).
+10. Playwright 390×844, 844×390, 360×640 und reduziert, Bildserien siehe §9.
+
 ### S6 – 3D-Scan bei Update 4 (v3.339, ~23:10)
 1. S6 · 2. 05.12.2026 · 3. geändert `69-retro-pc-updater.js` (B10, `UPD_SCENES.upd_dpx`), `69-retro-pc.js` (DEV-Knopf), CSS, `tests/pxy-modus.test.js`
 4. Update 4 hatte keine Szene, 3DPX-Knopf war schon an Update 4 gekoppelt. 7. Scan als Voxel-Zeichnung auf Canvas (ohne three.js, startet sofort).

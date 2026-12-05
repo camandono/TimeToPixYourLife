@@ -2996,6 +2996,26 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 #rpc .upddpx{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-bottom:40px}
 #rpc .upddpx canvas{width:min(76%,46vh,300px);aspect-ratio:1;height:auto;image-rendering:pixelated;border:1px solid var(--ph);box-shadow:0 0 10px var(--phg)}
 @media (max-height:520px){#rpc .upddpx{padding-bottom:6px}#rpc .upddpx canvas{width:min(60%,52vh)}}
+
+/* v3.340 (S7) Finale Kapitel 5: Holzpferd-Rätsel, Port leuchtet hinter dem Pixelmon */
+#rpc .updfinst{position:relative;flex:1;min-height:0;overflow:hidden}
+#rpc .updport.fin{left:50%;top:auto;bottom:calc(26% - 20px);transform:translateX(-50%);width:150px;height:150px;opacity:0;transition:opacity .5s}
+#rpc .updport.fin canvas{width:150px;height:150px}
+#rpc .updfinst.glow .updport.fin{opacity:1}
+#rpc .updfinpet{position:absolute;left:50%;bottom:26%;width:110px;height:110px;margin-left:-55px;z-index:4}
+#rpc .updfinpet canvas{width:110px;height:110px;image-rendering:pixelated}
+#rpc .updfinst.horse .updfinpet canvas{animation:updscrew .6s steps(2) infinite}
+#rpc .updfinh{position:absolute;left:-70px;bottom:calc(26% + 6px);width:56px;height:48px;image-rendering:pixelated;z-index:5;transition:left 1s steps(10)}
+#rpc .updfinst.horse .updfinh{left:8%}
+#rpc .updfinst.away .updfinh{left:calc(100% + 70px);transform:scaleX(-1)}
+#rpc .updfinsay{position:absolute;left:6%;right:6%;top:8px;z-index:6;padding:8px 10px;border:1px solid var(--ph);background:rgba(1,8,3,.9);box-shadow:0 0 10px var(--phg);font-size:17px;line-height:19px;word-break:normal;overflow-wrap:normal;opacity:0;transition:opacity .25s}
+#rpc .updfinsay.on{opacity:1}
+#rpc .updfinpx{position:absolute;left:50%;bottom:calc(26% + 90px);width:4px;height:4px;margin-left:-2px;opacity:0;z-index:3;background:#ffd23f;
+  box-shadow:-30px 0 #79c8ff,24px -10px #ff8fc3,-12px -24px #8dffc4,36px -30px #ffd23f,-40px -40px #b78cff,8px -50px #fff}
+#rpc .updfinst.glow .updfinpx{animation:updfinpx 1.6s steps(8) infinite}
+@keyframes updfinpx{0%{opacity:0;transform:translateY(20px)}30%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+@media (max-height:520px){#rpc .updport.fin{bottom:4px;width:84px;height:84px}#rpc .updport.fin canvas{width:84px;height:84px}#rpc .updfinpet{bottom:6px;width:64px;height:64px;margin-left:-32px}#rpc .updfinpet canvas{width:64px;height:64px}#rpc .updfinh{bottom:8px}#rpc .updfinsay{left:auto;right:4%;width:46%;font-size:15px;line-height:17px}#rpc .updfinpx{bottom:50px}}
+@media (prefers-reduced-motion:reduce){#rpc .updfinst *{animation:none!important;transition:none!important}}
 /* ===== v3.233 Retro-PC als Vollbild-Bereich „PX-OS“ (69-retro-pc.js) – alles unter #rpc ===== */
 body.rpcopen{overflow:hidden;overscroll-behavior:none}
 #rpc{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#0b0a08;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
@@ -7011,7 +7031,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.339';
+const APP_VERSION = '3.340';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -26803,9 +26823,9 @@ const UPD_DRV = {
   1: ['Lade SCHONER.SYS …', 'Poliere Chrom …', 'Text lernt drehen …', 'Röhre wird müde …', 'Fast fertig …'],
   0: ['Kopiere Dateien …', 'Prüfe Pixel …', 'Ordne Bits …', 'Fast fertig …']
 };
-const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene, upd_dpx: updDpxScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
+const UPD_SCENES = { upd_saver: updSaverScene, upd_pxy: updPxyScene, upd_dpx: updDpxScene, upd_finale: updFinaleScene };   // Freischalt-Szenen nach der Installation (STORY_STEPS[].scene)
 const UPD_FAIL_MS = { stall: 1800, horse: 1300, error: 1600, port: 1700 };   // v3.326 Kapitel 2: 99 % → Holzpferd → Fehler → Port
-const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray', 'scan', 'spin'];
+const UPD_BUSY = ['insert', 'burn', 'eject', 'insert2', 'install', 'reboot', 'sleep', 'float', 'stall', 'horse', 'error', 'port', 'cd', 'tray', 'scan', 'spin', 'ready', 'riddle', 'answer'];
 const _upd = { phase: '', T: [], n: 0, replay: false, chain: false, show: null, after: '' };
 
 function updBusy() { return UPD_BUSY.includes(_upd.phase); }
@@ -26879,6 +26899,7 @@ function updAct(a, n) {
   if (a === 'saver') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof saverStart === 'function') saverStart(); }, 160); }
   if (a === 'pxy') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof pxyModeSet !== 'function') return; S.ui.tab = 'pet'; pxyModeSet(true); }, 260); }   // v3.337: B5-Karte → PXY-Modus
   if (a === 'dpx') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof dpxOpen === 'function') dpxOpen(); }, 260); }   // v3.339: B10-Karte → 3DPX
+  if (a === 'ausb') { updEnd(); rpcExit(true); return setTimeout(() => { if (S.dev && typeof walkDevGo === 'function') walkDevGo('ausbruch'); }, 260); }   // v3.340: Ausbruch bleibt DEV
   if (a === 'rep') return updReplay(+n);
   if (a === 'port') { updEnd(); rpcExit(true); return setTimeout(() => { if (typeof walkStart === 'function' && typeof portalOn === 'function' && portalOn()) walkStart(); }, 200); }
 }
@@ -26970,6 +26991,7 @@ function updSkip() {
   else if (p === 'sleep' || p === 'float') updSaverEnd();
   else if (p === 'cd' || p === 'tray') updPxyEnd();
   else if (p === 'scan' || p === 'spin') updDpxEnd();
+  else if (p === 'ready' || p === 'riddle' || p === 'answer') updFinaleEnd();
   else if (p === 'stall' || p === 'horse' || p === 'error' || p === 'port') updPortEnd();
   return true;
 }
@@ -27096,10 +27118,45 @@ function updDpxScene(replay) {
 }
 function updDpxEnd() {
   updClear(); cancelAnimationFrame(_updDpx.raf); _updDpx.raf = 0; _updDpx.px = null; updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
-  if (!replay && typeof sagaState === 'function') { sagaState().flags.dpxScene = now(); save(); }
+  if (!replay && typeof sagaState === 'function') { const G = sagaState(); if (!G.flags.dpxScene && typeof sagaLog === 'function') sagaLog('dpx'); G.flags.dpxScene = now(); save(); }
   sfx('fanfare'); const scr = updScr(); if (!scr) return;
   const go = !replay && typeof storyUnlocked === 'function' && storyUnlocked('dpx');
   scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ 3DPX ✦</b><p>PIXEL OS 4.0 bringt 3DPX: Dein Pixelmon und alle Linien als 3D-Figuren zum Drehen.</p>${go ? '<button type="button" class="updbtn pri" data-upd="dpx">3DPX ÖFFNEN</button>' : ''}<button type="button" class="updbtn${go ? '' : ' pri'}" data-upd="desk">WEITER</button></div></div>`;
+  _upd.after = replay ? 'rep' : 'upd';
+  const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
+}
+
+/* ---------- Kapitel 5 „Der Port öffnet sich“ (v3.340, S7): Finale-Szene nach Update 5 ----------
+   PIXEL OS 5.0 meldet „ALLE SYSTEME BEREIT“, das Holzpferd trabt herein und stellt freundlich ein Rätsel, verrät die Antwort,
+   trabt wieder hinaus; hinter dem Pixelmon leuchtet der Port, Pixel steigen auf (Vorgeschmack, kein Ausbruch).
+   ~6,6 s, ÜBERSPRINGEN; Bewegung reduzieren: gleich die Karte. Einmal (S.saga.flags.finaleScene), Logbuch „finale“.
+   Der Ausbruch selbst bleibt Entwicklermodus: nur mit S.dev zeigt die Karte „AUSBRUCH (DEV)“ (walkDevGo('ausbruch')). */
+const UPD_FIN_MS = { ready: 1100, riddle: 3200, answer: 2300 };
+const UPD_RIDDLE = { q: 'RÄTSEL! ES HAT EINEN PORT, ABER KEINEN HAFEN. ES PASST IN DEINE TASCHE – UND EIN GANZES ZUHAUSE PASST HINEIN. WAS IST ES?', a: '… DEIN HANDY! DA WOHNT IHR. BIS BALD, ADMIN.' };
+function updFinaleScene(replay) {
+  const G = typeof sagaState === 'function' ? sagaState() : null;
+  if (!replay && G && G.flags.finaleScene) return false;
+  const scr = updScr(); if (!scr) return false;
+  updClear(); _upd.phase = 'ready'; updBusyUi(true); track('upd_scene', { id: 'finale', replay: replay ? 1 : 0 });
+  scr.innerHTML = `<div class="updm updfin"><span class="rhdr">PX> PIXEL OS 5.0</span><p class="updcdtx">ALLE SYSTEME BEREIT.</p><div class="updfinst"><div class="updport fin" aria-hidden="true"><canvas width="32" height="32"></canvas></div><div class="updfinpet" aria-hidden="true">${rpcPetHtml(56)}</div><img class="updfinh" alt="" src="${typeof trojanIcon === 'function' ? trojanIcon(4) : ''}"><div class="updfinsay" id="updfinsay" role="status"></div><i class="updfinpx" aria-hidden="true"></i></div></div>`;
+  hydrate(scr);
+  if (rpcReduced()) return (updFinaleEnd(), true);
+  rpcPlay(.4, true, 1, () => [523, 659, 784].forEach((f, i) => tone(f, 0.2, 'sine', i * 0.15, sfxGain, 0.06)));
+  const st = scr.querySelector('.updfinst'), say = document.getElementById('updfinsay');
+  updT(() => { _upd.phase = 'riddle'; st.classList.add('horse'); say.textContent = 'HOLZPFERD.EXE: ' + UPD_RIDDLE.q; say.classList.add('on');
+    rpcPlay(.5, false, 1, () => [392, 523, 659].forEach((f, i) => tone(f, 0.06, 'square', i * 0.08, sfxGain, 0.1))); }, UPD_FIN_MS.ready);
+  updT(() => { _upd.phase = 'answer'; say.textContent = 'HOLZPFERD.EXE: ' + UPD_RIDDLE.a; st.classList.add('away', 'glow');
+    updPortAnim(st.querySelector('.updport canvas'), UPD_FIN_MS.answer);
+    rpcPlay(.5, true, 1, () => [330, 440, 554, 659, 880].forEach((f, i) => tone(f, 0.22, 'triangle', i * 0.12, sfxGain, 0.08))); }, UPD_FIN_MS.ready + UPD_FIN_MS.riddle);
+  updT(updFinaleEnd, UPD_FIN_MS.ready + UPD_FIN_MS.riddle + UPD_FIN_MS.answer);
+  return true;
+}
+function updFinaleEnd() {
+  updClear(); updBusyUi(false); _upd.phase = 'unlocked'; const replay = _upd.replay;
+  if (!replay && typeof sagaState === 'function') { const G = sagaState(); if (!G.flags.finaleScene && typeof sagaLog === 'function') sagaLog('finale'); G.flags.finaleScene = now(); save(); }
+  sfx('fanfare'); const scr = updScr(); if (!scr) return;
+  const dev = !!S.dev && typeof walkDevGo === 'function';
+  scr.innerHTML = `<div class="updsv end"><div class="updunl"><b>✦ PIXEL OS 5.0 ✦</b><p>Kapitel 5 geschafft: Schoner, Port, PXY und 3DPX laufen. Der Port leuchtet weiter … was wohl dahinter wartet?</p><button type="button" class="updbtn pri" data-upd="desk">WEITER</button>${dev ? '<button type="button" class="updbtn" data-upd="ausb">AUSBRUCH (DEV)</button>' : ''}</div></div>`;
   _upd.after = replay ? 'rep' : 'upd';
   const b = scr.querySelector('.updbtn'); try { b.focus({ preventScroll: true }); } catch (e) { logErr('69u:focus', e); }
 }
@@ -27186,6 +27243,7 @@ function updDev(a) {
   else if (a === 'updtrojan') go(() => { _upd.n = 2; _upd.replay = true; updInstall(true); });
   else if (a === 'updpxy') go(() => { _upd.n = 3; _upd.replay = true; updPxyScene(true); });   // v3.337 B5
   else if (a === 'upddpx') go(() => { _upd.n = 4; _upd.replay = true; updDpxScene(true); });   // v3.339 B10
+  else if (a === 'updfinale') go(() => { _upd.n = 5; _upd.replay = true; updFinaleScene(true); });   // v3.340 Finale
   else if (a === 'updopen') updOpen();
   return true;
 }
@@ -27496,7 +27554,7 @@ function rpcModal() { // Name bleibt (Mehr-Kachel): öffnet jetzt den Vollbild-B
 document.addEventListener('visibilitychange', () => { if (document.hidden) rpcHumStop(); else if (rpcOn() && _rpc.power && !_rpc.booting) rpcHumStart(); });
 
 /* ----- DEV-Pult: jede Animation einzeln startbar ----- */
-function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)') + B('rpc:updpxy', 'CD-Laufwerk-Szene (Wiedergabe)') + B('rpc:upddpx', '3D-Scan-Szene (Wiedergabe)') + B('rpc:updtrojan', 'Fehl-Update + Trojaner + Port (Wiedergabe)')); }
+function rpcDevSec(B, sec) { return sec('RETRO-PC', B('rpc:open', 'Retro-PC öffnen') + B('rpc:boot', 'Einschalten (Punkt, BIOS, Desktop)') + B('rpc:off', 'Ausschalten') + B('rpc:mon', 'Pixelmonster tippt') + B('rpc:fluff', 'Kugel raus, Flusen putzen') + B('rpc:disk', 'Diskette einlegen (Fotoalbum)') + B('rpc:bell', 'Schreibmaschinen-Klingel') + B('rpc:intro', 'Intro „Das leere Gerät“ abspielen (Kapitel 0)') + B('rpc:updopen', 'Updater öffnen') + B('rpc:updburn', 'Update-Szene: Brennen (Wiedergabe)') + B('rpc:updins', 'Update-Szene: Installieren (Wiedergabe)') + B('rpc:updsaver', 'Freischalt-Szene Schoner (Wiedergabe)') + B('rpc:updpxy', 'CD-Laufwerk-Szene (Wiedergabe)') + B('rpc:upddpx', '3D-Scan-Szene (Wiedergabe)') + B('rpc:updfinale', 'Finale Kapitel 5 (Wiedergabe)') + B('rpc:updtrojan', 'Fehl-Update + Trojaner + Port (Wiedergabe)')); }
 function rpcSkipBoot() { if (_rpc.booting) rpcBootDone(); else if (!_rpc.power) { rpcBoot(); rpcBootDone(); } }
 function rpcDev(a) {
   if (a === 'intro') { if (rpcOn()) { _rpc.intro = false; rpcExit(true); } if (typeof introStart === 'function') introStart({replay: true}); return true; }   // v3.324: nur abspielen, Spielstand bleibt
