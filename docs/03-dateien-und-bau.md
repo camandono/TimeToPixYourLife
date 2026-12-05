@@ -247,6 +247,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `84-view-settings.js` | EINSTELLUNGEN |
 | `85-view-games.js` | SPIELE: `startGame`, `gameResult`, `setupGameCanvas` (Pixel-Regen liegt seit v3.316 in `85-spiele-regen.js`) |
 | `85-spiele-kern.js` | v3.315: SPIEL-KERN für alle Minispiele: Sitzung (`gkBegin`/`gkEnd`, `gkNext` statt `requestAnimationFrame`, Doppelstart-Sperre), Bereit-/Pause-Schicht (`gkPause`/`gkResume`, Auto-Pause im Hintergrund), Statistik `S.gameStats` und Medaillen Bronze/Silber/Gold (`GAME_META`, `gkRecord`) |
+| `85-spiele-register.js` | v3.327 (G1): SPIELE-REGISTER aus `GAME_META` + `PXY_GAME_LIST` + `GAME_RETIRED` (`gameRegistry`, `gameReg`), Altdaten-Zuordnung (`GAME_ALIAS`, `gameIdOf`), Auswertung (`gameEvents`, `gameBest`, `gameHistory`, `gamePlays`, `gameBoardData`) |
 | `85-spiele-regen.js` | v3.316: PIXEL-REGEN (`gameCatch`, vorher in `85-view-games.js`): Fangen entlang des Fallwegs (`catchHit`), Tempo-Deckel, Serie mit ×2/×3 (`catchMult`/`catchGain`), Herz als Extraleben |
 | `85-spiele-schnitt-hopser.js` | MINISPIELE (Andis Prototypen, v3.263): Pixel-Schnitt (Fruit-Slice, `gameSlice`) und Pixel-Hopser (Doodle-Hüpfen mit Neigung, `gameDoodle`); Rekorde `S.stats.bestSlice`/`bestDoodle` |
 | `85-spiele-stick-bridge.js` | v3.309: STICK BRIDGE (`gameStickBridge`, ersetzt Pixel-Pong): Stock wachsen lassen, Brücke über den Abgrund, Pixelmon als Läufer mit Camping-Rucksack (`sbPack`/`sbRunner`), Inseln (`sbIsland`), roter „Perfekt“-Punkt; Rekord `S.stats.bestBridge` |

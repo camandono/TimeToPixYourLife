@@ -97,3 +97,9 @@
 10. Playwright hoch/quer/klein/reduziert (Protokoll `docs/26` §9). Behoben: Wortbruch im Paketnamen und Fehlertext, Karte über dem Pixelmonster, quer Karte über dem Port. Zwischendurch hatte ein Hilfsskript die Updater-Datei geleert; aus dem letzten Commit wiederhergestellt und die Änderungen neu eingespielt.
 12. Echtes Handy nicht geprüft. Bestehende Spielstände mit `trojan = true` aus Migration v8 (Update 2 schon drauf) bekommen ab jetzt ebenfalls Besuche (erster nach 10 Minuten).
 
+### G1 – Spiele-Register (v3.327, ~19:00)
+1. G1 · 2. 05.12.2026 · 3. neu `src/js/85-spiele-register.js`, `tests/spiele-register.test.js`; geändert `85-view-games.js` (Ereignis), `67-pxy-spiele.js` (Ereignis, `scoreKind`/`unit`), `85-spiele-kern.js` (Kommentar)
+4. Rekorde nur als `S.stats.bestX`/`S.gameStats` für Minispiele, Ereignis ohne stabile ID. 7. Abgeleitetes Register, einheitliches Ereignis, Zuordnung alter Namen. 8. D-012.
+9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
+10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
+

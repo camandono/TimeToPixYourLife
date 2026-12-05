@@ -46,6 +46,10 @@
 - **Problem:** Andi wünscht `README.md`, `CHANGELOG.md` und `docs/PROJECT_ARCHITECTURE.md` usw.; das Projekt hat bereits nummerierte Doku (`docs/00–25`). Doppelte Inhalte würden auseinanderlaufen.
 - **Lösung:** Die neuen Dateien fassen zusammen und verweisen auf die Detail-Dateien. `docs/08-changelog.md` bleibt das vollständige Versionsarchiv (der Lint prüft dort die Version); `CHANGELOG.md` im Hauptordner fasst zusammen und verweist darauf.
 
+## D-012 – Spiele-Register abgeleitet, Altdaten beim Lesen zuordnen (v3.327)
+- **Problem:** Das Konzept nennt ein `GAME_REGISTRY`; `GAME_META` (Minispiele) und `PXY_GAME_LIST` gibt es schon. Alte Spiel-Ereignisse haben nur einen Titel.
+- **Lösung:** `gameRegistry()` leitet die Einträge aus beiden Listen plus `GAME_RETIRED` ab – ein neues Spiel bleibt ein Eintrag an der gewohnten Stelle. Entfernte Spiele kommen nicht in `GAME_META`, weil dort jeder Schlüssel bei Medaillen, „Allrounder“ und Spiel des Tages zählt. Alte Ereignisse werden beim Lesen über `GAME_ALIAS` zugeordnet statt per Migration: nichts wird umgeschrieben, Fehler in der Tabelle lassen sich später ohne Datenverlust korrigieren.
+
 ## D-011 – Fehl-Update 2 zählt als installiert (v3.326)
 - **Problem:** Das Konzept sagt „S.fw.ver steigt nicht normal“. Bleibt `ver` aber bei 1, wäre Update 2 für immer fällig (Virus nach 3 Tagen) und Update 3 nie erreichbar.
 - **Lösung:** Die Szene läuft als Fehlschlag, im Spielstand gilt Update 2 trotzdem als erledigt (`ver = 2`). Der Unterschied steckt nur in der Anzeige: `fwOsTag()` hängt „· BESCHÄDIGT“ an, Pixel-OS-Version bleibt 1.0 (`STORY_STEPS[1].os`). Port und Trojaner setzt wie bisher `sagaOnInstall`.

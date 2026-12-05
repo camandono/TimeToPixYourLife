@@ -38,6 +38,8 @@ Der Spieler erledigt **Quests** (echte Gewohnheiten) → bekommt Münzen und XP 
 **Spiel des Tages (v3.320):** ein Spiel pro Tag mit Ziel nach Können (70 % des Rekords, Bronze bis Gold); geschafft = +10 Münzen einmal am Tag.
 **Belohnung je Runde:** Münzen (Tagesdeckel 40 über alle Spiele), Laune, XP (Tageslimit für Spiel & Pflege), Freundschaft +2. **Medaillen-Bonus** 5/10/20 Münzen einmalig je Spiel und Stufe.
 
+**Spiele-Register (v3.327):** `gameRegistry()` (`85-spiele-register.js`) fasst App-Spiele (`GAME_META`), PXY-Spiele (`PXY_GAME_LIST`) und entfernte Spiele (`GAME_RETIRED`, z. B. Pixel-Pong) zusammen, mit Gruppe, Wertungsart (`high`/`low`/`time`), Einheit und Skala. Rekord, Verlauf (letzte 10) und Anzahl je Spiel kommen aus den Spiel-Ereignissen (`gameBest`, `gameHistory`, `gamePlays`, `gameBoardData`). Grundlage fürs Gameboard.
+
 ## 4. Sonderfälle
 
 - Kein Spiel bei schlafendem Monster, auf Ausflug, ohne lebendes Monster oder unter 10 Energie (Hinweis statt Start).

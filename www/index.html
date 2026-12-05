@@ -6667,7 +6667,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.326';
+const APP_VERSION = '3.327';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -25019,6 +25019,7 @@ function pxyClose() {
 /* ================= PXY-SPIELE: Startbildschirm, Spieleliste, Lader, Schnittstelle (v3.299) =================
    Baut auf 67-pxy-konsole.js auf (Tasten, Display, pxyRegisterGame/pxyRun). Hier steht alles, was für MEHRERE Spiele gilt:
    - PXY_GAME_LIST: die Spiele auf dem Startbildschirm. Ein neues Spiel = Ordner tools/games/<id>/ + ein Eintrag hier (docs/21-pxy-konsole.md §6).
+     v3.327: scoreKind ('high'|'low'|'time'), unit und optional scoreVer für das Spiele-Register/Gameboard (85-spiele-register.js).
    - Startbildschirm (pxyHomeDraw/pxyHomeKey): Kacheln im Display, ◀ ▶ wählen, ✕/START starten, HOME schließt die PXY.
      Gezeichnet wird nur bei Eingabe (keine Dauerschleife, Akku).
    - Lader (pxyLaunch): lädt beim ersten Start die gemeinsamen Bibliotheken (src/games/lib/<lib>.js, z. B. three) und das Spiel
@@ -25029,8 +25030,8 @@ function pxyClose() {
    Spielstand: S.pxy = { games: { <id>: {...} } } – wird bei Bedarf angelegt (kein Schema-Sprung, wie fwState). */
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
-  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
-  { id: 'pixel-hopper', name: 'PIXEL RUNNER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
+  { id: 'pixel-racing', name: 'PIXEL RACING', scoreKind: 'low', unit: 'Platz', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
+  { id: 'pixel-hopper', name: 'PIXEL RUNNER', scoreKind: 'high', unit: 'm', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 
@@ -25051,7 +25052,8 @@ function pxyReward(id, r = {}) {
   if (p.st) p.st.fun = clamp((p.st.fun || 0) + Math.max(0, Math.min(30, +r.fun || 0)), 0, 100);
   const xp = typeof playXP === 'function' ? playXP(Math.max(0, Math.min(20, +r.xp || 0))) : 0;
   if (typeof addBond === 'function') addBond(1); S.stats.games = (S.stats.games || 0) + 1;
-  track('game', { name: id, score: r.score, coins }); if (typeof checkAch === 'function') checkAch(); save();
+  const gm = PXY_GAME_LIST.find(g => g.id === id) || {};   // v3.327: einheitliches Ereignis wie die Minispiele
+  track('game', { id, name: gm.name || id, score: r.score, coins, ver: gm.scoreVer || 1 }); if (typeof checkAch === 'function') checkAch(); save();
   return { coins, capped: want > left, xp };
 }
 
@@ -30669,6 +30671,9 @@ function stageLookBind(body) {
  *  - STATISTIK + MEDAILLEN: S.gameStats[id] = {plays, best, last, total, medal, at}. Bronze/Silber/Gold je Spiel (GAME_META.medals),
  *    jede Medaille gibt EINMALIG einen kleinen Münz-Bonus außerhalb des Spiele-Tagesdeckels. Die alten Bestwerte S.stats.bestX bleiben
  *    (Erfolge wie „Fangkünstler“ hängen daran).
+ *  - v3.327: GAME_META ist zugleich der App-Teil des Spiele-Registers (85-spiele-register.js). Optionale Felder: scoreKind
+ *    ('high' Standard), scoreVer (1 Standard). Entfernte Spiele gehören NICHT hierher (sonst zählen sie bei Medaillen und
+ *    Spiel des Tages), sondern in GAME_RETIRED.
  * Snake läuft auf dem Gerätedisplay und hat eigene Bereit-/Pause-Phasen (85-spiele-snake-lcd.js), nutzt aber Sitzung und Statistik. */
 const GAME_META = {
   catch: {name: 'Pixel-Regen', unit: 'Punkte', best: 'bestCatch', medals: [12, 35, 70]},
@@ -30862,6 +30867,74 @@ function gameCatch() {
     gkNext(loop);
   };
   gkNext(loop);
+}
+/* ================= SPIELE-REGISTER (v3.327, Etappe G1 – Grundlage fürs Gameboard) =================
+   Ein Register für ALLE Spiele, ohne ein zweites Verzeichnis zu pflegen (docs/26-story-konzept.md §6.2, §7.1, offener Punkt O3):
+   - App-Minispiele kommen aus GAME_META (85-spiele-kern.js), PXY-Spiele aus PXY_GAME_LIST (67-pxy-spiele.js), entfernte Spiele
+     aus GAME_RETIRED (hier). gameRegistry() setzt daraus Einträge {id, name, group, scoreKind, unit, retired, scoreVer, best} zusammen.
+     Neues Spiel = ein Eintrag in GAME_META bzw. PXY_GAME_LIST – es erscheint automatisch (Test in tests/spiele-register.test.js).
+   - group: 'app' | 'pxy'. scoreKind: 'high' (mehr ist besser) | 'low' (weniger ist besser, z. B. Platz) | 'time'. scoreVer: Skala;
+     ändert sich die Wertung eines Spiels, scoreVer erhöhen – Rekord und Verlauf zählen dann nur Ergebnisse der aktuellen Skala.
+   - Einheitliches Ereignis: track('game', {id, name, score, coins, ver}) aus gameResult (85-view-games.js) und pxyReward (67-pxy-spiele.js).
+   - Altdaten: Ältere Ereignisse haben nur einen Namen (App-Spiele den Titel, PXY-Spiele schon die ID). gameIdOf() ordnet sie über
+     GAME_ALIAS rückwirkend zu – beim Lesen, der Spielstand wird nicht umgeschrieben. Unbekannte Namen landen als 'alt:<name>' im Archiv.
+   - Auswertung ist rein lesend und deterministisch: gameBest(id), gameHistory(id, n), gamePlays(id), gameBoardData(). */
+const GAME_RETIRED = {
+  pong: { name: 'Pixel-Pong', unit: 'Punkte', best: 'bestPong', scoreKind: 'high', until: '3.309' }   // ersetzt durch Stick Bridge
+};
+/* Namen aus älteren Ereignissen → stabile ID (klein geschrieben, „Pixel-“/„Pixel “ vorne egal). Geprüft gegen die Titel im Code
+   und in der Git-Geschichte (gameResult(…, 'Pixel-Regen'|'Pixel-Schnitt'|'Pixel-Hopser'|'Pixel-Snake'|'Pixel-Pong'|'Stick Bridge')). */
+const GAME_ALIAS = { regen: 'catch', 'futter fangen': 'catch', fangen: 'catch', schnitt: 'slice', hopser: 'doodle', snake: 'snake', pong: 'pong', 'stick bridge': 'bridge', bridge: 'bridge', racing: 'pixel-racing', runner: 'pixel-hopper', hopper: 'pixel-hopper' };
+const GAME_HIST_N = 10;   // Länge des Verlaufs je Spiel (letzte Ergebnisse)
+
+function gameRegistry() {
+  const L = [];
+  Object.entries(GAME_META).forEach(([id, m]) => L.push({ id, name: m.name, group: 'app', scoreKind: m.scoreKind || 'high', unit: m.unit, retired: false, scoreVer: m.scoreVer || 1, best: m.best }));
+  (typeof PXY_GAME_LIST !== 'undefined' ? PXY_GAME_LIST : []).forEach(g => L.push({ id: g.id, name: gameNiceName(g.name), group: 'pxy', scoreKind: g.scoreKind || 'high', unit: g.unit || 'Punkte', retired: false, scoreVer: g.scoreVer || 1, best: null }));
+  Object.entries(GAME_RETIRED).forEach(([id, m]) => { if (!L.some(x => x.id === id)) L.push({ id, name: m.name, group: m.group || 'app', scoreKind: m.scoreKind || 'high', unit: m.unit, retired: true, scoreVer: m.scoreVer || 1, best: m.best || null }); });
+  return L;
+}
+const gameNiceName = n => String(n || '').toLowerCase().replace(/(^|[\s-])\S/g, c => c.toUpperCase());   // „PIXEL RUNNER“ → „Pixel Runner“
+function gameReg(id) { return gameRegistry().find(g => g.id === id) || null; }
+const gameNorm = s => String(s == null ? '' : s).trim().toLowerCase().replace(/^pixel[\s-]+/, '');
+/* Ereignis → stabile ID. Neue Ereignisse tragen id; ältere nur name (Titel oder schon die ID). */
+function gameIdOf(ev) {
+  if (!ev) return null; if (ev.id) return String(ev.id);
+  const nm = String(ev.name == null ? '' : ev.name); if (!nm) return null;
+  const reg = gameRegistry(); if (reg.some(g => g.id === nm)) return nm;
+  const byName = reg.find(g => g.name.toLowerCase() === nm.toLowerCase()); if (byName) return byName.id;
+  const a = GAME_ALIAS[gameNorm(nm)]; if (a) return a;
+  return 'alt:' + nm.slice(0, 40);
+}
+/* alle Spiel-Ergebnisse, nach Zeit (älteste zuerst): {id, score, t, ver} */
+let _gbCache = { n: -1, ref: null, list: [] };
+function gameEvents() {
+  const E = (S && Array.isArray(S.events)) ? S.events : [];
+  if (_gbCache.n === E.length && _gbCache.ref === E) return _gbCache.list;
+  const out = []; for (const e of E) { if (!e || e.k !== 'game') continue; const id = gameIdOf(e); if (!id) continue; const sc = Number(e.score); out.push({ id, score: Number.isFinite(sc) ? sc : null, t: +e.t || 0, ver: +e.ver || 1 }); }
+  _gbCache = { n: E.length, ref: E, list: out }; return out;
+}
+const gameBetter = (kind, a, b) => kind === 'low' || kind === 'time' ? a < b : a > b;
+/* Rekord der aktuellen Skala (null = noch keiner). Fallback: alte Felder S.stats.bestX bzw. S.gameStats (nur Skala 1). */
+function gameBest(id) {
+  const g = gameReg(id); const kind = g ? g.scoreKind : 'high', ver = g ? g.scoreVer : 1; let best = null;
+  for (const e of gameEvents()) if (e.id === id && e.ver === ver && e.score != null && (kind === 'high' ? e.score >= 0 : e.score > 0) && (best == null || gameBetter(kind, e.score, best))) best = e.score;
+  if (ver === 1 && kind === 'high') {
+    const old = Math.max(g && g.best ? +S.stats[g.best] || 0 : 0, (S.gameStats && S.gameStats[id] && +S.gameStats[id].best) || 0);
+    if (old > 0 && (best == null || old > best)) best = old;
+  }
+  return best;
+}
+function gameHistory(id, n = GAME_HIST_N) { const g = gameReg(id), ver = g ? g.scoreVer : 1; return gameEvents().filter(e => e.id === id).slice(-n).reverse().map(e => ({ score: e.score, t: e.t, old: e.ver !== ver })); }
+function gamePlays(id) { const ev = gameEvents().filter(e => e.id === id).length, gs = (S.gameStats && S.gameStats[id] && +S.gameStats[id].plays) || 0; return Math.max(ev, gs); }
+/* Daten fürs Gameboard (G2): aktive Spiele nach Gruppe, Archiv (entfernt oder unbekannt, nur mit Ergebnissen), Gesamtzahl */
+function gameBoardData() {
+  const reg = gameRegistry(), row = g => ({ ...g, best: gameBest(g.id), plays: gamePlays(g.id), hist: gameHistory(g.id) });
+  const active = reg.filter(g => !g.retired).map(row);
+  const known = new Set(reg.map(g => g.id)), extra = [...new Set(gameEvents().map(e => e.id).filter(id => !known.has(id)))]
+    .map(id => ({ id, name: id.replace(/^alt:/, ''), group: 'app', scoreKind: 'high', unit: '', retired: true, scoreVer: 1, best: null }));
+  const archive = reg.filter(g => g.retired).concat(extra).map(row).filter(g => g.plays > 0 || g.best != null);
+  return { active, archive, total: active.concat(archive).reduce((n, g) => n + g.plays, 0) };
 }
 /* ================= MINISPIELE (Prototypen): PIXEL-SCHNITT + PIXEL-HOPSER =================
  * Beide laufen im Spiele-Fenster wie Pixel-Regen/Stick Bridge (setupGameCanvas, 80×100, gameResult für Belohnung; startGame zieht 10 Energie).
@@ -31269,7 +31342,7 @@ function gameCoinsLeft() { const k = dkey(); if (!S.gameCoins || S.gameCoins.d !
 function gameResult(game, title, lines, coins, fun, xp, extra = {}) {
   const p = S.pet; const want = Math.max(0, Math.round(+coins || 0)); const capped = want > gameCoinsLeft(); coins = Math.min(want, gameCoinsLeft()); S.gameCoins.n += coins; addCoins(coins); p.st.fun = clamp(p.st.fun + fun, 0, 100); if (extra.hunger) p.st.hunger = clamp(p.st.hunger + extra.hunger, 0, 100); xp = playXP(xp); addBond(2); S.stats.games++;
   const rec = gkRecord(game, extra.score); gkEnd(); if (rec.rec) lines = String(lines).replace(' – Rekord!', '');   // v3.315: Statistik, Rekord-Vergleich, Medaillen (85-spiele-kern.js); „NEUER REKORD“ zeigt der Kern-Block
-  track('game', {name: title, score: extra.score, coins}); checkAch(); save(); renderTop(); sfx(rec.newMedal || coins > 20 ? 'chest' : 'coin');
+  track('game', {id: game, name: title, score: extra.score, coins, ver: (GAME_META[game] && GAME_META[game].scoreVer) || 1});   // v3.327: stabile ID + Skala (85-spiele-register.js) checkAch(); save(); renderTop(); sfx(rec.newMedal || coins > 20 ? 'chest' : 'coin');
   const body = openModal(title, `<div class="center${rec.rec ? ' grecwin' : ''}">${icPet(p, 90)}<p class="bigtxt">${lines}</p>${gkResultHtml(game, rec)}<p>+${coins} Münzen · +${fun} Laune · ${xp ? '+' + xp + ' XP' : 'XP-Tageslimit für Spiel & Pflege erreicht'}</p>${capped ? `<p class="hint">Münz-Limit für Spiele heute erreicht (${GAME_COIN_DAY}) – spielen macht trotzdem gute Laune. Münzen gibt es weiter für Quests.</p>` : ''}${p.st.energy < 10 ? '<p class="hint">Zu müde für noch eine Runde – erst schlafen lassen oder einen Power-Drink geben.</p>' : ''}${btnRow(`<button class="btn pri" id="again"${p.st.energy < 10 ? ' disabled' : ''}>Nochmal <small>(−10 Energie)</small></button><button class="btn" id="gdone">Fertig</button>`)}</div>`);
   $('#again', body).onclick = () => startGame(game); $('#gdone', body).onclick = () => { closeModal(); renderView(); };
 }

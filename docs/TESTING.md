@@ -16,7 +16,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 
 ## 2. Bestand
 
-- **88 Testdateien** in `tests/` (Stand v3.326), **623 Tests** (v3.325: 87 Dateien, 617 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
+- **89 Testdateien** in `tests/` (Stand v3.327), **628 Tests** (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
 - Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
 - Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
 
@@ -51,6 +51,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 16:30 | v3.324 | `npm run verify` | 611/611 grün (neu: `intro.test.js`, 7 Tests) |
 | 05.12. 17:30 | v3.325 | `npm run verify` | 617/617 grün (neu: `updater.test.js`, 6 Tests; `pixel-update` angepasst) |
 | 05.12. 18:30 | v3.326 | `npm run verify` | 623/623 grün (neu: `trojaner.test.js`, 6 Tests) |
+| 05.12. 19:00 | v3.327 | `npm run verify` | 628/628 grün (neu: `spiele-register.test.js`, 5 Tests) |
 | 05.12. 13:15 | v3.322 | GitHub-Workflow „APK bauen“ auf dem Branch | **grün** (Lauf 47521060662) |
 
 Zusätzlich Sichtprüfung in Chromium (Playwright, 400×800): Bereit-Schicht, Pause, Ergebnis-Fenster, Spielkarten, Pixel-Regen, Pixel-Hopser – keine JS-Fehler.

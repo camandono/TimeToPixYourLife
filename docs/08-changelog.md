@@ -4,6 +4,17 @@
 
 ---
 
+## v3.327 – Gameboard G1: Spiele-Register, stabile IDs, Altdaten (05.12.2026)
+
+- **Spiele-Register** (neu `85-spiele-register.js`): `gameRegistry()` baut aus `GAME_META` (Minispiele), `PXY_GAME_LIST` (PXY) und `GAME_RETIRED` (entfernte Spiele, z. B. Pixel-Pong) ein gemeinsames Verzeichnis mit `id`, `name`, `group`, `scoreKind`, `unit`, `retired`, `scoreVer`. Kein zweites Register: ein neues Spiel ist weiterhin genau ein Eintrag in `GAME_META` bzw. `PXY_GAME_LIST`.
+- **Einheitliches Ereignis** `track('game', {id, name, score, coins, ver})` aus `gameResult` und `pxyReward`.
+- **Altdaten:** Alte Ergebnisse (nur Titel, z. B. „Pixel-Regen“, „Pixel-Pong“) werden beim Lesen über `GAME_ALIAS` der stabilen ID zugeordnet, unbekannte Namen landen im Archiv. Der Spielstand wird nicht umgeschrieben.
+- **Auswertung** für das Gameboard: Rekord je Wertungsart (Pixel Racing: Platz, weniger ist besser), Verlauf der letzten 10 Ergebnisse, Anzahl Runden, Gesamtzahl. Ändert sich eine Skala (`scoreVer`), zählen nur neue Werte für den Rekord, alte sind im Verlauf markiert. Alte Rekorde `S.stats.bestX` zählen weiter.
+- PXY-Spiele haben jetzt `scoreKind` und `unit` (Racing: Platz, Runner: m).
+- Tests: neu `tests/spiele-register.test.js` (5).
+
+---
+
 ## v3.326 – Story S4: Trojaner, Fehl-Update, Magischer Port (05.12.2026)
 
 - **B4 Fehl-Update** (Updater am Retro-PC, `69-retro-pc-updater.js`): Update 2 brennt und installiert wie gewohnt, bleibt dann bei **99 %** hängen. Der letzte Balken-Block zuckt, die Röhre flackert, die VM meldet „UNBEKANNTES PAKET: HOLZPFERD.EXE“, das Pixelmonster erschrickt. Die Diskette springt auf, das **Holzpferd** hüpft aus Laufwerk B in die VM und verschwindet. „FEHLER 0x02 – Update 2 wurde nicht installiert“, dann öffnet sich der **Magische Port** im Schirm (gleicher Wirbel wie im Zimmer), das Pixelmonster schaut neugierig. Karte: „PORT AUSPROBIEREN“ (startet den Ausflug) oder „WEITER“. Überspringen und Kurzfassung führen zum selben Ende.

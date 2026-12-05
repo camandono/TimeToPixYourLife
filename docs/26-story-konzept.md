@@ -18,7 +18,7 @@
 | S2 | Intro Kapitel 0 (B1, B2) | fertig | v3.324 | `86-intro-vm.js`, `69-retro-pc-intro.css`, `tests/intro.test.js` |
 | S3 | Updates am Retro-PC, Updater, Wiedergabe (B3) | fertig | v3.325 | `69-retro-pc-updater.js`, `69-retro-pc-updater.css`, `tests/updater.test.js` |
 | S4 | Trojaner, Fehl-Update, Port (B4) | fertig | v3.326 | `66-trojaner.js`, Fehl-Szene in `69-retro-pc-updater.js`, `sagaLog` in `66-saga.js`, `tests/trojaner.test.js` |
-| G1 | Spiele-Register, stabile IDs, einheitliches Ereignis, Altdaten | offen | | baut auf `GAME_META` / `S.gameStats` auf (siehe 7.1) |
+| G1 | Spiele-Register, stabile IDs, einheitliches Ereignis, Altdaten | fertig | v3.327 | `85-spiele-register.js` leitet das Register aus `GAME_META` + `PXY_GAME_LIST` + `GAME_RETIRED` ab (7.1), `tests/spiele-register.test.js` |
 | G2 | Gameboard im Statistik-Reiter | offen | | |
 | Q1 | Clean-Quest Grundgerüst | offen | | |
 | Q2 | Filter, Gruppierung, Fristen, Favoriten, Projekte, Archiv | offen | | |
@@ -353,7 +353,7 @@ Nach allen Etappen, in kleinem Umfang auch nach jeder größeren Etappe.
 |---|---|---|
 | O1 | Arbeitsmodus (Schnell oder Qualität) und Reihenfolge der Etappen | an Andi gefragt (05.12.2026) |
 | O2 | Neue Retro-PC-Story und bestehendes Story-Buch (`S.story`, Episoden, Bücher) verknüpfen? Bis zur Antwort getrennt. | offen |
-| O3 | G1: `GAME_META` zum gemeinsamen Register ausbauen statt ein zweites `GAME_REGISTRY` anzulegen (Empfehlung, siehe 7.1) | offen |
+| O3 | G1: `GAME_META` zum gemeinsamen Register ausbauen statt ein zweites `GAME_REGISTRY` anzulegen | erledigt (v3.327): `gameRegistry()` wird aus `GAME_META`, `PXY_GAME_LIST` und `GAME_RETIRED` abgeleitet; entfernte Spiele stehen bewusst nicht in `GAME_META` (Medaillen, Spiel des Tages) |
 | O4 | Gameboard und Medaillen: Medaillen auf der Gameboard-Karte zeigen? (6.2 sagt „Münzen/Serie vorerst nicht“, Medaillen sind dort nicht erwähnt) | offen |
 | O5 | Basis: Die Arbeit setzt auf dem Stand der noch nicht gemergten Minispiel-Überarbeitung (v3.322) auf. Wird die vorher geändert, muss nachgezogen werden. | Hinweis |
 | O6 | `docs/23-patch-abbau.md` fehlt im Repo, obwohl der Changelog sie nennt | Hinweis |

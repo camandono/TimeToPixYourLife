@@ -1,6 +1,7 @@
 /* ================= PXY-SPIELE: Startbildschirm, Spieleliste, Lader, Schnittstelle (v3.299) =================
    Baut auf 67-pxy-konsole.js auf (Tasten, Display, pxyRegisterGame/pxyRun). Hier steht alles, was für MEHRERE Spiele gilt:
    - PXY_GAME_LIST: die Spiele auf dem Startbildschirm. Ein neues Spiel = Ordner tools/games/<id>/ + ein Eintrag hier (docs/21-pxy-konsole.md §6).
+     v3.327: scoreKind ('high'|'low'|'time'), unit und optional scoreVer für das Spiele-Register/Gameboard (85-spiele-register.js).
    - Startbildschirm (pxyHomeDraw/pxyHomeKey): Kacheln im Display, ◀ ▶ wählen, ✕/START starten, HOME schließt die PXY.
      Gezeichnet wird nur bei Eingabe (keine Dauerschleife, Akku).
    - Lader (pxyLaunch): lädt beim ersten Start die gemeinsamen Bibliotheken (src/games/lib/<lib>.js, z. B. three) und das Spiel
@@ -11,8 +12,8 @@
    Spielstand: S.pxy = { games: { <id>: {...} } } – wird bei Bedarf angelegt (kein Schema-Sprung, wie fwState). */
 const PXY_GAME_BASE = 'games/';
 const PXY_GAME_LIST = [
-  { id: 'pixel-racing', name: 'PIXEL RACING', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
-  { id: 'pixel-hopper', name: 'PIXEL RUNNER', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
+  { id: 'pixel-racing', name: 'PIXEL RACING', scoreKind: 'low', unit: 'Platz', sub: 'Kart-Rennen im Pixelmon-Universum', libs: ['three'], stick: true, col: ['#ff4fa3', '#24dbe5', '#ffd335'] },
+  { id: 'pixel-hopper', name: 'PIXEL RUNNER', scoreKind: 'high', unit: 'm', sub: 'Pixelmon-Lauf über deine Gegner', libs: ['three'], col: ['#58d26b', '#ffd335', '#24dbe5'] }   // v3.307: zweites Spiel (Endlos-Läufer, 3 Spuren)
 ];
 const _pxh = { sel: 0, busy: '', err: '', libs: {}, games: {} };
 
@@ -33,7 +34,8 @@ function pxyReward(id, r = {}) {
   if (p.st) p.st.fun = clamp((p.st.fun || 0) + Math.max(0, Math.min(30, +r.fun || 0)), 0, 100);
   const xp = typeof playXP === 'function' ? playXP(Math.max(0, Math.min(20, +r.xp || 0))) : 0;
   if (typeof addBond === 'function') addBond(1); S.stats.games = (S.stats.games || 0) + 1;
-  track('game', { name: id, score: r.score, coins }); if (typeof checkAch === 'function') checkAch(); save();
+  const gm = PXY_GAME_LIST.find(g => g.id === id) || {};   // v3.327: einheitliches Ereignis wie die Minispiele
+  track('game', { id, name: gm.name || id, score: r.score, coins, ver: gm.scoreVer || 1 }); if (typeof checkAch === 'function') checkAch(); save();
   return { coins, capped: want > left, xp };
 }
 
