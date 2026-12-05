@@ -148,7 +148,7 @@ function rotatePrev() {
     const nowMs = now();
     // Bestehende Rotation laden
     let rotation = [];
-    try { rotation = JSON.parse(localStorage.getItem(KEY + '_rotation') || '[]'); } catch (e) {}
+    try { rotation = JSON.parse(localStorage.getItem(KEY + '_rotation') || '[]'); } catch (e) { logErr('rotatePrev:load', e); }
     // Neue Version hinzufügen
     rotation.unshift({ data: cur, at: nowMs });
     // Auf Maximum beschränken
@@ -157,7 +157,7 @@ function rotatePrev() {
     localStorage.setItem(KEY + '_rotation', JSON.stringify(rotation));
     localStorage.setItem(KEY + '_prev', cur); // Kompatibilität: _prev = neueste Version
     localStorage.setItem(KEY + '_prevat', String(nowMs));
-  } catch (e) { /* defekt oder Speicher voll: Kopie bleibt wie sie ist */ }
+  } catch (e) { logErr('rotatePrev:save', e); }
 }
 
 /* Liste aller rotierten Backups für die UI */
