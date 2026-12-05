@@ -193,7 +193,7 @@ function stkEditEnd(keep) {
   if (keep && stkDraft) { added = [...stkDraft.egg, ...stkDraft.console].map(p => p.id).filter(id => !had.has(id)); T.egg = stkDraft.egg; T.console = stkDraft.console; }
   if (added.length && typeof stkReact === 'function') stkReact(added); /* v3.253: Pixelmon kommentiert neue Sticker */
   stkEditing = false; stkDraft = null; document.body.classList.remove('stkedit'); stkSel = -1; const tb = document.getElementById('stktb'); if (tb) tb.remove(); stkHud(); save(); renderView();
-  toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); }
+  toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); window._stkFitDone = null; stkFit(); /* v3.318: vorher Wrapper in derselben Datei */ }
 function stkCancel() { if (!stkDirty()) return stkEditEnd(false); { const b = document.getElementById('stkcancel'); if (b && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich verwerfen?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Abbrechen'; } }, 3000); return; } } stkEditEnd(false); }
 // Griffe (Größe & Drehen) – liegen über allem und werden nicht abgeschnitten
 function stkHud() {
@@ -256,7 +256,6 @@ function stkFit() { const tb = document.getElementById('stktb'); document.body.c
   const h = tb.offsetHeight; if (!h || document.querySelector('#modalRoot .modal')) return; document.body.style.setProperty('--stkh', h + 'px'); const dev = document.querySelector('.device'); if (!dev || window._stkFitDone === stkFrame()) return;
   const R = dev.getBoundingClientRect(), lim = innerHeight - h - 8; if (R.bottom > lim + 4) window.scrollBy({top: R.bottom - lim, behavior: 'smooth'}); else window._stkFitDone = stkFrame(); }
 setInterval(() => { if (document.getElementById('stktb')) stkFit(); }, 700);
-{ const _se = window.stkEditEnd; window.stkEditEnd = function (...a) { const r = _se.apply(this, a); window._stkFitDone = null; stkFit(); return r; }; }
 
 // ===== v2.80: Projekte als eigene Ordner – Farbe, Ziel, Frist, Gruppierung =====
 const PROJ_COLS = ['#7a5cd0', '#ff5ca8', '#1fb6f0', '#ff9a1f', '#18b8a8', '#e8c21a', '#ff4f6d', '#4cc93a', '#9a6a42', '#2f6fe8'];

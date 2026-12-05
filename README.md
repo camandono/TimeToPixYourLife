@@ -2,6 +2,29 @@
 
 Monster-Habit-Tracker im 90er-Pixelstil (Vanilla JS, verpackt mit Capacitor als Android-App).
 
+## Spielkonzept
+Du erledigst echte Gewohnheiten als **Quests** und ziehst damit dein **Pixelmonster** groß – vom Ei bis Stufe 10. Es hat Bedürfnisse (Hunger, Laune, Hygiene, Energie, Gesundheit), will gefüttert, gebadet und bespielt werden. Schlechte Gewohnheiten treten als **Gegner in der Arena** an. Dazu kommen **fünf Minispiele** mit Medaillen (Pixel-Regen, Stick Bridge, Pixel-Snake, Pixel-Schnitt, Pixel-Hopser), Ausflüge durchs Magische Tor, Shop, Deko, Tagebuch, Statistik, Finanzen und Fokus-Timer. Alles offline, Daten bleiben auf dem Gerät.
+Mehr: [`docs/GAMEPLAY_SYSTEMS.md`](docs/GAMEPLAY_SYSTEMS.md).
+
+## Schnellstart
+- **Voraussetzungen:** Node.js 22, npm. Für Android zusätzlich JDK 21 und Android SDK (oder einfach den GitHub-Workflow nutzen).
+- **Installation:** `npm install`
+- **Starten:** `npm run build`, dann `www/index.html` im Browser öffnen (Chrome/Chromium empfohlen, Handy-Ansicht in den DevTools).
+- **Testen:** `npm run verify` (Syntax, Lint, Build, alle ~590 Tests, ~2,5 Min). Einzeln: `node scripts/build.js && node --test tests/NAME.test.js`. Details: [`docs/TESTING.md`](docs/TESTING.md).
+- **Android bauen:** Push auf `main` oder Workflow „APK bauen“ von Hand starten (GitHub → Actions). Lokal: `npx cap add android`, dann die Schritte aus `.github/workflows/build-apk.yml`. Release: [`docs/19-release.md`](docs/19-release.md).
+
+## Überblicks-Dokumente
+| Datei | Inhalt |
+|---|---|
+| [`CHANGELOG.md`](CHANGELOG.md) | Zusammenfassung der Änderungen (vollständig: `docs/08-changelog.md`) |
+| [`docs/PROJECT_ARCHITECTURE.md`](docs/PROJECT_ARCHITECTURE.md) | Architektur, Module, Datenflüsse, Schnittstellen |
+| [`docs/GAMEPLAY_SYSTEMS.md`](docs/GAMEPLAY_SYSTEMS.md) | alle Spielmechaniken, Minispiele, Zustände |
+| [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md) | wichtige Entscheidungen mit Begründung |
+| [`docs/BUGFIX_HISTORY.md`](docs/BUGFIX_HISTORY.md) | gefundene Fehler, Ursachen, Korrekturen |
+| [`docs/TESTING.md`](docs/TESTING.md) | Tests, Befehle, Ergebnisse |
+| [`docs/IMPROVEMENTS.md`](docs/IMPROVEMENTS.md) | Schwachstellen, Vorschläge, Status |
+| [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) | chronologisches Entwicklungsprotokoll |
+
 ## Dokumentation
 
 > **Zuerst (KI):** Vor der ersten Änderung **einmal** fragen: „Nur einbauen (Schnellmodus) oder auch testen (Vollmodus)?“ – Details in [`docs/20-arbeitsmodus.md`](docs/20-arbeitsmodus.md). Im Schnellmodus wird nichts gebaut/getestet und jede fertige Datei sofort gesendet; getestet wird später gesammelt.

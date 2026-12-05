@@ -19,7 +19,7 @@ function starterFoes() {
   body.querySelectorAll('[data-type]').forEach(b => { b.onclick = () => { sfx('sel'); addFoeModal(b.dataset.type, true); }; });
   $('#sfskip', body).onclick = () => { closeModal(); if (!S.ui.obStep) finishOnboarding(); };   // im Erststart geht es über das Schließen weiter (obOnClose)
 }
-function finishOnboarding() { S.onboard = true; obSet(null); save(); renderView(); toast('Tipp aufs Ei, um es zu wärmen!'); }
+function finishOnboarding() { S.onboard = true; obSet(null); save(); renderView(); toast('Tipp aufs Ei, um es zu wärmen!'); popupLater('profile', profileAsk, 4); /* v3.318: vorher Wrapper in 73-patches */ }
 function showEvolution() {
   if (evoQueue.length && modalOpenNow()) return setTimeout(showEvolution, 1200); // v3.167: nie über ein offenes Fenster (sonst gilt dessen „geschlossen“-Aktion als erledigt)
   const e = evoQueue.shift(); if (!e) return; const p = S.pet; sfx('evolve');

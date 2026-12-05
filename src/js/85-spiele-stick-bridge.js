@@ -51,12 +51,14 @@ function sbIsland(ctx, x, w, seed, zl, zw) {
   if (zw) { R(ctx, zl, PY, zw, 2, '#ff3d6e'); P(ctx, zl + (zw >> 1), PY, '#ffffff'); P(ctx, zl + (zw >> 1), PY - 1, '#ff3d6e'); }
 }
 
+/* v3.316: Perfekt-Serie – mehrere „PERFEKT“ hintereinander geben je +1 extra (höchstens +3), ein normaler Treffer beendet die Serie. */
+function sbRunBonus(run) { return clamp(run - 1, 0, 3); }
 function gameStickBridge() {
   const {ctx} = setupGameCanvas('Stick Bridge', 'Finger gedrückt halten: Der Stock wächst. Loslassen – er kippt um. Triff die nächste Insel, am besten den roten Punkt!'); lcdPalette();
   const cv = $('#gcv'), p = S.pet, PY = SB.PY, FEET = PY - 1;
   const m0 = buildMonster(p.line, Math.min(p.stage, 3), {mood: 'idle', look: p.look}), BRX = Math.max(5, m0.geo.brx || 8);
   const bgId = S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg, best = S.stats.bestBridge || 0, wMin = BRX * 2 + 8;
-  let score = 0, perfects = 0, f = 0, t = 0, over = false, last = performance.now(), msg = '', msgT = 0;
+  let score = 0, perfects = 0, pRun = 0, f = 0, t = 0, over = false, last = performance.now(), msg = '', msgT = 0;
   let phase = 'idle', L = 0, ang = 0, av = 0, stkI = 0, cur = 0, petDY = 0, vy = 0, walkTo = 0, ok = false, perfect = false, mood = 'idle', camX = 0, camT = 0, fx = [];
   const plats = [{x: 0, w: wMin + 14, zc: 0, zw: 0}];
   const addPlat = () => {
@@ -84,11 +86,11 @@ function gameStickBridge() {
     ok = tip >= nx.x && tip <= nx.x + nx.w - 1; perfect = ok && tip >= zl && tip < zl + nx.zw;
     walkTo = ok ? nx.x + nx.w - BRX - 3 : tip; phase = 'walk'; mood = ok ? 'happy' : 'idle';
     burst(a.x + a.w + L * 0.5, PY, 5, ['#e0a85a', '#a9774a', '#ffffff'], 0.8);
-    if (perfect) { burst(nx.zc, PY - 2, 18, ['#ffd23f', '#ffffff', '#ff3d6e'], 1.6); say('PERFEKT! +2'); sfx('chest'); } else sfx('pong');
+    if (perfect) { pRun++; burst(nx.zc, PY - 2, 18 + pRun * 4, ['#ffd23f', '#ffffff', '#ff3d6e'], 1.6); say(pRun > 1 ? `PERFEKT x${pRun}! +${2 + sbRunBonus(pRun)}` : 'PERFEKT! +2'); sfx('chest'); } else { pRun = 0; sfx('pong'); }
   };
   const arrive = () => {   // Läufer am Ziel: Punkt, Kamera zur neuen Insel – oder Absturz
     if (ok) {
-      score += perfect ? 2 : 1; if (perfect) perfects++; sfx('coin'); burst(petX, FEET - 6, 8, ['#ffd23f', '#ffffff'], 1.2);
+      score += perfect ? 2 + sbRunBonus(pRun) : 1; if (perfect) perfects++; sfx('coin'); burst(petX, FEET - 6, 8, ['#ffd23f', '#ffffff'], 1.2);
       cur++; while (plats.length < cur + 3) addPlat(); camT = plats[cur].x + plats[cur].w - SB.ANCHOR; phase = 'scroll';
     } else { phase = 'drop'; vy = 0.3; petDY = 0; mood = 'sad'; sfx('no'); say(L < 6 ? 'ZU KURZ!' : 'DANEBEN!'); }
   };
@@ -119,7 +121,7 @@ function gameStickBridge() {
     if (phase !== 'drop') sbRunner(ctx, petX - camX, FEET - (up ? 1 : 0), mood, f, walking && f % 8 < 4, walking ? (up ? 1 : 0) : 0);
     fx.forEach(q => { R(ctx, sx(q.x), q.y, q.l > 12 ? 2 : 1, q.l > 12 ? 2 : 1, q.c); });
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = msgT > 0 ? msg : 'REKORD ' + Math.max(best, score);
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }

@@ -238,9 +238,7 @@ function installFrameLooks() {
 function focusBlocked(quiet) { if (!S || !S.focus) return false; if (!quiet) { sfx('no'); toast('Fokus läuft – das geht nach dem Fokus. Quests kannst du ganz normal bearbeiten.'); } return true; }
 const FOCUS_LOCKED = ['feedModal', 'gamesModal', 'medModal', 'cuddleModal', 'discModal', 'trainModal', 'lookModal', 'tripModal', 'gardenModal', 'cookModal', 'startClean', 'startPoop', 'toggleLight', 'discoNext', 'photoChoice', 'stkEditStart', 'hotelModal', 'graveyardModal', 'itemModal', 'openChest', 'tryWake', 'friendsModal', 'albumModal'];
 FOCUS_LOCKED.forEach(n => { const f = window[n]; if (typeof f !== 'function') return; window[n] = function (...a) { if (focusBlocked(n === 'tryWake')) return; return f.apply(this, a); }; });
-{ const _mv = window.maybeVisitor; if (typeof _mv === 'function') window.maybeVisitor = function (...a) { if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return; return _mv.apply(this, a); }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#nav [data-tab="shop"], [data-ss]'); if (b && S && S.focus) { e.stopImmediatePropagation(); e.preventDefault(); focusBlocked(); } }, true);
-{ const _cf = window.checkFocus; window.checkFocus = function () { const f = S.focus; const fin = f && now() >= f.start + f.dur * 6e4; _cf(); if (fin && !S.focus) { S.stats.focusBest = Math.max(S.stats.focusBest || 0, f.dur); track('focus_done', {min: f.dur}); document.body.classList.remove('focuslock'); renderView(); } }; }
 
 /* ===== v3.28: Fokus-Zeit frei ziehen – mit Einrast-Meilensteinen ===== */
 const FOCUS_MS = [15, 30, 45, 60, 90, 120];
@@ -412,9 +410,7 @@ function userBdayCheck(force) {
 { const _ps = window.petSay; window.petSay = function (entry, force) { const P = S && S.profile, p = S && S.pet;
   if (P && P.name && p && p.stage >= 4 && S.settings.talkName !== false && Math.random() < 0.18) { const [t, an] = Array.isArray(entry) ? entry : [entry, null]; /* v3.248: Ansprache abschaltbar, seltener (es gibt jetzt eigene Namens-Sprüche), nie doppelt */ if (typeof t === 'string' && !t.includes(P.name) && !t.includes('{name}') && t.length < 70) entry = [`${P.name}! ${t}`, an]; }
   return _ps.call(this, entry, force); }; }
-{ const _cb = window.checkBirthday; window.checkBirthday = function (...a) { const r = _cb.apply(this, a); try { userBdayCheck(); } catch (e) { logErr('73:393', e); } return r; }; }
 hooks.after('boot', () => popupLater('profile', profileAsk, 4)); // v3.167: Warteschlange statt eigener Zeitschalter
-{ const _fo = window.finishOnboarding; window.finishOnboarding = function (...a) { const r = _fo.apply(this, a); popupLater('profile', profileAsk, 4); return r; }; }
 
 /* ===== v3.28: Neuerungen überall – Hilfe, Erfolge, Entwicklermodus ===== */
 FAQ.push(['Was passiert bei einem neuen Ei?', 'Nur das Pixelmonster ist neu. Quests, Eigenschaften (Charakter), Statistik, Erfolge, Bosse, Tagebuch und Profil bleiben vollständig erhalten. Gelöscht wird nur über Einstellungen → Zurücksetzen, mit Eintippen von LÖSCHEN.'],
@@ -438,7 +434,6 @@ ACHIEVEMENTS.push(['profile', 'Das bin ich', 'Profil mit deinem Namen angelegt',
 
 /* ===== v3.29: Sofort aktuell – nach Fenster schließen neu zeichnen, Licht & Besuch ===== */
 { const _cm = window.closeModal; let _cmT = 0; window.closeModal = function (...a) { const r = _cm.apply(this, a); const tc = performance.now(); clearTimeout(_cmT); _cmT = setTimeout(() => { if (!$('#mod') && S && !((window._lastRV || 0) > tc)) { try { renderTop(); renderView(); } catch (e) { logErr('73:418', e); } } }, 30); return r; }; }
-{ const _tl = window.toggleLight; window.toggleLight = function (...a) { const r = _tl.apply(this, a); const p = S.pet; if (p && !p.lightOff && S.visitor && p.sleeping) { p.sleeping = false; p.wakeAt = now(); save(); toast(`${esc(S.visitor.name)} ist noch da und winkt!`); } try { render(); } catch (e) { logErr('73:419', e); } return r; }; }
 
 /* ===== v3.29: Fenster durch Runterziehen schließen (am Kopf / Griff) ===== */
 document.addEventListener('pointerdown', e => {

@@ -56,9 +56,9 @@ function gameSlice() {
     ctx.restore(); if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash / 12})`; ctx.fillRect(0, 0, 80, 100); }
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = '♥'.repeat(Math.max(0, lives));
     if (lives <= 0 && !over) { over = true; const rec = score > (S.stats.bestSlice || 0); S.stats.bestSlice = Math.max(S.stats.bestSlice || 0, score); cancelAnimationFrame(gameRAF); setTimeout(() => { bgMusic(); gameResult('slice', 'Pixel-Schnitt', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, score * 2), Math.min(30, 8 + score), Math.min(20, 3 + Math.floor(score / 2)), {hunger: Math.min(15, score), score}); }, 500); return; }
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }
 
 /* ---------- PIXEL-HOPSER ---------- */
@@ -72,7 +72,7 @@ function gameDoodle() {
     else window.addEventListener('deviceorientation', onTilt);
   } catch (e) { logErr('85:tilt', e); }
   ['touchstart', 'touchmove', 'mousemove'].forEach(n => cv.addEventListener(n, () => { touchT = performance.now(); }, {passive: true}));
-  const plats = []; let px = 40, py = 90, vy = -3.9, climb = 0, topY = 92, f = 0, t = 0, over = false, last = performance.now(), mood = 'happy', best = S.stats.bestDoodle || 0;
+  const plats = []; let px = 40, py = 90, vy = -3.9, climb = 0, topY = 92, f = 0, t = 0, over = false, last = performance.now(), mood = 'happy', best = S.stats.bestDoodle || 0, passed = false, recT = 0;
   const addPlat = y => { const h = climb / 8, r = Math.random(), k = h > 40 && r < .16 ? 'b' : h > 20 && r < .34 ? 'm' : r < .43 ? 's' : 'n'; plats.push({x: rnd(2, 60), y, w: 18, k, dir: Math.random() < .5 ? -1 : 1, gone: false, fall: 0}); };
   plats.push({x: 0, y: 92, w: 80, k: 'n', dir: 1, gone: false, fall: 0}); topY = 92; while (topY > -16) { topY -= rnd(13, 19); addPlat(topY); }
   const loop = ts => {
@@ -94,11 +94,15 @@ function gameDoodle() {
     if (k > .25) for (let i = 0; i < 28; i++) { const sx = (i * 37) % 80, sy = ((i * 53 + climb * (.15 + (i % 3) * .08)) % 100); R(ctx, sx, sy, 1, 1, (i + Math.floor(t / 20)) % 7 ? '#ffffff' : '#ffd23f'); }
     if (k < .7) for (let i = 0; i < 4; i++) { const cx2 = ((i * 31 + t * .05 * (1 + i % 2)) % 100) - 12, cy2 = ((i * 41 + climb * .3) % 110) - 6; R(ctx, cx2, cy2, 14, 3, '#ffffff'); R(ctx, cx2 + 3, cy2 - 2, 8, 2, '#ffffff'); }
     plats.forEach(p => { const y = Math.round(p.y + (p.gone ? p.fall * p.fall * .05 : 0)); if (p.gone && p.fall % 4 < 2) return; const c = p.k === 'm' ? '#5ab8ff' : p.k === 'b' ? '#a9774a' : '#58d26b'; R(ctx, Math.round(p.x), y, p.w, 3, shade(c, -.35)); R(ctx, Math.round(p.x), y, p.w, 2, c); R(ctx, Math.round(p.x), y, p.w, 1, shade(c, .4)); if (p.k === 'b') { R(ctx, p.x + 6, y, 1, 3, '#5a3a1a'); R(ctx, p.x + 12, y, 1, 3, '#5a3a1a'); } if (p.k === 's') { R(ctx, Math.round(p.x + p.w / 2 - 2), y - 3, 4, 3, '#ff3d6e'); R(ctx, Math.round(p.x + p.w / 2 - 2), y - 4, 4, 1, '#ffffff'); } });
+    // v3.316: Rekord-Linie – zeigt, wo der bisherige Rekord liegt; beim Überholen gibt es einmal „REKORD!“
+    if (best > 0) { const ry = Math.round(42 - (best * 8 - climb)); if (ry > -2 && ry < 100) { for (let x = 0; x < 80; x += 4) R(ctx, x, ry, 2, 1, '#ff3d6e'); ctx.textAlign = 'left'; ctx.font = '700 5px "Press Start 2P", monospace'; ctx.fillStyle = '#000'; ctx.fillText('REKORD', 2.5, ry - 1.5); ctx.fillStyle = '#ffe14f'; ctx.fillText('REKORD', 2, ry - 2); } }
+    if (best > 0 && !passed && Math.floor(climb / 8) > best) { passed = true; sfx('chest'); recT = 60; }
+    if (recT > 0) { recT -= dt; ctx.textAlign = 'center'; ctx.font = '700 7px "Press Start 2P", monospace'; ctx.fillStyle = '#000'; ctx.fillText('REKORD!', 40.6, 20.6); ctx.fillStyle = f % 8 < 4 ? '#ffe14f' : '#ff3d6e'; ctx.fillText('REKORD!', 40, 20); }
     miniPet(ctx, px, py, mood, f);
     if (px < 8) miniPet(ctx, px + 90, py, mood, f); else if (px > 72) miniPet(ctx, px - 90, py, mood, f);
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'HÖHE ' + score + ' m'; if (h2) h2.textContent = 'REKORD ' + Math.max(best, score);
     if (py > 112 && !over) { over = true; const rec = score > best; S.stats.bestDoodle = Math.max(best, score); cancelAnimationFrame(gameRAF); sfx('no'); setTimeout(() => { bgMusic(); gameResult('doodle', 'Pixel-Hopser', `${score} m${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, Math.floor(score / 4)), Math.min(30, 8 + Math.floor(score / 10)), Math.min(20, 3 + Math.floor(score / 20)), {score}); }, 500); return; }
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }

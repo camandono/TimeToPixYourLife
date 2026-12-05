@@ -69,6 +69,7 @@ function moneyModal(tab = 'log') {
   on('#gadd', () => { const n = $('#gn').value.trim(), t = numIn($('#gt').value); if (!n || !t) return toast('Name und Betrag angeben.'); S.goals.push({id: uid(), n, t, s: 0, c: dkey()}); save(); moneyModal('hort'); });
   body.querySelectorAll('[data-gin]').forEach(b => b.onclick = () => { const g = S.goals.find(x => x.id === b.dataset.gin); const v = numIn($('#gin_' + g.id).value); if (!v) return; g.s += v; track('goal', {name: g.n, amount: v}); sfx('coin'); if (g.s >= g.t && !g.done) { g.done = true; if (goalBonusOk(g)) { S.goalBonusDay = dkey(); addCoins(GOAL_BONUS); toast(`<b>SPARZIEL ERREICHT!</b> +${GOAL_BONUS} Münzen`); } else toast('<b>SPARZIEL ERREICHT!</b> Glückwunsch!'); sfx('chest'); } save(); moneyModal('hort'); });
   body.querySelectorAll('[data-gdel]').forEach(b => b.onclick = () => { const g = S.goals.find(x => x.id === b.dataset.gdel); if (!g) return; if (!b.dataset.sure) return sureBox(b, `Sparziel <b>${esc(g.n || g.name || '')}</b> löschen? Es landet mit seinem Stand im Papierkorb.`, 'Ja, löschen'); trashPut('goal', g.n || g.name || 'Sparziel', g); S.goals = S.goals.filter(x => x.id !== g.id); save(); moneyModal('hort'); });
+  { const mb = $('#mbody'); if (mb) mb.classList.add('moneyw'); }   // v3.318: vorher Wrapper in 74-patches
 }
 
 /* ================= ERFOLGE, STORY, RECAP, HOTEL, FRIEDHOF ================= */

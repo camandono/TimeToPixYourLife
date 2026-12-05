@@ -4,6 +4,84 @@
 
 ---
 
+## v3.322 – Zweite Prüfrunde: Listener-Leck beim Kuscheln behoben (05.12.2026)
+
+- **Fehler behoben – Kuscheln** (`61-training-cuddle.js`, `cuddleRun`): Jede Kuschel-Runde hängte einen `mouseup`-Listener an `window`, der nie entfernt wurde. Er meldet sich jetzt beim ersten `mouseup` nach dem Schließen des Fensters ab. Neuer Test `tests/listener-lecks.test.js` (ohne Korrektur: 3 Listener nach 3 Runden, mit Korrektur: 0).
+- Abschlussbericht `docs/25-bericht-minispiele-2026-12.md` auf den Gesamtstand v3.314 → v3.322 erweitert (16 Punkte nach Andis Vorgabe).
+- Geprüft ohne Befund: alle `setInterval` in Funktionen (beenden sich, sobald ihr Fenster weg ist), Listener in Konsole, Battle-Pad, Ausflug, Zerstörung, Snake (werden paarweise ab- bzw. nur einmal angemeldet), `setupLCD` (nur einmal beim Start).
+
+---
+
+## v3.321 – Arena: Listener-Leck behoben; Ergebnis-Fenster und Bereit-Schicht besser lesbar (05.12.2026)
+
+- **Fehler behoben – Arena** (`45-arena-kampf.js`, `akFight`): Jeder neue Kampf („NOCHMAL“ oder Zurück → KAMPF!) hängte einen weiteren `resize`-Listener an, nur der letzte wurde beim Verlassen entfernt. Jetzt wird der alte vorher abgemeldet. Test in `tests/arena-kampf.test.js` (schlug ohne die Korrektur fehl).
+- **Ergebnis-Fenster:** „Nochmal“ zeigt die Kosten (−10 Energie) und ist gesperrt, wenn die Energie nicht reicht – mit Hinweis, statt erst nach dem Tippen „Zu müde“ zu melden.
+- **Bereit-/Pause-Schicht:** größere Schrift mit Schatten, Starthinweis weiß und blinkt weniger stark (bessere Lesbarkeit auf kleinen Displays, geprüft bei 360×640).
+- Arena geprüft: Rundenkampf ist zugbasiert, Doppeltipps sind über `B.ph` abgesichert, `rkWin` läuft genau einmal. Eine Einbindung in den Spiel-Kern bringt keinen Mehrwert (Entscheidung D-008).
+
+---
+
+## v3.320 – Spiel des Tages (05.12.2026)
+
+- **Neu: „Spiel des Tages“** (`85-spiele-kern.js`: `gkDaily`, `gkDailyPick`, `gkDailyTarget`, `gkDailyCheck`). Jeden Tag ist reihum ein anderes Minispiel dran, mit Tagesziel nach eigenem Können (70 % des Rekords, mindestens Bronze, höchstens Gold). Geschafft = einmal am Tag +10 Bonus-Münzen außerhalb des Spiele-Tagesdeckels. Anzeige oben im „Spielen“-Fenster (gelb, nach Erfolg grün), die Karte des Spiels ist hervorgehoben, das Ergebnis-Fenster meldet den Erfolg.
+- `gkRecord` speichert nichts mehr für unbekannte Spiel-IDs (z. B. `'guess'` aus `scripts/oekonomie-sim.js` und `tests/rules.test.js`), damit `S.gameStats` sauber bleibt.
+- Neuer Erfolg „Tagesform“ (7× geschafft), Zähler `S.stats.dailyGames`, Spielstand `S.gameDaily = {d, id, target, done}` (ohne Migration).
+- Tests: `tests/spiele-kern.test.js` +1 Test (Auswahl je Tag, Ziel-Formel, Bonus nur einmal, anderes Spiel zählt nicht, Anzeige, Tageswechsel). Die übrigen Kern-Tests setzen das Spiel des Tages fest, weil es vom Datum abhängt.
+
+---
+
+## v3.319 – Doku-Dateien nach Andis Vorgabe (05.12.2026)
+
+- `README.md`: Spielkonzept, Voraussetzungen, Installation, Start, Test, Android-Bau, Tabelle der Überblicks-Dokumente.
+- Neu: `CHANGELOG.md` (Zusammenfassung, vollständiges Archiv bleibt diese Datei), `docs/PROJECT_ARCHITECTURE.md`, `docs/GAMEPLAY_SYSTEMS.md`, `docs/TECHNICAL_DECISIONS.md`, `docs/BUGFIX_HISTORY.md`, `docs/TESTING.md`, `docs/IMPROVEMENTS.md`, `docs/DEVELOPMENT_LOG.md`. Sie fassen zusammen und verweisen auf die nummerierten Detail-Dateien (Entscheidung D-006), damit nichts doppelt gepflegt wird.
+- Am Spiel ändert sich nichts.
+
+---
+
+## v3.318 – Patch-Abbau: 11 Funktions-Wrapper in die Originalfunktionen gefaltet (05.12.2026)
+
+- Die Wrapper `window.x = function` aus den Patch-Dateien sind für diese Funktionen aufgelöst; das Verhalten steht jetzt direkt in der Originalfunktion (Lint: Wrapper 29 → 18, Baseline verkleinert):
+  - `stkEditEnd` (71 → 71), `checkBirthday` (73 → `46-pet-extras-deco.js`, Nutzer-Geburtstag läuft per `finally` wie vorher auch ohne Pixelmonster), `finishOnboarding` (73 → `86-…`), `toggleLight` (73 → `35-care-actions.js`), `maybeVisitor` (73 → `46-…`), `checkFocus` (73 → `85-view-games.js`), `moneyModal` (74 → `83-…`), `lookModal` (74 → `82-look-editor.js`), `feed`, `useToy`, `medicine` (74 → `35-care-actions.js`).
+- Wo die Originalfunktion früh endet, läuft der frühere Nachtrag weiter an derselben Stelle (`try … finally`), damit sich nichts ändert. Einzige bewusste Abweichung: `moneyModal` und `lookModal` setzen ihre Extras nur noch, wenn das Fenster wirklich geöffnet wurde (vorher auch auf dem Sperr- bzw. Hinweis-Fenster).
+- Nicht angefasst (zu riskant ohne eigene Tests): Wrapper um `render`, `openModal`, `closeModal`, `scrollTo`, `renderNav`, `petSay`, Spielzeug-Physik und Dev-Menü.
+- Tests: neu `tests/patch-abbau.test.js` (5 Tests: keine Wrapper mehr, Besuch weckt bei Licht an, kein Besuch bei Licht aus, Nutzer-Geburtstag ohne Pixelmonster, Spielzeug und Medizin); volle Suite 590/590 grün.
+
+---
+
+## v3.317 – Doku: Minispiele und Bericht (05.12.2026)
+
+- Neu `docs/24-minispiele.md`: Regeln und Zahlen aller fünf Minispiele, Spiel-Kern (`gkNext`, Bereit/Pause, Statistik, Medaillen), Anleitung für ein neues Minispiel, Testübersicht. Verweise in `docs/00`, `docs/README.md`; Tabelle in `docs/99-todo.md` §2 nachgezogen.
+- Neu `docs/25-bericht-minispiele-2026-12.md`: Bericht zur Überarbeitung v3.314 → v3.317 (Befunde, Änderungen, Tests, offene Punkte, Vorschläge).
+- Am Spiel ändert sich nichts.
+
+---
+
+## v3.316 – Spielgefühl: Serien, Herzen, Perfekt-Serie, Rekord-Linie (05.12.2026)
+
+- **Pixel-Regen** liegt jetzt in einer eigenen Datei (`src/js/85-spiele-regen.js`, vorher in `85-view-games.js`), wie die anderen Spiele.
+  - **Serie:** Jedes gefangene Essen ohne Treffer zählt die Serie hoch; ab 8 zählt jedes Essen doppelt, ab 20 dreifach (Anzeige „×2/×3“ in der Kopfzeile, „SERIE x2“ beim Aufstieg). Ein Treffer setzt sie zurück – Ausweichen lohnt sich jetzt, nicht nur Fangen.
+  - **Herz:** Fehlt ein Leben, fällt selten ein Herz (+1 Leben, höchstens 3).
+  - Aufsteigende Punktzahlen, kurzes Wackeln bei einem Treffer, beste Serie im Ergebnis. Medaillen-Schwellen an die Serie angepasst: 12/35/70.
+- **Stick Bridge – Perfekt-Serie:** Mehrere „PERFEKT“ hintereinander geben je +1 extra (bis +3), mit größerem Funkenregen (`sbRunBonus`).
+- **Pixel-Hopser – Rekord-Linie:** Eine gestrichelte Linie zeigt die Höhe des bisherigen Rekords; wer sie überholt, bekommt ein blinkendes „REKORD!“.
+- **Spielen-Fenster:** Medaillen-Summe über alle Spiele („Medaillen: N von 15“).
+- Tests: `tests/spiele-kern.test.js` um 2 Tests erweitert; der Ergebnis-Test erwartet die neue Silber-Schwelle 35.
+
+---
+
+## v3.315 – Spiel-Kern: Bereit, Pause, Medaillen und Statistik für alle Minispiele (05.12.2026)
+
+- **Neuer Spiel-Kern** (`src/js/85-spiele-kern.js`) für Pixel-Regen, Stick Bridge, Pixel-Schnitt, Pixel-Hopser und Pixel-Snake. Die Spielregeln bleiben, der Rahmen ist jetzt für alle gleich:
+  - **„Bereit?“ – Tippen zum Starten:** Fenster-Spiele warten nach dem Öffnen, zeigen Rekord und Medaillen; Leertaste/Enter startet auch.
+  - **Pause:** Knopf „II“ in der Kopfzeile, Taste P/Esc, und **automatisch, wenn die App in den Hintergrund geht** (vorher lief das Spiel weiter). Snake pausiert ebenso und setzt per Tippen, Steuerkreuz oder Enter mit kurzer Bereit-Phase fort.
+  - **Sitzung:** Spielschleifen planen über `gkNext()`; eine Schleife aus einer beendeten Sitzung läuft nie weiter. Ein zweiter Start innerhalb von 450 ms wird ignoriert (keine doppelte Energie).
+  - **Statistik und Medaillen:** `S.gameStats` (Runden, Rekord, letzte Runde, Summe). Bronze/Silber/Gold je Spiel mit einmaligem Bonus (5/10/20 Münzen, außerhalb des Spiele-Tagesdeckels). Das Ergebnis-Fenster zeigt „NEUER REKORD“ mit dem alten Bestwert oder den Abstand zum Rekord, neue Medaillen und das nächste Ziel; die Spielkarten zeigen Medaillen, Rekord, Runden und das nächste Ziel.
+  - Neue Erfolge: „Auf dem Treppchen“, „Goldene Pfote“, „Allrounder“ (Gruppe Pflege & Spiel).
+- **Fehler behoben – Pixel-Regen:** Gefangen wird jetzt entlang des ganzen Fallwegs eines Bildes (`catchHit`). Vorher zählte nur die Endposition, bei schnellem Regen oder ruckelndem Bild (z. B. 30 Bilder/s) flog Essen durch das Pixelmonster hindurch. Die Fallgeschwindigkeit hat jetzt einen Deckel (`CATCH_VMAX`), vorher wuchs sie ohne Grenze.
+- Tests: neu `tests/spiele-kern.test.js` (6 Tests); `tests/minispiele.test.js` tippt jetzt erst „Tippen zum Starten“ an, sonst würde das Spiel im Bereit-Bildschirm warten.
+
+---
+
 ## v3.314 – Test „Bildschirmschoner“ wieder grün (05.12.2026)
 
 - `tests/bildschirmschoner.test.js`: Der Bau-Test prüfte, dass `appBack()` in `74-patches-v3.33-v3.50.js` mit der Zerstörungs-Zeile (`_cz`) **beginnt**. Seit v3.313 steht davor die Snake-Zeile (`snkBack`), der Test war rot und brach den APK-Bau ab. Jetzt dürfen vor der `_cz`-Zeile weitere Zeilen stehen; die Reihenfolge Zerstörung → Bildschirmschoner wird weiter geprüft. Am Spiel ändert sich nichts.

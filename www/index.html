@@ -409,6 +409,30 @@ body.mopen #toasts{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 .gamewrap{display:flex;flex-direction:column;align-items:center;gap:8px}
 .gamewrap canvas{width:100%;max-width:340px;border:4px solid #000;background:#9bbc0f;touch-action:none}
 .hud{display:flex;justify-content:space-between;width:100%;max-width:340px;font-family:var(--pf);font-size:9px}
+/* v3.315 Spiel-Kern: Bereit-/Pause-Schicht, Pause-Knopf, Medaillen */
+.hud{align-items:center}
+.gstage{position:relative;width:100%;max-width:340px}
+.gstage canvas{display:block;width:100%}
+.gov{position:absolute;inset:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(20,12,40,.62);color:#fff;text-align:center;font-size:12px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.gov[hidden]{display:none}
+.gov b.px{font-size:18px;color:#ffe14f;text-shadow:2px 2px 0 #000}
+.gov span{font-size:13px;font-weight:700;text-shadow:1px 1px 0 #000}
+.gov .gtap{font-size:10px;color:#fff;animation:gtapBlink 1s steps(2) infinite}
+@keyframes gtapBlink{50%{opacity:.55}}
+.gpause{min-width:44px;min-height:32px;border:3px solid #000;background:#fff;color:#000;font-size:10px;cursor:pointer;box-shadow:2px 2px 0 #000}
+.gpause:disabled{opacity:.35}
+.gmed{display:inline-block;vertical-align:middle;margin-right:3px;border:2px solid #000;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--mh) 0 22%,var(--mc) 24% 100%);box-sizing:border-box;image-rendering:pixelated}
+.gmed.off{opacity:.45}
+.gstat{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:center}
+.gstat .muted{margin-left:4px}
+.grec{font-family:var(--pf);font-size:11px;color:#e8352e;margin:4px 0;animation:grecPulse .6s steps(2) 4}
+@keyframes grecPulse{50%{transform:scale(1.08)}}
+.gnewmed{font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.gdaily{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;padding:8px 10px;border:3px solid #000;background:#fff3a8;box-shadow:3px 3px 0 #000}
+.gdaily b.px{font-size:9px;color:#b8410e}
+.gdaily.done{background:#c9f5c9}
+.gamecard.gtoday{outline:3px dashed #ff9f1a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.gov .gtap,.grec{animation:none}}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal i{aspect-ratio:1;border:2px solid var(--line);background:#fff;display:block}
 .bigtxt{font-family:var(--pf);font-size:10px;line-height:1.6}
@@ -6497,7 +6521,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.314';
+const APP_VERSION = '3.322';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -10700,7 +10724,7 @@ function defaultState() {
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
-    ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
+    gameStats: {}, gameDaily: null, ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
@@ -11593,7 +11617,7 @@ function activeEvent(k = dkey()) { const md = k.slice(5); return EVENTS.find(e =
 /* ================= PFLEGE-AKTIONEN ================= */
 function needAlive() { const p = S.pet; if (!p) return false; if (S.trip && !p.dead) { toast('Dein Pixelmonster ist gerade auf Ausflug.'); return false; } if (S.walk && !p.dead) { toast('🌀 Dein Pixelmonster ist draußen unterwegs – schließ das magische Tor im Display, dann kommt es heim.'); return false; } if (p.dead) { toast('Dein Pixelmonster ist gestorben. Hol dir ein neues Ei.'); return false; } if (p.stage === 0) { toast('Erst muss das Ei schlüpfen – tipp drauf!'); return false; } return true; }
 function asleepBlock() { const p = S.pet; if (p.lightOff) { toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft.'); sfx('no'); return true; } return false; }
-function feed(id) {
+function feed(id) { try {
   const p = S.pet, it = ITEM[id]; if (!needAlive() || asleepBlock()) return;
   if (!it.free && !(S.inv[id] > 0)) return toast('Nicht im Rucksack.');
   if (p.sick && it.kind !== 'drink') { if (typeof lifeNow === 'function') lifeNow('bad_item', 'no'); else anim = {type: 'no', t0: now()}; sfx('no'); return toast('Krank mag es nichts essen. Erst Medizin!'); }
@@ -11605,8 +11629,9 @@ function feed(id) {
   if (it.kind === 'snack') { p.snacks = (p.snackDay === dkey() ? (p.snacks || 0) : 0) + 1; p.snackDay = dkey(); if (p.snacks > 4 && Math.random() < 0.3) { p.sick = true; track('sick', {why: 'Süßes'}); toast('Zu viele Süßigkeiten … Bauchweh!'); } }
   for (const k in p.st) p.st[k] = clamp(p.st[k], 0, 100);
   S.stats.feeds++; careXP(1); track('feed', {item: id}); anim = {type: 'eat', t0: now(), item: id}; sfx('eat'); modalAfterUse(); save(); renderView();
+} finally { /* v3.318: vorher Wrapper in 74-patches */ try { if (upgUse('napf') && ITEM[id] && ITEM[id].type === 'food') setTimeout(() => toast('Großer Napf: Essen wirkt 20 % stärker.', 1800), 900); } catch (e) { logErr('35:napf', e); } }
 }
-function useToy(id) {
+function useToy(id) { const _tp = S.pet, _cd0 = _tp && _tp.toyCd ? _tp.toyCd[id] : 0; try {
   if (typeof walkToyRedirect === 'function' && walkToyRedirect(id)) return; // v3.224: Pixelmonster draußen → Spielzeug zuwerfen
   const p = S.pet, it = ITEM[id]; if (!needAlive() || asleepBlock()) return;
   const cd = p.toyCd[id] || 0; if (cd > now()) return toast(it.name + ' wieder bereit in ' + Math.ceil((cd - now()) / 6e4) + ' Min.');
@@ -11614,14 +11639,16 @@ function useToy(id) {
   p.st.fun += it.eff.f || 0; p.st.discipline += it.eff.d || 0; p.st.energy += it.eff.e || -4; p.st.health += it.eff.he || 0; if (it.eff.b) addBond(it.eff.b); for (const k in p.st) p.st[k] = clamp(p.st[k], 0, 100);
   if (id === 'teddy' && p.st.fun < 50) p.st.fun += 15;
   p.toyCd[id] = now() + 2 * 36e5; careXP(2); track('toy', {item: id}); if (typeof lifeSoon === 'function') lifeSoon('toy_play', 4500); anim = {type: 'happy', t0: now()}; sfx('pet'); modalAfterUse(); save(); renderView(); toast(esc(it.name) + ': +' + (it.eff.f || 0) + ' Laune' + (it.eff.he ? ' · +' + it.eff.he + ' Gesundheit' : '') + (it.eff.e > 0 ? ' · +' + it.eff.e + ' Energie' : ''));
+} finally { /* v3.318: vorher Wrapper in 74-patches */ if (_tp && _tp.toyCd && _tp.toyCd[id] !== _cd0) { toyShow(id); save(); try { toyBtnSync(); } catch (e) { logErr('35:toybtn', e); } } }
 }
 let _petTaps = []; // v3.159: Zeitstempel der letzten Streichler (Kitzeln = 4 in 2,5 s)
 function doPet() { const p = S.pet; if (!needAlive() || asleepBlock()) return; p.st.fun = clamp(p.st.fun + 4, 0, 100); if (p.petDay !== dkey()) { p.petDay = dkey(); p.petN = 0; } if (p.petN++ < 5) { careXP(1); track('pet'); } _petTaps = _petTaps.filter(t => now() - t < 2500); _petTaps.push(now()); const tickled = _petTaps.length >= 4 && typeof lifeEvent === 'function' && lifeEvent('pet_tickle', 2, 'reaction'); if (tickled) { _petTaps = []; p.st.fun = clamp(p.st.fun + 3, 0, 100); } else { anim = {type: 'pet', t0: now()}; sfx('pet'); } if (S.hard[dkey()]) markMini('m4'); save(); renderView(); }
-function medicine(id = 'basic') {
+function medicine(id = 'basic') { const wasSick = S.pet && S.pet.sick; try {
   const p = S.pet; if (!needAlive()) return;
   if (id === 'basic') { if (!p.sick) { toast('Es ist nicht krank. Keine Medizin nötig!'); sfx('no'); return; } p.medDose = (p.medDose || 0) + 1; sfx('ok'); track('med', {item: 'spritze'}); if (p.medDose >= 2) { p.sick = false; p.medDose = 0; anim = {type: 'happy', t0: now()}; toast('Wieder gesund!'); careXP(2); } else toast('Noch eine Dosis nötig …'); }
   else { if (!(S.inv[id] > 0)) return; S.inv[id]--; if (id === 'medizin') { p.sick = false; p.st.health += 30; } if (id === 'vitamin') { p.st.health += 15; p.vitaminUntil = now() + 12 * 36e5; } if (id === 'elixier') { Object.keys(p.st).forEach(k => { if (k !== 'discipline') p.st[k] = 100; }); p.sick = false; } for (const k in p.st) p.st[k] = clamp(p.st[k], 0, 100); anim = {type: 'sparkle', t0: now()}; sfx('ok'); track('med', {item: id}); toast(esc(ITEM[id].name) + ' benutzt!'); }
   modalAfterUse(); save(); renderView();
+} finally { /* v3.318: vorher Wrapper in 74-patches */ try { if (wasSick && S.pet && !S.pet.sick) worldFx('potion', ITEM.medizin ? ITEM.medizin.c : ['#ff5ca8', '#fff'], 5000, {kind: 'med'}); } catch (e) { logErr('35:medfx', e); } }
 }
 // Wecken: ab 70 % Energie klappt es, sonst grummelt es – beim 3. Versuch wacht es mürrisch auf
 const WAKE_MIN = 70; let wakeTries = {n: 0, t: 0};
@@ -11638,7 +11665,13 @@ function tryWake() {
   if (wakeTries.n >= 3) { wake(true); return true; }
   anim = {type: 'grumble', t0: now(), idle: true}; sfx('no'); toast(`${nm} dreht sich grummelnd um … (Energie ${e} % – ab ${WAKE_MIN} % wacht es gern auf${wakeTries.n === 2 ? ', noch einmal stören weckt es mürrisch' : ''})`); return true;
 }
-function toggleLight() { const p = S.pet; if (!needAlive()) return; p.lightOff = !p.lightOff; sfx('switch'); track('light', {off: p.lightOff}); if (p.lightOff && !p.sleeping) toast('Licht aus. Dein Pixelmonster macht ein Nickerchen.'); if (!p.lightOff && p.sleeping) toast('Licht an – es blinzelt verschlafen.'); save(); renderView(); bgMusic(); }
+function toggleLight() {
+  const p = S.pet;
+  if (needAlive()) { p.lightOff = !p.lightOff; sfx('switch'); track('light', {off: p.lightOff}); if (p.lightOff && !p.sleeping) toast('Licht aus. Dein Pixelmonster macht ein Nickerchen.'); if (!p.lightOff && p.sleeping) toast('Licht an – es blinzelt verschlafen.'); save(); renderView(); bgMusic(); }
+  // v3.318 (vorher Wrapper in 73-patches): Besuch ist noch da → Licht an weckt das Pixelmonster; Display sofort neu zeichnen
+  if (p && !p.lightOff && S.visitor && p.sleeping) { p.sleeping = false; p.wakeAt = now(); save(); toast(`${esc(S.visitor.name)} ist noch da und winkt!`); }
+  try { render(); } catch (e) { logErr('35:light', e); }
+}
 function startClean() {
   if (!needAlive() || asleepBlock()) return; const p = S.pet; refreshDirt(p);
   const tool = (window._cleanTool && (window._cleanTool === 'schwamm' || has(window._cleanTool))) ? window._cleanTool : has('hochdruck') ? 'hochdruck' : has('schlauch') ? 'schlauch' : 'schwamm'; window._cleanTool = null;
@@ -12838,15 +12871,15 @@ function gamesModal() {
   if (!needAlive()) return; const p = S.pet;
   const card = (id, title, desc, spr, cols, extra = '') => `<button class="gamecard" data-game="${id}">${ic(spr, cols, 48)}<div class="grow"><b class="px" style="font-size:9px">${title}</b><br>${desc}${extra}</div></button>`;
   const toys = ITEMS.filter(i => i.type === 'toy' && S.owned[i.id]);
-  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie.</p>
-   ${card('catch', 'PIXEL-REGEN', 'Fang mit deinem Pixelmonster das Essen vom Himmel. Weich Häufchen und Steinen aus!', 'apple', ['#ff3d3d', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestCatch}</span>`)}
-   ${card('bridge', 'STICK BRIDGE', 'Halte gedrückt, bis der Stock lang genug ist, und lass los: Dein Pixelmonster läuft mit Rucksack über die Brücke. Roter Punkt = perfekt!', 'bridge', ['#8a5a2a', '#e0a85a', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestBridge || 0}</span>`)}
-   ${card('snake', 'PIXEL-SNAKE', 'Snake direkt auf dem Display von Ei oder Konsole: wischen oder Steuerkreuz, Snacks futtern, wachsen – und nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], `<br><span class="muted">Rekord: ${S.stats.bestSnake || 0}</span>`)}
-    ${card('slice', 'PIXEL-SCHNITT', 'Wische durch fliegendes Futter, aber Vorsicht vor Bomben! Mehrere auf einmal = Combo.', 'sword', ['#c9c9d9', '#ff3d6e', '#ffd23f'], `<br><span class="muted">Rekord: ${S.stats.bestSlice || 0}</span>`)}
-    ${card('doodle', 'PIXEL-HOPSER', 'Neige dein Handy und hüpfe von Wolke zu Wolke, immer höher bis ins Weltall!', 'star', ['#ffd23f', '#ffe14f', '#fff'], `<br><span class="muted">Rekord: ${S.stats.bestDoodle || 0} m</span>`)}
+  const body = openModal('Spielen', `<p class="muted">Energie: ${Math.round(p.st.energy)} · Jedes Minispiel kostet 10 Energie. · Medaillen: ${gkMedalTotal().have} von ${gkMedalTotal().max}</p>${gkDailyHtml()}
+   ${card('catch', 'PIXEL-REGEN', 'Fang mit deinem Pixelmonster das Essen vom Himmel. Weich Häufchen und Steinen aus!', 'apple', ['#ff3d3d', '#3fb950'], gkCardInfo('catch'))}
+   ${card('bridge', 'STICK BRIDGE', 'Halte gedrückt, bis der Stock lang genug ist, und lass los: Dein Pixelmonster läuft mit Rucksack über die Brücke. Roter Punkt = perfekt!', 'bridge', ['#8a5a2a', '#e0a85a', '#3fb950'], gkCardInfo('bridge'))}
+   ${card('snake', 'PIXEL-SNAKE', 'Snake direkt auf dem Display von Ei oder Konsole: wischen oder Steuerkreuz, Snacks futtern, wachsen – und nicht in den eigenen Schwanz beißen!', 'apple', ['#58d26b', '#3fb950'], gkCardInfo('snake'))}
+    ${card('slice', 'PIXEL-SCHNITT', 'Wische durch fliegendes Futter, aber Vorsicht vor Bomben! Mehrere auf einmal = Combo.', 'sword', ['#c9c9d9', '#ff3d6e', '#ffd23f'], gkCardInfo('slice'))}
+    ${card('doodle', 'PIXEL-HOPSER', 'Neige dein Handy und hüpfe von Wolke zu Wolke, immer höher bis ins Weltall!', 'star', ['#ffd23f', '#ffe14f', '#fff'], gkCardInfo('doodle'))}
    <div class="minigames"><button class="gamecard mg" data-mg="coin"><canvas class="mgcoin" width="40" height="40"></canvas><b class="px">MÜNZWURF</b><small>Kopf oder Zahl?</small></button><button class="gamecard mg" data-mg="dice"><canvas class="mgdice" width="21" height="21"></canvas><b class="px">WÜRFELN</b><small>1 oder 2 Würfel</small></button></div>
    <h4 class="sub">Spielzeug</h4>${toys.length ? `<div class="grid3">${toys.map(i => { const cd = (p.toyCd[i.id] || 0) > now(); return `<button class="shopit" data-toy="${i.id}" style="${cd ? 'opacity:.5' : ''}">${icItem(i.id)}<span class="nm">${esc(i.name)}</span><span class="pr">${cd ? 'PAUSE' : '+' + i.eff.f + ' LAUNE'}</span></button>`; }).join('')}</div>` : '<p class="muted">Noch kein Spielzeug – schau im Shop.</p>'}`);
-  body.querySelectorAll('[data-game]').forEach(b => b.onclick = () => startGame(b.dataset.game)); body.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { sfx('sel'); b.dataset.mg === 'coin' ? coinModal() : diceModal(); }); { const mc = body.querySelector('.mgcoin'); if (mc) { const x = mc.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(coinFace('k'), 0, 0); } } { const dc = body.querySelector('canvas.mgdice'); if (dc) drawPixelDie(dc.getContext('2d')); }
+  body.querySelectorAll('[data-game]').forEach(b => { if (b.dataset.game === gkDaily().id) b.classList.add('gtoday'); b.onclick = () => startGame(b.dataset.game); }); body.querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { sfx('sel'); b.dataset.mg === 'coin' ? coinModal() : diceModal(); }); { const mc = body.querySelector('.mgcoin'); if (mc) { const x = mc.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(coinFace('k'), 0, 0); } } { const dc = body.querySelector('canvas.mgdice'); if (dc) drawPixelDie(dc.getContext('2d')); }
   body.querySelectorAll('[data-toy]').forEach(b => b.onclick = () => useToy(b.dataset.toy));
 }
 /* v3.213: Check-in-Kopf – kleine Szene je Energie (Nacht/Tag/Sonne) mit dem Pixelmonster */
@@ -13227,6 +13260,7 @@ function akFight(f) {
   A.ov.innerHTML = '<canvas id="akcv"></canvas><button class="akexit" id="akexit" aria-label="Arena verlassen"></button>';
   document.getElementById('akexit').onclick = akClose;
   A.cv = document.getElementById('akcv'); A.g = A.cv.getContext('2d'); A.off = document.createElement('canvas'); A.c = A.off.getContext('2d');
+  if (A.rs) window.removeEventListener('resize', A.rs);   // v3.321: „NOCHMAL“/neuer Kampf hängte sonst jedes Mal einen weiteren resize-Listener an
   A.rs = () => akSize(); window.addEventListener('resize', A.rs); akSize(); akReset(0);
   rkStart(A);   // Update 5: rundenbasiertes Menü (45-arena-rundenkampf.js)
   playMusic('battle'); A.raf = requestAnimationFrame(akFrame);
@@ -14145,6 +14179,7 @@ function drawNeedFx(ctx, p, nd, ox, oy, g, headTop) {
 /* ================= BESUCH & FREUNDEBUCH ================= */
 const VISITOR_NAMES = ['Pipo', 'Mochi', 'Kiki', 'Bolt', 'Nori', 'Fizz', 'Lumi', 'Toto', 'Rexi', 'Mimi', 'Zuzu', 'Pixi', 'Bobo', 'Neko', 'Yumi', 'Kobi', 'Tako', 'Puffi', 'Momo', 'Sprotti'];
 function maybeVisitor() {
+  if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return;   // v3.318 (vorher Wrapper in 73-patches): kein Besuch im Fokus, in der Pause oder bei Licht aus
   const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
   const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (S.visitN >= 2 || Math.random() > 0.04) return;
   S.visitN++; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
@@ -14252,11 +14287,12 @@ function albumModal() {
 const petAge = p => Math.max(0, daysBetween(new Date(p.born), fromKey(dkey())));
 const petYears = p => { const b = new Date(p.born), n = new Date(); let y = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) y--; return Math.max(0, y); };
 const ageTxt = p => { const d = petAge(p); return d + (d === 1 ? ' Tag' : ' Tage'); };
-function checkBirthday() {
+function checkBirthday() { try {
   const p = S.pet; if (!p || p.dead || p.stage === 0 || S.trip) return; const age = petAge(p);
   if (p.bdayY === undefined) { p.bdayY = petYears(p); return; }
   const yrs = petYears(p);
   if (yrs > p.bdayY) { p.bdayY = yrs; const c = Math.min(200, 50 * yrs); addCoins(c); p.st.fun = Math.min(100, p.st.fun + 30); S.stats.bdays = (S.stats.bdays || 0) + 1; track('bday', {name: p.name, stage: yrs}); anim = {type: 'bday', t0: now()}; sfx('evolve'); checkAch(); save(); setTimeout(() => toast(`<b>ALLES GUTE!</b> ${esc(p.name)} wird heute ${yrs} ${yrs === 1 ? 'Jahr' : 'Jahre'} alt – ${petAge(p)} Tage zusammen! +${c} M`, 5000), 800); }
+} finally { try { userBdayCheck(); } catch (e) { logErr('46:userbday', e); } /* v3.318: Nutzer-Geburtstag (vorher Wrapper in 73-patches) – läuft auch ohne Pixelmonster */ }
 }
 
 /* ================= ERLEBEN-PANEL ================= */
@@ -16442,7 +16478,8 @@ function cuddleRun(mid) {
     C0.last = q; e.preventDefault && e.cancelable && e.preventDefault(); };
   const up = () => { C0.last = null; };
   cv.addEventListener('touchstart', e => { C0.last = pos(e); }, {passive: true}); cv.addEventListener('touchmove', move, {passive: false}); cv.addEventListener('touchend', up);
-  cv.addEventListener('mousedown', e => { C0.last = pos(e); }); cv.addEventListener('mousemove', e => { if (e.buttons) move(e); }); window.addEventListener('mouseup', up);
+  cv.addEventListener('mousedown', e => { C0.last = pos(e); }); cv.addEventListener('mousemove', e => { if (e.buttons) move(e); });
+  { const upW = () => { if (!cv.isConnected) { window.removeEventListener('mouseup', upW); return; } up(); }; window.addEventListener('mouseup', upW); }   // v3.322: meldet sich ab, sobald das Kuschel-Fenster zu ist (vorher blieb pro Kuscheln ein Listener hängen)
   const finish = () => { C0.done = true; if (p.cudDay !== dkey()) { p.cudDay = dkey(); p.cudN = 0; p.cudModes = []; } p.cudN = (p.cudN || 0) + 1; const first = !(p.cudModes || (p.cudModes = [])).includes(mid); if (first) p.cudModes.push(mid); const rew = true;
     const L = cudLevel(C0); const kk = upgUse('kuschelkissen') ? 1.5 : 1; const fun = Math.round(L.fun * MD.fun * kk), bond = Math.max(1, Math.round((L.bond + (C0.found ? 2 : 0)) * MD.bond * kk)) + (first ? 1 : 0); const hr = new Date().getHours(), en = MD.en > 0 && (hr >= 18 || hr < 5) ? MD.en + (MD.eve || 0) : MD.en;
     p.st.fun = clamp(p.st.fun + fun, 0, 100); if (en) p.st.energy = clamp((p.st.energy || 0) + en, 0, 100); if (rew) { careXP(L.lv >= 4 ? 3 : 2); addBond(bond); } if (S.hard[dkey()]) markMini('m4');
@@ -26732,7 +26769,7 @@ function stkEditEnd(keep) {
   if (keep && stkDraft) { added = [...stkDraft.egg, ...stkDraft.console].map(p => p.id).filter(id => !had.has(id)); T.egg = stkDraft.egg; T.console = stkDraft.console; }
   if (added.length && typeof stkReact === 'function') stkReact(added); /* v3.253: Pixelmon kommentiert neue Sticker */
   stkEditing = false; stkDraft = null; document.body.classList.remove('stkedit'); stkSel = -1; const tb = document.getElementById('stktb'); if (tb) tb.remove(); stkHud(); save(); renderView();
-  toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); }
+  toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); window._stkFitDone = null; stkFit(); /* v3.318: vorher Wrapper in derselben Datei */ }
 function stkCancel() { if (!stkDirty()) return stkEditEnd(false); { const b = document.getElementById('stkcancel'); if (b && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich verwerfen?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Abbrechen'; } }, 3000); return; } } stkEditEnd(false); }
 // Griffe (Größe & Drehen) – liegen über allem und werden nicht abgeschnitten
 function stkHud() {
@@ -26795,7 +26832,6 @@ function stkFit() { const tb = document.getElementById('stktb'); document.body.c
   const h = tb.offsetHeight; if (!h || document.querySelector('#modalRoot .modal')) return; document.body.style.setProperty('--stkh', h + 'px'); const dev = document.querySelector('.device'); if (!dev || window._stkFitDone === stkFrame()) return;
   const R = dev.getBoundingClientRect(), lim = innerHeight - h - 8; if (R.bottom > lim + 4) window.scrollBy({top: R.bottom - lim, behavior: 'smooth'}); else window._stkFitDone = stkFrame(); }
 setInterval(() => { if (document.getElementById('stktb')) stkFit(); }, 700);
-{ const _se = window.stkEditEnd; window.stkEditEnd = function (...a) { const r = _se.apply(this, a); window._stkFitDone = null; stkFit(); return r; }; }
 
 // ===== v2.80: Projekte als eigene Ordner – Farbe, Ziel, Frist, Gruppierung =====
 const PROJ_COLS = ['#7a5cd0', '#ff5ca8', '#1fb6f0', '#ff9a1f', '#18b8a8', '#e8c21a', '#ff4f6d', '#4cc93a', '#9a6a42', '#2f6fe8'];
@@ -27898,9 +27934,7 @@ function installFrameLooks() {
 function focusBlocked(quiet) { if (!S || !S.focus) return false; if (!quiet) { sfx('no'); toast('Fokus läuft – das geht nach dem Fokus. Quests kannst du ganz normal bearbeiten.'); } return true; }
 const FOCUS_LOCKED = ['feedModal', 'gamesModal', 'medModal', 'cuddleModal', 'discModal', 'trainModal', 'lookModal', 'tripModal', 'gardenModal', 'cookModal', 'startClean', 'startPoop', 'toggleLight', 'discoNext', 'photoChoice', 'stkEditStart', 'hotelModal', 'graveyardModal', 'itemModal', 'openChest', 'tryWake', 'friendsModal', 'albumModal'];
 FOCUS_LOCKED.forEach(n => { const f = window[n]; if (typeof f !== 'function') return; window[n] = function (...a) { if (focusBlocked(n === 'tryWake')) return; return f.apply(this, a); }; });
-{ const _mv = window.maybeVisitor; if (typeof _mv === 'function') window.maybeVisitor = function (...a) { if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return; return _mv.apply(this, a); }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#nav [data-tab="shop"], [data-ss]'); if (b && S && S.focus) { e.stopImmediatePropagation(); e.preventDefault(); focusBlocked(); } }, true);
-{ const _cf = window.checkFocus; window.checkFocus = function () { const f = S.focus; const fin = f && now() >= f.start + f.dur * 6e4; _cf(); if (fin && !S.focus) { S.stats.focusBest = Math.max(S.stats.focusBest || 0, f.dur); track('focus_done', {min: f.dur}); document.body.classList.remove('focuslock'); renderView(); } }; }
 
 /* ===== v3.28: Fokus-Zeit frei ziehen – mit Einrast-Meilensteinen ===== */
 const FOCUS_MS = [15, 30, 45, 60, 90, 120];
@@ -28072,9 +28106,7 @@ function userBdayCheck(force) {
 { const _ps = window.petSay; window.petSay = function (entry, force) { const P = S && S.profile, p = S && S.pet;
   if (P && P.name && p && p.stage >= 4 && S.settings.talkName !== false && Math.random() < 0.18) { const [t, an] = Array.isArray(entry) ? entry : [entry, null]; /* v3.248: Ansprache abschaltbar, seltener (es gibt jetzt eigene Namens-Sprüche), nie doppelt */ if (typeof t === 'string' && !t.includes(P.name) && !t.includes('{name}') && t.length < 70) entry = [`${P.name}! ${t}`, an]; }
   return _ps.call(this, entry, force); }; }
-{ const _cb = window.checkBirthday; window.checkBirthday = function (...a) { const r = _cb.apply(this, a); try { userBdayCheck(); } catch (e) { logErr('73:393', e); } return r; }; }
 hooks.after('boot', () => popupLater('profile', profileAsk, 4)); // v3.167: Warteschlange statt eigener Zeitschalter
-{ const _fo = window.finishOnboarding; window.finishOnboarding = function (...a) { const r = _fo.apply(this, a); popupLater('profile', profileAsk, 4); return r; }; }
 
 /* ===== v3.28: Neuerungen überall – Hilfe, Erfolge, Entwicklermodus ===== */
 FAQ.push(['Was passiert bei einem neuen Ei?', 'Nur das Pixelmonster ist neu. Quests, Eigenschaften (Charakter), Statistik, Erfolge, Bosse, Tagebuch und Profil bleiben vollständig erhalten. Gelöscht wird nur über Einstellungen → Zurücksetzen, mit Eintippen von LÖSCHEN.'],
@@ -28098,7 +28130,6 @@ ACHIEVEMENTS.push(['profile', 'Das bin ich', 'Profil mit deinem Namen angelegt',
 
 /* ===== v3.29: Sofort aktuell – nach Fenster schließen neu zeichnen, Licht & Besuch ===== */
 { const _cm = window.closeModal; let _cmT = 0; window.closeModal = function (...a) { const r = _cm.apply(this, a); const tc = performance.now(); clearTimeout(_cmT); _cmT = setTimeout(() => { if (!$('#mod') && S && !((window._lastRV || 0) > tc)) { try { renderTop(); renderView(); } catch (e) { logErr('73:418', e); } } }, 30); return r; }; }
-{ const _tl = window.toggleLight; window.toggleLight = function (...a) { const r = _tl.apply(this, a); const p = S.pet; if (p && !p.lightOff && S.visitor && p.sleeping) { p.sleeping = false; p.wakeAt = now(); save(); toast(`${esc(S.visitor.name)} ist noch da und winkt!`); } try { render(); } catch (e) { logErr('73:419', e); } return r; }; }
 
 /* ===== v3.29: Fenster durch Runterziehen schließen (am Kopf / Griff) ===== */
 document.addEventListener('pointerdown', e => {
@@ -28275,7 +28306,6 @@ document.addEventListener('click', e => {
   const u = t.closest('[data-pbgshopuse]'); if (u) { const id = u.dataset.pbgshopuse; if (S.settings.bg === id) return; S.settings.bg = id; sfx('ok'); save(); renderView(); toast(`<b>${esc((ITEM[id] || {}).name || 'Foto')}</b> ist jetzt dein Hintergrund.`); }
 });
 // In der Garderobe: eigene Fotos + „Foto hinzufügen“ direkt im Abschnitt Hintergrund
-{ const _lm = window.lookModal; window.lookModal = function (...a) { const r = _lm.apply(this, a); try { pbgInject(); } catch (e) { console.warn(e); } return r; }; }
 function pbgInject() {
   const mb = $('#mbody'); if (!mb) return; const any = mb.querySelector('[data-bg]'); if (!any) return; const grid = any.parentElement; if (grid.querySelector('.pbgsec')) return;
   const list = pbgList(); const cur = lookDraft ? lookDraft.bg : S.settings.bg;
@@ -28372,7 +28402,6 @@ function toyTapHit(pt) {
       if (p.toyTapDay !== dkey()) { p.toyTapDay = dkey(); p.toyTapN = 0; } if (p.toyTapN++ < 10) p.st.fun = clamp(p.st.fun + 1, 0, 100); S.stats.toyTaps = (S.stats.toyTaps || 0) + 1; return true; } } } } catch (e) { logErr('74:134', e); }
   return false;
 }
-{ const _ut = window.useToy; window.useToy = function (id, ...a) { const p = S.pet; const cd0 = p && p.toyCd ? p.toyCd[id] : 0; const r = _ut.call(this, id, ...a); if (p && p.toyCd && p.toyCd[id] !== cd0) { toyShow(id); save(); try { toyBtnSync(); } catch (e) { logErr('74:136', e); } } return r; }; }
 function toyTidy() { const L = toysOut(), nOut = typeof outToysClear === 'function' ? outToysClear() : 0; if (!L.length && !nOut) return; /* v3.229: räumt auch Spielzeug draußen auf */ L.forEach(t => { const q = _toyP[t.id]; if (q) fx.push({k: 'puff', x: q.x + 5, y: q.y + 5, t: 8}); delete _toyP[t.id]; }); S.toysOut = []; S.stats.tidy = (S.stats.tidy || 0) + 1; track('tidy', {n: L.length + nOut}); sfx('scrub'); save(); toyBtnSync(); toast('Aufgeräumt! Alles zurück in die Kiste.'); }
 function toyBtnSync() {
   let b = document.getElementById('toytidy'); const dv = document.querySelector('#view .device'); const want = dv && S.ui.tab === 'pet' && (toysOut().length || (typeof outToysN === 'function' && outToysN())) && !S.focus;
@@ -28456,7 +28485,6 @@ function designSheet() {
 FAQ.push(['Wie ändere ich schnell das Aussehen von Ei oder Konsole?', 'Halte das Gehäuse (nicht das Display) kurz gedrückt. Im Fenster „Gerät & Design“ wählst du Gerät, Gehäuse, Display, Muster und Hintergrund – mit Vorschau. Übernommen wird erst mit „Speichern“, „Abbrechen“ stellt alles zurück.']);
 
 /* ===== v3.38: Finanzen – Beträge gut lesbar (Datenfenster), Titel bleiben Pixel ===== */
-{ const _mm = window.moneyModal; window.moneyModal = function (...a) { const r = _mm.apply(this, a); const mb = $('#mbody'); if (mb) mb.classList.add('moneyw'); return r; }; }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#sdesign')) { closeModal(); setTimeout(designSheet, 60); } });
 
 /* ===== v3.41: Tagebuch – normales Foto ohne Pixel-Filter, gute Qualität ===== */
@@ -28487,7 +28515,6 @@ function pskyCycle() { const i = PSKY_LIST.findIndex(x => x[0] === (S.settings.p
 FAQ.push(['Wie wechsle ich schnell den Seiten-Hintergrund?', 'Tippe im Pixel-Reiter zweimal schnell neben das Ei bzw. die Konsole. Jeder Doppeltipp zeigt den nächsten Seiten-Hintergrund: Standard, Sterne, Wetter, Synthwave, Ozean, Pixelwald, Retro-Stadt, Kirschblüten. Fest einstellen geht unter Einstellungen → Gerät & Display.']);
 
 /* ===== v3.44: Passive Upgrades sichtbar – im Zimmer, in Meldungen, im Rucksack ===== */
-{ const _fd = window.feed; window.feed = function (id, ...a) { const r = _fd.call(this, id, ...a); try { if (upgUse('napf') && ITEM[id] && ITEM[id].type === 'food') setTimeout(() => toast('Großer Napf: Essen wirkt 20 % stärker.', 1800), 900); } catch (e) { logErr('74:240', e); } return r; }; }
 let _sesselMsgDay = '';
 setInterval(() => { try { const p = S && S.pet; if (!p || !has('sessel')) return; if (p._wasSleep && !p.sleeping && _sesselMsgDay !== dkey()) { _sesselMsgDay = dkey(); toast('Massage-Sessel: Energie hat sich nachts 50 % schneller aufgeladen.', 2500); } p._wasSleep = !!p.sleeping; } catch (e) { logErr('74:242', e); } }, 5000);
 // Rucksack: Upgrades mit „wirkt gerade“
@@ -28540,7 +28567,6 @@ function drawWorldFx(ctx) { const t = now(), f = FRAME; for (let i = _wfx.length
   if (fade) continue; if (w.plate) { R(ctx, w.x - 1, GROUND - 2, 12, 2, '#ffffff'); R(ctx, w.x, GROUND - 1, 10, 1, '#c9c9d9'); }
   if (w.kind === 'foam') { for (let k = 0; k < 6; k++) { const bx = w.x + ((k * 7 + f) % 20) - 10, by = GROUND - 4 - ((f + k * 5) % 16); P(ctx, bx, by, '#ffffff'); P(ctx, bx + 1, by, '#dff6ff'); } continue; }
   drawSpr(ctx, w.spr, w.x, w.y - (w.plate ? 2 : 0), w.cols); if (w.kind === 'med' && f % 10 < 5) P(ctx, w.x + 5, w.y - 2, '#ffffff'); } }
-{ const _md = window.medicine; if (typeof _md === 'function') window.medicine = function (...a) { const wasSick = S.pet && S.pet.sick; const r = _md.apply(this, a); try { if (wasSick && S.pet && !S.pet.sick) worldFx('potion', ITEM.medizin ? ITEM.medizin.c : ['#ff5ca8', '#fff'], 5000, {kind: 'med'}); } catch (e) { logErr('74:291', e); } return r; }; }
 // Nach dem Baden: Schaumblasen steigen noch kurz auf
 setInterval(() => { try { const p = S && S.pet; if (!p) return; if (p._lastHyg != null && p.st.hygiene - p._lastHyg > 25 && mode === 'normal' && !pixelWorldPaused()) worldFx('', [], 4000, {kind: 'foam', x: petPos().x}); p._lastHyg = p.st.hygiene; } catch (e) { logErr('74:293', e); } }, 1500);
 
@@ -29711,6 +29737,7 @@ function lookModal(tab) {
   const lo = $('#loff', body); if (lo) lo.onclick = () => { Object.keys(D.equip).forEach(k => D.equip[k] = null); re(); };
   $('#lundo', body).onclick = () => { const X = lookSnap; if (!X) return; p.look = lookClone(X.look); p.equip = Object.assign({}, X.equip); p.name = X.name; S.settings.bg = X.bg; S.deco = Object.assign({}, X.deco); S.decoPos = lookClone(X.decoPos);
     S.upgPos = lookClone(X.upgPos); S.upgHide = lookClone(X.upgHide); S.settings.showUpg = X.showUpg; lookDraft = null; lookSel = null; lookSelU = null; try { _itemIconCache.clear(); } catch (e) { logErr('82:undo', e); } save(); renderTop(); sfx('ok'); toast('↺ Alles wie beim Öffnen.'); lookModal(); };
+  try { pbgInject(); } catch (e) { logErr('82:pbg', e); }   // v3.318: Foto-Hintergründe (vorher Wrapper in 74-patches)
 }
 // Einklappbarer Abschnitt (Zustand wird gemerkt)
 // defOpen: Standard, solange der Nutzer nicht selbst auf-/zugeklappt hat (ohne Angabe: offen bis FOLD_MANY_SHOP Einträge). v3.257: Zustand nur für heute (40-klappen.js)
@@ -29801,6 +29828,7 @@ function moneyModal(tab = 'log') {
   on('#gadd', () => { const n = $('#gn').value.trim(), t = numIn($('#gt').value); if (!n || !t) return toast('Name und Betrag angeben.'); S.goals.push({id: uid(), n, t, s: 0, c: dkey()}); save(); moneyModal('hort'); });
   body.querySelectorAll('[data-gin]').forEach(b => b.onclick = () => { const g = S.goals.find(x => x.id === b.dataset.gin); const v = numIn($('#gin_' + g.id).value); if (!v) return; g.s += v; track('goal', {name: g.n, amount: v}); sfx('coin'); if (g.s >= g.t && !g.done) { g.done = true; if (goalBonusOk(g)) { S.goalBonusDay = dkey(); addCoins(GOAL_BONUS); toast(`<b>SPARZIEL ERREICHT!</b> +${GOAL_BONUS} Münzen`); } else toast('<b>SPARZIEL ERREICHT!</b> Glückwunsch!'); sfx('chest'); } save(); moneyModal('hort'); });
   body.querySelectorAll('[data-gdel]').forEach(b => b.onclick = () => { const g = S.goals.find(x => x.id === b.dataset.gdel); if (!g) return; if (!b.dataset.sure) return sureBox(b, `Sparziel <b>${esc(g.n || g.name || '')}</b> löschen? Es landet mit seinem Stand im Papierkorb.`, 'Ja, löschen'); trashPut('goal', g.n || g.name || 'Sparziel', g); S.goals = S.goals.filter(x => x.id !== g.id); save(); moneyModal('hort'); });
+  { const mb = $('#mbody'); if (mb) mb.classList.add('moneyw'); }   // v3.318: vorher Wrapper in 74-patches
 }
 
 /* ================= ERFOLGE, STORY, RECAP, HOTEL, FRIEDHOF ================= */
@@ -30018,6 +30046,212 @@ function stageLookPicker() {
 function stageLookBind(body) {
   body.querySelectorAll('[data-lookst]').forEach(b => b.onclick = () => { const p = S.pet; if (!p) return; const k = +b.dataset.lookst; p.lookStage = k > 0 && k < p.stage ? k : 0; save(); sfx('sel'); renderTop(); renderView(); settingsModal(); toast(p.lookStage ? `🪞 ${esc(p.name)} zeigt sich als Stufe ${p.lookStage}.` : `🪞 ${esc(p.name)} zeigt wieder die Live-Form.`); });
 }
+/* ================= SPIEL-KERN (v3.315) – gemeinsamer Rahmen für alle Minispiele =================
+ * Vorher hatte jedes Minispiel seinen eigenen Ablauf: sofortiger Start ohne „Bereit?“, keine Pause, nur ein Bestwert je Spiel.
+ * Dieser Kern gibt allen Spielen dasselbe Gerüst, ohne ihre Regeln anzufassen:
+ *  - SITZUNG: startGame() öffnet eine Sitzung (GK.tok). Jede Spielschleife plant ihr nächstes Bild über gkNext(loop) statt
+ *    requestAnimationFrame – eine Schleife aus einer alten Sitzung (Fenster zu, neues Spiel) läuft nie weiter. Doppelte Starts
+ *    innerhalb von GK_LOCK_MS werden ignoriert (keine doppelte Energie, keine zwei Schleifen).
+ *  - BEREIT / PAUSE: Fenster-Spiele (setupGameCanvas) zeigen erst „Tippen zum Starten“ mit Rekord und Medaillen-Zielen. Pause per
+ *    Knopf in der Kopfzeile, per Leertaste/P/Esc und automatisch, wenn die App in den Hintergrund geht. Während Bereit/Pause ruht die
+ *    Schleife; die Spielzeit läuft mit einem Zeitversatz (GK.off) weiter, damit nach dem Fortsetzen nichts springt.
+ *  - STATISTIK + MEDAILLEN: S.gameStats[id] = {plays, best, last, total, medal, at}. Bronze/Silber/Gold je Spiel (GAME_META.medals),
+ *    jede Medaille gibt EINMALIG einen kleinen Münz-Bonus außerhalb des Spiele-Tagesdeckels. Die alten Bestwerte S.stats.bestX bleiben
+ *    (Erfolge wie „Fangkünstler“ hängen daran).
+ * Snake läuft auf dem Gerätedisplay und hat eigene Bereit-/Pause-Phasen (85-spiele-snake-lcd.js), nutzt aber Sitzung und Statistik. */
+const GAME_META = {
+  catch: {name: 'Pixel-Regen', unit: 'Punkte', best: 'bestCatch', medals: [12, 35, 70]},
+  bridge: {name: 'Stick Bridge', unit: 'Punkte', best: 'bestBridge', medals: [6, 15, 30]},
+  snake: {name: 'Pixel-Snake', unit: 'Snacks', best: 'bestSnake', medals: [8, 20, 40]},
+  slice: {name: 'Pixel-Schnitt', unit: 'Punkte', best: 'bestSlice', medals: [15, 40, 80]},
+  doodle: {name: 'Pixel-Hopser', unit: 'm', best: 'bestDoodle', medals: [40, 120, 250]}
+};
+const MEDALS = [null, {name: 'Bronze', col: '#c9783a', hi: '#f0a868', bonus: 5}, {name: 'Silber', col: '#a9b4c4', hi: '#ffffff', bonus: 10}, {name: 'Gold', col: '#ffc21a', hi: '#fff3a8', bonus: 20}];
+const GK_LOCK_MS = 450;
+const GK = {tok: 0, id: null, hold: null, waiting: null, off: 0, holdAt: 0, at: 0, prevBest: 0, canvas: false, drawn: false};
+
+/* ---------- Sitzung ---------- */
+function gkBegin(id, canvas) {
+  GK.tok++; GK.id = id; GK.waiting = null; GK.off = 0; GK.drawn = false; GK.at = Date.now(); GK.canvas = !!canvas;
+  const meta = GAME_META[id]; GK.prevBest = Math.max(gkStat(id).best, meta ? +S.stats[meta.best] || 0 : 0);
+  GK.hold = canvas ? 'ready' : null; GK.holdAt = performance.now();
+  return GK.tok;
+}
+function gkEnd() { if (!GK.id) return; GK.tok++; GK.id = null; GK.hold = null; GK.waiting = null; gkOverlay(null); }
+function gkLocked() { return Date.now() - GK.at < GK_LOCK_MS; }
+/* Nächstes Bild planen. Die Schleife bekommt eine Zeit ohne Pausen (ts - GK.off). */
+function gkNext(loop) {
+  const tok = GK.tok;
+  gameRAF = requestAnimationFrame(ts => {
+    if (tok !== GK.tok) return;               // Sitzung vorbei (Fenster zu oder neues Spiel)
+    if (GK.hold && GK.drawn) { GK.waiting = loop; return; } // Bereit/Pause: ruhen, bis gkResume() – das erste Bild wird noch gezeichnet
+    GK.drawn = true; loop(ts - GK.off);
+  });
+}
+function gkPause() {
+  if (!GK.id || !GK.canvas || GK.hold || !document.getElementById('gcv')) return false;
+  GK.hold = 'pause'; GK.holdAt = performance.now(); gkOverlay('pause'); sfx('sel'); return true;
+}
+function gkResume() {
+  if (!GK.hold) return false; GK.off += performance.now() - GK.holdAt; const first = GK.hold === 'ready'; GK.hold = null; gkOverlay(null);
+  if (first) sfx('ok'); const l = GK.waiting; GK.waiting = null; if (l) gkNext(l); return true;
+}
+
+/* ---------- Statistik und Medaillen ---------- */
+function gkStat(id) {
+  if (!S.gameStats || typeof S.gameStats !== 'object') S.gameStats = {};
+  const o = S.gameStats[id] || (S.gameStats[id] = {plays: 0, best: 0, last: 0, total: 0, medal: 0, at: 0});
+  const meta = GAME_META[id]; if (meta && (+S.stats[meta.best] || 0) > o.best) o.best = +S.stats[meta.best] || 0; // ältere Rekorde übernehmen
+  return o;
+}
+function gkMedalFor(id, score) { const m = GAME_META[id]; if (!m) return 0; let r = 0; m.medals.forEach((v, i) => { if (score >= v) r = i + 1; }); return r; }
+/* Ergebnis eintragen. Rückgabe für das Ergebnis-Fenster. */
+function gkRecord(id, score) {
+  score = Math.max(0, Math.round(+score || 0)); if (!GAME_META[id]) return {score, prev: 0, rec: false, medal: 0, newMedal: 0, bonus: 0, best: score, plays: 0, daily: 0};   // unbekanntes Spiel (z. B. Ökonomie-Simulation): nichts speichern
+  const prev = GK.id === id ? GK.prevBest : gkStat(id).best, o = gkStat(id);   // Rekord VOR dieser Runde (die Spiele schreiben bestX schon vorher)
+  o.plays++; o.last = score; o.total += score; o.at = now(); o.best = Math.max(o.best, score);
+  const meta = GAME_META[id]; if (meta) S.stats[meta.best] = Math.max(+S.stats[meta.best] || 0, score);
+  const med = gkMedalFor(id, score), was = o.medal || 0; let bonus = 0;
+  if (med > was) { for (let k = was + 1; k <= med; k++) bonus += MEDALS[k].bonus; o.medal = med; if (bonus) addCoins(bonus); }
+  const daily = gkDailyCheck(id, score);   // v3.320
+  return {score, prev, rec: score > prev && score > 0, medal: med, newMedal: med > was ? med : 0, bonus, best: o.best, plays: o.plays, daily};
+}
+function gkNextGoal(id) { const m = GAME_META[id], o = gkStat(id); if (!m) return null; const i = m.medals.findIndex(v => o.best < v); return i < 0 ? null : {medal: i + 1, at: m.medals[i]}; }
+function gkMedalHtml(n, size = 14) { const M = MEDALS[n]; return `<span class="gmed${M ? '' : ' off'}" style="--mc:${M ? M.col : '#55506a'};--mh:${M ? M.hi : '#7a7590'};width:${size}px;height:${size}px" title="${M ? M.name : 'noch keine Medaille'}"></span>`; }
+function gkMedalRow(id) { const o = gkStat(id); return [1, 2, 3].map(k => gkMedalHtml(o.medal >= k ? k : 0)).join(''); }
+/* v3.316: Medaillen über alle Spiele (für die Kopfzeile im „Spielen“-Fenster) */
+function gkMedalTotal() { const ids = Object.keys(GAME_META); return {have: ids.reduce((n, k) => n + (gkStat(k).medal || 0), 0), max: ids.length * 3}; }
+/* Zeile für die Spielkarte im „Spielen“-Fenster */
+function gkCardInfo(id) {
+  const m = GAME_META[id]; if (!m) return ''; const o = gkStat(id), g = gkNextGoal(id), u = m.unit === 'm' ? ' m' : '';
+  return `<br><span class="gstat">${gkMedalRow(id)}<span class="muted">Rekord ${o.best}${u}${o.plays ? ' · ' + o.plays + '× gespielt' : ''}</span></span>${g ? `<br><span class="muted">Nächstes Ziel: ${MEDALS[g.medal].name} ab ${g.at}${u}</span>` : '<br><span class="muted">Alle Medaillen geholt!</span>'}`;
+}
+/* Block im Ergebnis-Fenster */
+function gkResultHtml(id, r) {
+  const m = GAME_META[id]; if (!m || !r) return ''; const u = m.unit === 'm' ? ' m' : '', g = gkNextGoal(id);
+  const head = r.rec ? `<p class="grec">NEUER REKORD!${r.prev ? ` <span class="muted">(vorher ${r.prev}${u})</span>` : ''}</p>` : `<p class="muted">Rekord: ${r.best}${u}${r.prev && r.score < r.prev ? ` · noch ${r.prev - r.score + 1}${u} bis zum neuen Rekord` : ''}</p>`;
+  const daily = r.daily ? `<p class="gnewmed">Spiel des Tages geschafft! <b>+${r.daily} Bonus-Münzen</b></p>` : '';
+  const med = r.newMedal ? `<p class="gnewmed">${gkMedalHtml(r.newMedal, 22)} ${MEDALS[r.newMedal].name}-Medaille! <b>+${r.bonus} Bonus-Münzen</b></p>` : '';
+  return `${head}${med}${daily}<p class="gstat">${gkMedalRow(id)}${g ? `<span class="muted">Nächstes Ziel: ${MEDALS[g.medal].name} ab ${g.at}${u}</span>` : '<span class="muted">Alle Medaillen geholt!</span>'}</p>`;
+}
+
+/* ---------- Tages-Herausforderung (v3.320) ----------
+   Jeden Tag ist ein anderes Minispiel „Spiel des Tages“ mit einem Tagesziel. Wer es schafft, bekommt einmal am Tag GK_DAILY_BONUS Münzen
+   (außerhalb des Spiele-Tagesdeckels, wie die Medaillen). Das Ziel richtet sich nach dem eigenen Können: 70 % des Rekords, aber nie
+   unter Bronze und nie über Gold – Anfänger haben ein erreichbares Ziel, Könner kein geschenktes. Das Spiel wechselt reihum nach Datum.
+   Gespeichert: S.gameDaily = {d, id, target, done}. */
+const GK_DAILY_BONUS = 10;
+function gkDailyPick(day) { const ids = Object.keys(GAME_META); let h = 0; for (const ch of String(day)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ids[h % ids.length]; }
+function gkDailyTarget(id) { const m = GAME_META[id], best = gkStat(id).best; return clamp(Math.round(best * 0.7), m.medals[0], m.medals[2]); }
+function gkDaily() {
+  const d = dkey(); let o = S.gameDaily;
+  if (!o || typeof o !== 'object' || o.d !== d || !GAME_META[o.id]) { const id = gkDailyPick(d); o = S.gameDaily = {d, id, target: gkDailyTarget(id), done: false}; }
+  return o;
+}
+/* nach einer Runde: geschafft? → einmal Bonus. Rückgabe: Münzen (0, wenn nicht geschafft oder schon erledigt) */
+function gkDailyCheck(id, score) { const o = gkDaily(); if (o.done || o.id !== id || score < o.target) return 0; o.done = true; addCoins(GK_DAILY_BONUS); S.stats.dailyGames = (S.stats.dailyGames || 0) + 1; return GK_DAILY_BONUS; }
+function gkDailyHtml() {
+  const o = gkDaily(), m = GAME_META[o.id], u = m.unit === 'm' ? ' m' : ' ' + m.unit;
+  return `<div class="gdaily${o.done ? ' done' : ''}"><b class="px">SPIEL DES TAGES</b><span>${esc(m.name)}: erreiche <b>${o.target}${u}</b> · ${o.done ? '✓ geschafft – morgen gibt es ein neues Ziel' : '+' + GK_DAILY_BONUS + ' Bonus-Münzen'}</span></div>`;
+}
+
+/* ---------- Bereit-/Pause-Schicht über der Spielfläche ---------- */
+function gkOverlay(kind) {
+  const ov = document.getElementById('gov'), pb = document.getElementById('gpause'); if (pb) pb.disabled = !!kind;
+  if (!ov) return; if (!kind) { ov.hidden = true; ov.innerHTML = ''; return; }
+  const id = GK.id, m = GAME_META[id] || {}, o = id ? gkStat(id) : {best: 0}, u = m.unit === 'm' ? ' m' : '';
+  ov.hidden = false;
+  ov.innerHTML = kind === 'pause'
+    ? `<b class="px">PAUSE</b><span>Tippen zum Weiterspielen</span>`
+    : `<b class="px">BEREIT?</b><span class="gstat">${gkMedalRow(id)}</span><span>Rekord ${o.best}${u}</span><span class="px gtap">TIPPEN ZUM STARTEN</span>`;
+}
+function gkWire() {
+  const ov = document.getElementById('gov'), pb = document.getElementById('gpause');
+  if (ov) ov.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); gkResume(); });
+  if (pb) pb.addEventListener('click', e => { e.stopPropagation(); gkPause(); });
+  gkOverlay(GK.hold);
+}
+/* Tastatur: Leertaste/Enter startet bzw. setzt fort, P/Esc pausiert. Der Kern lauscht in der Fangphase (capture), damit
+   die Leertaste im Bereit-Bildschirm nicht schon den Stock von Stick Bridge wachsen lässt. */
+window.addEventListener('keydown', e => {
+  if (!GK.id || !GK.canvas || !document.getElementById('gcv')) return;
+  if (GK.hold && (e.code === 'Space' || e.code === 'Enter')) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) gkResume(); }
+  else if (!GK.hold && (e.code === 'KeyP' || e.code === 'Escape')) { e.preventDefault(); e.stopImmediatePropagation(); gkPause(); }
+}, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) gkPause(); });
+
+/* ---------- Erfolge ---------- */
+ACHIEVEMENTS.push(['medal1', 'Auf dem Treppchen', 'Erste Medaille in einem Minispiel', s => Object.values(s.gameStats || {}).some(o => (o.medal || 0) >= 1)],
+  ['gold1', 'Goldene Pfote', 'Eine Gold-Medaille in einem Minispiel', s => Object.values(s.gameStats || {}).some(o => (o.medal || 0) >= 3)],
+  ['medal5', 'Allrounder', 'In allen fünf Minispielen eine Medaille', s => Object.keys(GAME_META).every(k => ((s.gameStats || {})[k] || {}).medal >= 1)],
+  ['daily7', 'Tagesform', '7× das Spiel des Tages geschafft', s => (s.stats.dailyGames || 0) >= 7]);
+{ const g = typeof ACH_GROUPS !== 'undefined' && ACH_GROUPS.find(x => x[0] === 'care'); if (g) g[3].push('medal1', 'gold1', 'medal5', 'daily7'); }
+/* ================= PIXEL-REGEN (gameCatch) – seit v3.316 eigene Datei (vorher in 85-view-games.js) =================
+ * Essen fällt vom Himmel, das Pixelmonster fängt es (Finger ziehen). Häufchen und Steine kosten ein Leben, nach 3 ist Schluss.
+ * v3.315: Fangen entlang des ganzen Fallwegs eines Bildes (catchHit) – vorher flog Essen bei schnellem Regen oder ruckelndem Bild
+ *         durch das Monster hindurch; Tempo-Deckel CATCH_VMAX.
+ * v3.316 Spielgefühl:
+ *  - SERIE: Jedes gefangene Essen ohne Treffer zählt die Serie hoch. Ab 8 zählt jedes Essen doppelt, ab 20 dreifach (catchMult).
+ *    Ein Treffer setzt die Serie zurück – so lohnt sich Ausweichen, nicht nur Fangen.
+ *  - HERZ: Fehlt ein Leben, fällt selten ein Herz (CATCH_HEART). Gefangen = +1 Leben (höchstens 3).
+ *  - Punkte steigen als kleine Zahl auf, ein Treffer lässt das Bild kurz wackeln. */
+const CATCH_VMAX = 3.2, CATCH_HEART = 0.035, CATCH_LIVES = 3;
+function catchHit(y0, y1, x, px) { return y0 < 92 && y1 > 78 && Math.abs(x + 5 - px) < 11; }
+function catchMult(streak) { return streak >= 20 ? 3 : streak >= 8 ? 2 : 1; }
+/* Punkte für ein gefangenes Essen bei Serie `streak` (VOR diesem Fang) */
+function catchGain(gold, streak) { return (gold ? 5 : 1) * catchMult(streak + 1); }
+const CATCH_HEART_PIX = ['.RR.RR.', 'RWRRRRR', 'RRRRRRR', '.RRRRR.', '..RRR..', '...R...'];
+
+function gameCatch() {
+  const {ctx, st} = setupGameCanvas('Pixel-Regen', 'Finger nach links und rechts ziehen. Fang Essen, weich Häufchen und Steinen aus – ohne Treffer wächst die Serie!'); lcdPalette();
+  const goods = ITEMS.filter(i => i.type === 'food' && !i.ev);
+  let items = [], pops = [], score = 0, lives = CATCH_LIVES, streak = 0, bestStreak = 0, t = 0, f = 0, px = 40, over = false, spawn = 0, last = performance.now(), mood = 'idle', moodT = 0, shake = 0;
+  const bgId = S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg;
+  const pop = (x, txt, col) => pops.push({x: clamp(x, 8, 72), y: 76, txt, col, a: 0});
+  const spawnOne = speed => {
+    const r = Math.random(), heart = lives < CATCH_LIVES && Math.random() < CATCH_HEART;
+    items.push({x: rnd(6, 66), y: -10, k: heart ? 'heart' : r < 0.72 ? 'good' : r < 0.86 ? 'poop' : 'rock', it: pick(goods), vy: speed * rnd(0.9, 1.3), gold: Math.random() < 0.06});
+  };
+  const caught = o => {
+    if (o.k === 'good') {
+      const g = catchGain(o.gold, streak), m0 = catchMult(streak); streak++; bestStreak = Math.max(bestStreak, streak); score += g;
+      sfx(o.gold ? 'coin' : 'eat'); mood = 'happy'; moodT = 20; pop(o.x + 5, '+' + g, o.gold ? '#ffe14f' : '#ffffff');
+      if (catchMult(streak) > m0) { pop(40, 'SERIE x' + catchMult(streak), '#3fff7a'); sfx('ok'); }
+    } else if (o.k === 'heart') { lives = Math.min(CATCH_LIVES, lives + 1); sfx('ok'); mood = 'happy'; moodT = 20; pop(o.x + 5, '+1 HERZ', '#ff5ca8'); }
+    else { lives--; streak = 0; sfx('hit'); mood = 'sad'; moodT = 30; shake = 8; pop(o.x + 5, 'AUA', '#ff6a6a'); }
+  };
+  const loop = ts => {
+    const dt = Math.min(50, ts - last) / 16.67; last = ts; t += dt; f++;
+    px += (st.x - px) * 0.35 * dt; px = clamp(px, 8, 72);
+    spawn -= dt; const speed = Math.min(CATCH_VMAX, 0.55 + t / 900); if (spawn <= 0) { spawn = Math.max(16, 48 - t / 30); spawnOne(speed); }
+    items.forEach(o => { const y0 = o.y; o.y += o.vy * dt; if (!o.done && catchHit(y0, o.y, o.x, px)) { o.done = true; caught(o); } });
+    items = items.filter(o => !o.done && o.y < 104); if ((moodT -= dt) < 0) mood = 'idle'; if (shake > 0) shake -= dt;
+    pops.forEach(q => { q.a += dt; q.y -= 0.4 * dt; }); pops = pops.filter(q => q.a < 36);
+
+    ctx.save(); if (shake > 0) ctx.translate(Math.round(rnd(-1, 1)), Math.round(rnd(-1, 1)));
+    gameBG(ctx, bgId, f >> 2); R(ctx, 0, 94, 80, 6, '#7ad97a');
+    items.forEach(o => {
+      const x = Math.round(o.x), y = Math.round(o.y);
+      if (o.k === 'good') drawSpr(ctx, o.it.spr, x, y, o.gold ? ['#ffcf3f', '#ffe14f', '#fff'] : o.it.c);
+      else if (o.k === 'poop') drawSpr(ctx, 'poop', x, y, ['#8a5a2a']);
+      else if (o.k === 'heart') { const b = f % 20 < 10 ? 0 : 1; CATCH_HEART_PIX.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.') R(ctx, x + 1 + i, y + 2 + j + b, 1, 1, c === 'W' ? '#ffffff' : '#ff3d6e'); })); }
+      else { const b = new PixBuf(); b.ell(0, 0, 4, 3, '#8a8a9a'); b.outline(OUT); b.set(-1, -1, '#c9c9d9'); b.draw(ctx, x + 5, y + 5); }
+    });
+    miniPet(ctx, px, 95, mood === 'happy' ? 'chomp' : mood, f);
+    ctx.textAlign = 'center'; ctx.font = '700 6px "Press Start 2P", monospace';
+    pops.forEach(q => { ctx.fillStyle = '#000'; ctx.fillText(q.txt, q.x + 0.6, q.y + 0.6); ctx.fillStyle = q.col; ctx.fillText(q.txt, q.x, q.y); });
+    ctx.restore();
+    const h1 = $('#ghud1'), h2 = $('#ghud2'), m = catchMult(streak);
+    if (h1) h1.textContent = 'PUNKTE ' + score + (m > 1 ? ' ×' + m : ''); if (h2) h2.textContent = '♥'.repeat(Math.max(0, lives));
+    if (lives <= 0 && !over) {
+      over = true; const rec = score > S.stats.bestCatch; S.stats.bestCatch = Math.max(S.stats.bestCatch, score); cancelAnimationFrame(gameRAF);
+      setTimeout(() => { bgMusic(); gameResult('catch', 'Pixel-Regen', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}${bestStreak >= 8 ? ` · beste Serie ${bestStreak}` : ''}`, Math.min(80, score * 2), Math.min(30, 8 + score), Math.min(20, 3 + Math.floor(score / 2)), {hunger: Math.min(15, score), score}); }, 500);
+      return;
+    }
+    gkNext(loop);
+  };
+  gkNext(loop);
+}
 /* ================= MINISPIELE (Prototypen): PIXEL-SCHNITT + PIXEL-HOPSER =================
  * Beide laufen im Spiele-Fenster wie Pixel-Regen/Stick Bridge (setupGameCanvas, 80×100, gameResult für Belohnung; startGame zieht 10 Energie).
  *  - PIXEL-SCHNITT (Fruit-Slice): durch fliegendes Futter wischen, Bomben meiden, 3 Leben, Wisch-Combo ab 3 Treffern.
@@ -30076,9 +30310,9 @@ function gameSlice() {
     ctx.restore(); if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash / 12})`; ctx.fillRect(0, 0, 80, 100); }
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = '♥'.repeat(Math.max(0, lives));
     if (lives <= 0 && !over) { over = true; const rec = score > (S.stats.bestSlice || 0); S.stats.bestSlice = Math.max(S.stats.bestSlice || 0, score); cancelAnimationFrame(gameRAF); setTimeout(() => { bgMusic(); gameResult('slice', 'Pixel-Schnitt', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, score * 2), Math.min(30, 8 + score), Math.min(20, 3 + Math.floor(score / 2)), {hunger: Math.min(15, score), score}); }, 500); return; }
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }
 
 /* ---------- PIXEL-HOPSER ---------- */
@@ -30092,7 +30326,7 @@ function gameDoodle() {
     else window.addEventListener('deviceorientation', onTilt);
   } catch (e) { logErr('85:tilt', e); }
   ['touchstart', 'touchmove', 'mousemove'].forEach(n => cv.addEventListener(n, () => { touchT = performance.now(); }, {passive: true}));
-  const plats = []; let px = 40, py = 90, vy = -3.9, climb = 0, topY = 92, f = 0, t = 0, over = false, last = performance.now(), mood = 'happy', best = S.stats.bestDoodle || 0;
+  const plats = []; let px = 40, py = 90, vy = -3.9, climb = 0, topY = 92, f = 0, t = 0, over = false, last = performance.now(), mood = 'happy', best = S.stats.bestDoodle || 0, passed = false, recT = 0;
   const addPlat = y => { const h = climb / 8, r = Math.random(), k = h > 40 && r < .16 ? 'b' : h > 20 && r < .34 ? 'm' : r < .43 ? 's' : 'n'; plats.push({x: rnd(2, 60), y, w: 18, k, dir: Math.random() < .5 ? -1 : 1, gone: false, fall: 0}); };
   plats.push({x: 0, y: 92, w: 80, k: 'n', dir: 1, gone: false, fall: 0}); topY = 92; while (topY > -16) { topY -= rnd(13, 19); addPlat(topY); }
   const loop = ts => {
@@ -30114,13 +30348,17 @@ function gameDoodle() {
     if (k > .25) for (let i = 0; i < 28; i++) { const sx = (i * 37) % 80, sy = ((i * 53 + climb * (.15 + (i % 3) * .08)) % 100); R(ctx, sx, sy, 1, 1, (i + Math.floor(t / 20)) % 7 ? '#ffffff' : '#ffd23f'); }
     if (k < .7) for (let i = 0; i < 4; i++) { const cx2 = ((i * 31 + t * .05 * (1 + i % 2)) % 100) - 12, cy2 = ((i * 41 + climb * .3) % 110) - 6; R(ctx, cx2, cy2, 14, 3, '#ffffff'); R(ctx, cx2 + 3, cy2 - 2, 8, 2, '#ffffff'); }
     plats.forEach(p => { const y = Math.round(p.y + (p.gone ? p.fall * p.fall * .05 : 0)); if (p.gone && p.fall % 4 < 2) return; const c = p.k === 'm' ? '#5ab8ff' : p.k === 'b' ? '#a9774a' : '#58d26b'; R(ctx, Math.round(p.x), y, p.w, 3, shade(c, -.35)); R(ctx, Math.round(p.x), y, p.w, 2, c); R(ctx, Math.round(p.x), y, p.w, 1, shade(c, .4)); if (p.k === 'b') { R(ctx, p.x + 6, y, 1, 3, '#5a3a1a'); R(ctx, p.x + 12, y, 1, 3, '#5a3a1a'); } if (p.k === 's') { R(ctx, Math.round(p.x + p.w / 2 - 2), y - 3, 4, 3, '#ff3d6e'); R(ctx, Math.round(p.x + p.w / 2 - 2), y - 4, 4, 1, '#ffffff'); } });
+    // v3.316: Rekord-Linie – zeigt, wo der bisherige Rekord liegt; beim Überholen gibt es einmal „REKORD!“
+    if (best > 0) { const ry = Math.round(42 - (best * 8 - climb)); if (ry > -2 && ry < 100) { for (let x = 0; x < 80; x += 4) R(ctx, x, ry, 2, 1, '#ff3d6e'); ctx.textAlign = 'left'; ctx.font = '700 5px "Press Start 2P", monospace'; ctx.fillStyle = '#000'; ctx.fillText('REKORD', 2.5, ry - 1.5); ctx.fillStyle = '#ffe14f'; ctx.fillText('REKORD', 2, ry - 2); } }
+    if (best > 0 && !passed && Math.floor(climb / 8) > best) { passed = true; sfx('chest'); recT = 60; }
+    if (recT > 0) { recT -= dt; ctx.textAlign = 'center'; ctx.font = '700 7px "Press Start 2P", monospace'; ctx.fillStyle = '#000'; ctx.fillText('REKORD!', 40.6, 20.6); ctx.fillStyle = f % 8 < 4 ? '#ffe14f' : '#ff3d6e'; ctx.fillText('REKORD!', 40, 20); }
     miniPet(ctx, px, py, mood, f);
     if (px < 8) miniPet(ctx, px + 90, py, mood, f); else if (px > 72) miniPet(ctx, px - 90, py, mood, f);
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'HÖHE ' + score + ' m'; if (h2) h2.textContent = 'REKORD ' + Math.max(best, score);
     if (py > 112 && !over) { over = true; const rec = score > best; S.stats.bestDoodle = Math.max(best, score); cancelAnimationFrame(gameRAF); sfx('no'); setTimeout(() => { bgMusic(); gameResult('doodle', 'Pixel-Hopser', `${score} m${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, Math.floor(score / 4)), Math.min(30, 8 + Math.floor(score / 10)), Math.min(20, 3 + Math.floor(score / 20)), {score}); }, 500); return; }
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }
 /* ================= SNAKE AUF DEM GERÄT (v3.313, Wunsch von Andi) – ersetzt das alte Pixel-Snake im Fenster =================
  * Läuft DURCHSICHTIG direkt auf dem Display des zuletzt gewählten Geräts (Ei oder Konsole, #lcdslot). Das Pixelmonster lebt dahinter weiter.
@@ -30193,25 +30431,33 @@ function gameSnake() {
   const hit = (q, b) => q.x >= b[0] && q.x < b[0] + b[2] && q.y >= b[1] && q.y < b[1] + b[3];
   cv.addEventListener('pointerdown', e => { e.preventDefault(); if (!_snk) return;
     if (s.phase === 'menu') { const q = pt(e); if (hit(q, SNK_BTN.start)) snkStart(); else if (hit(q, SNK_BTN.end)) snkQuit(); return; }
+    if (s.phase === 'pause') { snkResume(); return; }
     s.down = true; s.sx = e.clientX; s.sy = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (er) { logErr('snk:cap', er); } });
   cv.addEventListener('pointermove', e => { if (!s.down || (s.phase !== 'play' && s.phase !== 'ready')) return; e.preventDefault();
     const dx = e.clientX - s.sx, dy = e.clientY - s.sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < SNK.SWIPE) return;
     if (Math.abs(dx) > Math.abs(dy)) snkTurn(s.g, Math.sign(dx), 0); else snkTurn(s.g, 0, Math.sign(dy)); s.sx = e.clientX; s.sy = e.clientY; });
   const up = () => { s.down = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   s.keyFn = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, m = {ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0]}[k];
-    if (m) { e.preventDefault(); if (s.phase === 'play' || s.phase === 'ready') snkTurn(s.g, m[0], m[1]); }
-    else if ((k === 'Enter' || k === ' ') && s.phase === 'menu') { e.preventDefault(); snkStart(); } else if (k === 'Escape') snkBack(); };
+    if (m) { e.preventDefault(); if (s.phase === 'pause') snkResume(); else if (s.phase === 'play' || s.phase === 'ready') snkTurn(s.g, m[0], m[1]); }
+    else if ((k === 'Enter' || k === ' ') && s.phase === 'menu') { e.preventDefault(); snkStart(); }
+    else if ((k === 'Enter' || k === ' ' || k === 'p') && s.phase === 'pause') { e.preventDefault(); snkResume(); }
+    else if (k === 'p') { e.preventDefault(); snkPause(); } else if (k === 'Escape') snkBack(); };
   window.addEventListener('keydown', s.keyFn);
   slot.appendChild(cv); taktAdd('snake', snkFrame); snkDraw();
 }
 function snkAttach(slot) { if (_snk && slot && _snk.cv.parentNode !== slot) slot.appendChild(_snk.cv); }
 function snkStart() { const s = _snk; if (!s || s.phase !== 'menu') return; s.phase = 'ready'; s.wait = 0; s.played = true; sfx('ok'); playMusic('game'); }
-function snkKey(k) { const s = _snk; if (!s) return false; const m = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[k]; if (m && (s.phase === 'play' || s.phase === 'ready')) snkTurn(s.g, m[0], m[1]); return true; }
+function snkKey(k) { const s = _snk; if (!s) return false; const m = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[k]; if (m && s.phase === 'pause') snkResume(); else if (m && (s.phase === 'play' || s.phase === 'ready')) snkTurn(s.g, m[0], m[1]); return true; }
+/* v3.315: Pause – automatisch, wenn die App in den Hintergrund geht, oder per Taste P. Fortsetzen per Tippen, Steuerkreuz oder Enter;
+   danach kommt wieder die kurze Bereit-Phase (700 ms), damit niemand blind in die Wand fährt. */
+function snkPause() { const s = _snk; if (!s || (s.phase !== 'play' && s.phase !== 'ready')) return false; s.phase = 'pause'; s.down = false; s.g.queue = []; bgMusic(); snkDraw(); return true; }
+function snkResume() { const s = _snk; if (!s || s.phase !== 'pause') return false; s.phase = 'ready'; s.wait = 0; s.last = 0; sfx('ok'); playMusic('game'); return true; }
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) snkPause(); });
 function snkBack() { if (!_snk) return false; snkQuit(); return true; }
 function snkQuit() { const s = _snk; if (!s) return; if (s.phase === 'dead') return; if (s.g.score > 0) snkFinish(); else snkEnd(); }
 function snkEnd() {
   const s = _snk; if (!s) return; _snk = null; taktDel('snake'); window.removeEventListener('keydown', s.keyFn);
-  document.body.classList.remove('snakeplay'); if (s.cv.parentNode) s.cv.remove();
+  document.body.classList.remove('snakeplay'); if (s.cv.parentNode) s.cv.remove(); if (GK.id === 'snake' && !s.g.score) gkEnd();   // mit Punkten beendet gameResult die Sitzung
   if (!s.played && S.pet) { S.pet.st.energy = Math.min(100, S.pet.st.energy + 10); save(); }   // nur Menü angesehen → Energie zurück
   bgMusic();
 }
@@ -30259,6 +30505,7 @@ function snkDraw() {
   } else s.parts.forEach(q => R(c, q.x, q.y, 2, 2, q.col));
   snkText(c, String(g.score), 2, 2, '#ffffff', 1, O); const lv = 'L' + g.level; snkText(c, lv.replace('L', 'L'), W - snkTW(lv) - 2, 2, '#ffe14f', 1, O);
   if (g.combo >= 3 && Date.now() - g.lastEat < SNK.COMBO_MS && s.phase === 'play') snkText(c, 'X' + g.combo, 2, 9, '#ff8fc7', 1, O);
+  if (s.phase === 'pause') { c.fillStyle = 'rgba(26,16,48,.72)'; c.fillRect(10, 20, 60, 24); snkText(c, 'PAUSE', Math.round((W - snkTW('PAUSE', 2)) / 2), 23, '#ffe14f', 2, O); snkText(c, 'TIPPEN', Math.round((W - snkTW('TIPPEN')) / 2), 36, '#ffffff', 1, O); }
   if (s.phase === 'dead') snkText(c, 'GAME OVER', Math.round((W - snkTW('GAME OVER')) / 2), 29, '#ffffff', 1, O);
   if (s.phase === 'menu') {
     c.fillStyle = 'rgba(26,16,48,.72)'; c.fillRect(4, 3, 72, 58); R(c, 4, 3, 72, 1, '#ffcf3f'); R(c, 4, 60, 72, 1, '#ffcf3f'); R(c, 4, 3, 1, 58, '#ffcf3f'); R(c, 75, 3, 1, 58, '#ffcf3f');
@@ -30321,12 +30568,14 @@ function sbIsland(ctx, x, w, seed, zl, zw) {
   if (zw) { R(ctx, zl, PY, zw, 2, '#ff3d6e'); P(ctx, zl + (zw >> 1), PY, '#ffffff'); P(ctx, zl + (zw >> 1), PY - 1, '#ff3d6e'); }
 }
 
+/* v3.316: Perfekt-Serie – mehrere „PERFEKT“ hintereinander geben je +1 extra (höchstens +3), ein normaler Treffer beendet die Serie. */
+function sbRunBonus(run) { return clamp(run - 1, 0, 3); }
 function gameStickBridge() {
   const {ctx} = setupGameCanvas('Stick Bridge', 'Finger gedrückt halten: Der Stock wächst. Loslassen – er kippt um. Triff die nächste Insel, am besten den roten Punkt!'); lcdPalette();
   const cv = $('#gcv'), p = S.pet, PY = SB.PY, FEET = PY - 1;
   const m0 = buildMonster(p.line, Math.min(p.stage, 3), {mood: 'idle', look: p.look}), BRX = Math.max(5, m0.geo.brx || 8);
   const bgId = S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg, best = S.stats.bestBridge || 0, wMin = BRX * 2 + 8;
-  let score = 0, perfects = 0, f = 0, t = 0, over = false, last = performance.now(), msg = '', msgT = 0;
+  let score = 0, perfects = 0, pRun = 0, f = 0, t = 0, over = false, last = performance.now(), msg = '', msgT = 0;
   let phase = 'idle', L = 0, ang = 0, av = 0, stkI = 0, cur = 0, petDY = 0, vy = 0, walkTo = 0, ok = false, perfect = false, mood = 'idle', camX = 0, camT = 0, fx = [];
   const plats = [{x: 0, w: wMin + 14, zc: 0, zw: 0}];
   const addPlat = () => {
@@ -30354,11 +30603,11 @@ function gameStickBridge() {
     ok = tip >= nx.x && tip <= nx.x + nx.w - 1; perfect = ok && tip >= zl && tip < zl + nx.zw;
     walkTo = ok ? nx.x + nx.w - BRX - 3 : tip; phase = 'walk'; mood = ok ? 'happy' : 'idle';
     burst(a.x + a.w + L * 0.5, PY, 5, ['#e0a85a', '#a9774a', '#ffffff'], 0.8);
-    if (perfect) { burst(nx.zc, PY - 2, 18, ['#ffd23f', '#ffffff', '#ff3d6e'], 1.6); say('PERFEKT! +2'); sfx('chest'); } else sfx('pong');
+    if (perfect) { pRun++; burst(nx.zc, PY - 2, 18 + pRun * 4, ['#ffd23f', '#ffffff', '#ff3d6e'], 1.6); say(pRun > 1 ? `PERFEKT x${pRun}! +${2 + sbRunBonus(pRun)}` : 'PERFEKT! +2'); sfx('chest'); } else { pRun = 0; sfx('pong'); }
   };
   const arrive = () => {   // Läufer am Ziel: Punkt, Kamera zur neuen Insel – oder Absturz
     if (ok) {
-      score += perfect ? 2 : 1; if (perfect) perfects++; sfx('coin'); burst(petX, FEET - 6, 8, ['#ffd23f', '#ffffff'], 1.2);
+      score += perfect ? 2 + sbRunBonus(pRun) : 1; if (perfect) perfects++; sfx('coin'); burst(petX, FEET - 6, 8, ['#ffd23f', '#ffffff'], 1.2);
       cur++; while (plats.length < cur + 3) addPlat(); camT = plats[cur].x + plats[cur].w - SB.ANCHOR; phase = 'scroll';
     } else { phase = 'drop'; vy = 0.3; petDY = 0; mood = 'sad'; sfx('no'); say(L < 6 ? 'ZU KURZ!' : 'DANEBEN!'); }
   };
@@ -30389,30 +30638,33 @@ function gameStickBridge() {
     if (phase !== 'drop') sbRunner(ctx, petX - camX, FEET - (up ? 1 : 0), mood, f, walking && f % 8 < 4, walking ? (up ? 1 : 0) : 0);
     fx.forEach(q => { R(ctx, sx(q.x), q.y, q.l > 12 ? 2 : 1, q.l > 12 ? 2 : 1, q.c); });
     const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = msgT > 0 ? msg : 'REKORD ' + Math.max(best, score);
-    gameRAF = requestAnimationFrame(loop);
+    gkNext(loop);
   };
-  gameRAF = requestAnimationFrame(loop);
+  gkNext(loop);
 }
 /* ================= SPIELE ================= */
 function startGame(id) {
+  if (gkLocked()) return;   // v3.315: Doppeltipp startet kein zweites Spiel (keine doppelte Energie, keine zweite Schleife)
   audio(); if (!needAlive() || asleepBlock()) return; if (S.pet.st.energy < 10) { sfx('no'); return toast('Zu müde! Lass es schlafen oder gib ihm einen Power-Drink.'); }
-  S.pet.st.energy -= 10; save();
+  S.pet.st.energy -= 10; save(); gkBegin(id, id !== 'snake');
   if (id === 'catch') gameCatch(); else if (id === 'bridge') gameStickBridge(); else if (id === 'snake') gameSnake(); else if (id === 'slice') gameSlice(); else if (id === 'doodle') gameDoodle(); /* v3.282: „Links oder Rechts?“ entfernt */
 }
 let gameRAF = 0;
-function endGameMusic() { cancelAnimationFrame(gameRAF); bgMusic(); }
+function endGameMusic() { cancelAnimationFrame(gameRAF); gkEnd(); bgMusic(); }
 /* v3.256 (Ökonomie-Simulation): Minispiele bringen höchstens GAME_COIN_DAY Münzen am Tag. Vorher unbegrenzt – wer viel spielte,
    verdiente ein Vielfaches dessen, was Quests bringen (bei 12 Spielen am Tag über 80 % aller Münzen). Spaß, Laune und Bindung bleiben. */
 const GAME_COIN_DAY = 40;
 function gameCoinsLeft() { const k = dkey(); if (!S.gameCoins || S.gameCoins.d !== k) S.gameCoins = {d: k, n: 0}; return Math.max(0, GAME_COIN_DAY - S.gameCoins.n); }
 function gameResult(game, title, lines, coins, fun, xp, extra = {}) {
   const p = S.pet; const want = Math.max(0, Math.round(+coins || 0)); const capped = want > gameCoinsLeft(); coins = Math.min(want, gameCoinsLeft()); S.gameCoins.n += coins; addCoins(coins); p.st.fun = clamp(p.st.fun + fun, 0, 100); if (extra.hunger) p.st.hunger = clamp(p.st.hunger + extra.hunger, 0, 100); xp = playXP(xp); addBond(2); S.stats.games++;
-  track('game', {name: title, score: extra.score, coins}); checkAch(); save(); renderTop(); sfx(coins > 20 ? 'chest' : 'coin');
-  const body = openModal(title, `<div class="center">${icPet(p, 90)}<p class="bigtxt">${lines}</p><p>+${coins} Münzen · +${fun} Laune · ${xp ? '+' + xp + ' XP' : 'XP-Tageslimit für Spiel & Pflege erreicht'}</p>${capped ? `<p class="hint">Münz-Limit für Spiele heute erreicht (${GAME_COIN_DAY}) – spielen macht trotzdem gute Laune. Münzen gibt es weiter für Quests.</p>` : ''}${btnRow('<button class="btn pri" id="again">Nochmal</button><button class="btn" id="gdone">Fertig</button>')}</div>`);
+  const rec = gkRecord(game, extra.score); gkEnd(); if (rec.rec) lines = String(lines).replace(' – Rekord!', '');   // v3.315: Statistik, Rekord-Vergleich, Medaillen (85-spiele-kern.js); „NEUER REKORD“ zeigt der Kern-Block
+  track('game', {name: title, score: extra.score, coins}); checkAch(); save(); renderTop(); sfx(rec.newMedal || coins > 20 ? 'chest' : 'coin');
+  const body = openModal(title, `<div class="center${rec.rec ? ' grecwin' : ''}">${icPet(p, 90)}<p class="bigtxt">${lines}</p>${gkResultHtml(game, rec)}<p>+${coins} Münzen · +${fun} Laune · ${xp ? '+' + xp + ' XP' : 'XP-Tageslimit für Spiel & Pflege erreicht'}</p>${capped ? `<p class="hint">Münz-Limit für Spiele heute erreicht (${GAME_COIN_DAY}) – spielen macht trotzdem gute Laune. Münzen gibt es weiter für Quests.</p>` : ''}${p.st.energy < 10 ? '<p class="hint">Zu müde für noch eine Runde – erst schlafen lassen oder einen Power-Drink geben.</p>' : ''}${btnRow(`<button class="btn pri" id="again"${p.st.energy < 10 ? ' disabled' : ''}>Nochmal <small>(−10 Energie)</small></button><button class="btn" id="gdone">Fertig</button>`)}</div>`);
   $('#again', body).onclick = () => startGame(game); $('#gdone', body).onclick = () => { closeModal(); renderView(); };
 }
 function setupGameCanvas(title, info) {
-  openModal(title, `<div class="gamewrap"><div class="hud"><span id="ghud1"></span><span id="ghud2"></span></div><canvas id="gcv" width="80" height="100"></canvas><div class="hint">${info}</div></div>`, endGameMusic);
+  openModal(title, `<div class="gamewrap"><div class="hud"><span id="ghud1"></span><button class="gpause px" id="gpause" aria-label="Pause">II</button><span id="ghud2"></span></div><div class="gstage"><canvas id="gcv" width="80" height="100"></canvas><div class="gov" id="gov" hidden></div></div><div class="hint">${info}</div></div>`, endGameMusic);
+  gkWire();   // v3.315: Bereit-/Pause-Schicht und Pause-Knopf (85-spiele-kern.js)
   const cv = $('#gcv'); const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; playMusic('game');
   const st = {x: 40}; const pos = e => { const r = cv.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; st.x = (t.clientX - r.left) / r.width * 80; };
   cv.addEventListener('touchstart', e => { e.preventDefault(); pos(e); }, {passive: false}); cv.addEventListener('touchmove', e => { e.preventDefault(); pos(e); }, {passive: false}); cv.addEventListener('mousemove', pos);
@@ -30421,24 +30673,7 @@ function setupGameCanvas(title, info) {
 const gbOff = document.createElement('canvas'); gbOff.width = W; gbOff.height = H;
 function gameBG(ctx, id, f) { const c = gbOff.getContext('2d'); drawBG(c, id, f, false); ctx.imageSmoothingEnabled = false; ctx.drawImage(gbOff, 0, 0, W, H, 0, 0, 80, 100); }
 function miniPet(ctx, x, y, mood = 'idle', f = 0) { const p = S.pet; const m = buildMonster(p.line, Math.min(p.stage, 3), {mood, shiny: p.shiny, frame: f, step: f % 8 < 4, look: p.look}); drawPet(ctx, m, Math.round(x), Math.round(y - m.geo.bottom), {head: p.equip.head, face: p.equip.face}, f); }
-function gameCatch() {
-  const {ctx, st} = setupGameCanvas('Pixel-Regen', 'Finger nach links und rechts ziehen.'); lcdPalette();
-  const goods = ITEMS.filter(i => i.type === 'food' && !i.ev); let items = [], score = 0, lives = 3, t = 0, f = 0, px = 40, over = false, spawn = 0, last = performance.now(), mood = 'idle', moodT = 0;
-  const loop = ts => {
-    const dt = Math.min(50, ts - last) / 16.67; last = ts; t += dt; f++;
-    px += (st.x - px) * 0.35 * dt; px = clamp(px, 8, 72);
-    spawn -= dt; const speed = 0.55 + t / 900; if (spawn <= 0) { spawn = Math.max(16, 48 - t / 30); const r = Math.random(); items.push({x: rnd(6, 66), y: -10, k: r < 0.72 ? 'good' : r < 0.86 ? 'poop' : 'rock', it: pick(goods), vy: speed * rnd(0.9, 1.3), gold: Math.random() < 0.06}); }
-    items.forEach(o => { o.y += o.vy * dt; if (!o.done && o.y > 78 && o.y < 92 && Math.abs(o.x + 5 - px) < 11) { o.done = true; if (o.k === 'good') { score += o.gold ? 5 : 1; sfx(o.gold ? 'coin' : 'eat'); mood = 'happy'; moodT = 20; } else { lives--; sfx('hit'); mood = 'sad'; moodT = 30; } } });
-    items = items.filter(o => !o.done && o.y < 104); if (--moodT < 0) mood = 'idle';
-    gameBG(ctx, S.settings.bg === 'bg_zimmer' ? 'bg_wiese' : S.settings.bg, f >> 2); R(ctx, 0, 94, 80, 6, '#7ad97a');
-    items.forEach(o => { if (o.k === 'good') drawSpr(ctx, o.it.spr, Math.round(o.x), Math.round(o.y), o.gold ? ['#ffcf3f', '#ffe14f', '#fff'] : o.it.c); else if (o.k === 'poop') drawSpr(ctx, 'poop', Math.round(o.x), Math.round(o.y), ['#8a5a2a']); else { const b = new PixBuf(); b.ell(0, 0, 4, 3, '#8a8a9a'); b.outline(OUT); b.set(-1, -1, '#c9c9d9'); b.draw(ctx, Math.round(o.x + 5), Math.round(o.y + 5)); } });
-    miniPet(ctx, px, 95, mood === 'happy' ? 'chomp' : mood, f);
-    const h1 = $('#ghud1'), h2 = $('#ghud2'); if (h1) h1.textContent = 'PUNKTE ' + score; if (h2) h2.textContent = '♥'.repeat(Math.max(0, lives));
-    if (lives <= 0 && !over) { over = true; const rec = score > S.stats.bestCatch; S.stats.bestCatch = Math.max(S.stats.bestCatch, score); cancelAnimationFrame(gameRAF); setTimeout(() => { bgMusic(); gameResult('catch', 'Pixel-Regen', `${score} Punkte${rec && score > 0 ? ' – Rekord!' : ''}`, Math.min(80, score * 2), Math.min(30, 8 + score), Math.min(20, 3 + Math.floor(score / 2)), {hunger: Math.min(15, score), score}); }, 500); return; }
-    gameRAF = requestAnimationFrame(loop);
-  };
-  gameRAF = requestAnimationFrame(loop);
-}
+/* Pixel-Regen (gameCatch) liegt seit v3.316 in 85-spiele-regen.js. */
 /* v3.309 (Andi): Pixel-Pong ist entfernt – an seiner Stelle läuft Stick Bridge (js/85-spiele-stick-bridge.js, gameStickBridge). */
 function focusModal() {
   if (S.focus) { const body = openModal('Fokus-Timer', `<div class="center">${ic('clock', ['#fff'], 80)}<p class="bigtxt" id="fl2">${fmtLeft(S.focus.start + S.focus.dur * 6e4 - now())}</p><p>${S.pet && S.pet.stage > 0 && !S.trip ? esc(S.pet.name) + ' sitzt am Schreibtisch und lernt mit – schau mal aufs Display!' : ''}</p><p class="hint">Während des Fokus sind Pixel-Pflege, Spiele, Erleben und Shop gesperrt. Quests, Arena und Statistik gehen weiter.</p><button class="btn bad" id="fstop">Fokus beenden</button></div>`); $('#fstop', body).onclick = () => { const b = $('#fstop'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich beenden? Nochmal tippen'; return; } const m = Math.floor((now() - S.focus.start) / 6e4); if (m > 0) S.stats.focusMin += m; track('focus_stop', {min: m}); S.focus = null; document.body.classList.remove('focuslock'); save(); closeModal(); renderView(); toast(m > 0 ? `Fokus beendet – ${m} Min. zählen trotzdem.` : 'Fokus beendet. Nächstes Mal!'); }; return; }
@@ -30446,7 +30681,9 @@ function focusModal() {
 }
 function checkFocus() {
   if (!S.focus) return; const end = S.focus.start + S.focus.dur * 6e4; const el = $('#focusleft'); if (el) el.textContent = fmtLeft(end - now()); const el2 = $('#fl2'); if (el2) el2.textContent = fmtLeft(end - now());
-  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / 2), (upgUse('fokuslampe') ? 90 : 60) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp); } }
+  if (now() >= end) { const m = S.focus.dur; S.focus = null; S.stats.focusMin += m; { const fk = dkey(); if (S.focusXpDay !== fk) { S.focusXpDay = fk; S.focusXp = 0; } const fx = Math.max(0, Math.min(Math.round(m / 2), (upgUse('fokuslampe') ? 90 : 60) - S.focusXp)); S.focusXp += fx; const lp = Math.round(fx / 2); if (fx) gainXP(fx); if (S.pet && S.pet.traits) S.pet.traits.learn += lp; addCoins(Math.round(m / 2)); track('focus', {min: m}); sfx('quest'); notifyNow('Fokus geschafft!', m + ' Minuten – stark!'); checkAch(); save(); S.ui.tab = 'pet'; renderNav(); renderView(); renderTop(); focusDone(m, fx, Math.round(m / 2), lp);
+    S.stats.focusBest = Math.max(S.stats.focusBest || 0, m); track('focus_done', {min: m}); document.body.classList.remove('focuslock'); renderView(); }   // v3.318: vorher Wrapper in 73-patches
+}
 }
 
 /* ================= LEBENSZYKLUS & ONBOARDING ================= */
@@ -30470,7 +30707,7 @@ function starterFoes() {
   body.querySelectorAll('[data-type]').forEach(b => { b.onclick = () => { sfx('sel'); addFoeModal(b.dataset.type, true); }; });
   $('#sfskip', body).onclick = () => { closeModal(); if (!S.ui.obStep) finishOnboarding(); };   // im Erststart geht es über das Schließen weiter (obOnClose)
 }
-function finishOnboarding() { S.onboard = true; obSet(null); save(); renderView(); toast('Tipp aufs Ei, um es zu wärmen!'); }
+function finishOnboarding() { S.onboard = true; obSet(null); save(); renderView(); toast('Tipp aufs Ei, um es zu wärmen!'); popupLater('profile', profileAsk, 4); /* v3.318: vorher Wrapper in 73-patches */ }
 function showEvolution() {
   if (evoQueue.length && modalOpenNow()) return setTimeout(showEvolution, 1200); // v3.167: nie über ein offenes Fenster (sonst gilt dessen „geschlossen“-Aktion als erledigt)
   const e = evoQueue.shift(); if (!e) return; const p = S.pet; sfx('evolve');

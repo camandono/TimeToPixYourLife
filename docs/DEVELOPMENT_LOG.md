@@ -1,0 +1,67 @@
+# DEVELOPMENT_LOG – Chronologisches Entwicklungsprotokoll
+
+> Neue Einträge unten anhängen. Zeiten in UTC (Andi: Europe/Berlin = UTC+1). Größere Änderungen nach dem Schema
+> 1 Änderungs-ID · 2 Datum · 3 Dateien · 4 Ausgangszustand · 5 Problem · 6 Ursache · 7 Änderung · 8 Begründung · 9 Auswirkungen · 10 Tests · 11 Ergebnis · 12 Risiken.
+
+---
+
+## 05.12.2026 – Überarbeitung „umfassend verbessern“ (Auftrag von Andi, Vollmodus)
+
+**11:48 Analysebeginn.** Ausgangsstand gesichert: Arbeitsbranch `claude/project-thread-p5qhj8` auf Basis von PR 1 (v3.314, Test-Reparatur). `main` bleibt unverändert. `npm ci`, dann volle Suite: 577/577 grün.
+**Untersuchte Bereiche:** Projektstruktur (134 JS-Dateien, ~30.000 Zeilen), Regeln und Architektur-Doku, Minispiele (`85-*`, Snake, Stick Bridge, Schnitt, Hopser, Regen), Spielablauf (`startGame`, `gameResult`, `setupGameCanvas`), Fenster-Logik (`openModal`), Spielstand (`defaultState`, Laden), Erfolge, Lint/Build/Workflow, Patch-Dateien und Wrapper.
+**Gefundene Probleme:** siehe `docs/IMPROVEMENTS.md` §1 (S-01 … S-13).
+**Entscheidung:** zuerst die Minispiele (im Auftrag ausdrücklich genannt, klare Fehler), dann Altlasten.
+
+### C-001 – Spiel-Kern (v3.315, ~12:00)
+1. C-001 · 2. 05.12.2026 · 3. neu `src/js/85-spiele-kern.js`; geändert `85-view-games.js`, `85-spiele-stick-bridge.js`, `85-spiele-schnitt-hopser.js`, `85-spiele-snake-lcd.js`, `43-view-pet.js`, `30-state.js`, `src/css/20-readable-layout.css`, Tests, Doku
+4. Jedes Spiel mit eigener Schleife, Start sofort, keine Pause, nur Bestwert.
+5. Essen fliegt bei Pixel-Regen durch (B-002), Spiele laufen im Hintergrund weiter (B-004), Schleife ohne Sitzungsprüfung (B-003), keine Ziele.
+6. Kollision nur auf Endposition; keine gemeinsame Zustandsverwaltung.
+7. Spiel-Kern mit Sitzung, `gkNext`, Bereit/Pause, `S.gameStats`, Medaillen, Erfolge; `catchHit`, Tempo-Deckel.
+8. Siehe `docs/TECHNICAL_DECISIONS.md` D-001 bis D-003.
+9. Alle Fenster-Spiele warten nun auf „Tippen zum Starten“; neues Spielstand-Feld `gameStats` (ohne Migration).
+10. `npm run verify`, neue `tests/spiele-kern.test.js`, Screenshots. 11. 583/583 grün (vorher ein Test rot wegen Bereit-Bildschirm → Test angepasst, B-006).
+12. Auf echtem Android nicht geprüft (Auto-Pause unter Capacitor).
+**12:02** PR 2 geöffnet (Basis PR-1-Branch).
+
+### C-002 – Spielgefühl (v3.316, ~12:05)
+1. C-002 · 3. neu `85-spiele-regen.js` (Pixel-Regen aus `85-view-games.js` ausgelagert), `85-spiele-stick-bridge.js`, `85-spiele-schnitt-hopser.js`, `85-spiele-kern.js`, `43-view-pet.js`
+4./5. Pixel-Regen monoton, Ausweichen unbelohnt; Stick Bridge ohne Belohnung für Können-Serien; Hopser ohne Rekordbezug.
+7. Serie ×2/×3, Herz, Punkt-Anzeigen, Wackeln; Perfekt-Serie; Rekord-Linie; Medaillen-Summe. Medaillen-Schwellen Pixel-Regen 12/35/70.
+10./11. 585/585 grün; zwei eigene Testfehler behoben (B-006). 12. Balance auf echtem Gerät nicht gespielt.
+
+### C-003 – Doku Minispiele und Bericht (v3.317, ~12:10)
+`docs/24-minispiele.md`, `docs/25-bericht-minispiele-2026-12.md`, Verweise. 585/585 grün.
+
+**12:11** Hinweis des Projekt-Koordinators: Auftrag gilt für das ganze Spiel, weitermachen (Patch-Abbau, tägliche Herausforderung, Arena, UI/UX).
+**12:13** Andi schickt den vollständigen Auftrag nach (Doku-Dateien README, CHANGELOG, PROJECT_ARCHITECTURE, GAMEPLAY_SYSTEMS, TECHNICAL_DECISIONS, BUGFIX_HISTORY, TESTING, IMPROVEMENTS, DEVELOPMENT_LOG).
+
+### C-004 – Patch-Abbau Schritt 1 (v3.318, ~12:18)
+1. C-004 · 3. `35-care-actions.js`, `46-pet-extras-deco.js`, `71-patches-v2.80.js`, `73-…`, `74-…`, `82-look-editor.js`, `83-…`, `85-view-games.js`, `86-…`, `scripts/lint-baseline.json`, neu `tests/patch-abbau.test.js`
+4. 29 Wrapper `window.x = function`. 5./6. Verhalten verteilt auf Original + Nachtrag, schwer nachvollziehbar.
+7. 11 Wrapper in die Originalfunktionen gefaltet (`try … finally` bei frühen Ausstiegen). 8. D-004.
+9. `moneyModal`/`lookModal`: Extras nur noch bei geöffnetem Fenster (bewusst). 10./11. 590/590 grün.
+12. Zentrale Wrapper (`render`, `openModal`, `closeModal` …) bleiben vorerst.
+**12:20** GitHub-Workflow „APK bauen“ für den Branch gestartet (Android-Bau prüfen). **~12:35 Ergebnis: grün** – Lint, alle Tests, Capacitor-Android-Bau und APK erfolgreich (Lauf 47519019135, Stand v3.318).
+
+### C-005 – Doku-Dateien nach Andis Vorgabe (v3.319)
+`README.md` erweitert, neu `CHANGELOG.md`, `docs/PROJECT_ARCHITECTURE.md`, `docs/GAMEPLAY_SYSTEMS.md`, `docs/TECHNICAL_DECISIONS.md`, `docs/BUGFIX_HISTORY.md`, `docs/TESTING.md`, `docs/IMPROVEMENTS.md`, dieses Protokoll. Entscheidung D-006.
+
+### C-006 – Spiel des Tages (v3.320)
+1. C-006 · 2. 05.12.2026 · 3. `85-spiele-kern.js`, `43-view-pet.js`, `30-state.js`, `20-readable-layout.css`, `tests/spiele-kern.test.js`, Doku
+4. Keine Tagesmotivation in den Minispielen. 5. Langzeitmotivation fehlt (IMPROVEMENTS V-07).
+7. Spiel des Tages mit Ziel nach Können, Bonus 10 Münzen einmal am Tag, Erfolg „Tagesform“. 8. D-007.
+9. `gkRecord` liefert zusätzlich `daily`; Tests der Medaillen setzen das Spiel des Tages fest (sonst vom Datum abhängig).
+10. neuer Test + Screenshot „Spielen“-Fenster (360×740). 11. 591/591 grün. 12. Ökonomie nur geschätzt, nicht mit `scripts/oekonomie-sim.js` simuliert.
+
+### C-007 – Arena-Prüfung, Listener-Leck, Ergebnis-Fenster (v3.321)
+1. C-007 · 2. 05.12.2026 · 3. `45-arena-kampf.js`, `85-view-games.js`, `20-readable-layout.css`, `tests/arena-kampf.test.js`, `tests/spiele-kern.test.js`
+4. Arena: Auswahl → Rundenkampf → Ergebnis; Ergebnis-Fenster mit „Nochmal“ ohne Kostenhinweis. 5. resize-Listener-Leck (B-007); „Nochmal“ führte bei leerer Energie nur zu einer Fehlermeldung.
+7. Listener vor dem Neuanlegen abmelden; „Nochmal (−10 Energie)“, gesperrt mit Hinweis; Bereit-Schicht lesbarer. 8. D-008.
+10. Neuer Arena-Test (vorher rot reproduziert, danach grün), neuer Ergebnis-Test, Screenshot 360×640. 11. 593/593 grün.
+
+### C-008 – Zweite Prüfrunde: Timer und Listener (v3.322)
+**Untersucht:** alle `setInterval` und alle `window`/`document`-Listener, die innerhalb von Funktionen angemeldet werden (39 Stellen). **Befund:** ein echtes Leck (Kuscheln, B-008), alle anderen beenden sich selbst oder werden paarweise abgemeldet.
+1. C-008 · 3. `61-training-cuddle.js`, neu `tests/listener-lecks.test.js` · 7. Listener meldet sich nach dem Schließen ab · 10./11. Test vorher rot reproduziert, danach grün; volle Suite siehe TESTING.
+
+**~13:15 Abschlusskontrolle:** volle Suite 594/594 grün, Lint ohne neue Altlasten (Wrapper 18), Android-Bau auf GitHub grün (Lauf 47521060662). Abschlussbericht: `docs/25-bericht-minispiele-2026-12.md`.
