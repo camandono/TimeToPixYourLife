@@ -96,8 +96,8 @@ function toyTapPlay(id, q) {
 function toyTapPose(q) {
   const none = {dx: 0, dy: 0, flip: null, st: null}; const st = q && q.tap; if (!st) return none;
   const ms = performance.now() - st.t0; if (ms >= st.dur) { q.tap = null; return none; }
-  const k = ms / st.dur, o = st.d.pose ? st.d.pose(k, ms, q) : {}, red = typeof pfxReduced === 'function' && pfxReduced(), idle = red && (red.all || red.petIdle);
-  return {dx: idle ? 0 : (o.dx || 0), dy: idle ? 0 : (o.dy || 0), flip: idle ? null : (o.flip == null ? null : o.flip), st, k, ms};
+  const k = ms / st.dur, o = st.d.pose ? st.d.pose(k, ms, q) : {}, red = typeof pfxReduced === 'function' && pfxReduced();
+  return {dx: red ? 0 : (o.dx || 0), dy: red ? 0 : (o.dy || 0), flip: red ? null : (o.flip == null ? null : o.flip), st, k, ms};
 }
 function toyTapFx(c, tp, x, y, free) { if (tp.st && tp.st.d.fx) { try { TT_FREE = free || null; tp.st.d.fx(c, tp.k, tp.ms, x, y); } catch (e) { logErr('toytap:fx', e); tp.st.dur = 0; } finally { TT_FREE = null; } } }
 

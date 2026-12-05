@@ -26,7 +26,7 @@ function rkFoeStats(f) {
   return {max: f.addict ? 200 + (f.tier || 0) * 25 : clamp(Math.round(f.maxHp || 150), 60, 600), atk: 7 + (lvl - 1) * 3 + (boss ? 5 : 0), def: 6 + (lvl - 1) * 2 + (boss ? 4 : 0)};
 }
 function rkPetMoves(p) { return RK_MOVES._all.concat(RK_MOVES[p.line] || []); }
-function rkBossMove(m, i) { const t = m[1] === 'heil' ? 'heal' : (m[2] > 0 ? 'dmg' : 'sup'); const animElem = {feuer: 'fire', wasser: 'water', blitz: 'electric', gift: 'poison', energie: 'crystal', messer: 'normal', schlag: 'normal', aura: 'normal', heil: 'normal', schwach: 'dark', wirr: 'ghost', bombe: 'fire'}; return {id: 'b' + i, name: m[0], anim: m[1], type: t, pow: m[2], cd: t === 'heal' ? 5 : t === 'sup' ? 3 : m[2] >= 20 ? 2 : 0, fx: m[3] || [], elem: animElem[m[1]] || 'normal'}; }
+function rkBossMove(m, i) { const t = m[1] === 'heil' ? 'heal' : (m[2] > 0 ? 'dmg' : 'sup'); return {id: 'b' + i, name: m[0], anim: m[1], type: t, pow: m[2], cd: t === 'heal' ? 5 : t === 'sup' ? 3 : m[2] >= 20 ? 2 : 0, fx: m[3] || []}; }
 
 /* ---------- Start ---------- */
 function rkStart(A) {
@@ -66,23 +66,16 @@ function rkFxRun(A, user, str, ts) {
   const chance = (+q[2] || 100) + (user === 'pet' && k === 'f' ? B.ps.luck : 0);
   if (Math.random() * 100 < chance) rkAddSt(A, who, q[1], +q[3] || 3);
 }
-function rkDamage(A, user, pow, ts, atkElem) {
+function rkDamage(A, user, pow, ts) {
   const B = A.btl, tgt = user === 'pet' ? 'boss' : 'pet', a = user === 'pet' ? B.ps.atk : B.fs.atk, d = tgt === 'pet' ? B.ps.def : B.fs.def;
   const dd = RK_STATUS.dodge.dodge; if (rkHas(B, tgt, 'dodge') && Math.random() < dd) { rkSay(A, `${rkName(A, tgt)} weicht aus!`); rkFloat(A, tgt, 'MISS', '#7ae0ff', ts); return 0; }
   let dmg = pow * (a / (a + d * .7 + 4)) * 3 * rkMul(B, user, 'out') * rkMul(B, tgt, 'inn') * (.9 + Math.random() * .2);
   if (Math.random() < (user === 'pet' ? B.ps.crit : .06)) { dmg *= 1.5; rkSay(A, 'Volltreffer!'); }
-  // Elementare Effektivität
-  const defElem = user === 'pet' ? rkFoeElem(A.foe) : (S.pet ? RK_LINE_ELEM[S.pet.line] : 'normal');
-  const mult = rkElemMult(atkElem, defElem);
-  if (mult !== 1) {
-    dmg *= mult;
-    if (mult > 1) rkSay(A, 'Es ist sehr effektiv!'); else rkSay(A, 'Es ist nicht sehr effektiv…');
-  }
   dmg = Math.max(1, Math.round(dmg)); rkHurt(A, tgt, dmg, ts); A.shake = ts + (pow >= 24 ? 480 : 260); sfx('hit'); return dmg;
 }
 function rkApplyMove(A, who, mv, ts) {
   const B = A.btl; B.cd[who][mv.id] = mv.cd || 0;
-  if (mv.type === 'dmg') rkDamage(A, who, mv.pow, ts, mv.elem);
+  if (mv.type === 'dmg') rkDamage(A, who, mv.pow, ts);
   else if (mv.type === 'heal') { rkHeal(A, who, B.max[who] * mv.pow / 100 * (who === 'pet' ? B.ps.heal : 1), ts); sfx('ok'); }
   else sfx('sel');
   (mv.fx || []).forEach(fx => rkFxRun(A, who, fx, ts));

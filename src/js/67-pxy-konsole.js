@@ -47,7 +47,7 @@ const _pxy = { down: new Set(), ax: 0, ay: 0, pax: 0, pay: 0, subs: [], game: nu
 
 function pxyUnlocked() { return true; }   // später z. B. an ein Pixel-Update koppeln
 function pxyActive() { return typeof document !== 'undefined' && !!document.getElementById('pxy'); }
-function pxyGlareOn() { const s = (typeof S !== 'undefined' && S && S.settings) || {}; return s.pxyGlare !== false && !(typeof pfxReduced === 'function' && pfxReduced() && (pfxReduced().all || pfxReduced().particles)); }
+function pxyGlareOn() { const s = (typeof S !== 'undefined' && S && S.settings) || {}; return s.pxyGlare !== false && !(typeof pfxReduced === 'function' && pfxReduced()); }
 
 /* ---------- reine Rechenbausteine (getestet ohne Browser, tests/pxy-konsole.test.js) ---------- */
 const pxyClamp = (v, a, b) => v < a ? a : v > b ? b : v;

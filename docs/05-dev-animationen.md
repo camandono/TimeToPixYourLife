@@ -61,7 +61,6 @@ Kontext für Szenen (`lifeContext`): `hygiene_low`, `low_energy`, `fun_low`, `we
 - **Scrollen nie sperren**, Esc/■/Reiterwechsel beendet sauber (`pfxEnd`).
 - **Kein `// Kommentar` mitten in einer einzeiligen Funktion**; nach jeder Änderung Syntax prüfen: `node -e "new Function(require('fs').readFileSync('src/js/DATEI.js','utf8'))"`.
 - DEV-Start (`source: 'dev'`) und Spiel-Start (`source: 'game'`) bleiben getrennt.
-- **Granulare Bewegung** (`m_petIdle`, `m_uiTrans`, `m_particles`, `m_screenShake`, `m_combatFx`, `m_destruction`, `m_3dSaver`, `m_tv`): In Effekten **immer** `pfxReduced()` prüfen – **nie** nur `S.settings.chaos` oder globale Flags. System-Setting `prefers-reduced-motion` hat Vorrang und setzt alles auf `true`.
 
 ## Bestehende Inhalte als Vorbild
 

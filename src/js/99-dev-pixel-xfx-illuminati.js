@@ -78,17 +78,13 @@ function pfxIllThirdEye(c, t, a) {
   pfxIllSpr(c, PFX_ILL_EYE[st], e.x - 3, e.y - Math.floor(PFX_ILL_EYE[st].length / 2));
   if (st === 3 && pfxTick(t, 6) % 2) [[-5, 0], [5, 0], [0, -4], [0, 4], [-4, -3], [4, -3], [4, 3], [-4, 3]].forEach(([dx, dy]) => pfxIllP(c, e.x + dx, e.y + dy, 'y'));
   if (t >= 4.0 && t < P.eyeShut) { // Strahlen in alle Richtungen
-    const len = 4 + Math.round(pfxIllEase((t - 4.0) / 0.6) * 14);
-  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
-  const tw = part ? 0 : t * 0.4;
+    const len = 4 + Math.round(pfxIllEase((t - 4.0) / 0.6) * 14), tw = pfxReduced() ? 0 : t * 0.4;
     for (let j = 0; j < 8; j++) { const ang = j * Math.PI / 4 + tw; for (let r = 5; r <= len; r++) { if ((r + pfxTick(t, 10)) % 3 === 0) continue; pfxIllP(c, Math.round(e.x + Math.cos(ang) * r), Math.round(e.y + Math.sin(ang) * r * 0.8), r % 2 ? 'y' : 'Y'); } }
   }
 }
 function pfxIllPyramid(c, t) {
   const P = PFX_ILL; if (t < P.pyr || t >= P.eyeShut + 0.3) return; if (t >= P.eyeShut && pfxTick(t, 14) % 2) return;
-  const h = 21, cx = 40, u = pfxIllEase((t - P.pyr) / 0.7);
-  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
-  const top = PFX_TOP + 3 - Math.round((1 - u) * (h + 6)) + (part ? 0 : pfxTick(t, 3) % 2);
+  const h = 21, cx = 40, u = pfxIllEase((t - P.pyr) / 0.7), top = PFX_TOP + 3 - Math.round((1 - u) * (h + 6)) + (pfxReduced() ? 0 : pfxTick(t, 3) % 2);
   for (let j = 0; j < h; j++) { const hw = Math.round(j * 13 / (h - 1)), y = top + j; pfxIllR(c, cx - hw, y, 2 * hw + 1, 1, 'k'); pfxIllP(c, cx - hw, y, 'y'); pfxIllP(c, cx + hw, y, 'y'); }
   pfxIllR(c, cx - 13, top + h - 1, 27, 1, 'y');
   const ey = top + 13; pfxIllSpr(c, PFX_ILL_EYE[3], cx - 3, ey - 2);
@@ -115,7 +111,7 @@ function pfxIllBtn(c, b, label, fill, pressed) {
 }
 function pfxIllDialog(c, t, A) {
   const P = PFX_ILL, Wn = PFX_ILL_WIN, close = pfxIllCloseAt(A); if (t < P.dlg || t >= close + 0.2) return;
-  const shake = A.choice === 'cancel' && t - A.tc < 0.6 ? (() => { const red = typeof pfxReduced === 'function' && pfxReduced(); const shakeRed = red && (red.all || red.screenShake); return shakeRed ? 0 : [0, 2, -2, 1, -1, 0][pfxTick(t - A.tc, 16) % 6]; })() : 0, x = Wn.x + shake, y = Wn.y;
+  const shake = A.choice === 'cancel' && t - A.tc < 0.6 && !pfxReduced() ? [0, 2, -2, 1, -1, 0][pfxTick(t - A.tc, 16) % 6] : 0, x = Wn.x + shake, y = Wn.y;
   if (t >= close) { pfxDither(c, x, y, Wn.w, Wn.h, 'k', 2, pfxTick(t, 20)); return; } // Fenster verpufft in Pixeln
   const u = pfxIllEase((t - P.dlg) / 0.25);
   if (u < 1) { const hh = Math.max(6, Math.round(Wn.h * u)), yy = y + Math.round((Wn.h - hh) / 2); pfxRect(c, x, yy, Wn.w, hh, 'k'); pfxRect(c, x + 1, yy + 1, Wn.w - 2, hh - 2, 's'); return; } // poppt auf
@@ -154,23 +150,21 @@ function pfxIllPupTop(i, t) { // Oberkante des Männchens, solange es hängt (ko
 }
 function pfxIllPuppets(c, t, a) {
   const P = PFX_ILL; if (t < P.hands) return;
-  const hy = pfxIllHandY(t);
-  const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
-  const bob = t > P.hands + 0.6 && t < 17.2 && !part ? Math.round(Math.sin(t * 4) * 1.5) : 0;
+  const hy = pfxIllHandY(t), bob = t > P.hands + 0.6 && t < 17.2 && !pfxReduced() ? Math.round(Math.sin(t * 4) * 1.5) : 0;
   PFX_ILL_HANDX.forEach(hx => { pfxIllSpr(c, PFX_ILL_HAND, hx - 7, hy + bob); pfxIllR(c, hx - 9, hy + bob + 6, 19, 1, 'S'); }); // Riesenhand + Steuerkreuz
   PFX_ILL_PUPS.forEach((p, i) => {
-    const hx = PFX_ILL_HANDX[p.hand], bx = hx + ((i % 3) - 1) * 8, by = hy + bob + 6, ct = pfxIllCutT(i), top = pfxIllPupTop(i, t), sway = part ? 0 : Math.round(Math.sin(t * 3 + i * 1.3) * 1.2), x = p.cx - 3 + sway, hgt = p.rows.length;
+    const hx = PFX_ILL_HANDX[p.hand], bx = hx + ((i % 3) - 1) * 8, by = hy + bob + 6, ct = pfxIllCutT(i), top = pfxIllPupTop(i, t), sway = pfxReduced() ? 0 : Math.round(Math.sin(t * 3 + i * 1.3) * 1.2), x = p.cx - 3 + sway, hgt = p.rows.length;
     if (t < ct) { pfxIllLine(c, bx, by, p.cx + sway, top + 1, 'k'); pfxIllSpr(c, p.rows, x, top); return; }
     const u = t - ct, g = 100 * u * u, land = GROUND + 1 - hgt, y = Math.min(top + g, land);
     if (top + g < land) { pfxIllLine(c, bx, by, bx, by + 3, 'k'); pfxIllSpr(c, p.rows, x, Math.round(y)); if (u < 0.2) pfxIllSpr(c, PFX_SPRITES.sparkleS, bx - 1, by + 1); return; } // Schnitt-Funke, dann Fall
     PFX_ILL_HEAPS[i].forEach((col, k) => col.forEach((ch, j) => pfxIllP(c, p.cx - 4 + k, GROUND - j, ch))); // Pixelhaufen am Boden
     if (t < ct + 1.2) pfxIllLine(c, bx, by, bx, by + 3, 'k');
   });
-  if (t >= P.hang && t < P.headCut) pfxIllLine(c, a.ox, a.top - 1, a.ox + (part ? 0 : [0, 1, 0, -1][pfxTick(t, 5) % 4]), PFX_TOP, 'k'); // Faden vom Kopf nach oben
+  if (t >= P.hang && t < P.headCut) pfxIllLine(c, a.ox, a.top - 1, a.ox + (pfxReduced() ? 0 : [0, 1, 0, -1][pfxTick(t, 5) % 4]), PFX_TOP, 'k'); // Faden vom Kopf nach oben
 }
 function pfxIllThumb(c, t, a) { // dein Daumen von unten, ein Faden führt zum Pixelmon
   const P = PFX_ILL; if (t < P.thumb || t >= 18.1) return;
-  const rise = Math.round(pfxIllEase((t - P.thumb) / 0.5) * 8) - Math.round(pfxIllEase((t - 17.6) / 0.5) * 8), wig = part ? 0 : [0, 1, 0, -1][pfxTick(t, 4) % 4], tx = 64 + wig, ty = H - rise;
+  const rise = Math.round(pfxIllEase((t - P.thumb) / 0.5) * 8) - Math.round(pfxIllEase((t - 17.6) / 0.5) * 8), wig = pfxReduced() ? 0 : [0, 1, 0, -1][pfxTick(t, 4) % 4], tx = 64 + wig, ty = H - rise;
   if (rise <= 0) return;
   if (t < P.thumbCut) pfxIllLine(c, a.ox + a.g.brx - 1, a.hand, tx + 6, ty, 'k');
   else pfxIllLine(c, tx + 6, ty, tx + 6, ty - 3, 'k');

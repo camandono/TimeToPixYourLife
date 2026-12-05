@@ -79,10 +79,10 @@ function pfxSlmPos(S, t) {
 
 /* Schleimpegel am Boden: 0 … 13 Zeilen; welliger Rand */
 function pfxSlmLevel(t) { const P = PFX_SLM; return 13 * (pfxSlmEase((t - P.rise) / (P.full - P.rise)) - pfxSlmEase((t - P.drainFrom) / (P.drain - P.drainFrom))); }
-function pfxSlmTop(t, x) { const lv = pfxSlmLevel(t); if (lv < 0.5) return H; const tw = (typeof pfxReduced === 'function' && pfxReduced().particles) ? 0 : t; return Math.round(H - lv + Math.sin(x / 5 + tw * 3) * 1.2 + Math.sin(x / 2.3 - tw * 2) * 0.6); }
+function pfxSlmTop(t, x) { const lv = pfxSlmLevel(t); if (lv < 0.5) return H; const tw = pfxReduced() ? 0 : t; return Math.round(H - lv + Math.sin(x / 5 + tw * 3) * 1.2 + Math.sin(x / 2.3 - tw * 2) * 0.6); }
 function pfxSlmPuddle(c, t) {
   const lv = pfxSlmLevel(t); if (lv < 0.5) return;
-  const tk = (typeof pfxReduced === 'function' && pfxReduced().particles) ? 0 : pfxTick(t, 6);
+  const tk = pfxReduced() ? 0 : pfxTick(t, 6);
   for (let x = 0; x < W; x++) {
     const top = Math.max(PFX_TOP, pfxSlmTop(t, x));
     for (let y = top; y < H; y++) { const d = y - top; pfxPx(c, x, y, d === 0 || (d < 2 && (x + tk) % 3) || (x * 7 + y * 3 + tk) % 11 === 0 ? 'G' : 'g'); }

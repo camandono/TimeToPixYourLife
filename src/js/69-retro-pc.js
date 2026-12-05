@@ -22,7 +22,7 @@ function rpcQuietBehind() {
 function rpcOn() { return !!document.getElementById('rpc'); }
 function rpcCanSound() { return !!(S && S.settings && S.settings.sound && !S.settings.mute && audio()); }
 function rpcQuiet() { return typeof soundQuiet === 'function' && soundQuiet(); }
-function rpcReduced() { const r = typeof pfxReduced === 'function' && pfxReduced(); return r && (r.all || r.particles); }
+function rpcReduced() { return typeof pfxReduced === 'function' && pfxReduced(); }
 // Klammer wie sfx(): Pegel (SFX_LEVEL-artig), weicher Klang, Tonhöhe
 function rpcPlay(level, soft, pitch, fn) { if (!rpcCanSound() || rpcQuiet()) return; _sfxK = level; _sfxSoft = soft; _sfxPitch = pitch; try { fn(); } finally { _sfxK = 1; _sfxSoft = false; _sfxPitch = 1; } }
 const rpcRnd = () => .96 + Math.random() * .08;

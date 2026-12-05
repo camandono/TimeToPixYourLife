@@ -49,8 +49,8 @@ function pfxMonPlace(t, M) {
   let cx = M.x0 + (40 - M.x0) * k, ey = M.eye0 + (29 - M.eye0) * k;
   if (z === M.zmax) {
     if (t >= P.inhale && t < P.boo) ey -= 1;                                                     // holt Luft, lehnt sich zurück
-    if (t >= P.boo && t < P.booEnd) { ey += 2; const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles); if (!part) { cx += pfxTick(t, 16) % 2 ? 1 : -1; ey += pfxTick(t, 12) % 2; } } // brüllt, bebt
-    else if (t >= P.press && t < P.inhale) { const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles); if (!part) ey += Math.round(Math.sin(t * 2.2) * 0.6); } // atmet am Glas
+    if (t >= P.boo && t < P.booEnd) { ey += 2; if (!pfxReduced()) { cx += pfxTick(t, 16) % 2 ? 1 : -1; ey += pfxTick(t, 12) % 2; } } // brüllt, bebt
+    else if (t >= P.press && t < P.inhale && !pfxReduced()) ey += Math.round(Math.sin(t * 2.2) * 0.6); // atmet am Glas
   }
   return { z, cx: Math.round(cx), ey: Math.round(ey) };
 }
@@ -163,8 +163,7 @@ function pfxMonBigText(c, s, y) {
 /* Gehäuse wackeln lassen (nur bei Änderung schreiben; cleanup setzt zurück) */
 function pfxMonShake(M, t) {
   let v = '';
-  const red = typeof pfxReduced === 'function' && pfxReduced(); const shake = red && (red.all || red.screenShake);
-  if (!shake) {
+  if (!pfxReduced()) {
     const k = PFX_MON_KNOCKS.find(h => t >= h && t < h + 0.09);
     if (k != null) v = (PFX_MON_KNOCKS.indexOf(k) % 2 ? 2 : -2) + 'px 1px';
     else if (t >= PFX_MON.boo && t < PFX_MON.boo + 0.7) v = [['2px', '-1px'], ['-2px', '1px'], ['1px', '2px'], ['-1px', '-2px']][pfxTick(t, 20) % 4].join(' ');
@@ -228,8 +227,7 @@ PFX_DEFS['monster'] = {
       if (pfxTick(t, 8) % 2) pfxSpr(c, PFX_SPRITES.sparkleS, (pfxTick(t, 4) * 23) % 74 + 2, Math.max(PFX_TOP, healY - 6));
     }
     if (t >= P.boo && t < P.booEnd && pfxTick(t, 6) % 4 !== 3) pfxMonBigText(c, 'BUH!', PFX_TOP + 2);
-    const red = typeof pfxReduced === 'function' && pfxReduced(); const part = red && (red.all || red.particles);
-    if (!part && t >= P.boo && t < P.boo + 0.14) {                                                                       // Lichtblitz (ohne Alpha: voll, dann gedithert)
+    if (!pfxReduced() && t >= P.boo && t < P.boo + 0.14) {                                                                       // Lichtblitz (ohne Alpha: voll, dann gedithert)
       if (t < P.boo + 0.06) pfxMonRect(c, 0, PFX_TOP, W, H - PFX_TOP, 'w'); else pfxDither(c, 0, PFX_TOP, W, H - PFX_TOP, 'w', 2);
     }
   },

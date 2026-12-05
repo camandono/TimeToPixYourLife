@@ -152,15 +152,12 @@ function grantHabit(h, isPlus) {
   S.stats.totalDone++; if (low) S.stats.lowDone++;
   track('quest', {hid: h.id, name: h.name, cat: h.cat, proj: h.project || '', rank: h.rank, xp: xpGot, coins, low: low ? 1 : 0, plus: isPlus ? 1 : 0});
   S.stats.bestStreak = Math.max(S.stats.bestStreak, st); h.best = Math.max(h.best || 0, st);
-  // Quest-Ketten: prüfen ob diese Quest Teil einer Kette ist und diese voranbringen
-  chainCheckOnComplete(h);
   h.chests = h.chests || []; [7, 14, 30, 60, 100].forEach(m => { if (st >= m && !h.chests.includes(m)) { h.chests.push(m); if (typeof lifeSoon === 'function') lifeSoon('streak', 1500); const loot = randomLoot(m >= 30 ? 'legend' : 'rare'); questFollow('modal', () => { sfx('chest'); openModal('Schatztruhe!', `<div class="center">${icItem('wuerfel', 90)}<p class="bigtxt">${m} Tage Serie!</p><p>„${esc(h.name)}“ – du findest: <b>${esc(loot)}</b></p></div>`); }, `<b>SCHATZTRUHE!</b> ${m} Tage Serie bei „${esc(h.name)}“ – du findest: <b>${esc(loot)}</b>`); } });
   if (Math.random() < 0.08) { if (Math.random() < 0.5) { const fd = pick(ITEMS.filter(i => i.type === 'food' && !i.free && !i.ev && i.price <= 20)); S.inv[fd.id] = (S.inv[fd.id] || 0) + 1; questFollow('toast', () => toast(`Fundstück! ${esc(fd.name)}`)); } else { const g = rint(5, 15); addCoins(g); questFollow('toast', () => toast(`Fundstück! +${g} Münzen`)); } }
   if (petLive(p)) anim = {type: 'quest', t0: now()};
   setTimeout(() => { try { const k = dkey(); const all = S.habits.filter(x => isSched(x, k)); if (all.length && all.every(x => doneOn(x, k)) && S.pet && S.pet.saidAll !== k) { S.pet.saidAll = k; petSayFrom('allDone', true); if (typeof raAllDone === 'function') raAllDone(); } else if (Math.random() < .22) petSayFrom(sayQuestKey()); /* v3.248: erste/frühe/späte Quest */ } catch (e) { logErr('70:162', e); } }, 900);
   const bits = []; if (disc) bits.push(`Disziplin +${disc}`); if (st) bits.push(streakBonusTxt(st)); if (false) {} if (low) bits.push('Mut +50 %'); if (pm < 1) bits.push(`${R.n}. Runde heute: ${pm === 0.5 ? '½' : '¼'} Belohnung`);
   S.hintUndo = (S.hintUndo || 0) + 1; sfx('quest'); if (has('klee')) bits.push('Glücksklee +15 % M'); if (boost) bits.push(`Münz-Säckchen ×2${S.coinBoost ? ' (noch ' + S.coinBoost + ')' : ''}`); if (upgUse('xpkristall')) bits.push('XP-Kristall +10 % XP');
-  try { const el = document.querySelector(`#view [data-hid="${CSS.escape(h.id)}"]`); if (el) microQuestBounce(el); } catch (e) { logErr('grantHabit:micro', e); }
   toast(`<b>QUEST!</b> ${esc(h.name)} · +${xpGot} XP · +${coins} M<br><small>${c.trait} +${tr}${bits.length ? ' · ' + bits.join(' · ') : ''}${S.hintUndo <= 3 ? '<br>Verklickt? Nochmal tippen nimmt es zurück.' : ''}</small>`);
 }
 function ungrantHabit(h, silent) {
@@ -187,7 +184,7 @@ function markMini(id) {
     track('mini_undo', {name: miniName(id), hard: S.hard[k] ? 1 : 0}); sfx('sel'); afterChange(); return;
   }
   S.mini[k].push(id); S.stats.miniDone++; const xp = gainXP(5), coins = addCoins(4); MR[id] = {xp, coins, pid: p && p.id}; if (petLive(p)) p.st.fun = clamp(p.st.fun + 5, 0, 100);
-  track('mini', {name: miniName(id), hard: S.hard[k] ? 1 : 0}); sfx('ok'); toast(`Mini-Quest geschafft! +${xp} XP · +${coins} M`); try { const el = document.querySelector(`#view [data-mini="${CSS.escape(id)}"]`); if (el) microQuestBounce(el); } catch (e) { logErr('markMini:micro', e); } afterChange();
+  track('mini', {name: miniName(id), hard: S.hard[k] ? 1 : 0}); sfx('ok'); toast(`Mini-Quest geschafft! +${xp} XP · +${coins} M`); afterChange();
 }
 
 // resistFoe: die lebende Fassung (Combo & Finisher) steht weiter unten in dieser Datei – Tests: tests/foe.test.js

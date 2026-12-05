@@ -171,7 +171,6 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `39-geraet-form.js` | v3.257: GERÄTEFORM – `formOf(el)` (echter Rand von Ei/Konsole aus CSS-Radien: `inside`, `project`, `topY/botY`, `outline.at`, Fixpunkte `anchors`), `screenFrame`/`screenWalls` (runde Handy-Ecken, sichere Ränder; v3.289: echte Werte über `PixelUi.getScreenInfo` + `screenNativeRefresh`, ohne Plugin Schätzung), v3.259 `motionAcc` (Schwung des Handys) |
 | `40-ui-helpers.js` | UI HELPERS |
 | `41-game-logic.js` | QUESTS: LOGIK |
-| `41-vdom.js` | VIRTUAL DOM (v3.313+): leichtes VNode-System mit Diffing/Patching für effizientes UI-Rendering (`h`, `hText`, `hFragment`, `mount`, `patch`, `vdomRender`, `vnodeFromHTML`, Helfer `hc`, `hBtn`, `hInput`, `hSelect`, `hIc`, `hTextEsc`) |
 | `42-render-shell.js` | RENDER: TOP + NAV (v3.289: `viewAnchorGet`/`viewAnchorKeep` – angetipptes Element behält beim Neuaufbau seine Bildschirm-Lage) |
 | `43-view-pet.js` | VIEW: MONSTER |
 | `44-view-quests.js` | VIEW: QUESTS |

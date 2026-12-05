@@ -137,39 +137,13 @@ function linkTraits(all) {
 let saveT = 0, _savedEv = -1, _savedPh = '', _evDirty = false, _saveWarnAt = 0, SAVE_LOCK = false; // SAVE_LOCK: während eines Profilwechsels darf nichts geschrieben werden
 function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 250); }
 /* Sicherheitskopie des letzten gültigen Standes (mind. alle 30 Min.). Nur wenn der gespeicherte Stand lesbar ist –
-   sonst würde ein defekter Stand die gute Kopie überschreiben.
-   v3.313+: Rotation – behält die letzten 5 Versionen mit Zeitstempeln. */
-const BACKUP_ROTATION_MAX = 5;
+   sonst würde ein defekter Stand die gute Kopie überschreiben. */
 function rotatePrev() {
   try {
     const t0 = +localStorage.getItem(KEY + '_prevat') || 0; if (now() - t0 < 30 * 6e4) return;
     const cur = localStorage.getItem(KEY); if (!cur) return;
-    JSON.parse(cur); // Validierung
-    const nowMs = now();
-    // Bestehende Rotation laden
-    let rotation = [];
-    try { rotation = JSON.parse(localStorage.getItem(KEY + '_rotation') || '[]'); } catch (e) { logErr('rotatePrev:load', e); }
-    // Neue Version hinzufügen
-    rotation.unshift({ data: cur, at: nowMs });
-    // Auf Maximum beschränken
-    if (rotation.length > BACKUP_ROTATION_MAX) rotation = rotation.slice(0, BACKUP_ROTATION_MAX);
-    // Speichern
-    localStorage.setItem(KEY + '_rotation', JSON.stringify(rotation));
-    localStorage.setItem(KEY + '_prev', cur); // Kompatibilität: _prev = neueste Version
-    localStorage.setItem(KEY + '_prevat', String(nowMs));
-  } catch (e) { logErr('rotatePrev:save', e); }
-}
-
-/* Liste aller rotierten Backups für die UI */
-function listPrevBackups() {
-  try { return JSON.parse(localStorage.getItem(KEY + '_rotation') || '[]'); } catch (e) { return []; }
-}
-
-/* Bestimmtes Backup aus der Rotation laden */
-function loadPrevBackup(index) {
-  const rotation = listPrevBackups();
-  if (index < 0 || index >= rotation.length) return null;
-  return rotation[index].data;
+    JSON.parse(cur); localStorage.setItem(KEY + '_prev', cur); localStorage.setItem(KEY + '_prevat', String(now()));
+  } catch (e) { /* defekt oder Speicher voll: Kopie bleibt wie sie ist */ }
 }
 /* Fingerabdruck der Ereignisliste. Reine Längenprüfung reichte nicht: ab 40.000 Einträgen bleibt die Länge
    gleich (älteste fliegen raus), neue Ereignisse wurden deshalb nie mehr gespeichert. */

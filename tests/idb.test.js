@@ -52,7 +52,7 @@ test('Neustart im IndexedDB-Modus: alles kommt zurück, neue Ereignisse werden g
   await sleep(100);
 
   a.ev('track("NEU_IDB"); saveNow()');
-  await sleep(200);
+  await sleep(50);
 
   const n = a.ev('S.events.length');
 

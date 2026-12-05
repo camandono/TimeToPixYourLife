@@ -12,7 +12,6 @@ const GAME_COIN_DAY = 40;
 function gameCoinsLeft() { const k = dkey(); if (!S.gameCoins || S.gameCoins.d !== k) S.gameCoins = {d: k, n: 0}; return Math.max(0, GAME_COIN_DAY - S.gameCoins.n); }
 function gameResult(game, title, lines, coins, fun, xp, extra = {}) {
   const p = S.pet; const want = Math.max(0, Math.round(+coins || 0)); const capped = want > gameCoinsLeft(); coins = Math.min(want, gameCoinsLeft()); S.gameCoins.n += coins; addCoins(coins); p.st.fun = clamp(p.st.fun + fun, 0, 100); if (extra.hunger) p.st.hunger = clamp(p.st.hunger + extra.hunger, 0, 100); xp = playXP(xp); addBond(2); S.stats.games++;
-  if (extra.score != null) mgCheckMastery(game, extra.score); // Minigame Mastery check
   track('game', {name: title, score: extra.score, coins}); checkAch(); save(); renderTop(); sfx(coins > 20 ? 'chest' : 'coin');
   const body = openModal(title, `<div class="center">${icPet(p, 90)}<p class="bigtxt">${lines}</p><p>+${coins} Münzen · +${fun} Laune · ${xp ? '+' + xp + ' XP' : 'XP-Tageslimit für Spiel & Pflege erreicht'}</p>${capped ? `<p class="hint">Münz-Limit für Spiele heute erreicht (${GAME_COIN_DAY}) – spielen macht trotzdem gute Laune. Münzen gibt es weiter für Quests.</p>` : ''}${btnRow('<button class="btn pri" id="again">Nochmal</button><button class="btn" id="gdone">Fertig</button>')}</div>`);
   $('#again', body).onclick = () => startGame(game); $('#gdone', body).onclick = () => { closeModal(); renderView(); };

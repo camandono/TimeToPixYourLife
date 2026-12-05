@@ -93,7 +93,7 @@ function devPultGo(id) {
 function devPultShowLcd() {
   const el = $('#lcdslot') || document.querySelector('#view .device'); if (!el || !el.getBoundingClientRect) return;
   const r = el.getBoundingClientRect(); if (r.top >= 56 && r.bottom <= innerHeight) return; // schon ganz sichtbar
-  try { const red = typeof pfxReduced === 'function' && pfxReduced(); const ui = red && (red.all || red.uiTrans); el.scrollIntoView({ behavior: ui ? 'auto' : 'smooth', block: 'center' }); } catch (e) { logErr('95:scroll', e); }
+  try { el.scrollIntoView({ behavior: pfxReduced() ? 'auto' : 'smooth', block: 'center' }); } catch (e) { logErr('95:scroll', e); }
 }
 function devPultMonster(line, stage) {
   const p = S.pet; if (!p || p.dead || !p.stage) return;

@@ -21,9 +21,6 @@
 | **Projekt** | Freier Ordner quer zu Kategorien (`h.project`, Metadaten in `S.projects`). |
 | **Mini-Quest** | Kleine Schritte für zwischendurch (`MINI_QUESTS` + eigene), +5 XP. |
 | **Kleiner Sieg** | Etwas, das nicht auf der Liste stand (`S.wins[]`), +4 XP. |
-| **Quest-Kette** | Verkettete Quests (`chainStart`, `chainAdvance`, `chainCheckOnComplete`), die nacheinander freigeschaltet werden. |
-| **Minispiel-Meisterschaft** | Fortschritt in jedem Minispiel (`MG_MASTERY`, `mgMasteryLevel`, `mgCheckMastery`), Bronze/Silber/Gold/Platin. |
-| **Intelligente Vorschläge** | KI-basierte Quest-Vorschläge (`SQ_TEMPLATES`, `sqGetSuggestions`, `sqCreateFromTemplate`) basierend auf Spielverhalten. |
 
 **Tages-Schlüssel:** Alles läuft über `dkey()` (`'YYYY-MM-DD'`, `00-core-utils.js`). `S.settings.dayStart` verschiebt den Tageswechsel (z. B. 3 Uhr nachts zählt noch zu gestern). Nie `new Date()` direkt für Quest-Tage benutzen.
 
@@ -109,9 +106,6 @@
 | `S.checkin{k}.energy` | Energie des Tages; `'low'` → `lowEnergy()` (+50 % Mut, Mini-Versionen sichtbar) |
 | `S.events[]` | Ereignis-Protokoll; Quest-relevant: `quest`, `quest_undo`, `quest_skip`, `quest_snooze`, `count`, `mini`, `mini_undo`, `win`, `perfect`, `fav_add` |
 | `S.stats` | `totalDone`, `lowDone`, `bestStreak`, `miniDone`, `restDays` |
-| `S.questChains{chainId}` | Quest-Ketten-Status: `{stage, completed, started}` |
-| `S.mgMastery{gameId}` | Minispiel-Meisterschaft: `{level: 0..4, progress: 0..1, lastScore}` |
-| `S.sqProfile` | Profil für intelligente Vorschläge: `{lastAnalyzed, playStyle, preferredCats, avgStreak, ...}` |
 
 ### 3.3 Ansichts-Zustand `S.ui` (wird gespeichert)
 
