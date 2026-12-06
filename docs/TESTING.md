@@ -74,6 +74,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 06.12. 14:10 | v3.353 | `npm run verify` | C3: neuer `tests/jojo-art.test.js` (1 Test) |
 | 06.12. 11:40 | v3.354 | `npm run verify` | Welle 5 Schritt 1: neuer `tests/kampfschule.test.js` (2 Tests) |
 | 06.12. 11:35 | v3.355 | `npm run verify` | Welle 5 Schritt 2: `tests/kampfschule.test.js` um 4 Tests erweitert (6) |
+| 06.12. 11:55 | v3.356 | `npm run verify` | Welle 5 Schritt 3: neuer `tests/arena-set.test.js` (3 Tests) |
 | 06.12. 05:10 | v3.346 | `npm run verify` | 663/663 grün (nur Grafik der Feder; per Screenshot geprüft) |
 | 05.12. 21:30 | v3.345 | `npm run verify` | 663/663 grün (+1 PXY-Leiste/Symbole/Anzeigen; PXY-Name und Reihenfolge) |
 | 05.12. 20:10 | v3.344 | `npm run verify` | 662/662 grün (+6 `pxy-design.test.js`: introwait, pxypet, PXY-Design, Migration v10, Clean-Fenster) |

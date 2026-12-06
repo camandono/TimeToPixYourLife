@@ -25,7 +25,16 @@ function rkFoeStats(f) {
   const lvl = f.lvl || 1, boss = rkIsBoss(f);
   return {max: f.addict ? 200 + (f.tier || 0) * 25 : clamp(Math.round(f.maxHp || 150), 60, 600), atk: 7 + (lvl - 1) * 3 + (boss ? 5 : 0), def: 6 + (lvl - 1) * 2 + (boss ? 4 : 0)};
 }
-function rkPetMoves(p) { return RK_MOVES._all.concat(RK_MOVES[p.line] || []); }
+/* v3.355 (Sammelauftrag A5/A6): Attacken-Set mit 4 Plätzen. Wählbar sind die Rassen-Attacken bis zur aktuellen Stufe und die in der
+   Kampfschule gelernten (atkArenaMoves, 61-kampfschule.js). Der Pixel-Rempler ist immer zusätzlich dabei. Gespeichert in p.rkSet (IDs). */
+const RK_SET_N = 4;
+function rkAvailMoves(p) { if (!p) return []; return (RK_MOVES[p.line] || []).filter(m => m.stage <= (p.stage || 1)).concat(typeof atkArenaMoves === 'function' ? atkArenaMoves(p) : []); }
+function rkDefaultSet(p) { const L = rkAvailMoves(p), dmg = L.filter(m => m.type === 'dmg').sort((a, b) => b.pow - a.pow), other = L.filter(m => m.type !== 'dmg').sort((a, b) => b.stage - a.stage);
+  return dmg.slice(0, other.length ? 3 : 4).concat(other.slice(0, 1)).concat(dmg.slice(3)).slice(0, RK_SET_N).map(m => m.id); }
+function rkSetIds(p) { const ok = new Set(rkAvailMoves(p).map(m => m.id)); const L = Array.isArray(p.rkSet) ? p.rkSet.filter(id => id && ok.has(id)) : null; return L && L.length ? L.slice(0, RK_SET_N) : rkDefaultSet(p); }
+function rkSetMoves(p) { const A = rkAvailMoves(p); return rkSetIds(p).map(id => A.find(m => m.id === id)).filter(Boolean); }
+function rkSetPut(p, slot, id) { const ids = rkSetIds(p); while (ids.length < RK_SET_N) ids.push(null); const j = ids.indexOf(id); if (j >= 0) ids[j] = ids[slot]; ids[slot] = id; p.rkSet = ids.filter(Boolean); save(); }
+function rkPetMoves(p) { return RK_MOVES._all.concat(rkSetMoves(p)); }
 function rkBossMove(m, i) { const t = m[1] === 'heil' ? 'heal' : (m[2] > 0 ? 'dmg' : 'sup'); return {id: 'b' + i, name: m[0], anim: m[1], type: t, pow: m[2], cd: t === 'heal' ? 5 : t === 'sup' ? 3 : m[2] >= 20 ? 2 : 0, fx: m[3] || []}; }
 
 /* ---------- Start ---------- */
@@ -216,11 +225,7 @@ function rkDrawFinale(A, g, ts) {
 
 /* ---------- Zeichnen: Status-Chips, HP-Zahlen, neue Effekte ---------- */
 function rkDraw(A, g, ts) {
-  const B = A.btl, IW = A.IW, bw = Math.min(60, Math.floor(IW / 2 - 8)), y = A.hudY + 16; g.save(); g.textBaseline = 'top'; g.textAlign = 'left'; g.font = `6px 'Press Start 2P', monospace`;
-  g.fillStyle = '#000'; g.fillText(`${B.hp.pet}/${B.max.pet}`, 5, A.hudY + 7 + 9); g.fillStyle = '#fff'; g.fillText(`${B.hp.pet}/${B.max.pet}`, 4, A.hudY + 7 + 8);
-  const sx = IW - 4 - bw; g.fillStyle = '#000'; g.fillText(`${Math.max(0, B.hp.boss)}/${B.max.boss}`, sx + 1, A.hudY + 7 + 9); g.fillStyle = '#fff'; g.fillText(`${Math.max(0, B.hp.boss)}/${B.max.boss}`, sx, A.hudY + 7 + 8);
-  ['pet', 'boss'].forEach(who => B.st[who].forEach((s, i) => { const d = RK_STATUS[s.id], x = who === 'pet' ? 4 + (i % 2) * 31 : IW - 4 - bw + (i % 2) * 31, yy = y + 8 + Math.floor(i / 2) * 9;
-    g.fillStyle = '#000'; g.fillRect(x, yy, 29, 8); g.fillStyle = d.col; g.fillRect(x + 1, yy + 1, 27, 6); g.fillStyle = '#1a1030'; g.fillText(d.ab + s.t, x + 2, yy + 1); }));
+  const IW = A.IW, B = A.btl; g.save(); akHud(A);   /* v3.355 (A7): HP-Zahlen und Zustände stehen jetzt in der großen Anzeige (akHud) */
   g.restore(); rkDrawFinale(A, g, ts);
   if (B.ph === 'finale' && ts - B.fin.t0 > 5600) { const t = ts - B.fin.t0; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `14px 'Press Start 2P', monospace`; g.fillStyle = '#000'; g.fillText('KAMEHAMEHA!', IW / 2 + 1, A.IH * .3 + 1); g.fillStyle = '#7ae0ff'; g.fillText('KAMEHAMEHA!', IW / 2, A.IH * .3 + (Math.floor(t / 60) % 2)); g.restore(); }
 }

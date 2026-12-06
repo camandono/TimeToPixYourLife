@@ -2157,6 +2157,42 @@ body.kb .sheet{padding-bottom:12px}
 .rkb.rkback,.rkb.rkinfo{border-color:#8a7aa8;background:#120a24}
 .rkb.rklock{border-style:dashed}
 .akfight .rkm{touch-action:manipulation}
+
+/* ===== v3.355 (Sammelauftrag A6): Auswahlfenster mit Kampfwerten und Attacken-Set ===== */
+.akpick{gap:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+.aksec{width:min(100%,520px);display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.akfoe{align-items:center}.akfoe #akpv{width:min(100%,340px)}
+.akname em{font-style:normal;color:#ff5c7a;font-size:9px;margin-left:6px}
+.akfst{display:flex;gap:12px;justify-content:center;color:#cbb8f0;font-family:'VT323',monospace;font-size:18px}.akfst b{color:#fff}
+.akh{color:#ffd23f;font-size:9px}
+.akstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.akstats span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;background:#1a1030;border:2px solid #3a2a6a}
+.akstats small{font-family:'Press Start 2P',monospace;font-size:6px;color:#bfe8ff}.akstats b{font-family:'Press Start 2P',monospace;font-size:12px;color:#fff}
+.akset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.akavail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.akmv{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-height:48px;padding:7px 9px;background:#1c1040;color:#fff;border:2px solid #3a2a6a;border-left:6px solid var(--mc,#6a94f0);cursor:pointer}
+.akmv b{font-family:'Press Start 2P',monospace;font-size:8px;font-weight:400;line-height:1.35}.akmv b i{font-style:normal;color:#ffd23f}
+.akmv small{font-family:'VT323',monospace;font-size:15px;line-height:1;color:#bfe8ff}
+.akslot{background:#24145a}.akslot.on{outline:3px solid #ffd23f;outline-offset:-1px}
+.akslot.empty{border-style:dashed;border-left-style:dashed;--mc:#5a4a8a}
+.akmv.inset{opacity:.5}
+.aknote{margin:0;color:#cbb8f0;font-size:15px}
+.akgobar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(rgba(12,6,24,0),#0c0618 40%);z-index:3}
+@media (orientation:landscape) and (max-height:500px){.akpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;column-gap:14px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}.aktit{grid-column:1/-1}.akfoe{grid-row:span 3}.aksec{width:100%}.akfoe #akpv{max-height:46vh;width:auto;max-width:100%}}
+@media (prefers-reduced-motion:reduce){.akmv{transition:none}}
+/* ===== v3.355 (Sammelauftrag A7): große Lebens- und Namensanzeige über dem Kampfbild ===== */
+.akhud{position:fixed;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;pointer-events:none}
+.akhc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;padding:8px 10px;background:rgba(20,10,44,.92);border:3px solid #000;box-shadow:3px 3px 0 #000;color:#fff}
+.akhc.boss{border-color:#5a1a2a}
+.akhc b{font-family:'Press Start 2P',monospace;font-size:10px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.akhc small{font-family:'Press Start 2P',monospace;font-size:7px;color:#ffd23f;white-space:nowrap}
+.akbar{grid-column:1/-1;display:block;height:10px;background:#3a2a50;border:2px solid #000}
+.akbar i{display:block;height:100%;transition:width .35s steps(6)}.akbar i.g{background:#3fff7a}.akbar i.y{background:#ffd23f}.akbar i.r{background:#ff3d3d}
+.akhc em{grid-column:1/-1;font-style:normal;font-family:'VT323',monospace;font-size:18px;line-height:1;color:#dfe8ff}
+.akst{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px}.akst:empty{display:none}
+.akst i{font-style:normal;font-family:'Press Start 2P',monospace;font-size:6px;color:#1a1030;background:var(--sc);border:2px solid #000;padding:2px 3px}
+@media (prefers-reduced-motion:reduce){.akbar i{transition:none}}
+@media (orientation:landscape) and (max-height:500px){.akhc{padding:4px 8px;gap:2px 6px}.akhc em{font-size:15px}.akbar{height:8px}}
 /* ===== v3.90: Quest-Reiter aufgeräumt – HUD-Kopf, einheitliche Filterleiste, Fristen-Leiste ===== */
 /* Kopf: LCD-Zähler · Datum + Segmentbalken · zwei gleich große Knöpfe */
 .qhead.qhud{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:3px solid #1a1030;box-shadow:4px 4px 0 #1a1030}
@@ -7563,7 +7599,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.355';
+const APP_VERSION = '3.356';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -14593,24 +14629,38 @@ function akClose() {
 
 /* ---- Schritt 1: Auswahl – klassisches „Pixelmon vs. Boss“-Bild ---- */
 function akPick() {
+  /* v3.355 (Sammelauftrag A6): Auswahl neu – Gegner oben, darunter Kampfwerte und das Attacken-Set (4 Plätze, Rempler immer dabei).
+     Tippen auf einen Platz wählt ihn, darunter stehen alle wählbaren Attacken (Rasse bis zur Stufe + Kampfschule). */
   const A = _ak, L = A.list || akFoes(); if (!L.length) { akClose(); return; }
-  const f = L.find(x => x.id === A.sel) || L[0]; A.sel = f.id; A.mode = 'pick'; cancelAnimationFrame(A.raf);
+  const f = L.find(x => x.id === A.sel) || L[0], p = S.pet; A.sel = f.id; A.mode = 'pick'; cancelAnimationFrame(A.raf); A.slot = A.slot | 0;
+  const ps = rkPetStats(p), fs = rkFoeStats(f), set = rkSetMoves(p), avail = rkAvailMoves(p), meta = m => [m.type === 'dmg' ? 'Stärke ' + m.pow : 'Heilt ' + m.pow + ' %', m.cd ? 'Pause ' + m.cd : '', rkFxText(m.fx)].filter(Boolean).join(' · ');
+  const col = m => m.col || '#6a94f0', mv = (m, attr) => `<button class="akmv ${m.learnt ? 'lrn' : ''}" ${attr} style="--mc:${col(m)}"><b>${esc(m.name)}${m.lv ? ` <i>${'★'.repeat(m.lv)}</i>` : ''}</b><small>${esc(meta(m))}</small></button>`;
   A.ov.className = 'akov akpick';
-  A.ov.innerHTML = `<button class="akx" id="akx" aria-label="Zurück"></button><b class="px aktit">WÄHLE DEINEN GEGNER</b><canvas id="akpv" width="320" height="256"></canvas>`
-    + `<div class="akname px">${esc(f.name)}${f.lvl > 1 ? ' Lv.' + f.lvl : ''}</div><div class="aktiles">${L.map(x => `<button class="aktile ${x.id === f.id ? 'on' : ''}" data-ak="${x.id}"><canvas width="48" height="48"></canvas><small>${esc(x.name)}</small></button>`).join('')}</div>`
-    + `<button class="btn pri akgo" id="akgo">KAMPF!</button>`;
-  A.ov.querySelectorAll('.aktile').forEach((b, i) => { const cx = b.querySelector('canvas').getContext('2d'); cx.imageSmoothingEnabled = false; cx.drawImage(foeThumb(L[i].look, 48), 0, 0); b.onclick = () => { A.sel = b.dataset.ak; sfx('sel'); akPick(); }; });
+  A.ov.innerHTML = `<button class="akx" id="akx" aria-label="Zurück"></button><b class="px aktit">ARENA</b>`
+    + `<section class="aksec akfoe"><canvas id="akpv" width="320" height="256"></canvas><div class="akname px">${esc(f.name)}${f.lvl > 1 ? ' Lv.' + f.lvl : ''}${rkIsBoss(f) ? ' <em>BOSS</em>' : ''}</div>`
+    + `<div class="akfst"><span>Leben <b>${fs.max}</b></span><span>Angriff <b>${Math.round(fs.atk)}</b></span><span>Abwehr <b>${Math.round(fs.def)}</b></span></div>`
+    + `<div class="aktiles">${L.map(x => `<button class="aktile ${x.id === f.id ? 'on' : ''}" data-ak="${x.id}" aria-label="${esc(x.name)}"><canvas width="48" height="48"></canvas><small>${esc(x.name)}</small></button>`).join('')}</div>` + `</section>`
+    + `<section class="aksec"><b class="px akh">${esc(rkPN())} · KAMPFWERTE</b><div class="akstats"><span><small>LEBEN</small><b>${ps.max}</b></span><span><small>ANGRIFF</small><b>${Math.round(ps.atk)}</b></span><span><small>ABWEHR</small><b>${Math.round(ps.def)}</b></span><span><small>VOLLTREFFER</small><b>${Math.round(ps.crit * 100)} %</b></span></div></section>`
+    + `<section class="aksec"><b class="px akh">ATTACKEN-SET</b><div class="akset">${Array.from({length: RK_SET_N}, (_, i) => set[i] ? mv(set[i], `data-slot="${i}" ${i === A.slot ? 'aria-pressed="true"' : ''}`).replace('class="akmv', `class="akmv akslot ${i === A.slot ? 'on' : ''}`) : `<button class="akmv akslot empty ${i === A.slot ? 'on' : ''}" data-slot="${i}"><b>Frei</b><small>Attacke wählen</small></button>`).join('')}</div>`
+    + `<p class="aknote">Pixel-Rempler ist immer dabei. Tippe einen Platz an und wähle darunter eine Attacke.</p>`
+    + `<div class="akavail">${avail.map(m => mv(m, `data-mv="${m.id}"`).replace('class="akmv', `class="akmv ${set.some(x => x.id === m.id) ? 'inset' : ''}`)).join('') || '<p class="aknote">Noch keine weiteren Attacken.</p>'}</div></section>`
+    + `<div class="akgobar"><button class="btn pri akgo" id="akgo">KAMPF!</button></div>`;
+  A.ov.querySelectorAll('.aktile').forEach(b => { const x = L.find(q => q.id === b.dataset.ak); const cx = b.querySelector('canvas').getContext('2d'); cx.imageSmoothingEnabled = false; cx.drawImage(foeThumb(x.look, 48), 0, 0); b.onclick = () => { A.sel = b.dataset.ak; sfx('sel'); akPickKeep(); }; });
+  A.ov.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { A.slot = +b.dataset.slot; sfx('sel'); akPickKeep(); });
+  A.ov.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { rkSetPut(p, A.slot, b.dataset.mv); A.slot = Math.min(RK_SET_N - 1, A.slot + 1); sfx('ok'); akPickKeep(); });
   document.getElementById('akx').onclick = akClose;
   document.getElementById('akgo').onclick = () => { sfx('boss'); akFight(f); };
   let fr = 0; const loop = () => { if (!_ak || _ak.mode !== 'pick') return; fr++; const cv = document.getElementById('akpv'); if (!cv) return; try { drawFoeScene(cv, f, Math.floor(fr / 8), {}); } catch (e) { logErr('45:akpv', e); return; } A.raf = requestAnimationFrame(loop); };
   loop();
 }
+/* Neu zeichnen, ohne dass das Fenster springt (Scroll-Lage bleibt) */
+function akPickKeep() { const A = _ak; if (!A) return; const y = A.ov.scrollTop; akPick(); A.ov.scrollTop = y; }
 
 /* ---- Schritt 2: Vollbild-Arena ---- */
 function akFight(f) {
   const A = _ak; cancelAnimationFrame(A.raf); A.mode = 'fight'; A.foe = f;
   A.ov.className = 'akov akfight';
-  A.ov.innerHTML = '<canvas id="akcv"></canvas><button class="akexit" id="akexit" aria-label="Arena verlassen"></button>';
+  A.ov.innerHTML = '<canvas id="akcv"></canvas><div class="akhud" id="akhud" aria-live="polite"></div><button class="akexit" id="akexit" aria-label="Arena verlassen"></button>'; A.hudKey = '';
   document.getElementById('akexit').onclick = akClose;
   A.cv = document.getElementById('akcv'); A.g = A.cv.getContext('2d'); A.off = document.createElement('canvas'); A.c = A.off.getContext('2d');
   if (A.rs) window.removeEventListener('resize', A.rs);   // v3.321: „NOCHMAL“/neuer Kampf hängte sonst jedes Mal einen weiteren resize-Listener an
@@ -14644,11 +14694,28 @@ function akSize() {
   // Logical coordinates for game logic (320×256 space)
   A.floorY = Math.round(IH * .66);
   A.hudY = Math.round((st / A.cssScale) + 72 / A.cssScale); // safe area in logical coords
-  const sep = Math.min(IW * .5, 70); A.px = Math.round(IW / 2 - sep / 2); A.bx = Math.round(IW / 2 + sep / 2);
+  const sep = Math.round(IW * .46); A.px = Math.round(IW / 2 - sep / 2); A.bx = Math.round(IW / 2 + sep / 2);   // v3.355 (A7): weiter auseinander (vorher 70)
+  akHudPlace(A);
   A.crowd = null;
 }
+/* v3.355 (Sammelauftrag A7): Name, Stufe, Lebensbalken mit Zahl und Zustände groß über dem Kampfbild.
+   Hochformat: in den freien Platz über dem Bild; Querformat: oben über das Publikum (unter der Verlassen-Fläche). */
+function akHudPlace(A) {
+  const el = document.getElementById('akhud'); if (!el) return; const top = A.cssTx > 72 ? A.sat + 8 : Math.max(A.sat + 66, A.cssTy - 78);   // seitlicher Rand frei (Querformat): ganz nach oben
+  el.style.top = top + 'px'; el.style.left = Math.max(8, A.cssTx + 8) + 'px'; el.style.right = Math.max(8, A.cssTx + 8) + 'px';
+}
+function akHud(A) {
+  const el = document.getElementById('akhud'); if (!el) return; const B = A.btl, p = S.pet, f = A.foe;
+  const hp = who => B ? [Math.max(0, B.hp[who]), B.max[who]] : [A.hp[who], 100];
+  const st = who => B ? B.st[who].map(x => `<i style="--sc:${RK_STATUS[x.id].col}">${RK_STATUS[x.id].ab}${x.t}</i>`).join('') : '';
+  const card = (who, name, lv) => { const [h, m] = hp(who), k = m ? h / m : 0; return `<div class="akhc ${who}"><b>${esc(name)}</b><small>${lv}</small><span class="akbar"><i class="${k > .5 ? 'g' : k > .25 ? 'y' : 'r'}" style="width:${Math.round(k * 100)}%"></i></span><em>${h}/${m}</em><span class="akst">${st(who)}</span></div>`; };
+  const html = card('pet', p.name || 'Pixelmon', 'Stufe ' + (p.stage || 1)) + card('boss', f.name, rkIsBoss(f) ? 'BOSS' + (f.lvl > 1 ? ' · Lv.' + f.lvl : '') : 'Lv.' + (f.lvl || 1));
+  if (html !== A.hudKey) { A.hudKey = html; el.innerHTML = html; }
+}
 function akReset(ts) { const A = _ak; A.hp = {pet: 100, boss: 100}; A.turn = null; A.over = null; A.hurt = null; A.shake = 0; A.fx = []; A.who = 'pet'; A.next = ts + 900; A.last = ''; }
-const akPos = (A, who) => ({x: who === 'pet' ? A.px : A.bx, y: A.floorY - 16});
+const AK_K = 2;   // v3.355 (A7): Pixelmon und Gegner doppelt so groß gezeichnet (ganzzahlig, damit die Pixel gleich groß bleiben)
+const akPos = (A, who) => ({x: who === 'pet' ? A.px : A.bx, y: A.floorY - 16 * AK_K});
+const akBig = (c, x, y, fn) => { c.save(); c.translate(x, y); c.scale(AK_K, AK_K); c.translate(-x, -y); try { fn(); } finally { c.restore(); } };
 
 function akFrame(ts) {
   const A = _ak; if (!A || A.mode !== 'fight') return;
@@ -14700,7 +14767,7 @@ function akDraw(A, ts) {
   const T = A.turn, over = A.over, hurt = A.hurt && ts - A.hurt.t0 < 420 ? A.hurt : null;
   const petDead = over && over.win === 'boss', bossDead = over && over.win === 'pet';
   // Schatten
-  c.fillStyle = 'rgba(0,0,0,.32)'; [A.px, A.bx].forEach(x => c.fillRect(x - 12, fl - 1, 24, 2));
+  c.fillStyle = 'rgba(0,0,0,.32)'; [A.px, A.bx].forEach(x => c.fillRect(x - 12 * AK_K, fl - 1, 24 * AK_K, 3));
   // Anlauf des Angreifers (Approach phase) und Rückstoß des Getroffenen
   const off = who => {
     let o = 0;
@@ -14716,14 +14783,12 @@ function akDraw(A, ts) {
   const blink = who => hurt && hurt.who === who && Math.floor(ts / 60) % 2 === 0;
   // Boss
   const bk = fi + (bossDead ? 'd' : ''); if (A.bk !== bk) { A.bk = bk; A.bb = buildFoe(f.look, fi, !!bossDead); }
-  if (!blink('boss')) { const bx = Math.round(A.bx + off('boss')), by = fl - 24 + (bossDead ? 7 : (fi % 8 < 4 ? 0 : 1)); A.bb.b.draw(c, bx, by); A.bb.face.draw(c, bx, by); }
+  if (!blink('boss')) { const bx = Math.round(A.bx + off('boss')), by = fl - 24 + (bossDead ? 7 : (fi % 8 < 4 ? 0 : 1)); akBig(c, bx, fl, () => { A.bb.b.draw(c, bx, by); A.bb.face.draw(c, bx, by); }); }
   // Pixelmonster
   const mood = petDead ? 'dead' : ((T && T.who === 'pet') || (over && over.win === 'pet') ? 'happy' : (hurt && hurt.who === 'pet' ? 'sad' : 'idle'));
   const pk = fi + mood; if (A.pk !== pk) { A.pk = pk; A.pm = buildMonster(p.line, Math.min(p.stage, 6), {mood, shiny: p.shiny, frame: fi, look: p.look}); }
-  if (!blink('pet')) { const jump = over && over.win === 'pet' ? -Math.abs(Math.sin(ts / 150)) * 4 : (petDead ? 3 : 0); drawPet(c, A.pm, Math.round(A.px + off('pet')), Math.round(fl - A.pm.geo.bottom + jump), p.equip, fi); }
-  // Lebensbalken
-  const bw = Math.min(60, Math.floor(IW / 2 - 8)), hy = A.hudY, bar = (x, hp, rev) => { R(c, x - 1, hy - 1, bw + 2, 6, '#000'); R(c, x, hy, bw, 4, '#3a2a50'); const w = Math.round(bw * hp / 100), col = hp > 50 ? '#3fff7a' : hp > 25 ? '#ffd23f' : '#ff3d3d'; R(c, rev ? x + bw - w : x, hy, w, 4, col); };
-  bar(4, A.hp.pet, false); bar(IW - 4 - bw, A.hp.boss, true);
+  if (!blink('pet')) { const jump = over && over.win === 'pet' ? -Math.abs(Math.sin(ts / 150)) * 4 : (petDead ? 3 : 0), x = Math.round(A.px + off('pet')); akBig(c, x, fl, () => drawPet(c, A.pm, x, Math.round(fl - A.pm.geo.bottom + jump), p.equip, fi)); }
+  // v3.355 (A7): Lebens- und Namensanzeige als große Leiste über dem Bild (akHud), nicht mehr klein im Canvas
   // Draw to screen canvas with shake (applied to offscreen draw)
   const g = A.g; g.imageSmoothingEnabled = false; g.fillStyle = '#000'; g.fillRect(0, 0, A.cv.width, A.cv.height);
   let sx = 0, sy = 0; if (ts < A.shake) { const k = Math.min(1, (A.shake - ts) / 260); sx = czR(-5, 5) * k; sy = czR(-4, 4) * k; }
@@ -14760,9 +14825,6 @@ function akText(A, g, ts, over) {
   // Font size in logical pixels (320x256 space) - base size ~8px at 320 width
   const fs = 8;
   g.save(); g.textBaseline = 'top'; g.font = `${fs}px 'Press Start 2P', monospace`;
-  const bw = Math.min(60, Math.floor(IW / 2 - 8)), y = A.hudY + 6;
-  g.fillStyle = '#000'; g.fillText(String(p.name || 'PIXELMON').toUpperCase().slice(0, 10), 4 + 2, y + 2); g.fillText(String(f.name).toUpperCase().slice(0, 10), IW - 4 - bw + 2, y + 2);
-  g.fillStyle = '#fff'; g.fillText(String(p.name || 'PIXELMON').toUpperCase().slice(0, 10), 4, y); g.fillText(String(f.name).toUpperCase().slice(0, 10), IW - 4 - bw, y);
   // schwach sichtbarer Hinweis auf die unsichtbare Verlassen-Fläche (top-left in logical coords)
   
   // Schadenszahlen (in logical coords)
@@ -15049,7 +15111,16 @@ function rkFoeStats(f) {
   const lvl = f.lvl || 1, boss = rkIsBoss(f);
   return {max: f.addict ? 200 + (f.tier || 0) * 25 : clamp(Math.round(f.maxHp || 150), 60, 600), atk: 7 + (lvl - 1) * 3 + (boss ? 5 : 0), def: 6 + (lvl - 1) * 2 + (boss ? 4 : 0)};
 }
-function rkPetMoves(p) { return RK_MOVES._all.concat(RK_MOVES[p.line] || []); }
+/* v3.355 (Sammelauftrag A5/A6): Attacken-Set mit 4 Plätzen. Wählbar sind die Rassen-Attacken bis zur aktuellen Stufe und die in der
+   Kampfschule gelernten (atkArenaMoves, 61-kampfschule.js). Der Pixel-Rempler ist immer zusätzlich dabei. Gespeichert in p.rkSet (IDs). */
+const RK_SET_N = 4;
+function rkAvailMoves(p) { if (!p) return []; return (RK_MOVES[p.line] || []).filter(m => m.stage <= (p.stage || 1)).concat(typeof atkArenaMoves === 'function' ? atkArenaMoves(p) : []); }
+function rkDefaultSet(p) { const L = rkAvailMoves(p), dmg = L.filter(m => m.type === 'dmg').sort((a, b) => b.pow - a.pow), other = L.filter(m => m.type !== 'dmg').sort((a, b) => b.stage - a.stage);
+  return dmg.slice(0, other.length ? 3 : 4).concat(other.slice(0, 1)).concat(dmg.slice(3)).slice(0, RK_SET_N).map(m => m.id); }
+function rkSetIds(p) { const ok = new Set(rkAvailMoves(p).map(m => m.id)); const L = Array.isArray(p.rkSet) ? p.rkSet.filter(id => id && ok.has(id)) : null; return L && L.length ? L.slice(0, RK_SET_N) : rkDefaultSet(p); }
+function rkSetMoves(p) { const A = rkAvailMoves(p); return rkSetIds(p).map(id => A.find(m => m.id === id)).filter(Boolean); }
+function rkSetPut(p, slot, id) { const ids = rkSetIds(p); while (ids.length < RK_SET_N) ids.push(null); const j = ids.indexOf(id); if (j >= 0) ids[j] = ids[slot]; ids[slot] = id; p.rkSet = ids.filter(Boolean); save(); }
+function rkPetMoves(p) { return RK_MOVES._all.concat(rkSetMoves(p)); }
 function rkBossMove(m, i) { const t = m[1] === 'heil' ? 'heal' : (m[2] > 0 ? 'dmg' : 'sup'); return {id: 'b' + i, name: m[0], anim: m[1], type: t, pow: m[2], cd: t === 'heal' ? 5 : t === 'sup' ? 3 : m[2] >= 20 ? 2 : 0, fx: m[3] || []}; }
 
 /* ---------- Start ---------- */
@@ -15240,11 +15311,7 @@ function rkDrawFinale(A, g, ts) {
 
 /* ---------- Zeichnen: Status-Chips, HP-Zahlen, neue Effekte ---------- */
 function rkDraw(A, g, ts) {
-  const B = A.btl, IW = A.IW, bw = Math.min(60, Math.floor(IW / 2 - 8)), y = A.hudY + 16; g.save(); g.textBaseline = 'top'; g.textAlign = 'left'; g.font = `6px 'Press Start 2P', monospace`;
-  g.fillStyle = '#000'; g.fillText(`${B.hp.pet}/${B.max.pet}`, 5, A.hudY + 7 + 9); g.fillStyle = '#fff'; g.fillText(`${B.hp.pet}/${B.max.pet}`, 4, A.hudY + 7 + 8);
-  const sx = IW - 4 - bw; g.fillStyle = '#000'; g.fillText(`${Math.max(0, B.hp.boss)}/${B.max.boss}`, sx + 1, A.hudY + 7 + 9); g.fillStyle = '#fff'; g.fillText(`${Math.max(0, B.hp.boss)}/${B.max.boss}`, sx, A.hudY + 7 + 8);
-  ['pet', 'boss'].forEach(who => B.st[who].forEach((s, i) => { const d = RK_STATUS[s.id], x = who === 'pet' ? 4 + (i % 2) * 31 : IW - 4 - bw + (i % 2) * 31, yy = y + 8 + Math.floor(i / 2) * 9;
-    g.fillStyle = '#000'; g.fillRect(x, yy, 29, 8); g.fillStyle = d.col; g.fillRect(x + 1, yy + 1, 27, 6); g.fillStyle = '#1a1030'; g.fillText(d.ab + s.t, x + 2, yy + 1); }));
+  const IW = A.IW, B = A.btl; g.save(); akHud(A);   /* v3.355 (A7): HP-Zahlen und Zustände stehen jetzt in der großen Anzeige (akHud) */
   g.restore(); rkDrawFinale(A, g, ts);
   if (B.ph === 'finale' && ts - B.fin.t0 > 5600) { const t = ts - B.fin.t0; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `14px 'Press Start 2P', monospace`; g.fillStyle = '#000'; g.fillText('KAMEHAMEHA!', IW / 2 + 1, A.IH * .3 + 1); g.fillStyle = '#7ae0ff'; g.fillText('KAMEHAMEHA!', IW / 2, A.IH * .3 + (Math.floor(t / 60) % 2)); g.restore(); }
 }
@@ -17703,6 +17770,27 @@ function ksStage(cv) {
 function atkPotion(p) {
   atkState(p); let n = 0; ATK_CATS.forEach(c => c.L.forEach(id => { const a = p.atk[id]; if (atkOpen(p, id) && a.lv < 3) { a.pr = Math.min(99, a.pr + 25); n++; } }));
   return n;
+}
+/* ---------- Arena (A5): gelernte Attacken als Zusatz-Fähigkeiten im Rundenkampf ----------
+   Je Attacke: [Animation im Rundenkampf, Art, Effekte]. Stärke nach Stufe (ATK_POW), Abklingzeit nach Stufe (ATK_CD).
+   Liegt zwischen den Rassen-Attacken der Stufen 2 und 7 (9 bis 29), damit Bosse nicht zu leicht werden. Boss-Sets bleiben unverändert. */
+const ATK_ARENA = {
+  wohlfuehl: ['heil', 'heal', []], heilregen: ['heil', 'heal', ['s:regen:100:2']], aura: ['aura', 'heal', ['s:cleanse']],
+  feuer: ['feuer', 'dmg', ['f:burn:40:2']], flammenwand: ['feuer', 'dmg', ['f:burn:60:3']],
+  mini_bombe: ['bombe', 'dmg', []], bombe: ['bombe', 'dmg', []], bomber: ['bombe', 'dmg', ['f:defdown:40:2']],
+  messer: ['messer', 'dmg', []], laser: ['messer', 'dmg', ['f:defdown:35:2']],
+  blitz: ['blitz', 'dmg', ['f:confuse:30:2']], energie: ['energie', 'dmg', []], plasma: ['energie', 'dmg', ['f:confuse:45:2']],
+  wasser: ['wasser', 'dmg', ['f:slow:40:2']], freeze: ['wasser', 'dmg', ['f:slow:70:2']],
+  wut: ['schlag', 'dmg', ['s:buff:60:2']], wirbel: ['schlag', 'dmg', ['f:confuse:30:2']], splitter: ['schlag', 'dmg', ['f:defdown:45:2']],
+  ranke: ['gift', 'dmg', ['f:poison:50:3']], dornen: ['gift', 'dmg', ['f:poison:70:3']],
+  magie: ['wirr', 'dmg', ['f:atkdown:40:2']], blackhole: ['energie', 'dmg', ['f:atkdown:60:2']]
+};
+const ATK_POW = {dmg: [0, 12, 17, 22], heal: [0, 18, 23, 28]};
+const ATK_CD = {dmg: [0, 2, 2, 3], heal: [0, 4, 4, 5]};
+function atkArenaMoves(p) {
+  if (!p) return []; atkState(p);
+  return ATK_CATS.flatMap(c => c.L.filter(id => atkLv(p, id) >= 1 && ATK_ARENA[id]).map(id => { const [anim, type, fx] = ATK_ARENA[id], lv = atkLv(p, id);
+    return {id: 'atk_' + id, name: ATK_NAMES[id][0], anim, type, pow: ATK_POW[type][lv], stage: 1, cd: ATK_CD[type][lv], fx: fx.slice(), desc: ATK_NAMES[id][1], cat: c.id, col: c.col, lv, learnt: true}; }));
 }
 /* ================= ERZIEHEN: BENIMM-MOMENTE (v3.92) & KAMPFSCHULE (v3.355, 61-kampfschule.js) ================= */
 // --- Benimm-Momente: 3 Alltagssituationen pro Tag, du entscheidest, wie du reagierst ---

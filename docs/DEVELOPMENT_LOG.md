@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.356 – Welle 5 Schritt 3
+
+`atkArenaMoves` + `ATK_ARENA`/`ATK_POW`/`ATK_CD` in 61-kampfschule.js. In 45-arena-rundenkampf.js: `RK_SET_N`, `rkAvailMoves`, `rkDefaultSet`, `rkSetIds`, `rkSetMoves`, `rkSetPut`; `rkPetMoves` = Rempler + Set. `rkDraw` zeichnet keine HP-Zahlen/Chips mehr, sondern ruft `akHud`. In 45-arena-kampf.js: `akPick` neu (+ `akPickKeep` ohne Springen), `AK_K = 2` mit `akBig` (ganzzahlige Vergrößerung), `akPos` angepasst, Abstand `IW * .46`, DOM-Anzeige `akHud`/`akHudPlace`, Canvas-Balken und Namen entfernt.
+
 ### v3.355 – Welle 5 Schritt 2
 
 Neue Dateien `61-kampfschule.js` (ATK_CATS, ATK_NAMES, atkState/atkOpen/atkOutOk/atkCode, Oberfläche ksRender/ksPick/ksKey/ksResult, Bühne ksStage, atkPotion) und `65-welt-zerstoerung-lernen.js` (CZ_DO heilregen/aura/flammenwand/dornen, czHealAround). Die alte Trick-Schule (TRICKS, trickPick … trickButtons) ist aus 61-training-cuddle.js entfernt; `trickIdlePool` nutzt jetzt gelernte Attacken. `czNextAct` nimmt die Größen aus `CZ_SIZE` (keine Kopie mehr) und filtert den Pool mit `atkOutOk`, ebenso der Ersatz-Versuch und `btEntries`. Migration 12 legt die neuen Felder an. PXI-Symbole bomb, sword, drop ergänzt.

@@ -4,6 +4,12 @@
 
 ---
 
+## v3.356 – Sammelauftrag Welle 5, Schritt 3: Arena mit Attacken-Set, Kampfwerten und größerem Kampfbild (06.12.2026)
+
+- **A5:** In der Kampfschule gelernte Attacken gelten auch in der Arena, zusätzlich zu den Attacken der Rasse. Stärke nach Stufe: Schaden 12/17/22, Heilung 18/23/28 %, mit passenden Zuständen (z. B. Feuer brennt nach, Eis verlangsamt, Natur vergiftet). Die Boss-Sets bleiben unverändert.
+- **A6:** Das Auswahlfenster ist neu aufgebaut: Gegner mit Leben, Angriff und Abwehr, darunter die Kampfwerte deines Pixelmons (Leben, Angriff, Abwehr, Volltreffer) und das Attacken-Set mit 4 Plätzen. Platz antippen, dann darunter eine Attacke wählen (Rasse bis zur aktuellen Stufe oder aus der Kampfschule). Der Pixel-Rempler ist immer zusätzlich dabei. Das Set wird gespeichert; ohne Wahl gibt es ein sinnvolles Standard-Set. „KAMPF!“ bleibt unten immer sichtbar. Querformat: zweispaltig.
+- **A7:** Im Kampf stehen Pixelmon und Gegner weiter auseinander und sind doppelt so groß. Name, Stufe, Lebensbalken mit Zahl und Zustände stehen in einer großen Anzeige über dem Bild statt klein in der Ecke.
+
 ## v3.355 – Sammelauftrag Welle 5, Schritt 2: Attacken lernen in der Kampfschule (06.12.2026)
 
 - **A3:** Die Kampfschule lehrt jetzt 22 Attacken in 9 Kategorien (Heilen, Feuer, Bomben, Schneiden, Blitz & Energie, Eis & Wasser, Wucht & Wind, Natur, Magie & Chaos) statt Sitz, Pfote & Co. Jede Attacke hat Stufe 0–3 (Sterne). In einer Kategorie wird die nächste Attacke erst lernbar, wenn die vorige gelernt ist. Draußen setzt das Pixelmon Lern-Attacken erst ein, wenn sie gelernt sind und der Port offen ist; Bilder, Buchstaben, Kritzeln, Farbe, Schraube, Kratzer, Funken, Pixelstaub und Sanft bleiben frei. Gilt auch für den Battle Controller. Vier neue Attacken draußen: Heilregen, Schutz-Aura, Flammenwand, Dornenfalle.

@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.356: Welle 5 Schritt 3 – Arena: Attacken-Set mit 4 Plätzen, Kampfwerte, größeres Kampfbild mit großer Anzeige
 - v3.355: Welle 5 Schritt 2 – Kampfschule mit 22 Attacken in 9 Kategorien, schwereres Merkspiel, Dojo-Look
 - v3.354: Welle 5 Schritt 1 – Kampfschule vorne, 24 neue Alltag-Momente für Erwachsene
 - v3.353: Welle 5 vorgezogen – Jo-Jo draußen neu gezeichnet

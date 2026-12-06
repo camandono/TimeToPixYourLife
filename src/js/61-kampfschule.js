@@ -173,3 +173,24 @@ function atkPotion(p) {
   atkState(p); let n = 0; ATK_CATS.forEach(c => c.L.forEach(id => { const a = p.atk[id]; if (atkOpen(p, id) && a.lv < 3) { a.pr = Math.min(99, a.pr + 25); n++; } }));
   return n;
 }
+/* ---------- Arena (A5): gelernte Attacken als Zusatz-Fähigkeiten im Rundenkampf ----------
+   Je Attacke: [Animation im Rundenkampf, Art, Effekte]. Stärke nach Stufe (ATK_POW), Abklingzeit nach Stufe (ATK_CD).
+   Liegt zwischen den Rassen-Attacken der Stufen 2 und 7 (9 bis 29), damit Bosse nicht zu leicht werden. Boss-Sets bleiben unverändert. */
+const ATK_ARENA = {
+  wohlfuehl: ['heil', 'heal', []], heilregen: ['heil', 'heal', ['s:regen:100:2']], aura: ['aura', 'heal', ['s:cleanse']],
+  feuer: ['feuer', 'dmg', ['f:burn:40:2']], flammenwand: ['feuer', 'dmg', ['f:burn:60:3']],
+  mini_bombe: ['bombe', 'dmg', []], bombe: ['bombe', 'dmg', []], bomber: ['bombe', 'dmg', ['f:defdown:40:2']],
+  messer: ['messer', 'dmg', []], laser: ['messer', 'dmg', ['f:defdown:35:2']],
+  blitz: ['blitz', 'dmg', ['f:confuse:30:2']], energie: ['energie', 'dmg', []], plasma: ['energie', 'dmg', ['f:confuse:45:2']],
+  wasser: ['wasser', 'dmg', ['f:slow:40:2']], freeze: ['wasser', 'dmg', ['f:slow:70:2']],
+  wut: ['schlag', 'dmg', ['s:buff:60:2']], wirbel: ['schlag', 'dmg', ['f:confuse:30:2']], splitter: ['schlag', 'dmg', ['f:defdown:45:2']],
+  ranke: ['gift', 'dmg', ['f:poison:50:3']], dornen: ['gift', 'dmg', ['f:poison:70:3']],
+  magie: ['wirr', 'dmg', ['f:atkdown:40:2']], blackhole: ['energie', 'dmg', ['f:atkdown:60:2']]
+};
+const ATK_POW = {dmg: [0, 12, 17, 22], heal: [0, 18, 23, 28]};
+const ATK_CD = {dmg: [0, 2, 2, 3], heal: [0, 4, 4, 5]};
+function atkArenaMoves(p) {
+  if (!p) return []; atkState(p);
+  return ATK_CATS.flatMap(c => c.L.filter(id => atkLv(p, id) >= 1 && ATK_ARENA[id]).map(id => { const [anim, type, fx] = ATK_ARENA[id], lv = atkLv(p, id);
+    return {id: 'atk_' + id, name: ATK_NAMES[id][0], anim, type, pow: ATK_POW[type][lv], stage: 1, cd: ATK_CD[type][lv], fx: fx.slice(), desc: ATK_NAMES[id][1], cat: c.id, col: c.col, lv, learnt: true}; }));
+}
