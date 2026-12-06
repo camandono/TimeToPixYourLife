@@ -200,3 +200,49 @@
 #modalRoot .sheet.qcm .dsfoot,#modalRoot .sheet.qcm .qsave{background:var(--qc-bg)!important}
 #modalRoot .sheet.qcm .catgrid button{border-width:1px!important;border-radius:12px!important;box-shadow:none!important;font-size:14px!important}
 #modalRoot .sheet.qcm .tgl{width:44px!important;height:26px!important;border-radius:13px!important;background:#e3e6ee!important;border:0!important}
+
+/* ===== v3.350 (Sammelauftrag Welle 3, J1–J9): „sauber, aber deutlich“ ===== */
+/* J1: Kategorie-Köpfe kräftig (Farbfläche, Rand, Symbol-Kachel), Quests darin sanft in derselben Farbe */
+#view .qc .qc-group:not(.qc-arch) .qc-ghb{background:color-mix(in srgb,var(--qc-cat) 16%,#fff);border:1px solid color-mix(in srgb,var(--qc-cat) 50%,#fff);border-left:6px solid var(--qc-cat);border-radius:12px;padding:6px 10px;margin:0 0 8px;color:var(--qc-ink)}
+#view .qc .qc-group:not(.qc-arch).qc-folded .qc-ghb{margin-bottom:0}
+#view .qc .qc-group .qc-ghb .qc-gn{color:var(--qc-ink);font-weight:700;font-size:14px}
+#view .qc .qc-group .qc-ghb>small{color:var(--qc-ink);font-weight:600}
+#view .qc-gic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#fff;border:1px solid color-mix(in srgb,var(--qc-cat) 40%,#fff)}
+#view .qc-gic canvas{width:18px;height:18px}
+#view .qc .qc-group:not(.qc-arch) .qc-list .qc-card{background:color-mix(in srgb,var(--qc-cat) 6%,#fff);border-color:color-mix(in srgb,var(--qc-cat) 24%,var(--qc-line));border-left:4px solid color-mix(in srgb,var(--qc-cat) 60%,#fff)}
+#view .qc .qc-group:not(.qc-arch) .qc-list .qc-card.qc-done{background:color-mix(in srgb,var(--qc-cat) 3%,#fff)}
+#view .qc .qc-group .qc-list .qc-card.qc-free{border-style:dashed;border-left-style:solid}
+
+/* J3: Favoriten-Stern gelb (Knopf, Zeilen-Markierung, Fenster) */
+#view .qc .qc-favb .qc-ic,#view .qc-fav .qc-ic{color:#c98a00;fill:#ffd23f}
+#modalRoot .sheet.qcm .favrow .favst{color:#e8a800!important}
+#modalRoot .sheet.qcm .favrow.on{background:#fffaf0!important;border-color:#f2d27a!important}
+
+/* J4: Auswahl deutlich – gewählte Segmente in Akzentfarbe mit weißer Schrift, ungewählte ruhig */
+#view .qc .qc-seg button.on{background:var(--qc-acc);color:#fff;box-shadow:0 1px 3px rgba(20,24,40,.2)}
+#modalRoot .sheet.qcm .seg button.on{background:var(--qc-acc)!important;color:#fff!important;box-shadow:0 1px 3px rgba(20,24,40,.2)!important}
+#modalRoot .sheet.qcm .seg button.on small{color:#fff!important}
+#modalRoot .sheet.qcm .catgrid button.on{background:var(--cc)!important;border-color:var(--cc)!important;color:#fff!important;font-weight:700!important;box-shadow:0 0 0 2px #fff inset!important}
+#modalRoot .sheet.qcm .catgrid button:not(.on){background:#fff!important}
+#modalRoot .sheet.qcm .chip:not(.on){color:var(--qc-sub)!important}
+#view .qc .qc-pill:not(.on){color:var(--qc-sub)}
+
+/* J6: „Als Favorit merken“-Schalter rund wie ein System-Schalter */
+#modalRoot .sheet.qcm .tgl{position:relative;flex:none}
+#modalRoot .sheet.qcm .tgl:after{content:"";position:absolute;top:3px!important;left:3px!important;width:20px!important;height:20px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.3)!important;transition:transform .15s}
+#modalRoot .sheet.qcm .tgl.on{background:#34c759!important}
+#modalRoot .sheet.qcm .tgl.on:after{transform:translateX(18px)}
+@media (prefers-reduced-motion:reduce){#modalRoot .sheet.qcm .tgl:after{transition:none}}
+
+/* J7: „Projekte“ direkt neben „Neue Quest“ und „Favoriten“ */
+#view .qc .qc-actions{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+#view .qc .qc-actions .qc-btn{padding:0 8px;min-width:0;font-size:14px}
+#view .qc .qc-actions .qc-btn span{overflow:hidden;text-overflow:ellipsis}
+#view .qc .qc-projb .qc-ic{color:var(--qc-acc)}
+@media (max-width:370px){#view .qc .qc-actions .qc-btn{font-size:13px;gap:4px;padding:0 6px}}
+
+/* J8: Checkliste – Editor im Clean-Fenster */
+#modalRoot .sheet.qcm .ckrow{border-color:var(--qc-line)!important}
+#modalRoot .sheet.qcm .ckdot{border-color:#b9bfce!important;border-radius:5px!important}
+#modalRoot .sheet.qcm .ckrow .ckin{border:0!important;background:transparent!important}
+#modalRoot .sheet.qcm .ckdel{border-radius:50%!important;background:#eef0f5!important;border:0!important;box-shadow:none!important;color:var(--qc-sub)!important}

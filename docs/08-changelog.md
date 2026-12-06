@@ -4,6 +4,19 @@
 
 ---
 
+## v3.350 – Sammelauftrag Welle 3: Clean-Quests „sauber, aber deutlich“ (06.12.2026)
+
+Status vorab geprüft: „Neue Quest“ war seit v3.344 schon farbig (J2 erledigt); Stern grau, Schalter-Knopf eckig, Kategorien nur als Punkt, „Projekt anlegen“ nur im Filter.
+
+- **J1:** Kategorie-Köpfe kräftig: Farbfläche, Rand links in Kategoriefarbe, Symbol-Kachel. Quests darin sanft in derselben Farbe (leichte Tönung, farbiger Rand links).
+- **J3:** Favoriten-Stern gelb (Knopf, Markierung an der Quest, Fenster „Als Favorit merken“).
+- **J4:** Gewählte Segmente (Alle/Offen/Erledigt, Art, Rang, Tageszeit) in Akzentfarbe mit weißer Schrift; gewählte Kategorie in ihrer eigenen Farbe; ungewählte ruhiger.
+- **J5:** Quest-Fenster ohne Emoji (Tageszeit, Projekt, Erinnerung, Archivieren); Kontrast-Test unverändert grün.
+- **J6:** „Als Favorit merken“-Schalter rund wie ein System-Schalter (grün, runder Knopf).
+- **J7:** Neuer Knopf „Projekte“ direkt neben „Neue Quest“ und „Favoriten“.
+- **J8:** Checkliste beim Anlegen/Bearbeiten als eine Zeile je Punkt mit Entfernen-Knopf und Hinzufügen-Zeile (Enter oder „+ Punkt“), in Pixel- und Clean-Fenster. Bestehende Checklisten bleiben unverändert nutzbar; ein noch nicht bestätigter Punkt wird beim Speichern mitgenommen.
+- **J9:** Clean-Ansicht: Kategorie-Symbole im modernen PXY-Stil (wie „Charakter“), in der Liste und in „Neue Quest“ – im PXY-Modus und auch ohne, weil Clean grundsätzlich keine Pixel-Grafik zeigt.
+
 ## v3.349 – Sammelauftrag Welle 2: Aussehen, „Es ist geschlüpft“, Einrichtung, Onboarding (06.12.2026)
 
 - **H1:** Aussehen & Outfit hat drei eigens gestaltete Reiter: Monster (Name, Farben, Muster, lila), Klamotten (Outfit-Teile, pink), Zimmer (gelb). Je Reiter Symbol, Name und Kurzinfo; auf schmalen Handys Symbol über dem Namen.

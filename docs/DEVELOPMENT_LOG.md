@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.350 – Welle 3 (J1–J9)
+
+`qcCatIc` in 44-view-quests-clean.js (pxCatIcon bei pxLook), `#projq` neben Favoriten, `ckEditRow` + Editor im habitModal (sync liest `.ckin` + offene Eingabe). Stil in 44-quests-clean.css (Abschnitt v3.350) und 60-quest-hud.css (Checklisten-Editor Pixel). Emoji aus `todField`, `projPicker`, Erinnerung und Archivieren entfernt.
+
 ### v3.349 – Welle 2 (H1–H4)
 
 Look-Reiter dreigeteilt, `lookPatRow` neu, `.lkfold`-Pfeil ohne `margin-left:auto` (zwei Auto-Ränder hatten den Kasten mittig gesetzt). Onboarding: `eggModal`, `profileModal`, `starterQuests` (zwei Ebenen, Inhalt wird getauscht + `hydrate`), `askReminders`, `permModal` (PERMS jetzt `[id, icon, name, text, farbe]`). Alte `.permrow/.permfoot`-Optik entfällt im Fenster. Shop: `.shopsup` → `.shopcats`. Messung per Playwright: scrollHeight = clientHeight bei allen Einführungs-Fenstern außer „Es ist geschlüpft“ (E-40).
