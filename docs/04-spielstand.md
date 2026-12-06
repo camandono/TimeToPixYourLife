@@ -151,7 +151,7 @@ Gegner/Trophäen mit Namen „Gras-Nebelgeist“ → „Weed-Nebelgeist“ (eige
 - `S.settings.vib` (Standard `true`) jetzt schaltbar (Einstellungen → Klang, Ton-Knopf oben: Ton an → nur Vibration → lautlos); `false` sperrt jede Vibration zentral (`31-bildschirm-aus.js`).
 - `pet.dirt[].hp`, `pet.poops[].hp` – Aushalten beim Baden bzw. Hand-Tipps beim Klo.
 - `pet.cudFav = {d, z, side, found}` – Lieblingsstelle des Tages beim Kuscheln.
-- `pet.manners.live`, `pet.manners.liveAt` – wartender Alltags-Moment beim Erziehen.
+- `pet.manners.live`, `pet.manners.liveAt` – wartender Alltags-Moment im Dojo (Reiter „Alltag“, 1× pro Woche seit v3.357).
 - `S.ui.diceCol` wird nicht mehr benutzt (Würfelfarbe entfernt), bleibt harmlos im Stand.
 
 ## v3.258

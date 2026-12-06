@@ -20,7 +20,7 @@
 - [x] **S4 · v3.191 – Leben (Punkt 2):** Auslöser prüfen und ergänzen (Wochentag, Gegner, Quest-Fortschritt, Wetter), Abwechslung (keine Wiederholung derselben Reaktion hintereinander), Test.
 - [x] **S5 · v3.192 – Texte (Punkt 2.3):** Sprüche durchgehen/ergänzen (`SAY`, `SAY_LINE`, `LIFE_CAT_SAY`, `WX_SAY`, `PFX_SCENE_LINES`, Ausflug), Emojis in der Pixelwelt prüfen, Tests anpassen.
 - [x] **S6 · v3.193 – Browser-Prüfung (Punkt 5) + Zukunft (Punkt 4):** Überschneidungen im Browser prüfen (Playwright), Funde beheben, Rest in `docs/99-todo.md`.
-- [x] **S7 – Abschluss:** GitHub-Lauf 124 für v3.193 grün (Lint, alle Tests, APK): https://github.com/camandono/pixelyou/actions/runs/46246401932 · Fast-Forward nach `main`.
+- [x] **S7 – Abschluss:** GitHub-Lauf 124 für v3.193 grün (Lint, alle Tests, APK): https://github.com/camandono/pixelyou/actions/runs/46246401932 · Fast-Forward nach `main`. (Hinweis: Das Repo heißt heute `camandono/TimeToPixYourLife`; der Link ist historisch.)
 
 ## Nächster Schritt
 **AUFTRAG ABGESCHLOSSEN** (29.11.2026, v3.193). Offene Fragen: `docs/15-offene-fragen.md` (F1–F3). Zukunft: `docs/99-todo.md`, Abschnitte 5b und 7.
@@ -55,3 +55,7 @@ Wunsch von Andi: friedliche und zerstörerische Animationen draußen trennen, je
 
 ## v3.270 – Bruchstück-Physik eingebaut (01.12.2026)
 Die Physik-Datei aus dem vorigen Lauf (`65-welt-zerstoerung-physik.js`, Dateikopf noch v3.269) war fertig geschrieben, aber nie in `src/js/` und nie aus `czWorld` aufgerufen – der alte Kasten-Fall lief weiter. Jetzt eingebaut: Datei übernommen (Kopf auf v3.270), in `czWorld` die alte Fall-Logik (17 Zeilen: Schwerkraft, Boden-/Stapel-Prüfung, Abprall, Ruhe) durch `czPiecePhys` ersetzt und bei liegenden Stücken `czRestCheck` vor dem Liegenbleiben aufgerufen. `pieceStacks` bleibt (Wasser in `czFx` nutzt es). `CZ_DMG.dissolveArea` ergänzt. Alle Abhängigkeiten der Datei (`czPolyRect`, `czSurf`, `czToLocal`, `czPointIn`, `czSlice`, `czPartOfPiece`, `taktRect`, …) im Projekt vorhanden, keine Namenskonflikte. Neuer Test mit echten Fallversuchen in einer VM. Schnellmodus: Build/Lint/Syntax gelaufen, Suite nicht; einzeln gelaufen: `zerstoerung-physik`, `zerstoerung`, `welt-arten`.
+
+## Sammelauftrag 06.12.2026 (v3.347–v3.367, Branch `claude/project-thread-c68r4p`, PR #7 gemergt, PR #8)
+57 Punkte in Wellen 0–8 nach Andis `PixelYou_Sammelauftrag.md`, Vollmodus. Ein Commit je Version, nach grünen Tests kurzer Bericht und weiter. Zusätzliche Wünsche während der Arbeit (PXY-Look für Baden/Klo, PXY-Leiste, Belohnungen-Link, Defender-Schild, PXY-Wechsel mit echtem Pixelmon, Dojo-Symbol, seltenere und lebendige Besuche, CD-Anlauf) sind eingearbeitet. Welle 7 Tagebuch = v3.366, Welle 8 Flackern = v3.367 (Messung und Funde: `docs/BUGFIX_HISTORY.md` B-009). Abschluss: Doku-Abgleich aller `docs/` (v3.368). Merge von PR #8 nur mit Andis Ja.
+

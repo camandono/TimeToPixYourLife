@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.368: Doku auf den Stand des Sammelauftrags gebracht.
 - v3.367: Ruhiger hinter Fenstern, kein Zucken mehr beim Auffrischen, Vorschauen ohne Aufblitzen.
 - v3.366: Tagebuch im Vollbild und ohne Störungen, blättern nach Woche oder Monat, bis zu 4 Bilder je Eintrag.
 - v3.365: Besuche seltener und lebendig; PXY-CD läuft an wie eine echte

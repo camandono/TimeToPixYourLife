@@ -1,6 +1,6 @@
 # GAMEPLAY_SYSTEMS – Spielmechaniken von Pixel You
 
-> Stand v3.343. Übersicht aller Spielsysteme. Formeln im Detail: `docs/09-algorithmen.md`; Minispiele im Detail: `docs/24-minispiele.md`;
+> Stand v3.367 (Sammelauftrag-Abschnitt unten). Übersicht aller Spielsysteme. Formeln im Detail: `docs/09-algorithmen.md`; Minispiele im Detail: `docs/24-minispiele.md`;
 > Quests: `docs/17-quests.md`; Arena: `docs/22-arena-rundenkampf.md`; Ausflug: `docs/12-welt-ausflug.md`.
 
 ## 1. Kernschleife
@@ -56,3 +56,18 @@ Zielbild und Status aller Etappen: `docs/26-story-konzept.md`, Audit: `docs/27-a
 - **Clean-Quests:** schlichte Quest-Ansicht (Filter, Fristen, Checklisten, Schonmodus), Schalter in den Einstellungen.
 - **Gameboard:** Bereich „Spiele“ im Statistik-Fenster auf Basis von `gameRegistry()` und `S.gameStats`.
 - **Fokus-XP:** Minuten ÷ 3, höchstens 40 je Tag (mit Fokuslampe 60).
+
+## Sammelauftrag (v3.347–v3.367)
+
+Ablauf, Wellen und Abnahme: Andis `PixelYou_Sammelauftrag.md`; Einzelheiten im Changelog `docs/08-changelog.md`.
+
+- **Dojo (früher „Erziehen“):** Fenster `discModal` mit Reitern „Attacken lernen“ (zuerst) und „Alltag“. Alltags-Moment höchstens 1× pro Woche, je Moment 3 eigene Antworten (v3.357). Symbol appweit: Karateanzug mit Gürtel (`gi`, v3.364).
+- **Arena:** Kampf-Set mit 4 Plätzen plus Rempler (v3.356). Trainingspuppe immer wählbar: greift nicht an, kann nicht verlieren, keine Belohnung, jederzeit raus (v3.358).
+- **Ausdauer (v3.359):** Fitness-Quest +2 (max. 3/Tag), andere Quest +0,5 (max. +2/Tag), Wochenziel 15 Quests +5, Kraftzirkel/Yoga +1/Tag, Tag ohne Quest −1. Verlängert die Zeit draußen um bis zu 60 Minuten (`stamWalkMs`). Kraftzirkel: 12 Wiederholungen, Combo erhöht das Tempo.
+- **Zerstörung draußen (v3.360):** Shop-Wurf (Artikel fliegen kurz hinaus, echte Spielzeuge werden nie verdrängt) und Spielzeug-Kick (Spielzeug geht kaputt und kommt nach 2,4 s zurück).
+- **Port und Schild (v3.362/364):** Schild füllt sich in der Farbe der Phase (rot → gelb → grün). Doppeltippen holt sofort zurück, einmal tippen fragt. Details `docs/12`.
+- **PXY-Wechsel (v3.364):** nur mit dem Pixelmon im Gerät; ist es draußen, holt der Port es zuerst zurück. Die Animation nutzt das echte Pixelmon an seiner LCD-Position.
+- **Freunde (v3.363/365):** bis zu 2 Freunde einladen (bleiben bis 21 Uhr, gehen beim Ausflug heim), gemeinsame Momente höchstens 5×/Tag (+2 Laune). Zufällige Besuche höchstens alle 2–3 Tage, kommen herein, trösten, gehen wieder (Andi: „Seltener und lebendig“).
+- **Tagebuch (v3.366):** Vollbild, Ruhe (keine Sprechblasen/Töne), Blättern nach Woche/Monat, bis zu 4 Bilder je Eintrag.
+- **Ruhe hinter Fenstern (v3.367):** Display und Dauer-Animationen pausieren, solange ein Fenster offen ist; Messung und Funde in `docs/BUGFIX_HISTORY.md` B-009.
+

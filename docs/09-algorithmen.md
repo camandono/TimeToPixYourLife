@@ -325,7 +325,7 @@ Serie-Truhen bei 7/14/30/60/100 Tagen werden in `grantHabit` ausgelöst (siehe 5
 
 ---
 
-## 9. Pflege-Aktionen (Füttern, Spielen, Baden, Trainieren, Medizin, Erziehen)
+## 9. Pflege-Aktionen (Füttern, Spielen, Baden, Trainieren, Medizin, Dojo)
 
 `src/js/35-care-actions.js`
 
@@ -339,7 +339,7 @@ Serie-Truhen bei 7/14/30/60/100 Tagen werden in `grantHabit` ausgelöst (siehe 5
 | `toggleLight()` | Licht an/aus. Licht aus im Wachzustand = Nickerchen (Energie +6 pro Schritt in `stepSim`). | trackt `light`. |
 | `startClean()` / `startPoop()` / `flush()` | Reinigungs-/Häufchen-Modus für den LCD-Canvas. **Baden (v3.286):** Fortschritt = gerubbelte Strecke × Werkzeugkraft (Schwamm 1, Schlauch 2,5, Hochdruck 5; Radius 2,5/5,5/9), jeder Fleck hat `CLEAN_SPOT_HP = 45`, fertig erst ab `CLEAN_MIN_WORK = 260` und ohne Flecken (Schwamm ≈ 10–15 s, Hochdruck ≈ 2 s). **Klo:** mit der Hand 2 Tipps je Häufchen (`poop.hp`), Gold-Schaufel räumt alles im Radius 14. | `34-lcd.js` |
 | `cuddleModal()` (v3.286) | Pixelmonster gezoomt (`ZK` 1,6–3,2), Stellen Kopf/Bauch/Seite/Füße, geheime Lieblingsstelle des Tages (`cudFavToday`, aus Datum+Name), am Ende Moment `schlaf`/`kuss`/`sprung`. | `61-training-cuddle.js` |
-| Erziehen im Alltag (v3.286) | `mannersLiveTick` (jede Minute): nur Pixel-Reiter, wach, ohne Fenster/Fokus/Pause/Ausflug, höchstens alle 8 Min. und mit 25 % → `p.manners.live` + Achtung-Symbol; Fenster „Erziehen“ → Reiter „Alltag“ zeigt die Szene (`mannersScene`) und `mannersHist` (7 Tage, letzte 4). | `61-training-cuddle.js` |
+| Dojo-Alltag (v3.286, seit v3.357 1× pro Woche) | `mannersWeek` wählt je Kalenderwoche einen Alltags-Moment und einen Tag (`p.manners.day`); `mannersLiveTick` (jede Minute): ab diesem Tag, nur Pixel-Reiter, wach, ohne Fenster/Fokus/Pause/Ausflug, mit 25 % → `p.manners.live` + Toast „→ Dojo“. Fenster „Dojo“ (`discModal`): Reiter „Attacken lernen“ zuerst, ein wartender Alltags-Moment hat Vorrang; je Moment 3 eigene Antworten (v3.357). Erledigt = `p.manners.res`, bis zur nächsten Woche. | `61-training-cuddle.js` |
 | `discipline(kind)` | Ermahnen: bei Fake-Anruf Disziplin +25, sonst Laune −10. Loben: bei Fake-Anruf nur Hinweis, sonst Laune +6. | trackt `disc`. |
 | `train()` | Energie −12, Hunger −5, Gewicht −1, Disziplin +3. | Mind. 15 Energie. Max. 3× pro Tag geben `playXP(5)`. `addBond(1)`, trackt `train`. |
 

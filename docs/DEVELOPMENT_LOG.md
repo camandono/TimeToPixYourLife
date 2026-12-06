@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.368 – Doku-Abgleich
+
+Suche nach veralteten Begriffen (Erziehen, Sanduhr, alte Wesen-Namen, alter Repo-Name) und nach neuen Systemen ohne Doku (Dojo, Ausdauer, Freunde, Tagebuch-Seiten, PXY-Wechsel, Zerstörung Shop/Spielzeug, Ruhe hinter Fenstern). Alte Wesen-Namen: keine Treffer mehr. Konzept- und Archiv-Dateien (11, 13, archiv/) bleiben als Historie unverändert.
+
 ### v3.367 – K1 Flackern und Grafikfehler (Welle 8)
 
 Messskripte (Playwright + CDP-Screencast) zählten je Fenster Display-Bilder, Animationen, Neubauten und Layout-Verschiebungen. Fünf Funde, alle behoben (B-009). Neue Funktionen `lcdCalm`, `previewStill` (39-vorrang.js), `renderViewSoft` (42-render-shell.js), `horseRecheck` (66-holzpferd.js), neue CSS-Datei `66-ruhe-hinter-fenstern.css`.

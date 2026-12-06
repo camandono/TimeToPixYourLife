@@ -181,11 +181,13 @@ Besondere Aktionen, während das Pixelmonster **draußen** ist (Begriffe: `docs/
 
 ### Tür & Zurückrufen (v3.227)
 - **Hinaus:** Pixelmonster läuft zur Tür, schrumpft auf Türbreite (`walkDoorFit`) und steigt **in** die Öffnung – dort wird es vom Rahmen eingefasst (Clip auf die Türöffnung, `w.inDoor`), dann Funkeln. **Herein:** taucht klein in der Öffnung auf, wächst und hüpft heraus.
-- **Zurückrufen:** Sanduhr an der Wand links neben der Tür (`WALK_BTN`, Sand oben = Restzeit, unter 1 Min. rot/blinkend) **oder** die Tür selbst antippen (`walkLcdTap`). Die ersten drei Male zeigt ein kleiner Pfeil auf die Sanduhr (`S.ui.walkTap`).
+- **Zurückrufen (bis v3.361, ersetzt durch das Schild unten):** Sanduhr an der Wand links neben der Tür (`WALK_BTN`, Sand oben = Restzeit, unter 1 Min. rot/blinkend) **oder** die Tür selbst antippen (`walkLcdTap`). Die ersten drei Male zeigt ein kleiner Pfeil auf die Sanduhr (`S.ui.walkTap`).
 - **v3.362 (Sammelauftrag I1/I2):**
-  - **Schild statt Sanduhr:** `walkBtnDraw` zeichnet mitten im Display ein Defender-Schild (`WALK_BTN` 15×16 LCD-Pixel, v3.364: die ganze Füllung hat die Farbe der Phase), nur solange das Pixelmon draußen ist (Phase `out`). Es ist erst farblos und füllt sich mit der Zeit von unten: unten rot, Mitte gelb, oben grün. Voll = Zeit um, der Port schließt sich. Unter 1 Min. blinkt der Rand.
+  - **Schild statt Sanduhr:** `walkBtnDraw` zeichnet mitten im Display ein Defender-Schild (`WALK_BTN` 15×16 LCD-Pixel, v3.364: die ganze Füllung hat die Farbe der Phase), nur solange das Pixelmon draußen ist (Phase `out`). Es ist erst farblos und füllt sich mit der Zeit von unten. Die ganze Füllung hat die Farbe der aktuellen Phase: erst alles rot, dann alles gelb, zuletzt alles grün (v3.364, Andi). Voll = Häkchen, Zeit um, der Port schließt sich. Unter 1 Min. blinkt der Rand.
   - **Antippen (Schild oder Port):** doppelt tippen (`WALK_DBL` = 340 ms) holt sofort zurück, einmal tippen öffnet „Zurückholen?“ (`walkRecallTap`, `walkRecallAsk`).
   - **Eintritt in den Port:** Das Pixelmon wird jetzt NACH dem Port gezeichnet (steht davor) und verschwindet in der zweiten Hälfte des Sogs innerhalb der Port-Öffnung (Clip). Vorher lief es erst dahinter und sprang beim Einsaugen nach vorn.
+  - **PXY-Wechsel (v3.364):** Ein- und Ausschalten des PXY-Modus geht nur, wenn das Pixelmon im Gerät ist. Ist es draußen, holt der Port es zuerst zurück (`pxyNeedHome` → `walkClose('pxy')`), dann läuft die Animation. Solange gewechselt wird, startet kein Ausflug (`pxySwitching`).
+  - **Freunde (v3.363/365):** Eingeladene Gäste gehen beim Ausflug nach Hause (`guestsLeave('port')`).
   - Die Zeit draußen hängt an der Ausdauer (`stamWalkMs`, bis 70 Minuten).
 
 

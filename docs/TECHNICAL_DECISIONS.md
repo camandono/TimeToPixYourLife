@@ -87,3 +87,17 @@
 - **Problem:** Stufen, Preise und Freischaltungen der Pixel-Updates standen verstreut (`FW_STAGES` usw., `ver >= 1/2` in drei Dateien, PXY/3DPX immer an). Die Story „Retro-PC bis 3D“ braucht eine Stelle, an der Zwischenupdates und neue Zuordnungen ohne Umbau gehen.
 - **Lösung:** `STORY_STEPS` in `66-pixel-update.js` (dort, weil die alten Konstanten daraus abgeleitet werden und der Test `pixel-update` die Datei allein lädt). Freischaltung nur über `storyUnlocked(key)` (`66-saga.js`). Story-Zustand in `S.saga`, weil `S.story` schon das Story-Buch ist.
 - **Bestandsschutz:** Migration v8 setzt `flags.keep_<key>` statt die Regel aufzuweichen; die Regel selbst bleibt sauber an der Tabelle.
+
+## D-018 – PXY-Wechsel nur mit dem Pixelmon im Gerät (v3.364, Andi)
+- **Ausgangsproblem:** Die Ein-/Ausschalt-Animation lief losgelöst vom echten Pixelmon; kurz waren zwei Pixelmon zu sehen. War das Pixelmon draußen, passte die Animation gar nicht.
+- **Lösung:** `pxyNeedHome(next)` holt das Pixelmon zuerst über den Port zurück (`walkClose('pxy')`), danach läuft die Animation mit den echten Pixeln an der echten LCD-Position (`pxyPetPixels`); das echte Pixelmon ist währenddessen ausgeblendet und eingefroren (`pxyPetHold`).
+- **Begründung:** Andi wollte die Regel appweit, nicht nur in der Animation.
+- **Alternativen:** Wechsel sperren, solange das Pixelmon draußen ist – wäre für den Spieler ein unverständliches „geht nicht“.
+- **Auswirkungen:** Während des Wechsels startet kein Ausflug (`pxySwitching`).
+
+## D-019 – Ruhe hinter Fenstern statt Einzelkorrekturen (v3.367, K1)
+- **Ausgangsproblem:** Unruhe/Flackern bei Fenstern mit Display-Vorschau. Messung: hinter jedem Fenster liefen Display und 9–15 Dauer-Animationen weiter, dazu ein Komplett-Neubau etwa jede Minute.
+- **Lösung:** Eine zentrale Regel: Solange `body.mopen`, zeichnet `renderLoop` nicht (`lcdCalm`) und CSS-Animationen in `#app`/`nav` pausieren. Regelmäßiges Auffrischen baut nur bei geändertem HTML neu (`renderViewSoft`).
+- **Begründung:** Ein Ort statt vieler Einzelschalter je Animation; „paused“ statt „none“, damit beim Schließen nichts springt.
+- **Alternativen:** Display hinter Fenstern nur verlangsamen – bleibt unruhig. Jede Animation einzeln an Fenster koppeln – fehleranfällig.
+- **Auswirkungen:** Fenster, die bewusst das echte Display zeigen wollen, markieren sich mit `data-lcdlive`. Spiel-Logik läuft unverändert weiter.

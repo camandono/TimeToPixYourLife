@@ -195,7 +195,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `60-focus-snake.js` | FOKUS-MODUS: DAS MONSTER LERNT (Snake ist seit v3.313 in `85-spiele-snake-lcd.js`) |
 | `61-ausdauer.js` | AUSDAUER (v3.359): Wert 0–100 aus der Quest-Historie berechnet (`stamCalc`: Fitness +2 max 3/Tag, andere +0,5 max +2/Tag, Training +1/Tag, Wochenziel 15 Quests +5, Tag ohne Quest −1), `stamWalkMs` verlängert den Ausflug um bis zu 60 Minuten, Anzeige `stamHtml` |
 | `61-kampfschule.js` | KAMPFSCHULE (v3.355): 22 Attacken in 9 Kategorien (`ATK_CATS`, `ATK_NAMES`), Stufen 0–3 in `p.atk`, Merkspiel mit wachsenden Codes (`atkCode`), Bühne `ksStage`, Freigabe draußen `atkOutOk`, Kampf-Trank `atkPotion` |
-| `61-training-cuddle.js` | ERZIEHEN: ALLTAG (v3.286, Momente neu v3.354), Fenster `discModal` (Kampfschule zuerst), KUSCHELN mit Lieblingsstelle |
+| `61-training-cuddle.js` | DOJO (früher Erziehen): ALLTAG 1×/Woche (v3.286, Momente neu v3.354, Antworten je Moment v3.357), Fenster `discModal` (Reiter „Attacken lernen“ zuerst), Kraftzirkel/Yoga (v3.359), KUSCHELN mit Lieblingsstelle |
 | `62-speech-daily-scenes.js` | SPRECHBLASEN: DAS MONSTER REDET |
 | `62-sprueche.js` | SPRÜCHE: zusätzliche Sprüche je Anlass und Wesen, Auswahl mit Gedächtnis (`sayPick`, `S.sayMem`), Platzhalter `{name}`/`{pet}` (`sayFill`), Gesprächigkeit (`TALK_LVL`), neue Anlässe (`sayContexts`, `sayQuestKey`) |
 | `63-lock-finance-weather-misc.js` | TAGEBUCH-SPERRE (Fingerabdruck / Gesicht / Geräte-PIN) |

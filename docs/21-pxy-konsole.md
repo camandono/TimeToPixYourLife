@@ -126,3 +126,10 @@ Zweites Spiel: Endlos-Läufer in **drei Spuren** (Original „Super Hopper“ vo
 - Vollbild: SELECT-Taste links neben START (`.pxyob.select`).
 - Wechsel Vollbild ↔ Normal: `#pxy.swap` (`pxySwap`), `#app`/`nav` bei `pxyopen` unsichtbar, Resize-Handler pausiert.
 - Startmenü: Cover-Kacheln 106 × 150, Pixel Racing mit eigenem Cover (`pxyCoverRacing`).
+
+## 9. Änderungen im Sammelauftrag (v3.361–v3.367)
+- **Fenster im PXY-Look (v3.361/362):** Baden- und Klo-Fenster sowie die Werkzeug-Auswahl (`toolPick` → `themeSheet('bath'|'klo')`) haben im PXY-Modus einen eigenen dunklen Stil (`67-pxy-look.css`, `40-game-world.css`). Regel (Andi): Fenster, die im Pixel-Reiter auftauchen, bekommen im PXY-Modus den PXY-Look.
+- **PXY-Leiste (v3.361):** „Gaming-Room · Spiele · PXY beenden“ sitzt direkt unter der Konsole (`pxyModeBar()` vor den Bannern).
+- **Ein-/Ausschalten (v3.364, D-018):** nur mit dem Pixelmon im Gerät (`pxyNeedHome` holt es sonst über den Port zurück). Die Animation nutzt die echten Pixel an der echten LCD-Position (`pxyPetPixels`), das echte Pixelmon ist währenddessen ausgeblendet (`pxyPetHidden`) und eingefroren (`pxyPetHold`).
+- **CD in der Leiste (v3.365):** startet im bisherigen Tempo und läuft sanft auf CD-Tempo hoch (`pxycdup` 2,4 s, dann `pxycdfast` 0,5 s je Umdrehung), ohne Ruck beim Übergang.
+- **Ruhe hinter Fenstern (v3.367):** CD-Drehen und Glitzer pausieren, solange ein Fenster offen ist.

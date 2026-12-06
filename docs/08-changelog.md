@@ -4,6 +4,11 @@
 
 ---
 
+## v3.368 – Doku-Abgleich zum Abschluss des Sammelauftrags (06.12.2026)
+
+- Alle `docs/` gegen den Stand v3.367 geprüft (Andis Wunsch). Aktualisiert: GAMEPLAY_SYSTEMS (neuer Abschnitt Sammelauftrag), PROJECT_ARCHITECTURE (Ruhe hinter Fenstern, neue Schnittstellen), TECHNICAL_DECISIONS (D-018 PXY-Wechsel, D-019 Ruhe hinter Fenstern), TESTING (109 Dateien, 718 Tests), 09-algorithmen (Dojo statt Erziehen), 12-welt-ausflug (Schild-Farben, PXY-Regel, Sanduhr als Altstand), 16-register (CZ_DO/CZ_SIZE, MANNERS, EXERCISES, RK_MOVES), 21-pxy-konsole (PXY-Look, Leiste, Wechsel, CD-Anlauf), 22-arena (Set, Puppe, Attacken), 03/04/99 (Dojo-Bezeichnung, Handy-Prüfliste), 14-arbeitsprotokoll (Sammelauftrag, Hinweis zum alten Repo-Namen).
+- Kein Code geändert außer der Versionsnummer.
+
 ## v3.367 – Ruhiger und flüssiger: Flackern und Grafikfehler (Welle 8, K1) (06.12.2026)
 
 - Erst gemessen (Bild-für-Bild-Aufnahme, Neuzeichnen, Neubauten, Animationen), dann behoben – Liste mit Ursache und Fix in docs/BUGFIX_HISTORY.md B-009.
