@@ -30,7 +30,7 @@ Die Zahl am Dateianfang bestimmt die Ladereihenfolge. Spätere Dateien dürfen f
 | `66` | **Pixel-Update** (v3.184): Geräte-Updates, Programmcode aus Quests, Virus-Flackern – Konzept `docs/13-…` (A) |
 | `67-bildschirmschoner` | **Bildschirmschoner** (v3.265, Update 2.0): 3D-Text über dem ganzen Handy – Bündel `src/vendor/sstext3d.min.js` (Quelle `tools/sstext3d/`), wird von `build.js` unausgeführt eingebettet |
 | `70–75` | **Nachträgliche Erweiterungen/Patches** nach Version (v2.60 … v3.64) – in Reihenfolge belassen! |
-| `76–78` | Fristen (76), Wiederholen/Überspringen (77), neue Wesen Mondfuchs + Mega-Roboter (78, v3.162) |
+| `76–78` | Fristen (76), Wiederholen/Überspringen (77), neue Wesen Fuchs + Roboter (78, v3.162) |
 | `80–89` | Ansichten: Shop, Mehr, Aussehen-Editor, Statistik/Geld/Erfolge, Einstellungen, Spiele, Lebenszyklus, Entwickler |
 | `90` | Haupt-Schleife und Start (Boot) |
 | `98–99` | Zentraler Pixelmon-Verhaltenskatalog (98) und Pixel-FX: Toolkit, 12 Reaktionen, 12 Alltagsszenen, Display-Effekte (99) · `99-dev-pixel-xfx-atomic.js`: Atomic Apocalypse · `99-dev-pixel-xfx-slime.js`: Schleim-Invasion · `99-dev-pixel-xfx-monster.js`: Monster-Ausbruch · `99-dev-pixel-xfx-chickens.js`: Hühner-Apokalypse · `99-dev-pixel-xfx-power.js` + `99-dev-pixel-shellfx.js`: Energieüberladung/Gehäuse-Toolkit · `99-dev-pixel-xfx-wurm.js`: Virus-Wurm · `99-dev-pixel-xfx-illuminati.js`: Illuminati-Parodie · `99-pixel-lifefx.js`: Display-Effekte im Spiel · `99-pixel-lifesoon.js`: Reaktions-Warteschlange · `99-quest-sign.js`: Quest-Schild (Steuerkreuz ↓, v3.143) |

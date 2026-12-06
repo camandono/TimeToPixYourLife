@@ -1,5 +1,5 @@
 // ===== Zwei neue Wesen – Dino (Element Urzeit) und Häufchen (Element Kompost) =====
-// Liegt hinter 72/73/78-fuchs, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Mondfuchs/Roboter (78-wesen-fuchs-robo.js):
+// Liegt hinter 72/73/78-fuchs, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Fuchs/Roboter (78-wesen-fuchs-robo.js):
 // LINES (Daten) → EMBLEM → SPECIES (Zeichnen) → SAY_LINE/SCENES (Sprüche, Alltag) → STORY_LINES (10 Kapitel, Index = Stufe − 1).
 // Reihenfolge der LINES-Einträge = Reihenfolge der Eier in der Auswahl (Dino und Häufchen kommen hinter dem Roboter).
 LINES.dino = {name: 'Dino', elem: 'Urzeit', base: '#3fb8a0', belly: '#fff0b8', acc: '#ff8a3d', shiny: '#ffc83f', egg: ['#f6f0dc', '#3fb8a0'], desc: 'Vom wackeligen Eier-Dino zum Dino-König: erst Zacken, dann orange Rückenplatten, Stachelschwanz, Hörner, ein riesiger Nackenschild und am Ende Gold.'};

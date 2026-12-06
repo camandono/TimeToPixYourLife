@@ -7230,7 +7230,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.346';
+const APP_VERSION = '3.347';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -7987,10 +7987,10 @@ const SHOP_GROUPS = [
 const LINES = {
   glut:     {name:'Drache',        elem:'Feuer',    base:'#e8503a', belly:'#ffd9a0', acc:'#ffcf3f', shiny:'#3fc4a0', egg:['#fff1e0','#e8503a'], desc:'Vom Knubbel-Drachen mit Flammenschwänzchen zum geflügelten Feuerdrachen mit Krone aus Flammen.'},
   welle:    {name:'Qualle',        elem:'Meer',     base:'#ff8fd0', belly:'#ffe6f5', acc:'#7ae0ff', shiny:'#9b8cff', egg:['#fdeaff','#ff8fd0'], desc:'Eine schwebende Leuchtqualle – mit jeder Stufe mehr Tentakel, Leuchtpunkte und eine zweite Glocke.'},
-  spross:   {name:'Pilzwesen',     elem:'Wald',     base:'#e8d8b8', belly:'#fff6e6', acc:'#e83a3a', shiny:'#7a5cff', egg:['#fff6e6','#e83a3a'], desc:'Ein Fliegenpilz-Wesen: Hut, Lamellen, Moos und Sporen – später leuchten die Punkte.'},
+  spross:   {name:'Pilz',     elem:'Wald',     base:'#e8d8b8', belly:'#fff6e6', acc:'#e83a3a', shiny:'#7a5cff', egg:['#fff6e6','#e83a3a'], desc:'Ein Fliegenpilz-Wesen: Hut, Lamellen, Moos und Sporen – später leuchten die Punkte.'},
   funke:    {name:'Alien',         elem:'Weltall',  base:'#6fe0a0', belly:'#e6fff2', acc:'#ff4fd8', shiny:'#ffb84f', egg:['#e6fff2','#6fe0a0'], desc:'Ein kleines Alien mit Antennen – bekommt ein drittes Auge, Glashelm, vier Arme und ein eigenes UFO.'},
   schatten: {name:'Geist',         elem:'Geister',  base:'#eef0ff', belly:'#ffffff', acc:'#7ae0ff', shiny:'#ffd6f2', egg:['#f4f2ff','#9a8cff'], desc:'Ein verspieltes Gespenst mit Irrlichtern – wird mit jeder Stufe größer, durchsichtiger und geheimnisvoller.'},
-  kristall: {name:'Kristallwesen', elem:'Kristall', base:'#a98cff', belly:'#e6dcff', acc:'#5ce1e6', shiny:'#ff7ab8', egg:['#efe8ff','#a98cff'], desc:'Ein Edelstein-Kiesel, der zum Steingolem mit leuchtendem Kern, Kristallkrone und Splitterflügeln wird.'},
+  kristall: {name:'Kristall', elem:'Kristall', base:'#a98cff', belly:'#e6dcff', acc:'#5ce1e6', shiny:'#ff7ab8', egg:['#efe8ff','#a98cff'], desc:'Ein Edelstein-Kiesel, der zum Steingolem mit leuchtendem Kern, Kristallkrone und Splitterflügeln wird.'},
 };
 /* v3.168: deutlich mehr Auswahl (Körper 48, Augen 28) + freier Farbwähler im Aussehen-Fenster (look.col / look.eye = beliebiges #rrggbb).
    Augenfarben sind bewusst kräftig und weit auseinander – die Augen sind nur wenige Pixel groß, dunkle Töne sahen alle gleich aus. */
@@ -9075,8 +9075,8 @@ function foeThumb(look, size = 48, dead) { const key = look + size + (dead ? 'd'
 function _foeThumb(look, size, dead) { const cv = document.createElement('canvas'); cv.width = size; cv.height = size; const ctx = cv.getContext('2d'); const old = LCD_MODE; LCD_MODE = false; const {b, face} = buildFoe(look, 3, dead); b.draw(ctx, size / 2, size / 2); face.draw(ctx, size / 2, size / 2); LCD_MODE = old; return cv; }
 /* ================= 8 WESEN – jeweils 10 sichtbar verschiedene Entwicklungsstufen ================= */
 
-// Basis-Wesen: glut = Drache · welle = Qualle · spross = Pilzwesen · funke = Alien · schatten = Geist · kristall = Kristallwesen
-// Weitere Wesen: Mondfuchs · Mega-Roboter (definiert in 78-wesen-fuchs-robo.js) · Dino · Häufchen (definiert in 78-wesen-urzeit-haufen.js)
+// Basis-Wesen: glut = Drache · welle = Qualle · spross = Pilz · funke = Alien · schatten = Geist · kristall = Kristall
+// Weitere Wesen: Fuchs · Roboter (definiert in 78-wesen-fuchs-robo.js) · Dino · Häufchen (definiert in 78-wesen-urzeit-haufen.js)
 // Interne Kennungen bleiben (alte Spielstände funktionieren weiter):
 // Alle Wesen liefern dieselben Ankerpunkte (top, eyeX/eyeY, neckY, brx/bry, armY, bottom) – so passt jedes Item.
 function polyFill(buf, pts, c) {
@@ -9272,7 +9272,7 @@ const SPECIES = {
       return {hcx: 0, hcy: cy, top: g.top, rx: bellR, ry: bellRY};
     },
   },
-  /* ---------- PILZWESEN ---------- */
+  /* ---------- PILZ ---------- */
   spross: {
     face: 'round',
     geo(g, s) { const n = Object.assign({}, g); const capH = g.blob ? 3 + s : 4 + Math.floor(s / 2); n.capH = capH; if (g.blob) { n.top = -g.ry - capH + 2; } else { n.rx = g.rx + 3; n.ry = g.ry; n.top = g.hy - g.ry - capH + 3; n.eyeY = g.hy + 2; n.neckY = g.neckY + 2; } return n; },
@@ -9420,7 +9420,7 @@ const SPECIES = {
       return {hcx: 0, hcy: headCY, top, rx: headR, ry: g.ry};
     },
   },
-  /* ---------- KRISTALLWESEN ---------- */
+  /* ---------- KRISTALL ---------- */
   kristall: {
     face: 'gem',
     geo(g, s) { const n = Object.assign({}, g); if (!g.blob) { n.brx = g.brx + 1; } return n; },
@@ -15283,7 +15283,7 @@ function nameModal() {
   const p = S.pet; if (!p || p.stage === 0) return; const L = LINES[p.line]; let fr = 0;
   const draw = () => {
     const shells = ITEMS.filter(i => i.type === 'shell' && S.owned[i.id]), bgs = ITEMS.filter(i => i.type === 'bg' && S.owned[i.id] && !bgIsHd(i)); /* v3.282: ohne HD-Bilder → je 4 Kacheln, keine Lücke */
-    const body = openModal('Es ist geschlüpft!', `<p class="center">Ein kleiner <b>${L.name}</b> (${L.elem})! Gestalte dein Pixel-Ich – alles lässt sich später unter „Outfit“ ändern.</p>
+    const body = openModal('Es ist geschlüpft!', `<p class="center">Dein Pixelmonster ist da: <b>${esc(L.name)}</b> (${esc(L.elem)})! Gestalte dein Pixel-Ich – alles lässt sich später unter „Outfit“ ändern.</p>
       <div class="lookprev"><canvas id="hatchcv" width="240" height="192"></canvas></div>
       <h4 class="sub">Name</h4><input id="pname" class="lkname" value="${esc(p.name || L.name)}" maxlength="14" enterkeyhint="done">
       ${lookFoldSec('hatch_col', 'Körperfarbe', p.look.col || L.base, `<div class="row wrap">${LOOK_COLORS.map(c => `<button class="swatch ${p.look.col === c ? 'on' : ''}" data-lc="${c || ''}" style="background:${c || L.base}">${c ? '' : '★'}</button>`).join('')}</div>`)}
@@ -24191,7 +24191,7 @@ function trojanConCmd(c) {
 /* v3.301 – 3DPX: Vollbild-3D-Ansicht aller 12 Pixelmon-Linien (Knopf „3DPX“ bei den Bedürfnissen, `updFnList` in 43-view-pet.js).
    Schwarzer Hintergrund, Drehen mit dem Finger (Trägheit), Zwei-Finger-Zoom, Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen.
    three.js kommt lazy aus games/lib/three.js (wie bei PXY); die Figuren sind die Bauteile aus pixelmonDrivers.ts (Typen entfernt, in dpxMakeDriver gekapselt). */
-const DPX_LINES = [['glut', 'DRACHE'], ['welle', 'QUALLE'], ['spross', 'PILZWESEN'], ['funke', 'ALIEN'], ['schatten', 'GEIST'], ['kristall', 'KRISTALLWESEN'], ['fuchs', 'MONDFUCHS'], ['robo', 'MEGA-ROBOTER'], ['elefant', 'ELEFANT'], ['baum', 'BAUMWESEN'], ['dino', 'DINO'], ['haufen', 'HÄUFCHEN']];
+const DPX_LINES = [['glut', 'DRACHE'], ['welle', 'QUALLE'], ['spross', 'PILZ'], ['funke', 'ALIEN'], ['schatten', 'GEIST'], ['kristall', 'KRISTALL'], ['fuchs', 'FUCHS'], ['robo', 'ROBOTER'], ['elefant', 'ELEFANT'], ['baum', 'BAUM'], ['dino', 'DINO'], ['haufen', 'HÄUFCHEN']];
 const DPX_COL = { glut: ['#e8503a', '#ffd9a0', '#ffcf3f'], welle: ['#ff8fd0', '#ffe6f5', '#7ae0ff'], spross: ['#e8d8b8', '#fff6e6', '#e83a3a'], funke: ['#6fe0a0', '#e6fff2', '#ff4fd8'],
   schatten: ['#6b4a9e', '#8c70c4', '#7ae0ff'], kristall: ['#a98cff', '#e6dcff', '#5ce1e6'], fuchs: ['#ff9a4a', '#fff3e0', '#7ae0ff'], robo: ['#e8403a', '#f4f6fa', '#ffd23f'],
   elefant: ['#8a9ab8', '#c9d4e6', '#ff9ac0'], baum: ['#5ac84a', '#e8c89a', '#ff8fc7'], dino: ['#3fb8a0', '#fff0b8', '#ff8a3d'], haufen: ['#8a5a2e', '#c9955a', '#7ae04a'] };
@@ -24884,7 +24884,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Spross (Pilzwesen) =====
+  // ===== Spross (Pilz) =====
   function buildSpross(palette                 )              {
     const root = createGroup('pixelmon-spross');
 
@@ -24970,7 +24970,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Kristall (Kristallwesen) =====
+  // ===== Kristall =====
   function buildKristall(palette                 )              {
     const root = createGroup('pixelmon-kristall');
 
@@ -24996,7 +24996,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Fuchs (Mondfuchs) =====
+  // ===== Fuchs =====
   function buildFuchs(palette                 )              {
     const root = createGroup('pixelmon-fuchs');
 
@@ -25029,7 +25029,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Robo (Mega-Roboter) =====
+  // ===== Robo (Roboter) =====
   function buildRobo(palette                 )              {
     const root = createGroup('pixelmon-robo');
 
@@ -25101,7 +25101,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Baum (Baumwesen) =====
+  // ===== Baum =====
   function buildBaum(palette) {
     const root = createGroup('pixelmon-baum');
 
@@ -29718,9 +29718,9 @@ function devExtra(a, b) {
   }
   save(); try { renderTop(); renderView(); } catch (e) { logErr('72:754', e); } if (msg) toast(msg); if ($('#modalRoot .devsec')) devModal(); return true;
 }
-// ===== v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baumwesen (Jahreszeiten) =====
+// ===== v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baum (Jahreszeiten) =====
 LINES.elefant = {name: 'Elefant', elem: 'Steppe', base: '#8a9ab8', belly: '#c9d4e6', acc: '#ff9ac0', shiny: '#ff9ad0', egg: ['#eef2fa', '#8a9ab8'], desc: 'Vom tapsigen Baby mit Schlappohren zum weisen Steppenkönig mit Schmuckdecke, Stoßzähnen und einem kleinen Vogel als Freund.'};
-LINES.baum = {name: 'Baumwesen', elem: 'Jahreszeiten', base: '#5ac84a', belly: '#e8c89a', acc: '#ff8fc7', shiny: '#ffd23f', egg: ['#f3ead6', '#5ac84a'], desc: 'Ein Samenkorn, das zum uralten Baum wird – seine Krone färbt sich mit den echten Jahreszeiten: Blüten, Äpfel, Herbstlaub und Schnee.'};
+LINES.baum = {name: 'Baum', elem: 'Jahreszeiten', base: '#5ac84a', belly: '#e8c89a', acc: '#ff8fc7', shiny: '#ffd23f', egg: ['#f3ead6', '#5ac84a'], desc: 'Ein Samenkorn, das zum uralten Baum wird – seine Krone färbt sich mit den echten Jahreszeiten: Blüten, Äpfel, Herbstlaub und Schnee.'};
 EMBLEM.elefant = ['.#.#.', '#####', '#####', '.###.', '.#.#.']; EMBLEM.baum = ['..#..', '.###.', '#####', '..#..', '..#..'];
 
 function treeSeason() { const m = new Date().getMonth(); return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 10 ? 'autumn' : 'winter'; }
@@ -30967,14 +30967,14 @@ function bindQuestSwipe(root = document) {
     card.addEventListener('click', e => { if (card._noclick) { e.stopPropagation(); e.preventDefault(); } }, true);
   });
 }
-// ===== v3.162: Zwei neue Wesen – Mondfuchs (Element Mond) und Roboter (Element Technik) =====
-// Liegt hinter 72/73, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Elefant/Baumwesen (73):
+// ===== v3.162: Zwei neue Wesen – Fuchs (Element Mond) und Roboter (Element Technik) =====
+// Liegt hinter 72/73, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Elefant/Baum (73):
 // LINES (Daten) → EMBLEM → SPECIES (Zeichnen) → SAY_LINE/SCENES (Sprüche, Alltag) → STORY_LINES (10 Kapitel, Index = Stufe − 1).
-LINES.fuchs = {name: 'Mondfuchs', elem: 'Mond', base: '#ff9a4a', belly: '#fff3e0', acc: '#7ae0ff', shiny: '#c9d4ff', egg: ['#fff3e0', '#ff9a4a'], desc: 'Ein Fellknäuel mit zu großen Ohren, das zum Mondfuchs wird – mit Mondsichel auf der Stirn, mehr und mehr Schwänzen und nachts leuchtend.'};
-LINES.robo = {name: 'Mega-Roboter', elem: 'Technik', base: '#e8403a', belly: '#f4f6fa', acc: '#ffd23f', shiny: '#4f9bff', egg: ['#f4f6fa', '#e8403a'], desc: 'Ein kleiner Helden-Roboter mit Helm und V-Kamm, der zum goldenen Mega-Roboter mit Brustschild, Umhang und Flügeln heranwächst.'};
+LINES.fuchs = {name: 'Fuchs', elem: 'Mond', base: '#ff9a4a', belly: '#fff3e0', acc: '#7ae0ff', shiny: '#c9d4ff', egg: ['#fff3e0', '#ff9a4a'], desc: 'Ein Fellknäuel mit zu großen Ohren, das zum Fuchs wird – mit Mondsichel auf der Stirn, mehr und mehr Schwänzen und nachts leuchtend.'};
+LINES.robo = {name: 'Roboter', elem: 'Technik', base: '#e8403a', belly: '#f4f6fa', acc: '#ffd23f', shiny: '#4f9bff', egg: ['#f4f6fa', '#e8403a'], desc: 'Ein kleiner Helden-Roboter mit Helm und V-Kamm, der zum goldenen Roboter mit Brustschild, Umhang und Flügeln heranwächst.'};
 EMBLEM.fuchs = ['.##..', '##...', '##...', '##...', '.##..']; EMBLEM.robo = ['..##.', '.##..', '####.', '..##.', '.##..'];
 
-const fuchsNacht = () => { const h = new Date().getHours(); return h >= 20 || h < 6; }; // Mondsichel leuchtet nachts stärker (wie treeSeason beim Baumwesen: echte Uhr)
+const fuchsNacht = () => { const h = new Date().getHours(); return h >= 20 || h < 6; }; // Mondsichel leuchtet nachts stärker (wie treeSeason beim Baum: echte Uhr)
 
 SPECIES.fuchs = {
   face: 'round',
@@ -31099,7 +31099,7 @@ STORY_LINES.fuchs = ['Hui! Aus dem schimmernden Ei kullert {name} – ein orange
   'Champion: Die Mondsichel leuchtet nachts wie eine kleine Laterne. {name} geht jetzt voran, wenn es dunkel wird.',
   'Ultra-Form: Drei Schwänze, und die Spitzen glimmen. {name} sieht aus wie ein Lagerfeuer aus Mondlicht.',
   'Mega! {name} braucht keine Karte mehr: Wo du hinwillst, weiß es schon vor dir.',
-  'LEGENDE. Fünf Schwänze und ein Mond im Rücken. Aus einem Fellknäuel wurde ein Mondfuchs – deiner.'];
+  'LEGENDE. Fünf Schwänze und ein Mond im Rücken. Aus einem Fellknäuel wurde ein Fuchs – deiner.'];
 STORY_LINES.robo = ['Bzzzt – Klick! Aus dem Ei rollt {name} – ein kleiner Helm auf Stiefelchen, mit einem Visier, das viel zu ernst guckt. Das Erste, was es scannt, bist du.',
   '{name} bekommt einen V-Kamm auf den Helm und posiert den ganzen Tag vor jeder spiegelnden Fläche.',
   '{name} übt die Heldenlandung. Ergebnis: eine Beule. Aber die Pose war perfekt.',
@@ -31109,9 +31109,9 @@ STORY_LINES.robo = ['Bzzzt – Klick! Aus dem Ei rollt {name} – ein kleiner He
   'Champion: Der Kamm bekommt eine dritte Spitze. {name} hört Heldenmusik, die sonst niemand hört.',
   'Ultra-Form: Ein Umhang! Er weht auch ohne Wind. {name} fragt nicht, wieso.',
   'Mega! Goldene Stacheln an den Schultern. {name} ist bereit für jeden Endgegner – und für Montag.',
-  'LEGENDE. Goldene Flügel, goldene Augen. Aus einem kleinen Helm wurde ein Mega-Roboter – dein Held.'];
+  'LEGENDE. Goldene Flügel, goldene Augen. Aus einem kleinen Helm wurde ein goldener Roboter – dein Held.'];
 // ===== Zwei neue Wesen – Dino (Element Urzeit) und Häufchen (Element Kompost) =====
-// Liegt hinter 72/73/78-fuchs, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Mondfuchs/Roboter (78-wesen-fuchs-robo.js):
+// Liegt hinter 72/73/78-fuchs, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Fuchs/Roboter (78-wesen-fuchs-robo.js):
 // LINES (Daten) → EMBLEM → SPECIES (Zeichnen) → SAY_LINE/SCENES (Sprüche, Alltag) → STORY_LINES (10 Kapitel, Index = Stufe − 1).
 // Reihenfolge der LINES-Einträge = Reihenfolge der Eier in der Auswahl (Dino und Häufchen kommen hinter dem Roboter).
 LINES.dino = {name: 'Dino', elem: 'Urzeit', base: '#3fb8a0', belly: '#fff0b8', acc: '#ff8a3d', shiny: '#ffc83f', egg: ['#f6f0dc', '#3fb8a0'], desc: 'Vom wackeligen Eier-Dino zum Dino-König: erst Zacken, dann orange Rückenplatten, Stachelschwanz, Hörner, ein riesiger Nackenschild und am Ende Gold.'};

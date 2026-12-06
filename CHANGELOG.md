@@ -2,6 +2,11 @@
 
 > Zusammenfassung in zeitlicher Reihenfolge (neueste oben). **Das vollständige Versionsarchiv mit allen Einzelheiten ist [`docs/08-changelog.md`](docs/08-changelog.md)** (ein Eintrag je Version, der Lint prüft dort die Versionsnummer). Fehler im Detail: [`docs/BUGFIX_HISTORY.md`](docs/BUGFIX_HISTORY.md), Arbeitsablauf: [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).
 
+## Sammelauftrag (ab v3.347, 06.12.2026)
+
+### Neue Funktionen
+- v3.347: Welle 0 – Pixelmon-Namen vereinheitlicht: Pilz, Kristall, Baum, Roboter, Fuchs.
+
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen

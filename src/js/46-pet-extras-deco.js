@@ -295,7 +295,7 @@ function nameModal() {
   const p = S.pet; if (!p || p.stage === 0) return; const L = LINES[p.line]; let fr = 0;
   const draw = () => {
     const shells = ITEMS.filter(i => i.type === 'shell' && S.owned[i.id]), bgs = ITEMS.filter(i => i.type === 'bg' && S.owned[i.id] && !bgIsHd(i)); /* v3.282: ohne HD-Bilder → je 4 Kacheln, keine Lücke */
-    const body = openModal('Es ist geschlüpft!', `<p class="center">Ein kleiner <b>${L.name}</b> (${L.elem})! Gestalte dein Pixel-Ich – alles lässt sich später unter „Outfit“ ändern.</p>
+    const body = openModal('Es ist geschlüpft!', `<p class="center">Dein Pixelmonster ist da: <b>${esc(L.name)}</b> (${esc(L.elem)})! Gestalte dein Pixel-Ich – alles lässt sich später unter „Outfit“ ändern.</p>
       <div class="lookprev"><canvas id="hatchcv" width="240" height="192"></canvas></div>
       <h4 class="sub">Name</h4><input id="pname" class="lkname" value="${esc(p.name || L.name)}" maxlength="14" enterkeyhint="done">
       ${lookFoldSec('hatch_col', 'Körperfarbe', p.look.col || L.base, `<div class="row wrap">${LOOK_COLORS.map(c => `<button class="swatch ${p.look.col === c ? 'on' : ''}" data-lc="${c || ''}" style="background:${c || L.base}">${c ? '' : '★'}</button>`).join('')}</div>`)}

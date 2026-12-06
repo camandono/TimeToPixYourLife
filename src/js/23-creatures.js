@@ -1,7 +1,7 @@
 /* ================= 8 WESEN – jeweils 10 sichtbar verschiedene Entwicklungsstufen ================= */
 
-// Basis-Wesen: glut = Drache · welle = Qualle · spross = Pilzwesen · funke = Alien · schatten = Geist · kristall = Kristallwesen
-// Weitere Wesen: Mondfuchs · Mega-Roboter (definiert in 78-wesen-fuchs-robo.js) · Dino · Häufchen (definiert in 78-wesen-urzeit-haufen.js)
+// Basis-Wesen: glut = Drache · welle = Qualle · spross = Pilz · funke = Alien · schatten = Geist · kristall = Kristall
+// Weitere Wesen: Fuchs · Roboter (definiert in 78-wesen-fuchs-robo.js) · Dino · Häufchen (definiert in 78-wesen-urzeit-haufen.js)
 // Interne Kennungen bleiben (alte Spielstände funktionieren weiter):
 // Alle Wesen liefern dieselben Ankerpunkte (top, eyeX/eyeY, neckY, brx/bry, armY, bottom) – so passt jedes Item.
 function polyFill(buf, pts, c) {
@@ -197,7 +197,7 @@ const SPECIES = {
       return {hcx: 0, hcy: cy, top: g.top, rx: bellR, ry: bellRY};
     },
   },
-  /* ---------- PILZWESEN ---------- */
+  /* ---------- PILZ ---------- */
   spross: {
     face: 'round',
     geo(g, s) { const n = Object.assign({}, g); const capH = g.blob ? 3 + s : 4 + Math.floor(s / 2); n.capH = capH; if (g.blob) { n.top = -g.ry - capH + 2; } else { n.rx = g.rx + 3; n.ry = g.ry; n.top = g.hy - g.ry - capH + 3; n.eyeY = g.hy + 2; n.neckY = g.neckY + 2; } return n; },
@@ -345,7 +345,7 @@ const SPECIES = {
       return {hcx: 0, hcy: headCY, top, rx: headR, ry: g.ry};
     },
   },
-  /* ---------- KRISTALLWESEN ---------- */
+  /* ---------- KRISTALL ---------- */
   kristall: {
     face: 'gem',
     geo(g, s) { const n = Object.assign({}, g); if (!g.blob) { n.brx = g.brx + 1; } return n; },

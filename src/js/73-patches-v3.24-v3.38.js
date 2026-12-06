@@ -1,6 +1,6 @@
-// ===== v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baumwesen (Jahreszeiten) =====
+// ===== v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baum (Jahreszeiten) =====
 LINES.elefant = {name: 'Elefant', elem: 'Steppe', base: '#8a9ab8', belly: '#c9d4e6', acc: '#ff9ac0', shiny: '#ff9ad0', egg: ['#eef2fa', '#8a9ab8'], desc: 'Vom tapsigen Baby mit Schlappohren zum weisen Steppenkönig mit Schmuckdecke, Stoßzähnen und einem kleinen Vogel als Freund.'};
-LINES.baum = {name: 'Baumwesen', elem: 'Jahreszeiten', base: '#5ac84a', belly: '#e8c89a', acc: '#ff8fc7', shiny: '#ffd23f', egg: ['#f3ead6', '#5ac84a'], desc: 'Ein Samenkorn, das zum uralten Baum wird – seine Krone färbt sich mit den echten Jahreszeiten: Blüten, Äpfel, Herbstlaub und Schnee.'};
+LINES.baum = {name: 'Baum', elem: 'Jahreszeiten', base: '#5ac84a', belly: '#e8c89a', acc: '#ff8fc7', shiny: '#ffd23f', egg: ['#f3ead6', '#5ac84a'], desc: 'Ein Samenkorn, das zum uralten Baum wird – seine Krone färbt sich mit den echten Jahreszeiten: Blüten, Äpfel, Herbstlaub und Schnee.'};
 EMBLEM.elefant = ['.#.#.', '#####', '#####', '.###.', '.#.#.']; EMBLEM.baum = ['..#..', '.###.', '#####', '..#..', '..#..'];
 
 function treeSeason() { const m = new Date().getMonth(); return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'summer' : m >= 8 && m <= 10 ? 'autumn' : 'winter'; }

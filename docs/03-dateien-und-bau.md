@@ -44,7 +44,7 @@ Die Zahl am Dateianfang bestimmt die Ladereihenfolge. Spätere Dateien dürfen f
 | `50–54` | Statistik, Tagebuch, Schritte, Garten, Lebenskalender, Backup & Widget |
 | `60–64` | Fokus, Snake, Tricks/Kuscheln, Sprechblasen, Finanzen, Wetter, Hilfe, Berechtigungen, Sounds |
 | `70–76` | Nachträgliche Patches (in Reihenfolge belassen!) |
-| `78` | Neue Wesen Mondfuchs + Mega-Roboter (`78-wesen-fuchs-robo.js`, v3.162), Dino + Häufchen (`78-wesen-urzeit-haufen.js`, v3.302) |
+| `78` | Neue Wesen Fuchs + Roboter (`78-wesen-fuchs-robo.js`, v3.162), Dino + Häufchen (`78-wesen-urzeit-haufen.js`, v3.302) |
 | `79` | Spielzeug antippen: Mini-Animation je Spielzeug (`79-toy-tap.js`, v3.165) |
 | `80–89` | Ansichten: Shop, Mehr, Aussehen, Statistik, Einstellungen, Spiele, Lebenszyklus, Entwickler |
 | `90` | Haupt-Schleife und Start (Boot) |
@@ -111,7 +111,7 @@ Signiert wird mit `keystore/debug.keystore` (nur für privates Sideloading; für
 
 ## 9b. Neues Wesen (Pixelmonster-Linie) anlegen – Checkliste
 
-Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wesen-urzeit-haufen.js` (Dino, Häufchen). Zusätzlich je neues Wesen ein 3D-Bauteil in `67-3dpx-viewer.js` (`DPX_LINES`, `DPX_COL`, `LINES`, `build…`, `BUILDERS`). Neue Wesen gehören in eine **eigene Datei hinter `72`**, weil `STORY_LINES` (72) sowie `SAY_LINE`/`SCENES` (62) als `const` erst dort existieren.
+Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-haufen.js` (Dino, Häufchen). Zusätzlich je neues Wesen ein 3D-Bauteil in `67-3dpx-viewer.js` (`DPX_LINES`, `DPX_COL`, `LINES`, `build…`, `BUILDERS`). Neue Wesen gehören in eine **eigene Datei hinter `72`**, weil `STORY_LINES` (72) sowie `SAY_LINE`/`SCENES` (62) als `const` erst dort existieren.
 
 1. **`LINES.<id>`** – `name`, `elem`, `base`, `belly`, `acc`, `shiny`, `egg: [hell, dunkel]`, `desc`. Die Reihenfolge der Einträge bestimmt die Reihenfolge der Eier in der Auswahl.
 2. **`EMBLEM.<id>`** – 5×5-Symbol (`'#'`/`'.'`).
@@ -238,12 +238,12 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `70-patches-v2.60-v2.83.js` | v2.60: Rettung, Comeback, Tageszeiten, Wochenrückblick |
 | `71-patches-v2.80.js` | v2.80: Sticker für Ei und Konsole (Bilddaten seit v3.312 in `src/data/sticker-images.json`, eingesetzt per `@include`) |
 | `72-patches-v3.13-v3.23.js` | v3.13: Kampfring-Hintergrund für Gegner-Fenster |
-| `73-patches-v3.24-v3.38.js` | v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baumwesen (Jahreszeiten) |
+| `73-patches-v3.24-v3.38.js` | v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baum (Jahreszeiten) |
 | `74-patches-v3.33-v3.50.js` | v3.33: Eigene Foto-Hintergründe „Bei dir“ – max. 3, von Anfang an frei |
 | `75-patches-v3.51-v3.64.js` | v3.51: Reiter-Leiste als echte Spielkassetten mit Pixel-Cover |
 | `76-deadlines.js` | v3.71: Fristen – Hinweise vor, an und nach dem Fälligkeitsdatum (Quests & Projekte) |
 | `77-repeat-skip.js` | v3.91: Flexible Wiederholung (X× pro Woche, alle X Tage, monatlich, jährlich) & Überspringen / Verschieben |
-| `78-wesen-fuchs-robo.js` | v3.162: Zwei neue Wesen – Mondfuchs (Element Mond) und Roboter (Element Technik) |
+| `78-wesen-fuchs-robo.js` | v3.162: Zwei neue Wesen – Fuchs (Element Mond) und Roboter (Element Technik) |
 | `78-wesen-urzeit-haufen.js` | v3.302: Zwei neue Wesen – Dino (Element Urzeit) und Häufchen (Element Kompost) |
 | `79-toy-tap.js` | v3.165: Spielzeug antippen  kleine, passende Mini-Animation |
 | `80-sticker-sammlung.js` | STICKER: Sammelsets (`STK_SETS`, Erfolge + Set-Bonus), Belohnungs-Sticker (`stkRewardCheck`), Pixel-Look (`stkPixelImg`), Reaktion aufs Bekleben (`stkReact`) |

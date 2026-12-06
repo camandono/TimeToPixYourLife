@@ -1,11 +1,11 @@
-// ===== v3.162: Zwei neue Wesen – Mondfuchs (Element Mond) und Roboter (Element Technik) =====
-// Liegt hinter 72/73, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Elefant/Baumwesen (73):
+// ===== v3.162: Zwei neue Wesen – Fuchs (Element Mond) und Roboter (Element Technik) =====
+// Liegt hinter 72/73, weil STORY_LINES (72) und SCENES/SAY_LINE (62) schon existieren müssen. Aufbau wie Elefant/Baum (73):
 // LINES (Daten) → EMBLEM → SPECIES (Zeichnen) → SAY_LINE/SCENES (Sprüche, Alltag) → STORY_LINES (10 Kapitel, Index = Stufe − 1).
-LINES.fuchs = {name: 'Mondfuchs', elem: 'Mond', base: '#ff9a4a', belly: '#fff3e0', acc: '#7ae0ff', shiny: '#c9d4ff', egg: ['#fff3e0', '#ff9a4a'], desc: 'Ein Fellknäuel mit zu großen Ohren, das zum Mondfuchs wird – mit Mondsichel auf der Stirn, mehr und mehr Schwänzen und nachts leuchtend.'};
-LINES.robo = {name: 'Mega-Roboter', elem: 'Technik', base: '#e8403a', belly: '#f4f6fa', acc: '#ffd23f', shiny: '#4f9bff', egg: ['#f4f6fa', '#e8403a'], desc: 'Ein kleiner Helden-Roboter mit Helm und V-Kamm, der zum goldenen Mega-Roboter mit Brustschild, Umhang und Flügeln heranwächst.'};
+LINES.fuchs = {name: 'Fuchs', elem: 'Mond', base: '#ff9a4a', belly: '#fff3e0', acc: '#7ae0ff', shiny: '#c9d4ff', egg: ['#fff3e0', '#ff9a4a'], desc: 'Ein Fellknäuel mit zu großen Ohren, das zum Fuchs wird – mit Mondsichel auf der Stirn, mehr und mehr Schwänzen und nachts leuchtend.'};
+LINES.robo = {name: 'Roboter', elem: 'Technik', base: '#e8403a', belly: '#f4f6fa', acc: '#ffd23f', shiny: '#4f9bff', egg: ['#f4f6fa', '#e8403a'], desc: 'Ein kleiner Helden-Roboter mit Helm und V-Kamm, der zum goldenen Roboter mit Brustschild, Umhang und Flügeln heranwächst.'};
 EMBLEM.fuchs = ['.##..', '##...', '##...', '##...', '.##..']; EMBLEM.robo = ['..##.', '.##..', '####.', '..##.', '.##..'];
 
-const fuchsNacht = () => { const h = new Date().getHours(); return h >= 20 || h < 6; }; // Mondsichel leuchtet nachts stärker (wie treeSeason beim Baumwesen: echte Uhr)
+const fuchsNacht = () => { const h = new Date().getHours(); return h >= 20 || h < 6; }; // Mondsichel leuchtet nachts stärker (wie treeSeason beim Baum: echte Uhr)
 
 SPECIES.fuchs = {
   face: 'round',
@@ -130,7 +130,7 @@ STORY_LINES.fuchs = ['Hui! Aus dem schimmernden Ei kullert {name} – ein orange
   'Champion: Die Mondsichel leuchtet nachts wie eine kleine Laterne. {name} geht jetzt voran, wenn es dunkel wird.',
   'Ultra-Form: Drei Schwänze, und die Spitzen glimmen. {name} sieht aus wie ein Lagerfeuer aus Mondlicht.',
   'Mega! {name} braucht keine Karte mehr: Wo du hinwillst, weiß es schon vor dir.',
-  'LEGENDE. Fünf Schwänze und ein Mond im Rücken. Aus einem Fellknäuel wurde ein Mondfuchs – deiner.'];
+  'LEGENDE. Fünf Schwänze und ein Mond im Rücken. Aus einem Fellknäuel wurde ein Fuchs – deiner.'];
 STORY_LINES.robo = ['Bzzzt – Klick! Aus dem Ei rollt {name} – ein kleiner Helm auf Stiefelchen, mit einem Visier, das viel zu ernst guckt. Das Erste, was es scannt, bist du.',
   '{name} bekommt einen V-Kamm auf den Helm und posiert den ganzen Tag vor jeder spiegelnden Fläche.',
   '{name} übt die Heldenlandung. Ergebnis: eine Beule. Aber die Pose war perfekt.',
@@ -140,4 +140,4 @@ STORY_LINES.robo = ['Bzzzt – Klick! Aus dem Ei rollt {name} – ein kleiner He
   'Champion: Der Kamm bekommt eine dritte Spitze. {name} hört Heldenmusik, die sonst niemand hört.',
   'Ultra-Form: Ein Umhang! Er weht auch ohne Wind. {name} fragt nicht, wieso.',
   'Mega! Goldene Stacheln an den Schultern. {name} ist bereit für jeden Endgegner – und für Montag.',
-  'LEGENDE. Goldene Flügel, goldene Augen. Aus einem kleinen Helm wurde ein Mega-Roboter – dein Held.'];
+  'LEGENDE. Goldene Flügel, goldene Augen. Aus einem kleinen Helm wurde ein goldener Roboter – dein Held.'];

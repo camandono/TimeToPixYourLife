@@ -4329,7 +4329,7 @@ export const ASSET_REGISTRY: AssetDefinition[] = [
   define('figure-moon-bear', 'Mondbärchen', 'figure', 'Schlafender Bär mit Halbmondkissen.', buildMoonBearFigure, 2),
   define('figure-clockwork-beetle', 'Uhrwerk-Käfer', 'figure', 'Schlüssel, Zahnräder, Leuchtaugen.', buildClockworkBeetle, 1.1),
   define('figure-signum-kobold', 'Signum-Kobold', 'figure', 'Schildkörper mit eigenem Symbol.', buildSignumKobold, 1.7),
-  define('figure-mushroom-family', 'Mini-Pilzfamilie', 'figure', 'Sieben Pilzwesen.', buildMiniMushroomFamily, 0.8),
+  define('figure-mushroom-family', 'Mini-Pilzfamilie', 'figure', 'Sieben Pilze.', buildMiniMushroomFamily, 0.8),
   define('figure-giggle-mask', 'Kicher-Steinmaske', 'figure', 'Lachender Stein mit Zähnen.', buildGiggleStoneMask, 1.5),
   define('figure-bonbon-blob', 'Bonbon-Blob', 'figure', 'Gepunkteter Süßigkeitenblob.', buildBonbonBlob, 1.6),
 

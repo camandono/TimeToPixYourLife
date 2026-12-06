@@ -1,7 +1,7 @@
 /* v3.301 – 3DPX: Vollbild-3D-Ansicht aller 12 Pixelmon-Linien (Knopf „3DPX“ bei den Bedürfnissen, `updFnList` in 43-view-pet.js).
    Schwarzer Hintergrund, Drehen mit dem Finger (Trägheit), Zwei-Finger-Zoom, Tasten: Linie ‹ ›, Stufe − +, Auto-Drehen, Blick zurücksetzen.
    three.js kommt lazy aus games/lib/three.js (wie bei PXY); die Figuren sind die Bauteile aus pixelmonDrivers.ts (Typen entfernt, in dpxMakeDriver gekapselt). */
-const DPX_LINES = [['glut', 'DRACHE'], ['welle', 'QUALLE'], ['spross', 'PILZWESEN'], ['funke', 'ALIEN'], ['schatten', 'GEIST'], ['kristall', 'KRISTALLWESEN'], ['fuchs', 'MONDFUCHS'], ['robo', 'MEGA-ROBOTER'], ['elefant', 'ELEFANT'], ['baum', 'BAUMWESEN'], ['dino', 'DINO'], ['haufen', 'HÄUFCHEN']];
+const DPX_LINES = [['glut', 'DRACHE'], ['welle', 'QUALLE'], ['spross', 'PILZ'], ['funke', 'ALIEN'], ['schatten', 'GEIST'], ['kristall', 'KRISTALL'], ['fuchs', 'FUCHS'], ['robo', 'ROBOTER'], ['elefant', 'ELEFANT'], ['baum', 'BAUM'], ['dino', 'DINO'], ['haufen', 'HÄUFCHEN']];
 const DPX_COL = { glut: ['#e8503a', '#ffd9a0', '#ffcf3f'], welle: ['#ff8fd0', '#ffe6f5', '#7ae0ff'], spross: ['#e8d8b8', '#fff6e6', '#e83a3a'], funke: ['#6fe0a0', '#e6fff2', '#ff4fd8'],
   schatten: ['#6b4a9e', '#8c70c4', '#7ae0ff'], kristall: ['#a98cff', '#e6dcff', '#5ce1e6'], fuchs: ['#ff9a4a', '#fff3e0', '#7ae0ff'], robo: ['#e8403a', '#f4f6fa', '#ffd23f'],
   elefant: ['#8a9ab8', '#c9d4e6', '#ff9ac0'], baum: ['#5ac84a', '#e8c89a', '#ff8fc7'], dino: ['#3fb8a0', '#fff0b8', '#ff8a3d'], haufen: ['#8a5a2e', '#c9955a', '#7ae04a'] };
@@ -694,7 +694,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Spross (Pilzwesen) =====
+  // ===== Spross (Pilz) =====
   function buildSpross(palette                 )              {
     const root = createGroup('pixelmon-spross');
 
@@ -780,7 +780,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Kristall (Kristallwesen) =====
+  // ===== Kristall =====
   function buildKristall(palette                 )              {
     const root = createGroup('pixelmon-kristall');
 
@@ -806,7 +806,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Fuchs (Mondfuchs) =====
+  // ===== Fuchs =====
   function buildFuchs(palette                 )              {
     const root = createGroup('pixelmon-fuchs');
 
@@ -839,7 +839,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Robo (Mega-Roboter) =====
+  // ===== Robo (Roboter) =====
   function buildRobo(palette                 )              {
     const root = createGroup('pixelmon-robo');
 
@@ -911,7 +911,7 @@ function dpxMakeDriver(THREE) {
     return root;
   }
 
-  // ===== Baum (Baumwesen) =====
+  // ===== Baum =====
   function buildBaum(palette) {
     const root = createGroup('pixelmon-baum');
 

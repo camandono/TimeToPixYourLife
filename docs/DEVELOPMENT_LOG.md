@@ -103,6 +103,15 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+## 06.12.2026 – Sammelauftrag (Wellen 0–8, Vollmodus)
+
+Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
+
+### W0 – Namen (v3.347)
+1. E1 · 3. `13-data-monster-lines.js`, `73-patches-v3.24-v3.38.js`, `78-wesen-fuchs-robo.js`, `78-wesen-urzeit-haufen.js` (Kommentar), `23-creatures.js`, `67-3dpx-viewer.js`, `46-pet-extras-deco.js`, Spiele-Bündel `src/games/*/game.js` + Quelle `tools/games/pixel-racing/src/*`, Doku 02/03/10, `src/README.md`
+7. Reines Umbenennen, Schlüssel bleiben. In `docs/10` stand bei `spross` fälschlich „Baumwesen“ – jetzt „Pilz“.
+10. Suche nach den alten Namen: nur noch Changelog-Historie und Archiv.
+
 ### N3 – Sprungfeder (v3.346, 06.12.)
 1. Nachtrag · 2. 06.12.2026 · 3. geändert `99-dev-pixel-shellfx.js` (neu `shxSpringFront`), `99-dev-pixel-xfx-power.js` (`pfxPwrUnder`)
 4. Feder lag seitlich als Zickzack in der Fassung. 7. Andi: „Sprungfeder falsch herum“ – jetzt Spirale, die zum Betrachter heraussteht.

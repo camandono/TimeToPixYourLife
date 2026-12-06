@@ -4,6 +4,11 @@
 
 ---
 
+## v3.347 – Welle 0: Namen der Pixelmon vereinheitlicht (06.12.2026)
+
+- **Namen (E1):** Pilzwesen heißt jetzt **Pilz**, Kristallwesen **Kristall**, Baumwesen **Baum**, Mega-Roboter **Roboter**, Mondfuchs **Fuchs** – in Einrichtung, Kopfleiste, Legenden-Texten, 3DPX-Betrachter (`DPX_LINES`), Pixel Racing/Runner (Fahrernamen) und Doku. Interne Schlüssel (`spross`, `kristall`, `baum`, `robo`, `fuchs`) bleiben.
+- **„Es ist geschlüpft“:** Satz grammatisch neutral („Dein Pixelmonster ist da: **Pilz** (Wald)!“), weil „Ein kleiner …“ bei Qualle und Häufchen falsch wäre.
+
 ## v3.346 – Sprungfeder beim B-Knopf richtig herum (06.12.2026)
 
 - **Strom-Animation (Konsole/Ei):** Wenn der B-Knopf nach dem Stromschlag herausspringt, ragt die Feder jetzt aus der Fassung zum Betrachter heraus (Spirale in leichter Schrägsicht, `shxSpringFront`), statt als seitlich liegende Zickzack-Feder in der Fassung zu stecken. Sie federt nach und zieht sich beim Zurückkehren des Knopfs ein.
