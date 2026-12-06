@@ -137,6 +137,18 @@ function shxSpring(ctx, x, y, w, h, turns = 6) { // Druckfeder (Spirale seitlich
   ctx.restore();
 }
 
+/* v3.346 (Andi): Feder, die aus der Fassung zum Betrachter herausragt – von vorn gesehen als Spirale (Schraubenlinie in leichter
+   Schrägsicht), nicht als seitlich liegende Zickzack-Feder. x/y = Mitte der Fassung, r = Windungsradius, ext = wie weit sie heraussteht (px). */
+function shxSpringFront(ctx, x, y, r, ext, turns = 5) {
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const N = turns * 28, pts = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, a = u * turns * Math.PI * 2, rr = r * (1 - .18 * u);
+    pts.push([x + Math.cos(a) * rr - ext * .35 * u, y + Math.sin(a) * rr * .62 - ext * u]); }   // Achse zeigt schräg nach oben-vorn (Schrägsicht)
+  const draw = (lw, col) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); };
+  draw(Math.max(2, r * .2), '#2b2b30'); draw(Math.max(1.2, r * .13), '#9aa0aa'); draw(Math.max(.6, r * .05), '#e6ecf4');
+  ctx.restore();
+}
+
 /* ---------- Teilchen ---------- */
 function shxSparks(st, x, y, n, o = {}) {
   if (!st || st.dead) return; const k = pfxReduced() ? .45 : 1, cnt = Math.max(1, Math.round(n * k)), r = st.rnd;

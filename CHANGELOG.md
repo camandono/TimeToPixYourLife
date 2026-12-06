@@ -5,6 +5,7 @@
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen
+- v3.346: Strom-Animation – die Feder unter dem herausgesprungenen B-Knopf steht jetzt richtig herum aus der Fassung.
 - v3.345: PXY-Modus digital: LED-Anzeigen bei Bedürfnissen, Entwicklung und Charakter, Pflege-Knöpfe als PXY-Tasten, moderne Symbole; PXY-Leiste aufklappbar über den Bedürfnissen; Update-Knöpfe in Story-Reihenfolge.
 - v3.344: Pixel-Reiter im PXY-Modus komplett im dunklen PXY-Look; PXY-Gehäuse und Hintergrund-Platzhalter in „Gerät & Design“; Clean-Stil für „Neue Quest“ und „Favoriten“; kein Aufblitzen vor dem Intro und beim CD-Einfahren; Fenster springen beim Antippen nicht mehr.
 - v3.343: Disketten für Update 3–5 günstiger; im PXY-Modus lebt das Pixelmon normal weiter (nur das PXY-Vollbild pausiert); Fokus-XP höchstens 40 am Tag.

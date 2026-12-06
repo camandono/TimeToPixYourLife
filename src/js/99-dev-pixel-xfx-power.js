@@ -68,7 +68,7 @@ function pfxPwrUnder(ctx, g, t) { // offene Fassung: Glut, Sockel und die nachfe
   shxSocket(ctx, h[0], h[1], rad, 1);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; shxGlow(ctx, h[0], h[1], rad * 2.3, [255, 140, 60], .42 * Math.exp(-since / 1.6) * ret); shxGlow(ctx, h[0], h[1], rad * 1.2, [170, 215, 255], .22 * Math.exp(-since / .6)); ctx.restore();
   const wob = 1 + .6 * Math.exp(-since / .55) * Math.cos(since * 34); // federt nach
-  ctx.save(); ctx.beginPath(); ctx.arc(h[0], h[1], rad * .94, 0, Math.PI * 2); ctx.clip(); shxSpring(ctx, h[0], h[1] + rad * .55, rad * .85, rad * .95 * wob * ret, 5); ctx.restore();
+  shxSpringFront(ctx, h[0], h[1], rad * .52, rad * .75 * wob * ret, 5);   // v3.346 (Andi): Feder ragt aus der Fassung heraus (war seitlich liegend)
 }
 const PFX_PWR_HOOKS = {
   frame: pfxPwrFrame, under: pfxPwrUnder,
