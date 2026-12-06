@@ -12,7 +12,7 @@
 const RK_FXCFG = {schlag: {dur: 950, imp: .4}, heil: {dur: 1300, imp: .5}, aura: {dur: 1300, imp: .5}, gift: {dur: 1400, imp: .45}, wirr: {dur: 1300, imp: .45}, schwach: {dur: 1200, imp: .45}};
 const rkPN = () => String((S.pet && S.pet.name) || 'Pixelmon');
 const rkFoeName = A => String(A.foe.name);
-const rkIsBoss = f => !!(f.addict || (f.maxHp || 0) >= 200 || (f.lvl || 1) > 1);
+const rkIsBoss = f => !f.dummy && !!(f.addict || (f.maxHp || 0) >= 200 || (f.lvl || 1) > 1);
 const rkName = (A, who) => who === 'pet' ? rkPN() : rkFoeName(A);
 
 /* ---------- Werte aus den vorhandenen Eigenschaften (CATS: fit=STR, health=VIT, food=AUS, mind=WEI, crea=FAN, learn=INT, social=EMP, home=ORD) ---------- */
@@ -44,7 +44,7 @@ function rkStart(A) {
     log: [], boss, menu: null, t0: 0, gap: 0, finaleDone: false, nodaze: {pet: -9, boss: -9}};
   A.hp = {pet: 100, boss: 100}; A.over = null; A.turn = null; A.fx = [];
   A.ov.insertAdjacentHTML('beforeend', '<div class="rkm" id="rkm"><div class="rkmsg" id="rkmsg"></div><div class="rkbtns" id="rkbtns"></div></div>');
-  rkSay(A, `${rkFoeName(A)}${boss ? ' (BOSS)' : ''} fordert ${rkPN()} heraus!`); rkRender(A);
+  rkSay(A, f.dummy ? `Trainingspuppe: Probiere deine Attacken aus. Sie wehrt sich nicht.` : `${rkFoeName(A)}${boss ? ' (BOSS)' : ''} fordert ${rkPN()} heraus!`); rkRender(A);
 }
 function rkSay(A, txt) { const B = A.btl; B.log.push(txt); if (B.log.length > 3) B.log.shift(); const m = document.getElementById('rkmsg'); if (m) m.textContent = B.log.slice(-2).join('\n'); }
 
@@ -130,7 +130,7 @@ function rkBossPick(A, ts) {
 }
 
 /* ---------- Ablauf ---------- */
-function rkChoose(A, act) { const B = A.btl; if (B.ph !== 'menu') return; B.menu = null; B.ph = 'act'; B.queue = [act, {who: 'boss'}, {tick: 1}]; rkRender(A); }
+function rkChoose(A, act) { const B = A.btl; if (B.ph !== 'menu') return; B.menu = null; B.ph = 'act'; B.queue = A.foe.dummy ? [act, {tick: 1}] : [act, {who: 'boss'}, {tick: 1}]; rkRender(A); }   // v3.358: Puppe greift nie an
 function rkExec(A, a, ts) {
   const B = A.btl; if (a.tick) { rkTick(A, ts); B.gap = ts + 650; return; }
   const who = a.who, nm = rkName(A, who);
@@ -173,6 +173,7 @@ function rkAdvance(A, ts) {
     if (p >= 1) { A.turn = null; B.gap = ts + 380; } return;
   }
   if (ts < B.gap) return;
+  if (A.foe.dummy && B.hp.boss <= B.max.boss * .2) { B.hp.boss = B.max.boss; B.st.boss = []; rkSay(A, 'Die Trainingspuppe wird neu gestopft.'); }   // v3.358: Puppe fällt nie
   if (B.hp.boss <= 0) return rkWin(A, ts);
   if (B.hp.pet <= 1 && !B.finaleDone) return rkFinaleStart(A, ts);
   const a = B.queue.shift(); if (a) return rkExec(A, a, ts);
@@ -257,7 +258,7 @@ function rkRender(A) {
   if (B.ph !== 'menu') return;
   if (B.menu === 'main') {
     btn('⚔ ANGRIFF', () => { B.menu = 'dmg'; rkRender(A); }); btn('✦ FÄHIGKEIT', () => { B.menu = 'sup'; rkRender(A); });
-    btn('🎒 ITEM', () => { B.menu = 'item'; rkRender(A); }); btn('☰ INFO', () => { rkSay(A, `${rkPN()} Stufe ${S.pet.stage} · ATK ${Math.round(B.ps.atk)} DEF ${Math.round(B.ps.def)}`); }, false, 'rkinfo'); return;
+    btn('◆ ITEM', () => { B.menu = 'item'; rkRender(A); }); btn('☰ INFO', () => { rkSay(A, `${rkPN()} Stufe ${S.pet.stage} · ATK ${Math.round(B.ps.atk)} DEF ${Math.round(B.ps.def)}`); }, false, 'rkinfo'); if (A.foe.dummy) btn('◀ ZURÜCK ZUR AUSWAHL', () => akPick(), false, 'rkback rkwide'); return;
   }
   if (B.menu === 'dmg' || B.menu === 'sup') {
     const all = rkPetMoves(S.pet).filter(m => B.menu === 'dmg' ? m.type === 'dmg' : m.type !== 'dmg');

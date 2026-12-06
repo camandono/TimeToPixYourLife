@@ -53,3 +53,21 @@ test('A7: Kampf – weiter auseinander, doppelte Größe, große Anzeige mit Nam
   assert.deepEqual(J(a, `[...document.querySelectorAll('#akhud .akhc b')].map(b => b.textContent)`), [J(a, `S.pet.name || 'Pixelmon'`), 'Trägheit']);
   assert.match(J(a, `document.querySelector('#akhud .akhc.pet em').textContent`), /^\d+\/\d+$/);
 });
+
+test('Andi: Trainingspuppe – immer wählbar, greift nie an, fällt nie, keine Belohnung, jederzeit zurück', async () => {
+  const a = await app();
+  click(a, '.ringwrap');
+  assert.ok(a.w.document.querySelector('#akov .aktile[data-ak="dummy"]'), 'Puppe in der Auswahl');
+  click(a, '#akov .aktile[data-ak="dummy"]'); click(a, '#akgo');
+  assert.equal(J(a, `_ak.foe.dummy`), true);
+  assert.equal(J(a, `rkIsBoss(_ak.foe)`), false);
+  a.ev(`_ak.btl.ph = 'menu'; rkChoose(_ak, {who: 'pet', mv: RK_MOVES._all[0]}); null`);
+  assert.equal(J(a, `_ak.btl.queue.some(q => q.who === 'boss')`), false, 'kein Gegenzug');
+  const coins = J(a, `S.coins`);
+  a.ev(`_ak.btl.queue = []; _ak.turn = null; _ak.btl.gap = 0; _ak.btl.hp.boss = 10; rkAdvance(_ak, performance.now() + 99999); null`);
+  assert.equal(J(a, `_ak.btl.hp.boss`), J(a, `_ak.btl.max.boss`), 'neu gestopft');
+  assert.notEqual(J(a, `_ak.btl.ph`), 'over');
+  assert.equal(J(a, `S.coins`), coins);
+  a.ev(`_ak.btl.ph = 'menu'; _ak.btl.menu = 'main'; rkRender(_ak); null`);
+  assert.ok(J(a, `[...document.querySelectorAll('.rkb')].some(b => b.textContent.includes('ZURÜCK ZUR AUSWAHL'))`));
+});

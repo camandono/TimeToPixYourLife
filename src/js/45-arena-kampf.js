@@ -20,6 +20,8 @@ const AK_CFG = {
 const AK_KINDS = Object.keys(AK_CFG);
 const akFoes = () => S.foes.filter(f => !f.addict && !f.defeated);
 /* Kein eigener Boss im Ring? Dann drei zufällige Gegner aus dem Gegner-Katalog (nur für diesen Kampf, nicht im Spielstand). */
+/* v3.358 (Andi): Trainingspuppe – immer wählbar. Greift nicht an, kann nicht verlieren (wird neu gestopft), keine Belohnung, jederzeit raus. */
+const AK_DUMMY = {id: 'dummy', name: 'Trainingspuppe', look: 'dummy', cat: '', hp: 300, maxHp: 300, lvl: 1, tier: 0, rnd: true, dummy: true};
 function akRandomFoes(n = 3) {
   const pool = FOES.filter(x => x.look).slice().sort(() => Math.random() - .5).slice(0, n);
   return pool.map(x => ({id: 'rnd_' + x.id, name: x.name, look: x.look, cat: x.cat || '', hp: x.hp || 200, maxHp: x.hp || 200, lvl: 1, tier: 0, rnd: true}));
@@ -60,7 +62,7 @@ function akOpen() {
   if (!L.length) L = akRandomFoes(3);
   if (S.trip || !p || p.stage < 1 || p.dead) { toast('Dein Pixelmonster ist gerade nicht kampfbereit.'); return; }
   const ov = document.createElement('div'); ov.id = 'akov'; document.body.appendChild(ov);
-  _ak = {ov, sel: L[0].id, raf: 0, mode: 'pick', list: L}; akPick();
+  _ak = {ov, sel: L[0].id, raf: 0, mode: 'pick', list: L.concat(Object.assign({}, AK_DUMMY))}; akPick();
 }
 function akClose() {
   const A = _ak; if (!A) return; cancelAnimationFrame(A.raf);

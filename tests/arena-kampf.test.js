@@ -20,7 +20,7 @@ test('Arena-Bild antippen öffnet die Boss-Auswahl, Kampf startet, unsichtbare F
   const a = await app();
   click(a, '.ringwrap');
   assert.ok(a.w.document.querySelector('#akov.akpick'), 'Auswahl offen');
-  assert.equal(a.w.document.querySelectorAll('.aktile').length, 2);
+  assert.equal(a.w.document.querySelectorAll('.aktile').length, 3, '2 Gegner + Trainingspuppe (v3.358)');
   click(a, '.aktile[data-ak="f2"]');
   assert.equal(a.ev('_ak.sel'), 'f2');
   click(a, '#akgo');
@@ -46,7 +46,7 @@ test('ohne Boss im Ring: drei zufällige Gegner zur Auswahl, Kampf läuft ohne F
   const a = await app(false);
   click(a, '.ringwrap');
   assert.ok(a.w.document.querySelector('#akov.akpick'), 'Auswahl offen');
-  assert.equal(a.w.document.querySelectorAll('.aktile').length, 3);
+  assert.equal(a.w.document.querySelectorAll('.aktile').length, 4, '3 Zufallsgegner + Trainingspuppe (v3.358)');
   click(a, '#akgo');
   assert.ok(a.w.document.querySelector('#akov.akfight #akcv'), 'Kampfbild offen');
   assert.equal(a.ev('_ak.cv.width'), 320, 'Canvas hat die volle Kampfauflösung');

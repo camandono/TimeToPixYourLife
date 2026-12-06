@@ -4,6 +4,11 @@
 
 ---
 
+## v3.358 – Trainingspuppe in der Arena (06.12.2026)
+
+- **Andi:** In der Arena-Auswahl steht neben den Gegnern immer eine **Trainingspuppe**. Sie greift nie an und fällt nie um: Unter 20 % Leben wird sie neu gestopft. Es gibt keine Belohnung und keinen Gewinner. So kann man Attacken, Abklingzeiten und Zustände in Ruhe ausprobieren. „◀ Zurück zur Auswahl“ im Kampfmenü und das ✕ führen jederzeit hinaus.
+- Kampfmenü: Das Rucksack-Emoji beim Item-Knopf ist durch ein Pixel-Zeichen ersetzt.
+
 ## v3.357 – Dojo statt Erziehen, Alltag einmal pro Woche mit passenden Antworten (06.12.2026)
 
 - **Andi:** „Erziehen“ heißt jetzt **Dojo** (Knopf und Fenster), die Reiter heißen „Attacken lernen“ und „Alltag“.

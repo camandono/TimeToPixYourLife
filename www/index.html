@@ -2193,6 +2193,7 @@ body.kb .sheet{padding-bottom:12px}
 .akst i{font-style:normal;font-family:'Press Start 2P',monospace;font-size:6px;color:#1a1030;background:var(--sc);border:2px solid #000;padding:2px 3px}
 @media (prefers-reduced-motion:reduce){.akbar i{transition:none}}
 @media (orientation:landscape) and (max-height:500px){.akhc{padding:4px 8px;gap:2px 6px}.akhc em{font-size:15px}.akbar{height:8px}}
+.rkb.rkwide{grid-column:1/-1}
 /* ===== v3.90: Quest-Reiter aufgeräumt – HUD-Kopf, einheitliche Filterleiste, Fristen-Leiste ===== */
 /* Kopf: LCD-Zähler · Datum + Segmentbalken · zwei gleich große Knöpfe */
 .qhead.qhud{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:3px solid #1a1030;box-shadow:4px 4px 0 #1a1030}
@@ -7607,7 +7608,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.357';
+const APP_VERSION = '3.358';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -9424,6 +9425,14 @@ function buildFoe(look, f = 0, dead = false) {
       b.rect(-17, 6, 3, 3, '#e0c8a0'); b.set(-16, 5, '#e0c8a0');
       if (fl2) [[-17, -9], [17, -3]].forEach(([x, y]) => { b.set(x, y, '#ff3d3d'); b.set(x + 1, y, '#ff8a8a'); });
       eyes = [[-4, -8 + 0], [4, -8]]; eyeCol = '#ff5ca8'; lid = '#1a1030'; break; }
+    case 'dummy': { // v3.358 (Andi): Trainingspuppe der Arena – Holzpfahl, Strohkörper, Zielscheibe, aufgenähte Knopfaugen
+      b.rect(-1, 8, 3, 9, '#8a5a2a'); b.rect(-6, 15, 13, 2, '#6a4020');
+      S2(0, 0, 9, 9, '#d9b27a'); for (let y = -7; y <= 7; y += 3) b.set(-7 + (y & 3), y, '#b8904f');
+      b.rect(-13, -3, 5, 3, '#c9a26a'); b.rect(9, -3, 5, 3, '#c9a26a');
+      S2(0, -14, 6, 5, '#d9b27a'); b.rect(-6, -11, 13, 1, '#b8904f');
+      S2(0, 1, 5, 5, '#ff3d6e'); S2(0, 1, 3, 3, '#ffffff'); b.rect(-1, 0, 2, 2, '#ff3d6e');
+      b.line(-3, -9, 3, -9, '#8a5a2a', 1);
+      eyes = [[-3, -15], [3, -15]]; eyeCol = '#1a1030'; lid = '#d9b27a'; break; }
     default: { // Stein-Brocken: Rüstung, Nieten, Hörner
       S2(0, 2, 13, 12, '#8a8a9a'); S2(0, 6, 9, 7, '#9a9aaa'); b.tri(-9, -8, 3, 7, '#5a5a6a', 'up'); b.tri(9, -8, 3, 7, '#5a5a6a', 'up');
       for (let y = -4; y < 12; y += 5) for (let x = -10 + ((y / 5) & 1) * 3; x < 11; x += 6) b.set(x, y, '#c9c9d9');
@@ -14587,6 +14596,8 @@ const AK_CFG = {
 const AK_KINDS = Object.keys(AK_CFG);
 const akFoes = () => S.foes.filter(f => !f.addict && !f.defeated);
 /* Kein eigener Boss im Ring? Dann drei zufällige Gegner aus dem Gegner-Katalog (nur für diesen Kampf, nicht im Spielstand). */
+/* v3.358 (Andi): Trainingspuppe – immer wählbar. Greift nicht an, kann nicht verlieren (wird neu gestopft), keine Belohnung, jederzeit raus. */
+const AK_DUMMY = {id: 'dummy', name: 'Trainingspuppe', look: 'dummy', cat: '', hp: 300, maxHp: 300, lvl: 1, tier: 0, rnd: true, dummy: true};
 function akRandomFoes(n = 3) {
   const pool = FOES.filter(x => x.look).slice().sort(() => Math.random() - .5).slice(0, n);
   return pool.map(x => ({id: 'rnd_' + x.id, name: x.name, look: x.look, cat: x.cat || '', hp: x.hp || 200, maxHp: x.hp || 200, lvl: 1, tier: 0, rnd: true}));
@@ -14627,7 +14638,7 @@ function akOpen() {
   if (!L.length) L = akRandomFoes(3);
   if (S.trip || !p || p.stage < 1 || p.dead) { toast('Dein Pixelmonster ist gerade nicht kampfbereit.'); return; }
   const ov = document.createElement('div'); ov.id = 'akov'; document.body.appendChild(ov);
-  _ak = {ov, sel: L[0].id, raf: 0, mode: 'pick', list: L}; akPick();
+  _ak = {ov, sel: L[0].id, raf: 0, mode: 'pick', list: L.concat(Object.assign({}, AK_DUMMY))}; akPick();
 }
 function akClose() {
   const A = _ak; if (!A) return; cancelAnimationFrame(A.raf);
@@ -15106,7 +15117,7 @@ const RK_SPECIAL_FX = {
 const RK_FXCFG = {schlag: {dur: 950, imp: .4}, heil: {dur: 1300, imp: .5}, aura: {dur: 1300, imp: .5}, gift: {dur: 1400, imp: .45}, wirr: {dur: 1300, imp: .45}, schwach: {dur: 1200, imp: .45}};
 const rkPN = () => String((S.pet && S.pet.name) || 'Pixelmon');
 const rkFoeName = A => String(A.foe.name);
-const rkIsBoss = f => !!(f.addict || (f.maxHp || 0) >= 200 || (f.lvl || 1) > 1);
+const rkIsBoss = f => !f.dummy && !!(f.addict || (f.maxHp || 0) >= 200 || (f.lvl || 1) > 1);
 const rkName = (A, who) => who === 'pet' ? rkPN() : rkFoeName(A);
 
 /* ---------- Werte aus den vorhandenen Eigenschaften (CATS: fit=STR, health=VIT, food=AUS, mind=WEI, crea=FAN, learn=INT, social=EMP, home=ORD) ---------- */
@@ -15138,7 +15149,7 @@ function rkStart(A) {
     log: [], boss, menu: null, t0: 0, gap: 0, finaleDone: false, nodaze: {pet: -9, boss: -9}};
   A.hp = {pet: 100, boss: 100}; A.over = null; A.turn = null; A.fx = [];
   A.ov.insertAdjacentHTML('beforeend', '<div class="rkm" id="rkm"><div class="rkmsg" id="rkmsg"></div><div class="rkbtns" id="rkbtns"></div></div>');
-  rkSay(A, `${rkFoeName(A)}${boss ? ' (BOSS)' : ''} fordert ${rkPN()} heraus!`); rkRender(A);
+  rkSay(A, f.dummy ? `Trainingspuppe: Probiere deine Attacken aus. Sie wehrt sich nicht.` : `${rkFoeName(A)}${boss ? ' (BOSS)' : ''} fordert ${rkPN()} heraus!`); rkRender(A);
 }
 function rkSay(A, txt) { const B = A.btl; B.log.push(txt); if (B.log.length > 3) B.log.shift(); const m = document.getElementById('rkmsg'); if (m) m.textContent = B.log.slice(-2).join('\n'); }
 
@@ -15224,7 +15235,7 @@ function rkBossPick(A, ts) {
 }
 
 /* ---------- Ablauf ---------- */
-function rkChoose(A, act) { const B = A.btl; if (B.ph !== 'menu') return; B.menu = null; B.ph = 'act'; B.queue = [act, {who: 'boss'}, {tick: 1}]; rkRender(A); }
+function rkChoose(A, act) { const B = A.btl; if (B.ph !== 'menu') return; B.menu = null; B.ph = 'act'; B.queue = A.foe.dummy ? [act, {tick: 1}] : [act, {who: 'boss'}, {tick: 1}]; rkRender(A); }   // v3.358: Puppe greift nie an
 function rkExec(A, a, ts) {
   const B = A.btl; if (a.tick) { rkTick(A, ts); B.gap = ts + 650; return; }
   const who = a.who, nm = rkName(A, who);
@@ -15267,6 +15278,7 @@ function rkAdvance(A, ts) {
     if (p >= 1) { A.turn = null; B.gap = ts + 380; } return;
   }
   if (ts < B.gap) return;
+  if (A.foe.dummy && B.hp.boss <= B.max.boss * .2) { B.hp.boss = B.max.boss; B.st.boss = []; rkSay(A, 'Die Trainingspuppe wird neu gestopft.'); }   // v3.358: Puppe fällt nie
   if (B.hp.boss <= 0) return rkWin(A, ts);
   if (B.hp.pet <= 1 && !B.finaleDone) return rkFinaleStart(A, ts);
   const a = B.queue.shift(); if (a) return rkExec(A, a, ts);
@@ -15351,7 +15363,7 @@ function rkRender(A) {
   if (B.ph !== 'menu') return;
   if (B.menu === 'main') {
     btn('⚔ ANGRIFF', () => { B.menu = 'dmg'; rkRender(A); }); btn('✦ FÄHIGKEIT', () => { B.menu = 'sup'; rkRender(A); });
-    btn('🎒 ITEM', () => { B.menu = 'item'; rkRender(A); }); btn('☰ INFO', () => { rkSay(A, `${rkPN()} Stufe ${S.pet.stage} · ATK ${Math.round(B.ps.atk)} DEF ${Math.round(B.ps.def)}`); }, false, 'rkinfo'); return;
+    btn('◆ ITEM', () => { B.menu = 'item'; rkRender(A); }); btn('☰ INFO', () => { rkSay(A, `${rkPN()} Stufe ${S.pet.stage} · ATK ${Math.round(B.ps.atk)} DEF ${Math.round(B.ps.def)}`); }, false, 'rkinfo'); if (A.foe.dummy) btn('◀ ZURÜCK ZUR AUSWAHL', () => akPick(), false, 'rkback rkwide'); return;
   }
   if (B.menu === 'dmg' || B.menu === 'sup') {
     const all = rkPetMoves(S.pet).filter(m => B.menu === 'dmg' ? m.type === 'dmg' : m.type !== 'dmg');

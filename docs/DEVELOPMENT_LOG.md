@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.358 – Trainingspuppe
+
+`AK_DUMMY` (look `dummy`, neu in `buildFoe`), wird in `akOpen` an die Liste gehängt. `rkIsBoss` ist für die Puppe immer falsch, `rkChoose` lässt den Gegnerzug weg, `rkAdvance` füllt die Puppe unter 20 % wieder auf, `rkRender` zeigt einen Zurück-Knopf. Gewohnheits-HP bleiben unberührt (`rnd: true`).
+
 ### v3.357 – Dojo und Alltag pro Woche
 
 `MANNERS` mit `g` (schöner Moment) und `o: [{t, ok, r}]`; `mannersToday` ersetzt durch `mannersWeek` (Woche ab Montag `mnWeek`, fester Tag und Moment je Woche per `mnHash`, Verlauf `recent`), `mannersDue`, `mnOpts` (feste Mischung je Woche). Alter Stand (`manners.day/done`) wird beim ersten Aufruf auf die Woche umgestellt, Zähler bleiben. `DISC_ACTS` und `MN_GOOD` entfallen. Titel `Dojo` (Bereich pixel, Thema disc bleibt über `discModal`).

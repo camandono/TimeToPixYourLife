@@ -189,6 +189,14 @@ function buildFoe(look, f = 0, dead = false) {
       b.rect(-17, 6, 3, 3, '#e0c8a0'); b.set(-16, 5, '#e0c8a0');
       if (fl2) [[-17, -9], [17, -3]].forEach(([x, y]) => { b.set(x, y, '#ff3d3d'); b.set(x + 1, y, '#ff8a8a'); });
       eyes = [[-4, -8 + 0], [4, -8]]; eyeCol = '#ff5ca8'; lid = '#1a1030'; break; }
+    case 'dummy': { // v3.358 (Andi): Trainingspuppe der Arena – Holzpfahl, Strohkörper, Zielscheibe, aufgenähte Knopfaugen
+      b.rect(-1, 8, 3, 9, '#8a5a2a'); b.rect(-6, 15, 13, 2, '#6a4020');
+      S2(0, 0, 9, 9, '#d9b27a'); for (let y = -7; y <= 7; y += 3) b.set(-7 + (y & 3), y, '#b8904f');
+      b.rect(-13, -3, 5, 3, '#c9a26a'); b.rect(9, -3, 5, 3, '#c9a26a');
+      S2(0, -14, 6, 5, '#d9b27a'); b.rect(-6, -11, 13, 1, '#b8904f');
+      S2(0, 1, 5, 5, '#ff3d6e'); S2(0, 1, 3, 3, '#ffffff'); b.rect(-1, 0, 2, 2, '#ff3d6e');
+      b.line(-3, -9, 3, -9, '#8a5a2a', 1);
+      eyes = [[-3, -15], [3, -15]]; eyeCol = '#1a1030'; lid = '#d9b27a'; break; }
     default: { // Stein-Brocken: Rüstung, Nieten, Hörner
       S2(0, 2, 13, 12, '#8a8a9a'); S2(0, 6, 9, 7, '#9a9aaa'); b.tri(-9, -8, 3, 7, '#5a5a6a', 'up'); b.tri(9, -8, 3, 7, '#5a5a6a', 'up');
       for (let y = -4; y < 12; y += 5) for (let x = -10 + ((y / 5) & 1) * 3; x < 11; x += 6) b.set(x, y, '#c9c9d9');

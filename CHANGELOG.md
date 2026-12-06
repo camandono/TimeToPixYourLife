@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.358: Trainingspuppe in der Arena: Attacken in Ruhe ausprobieren
 - v3.357: Dojo statt Erziehen, Alltag einmal pro Woche mit drei passenden Antworten
 - v3.356: Welle 5 Schritt 3 – Arena: Attacken-Set mit 4 Plätzen, Kampfwerte, größeres Kampfbild mit großer Anzeige
 - v3.355: Welle 5 Schritt 2 – Kampfschule mit 22 Attacken in 9 Kategorien, schwereres Merkspiel, Dojo-Look
