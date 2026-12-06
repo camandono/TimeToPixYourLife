@@ -11,8 +11,8 @@ function slowTick() {
       const msg = {feed: 'hat Hunger', play: 'langweilt sich', poop: 'hat ein Häufchen gemacht', clean: 'ist schmutzig', med: 'ist krank', light: 'ist müde – mach das Licht aus', disc: 'ruft nach dir'};
       nd.filter(x => !lastNeeds.split(',').includes(x)).forEach(x => { if (now() - (lastNeedToast[x] || 0) > 30 * 6e4) { lastNeedToast[x] = now(); if (S.settings.notif.petInApp && !document.hidden) { toast(`${esc(p.name || 'Dein Pixelmonster')} ${msg[x]}.`); sfx('call'); } if (S.settings.notif.on && S.settings.notif.pet) notifyNow(p.name || 'Dein Pixelmonster', msg[x] + '.'); } });
       const czh = typeof czHold === 'function' && czHold();   // v3.242: Zerstörung draußen – Ansicht nicht neu bauen, bis aufgeräumt ist
-      lastNeeds = key; if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && !czh) renderView(); else renderNav();
-    } else if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && FRAME % 4 === 0 && !(typeof czHold === 'function' && czHold())) renderView();
+      lastNeeds = key; if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && !czh) renderViewSoft(); else renderNav();
+    } else if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && FRAME % 4 === 0 && !(typeof czHold === 'function' && czHold())) renderViewSoft();   // v3.367 K1: nur bei Änderung neu bauen
   }
   if (p && p.stage === 0 && !p.dead && now() >= p.hatchAt) { anim = null; hatch(); }
   if (p && p.stage === 0) { const el = $('#eggleft'); if (el) el.textContent = eggLeftTxt(Math.max(0, Math.ceil((p.hatchAt - now()) / 1000))); }
@@ -50,7 +50,7 @@ if (extraInIdb() && idbAvailable()) preloadExtras().catch(e => { logErr('90:boot
 else { if (extraInIdb()) { XMODE = 'hold'; logErr('idb:preload', 'IndexedDB markiert, aber nicht verfügbar'); } startApp(); }
 function renderLoop() { /* v3.237: selbst planender Takt statt setInterval – im Unruhig-Modus kürzer (renderMs, 99-pixel-life.js) */
   if (document.hidden || (typeof screenCovered === 'function' && screenCovered())) { setTimeout(renderLoop, 400); return; } // v3.256/257: verborgen oder vom Retro-PC verdeckt – Display steht still (keine Animationen, keine Töne dahinter)
-  try { if (APP_READY && S) { FRAME++; if (S.ui.tab === 'pet' && document.body.contains(lcd)) render(); } } catch (e) { logErr('90:render', e); }
+  try { if (APP_READY && S) { FRAME++; if (S.ui.tab === 'pet' && document.body.contains(lcd) && !(typeof lcdCalm === 'function' && lcdCalm())) render(); }   /* v3.367 K1: hinter offenem Fenster steht das Display still */ } catch (e) { logErr('90:render', e); }
   setTimeout(renderLoop, typeof renderMs === 'function' ? renderMs() : 120);
 }
 setTimeout(renderLoop, 0); // erst nach dem Laden ALLER Skripte starten: spätere Dateien (99-*) deklarieren let-Variablen wie _pfx, die render() braucht

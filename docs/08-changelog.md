@@ -4,6 +4,15 @@
 
 ---
 
+## v3.367 – Ruhiger und flüssiger: Flackern und Grafikfehler (Welle 8, K1) (06.12.2026)
+
+- Erst gemessen (Bild-für-Bild-Aufnahme, Neuzeichnen, Neubauten, Animationen), dann behoben – Liste mit Ursache und Fix in docs/BUGFIX_HISTORY.md B-009.
+- Hinter offenen Fenstern steht das Display still und alle Dauer-Animationen pausieren (`lcdCalm`, `66-ruhe-hinter-fenstern.css`).
+- Die Pixel-Ansicht wird beim regelmäßigen Auffrischen nur noch neu gebaut, wenn sich etwas geändert hat (`renderViewSoft`).
+- Geräte-Vorschau in Einstellungen und Gerät & Design als Canvas statt nachladendem Bild (kein Aufblitzen).
+- Holzpferd verschwindet sofort, wenn ein anderes Fenster aufgeht.
+- Aussehen- und Anprobe-Vorschau stehen bei „Bewegung reduzieren“ und im Hintergrund.
+
 ## v3.366 – Tagebuch im Vollbild, Blättern, mehrere Bilder (Welle 7, G1–G4) (06.12.2026)
 
 - G1: Tagebuch und Schreibseite öffnen im Vollbild (`.sheet.dfull`, Sicherheitsabstände für Notch/Gestenleiste, Kopf bleibt beim Scrollen oben, Schließen-Knopf 44 px).

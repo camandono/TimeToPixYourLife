@@ -3,11 +3,13 @@ let verTaps = 0;
 let settingsSec = null;
 const SET_SECS = {'GERÄT': ['🎮', 'Gerät & Display', 'Rahmen, Gehäuse, Display-Farbe, Quest-Ansicht'], 'KLANG': ['🔊', 'Klang, Musik & Geräusche', 'Allgemein, Musik, Tasten, Pixelmonster-Geräusche'], 'ERINNERUNGEN': ['🔔', 'Erinnerungen', 'Quest- und Pixelmonster-Benachrichtigungen'], 'PIXELMONSTER': ['👾', 'Pixelmonster', 'Aussehen, Eigenleben, Sprechblasen, Morgenruhe, Draußen'], 'SCHLAF & TAG': ['😴', 'Schlaf & Tagesbeginn', 'Schlafenszeiten, Wochenende, wann ein neuer Tag beginnt'], 'PAUSE & SCHONUNG': ['🛟', 'Pause & Schonung', 'Normal, Schonmodus, Ruhemodus, Pause · Magische Bohne'], 'SENSOREN': ['📡', 'Sensoren & Daten', 'Schrittzähler, Health Connect, Wetter'], 'DATENSCHUTZ': ['🔒', 'Datenschutz', 'Tagebuch, Finanzen & Fotos mit Fingerabdruck schützen'], 'WIDGET': ['📱', 'Handy-Widget', 'Pixelmonster & Quests auf dem Startbildschirm'], 'BACKUP': ['💾', 'Backup', 'Automatisch sichern & wiederherstellen'], 'GEFAHRENZONE': ['⚠️', 'Zurücksetzen', 'Alles löschen und neu starten']};
 function devicePreview(box) {
-  try { lcdPalette(); const cv = lcdSnapshot(); const url = cv.toDataURL();
-    box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><img src="${url}" alt="" style="width:100%;height:100%;image-rendering:pixelated;display:block"></div>`, S.settings.frame === 'console' ? 'console' : 'egg')}</div><small>VORSCHAU</small>`;
+  try { lcdPalette(); const cv = lcdSnapshot();
+    /* v3.366+ K1: Standbild als Canvas statt Daten-URL-Bild – ein <img> wird erst nach dem Dekodieren gezeichnet, auf Android blitzte die Vorschau dabei kurz leer auf */
+    box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><i class="dpslot"></i></div>`, S.settings.frame === 'console' ? 'console' : 'egg')}</div><small>VORSCHAU</small>`;
+    { const slot = box.querySelector('.dpslot'); cv.className = 'dpcv'; cv.style.cssText = 'width:100%;height:100%;image-rendering:pixelated;display:block'; if (slot) slot.replaceWith(cv); }
     const sc = box.querySelector('.dpscale'), d = sc.firstElementChild; const k = 150 / d.offsetWidth; sc.style.transform = `scale(${k})`; box.style.paddingTop = S.settings.frame === 'console' ? '4px' : '16px';
     const fit = () => { const top = sc.getBoundingClientRect().top; let mb = 0; sc.querySelectorAll('*').forEach(el => { const r = el.getBoundingClientRect(); if (r.height) mb = Math.max(mb, r.bottom - top); }); sc.style.marginBottom = Math.ceil(mb - sc.offsetHeight + 6) + 'px'; }; fit(); requestAnimationFrame(fit);
-  } catch (e) { box.remove(); }
+  } catch (e) { logErr('84:devprev', e); box.remove(); }
 }
 function settingsModal() {
   const s = S.settings, n = s.notif; const owned = t => ITEMS.filter(i => i.type === t && S.owned[i.id]);

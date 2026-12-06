@@ -82,7 +82,7 @@ function itemModal(id) {
       const deco = Object.assign({}, S.deco); if (it.type === 'deco') deco[id] = id; const eq = Object.assign({}, p.equip); if (slot) eq[slot] = id;
       drawBG(c, it.type === 'bg' ? id : S.settings.bg, fr, false); const dpos = Object.assign({}, S.decoPos); try { drawDeco(c, fr, false, deco, dpos); } catch (e) { logErr('80:66', e); }
       const m = buildMonster(p.line, p.stage, {mood: 'happy', shiny: p.shiny, frame: fr, look: p.look, step: fr % 8 < 4}); drawPet(c, m, 40, GROUND - m.geo.bottom, eq, fr); LCD_MODE = old; fr++; };
-    clearInterval(window._tryIv); window._tryIv = setInterval(drawTry, 150); drawTry();
+    clearInterval(window._tryIv); window._tryIv = setInterval(() => { if (!tcv.isConnected) return clearInterval(window._tryIv); if (document.hidden || previewStill()) return; drawTry(); }, 150); drawTry();   /* v3.367 K1: Anprobe steht bei „Bewegung reduzieren“ und im Hintergrund */
   }
   body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(id, +b.dataset.buy));
   const mbk = $('#modback', body); if (mbk) mbk.onclick = () => modalAfterUse();

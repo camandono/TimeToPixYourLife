@@ -2696,6 +2696,9 @@ body.mopen #btlpad{display:none}
 @keyframes fwblink{50%{opacity:0}}
 #view .panel.fwshop h3{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 #view .panel.fwshop .fwver{font-size:9px!important;padding:5px 7px!important;line-height:1}
+/* v3.367 (Welle 8, K1): Hinter einem offenen Fenster pausieren alle Dauer-Animationen der Ansicht und der Leiste
+   (Puls, Wackeln, Blinken, CD-Drehen). „paused“ statt „none“, damit beim Schließen nichts springt. */
+body.mopen #app *,body.mopen #app *::before,body.mopen #app *::after,body.mopen nav *,body.mopen nav *::before,body.mopen nav *::after{animation-play-state:paused!important}
 /* v3.301 – 3DPX-Vollbild (67-3dpx-viewer.js): schwarzer Hintergrund, Glas-Tasten mit Tiefe, Akzentfarbe der Linie in --ac */
 #dpx{--ac:#8a5bff;position:fixed;inset:0;z-index:47;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--pf,system-ui,sans-serif)}
 #dpx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -7720,7 +7723,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.366';
+const APP_VERSION = '3.367';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -13446,6 +13449,19 @@ function vrEditing() { try { const a = document.activeElement; if (a && a.matche
 function vrUserBusy(ms = VR_BUSY_MS) { return Date.now() - _vrInput < ms || vrEditing(); }
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, e => { if (e && e.target && e.target.closest && e.target.closest('#btlpad')) return; vrInput(ev); }, { passive: true, capture: true }));   // v3.298: Tasten des Battle Controllers zählen nicht als „Nutzer arbeitet“
 document.addEventListener('scroll', () => vrInput('scroll'), { passive: true, capture: true });   // capture: auch Scrollen in Fenstern/Listen
+
+/* v3.367 (Welle 8, K1): Ruhe hinter Fenstern. Solange ein Fenster offen ist (body.mopen), steht das Display dahinter still
+   und CSS-Animationen der Ansicht pausieren (66-ruhe-hinter-fenstern.css). Gemessen: hinter jedem Fenster liefen das Display mit
+   ~8 Bildern/s plus 9–15 Dauer-Animationen weiter – zusammen mit einer Vorschau im Fenster wirkte das unruhig.
+   Spiel-Logik läuft normal weiter; nur das Zeichnen pausiert. Ausnahme: Fenster mit data-lcdlive (zeigen bewusst das echte Display). */
+function lcdCalm() {
+  try { const b = typeof document !== 'undefined' && document.body; if (!b || !b.classList.contains('mopen')) return false; return !document.querySelector('#modalRoot [data-lcdlive]'); }
+  catch (e) { logErr('39:calm', e); return false; }
+}
+/* v3.367 K1: Fenster-Vorschauen (Aussehen, Anprobe) laufen nur, wenn Bewegung erwünscht ist; sonst bleibt das erste Bild stehen. */
+function previewStill() {
+  try { return typeof pfxReduced === 'function' && pfxReduced(); } catch (e) { logErr('39:still', e); return false; }
+}
 /* ================= KLAPPEN: Quest-Kategorien und Shop-Bereiche (v3.257, Konzept mit Andi abgestimmt) =================
    - Wenige Einträge: aufgeklappt. Viele: zu, damit man erst den Überblick hat.
        Quests: bis FOLD_MANY_Q sichtbare Quests → Kategorien mit offenen Quests auf, erledigte zu (wie bisher).
@@ -13907,6 +13923,14 @@ function viewAnchorGet(v) { try { const T = _vTap; if (!T || Date.now() - T.t > 
   const sel = viewAnchorSel(T.el); if (!sel) return null;
   const host = v.querySelector(sel); if (!host) return null; return { sel, y: host.getBoundingClientRect().top }; } catch (e) { logErr('42:anchor', e); return null; } }
 function viewAnchorKeep(v, A) { if (!A) return; try { const el = v.querySelector(A.sel); if (!el) return; const dy = el.getBoundingClientRect().top - A.y; if (Math.abs(dy) > 1) window.scrollTo(0, window.scrollY + dy); } catch (e) { logErr('42:anchorkeep', e); } }
+/* v3.367 (Welle 8, K1): Regelmäßiges Auffrischen der Pixel-Ansicht (slowTick) baut nur neu, wenn sich etwas geändert hat.
+   Gemessen: etwa jede Minute wurde das ganze Gerät neu gebaut, obwohl das HTML gleich war – dabei starteten alle Puls-/Blink-Animationen
+   neu (sichtbares Zucken) und Bilder wurden neu eingesetzt. */
+function renderViewSoft() {
+  try { const v = $('#view'); if (S.ui.tab === 'pet' && v && v.dataset.tab === 'pet' && v._petHtml && !(typeof playOn === 'function' && playOn()) && v._petHtml === viewPet()) { renderNav(); return false; } }
+  catch (e) { logErr('42:soft', e); }
+  renderView(); return true;
+}
 function renderView() {
   const _sttip = document.getElementById('sttip'); if (_sttip) _sttip.style.display = 'none'; document.querySelectorAll('.tipbub').forEach(el => el.remove());
   const v = $('#view');
@@ -13919,7 +13943,7 @@ function renderView() {
   // neu in einem Puffer aufbauen und Icons vorzeichnen, dann in einem Rutsch tauschen (kein leerer Zwischenzustand)
   const sy = window.scrollY, sameTab = v.dataset.tab === t; v.style.minHeight = v.offsetHeight + 'px';
   const anc = sameTab ? viewAnchorGet(v) : null;   // v3.289: angetipptes Element merken (Abhaken: Liste sortiert um, Element bleibt unter dem Finger)
-  const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? viewPet() : t === 'quests' ? (qcOn() ? viewQuestsClean() : viewQuests()) : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
+  const nv = document.createElement('div'); nv.innerHTML = (t === 'pet' ? (v._petHtml = viewPet()) : t === 'quests' ? (qcOn() ? viewQuestsClean() : viewQuests()) : t === 'arena' ? viewArena() : t === 'shop' ? `<div class="shopv">${viewShop()}</div>` : viewMore());
   hydrate(nv); v.replaceChildren(...nv.childNodes); v.dataset.tab = t;
   bindView(t); renderNav(); v.style.minHeight = ''; if (sameTab) { window.scrollTo(0, sy); viewAnchorKeep(v, anc); }
 
@@ -24775,6 +24799,10 @@ function horseTap() {
 /* DEV: Pferd sofort am aktuellen Ort zeigen (zählt nicht als Tageserscheinung) */
 function horseDev() { const P = horsePlace(); if (!P) { toast('Hier versteckt sich kein Holzpferd (anderen Ort öffnen).'); return null; } return horseShow(P, true); }
 if (typeof window !== 'undefined') setInterval(() => horseTick(), HORSE_TICK_MS);
+/* v3.367 (Welle 8, K1): Fenster auf/zu → Pferd sofort prüfen, nicht erst beim nächsten 3-s-Takt.
+   Gemessen: ein Pferd vom Pixel-Reiter schwebte bis zu 3 s über einem frisch geöffneten Fenster (z. B. Gerät & Design). */
+function horseRecheck() { try { if (_hrs) { const P0 = horseQuiet() ? null : horsePlace(); if (!P0 || P0.id !== _hrs.place) horseGone(true); } } catch (e) { logErr('horse:recheck', e); } }
+if (typeof window !== 'undefined' && typeof MutationObserver !== 'undefined') { try { const mr = document.getElementById('modalRoot'); if (mr) new MutationObserver(() => { if (_hrs) horseRecheck(); }).observe(mr, {childList: true, subtree: true}); } catch (e) { logErr('horse:mo', e); } }
 ACHIEVEMENTS.push(['horses12', 'Pferdeflüsterer', 'Alle 12 versteckten Holzpferde gefunden', s => new Set(((s.saga || {}).horses || []).map(h => h && h.id).filter(id => HORSE_PLACES[id])).size >= 12]);
 /* ================= PIXEL-UPDATE (v3.184 · Konzept A, Schritt 1: Logik, Fenster, Virus-Flackern) =================
    Das GERÄT (Ei bzw. Konsole) braucht während der Entwicklung 5 Updates. Das Pixelmonster hilft nur beim Brennen.
@@ -32724,7 +32752,7 @@ function itemModal(id) {
       const deco = Object.assign({}, S.deco); if (it.type === 'deco') deco[id] = id; const eq = Object.assign({}, p.equip); if (slot) eq[slot] = id;
       drawBG(c, it.type === 'bg' ? id : S.settings.bg, fr, false); const dpos = Object.assign({}, S.decoPos); try { drawDeco(c, fr, false, deco, dpos); } catch (e) { logErr('80:66', e); }
       const m = buildMonster(p.line, p.stage, {mood: 'happy', shiny: p.shiny, frame: fr, look: p.look, step: fr % 8 < 4}); drawPet(c, m, 40, GROUND - m.geo.bottom, eq, fr); LCD_MODE = old; fr++; };
-    clearInterval(window._tryIv); window._tryIv = setInterval(drawTry, 150); drawTry();
+    clearInterval(window._tryIv); window._tryIv = setInterval(() => { if (!tcv.isConnected) return clearInterval(window._tryIv); if (document.hidden || previewStill()) return; drawTry(); }, 150); drawTry();   /* v3.367 K1: Anprobe steht bei „Bewegung reduzieren“ und im Hintergrund */
   }
   body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(id, +b.dataset.buy));
   const mbk = $('#modback', body); if (mbk) mbk.onclick = () => modalAfterUse();
@@ -32909,7 +32937,7 @@ function lookModal(tab) {
   let fr = 0; const drawPrev = () => { const cv = $('#lookcv'); if (!cv) return; const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const off = document.createElement('canvas'); off.width = W; off.height = H; const c = off.getContext('2d'); const old = LCD_MODE; LCD_MODE = false; drawBG(c, D.bg, fr, false); try { drawDeco(c, fr, false, D.deco, D.decoPos); } catch (e) { logErr('82:22', e); } const m = buildMonster(p.line, p.stage, {mood: 'happy', shiny: p.shiny, frame: fr, look: D.look, step: fr % 8 < 4}); drawPet(c, m, 40, GROUND - m.geo.bottom, D.equip, fr); try { UPG_MOVABLE.filter(upgVisible).forEach(id => upgDrawOne(c, id, fr, p)); } catch (e) { logErr('82:upg', e); } LCD_MODE = old; ctx.drawImage(off, 0, 0, 240, 192);
     if (lookSelU && upgVisible(lookSelU)) { const q = upgPlace(lookSelU), k = 240 / W, rx = (q.x - 1) * k, ry = (q.y - 1) * k, rw = 12 * k, rh = 12 * k; ctx.save(); ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeRect(rx, ry, rw, rh); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -(fr % 9); ctx.strokeRect(rx, ry, rw, rh); ctx.restore(); }
     if (lookSel && decoHas(D.deco, lookSel)) { const id = lookSel, bd = decoBounds(id), o = decoOff(id, D.deco, D.decoPos), k = 240 / W; const rx = (bd.x0 + o.dx - 1) * k, ry = (bd.y0 + o.dy - 1) * k, rw = (bd.x1 - bd.x0 + 3) * k, rh = (bd.y1 - bd.y0 + 3) * k; ctx.save(); ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeRect(rx, ry, rw, rh); ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -(fr % 9); ctx.strokeRect(rx, ry, rw, rh); ctx.restore(); } };
-  clearInterval(window._lookIv); window._lookIv = setInterval(() => { fr++; if (!$('#lookcv')) return clearInterval(window._lookIv); drawPrev(); }, 150); drawPrev();
+  clearInterval(window._lookIv); window._lookIv = setInterval(() => { if (!$('#lookcv')) return clearInterval(window._lookIv); if (document.hidden || previewStill()) return; fr++; drawPrev(); }, 150);   /* v3.367 K1: steht bei „Bewegung reduzieren“ und im Hintergrund */ drawPrev();
   const re = () => { sfx('sel'); lookModal(); };
   // v3.67: Deko-Auswahl und -Position werden sofort gespeichert (nicht erst mit „Outfit speichern“)
   const persistDeco = () => { S.deco = Object.assign({}, D.deco); S.decoPos = JSON.parse(JSON.stringify(D.decoPos || {})); save(); };
@@ -33182,11 +33210,13 @@ let verTaps = 0;
 let settingsSec = null;
 const SET_SECS = {'GERÄT': ['🎮', 'Gerät & Display', 'Rahmen, Gehäuse, Display-Farbe, Quest-Ansicht'], 'KLANG': ['🔊', 'Klang, Musik & Geräusche', 'Allgemein, Musik, Tasten, Pixelmonster-Geräusche'], 'ERINNERUNGEN': ['🔔', 'Erinnerungen', 'Quest- und Pixelmonster-Benachrichtigungen'], 'PIXELMONSTER': ['👾', 'Pixelmonster', 'Aussehen, Eigenleben, Sprechblasen, Morgenruhe, Draußen'], 'SCHLAF & TAG': ['😴', 'Schlaf & Tagesbeginn', 'Schlafenszeiten, Wochenende, wann ein neuer Tag beginnt'], 'PAUSE & SCHONUNG': ['🛟', 'Pause & Schonung', 'Normal, Schonmodus, Ruhemodus, Pause · Magische Bohne'], 'SENSOREN': ['📡', 'Sensoren & Daten', 'Schrittzähler, Health Connect, Wetter'], 'DATENSCHUTZ': ['🔒', 'Datenschutz', 'Tagebuch, Finanzen & Fotos mit Fingerabdruck schützen'], 'WIDGET': ['📱', 'Handy-Widget', 'Pixelmonster & Quests auf dem Startbildschirm'], 'BACKUP': ['💾', 'Backup', 'Automatisch sichern & wiederherstellen'], 'GEFAHRENZONE': ['⚠️', 'Zurücksetzen', 'Alles löschen und neu starten']};
 function devicePreview(box) {
-  try { lcdPalette(); const cv = lcdSnapshot(); const url = cv.toDataURL();
-    box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><img src="${url}" alt="" style="width:100%;height:100%;image-rendering:pixelated;display:block"></div>`, S.settings.frame === 'console' ? 'console' : 'egg')}</div><small>VORSCHAU</small>`;
+  try { lcdPalette(); const cv = lcdSnapshot();
+    /* v3.366+ K1: Standbild als Canvas statt Daten-URL-Bild – ein <img> wird erst nach dem Dekodieren gezeichnet, auf Android blitzte die Vorschau dabei kurz leer auf */
+    box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><i class="dpslot"></i></div>`, S.settings.frame === 'console' ? 'console' : 'egg')}</div><small>VORSCHAU</small>`;
+    { const slot = box.querySelector('.dpslot'); cv.className = 'dpcv'; cv.style.cssText = 'width:100%;height:100%;image-rendering:pixelated;display:block'; if (slot) slot.replaceWith(cv); }
     const sc = box.querySelector('.dpscale'), d = sc.firstElementChild; const k = 150 / d.offsetWidth; sc.style.transform = `scale(${k})`; box.style.paddingTop = S.settings.frame === 'console' ? '4px' : '16px';
     const fit = () => { const top = sc.getBoundingClientRect().top; let mb = 0; sc.querySelectorAll('*').forEach(el => { const r = el.getBoundingClientRect(); if (r.height) mb = Math.max(mb, r.bottom - top); }); sc.style.marginBottom = Math.ceil(mb - sc.offsetHeight + 6) + 'px'; }; fit(); requestAnimationFrame(fit);
-  } catch (e) { box.remove(); }
+  } catch (e) { logErr('84:devprev', e); box.remove(); }
 }
 function settingsModal() {
   const s = S.settings, n = s.notif; const owned = t => ITEMS.filter(i => i.type === t && S.owned[i.id]);
@@ -34570,8 +34600,8 @@ function slowTick() {
       const msg = {feed: 'hat Hunger', play: 'langweilt sich', poop: 'hat ein Häufchen gemacht', clean: 'ist schmutzig', med: 'ist krank', light: 'ist müde – mach das Licht aus', disc: 'ruft nach dir'};
       nd.filter(x => !lastNeeds.split(',').includes(x)).forEach(x => { if (now() - (lastNeedToast[x] || 0) > 30 * 6e4) { lastNeedToast[x] = now(); if (S.settings.notif.petInApp && !document.hidden) { toast(`${esc(p.name || 'Dein Pixelmonster')} ${msg[x]}.`); sfx('call'); } if (S.settings.notif.on && S.settings.notif.pet) notifyNow(p.name || 'Dein Pixelmonster', msg[x] + '.'); } });
       const czh = typeof czHold === 'function' && czHold();   // v3.242: Zerstörung draußen – Ansicht nicht neu bauen, bis aufgeräumt ist
-      lastNeeds = key; if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && !czh) renderView(); else renderNav();
-    } else if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && FRAME % 4 === 0 && !(typeof czHold === 'function' && czHold())) renderView();
+      lastNeeds = key; if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && !czh) renderViewSoft(); else renderNav();
+    } else if (S.ui.tab === 'pet' && mode === 'normal' && !$('#mod') && FRAME % 4 === 0 && !(typeof czHold === 'function' && czHold())) renderViewSoft();   // v3.367 K1: nur bei Änderung neu bauen
   }
   if (p && p.stage === 0 && !p.dead && now() >= p.hatchAt) { anim = null; hatch(); }
   if (p && p.stage === 0) { const el = $('#eggleft'); if (el) el.textContent = eggLeftTxt(Math.max(0, Math.ceil((p.hatchAt - now()) / 1000))); }
@@ -34609,7 +34639,7 @@ if (extraInIdb() && idbAvailable()) preloadExtras().catch(e => { logErr('90:boot
 else { if (extraInIdb()) { XMODE = 'hold'; logErr('idb:preload', 'IndexedDB markiert, aber nicht verfügbar'); } startApp(); }
 function renderLoop() { /* v3.237: selbst planender Takt statt setInterval – im Unruhig-Modus kürzer (renderMs, 99-pixel-life.js) */
   if (document.hidden || (typeof screenCovered === 'function' && screenCovered())) { setTimeout(renderLoop, 400); return; } // v3.256/257: verborgen oder vom Retro-PC verdeckt – Display steht still (keine Animationen, keine Töne dahinter)
-  try { if (APP_READY && S) { FRAME++; if (S.ui.tab === 'pet' && document.body.contains(lcd)) render(); } } catch (e) { logErr('90:render', e); }
+  try { if (APP_READY && S) { FRAME++; if (S.ui.tab === 'pet' && document.body.contains(lcd) && !(typeof lcdCalm === 'function' && lcdCalm())) render(); }   /* v3.367 K1: hinter offenem Fenster steht das Display still */ } catch (e) { logErr('90:render', e); }
   setTimeout(renderLoop, typeof renderMs === 'function' ? renderMs() : 120);
 }
 setTimeout(renderLoop, 0); // erst nach dem Laden ALLER Skripte starten: spätere Dateien (99-*) deklarieren let-Variablen wie _pfx, die render() braucht

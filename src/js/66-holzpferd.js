@@ -88,4 +88,8 @@ function horseTap() {
 /* DEV: Pferd sofort am aktuellen Ort zeigen (zählt nicht als Tageserscheinung) */
 function horseDev() { const P = horsePlace(); if (!P) { toast('Hier versteckt sich kein Holzpferd (anderen Ort öffnen).'); return null; } return horseShow(P, true); }
 if (typeof window !== 'undefined') setInterval(() => horseTick(), HORSE_TICK_MS);
+/* v3.367 (Welle 8, K1): Fenster auf/zu → Pferd sofort prüfen, nicht erst beim nächsten 3-s-Takt.
+   Gemessen: ein Pferd vom Pixel-Reiter schwebte bis zu 3 s über einem frisch geöffneten Fenster (z. B. Gerät & Design). */
+function horseRecheck() { try { if (_hrs) { const P0 = horseQuiet() ? null : horsePlace(); if (!P0 || P0.id !== _hrs.place) horseGone(true); } } catch (e) { logErr('horse:recheck', e); } }
+if (typeof window !== 'undefined' && typeof MutationObserver !== 'undefined') { try { const mr = document.getElementById('modalRoot'); if (mr) new MutationObserver(() => { if (_hrs) horseRecheck(); }).observe(mr, {childList: true, subtree: true}); } catch (e) { logErr('horse:mo', e); } }
 ACHIEVEMENTS.push(['horses12', 'Pferdeflüsterer', 'Alle 12 versteckten Holzpferde gefunden', s => new Set(((s.saga || {}).horses || []).map(h => h && h.id).filter(id => HORSE_PLACES[id])).size >= 12]);

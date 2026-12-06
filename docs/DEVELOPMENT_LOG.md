@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.367 – K1 Flackern und Grafikfehler (Welle 8)
+
+Messskripte (Playwright + CDP-Screencast) zählten je Fenster Display-Bilder, Animationen, Neubauten und Layout-Verschiebungen. Fünf Funde, alle behoben (B-009). Neue Funktionen `lcdCalm`, `previewStill` (39-vorrang.js), `renderViewSoft` (42-render-shell.js), `horseRecheck` (66-holzpferd.js), neue CSS-Datei `66-ruhe-hinter-fenstern.css`.
+
 ### v3.366 – Tagebuch: Vollbild, Ruhe, Blättern, mehrere Bilder (Welle 7)
 
 Neue Dateien `50-tagebuch-seiten.js` (diaryPg, diaryPageRange, diaryPagerHtml/Bind, diaryPageGo, diaryPhx, diaryRawPhotos, diaryOpen) und `51-tagebuch-seiten.css`. `diaryLimit`/#dmore entfernt. openModal entfernt `dfull` beim nächsten Fenster. Kein neues Spielstand-Feld mit Migration: `phx` ist optional (docs/04).
