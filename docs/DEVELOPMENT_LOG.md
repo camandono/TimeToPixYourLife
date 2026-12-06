@@ -103,6 +103,11 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+### N3 – Sprungfeder (v3.346, 06.12.)
+1. Nachtrag · 2. 06.12.2026 · 3. geändert `99-dev-pixel-shellfx.js` (neu `shxSpringFront`), `99-dev-pixel-xfx-power.js` (`pfxPwrUnder`)
+4. Feder lag seitlich als Zickzack in der Fassung. 7. Andi: „Sprungfeder falsch herum“ – jetzt Spirale, die zum Betrachter heraussteht.
+9. Nur Grafik. 10. Playwright-Ausschnitt bei 7,2 s und 7,6 s der Animation „power“ (Konsole) angesehen.
+
 ### N2 – PXY-Modus digital (v3.345, ~21:30)
 1. Nachträge · 2. 05.12.2026 · 3. geändert `43-view-pet.js` (Reihenfolge `updFnList`, PXY-Leiste über den Bedürfnissen, Symbole/Anzeigen im Modus), `46-pet-extras-deco.js` (Erleben-Symbole), `67-pxy-modus.js` (`pxyModeBar` aufklappbar), `67-pxy-design.js` (`PXI`, `pxIcon`, `pxCatIcon`, `pxLook`), CSS `67-pxy-look.css`, `67-pxy-modus.css`
 4. Pixel-Symbole und Pixel-Balken auch im PXY-Modus; Leiste im Bedürfnis-Kasten. 7. Andis Wünsche; Pflege-Symbole bleiben (Andi: benutzerfreundlich).

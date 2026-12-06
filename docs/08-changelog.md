@@ -4,6 +4,10 @@
 
 ---
 
+## v3.346 – Sprungfeder beim B-Knopf richtig herum (06.12.2026)
+
+- **Strom-Animation (Konsole/Ei):** Wenn der B-Knopf nach dem Stromschlag herausspringt, ragt die Feder jetzt aus der Fassung zum Betrachter heraus (Spirale in leichter Schrägsicht, `shxSpringFront`), statt als seitlich liegende Zickzack-Feder in der Fassung zu stecken. Sie federt nach und zieht sich beim Zurückkehren des Knopfs ein.
+
 ## v3.345 – PXY-Modus digital: Anzeigen, Tasten, Symbole (05.12.2026)
 
 - **CD-Leiste:** Die gewählte CD hebt sich wie bisher an und dreht sich zusätzlich langsam (6 s je Umdrehung, still bei reduzierter Bewegung).
