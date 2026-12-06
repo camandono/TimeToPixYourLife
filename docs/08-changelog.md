@@ -4,6 +4,12 @@
 
 ---
 
+## v3.357 – Dojo statt Erziehen, Alltag einmal pro Woche mit passenden Antworten (06.12.2026)
+
+- **Andi:** „Erziehen“ heißt jetzt **Dojo** (Knopf und Fenster), die Reiter heißen „Attacken lernen“ und „Alltag“.
+- **Andi:** Ein Alltags-Moment kommt nur noch **einmal pro Woche** an einem zufälligen Tag (vorher drei am Tag). Vorher steht dort: „Diese Woche passiert noch etwas.“ Die Meldung erscheint nur an diesem Tag und nur einmal. Die letzten 8 Momente kommen nicht gleich wieder.
+- **Andi:** Statt der immer gleichen Knöpfe (Loben, Ermahnen, Ablenken …) hat jeder Moment **drei eigene Antworten**, die zur Szene passen, jede mit eigener Reaktion. Danach steht die Erklärung und bei falscher Wahl die bessere Antwort. Richtig: Disziplin +8 und +10 Münzen.
+
 ## v3.356 – Sammelauftrag Welle 5, Schritt 3: Arena mit Attacken-Set, Kampfwerten und größerem Kampfbild (06.12.2026)
 
 - **A5:** In der Kampfschule gelernte Attacken gelten auch in der Arena, zusätzlich zu den Attacken der Rasse. Stärke nach Stufe: Schaden 12/17/22, Heilung 18/23/28 %, mit passenden Zuständen (z. B. Feuer brennt nach, Eis verlangsamt, Natur vergiftet). Die Boss-Sets bleiben unverändert.

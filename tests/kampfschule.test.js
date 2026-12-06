@@ -13,24 +13,36 @@ async function app() {
   return a;
 }
 
-test('A4: Erziehen öffnet mit der Kampfschule als erstem Reiter', async () => {
+test('A4/Dojo: Fenster heißt Dojo, „Attacken lernen“ ist der erste Reiter', async () => {
   const a = await app();
   a.ev(`S.ui.discTab = 'manners'; discModal(); null`);
+  assert.equal(J(a, `document.querySelector('#modalRoot .sheet h2').textContent.startsWith('Dojo')`), true);
   assert.deepEqual(J(a, `[...document.querySelectorAll('#modalRoot [data-dtab]')].map(b => [b.dataset.dtab, b.textContent, b.classList.contains('on')])`),
-    [['tricks', 'Kampfschule', true], ['manners', 'Alltag', false]]);
+    [['tricks', 'Attacken lernen', true], ['manners', 'Alltag', false]]);
   assert.equal(J(a, `document.getElementById('modalRoot').textContent.includes('Trick-Schule')`), false);
-  a.ev(`closeModal(); S.pet.manners.live = MANNERS[0].id; discModal(); null`);
+  a.ev(`closeModal(); mannersWeek(S.pet); S.pet.manners.live = S.pet.manners.id; discModal(); null`);
   assert.equal(J(a, `document.querySelector('#modalRoot [data-dtab].on').dataset.dtab`), 'manners', 'wartender Moment hat Vorrang');
 });
 
-test('A1: 24 neue Alltag-Momente, alte Liste ist weg, alter wartender Moment wird verworfen', async () => {
+test('A1/Alltag: 24 Momente mit je drei eigenen Antworten, genau eine gute, nur einmal pro Woche', async () => {
   const a = await app();
   assert.equal(J(a, `MANNERS.length`), 24);
-  assert.equal(J(a, `MANNERS.some(m => ['klo', 'teilen', 'zaehne', 'gemuese'].includes(m.id))`), false);
-  assert.equal(J(a, `MANNERS.every(m => m.o.includes(m.a) && SPR[m.spr] && m.t.includes('{n}') && !/\\p{Extended_Pictographic}/u.test(m.t + m.why))`), true);
-  a.ev(`S.pet.manners = {day: dkey(), done: [], ok: 0, total: 0, live: 'klo'}; mannersToday(S.pet); null`);
+  assert.equal(J(a, `MANNERS.every(m => m.o.length === 3 && m.o.filter(o => o.ok).length === 1 && m.o.every(o => o.t && o.r) && SPR[m.spr] && m.t.includes('{n}') && !/\\p{Extended_Pictographic}/u.test(JSON.stringify(m)))`), true);
+  a.ev(`S.pet.manners = {day: dkey(), done: [], ok: 3, total: 5, live: 'klo'}; mannersWeek(S.pet); null`);
+  assert.equal(J(a, `S.pet.manners.wk`), J(a, `mnWeek()`), 'alter Stand wird auf Woche umgestellt');
   assert.equal(J(a, `S.pet.manners.live`), null);
-  assert.equal(J(a, `[...MN_GOOD].every(id => MANNERS.find(m => m.id === id).a === 'lob')`), true);
+  assert.equal(J(a, `S.pet.manners.total`), 5);
+  assert.ok(J(a, `S.pet.manners.day >= S.pet.manners.wk && S.pet.manners.day <= kAdd(S.pet.manners.wk, 6)`));
+  a.ev(`S.pet.manners.day = S.pet.manners.wk; S.ui.discTab = 'manners'; discModal(); document.querySelector('#modalRoot [data-dtab="manners"]').click(); null`);
+  assert.equal(J(a, `document.querySelectorAll('#modalRoot [data-mn]').length`), 3);
+  const good = J(a, `MANNERS.find(m => m.id === S.pet.manners.id).o.findIndex(o => o.ok)`);
+  const coins = J(a, `S.coins`);
+  a.ev(`document.querySelector('#modalRoot [data-mn$="|${good}"]').click(); null`);
+  assert.equal(J(a, `S.pet.manners.res.ok`), true);
+  assert.equal(J(a, `S.coins - ${coins}`) >= 10, true);
+  assert.equal(J(a, `document.querySelectorAll('#modalRoot [data-mn]').length`), 0, 'diese Woche erledigt');
+  a.ev(`S.pet.manners.live = null; S.pet.manners.liveAt = 0; mannersAnswer(S.pet.manners.id, 0); null`);
+  assert.equal(J(a, `S.pet.manners.total`), 6, 'kein zweites Mal pro Woche');
 });
 
 test('A3: 22 Attacken in 9 Kategorien, jede mit mindestens zwei, alle draußen vorhanden', async () => {

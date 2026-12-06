@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.357 – Dojo und Alltag pro Woche
+
+`MANNERS` mit `g` (schöner Moment) und `o: [{t, ok, r}]`; `mannersToday` ersetzt durch `mannersWeek` (Woche ab Montag `mnWeek`, fester Tag und Moment je Woche per `mnHash`, Verlauf `recent`), `mannersDue`, `mnOpts` (feste Mischung je Woche). Alter Stand (`manners.day/done`) wird beim ersten Aufruf auf die Woche umgestellt, Zähler bleiben. `DISC_ACTS` und `MN_GOOD` entfallen. Titel `Dojo` (Bereich pixel, Thema disc bleibt über `discModal`).
+
 ### v3.356 – Welle 5 Schritt 3
 
 `atkArenaMoves` + `ATK_ARENA`/`ATK_POW`/`ATK_CD` in 61-kampfschule.js. In 45-arena-rundenkampf.js: `RK_SET_N`, `rkAvailMoves`, `rkDefaultSet`, `rkSetIds`, `rkSetMoves`, `rkSetPut`; `rkPetMoves` = Rempler + Set. `rkDraw` zeichnet keine HP-Zahlen/Chips mehr, sondern ruft `akHud`. In 45-arena-kampf.js: `akPick` neu (+ `akPickKeep` ohne Springen), `AK_K = 2` mit `akBig` (ganzzahlige Vergrößerung), `akPos` angepasst, Abstand `IW * .46`, DOM-Anzeige `akHud`/`akHudPlace`, Canvas-Balken und Namen entfernt.
