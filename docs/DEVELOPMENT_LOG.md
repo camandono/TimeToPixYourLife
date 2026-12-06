@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.363 – Freunde einladen
+
+Neue Datei `46-freunde-besuch.js` (`guestInvite`, `guestSend`, `guestsLeave`, `drawGuests`, `guestFace`, `guestMomentTick`, Register `GUEST_MOMENTS`, `guestTap`, `guestBtnHtml`/`guestBind`). Migration 13 (`S.guests`, `S.guestFun`). Hooks: `render` (34-lcd) zeichnet Gäste nach `drawVisitor`, `onLcdDown` fragt `guestTap`, `walkStart` ruft `guestsLeave('port')`, `maybeVisitor` pausiert bei Gästen, `friendsModal` zeigt die Knöpfe.
+
 ### v3.362 – Schild und Port-Eintritt
 
 `walkBtnDraw` zeichnet das Schild (`WALK_BTN` 13×16, Mitte x 40), Füllstand = verstrichene Zeit, Farbzonen je Drittel. `walkLcdTap` ruft `walkRecallTap` (Doppeltipp-Fenster `WALK_DBL` 340 ms, sonst `walkRecallAsk`). `walkRoomTick` zeichnet das Pixelmon über `front()` nach dem Port und clippt die zweite Sog-Hälfte auf die Port-Öffnung. PXY-Stil für `.sheet[data-nm=bath|klo]` in `67-pxy-look.css`.

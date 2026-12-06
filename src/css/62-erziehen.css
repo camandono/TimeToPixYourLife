@@ -81,3 +81,8 @@ body.pxymode .kscat{border-radius:12px;border-width:2px}
   .trstage{display:flex;justify-content:center}.trstage canvas{width:auto;height:44vh;max-width:100%}
   .exgrid{grid-template-columns:1fr 1fr}
 }
+
+/* v3.363 (Sammelauftrag D1): Einladen im Freundebuch */
+.shopit .gbtn{margin-top:6px;min-height:44px;width:100%;padding:4px 2px;font-family:var(--pf)!important;font-size:7px!important;line-height:1.3;letter-spacing:0}
+.shopit .gbtn[aria-disabled=true]{opacity:.45}
+.shopit .gstate{display:block;margin-top:4px;font-family:var(--pf);font-size:7px;line-height:1.4;color:#1f7a3a}

@@ -147,6 +147,7 @@ function walkStart() {
   if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
   const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
+  if (typeof guestsLeave === 'function') guestsLeave('port');   // v3.363 (D1, Andi): geht das Pixelmon durch den Port, gehen eingeladene Freunde nach Hause
   closeModal(); anim = null; S.walk = { start: now(), dur: typeof stamWalkMs === 'function' ? stamWalkMs() : WALK_CFG.dur };   // v3.359: + Ausdauer (61-ausdauer.js)
   _wk = { phase: here ? 'door' : 'out', t0: performance.now() }; sfx('bling'); save();
   if (here) renderView(); else walkOverlayStart(null, true);

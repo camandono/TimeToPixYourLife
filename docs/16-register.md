@@ -26,6 +26,7 @@
 | **Ausflug:** Knabbern, Krümel, Trampolin | `WALK_NIB`, `WALK_NIB_SEL` (Knabbergut), `WALK_EXTRA.nibble/trampolin` | `65-welt-knabbern.js` | Selektor in `WALK_NIB_SEL`; Zähler `S.stats.nibbles/tramps` |
 | **Ausflug:** Art einer Animation (friedlich / Zerstörung), Schalter | `WALK_KIND` (Name → Art), `WALK_KINDS` (Art → Schalter-Schlüssel in `S.settings`), `walkActAllowed(n)` | `65-welt-arten.js` | neue Außen-Animation: Namen in die passende Liste von `WALK_KIND` eintragen (Präfix `cz_` = Zerstörung); nicht eingetragen = basis, immer erlaubt |
 | **Zerstörung:** Material und Physik der Bruchstücke | `CZ_MTL` (`rho` Gewicht, `e` Abprall, `mu` Reibung, `brk` Bruchgeschwindigkeit, `snd`), `czMaterial(el)`, `CZ_G`; Aufruf `czPiecePhys` / `czRestCheck` in `czWorld` | `65-welt-zerstoerung-physik.js` | neues Material: Zeile in `CZ_MTL` + Zweig in `czMaterial`; Test `tests/zerstoerung-physik.test.js` |
+| **Freunde zu Besuch:** gemeinsame Momente (v3.363) | `GUEST_MOMENTS` | `46-freunde-besuch.js` | ID → `dur`, `mood`, `arms`, `jump`, `fx` (`hearts`/`stars`/`clap`/`notes`), `petAnim`, `say` |
 | Spielzeug antippen | `TOYTAP` | `79-toy-tap.js` | Spielzeug-ID → `dur`, Töne, `pose`, `fx` |
 | Geräusche (Effekte) | `sfxPlay()` + `SFX_LEVEL`, `SFX_SOFT` | `31-audio.js` | Name → Ton, Pegel |
 | Pixelmonster-Geräusche | `PS`, `PS_LEVEL`, `PSND` | `64-help-permissions-sounds.js` | Name → Ton, Pegel, Schalter-Gruppe |

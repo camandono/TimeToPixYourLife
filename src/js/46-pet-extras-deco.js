@@ -155,7 +155,7 @@ function drawNeedFx(ctx, p, nd, ox, oy, g, headTop) {
 const VISITOR_NAMES = ['Pipo', 'Mochi', 'Kiki', 'Bolt', 'Nori', 'Fizz', 'Lumi', 'Toto', 'Rexi', 'Mimi', 'Zuzu', 'Pixi', 'Bobo', 'Neko', 'Yumi', 'Kobi', 'Tako', 'Puffi', 'Momo', 'Sprotti'];
 function maybeVisitor() {
   if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return;   // v3.318 (vorher Wrapper in 73-patches): kein Besuch im Fokus, in der Pause oder bei Licht aus
-  const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
+  const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || (S.guests && S.guests.length) || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
   const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (S.visitN >= 2 || Math.random() > 0.04) return;
   S.visitN++; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
   const name = pick(VISITOR_NAMES); const fr = S.friends.find(x => x.name === name);

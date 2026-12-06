@@ -180,6 +180,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `45-arena-moves.js` | ARENA-RUNDENKAMPF Daten (Update 5): Status (`RK_STATUS`), Fähigkeiten je Rasse (`RK_MOVES`), Boss-Sets je Gegner-Aussehen (`RK_BOSS`), Item-Regeln (`RK_TOY_FX`, `RK_SPECIAL_FX`) |
 | `45-arena-rundenkampf.js` | ARENA-RUNDENKAMPF Logik (Update 5): Werte aus Eigenschaften, Runden/Status/Items/Boss-Phasen, Finale mit Freunden (Kamehameha), Menü (`rkStart`, `rkStep`, `rkDraw`, `rkFx`) |
 | `46-pet-extras-deco.js` | DEKO |
+| `46-freunde-besuch.js` | FREUNDE EINLADEN (v3.363, D1/D2): `guestInvite`, `guestSend`, `guestsLeave` (Port), Zeichnen `drawGuests` mit Mimik `guestFace`, Register `GUEST_MOMENTS` (gemeinsame Momente), `guestTap`, Freundebuch-Knopf `guestBtnHtml` |
 | `46-upgrades.js` | UPGRADES: 8 neue Upgrades (Pinnwand, Glöckchen, Serien-Schild, Tagebuch-Feder, Sprüche-Buch, Album-Deluxe, Kletterseil, Jukebox) mit Bildern; `upgUse` zählt Wirkung und meldet sie (`S.upgUse`) |
 | `50-quest-calendar-diary-stats.js` | QUEST-KALENDER (Planer + Rückblick) |
 | `51-steps-health.js` | SCHRITTZÄHLER (Health Connect) |

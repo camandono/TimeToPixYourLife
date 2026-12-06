@@ -4,6 +4,12 @@
 
 ---
 
+## v3.363 – Freunde einladen und gemeinsame Momente (06.12.2026)
+
+- **D1:** Im Freundebuch steht bei jedem Freund „Einladen“. Er kommt ins Display und bleibt bis 21 Uhr. Wer nach 19 Uhr einlädt, hat ihn bis zum nächsten Abend. Höchstens zwei Freunde gleichzeitig, nur drinnen. Die Gäste schauen, blinzeln, lachen und winken, lösen aber selbst nichts aus. Antippen: Der Freund winkt zurück. „Nach Hause“ schickt ihn heim. Geht das Pixelmon durch den Magischen Port hinaus, gehen die Freunde nach Hause. Freunde sind nie traurig.
+- **D2:** Ab und zu haben Pixelmon und Gast einen kurzen gemeinsamen Moment: Herzchen, Jubeln, Abklatschen, Kichern oder Winken. Das gibt höchstens fünfmal am Tag +2 Laune, sonst ändert sich nichts.
+- Solange Gäste da sind, kommt kein zufälliger Besuch dazu.
+
 ## v3.362 – Port: Schild statt Sanduhr, echter Eintritt; PXY-Auswahlfenster; Belohnungen-Link (06.12.2026)
 
 - **I1:** Eintritt in den Magischen Port wirkt echter. Das Pixelmon steht jetzt vor dem Port und verschwindet beim Einsaugen in der Port-Öffnung. Vorher lief es erst dahinter und sprang beim Einsaugen plötzlich nach vorn.

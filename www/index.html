@@ -2427,6 +2427,11 @@ body.pxymode .kscat{border-radius:12px;border-width:2px}
   .trstage{display:flex;justify-content:center}.trstage canvas{width:auto;height:44vh;max-width:100%}
   .exgrid{grid-template-columns:1fr 1fr}
 }
+
+/* v3.363 (Sammelauftrag D1): Einladen im Freundebuch */
+.shopit .gbtn{margin-top:6px;min-height:44px;width:100%;padding:4px 2px;font-family:var(--pf)!important;font-size:7px!important;line-height:1.3;letter-spacing:0}
+.shopit .gbtn[aria-disabled=true]{opacity:.45}
+.shopit .gstate{display:block;margin-top:4px;font-family:var(--pf);font-size:7px;line-height:1.4;color:#1f7a3a}
 /* Auswahl-Kacheln im Foto-Dialog (Pose, Position, Pixel-Stil): gleiche Farbe, klar getrennt, aktive Kachel gefüllt */
 .pickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .pickgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -7675,7 +7680,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.362';
+const APP_VERSION = '3.363';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -11887,12 +11892,12 @@ function defaultState() {
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, questDesign: 'pixel', saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', pxyShell: 'graphit', pxyBg: 'none', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
-    gameStats: {}, gameDaily: null, stamina: {v: 0, day: '', done: [], last: ''}, saga: sagaDefault(), stk: {own: {}, egg: [], console: [], pxy: []}, ui: {tab: 'pet', shopGrp: 'food', shopLast: {}, shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
+    gameStats: {}, gameDaily: null, stamina: {v: 0, day: '', done: [], last: ''}, guests: [], guestFun: {d: '', n: 0}, saga: sagaDefault(), stk: {own: {}, egg: [], console: [], pxy: []}, ui: {tab: 'pet', shopGrp: 'food', shopLast: {}, shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
    Ein unlesbarer Stand wird NIE einfach überschrieben: er wird vorher unter KEY+'_corrupt' gerettet. */
-const SCHEMA_V = 12; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
+const SCHEMA_V = 13; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
 /* Einmalige Umbauten für alte Spielstände. Jeder Eintrag läuft genau einmal pro Spielstand (schema < v).
    Beispiel:  {v: 2, name: 'Quest-Feld umbenannt', run: s => s.habits.forEach(h => { h.xx = h.yy; })} */
 const MIGRATIONS = [
@@ -11944,6 +11949,9 @@ const MIGRATIONS = [
   {v: 12, name: 'Kampfschule: gelernte Attacken, Arena-Set, Ausdauer (Sammelauftrag Welle 5)', run: st => { // v3.355
     const p = st.pet; if (p && typeof p === 'object') { if (!p.atk || typeof p.atk !== 'object') p.atk = {}; if (!p.atkDay || typeof p.atkDay !== 'object') p.atkDay = {day: '', n: {}}; if (!Array.isArray(p.rkSet)) p.rkSet = null; }
     if (!st.stamina || typeof st.stamina !== 'object') st.stamina = {v: 0, day: '', done: [], last: ''};
+  }},
+  {v: 13, name: 'Freunde einladen (Sammelauftrag D1/D2)', run: st => { // v3.363
+    if (!Array.isArray(st.guests)) st.guests = []; if (!st.guestFun || typeof st.guestFun !== 'object') st.guestFun = {d: '', n: 0};
   }}
 ];
 /* v3.323: Spielstand der Retro-PC-Story (docs/26-story-konzept.md). NICHT S.story – das gehört zum Story-Buch (stState). */
@@ -12591,6 +12599,7 @@ function onLcdDown(pt) {
   if (S.petPause) { toast('⏸ Pausiert – Pause beenden, um zu spielen.'); return; }
   if ((p.sleeping || p.lightOff) && onPet(pt, petPos())) { tryWake(); return; }
   if (S.visitor && Math.abs(pt.x - 12) < 9 && pt.y > 30) return greetVisitor();
+  if (typeof guestTap === 'function' && guestTap(pt)) return;   // v3.363 (D1): eingeladene Freunde winken zurück
   if (onPet(pt, petPos())) { doPet(); if (Math.random() < .18) petSayFrom(Math.random() < .3 ? S.pet.line : 'tap', true); }
 }
 const CLEAN_SPOT_HP = 45, CLEAN_MIN_WORK = 260;   // v3.282: Aushalten je Fleck · Mindest-Rubbelarbeit (Strecke × Kraft) fürs ganze Bad
@@ -12753,6 +12762,7 @@ function render() {
     if (p.stage > 0 && !(p.sleeping || p.lightOff) && ((anim && anim.type === 'bday') || (typeof isBirthday === 'function' && isBirthday(p)))) drawPartyHat(ctx, ox, headTop, at, anim && anim.type === 'bday');
     if (anim && anim.type === 'bday') for (let i = 0; i < 14; i++) P(ctx, (i * 13 + FRAME * (i % 3 + 1)) % W, 9 + (i * 7 + FRAME * 2) % 48, ['#ff5ca8', '#ffe14f', '#5ce1e6', '#3fbf55'][i % 4]);
     if (S.visitor) drawVisitor(ctx);
+    if (S.guests && S.guests.length && typeof drawGuests === 'function') drawGuests(ctx, ox, oy, g, headTop);   // v3.363 (D1/D2)
     if (anim && anim.type === 'grad') drawGradFx(ctx, ox, oy, g, at);
     if (anim && anim.type === 'sparkle') for (let i = 0; i < 8; i++) { const a = FRAME / 3 + i; P(ctx, ox + Math.cos(a) * (g.brx + 4), oy + (g.top + g.bottom) / 2 + Math.sin(a) * ((g.bottom - g.top) / 2 + 2), '#ffe14f'); }
     if (anim && anim.type === 'evolve') { for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28 + at * 3; P(ctx, ox + Math.cos(a) * (g.brx + 8), oy + (g.top + g.bottom) / 2 + Math.sin(a) * ((g.bottom - g.top) / 2 + 5), i % 2 ? '#ffe14f' : '#ffffff'); } }
@@ -15530,6 +15540,102 @@ function slipModal(f) {
 }
 let sosTimer = 0;
 
+/* ================= FREUNDE EINLADEN (v3.363, Sammelauftrag D1/D2) =================
+   D1: Im Freundebuch lädst du einen bereits getroffenen Freund ein. Er kommt ins Display (nur Zimmer/Konsole, nie draußen) und bleibt
+       bis zum Abend (GUEST_EVENING Uhr; wer nach GUEST_EVENING-2 einlädt, hat ihn bis zum nächsten Abend). Höchstens GUEST_MAX gleichzeitig.
+       Er hat Mimik und Gestik (schaut, blinzelt, lacht, winkt), löst aber selbst keine Animationen aus. Antippen = er winkt zurück.
+       Geht das Pixelmon durch den Magischen Port hinaus, geht der Freund nach Hause (guestsLeave('port') aus walkStart).
+       Freunde werden nie traurig und gehen nie wegen verpasster Tage (docs/11, Motivation ohne Druck).
+   D2: Ab und zu (GUEST_MOMENT_MS) ein kurzer gemeinsamer Moment aus dem Register GUEST_MOMENTS. Einzige Wirkung: Laune +2, höchstens
+       GUEST_FUN_MAX-mal am Tag (S.guestFun). Kein anderer Spielstand ändert sich.
+   Spielstand: S.guests = [{id (Freund), until, at}], S.guestFun = {d, n}. Laufzeit (Mimik, Moment) nur in _gs. */
+const GUEST_MAX = 2, GUEST_EVENING = 21, GUEST_MOMENT_MS = [28000, 55000], GUEST_FUN_MAX = 5;
+const GUEST_SLOTS = [12, 68];
+/* Register der gemeinsamen Momente: dur (s), mood/arms von Gast und Pixelmon, fx = was dazwischen gezeichnet wird, petAnim = Engine-Geste */
+const GUEST_MOMENTS = {
+  herz: { dur: 2.6, mood: 'happy', fx: 'hearts', petAnim: 'happy', say: ['hat dich lieb', 'kuschelt kurz'] },
+  jubel: { dur: 2.0, mood: 'happy', arms: true, jump: true, fx: 'stars', petAnim: 'happy', say: ['jubelt mit', 'freut sich mit'] },
+  abklatschen: { dur: 1.6, mood: 'surprised', arms: true, fx: 'clap', say: ['klatscht ab'] },
+  kichern: { dur: 2.4, mood: 'happy', fx: 'notes', say: ['kichert', 'lacht mit'] },
+  winken: { dur: 1.8, mood: 'happy', arms: true, fx: null, say: ['winkt'] },
+};
+const _gs = { next: 0, cur: null, face: {} };
+function guestUntil(t = now()) { const d = new Date(t), e = new Date(t); e.setHours(GUEST_EVENING, 0, 0, 0); if (d.getHours() >= GUEST_EVENING - 2) e.setDate(e.getDate() + 1); return +e; }
+function guestList() { if (!Array.isArray(S.guests)) S.guests = []; const t = now(); S.guests = S.guests.filter(g => g && g.until > t && (S.friends || []).some(f => f.id === g.id)); return S.guests; }
+const guestFriend = g => (S.friends || []).find(f => f.id === g.id);
+const guestIs = id => guestList().some(g => g.id === id);
+function guestBlock() {   // Grund, warum gerade niemand eingeladen werden kann (oder '')
+  const p = S.pet; if (!p || p.dead || p.stage === 0) return 'Erst wenn dein Pixelmon geschlüpft ist.';
+  if (S.walk) return 'Dein Pixelmon ist gerade draußen. Freunde kommen nur ins Zimmer.';
+  if (S.trip) return 'Dein Pixelmon ist gerade auf Reisen.';
+  if (guestList().length >= GUEST_MAX) return `Höchstens ${GUEST_MAX} Freunde gleichzeitig.`;
+  return '';
+}
+function guestInvite(id) {
+  const f = (S.friends || []).find(x => x.id === id); if (!f || guestIs(id)) return false; const why = guestBlock(); if (why) { sfx('no'); toast(why); return false; }
+  S.visitor = null; guestList().push({ id, until: guestUntil(), at: now() }); _gs.next = performance.now() + 6000; sfx('call');
+  track('guest', { name: f.name }); save(); toast(`${esc(f.name)} kommt zu Besuch und bleibt bis heute Abend.`, 3200); return true;
+}
+function guestSend(id) { const f = (S.friends || []).find(x => x.id === id); S.guests = guestList().filter(g => g.id !== id); save(); if (f) toast(`${esc(f.name)} geht nach Hause. Bis bald!`, 2400); }
+function guestsLeave(why) {
+  const L = guestList(); if (!L.length) return 0; const names = L.map(g => (guestFriend(g) || {}).name).filter(Boolean);
+  S.guests = []; _gs.cur = null; save();
+  if (names.length) toast(`${names.map(esc).join(' und ')} ${names.length > 1 ? 'gehen' : 'geht'} nach Hause${why === 'port' ? ' – dein Pixelmon ist ja draußen' : ''}. Bis bald!`, 3200);
+  return names.length;
+}
+/* Mimik/Gestik: je Gast ein ruhiger Wechsel, der nichts auslöst */
+function guestFace(g, i, t) {
+  const F = _gs.face[g.id] || (_gs.face[g.id] = { until: 0, mood: 'idle', arms: false, look: 0 });
+  if (t > F.until) { const r = Math.random(); F.mood = r < .45 ? 'happy' : r < .75 ? 'idle' : r < .9 ? 'surprised' : 'sleep'; F.arms = Math.random() < .15; F.look = Math.random() < .5 ? 1 : 0; F.until = t + (F.mood === 'sleep' ? 260 : 1800 + Math.random() * 2600); }
+  return F;
+}
+function guestMomentTick(t, n) {
+  const p = S.pet; if (_gs.cur && t > _gs.cur.end) _gs.cur = null; if (_gs.cur || !n) return;
+  if (!_gs.next) _gs.next = t + rint(...GUEST_MOMENT_MS); if (t < _gs.next) return; _gs.next = t + rint(...GUEST_MOMENT_MS);
+  if (!p || p.sleeping || p.lightOff || mode !== 'normal' || anim || document.hidden || (typeof pixelWorldPaused === 'function' && pixelWorldPaused())) return;
+  const id = pick(Object.keys(GUEST_MOMENTS)), M = GUEST_MOMENTS[id], gi = rint(0, n - 1); _gs.cur = { id, gi, t0: t, end: t + M.dur * 1000 };
+  if (M.petAnim) anim = { type: M.petAnim, t0: now() };
+  const k = dkey(); if (!S.guestFun || S.guestFun.d !== k) S.guestFun = { d: k, n: 0 };
+  if (S.guestFun.n < GUEST_FUN_MAX) { S.guestFun.n++; p.st.fun = clamp(p.st.fun + 2, 0, 100); }
+  if (typeof sfx === 'function') sfx(id === 'abklatschen' ? 'pop' : 'sel');
+}
+function drawGuests(ctx, ox, oy, pg, headTop) {
+  try {
+    const L = guestList(); if (!L.length) return; const t = performance.now(), p = S.pet; if (S.walk || S.trip || !p) return;
+    guestMomentTick(t, L.length); const C = _gs.cur, M = C ? GUEST_MOMENTS[C.id] : null, e = C ? (t - C.t0) / (C.end - C.t0) : 0;
+    L.slice(0, GUEST_MAX).forEach((g, i) => {
+      const f = guestFriend(g); if (!f) return; let x = GUEST_SLOTS[i]; if (Math.abs(x - ox) < 14) x = ox < 40 ? Math.min(72, ox + 22) : Math.max(8, ox - 22);
+      const F = guestFace(g, i, t), inM = M && C.gi === i, mood = inM ? M.mood : F.mood, arms = inM ? !!M.arms : F.arms || (_gs.wave && _gs.wave.id === g.id && t < _gs.wave.end);
+      const m = buildMonster(f.line, Math.min(f.stage, 3), { mood, frame: FRAME, look: { col: f.col }, armsUp: arms, step: false, blink: mood === 'sleep' });
+      const jump = inM && M.jump ? Math.round(Math.abs(Math.sin(e * Math.PI * 3)) * 4) : 0, by = GROUND - m.geo.bottom - jump - (FRAME % 16 < 8 ? 0 : 1);
+      drawPet(ctx, m, x, by, {}, FRAME);
+      if (inM && M.fx) guestFx(ctx, M.fx, x, by + m.geo.top, ox, headTop, e);
+    });
+  } catch (er) { logErr('guest:draw', er); }
+}
+function guestFx(ctx, fx, gx, gy, px, py, e) {
+  const mx = Math.round((gx + px) / 2), my = Math.min(gy, py) - 4;
+  if (fx === 'hearts') for (let i = 0; i < 3; i++) drawMiniHeart(ctx, mx - 6 + i * 5, my - Math.round(((e * 14) + i * 4) % 12));
+  else if (fx === 'stars') for (let i = 0; i < 8; i++) { const a = i * .8 + e * 6; P(ctx, Math.round(mx + Math.cos(a) * (6 + e * 10)), Math.round(my + Math.sin(a) * 4), ['#ffe14f', '#ff5ca8', '#5ce1e6'][i % 3]); }
+  else if (fx === 'clap') { if (e > .35 && e < .7) { const c = '#ffe14f'; P(ctx, mx, my, '#ffffff'); [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [2, -2]].forEach(([dx, dy]) => P(ctx, mx + dx, my + dy, c)); } }
+  else if (fx === 'notes') for (let i = 0; i < 2; i++) { const nx = gx + 4 + i * 4, ny = gy - 3 - Math.round((e * 10 + i * 3) % 8); R(ctx, nx, ny, 1, 3, '#9b6bff'); R(ctx, nx - 1, ny + 2, 2, 1, '#9b6bff'); P(ctx, nx + 1, ny, '#9b6bff'); }
+}
+function guestTap(pt) {
+  const L = guestList(); if (!L.length || pt.y < 30) return false; const ox = typeof petPos === 'function' ? petPos().x : 40;
+  for (let i = 0; i < Math.min(L.length, GUEST_MAX); i++) { let x = GUEST_SLOTS[i]; if (Math.abs(x - ox) < 14) x = ox < 40 ? Math.min(72, ox + 22) : Math.max(8, ox - 22);
+    if (Math.abs(pt.x - x) <= 8) { const f = guestFriend(L[i]); _gs.wave = { id: L[i].id, end: performance.now() + 1400 }; sfx('sel'); if (f) toast(`${esc(f.name)} winkt dir zu.`, 1600); return true; } }
+  return false;
+}
+/* Freundebuch-Knopf je Freund (72-patches: friendsModal) */
+function guestBtnHtml(f) {
+  if (guestIs(f.id)) { const g = guestList().find(x => x.id === f.id); return `<span class="gstate">Zu Besuch bis ${new Date(g.until).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</span><button type="button" class="btn sm gbtn" data-gsend="${f.id}">Nach Hause</button>`; }
+  const why = guestBlock(); return `<button type="button" class="btn sm gbtn${why ? '' : ' pri'}" data-ginv="${f.id}"${why ? ` aria-disabled="true" title="${esc(why)}"` : ''}>Einladen</button>`;
+}
+function guestBind(body, re) {
+  body.querySelectorAll('[data-ginv]').forEach(b => b.onclick = () => { if (guestInvite(b.dataset.ginv)) re(); });
+  body.querySelectorAll('[data-gsend]').forEach(b => b.onclick = () => { guestSend(b.dataset.gsend); re(); });
+}
+FAQ.push(['Kann ich Freunde einladen?', `Ja. Im Freundebuch steht bei jedem Freund, den dein Pixelmon schon getroffen hat, „Einladen“. Er kommt ins Display und bleibt bis zum Abend, höchstens ${GUEST_MAX} gleichzeitig. Ab und zu haben die beiden einen kleinen gemeinsamen Moment. Geht dein Pixelmon durch den Magischen Port hinaus, gehen die Freunde nach Hause. Freunde sind nie traurig, wenn du keine Zeit hast.`]);
 /* ================= DEKO ================= */
 function drawDecoItem(ctx, id, f, night) {
   const b = new PixBuf();
@@ -15687,7 +15793,7 @@ function drawNeedFx(ctx, p, nd, ox, oy, g, headTop) {
 const VISITOR_NAMES = ['Pipo', 'Mochi', 'Kiki', 'Bolt', 'Nori', 'Fizz', 'Lumi', 'Toto', 'Rexi', 'Mimi', 'Zuzu', 'Pixi', 'Bobo', 'Neko', 'Yumi', 'Kobi', 'Tako', 'Puffi', 'Momo', 'Sprotti'];
 function maybeVisitor() {
   if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return;   // v3.318 (vorher Wrapper in 73-patches): kein Besuch im Fokus, in der Pause oder bei Licht aus
-  const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
+  const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || (S.guests && S.guests.length) || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
   const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (S.visitN >= 2 || Math.random() > 0.04) return;
   S.visitN++; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
   const name = pick(VISITOR_NAMES); const fr = S.friends.find(x => x.name === name);
@@ -19924,6 +20030,7 @@ function walkStart() {
   if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
   const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
+  if (typeof guestsLeave === 'function') guestsLeave('port');   // v3.363 (D1, Andi): geht das Pixelmon durch den Port, gehen eingeladene Freunde nach Hause
   closeModal(); anim = null; S.walk = { start: now(), dur: typeof stamWalkMs === 'function' ? stamWalkMs() : WALK_CFG.dur };   // v3.359: + Ausdauer (61-ausdauer.js)
   _wk = { phase: here ? 'door' : 'out', t0: performance.now() }; sfx('bling'); save();
   if (here) renderView(); else walkOverlayStart(null, true);
@@ -30513,12 +30620,13 @@ function petBookAdd(id) { S.petBook = S.petBook || {}; const e = S.petBook[id] |
 function friendsModal() {
   S.petBook = S.petBook || {}; if (S.companion && COMPANIONS[S.companion.id] && !S.petBook[S.companion.id]) petBookAdd(S.companion.id);
   const pb = S.petBook, ids = Object.keys(COMPANIONS), got = ids.filter(id => pb[id]).length, cur = typeof compActive === 'function' ? compActive() : null;
-  const fr = S.friends.length ? `<div class="grid3">${S.friends.map(f => `<div class="shopit">${icMon(f.line, Math.min(f.stage, 6), false, 56, 'happy', {col: f.col})}<b>${esc(f.name)}</b><span class="muted" style="font-size:13px">${f.visits}× zu Besuch<br>seit ${deDate(f.met)}</span></div>`).join('')}</div>` : '<p class="muted">Noch keine Freunde. Manchmal kommt jemand zu Besuch, wenn du auf der Pixelmonster-Seite bist – tipp ihn dann auf dem Display an!</p>';
+  const fr = S.friends.length ? `<div class="grid3">${S.friends.map(f => `<div class="shopit">${icMon(f.line, Math.min(f.stage, 6), false, 56, 'happy', {col: f.col})}<b>${esc(f.name)}</b><span class="muted" style="font-size:13px">${f.visits}× zu Besuch<br>seit ${deDate(f.met)}</span>${typeof guestBtnHtml === 'function' ? guestBtnHtml(f) : ''}</div>`).join('')}</div>` : '<p class="muted">Noch keine Freunde. Manchmal kommt jemand zu Besuch, wenn du auf der Pixelmonster-Seite bist – tipp ihn dann auf dem Display an!</p>';
   const pets = `<div class="grid3">${ids.map(id => { const C = COMPANIONS[id], T = TRIPS.find(t => t.id === id), e = pb[id];
     return e ? `<div class="shopit petcard ${cur && cur.id === id ? 'here' : ''}">${compImg(id, 48)}<b>${esc(C.n)}</b><span class="muted" style="font-size:13px">${esc(C.k)} · ${esc(T ? T.name : '')}<br>${e.n}× dabei · seit ${deDate(e.first)}</span>${cur && cur.id === id ? `<span class="pethere">GERADE DA · ${compHours()}</span>` : ''}</div>`
       : `<div class="shopit petcard miss">${compImg(id, 48)}<b>???</b><span class="muted" style="font-size:13px">Ausflug: ${esc(T ? T.name : '?')}</span></div>`; }).join('')}</div>`;
   const bb = bossBookList(); const bosses = bb.length ? `<div class="grid3">${bb.map(e => `<div class="shopit bosscard">${icFoe(e.look, 48)}<b>${esc(e.name)}</b><span class="muted" style="font-size:13px">${e.addict ? `${e.best} Tage geschafft` : `Level ${e.lvl}${e.wins > 1 ? ` · ${e.wins}× besiegt` : ''}`}<br>zuletzt ${deDate(e.last)}</span></div>`).join('')}</div>` : '<p class="muted">Noch kein Boss besiegt. Besiegte Gewohnheits-Bosse und Sucht-Monster tauchen hier auf.</p>';
-  openModal(`Freundebuch (${S.friends.length + got + bb.length})`, `<h4 class="sub">Freunde (${S.friends.length})</h4>${fr}<h4 class="sub">Besiegte Bosse (${bb.length})</h4>${bosses}<h4 class="sub">Haustiere vom Ausflug (${got}/${ids.length})</h4><p class="muted" style="margin-top:0">Nach jedem Ausflug kommt für 24 Stunden ein Haustier mit – jedes Ziel hat sein eigenes.</p>${pets}`);
+  const gb = openModal(`Freundebuch (${S.friends.length + got + bb.length})`, `<h4 class="sub">Freunde (${S.friends.length})</h4>${S.friends.length ? `<p class="muted" style="margin-top:0">Lade bis zu ${typeof GUEST_MAX !== 'undefined' ? GUEST_MAX : 2} Freunde ins Zimmer ein – sie bleiben bis zum Abend.</p>` : ''}${fr}<h4 class="sub">Besiegte Bosse (${bb.length})</h4>${bosses}<h4 class="sub">Haustiere vom Ausflug (${got}/${ids.length})</h4><p class="muted" style="margin-top:0">Nach jedem Ausflug kommt für 24 Stunden ein Haustier mit – jedes Ziel hat sein eigenes.</p>${pets}`);
+  if (typeof guestBind === 'function') guestBind(gb, () => { const y = (gb.closest('.sheet') || gb).scrollTop; friendsModal(); const sh = $('#modalRoot .sheet'); if (sh) sh.scrollTop = y; });   // v3.363 (D1): Einladen / Nach Hause
 }
 
 // ===== v3.27: Auszeit-Impuls – während das Pixelmonster verreist, gönnst du dir auch eine kleine Pause =====
