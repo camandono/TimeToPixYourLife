@@ -7723,7 +7723,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.368';
+const APP_VERSION = '3.369';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;

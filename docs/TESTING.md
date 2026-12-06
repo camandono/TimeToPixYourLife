@@ -87,6 +87,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 06.12. 15:53 | v3.366 | `npm run verify` | tests/tagebuch-welle7.test.js (4 Tests: Vollbild, Ruhe, Blättern/Woche/Springen/Wischen, mehrere Bilder + Sicherung); tagebuch.test.js und tagebuch-v2.test.js an dfull/diaryPhx angepasst. |
 | 06.12. 16:11 | v3.367 | `npm run verify` | tests/flackern-k1.test.js (5 Tests: Display-Ruhe, Neubau nur bei Änderung, Canvas-Vorschau, Vorschau bei reduzierter Bewegung, Holzpferd) |
 | 06.12. 16:18 | v3.368 | `npm run verify` | keine neuen Tests (nur Doku); volle Suite zur Sicherheit |
+| 06.12. 17:09 | v3.369 | `npm run verify` | keine neuen Tests (nur Doku) |
 | 06.12. 05:10 | v3.346 | `npm run verify` | 663/663 grün (nur Grafik der Feder; per Screenshot geprüft) |
 | 05.12. 21:30 | v3.345 | `npm run verify` | 663/663 grün (+1 PXY-Leiste/Symbole/Anzeigen; PXY-Name und Reihenfolge) |
 | 05.12. 20:10 | v3.344 | `npm run verify` | 662/662 grün (+6 `pxy-design.test.js`: introwait, pxypet, PXY-Design, Migration v10, Clean-Fenster) |

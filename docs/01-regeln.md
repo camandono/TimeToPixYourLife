@@ -114,6 +114,8 @@
 6. Versionsnummer erhöhen: `APP_VERSION` in `src/js/01-runtime.js` (der APK-Bau liest sie von dort).
 7. Kurzen Eintrag unter „Neu in vX.Y“ im Changelog (`docs/08-changelog.md`) ergänzen.
 8. Bei DEV-Animationen zusätzlich: LCD-/Scroll-Verhalten, dynamische Monsterposition, Pixelstil, Exklusivität, vollständiges Cleanup prüfen. Scrollen niemals sperren. Vollbild-Leinwände als `position:fixed; inset:0; width:100%; height:100%` anlegen (nicht `100vw/100vh`) und die Größe jeden Frame mit `innerWidth/innerHeight` abgleichen (`docs/02-architektur.md`).
+9. **Benutzerfreundlichkeit:** jede Änderung gegen `docs/28-benutzerfreundlichkeit.md` prüfen (44-px-Tippflächen, reduzierte Bewegung, Ei/Konsole/PXY, Querformat, PXY-Look, keine Emojis in der Pixelwelt).
+10. **Bei neuen oder geänderten Fenstern:** Abschnitt 11 „Fenster dürfen nicht springen“ durchgehen (Antippen, Reiter wechseln, Bereich auf-/zuklappen, Neu-Aufbau, Hoch- und Querformat).
 
 ## 7. Pixelmon-Animationen und -Reaktionen
 
@@ -152,6 +154,30 @@ Vor dem Schreiben neuer UI-Texte oder Kommentare prüfen, welcher Begriff passt:
 | Geräte-Hülle | Gehäuse | `Gehäuse`, `Device` | `Bezel` = Rahmen um das Display |
 
 **Regel:** Funktionennamen (`grantHabit`, `damageFoe`, `petSay` …) und Test-Namen werden nicht umbenannt – sie sind öffentliche API. Nur UI-Texte, Kommentare und Dokumentation werden vereinheitlicht.
+
+## 11. Fenster dürfen nicht springen (verbindlich, Andi 06.12.2026)
+
+Andi sieht immer wieder, dass sich ein Fenster beim Bedienen in der Größe ändert oder springt. Das passiert fast jedes Mal neu, wenn ein Fenster dazukommt oder umgebaut wird. Deshalb gilt diese Regel bei **jedem** neuen oder geänderten Fenster.
+
+**Warum es so leicht passiert:** Ein Fenster (`.sheet`, `20-readable-layout.css`) hat keine feste Höhe. Es ist so hoch wie sein Inhalt (höchstens 90 % des Bildschirms) und steht unten am Bildschirmrand. Wird der Inhalt höher oder niedriger, wandert die **Oberkante** mit – für Andi „springt“ das Fenster.
+
+**Typische Ursachen (alle schon vorgekommen):**
+1. **Inhalt neu aufbauen statt umschalten:** Fenster bei jedem Tipp mit `openModal`/`innerHTML` komplett neu zeichnen. Besser: nur die Markierung umsetzen (`classList.toggle('on')`), wie in Gerät & Design (v3.348, `dsFold`).
+2. **Reiter/Unterseiten mit unterschiedlicher Höhe:** Reiter A ist kurz, Reiter B lang → Fenster wächst und schrumpft. Lösung: gemeinsame Mindesthöhe für den Inhaltsbereich (`min-height`) oder alle Reiter gleich hoch anlegen.
+3. **Elemente, die erst später erscheinen:** Zähler, Etiketten, Hinweise, Fehlermeldungen, die bei 0 fehlen und dann dazukommen. Lösung: Platz immer freihalten (unsichtbar statt weg, feste Mindestbreite/-höhe), wie „N GEWÄHLT“ im Start-Fenster.
+4. **Bilder und Vorschauen ohne feste Größe:** `<img>` bekommt erst nach dem Laden seine Höhe. Lösung: Größe vorgeben (`width`/`height` oder `aspect-ratio`) oder ein Canvas direkt einsetzen (v3.367, Geräte-Vorschau).
+5. **Messen nach dem Umbau:** Lage oder Scroll-Stand erst messen, nachdem Klassen/Schrift schon geändert sind (v3.344: Schriftklasse `rd`). Immer **vorher** messen, dann ändern, dann zurücksetzen.
+6. **Schrift wechselt:** Klassen wie `rd` (lesbare Schrift) oder PXY-Stil ändern Zeilenhöhen. Beim Austausch des Inhalts dieselben Klassen sofort wieder setzen.
+7. **Auf-/Zuklappen:** ein aufklappender Bereich schiebt alles darunter weg – das ist gewollt. Aber: Der angetippte Kopf muss **unter dem Finger** bleiben (`modalAnchorGet`/`modalAnchorKeep` in `openModal`).
+8. **Querformat:** dort ist das Fenster niedriger; was im Hochformat passt, rutscht ins Scrollen. Immer auch im Querformat prüfen.
+
+**So prüfst du ein Fenster (vor dem Abgeben):**
+- Jeden Knopf, Schalter und Reiter im Fenster einmal antippen: Oberkante und angetippter Knopf bleiben an ihrer Stelle (Ausnahme: gewolltes Aufklappen, dann bleibt der Kopf unter dem Finger).
+- Fenster einmal ganz nach unten scrollen und dort etwas antippen: Scroll-Stand bleibt.
+- Hoch- und Querformat, Ei/Konsole und PXY-Modus.
+- Mit Playwright: Oberkante `document.querySelector('#modalRoot .sheet').getBoundingClientRect().top` vor und nach jedem Tipp vergleichen (Abweichung über 2 px = Fehler), Layout-Verschiebungen über `PerformanceObserver('layout-shift')` (Messskript-Muster siehe `docs/BUGFIX_HISTORY.md` B-009).
+
+**Wenn ein Fenster trotzdem springen muss** (z. B. Inhalt wird wirklich viel länger): lieber innerhalb des Fensters scrollen lassen, als die Fensterhöhe zu ändern.
 
 ## 10. Was du NICHT tun solltest
 
