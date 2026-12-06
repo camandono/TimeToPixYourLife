@@ -4,6 +4,14 @@
 
 ---
 
+## v3.349 – Sammelauftrag Welle 2: Aussehen, „Es ist geschlüpft“, Einrichtung, Onboarding (06.12.2026)
+
+- **H1:** Aussehen & Outfit hat drei eigens gestaltete Reiter: Monster (Name, Farben, Muster, lila), Klamotten (Outfit-Teile, pink), Zimmer (gelb). Je Reiter Symbol, Name und Kurzinfo; auf schmalen Handys Symbol über dem Namen.
+- **H4:** Muster-Leiste lesbar: sechs kleine Knöpfe mit gezeichneter Muster-Vorschau (CSS, kein Emoji) und Namen in normaler Schrift, eine Reihe. Farbkasten bei Körper- und Augenfarbe sitzt ganz rechts direkt vor dem Pfeil – gleich im Schlüpf-Fenster und in Aussehen & Outfit.
+- **H2/H3:** Einrichtung und Onboarding ohne Scrollen (geprüft 390×844 und 360×740): Ei-Auswahl als kleines Raster mit Beschreibungszeile und Bestätigen; Profil mit Name/Geburtstag nebeneinander und Schlafzeiten in einer Zeile; Quest-Auswahl in zwei Ebenen (3×3-Kategorien, dann 8 Vorlagen mit Zurück, Fenster wird nur einmal geöffnet); Erinnerungen und Freigaben sachlich wie System-Einstellungen (Zeilen mit Symbol-Kachel, Uhrzeit und Schalter bzw. „Erlauben“). Neue Datei `src/css/68-einrichtung.css`.
+- **Shop (Andi-Rückmeldung zu Welle 1):** Keine großen Obergruppen-Karten mehr – alle Bereiche als kleine farbige Knöpfe sofort sichtbar, unter einer schmalen Überschrift je Obergruppe.
+- **F1:** Andi bestätigt: Die Knöpfe im Shop gingen nicht; durch den Umzug nach Gerät & Design behoben.
+
 ## v3.348 – Welle 1: Shop und Gerät & Design (06.12.2026)
 
 - **Shop = reiner Shop (F8):** drei Obergruppen über den Bereichen: **Pixelmon** (Essen, Spielzeug, Outfit, Spezial), **Zuhause & Gerät** (Zuhause, Deko, Upgrades, Gerät), **Belohnungen**. Der zuletzt gewählte Bereich je Obergruppe bleibt (`S.ui.shopLast`). In „Zuhause“ und „Gerät“ führt eine Karte nach Gerät & Design.

@@ -25,11 +25,13 @@ test('F8: Shop-Obergruppen decken jeden Bereich genau einmal ab, „Sticker“ i
   assert.ok(!groups.includes('sticker'), 'Sticker zog nach Gerät & Design');
   groups.forEach(g => assert.equal(sup.filter(x => x.grps.includes(g)).length, 1, g + ' genau einer Obergruppe zugeordnet'));
   a.ev(`S.ui.tab = 'shop'; S.ui.shopGrp = 'deco'; renderNav(); renderView(); null`);
-  assert.equal(J(a, `document.querySelector('#view .ssup.on').dataset.ssup`), 'home');
-  a.ev(`document.querySelector('#view [data-ssup="pet"]').click(); null`);
-  assert.equal(J(a, 'S.ui.shopGrp'), 'food', 'Obergruppe öffnet ihren ersten Bereich');
-  a.ev(`document.querySelector('#view [data-sg="outfit"]').click(); document.querySelector('#view [data-ssup="home"]').click(); document.querySelector('#view [data-ssup="pet"]').click(); null`);
-  assert.equal(J(a, 'S.ui.shopGrp'), 'outfit', 'zuletzt gewählter Bereich der Obergruppe bleibt');
+  /* v3.349 (Andi): alle Bereiche als kleine Knöpfe sofort sichtbar, nach Obergruppe geordnet – keine Karten zum Aufklappen */
+  assert.equal(J(a, `document.querySelectorAll('#view .shopcat').length`), 3, 'drei schmale Obergruppen-Zeilen');
+  assert.equal(J(a, `document.querySelectorAll('#view .shopcats [data-sg]').length`), groups.filter(g => g !== 'event').length, 'jeder Bereich direkt als Knopf');
+  assert.equal(J(a, `!!document.querySelector('#view [data-ssup], #view .ssup')`), false, 'keine großen Obergruppen-Karten mehr');
+  assert.equal(J(a, `document.querySelector('#view .shopcat-home [data-sg].on').dataset.sg`), 'deco');
+  a.ev(`document.querySelector('#view [data-sg="outfit"]').click(); null`);
+  assert.equal(J(a, 'S.ui.shopGrp'), 'outfit');
   a.ev(`S.ui.shopGrp = 'device'; renderView(); null`);
   assert.equal(J(a, `!!document.querySelector('#view .fwshop, #view .pbgshop, #view .stkintro')`), false, 'keine Gerät-Sachen mehr im Shop');
   assert.equal(J(a, `!!document.querySelector('#view [data-shopds]')`), true, 'Hinweis-Karte führt nach Gerät & Design');

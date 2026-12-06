@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.349 – Welle 2 (H1–H4)
+
+Look-Reiter dreigeteilt, `lookPatRow` neu, `.lkfold`-Pfeil ohne `margin-left:auto` (zwei Auto-Ränder hatten den Kasten mittig gesetzt). Onboarding: `eggModal`, `profileModal`, `starterQuests` (zwei Ebenen, Inhalt wird getauscht + `hydrate`), `askReminders`, `permModal` (PERMS jetzt `[id, icon, name, text, farbe]`). Alte `.permrow/.permfoot`-Optik entfällt im Fenster. Shop: `.shopsup` → `.shopcats`. Messung per Playwright: scrollHeight = clientHeight bei allen Einführungs-Fenstern außer „Es ist geschlüpft“ (E-40).
+
 ### W1 – Shop und Gerät & Design (v3.348)
 1. F1–F8 · 3. neu `src/js/84-geraet-design.js`, `src/css/68-geraet-design.css`, `tests/geraet-design.test.js`; geändert `80-view-shop.js` (`SHOP_SUPER`), `12-data-items.js`, `71-patches-v2.80.js` (Sticker je Gerät, `stkShopHtml`), `74-…` (`designSheet` entfernt, `pbgBack` 'design', Shop-Fotos raus), `75-…` (`ownStkProcess`, Verschieben), `43-view-pet.js` (`deviceMarkup` 5. Parameter), `84-view-settings.js`, `30-state.js` (v11), CSS `67-pxy-modus.css`
 4. Shop mischte Gerät-Sachen; G&D baute bei jeder Auswahl neu; PXY ohne Sticker; Rand pixelig.

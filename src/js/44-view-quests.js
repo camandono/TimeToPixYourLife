@@ -239,32 +239,41 @@ function stdQuestPick(cat0, onPick, onBack) {
   };
   draw();
 }
+/* v3.349 (Andi, H3): Zwei Ebenen statt langer Klappliste – erst ein 3×3-Raster der Kategorien, dann die 8 Vorlagen
+   der gewählten Kategorie mit „Zurück“. Das Fenster wird nur EINMAL geöffnet; beim Ebenenwechsel tauscht nur der Inhalt
+   (kein Neuaufbau, kein Springen). Auswahl bleibt über beide Ebenen erhalten. Kein Scrollen auf 360×740. */
 function starterQuests(fromOnboarding) {
-  const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name)); let _sqScroll = false;
+  const sel = new Set(); const have = new Set(S.habits.map(h => h.name)); let cat = null;
+  const cats = CATS.filter(c => PRESETS[c.id]);
+  const nIn = cid => PRESETS[cid].filter((q, i) => sel.has(cid + i)).length;
+  const okTxt = () => sel.size ? sel.size + (sel.size === 1 ? ' Quest übernehmen' : ' Quests übernehmen') : (fromOnboarding ? 'Später – überspringen' : 'Schließen');
+  const sub = p => p.mini ? 'Mini: ' + esc(p.mini) : (p.type === 'count' ? 'Zählen' : p.type === 'once' ? 'Einmalig' : p.days ? p.days.map(x => WD[x]).join(' ') : 'täglich');
+  const body = openModal('Quests auswählen', `<div id="sqin"></div>
+    <div class="obfoot sqfoot"><button class="btn" id="sqnew" type="button">＋ Eigene Quest</button><button class="btn pri grow" id="sqok" type="button">${okTxt()}</button></div>`, fromOnboarding ? obOnClose('quests') : null);
+  body.closest('.sheet').classList.add('obsheet', 'sqsheet');
+  const box = $('#sqin', body);
+  const grid = () => `<p class="obintro">Tippe eine Kategorie an. Jede trainiert eine Eigenschaft deines Pixelmonsters.</p>
+    <div class="sqgrid">${cats.map(c => { const n = nIn(c.id); return `<button class="sqcat" type="button" data-sqcat="${c.id}" style="--cc:${c.col}">${catIc(c, 26)}<b>${esc(c.short)}</b><small>${esc(c.trait)}</small><span class="sqn${n ? '' : ' off'}">${n}</span></button>`; }).join('')}</div>`;
+  const list = cid => { const c = CAT[cid]; return `<div class="sqhead" style="--cc:${c.col}"><button class="btn sqback" type="button" id="sqback" aria-label="Zurück zu den Kategorien">‹ Zurück</button>${catIc(c, 22)}<span class="grow"><b>${esc(c.name)}</b><small>trainiert ${esc(c.trait)}</small></span></div>
+    <div class="sqlist">${PRESETS[cid].map((p, i) => { const k = cid + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow sqrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" type="button" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><small>${dup ? 'Schon angelegt' : sub(p)}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>`; };
   const draw = () => {
-    const body = openModal('Quests auswählen', `<p>Jede Kategorie trainiert eine Eigenschaft deines Pixelmonsters.</p>
-      ${CATS.filter(c => PRESETS[c.id]).map(c => { const n = PRESETS[c.id].filter((p, i) => sel.has(c.id + i)).length; const isOpen = open === c.id; return `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-oc="${c.id}">${catIc(c, 26)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait} · ${c.desc}</small></span><span class="pill sqpill${n ? '' : ' off'}" style="background:#3fbf55">${n} GEWÄHLT</span><em>${isOpen ? '▾' : '▸'}</em></button>${isOpen ? `<div class="catbody">${PRESETS[c.id].map((p, i) => { const k = c.id + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><br><small>${dup ? 'Schon angelegt' : (p.mini ? 'Mini: ' + esc(p.mini) : '') + (p.type === 'count' ? ' · Zählen' : p.type === 'once' ? ' · Einmalig' : p.days ? ' · ' + p.days.map(x => WD[x]).join(' ') : ' · täglich')}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>` : ''}</div>`; }).join('')}
-      <div class="sticky-foot"><button class="btn" id="sqnew" style="margin-bottom:6px">＋ Eigene Quest erstellen</button><button class="btn pri" id="sqok">${sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen')}</button></div>`, fromOnboarding ? obOnClose('quests') : null); readable(body);
-    body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; _sqScroll = !!open; sfx('sel'); draw(); });
-    /* v3.289: Ein Tipp auf eine Vorlage baut das Fenster NICHT mehr neu auf (das war das Ruckeln/Springen): nur Haken, Zähler und Knopf werden umgeschaltet. */
-    body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
+    box.innerHTML = cat ? list(cat) : grid(); hydrate(box);
+    box.querySelectorAll('[data-sqcat]').forEach(b => b.onclick = () => { cat = b.dataset.sqcat; sfx('sel'); draw(); });
+    const bk = $('#sqback', box); if (bk) bk.onclick = () => { cat = null; sfx('sel'); draw(); };
+    box.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
       b.classList.toggle('on', on); const ck = b.querySelector('.chk'); if (ck) { ck.classList.toggle('on', on); ck.textContent = on ? '✓' : ''; }
-      const cid = k.replace(/\d+$/, ''), n = PRESETS[cid].filter((q, i) => sel.has(cid + i)).length, hd = body.querySelector(`[data-oc="${cid}"]`);
-      if (hd) { const pl = hd.querySelector('.sqpill'); if (pl) { pl.textContent = n + ' GEWÄHLT'; pl.classList.toggle('off', !n); } }   // v3.305: Etikett ist immer da (Platz reserviert) → Kopf wird nie höher/niedriger
-      const ok = $('#sqok', body); if (ok) ok.textContent = sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen'); });
-    const commit = () => sel.forEach(k => { const cat = k.replace(/\d+$/, ''), i = +k.slice(cat.length); const p = PRESETS[cat][i]; S.habits.push({id: uid(), name: p.t, cat, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
-    $('#sqok', body).onclick = () => {
-      commit();
-      closeModal(); save(); if (fromOnboarding) obNext('quests'); else afterChange();   // v3.275: Erststart → Gegner (feste Reihenfolge)
-    };
-    // Eigene Quest: schon angehakte Vorlagen werden übernommen, dann öffnet das normale „Neue Quest“-Fenster.
-    // Im Onboarding geht es danach (gespeichert oder abgebrochen) wie gewohnt mit den Gegnern weiter.
-    $('#sqnew', body).onclick = () => {
-      commit(); sel.clear(); save(); sfx('sel');
-      if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
-      else { afterChange(); habitModal(); }
-    };
-    const mb = $('#mbody'); if (mb && open && _sqScroll) { _sqScroll = false; const el = mb.querySelector(`[data-oc="${open}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }   // nur beim Aufklappen, nicht bei jedem Tipp
+      $('#sqok', body).textContent = okTxt(); });
+  };
+  const commit = () => sel.forEach(k => { const c = k.replace(/\d+$/, ''), i = +k.slice(c.length); const p = PRESETS[c][i]; S.habits.push({id: uid(), name: p.t, cat: c, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
+  $('#sqok', body).onclick = () => {
+    commit();
+    closeModal(); save(); if (fromOnboarding) obNext('quests'); else afterChange();   // v3.275: Erststart → Gegner (feste Reihenfolge)
+  };
+  // Eigene Quest: schon angehakte Vorlagen werden übernommen, dann öffnet das normale „Neue Quest“-Fenster.
+  $('#sqnew', body).onclick = () => {
+    commit(); sel.clear(); save(); sfx('sel');
+    if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
+    else { afterChange(); habitModal(); }
   };
   draw();
 }

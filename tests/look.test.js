@@ -21,7 +21,7 @@ test('Outfit und Farbe gelten sofort – ohne Speichern-Knopf', () => {
   const a = app();
   assert.equal(a.ev(`!!document.querySelector('#lsave')`), false, 'kein eigener Speichern-Knopf mehr');
   assert.match(a.ev(`document.querySelector('.lookauto').textContent`), /sofort gespeichert/);
-  a.ev(`document.querySelector('[data-eq=krone]').click(); null`);
+  a.ev(`document.querySelector('[data-ltab=outfit]').click(); document.querySelector('[data-eq=krone]').click(); null`);   // v3.349 (H1): Outfit-Teile im eigenen Reiter „Klamotten“
   assert.equal(J(a, 'S.pet.equip.head'), 'krone');
   a.ev(`foldSet('look_col', true); foldSet('look_eye', true); lookModal('monster'); null`); // v3.282: Farben sind eingeklappt
   a.ev(`document.querySelector('[data-lc]:not([data-lc=""])').click(); null`);
@@ -40,11 +40,11 @@ test('Zimmer: Hintergrund und Deko gelten sofort', () => {
 
 test('↺ Rückgängig stellt alles vom Öffnen wieder her, Schließen meldet „gespeichert“', () => {
   const a = app();
-  a.ev(`document.querySelector('[data-eq=krone]').click(); const n = document.querySelector('#lname'); n.value = 'Blitz'; n.onchange(); document.querySelector('[data-ltab=room]').click(); document.querySelector('[data-bg=bg_dojo]').click(); null`);
+  a.ev(`document.querySelector('[data-ltab=outfit]').click(); document.querySelector('[data-eq=krone]').click(); document.querySelector('[data-ltab=monster]').click(); const n = document.querySelector('#lname'); n.value = 'Blitz'; n.onchange(); document.querySelector('[data-ltab=room]').click(); document.querySelector('[data-bg=bg_dojo]').click(); null`);
   assert.equal(J(a, 'S.pet.name'), 'Blitz');
   a.ev(`document.querySelector('#lundo').click(); null`);
   assert.deepEqual(J(a, '[S.pet.equip.head || null, S.pet.name, S.settings.bg]'), [null, 'Funki', 'bg_zimmer']);
-  a.ev(`document.querySelector('[data-ltab=monster]').click(); document.querySelector('[data-eq=schal]').click(); closeModal(); null`);
+  a.ev(`document.querySelector('[data-ltab=outfit]').click(); document.querySelector('[data-eq=schal]').click(); closeModal(); null`);
   assert.equal(J(a, 'S.pet.equip.neck'), 'schal', 'bleibt nach dem Schließen');
   const lg = J(a, '__log'); assert.ok(lg.some(m => /Aussehen gespeichert/.test(m)));
   assert.equal(J(a, 'lookSnap'), null);

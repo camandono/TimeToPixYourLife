@@ -2985,6 +2985,133 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .cshell{animation:pxycdspin 6s linear infinite}
 @keyframes pxycdspin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .cshell{animation:none}}
+/* ================= v3.349 (Welle 2): Aussehen-Reiter, Muster-Leiste, Einrichtung & Onboarding ================= */
+
+/* H1 · Drei individuell gestaltete Reiter: Monster (lila), Klamotten (pink), Zimmer (gelb) */
+.looktabs.lt3{gap:6px}
+.looktabs.lt3 .lt{display:flex;align-items:center;gap:6px;min-height:52px;padding:6px 6px;text-align:left;font-family:var(--tf);background:#fff;border:3px solid #1a1030;box-shadow:3px 3px 0 #1a1030;position:relative;min-width:0}
+.looktabs.lt3 .lt .lti{flex:none;width:32px;height:32px;display:grid;place-items:center;background:var(--ltc2);border:2px solid #1a1030}
+.looktabs.lt3 .lt .lti canvas{width:26px;height:26px}
+.looktabs.lt3 .lt .ltx{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.looktabs.lt3 .lt .ltx b{font-family:var(--pf);font-size:8px;color:#1a1030;white-space:nowrap}
+.looktabs.lt3 .lt .ltx small{font-size:11px;color:#5a4a78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.looktabs.lt3 .lt-monster{--ltc:#7a5cff;--ltc2:#e8e0ff}
+.looktabs.lt3 .lt-outfit{--ltc:#ff4f9a;--ltc2:#ffe0ef}
+.looktabs.lt3 .lt-room{--ltc:#e8a400;--ltc2:#fff2c4}
+.looktabs.lt3 .lt{border-bottom:5px solid var(--ltc)}
+.looktabs.lt3 .lt.on{background:var(--ltc);box-shadow:3px 3px 0 #1a1030,inset 0 -3px 0 rgba(0,0,0,.25);transform:translate(1px,1px)}
+.looktabs.lt3 .lt.on .ltx b{color:#fff;text-shadow:1px 1px 0 #1a1030}
+.looktabs.lt3 .lt.on .ltx small{color:#fff}
+.looktabs.lt3 .lt.on .lti{background:#fff}
+@media (max-width:380px){.looktabs.lt3 .lt .ltx small{display:none}.looktabs.lt3 .lt{gap:4px;padding:6px 4px}.looktabs.lt3 .lt .lti{width:28px;height:28px}}
+
+/* H4 · Farbkasten ganz rechts direkt vor dem Pfeil – auf gleicher Höhe in allen Zeilen */
+.fsec.lkfold .fhead{flex-wrap:nowrap}
+.fsec.lkfold .fhead b{flex:1;min-width:0}
+.fsec.lkfold .fhead .lkdot{margin-left:auto;margin-right:0}
+.fsec.lkfold .fhead em{margin-left:0;width:14px;text-align:center;flex:none}
+
+/* H4 · Muster-Leiste: kleine Muster-Vorschau + lesbarer Name, eine Reihe, nichts abgeschnitten */
+.lkpat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 8px}
+.lkpat .lkp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:5px 2px;background:#fff;border:2px solid #1a1030;box-shadow:2px 2px 0 #1a1030;color:#1a1030;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:600;line-height:1.1;min-width:0}
+.lkpat .lkp span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lkpat .lkp.on{background:#7a5cff;color:#fff;box-shadow:inset 0 0 0 2px #fff,2px 2px 0 #1a1030}
+.lkpi{display:block;width:22px;height:16px;border:2px solid #1a1030;background:#ffcf6a}
+.lkp.on .lkpi{border-color:#fff}
+.lkpi-none{background:#ffcf6a}
+.lkpi-spots{background:radial-gradient(circle,#8a3a00 0 2px,transparent 2.5px) 0 0/8px 8px,#ffcf6a}
+.lkpi-stripes{background:repeating-linear-gradient(90deg,#ffcf6a 0 3px,#8a3a00 3px 5px)}
+.lkpi-stars{background:conic-gradient(from 45deg at 50% 50%,#8a3a00 0 25%,transparent 0 50%,#8a3a00 0 75%,transparent 0) 50% 50%/6px 6px no-repeat,linear-gradient(#8a3a00,#8a3a00) 50% 50%/2px 10px no-repeat,linear-gradient(#8a3a00,#8a3a00) 50% 50%/10px 2px no-repeat,#ffcf6a}
+.lkpi-hearts{background:radial-gradient(circle at 35% 40%,#e8336f 0 2px,transparent 2.5px),radial-gradient(circle at 65% 40%,#e8336f 0 2px,transparent 2.5px),conic-gradient(from 135deg at 50% 78%,#e8336f 0 25%,transparent 0) 0 0/100% 100%,#ffcf6a}
+.lkpi-blush{border-radius:0;background:radial-gradient(ellipse at 28% 60%,#ff7aa8 0 3px,transparent 3.5px),radial-gradient(ellipse at 72% 60%,#ff7aa8 0 3px,transparent 3.5px),#ffcf6a}
+@media (max-width:359px){.lkpat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* H2/H3 · Einrichtungs- und Onboarding-Fenster: kompakt, sachlich, ohne Scrollen */
+.sheet.obsheet{max-height:calc(100dvh - 24px)}
+.obsheet .obintro{margin:0 0 10px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.4;color:var(--ink)}
+.obsheet .obnote{margin:6px 0 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;line-height:1.35;color:var(--muted)}
+.obfoot{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+.obfoot .btn{min-height:44px}
+.obfoot .grow{flex:1}
+
+/* Systemrechte-Optik: Liste mit Trennlinien, Symbol in farbiger Kachel, Schalter rechts */
+.oblist{border:2px solid #1a1030;background:#fff;box-shadow:3px 3px 0 #1a1030}
+.obrow{display:flex;align-items:center;gap:10px;padding:7px 10px;min-height:50px;border-top:1px solid #e3dcef}
+.obrow:first-child{border-top:0}
+.obic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--obc);color:#fff}
+.obi{width:20px;height:20px;display:block}
+.obtx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.obtx b{font-size:14px;line-height:1.2;font-weight:700;color:#1a1030}
+.obtx small{font-size:12px;color:#5a4a78;margin-top:1px}
+.obtime{flex:none;width:84px;padding:4px 4px;font-size:14px;border:1px solid #b8aed0;border-radius:6px;background:#fff;color:#1a1030;min-height:36px}
+.obtime:disabled{opacity:.4}
+.obsw{flex:none;position:relative;width:48px;height:28px;min-height:28px;border-radius:14px;border:0;background:#c9c1d8;padding:0;cursor:pointer;transition:background .15s}
+.obsw::before{content:"";position:absolute;inset:-8px -2px}
+.obsw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .15s}
+.obsw.on{background:#3fbf55}
+.obsw.on i{transform:translateX(20px)}
+.obok{flex:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;font-weight:700;color:#1f8a35;padding:4px 8px;border-radius:12px;background:#e3f7e7}
+.obask{flex:none;min-height:36px;font-size:8px;padding:6px 8px}
+.obfoot2{margin-top:8px}
+.obrow.ps-ok{background:#f2fbf3}
+.obfoot2 .permprog{height:8px}
+.obfoot2 .permprog{margin:0}
+.obfoot2 .permcnt{margin:4px 0 0;font-size:12px}
+@media (prefers-reduced-motion:reduce){.obsw,.obsw i{transition:none}}
+
+/* Ei-Auswahl: kleines Raster, Beschreibung darunter */
+.eggpick2{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:5px}
+.eggpick2 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;min-height:58px;background:#fff;border:2px solid #1a1030;box-shadow:2px 2px 0 #1a1030;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;color:#1a1030;min-width:0}
+.eggpick2 button b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.eggpick2 .egi{display:flex;align-items:flex-end;gap:2px;height:40px}
+.eggpick2 .egi canvas:first-child{width:22px;height:22px}
+.eggpick2 button.on{background:#ffcf3f;box-shadow:inset 0 0 0 2px #1a1030,2px 2px 0 #1a1030}
+.eggdesc{min-height:40px;margin:8px 0;padding:6px 8px;border:2px dashed #b8aed0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.35;color:var(--ink)}
+
+/* Profil: Name und Geburtstag nebeneinander, Schlafzeiten in einer Zeile */
+.pfhead{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.pfhead canvas{flex:none}
+.pfhead .obintro{margin:0}
+.pfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pfgrid .field,.pfsleep .field{margin:0}
+.pfgrid input{min-width:0;width:100%}
+.pfsleep{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:end;margin:8px 0 0}
+.pfsleep .pfsl{font-family:var(--pf);font-size:8px;padding-bottom:12px}
+.pfsleep input{width:100%;min-width:0}
+@media (max-width:360px){.pfsleep{grid-template-columns:1fr 1fr}.pfsleep .pfsl{grid-column:1/-1;padding:0}}
+
+/* Quest-Auswahl: 3×3-Raster, dann Vorlagenliste */
+.sqgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sqcat{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 3px 6px;min-height:76px;background:#fff;border:2px solid #1a1030;border-bottom:5px solid var(--cc);box-shadow:2px 2px 0 #1a1030;color:#1a1030;min-width:0}
+.sqcat b{font-family:var(--pf);font-size:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sqcat small{font-size:11px;color:#5a4a78}
+.sqcat .sqn{position:absolute;top:3px;right:3px;min-width:18px;height:18px;border-radius:9px;background:#3fbf55;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.sqcat .sqn.off{visibility:hidden}
+.sqhead{display:flex;align-items:center;gap:8px;padding:0 0 8px;margin:0 0 6px;border-bottom:4px solid var(--cc)}
+.sqhead .grow{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.sqhead b{font-family:var(--pf);font-size:8px}
+.sqhead small{font-size:12px;color:var(--muted)}
+.sqhead .sqback{flex:none;min-height:44px;padding:6px 8px;font-size:8px}
+.sqlist .sqrow{margin:3px 0;padding:4px 6px;min-height:44px;font-size:14px}
+.sqlist .sqrow .grow{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.sqlist .sqrow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sqlist .sqrow small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Querformat: Fenster dürfen breiter werden, Raster nutzt die Breite */
+@media (orientation:landscape) and (max-height:500px){
+  .sheet.obsheet{max-height:calc(100dvh - 12px)}
+  .sqgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .sqcat{min-height:60px;padding:5px 3px}
+  .eggpick2{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .obrow{min-height:44px;padding:4px 10px}
+}
+
+@media (max-height:760px){.obrow{padding:5px 10px;min-height:46px}.obtx small{font-size:11px}.obsheet .obintro{font-size:13px;margin-bottom:8px}}
+.sqgrid .sqcat b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0}
+.sqgrid .sqcat small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:400;color:#5a4a78;letter-spacing:0}
+.eggpick2 .egi canvas:first-child{width:26px;height:26px}
+@media (max-width:440px){.looktabs.lt3 .lt{flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:5px 3px}.looktabs.lt3 .lt .ltx{align-items:center}.looktabs.lt3 .lt .ltx small{display:block;max-width:100%}}
+@media (max-width:380px){.looktabs.lt3 .lt .ltx small{display:none}}
 /* ===== v3.348 (Sammelauftrag Welle 1): Gerät & Design mit klappbaren Bereichen, Shop-Obergruppen ===== */
 /* Klappbare Bereiche in „Gerät & Design“ – Pixel-Stil wie die übrigen Fenster, Kopf mindestens 44 px hoch */
 .dsfold{border:2px solid #1a1030;background:#fff;margin:8px 0;box-shadow:2px 2px 0 #1a1030}
@@ -3010,18 +3137,25 @@ body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .cshell{animation:pxycds
 .dspbgit img{width:72px;aspect-ratio:80/64;image-rendering:pixelated;object-fit:cover}.dspbgit small{font:600 11px/1.2 system-ui,sans-serif;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dspbgit .pbgx{position:absolute;right:-8px;top:-8px;min-width:30px;min-height:30px}
 /* Shop: Obergruppen (F8) – drei große Reiter, darunter die bekannten Bereiche */
-.shopsup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
-.ssup{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:56px;padding:7px 8px;text-align:left;background:#fff;border:3px solid #1a1030;box-shadow:3px 3px 0 #1a1030;color:#1a1030;cursor:pointer}
-.ssup b{font-family:var(--pf);font-size:9px;line-height:1.35}.ssup small{font:600 11px/1.2 system-ui,sans-serif;color:#5a4d7a}
-.ssup.on{background:#ffd23f;transform:translate(2px,2px);box-shadow:1px 1px 0 #1a1030}.ssup.on small{color:#1a1030}
-.ssup-pet{border-top:6px solid #ff5ca8}.ssup-home{border-top:6px solid #3fa9ff}.ssup-life{border-top:6px solid #1faa4b}
-.shopsub{margin-top:2px}
 button.panel.shopds{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;width:100%;min-height:56px;text-align:left;cursor:pointer;background:linear-gradient(135deg,#f3ecff,#e6f3ff);color:#1a1030}
 .shopds b{font-family:var(--pf);font-size:9px;flex-basis:calc(100% - 30px)}.shopds small{font:600 12px/1.25 system-ui,sans-serif;color:#4a3d6e;flex:1}.shopds em{font-style:normal;font-weight:900;font-size:22px;color:#8a5cff;margin-left:auto}
-@media (max-width:360px){.ssup small{display:none}.ssup{min-height:48px}}
 .dsfb .ownstk .osit{min-height:76px}.dsfb .ownstk .osit img{width:48px;height:48px}.dsfb .ownstk .osgrid{gap:6px}
 /* Querformat: Vorschau scrollt mit, sonst bleibt kaum Platz für die Auswahl */
 @media (orientation:landscape) and (max-height:520px){.dssheet .dsprev{position:static}}
+
+/* v3.349 (Andi): Shop-Bereiche als kleine Knöpfe, nach Obergruppe geordnet, alles sofort sichtbar (kein Aufklappen) */
+.shopcats{display:flex;flex-direction:column;gap:7px;margin:0 0 8px}
+.shopcat{display:flex;flex-direction:column;gap:3px}
+.shopcl{font-family:var(--pf);font-size:7px;line-height:1.4;letter-spacing:.5px;color:#5a4d7a}
+.shopcat-pet .shopcl{color:#c8327e}.shopcat-home .shopcl{color:#2a74c8}.shopcat-life .shopcl{color:#1a8a40}
+.shopcc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.shopv .shopcc .chip{min-height:44px;margin:0;padding:4px 4px;border-width:2px!important;box-shadow:2px 2px 0 #1a1030;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left-width:6px!important}
+
+.shopv .shopcc .chip[data-sg]{background:#fff;color:#1a1030;border:2px solid #1a1030!important;border-left:6px solid var(--sgc,#9b6bff)!important}
+.shopv .shopcc .chip[data-sg].on{background:var(--sgc,#9b6bff);color:#fff;text-shadow:1px 1px 0 #1a1030;border-left-color:#1a1030!important}
+.shopv .shopcat-life .chip{grid-column:span 2}
+.shopv .chip[data-sg="special"].on,.shopv .chip[data-sg="deco"].on,.shopv .chip[data-sg="reward"].on{color:#1a1030;text-shadow:none}
+@media (orientation:landscape) and (max-height:500px){.shopcats{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.shopcc{display:flex;flex-wrap:wrap}.shopv .shopcc .chip{padding:4px 10px;overflow:visible}.shopv .shopcat-life .chip{grid-column:auto}}
 /* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
 #rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
 #rpc.intro #rpcpwr{pointer-events:none}
@@ -7269,7 +7403,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.348';
+const APP_VERSION = '3.349';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -14144,32 +14278,41 @@ function stdQuestPick(cat0, onPick, onBack) {
   };
   draw();
 }
+/* v3.349 (Andi, H3): Zwei Ebenen statt langer Klappliste – erst ein 3×3-Raster der Kategorien, dann die 8 Vorlagen
+   der gewählten Kategorie mit „Zurück“. Das Fenster wird nur EINMAL geöffnet; beim Ebenenwechsel tauscht nur der Inhalt
+   (kein Neuaufbau, kein Springen). Auswahl bleibt über beide Ebenen erhalten. Kein Scrollen auf 360×740. */
 function starterQuests(fromOnboarding) {
-  const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name)); let _sqScroll = false;
+  const sel = new Set(); const have = new Set(S.habits.map(h => h.name)); let cat = null;
+  const cats = CATS.filter(c => PRESETS[c.id]);
+  const nIn = cid => PRESETS[cid].filter((q, i) => sel.has(cid + i)).length;
+  const okTxt = () => sel.size ? sel.size + (sel.size === 1 ? ' Quest übernehmen' : ' Quests übernehmen') : (fromOnboarding ? 'Später – überspringen' : 'Schließen');
+  const sub = p => p.mini ? 'Mini: ' + esc(p.mini) : (p.type === 'count' ? 'Zählen' : p.type === 'once' ? 'Einmalig' : p.days ? p.days.map(x => WD[x]).join(' ') : 'täglich');
+  const body = openModal('Quests auswählen', `<div id="sqin"></div>
+    <div class="obfoot sqfoot"><button class="btn" id="sqnew" type="button">＋ Eigene Quest</button><button class="btn pri grow" id="sqok" type="button">${okTxt()}</button></div>`, fromOnboarding ? obOnClose('quests') : null);
+  body.closest('.sheet').classList.add('obsheet', 'sqsheet');
+  const box = $('#sqin', body);
+  const grid = () => `<p class="obintro">Tippe eine Kategorie an. Jede trainiert eine Eigenschaft deines Pixelmonsters.</p>
+    <div class="sqgrid">${cats.map(c => { const n = nIn(c.id); return `<button class="sqcat" type="button" data-sqcat="${c.id}" style="--cc:${c.col}">${catIc(c, 26)}<b>${esc(c.short)}</b><small>${esc(c.trait)}</small><span class="sqn${n ? '' : ' off'}">${n}</span></button>`; }).join('')}</div>`;
+  const list = cid => { const c = CAT[cid]; return `<div class="sqhead" style="--cc:${c.col}"><button class="btn sqback" type="button" id="sqback" aria-label="Zurück zu den Kategorien">‹ Zurück</button>${catIc(c, 22)}<span class="grow"><b>${esc(c.name)}</b><small>trainiert ${esc(c.trait)}</small></span></div>
+    <div class="sqlist">${PRESETS[cid].map((p, i) => { const k = cid + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow sqrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" type="button" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><small>${dup ? 'Schon angelegt' : sub(p)}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>`; };
   const draw = () => {
-    const body = openModal('Quests auswählen', `<p>Jede Kategorie trainiert eine Eigenschaft deines Pixelmonsters.</p>
-      ${CATS.filter(c => PRESETS[c.id]).map(c => { const n = PRESETS[c.id].filter((p, i) => sel.has(c.id + i)).length; const isOpen = open === c.id; return `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-oc="${c.id}">${catIc(c, 26)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait} · ${c.desc}</small></span><span class="pill sqpill${n ? '' : ' off'}" style="background:#3fbf55">${n} GEWÄHLT</span><em>${isOpen ? '▾' : '▸'}</em></button>${isOpen ? `<div class="catbody">${PRESETS[c.id].map((p, i) => { const k = c.id + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><br><small>${dup ? 'Schon angelegt' : (p.mini ? 'Mini: ' + esc(p.mini) : '') + (p.type === 'count' ? ' · Zählen' : p.type === 'once' ? ' · Einmalig' : p.days ? ' · ' + p.days.map(x => WD[x]).join(' ') : ' · täglich')}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>` : ''}</div>`; }).join('')}
-      <div class="sticky-foot"><button class="btn" id="sqnew" style="margin-bottom:6px">＋ Eigene Quest erstellen</button><button class="btn pri" id="sqok">${sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen')}</button></div>`, fromOnboarding ? obOnClose('quests') : null); readable(body);
-    body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; _sqScroll = !!open; sfx('sel'); draw(); });
-    /* v3.289: Ein Tipp auf eine Vorlage baut das Fenster NICHT mehr neu auf (das war das Ruckeln/Springen): nur Haken, Zähler und Knopf werden umgeschaltet. */
-    body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
+    box.innerHTML = cat ? list(cat) : grid(); hydrate(box);
+    box.querySelectorAll('[data-sqcat]').forEach(b => b.onclick = () => { cat = b.dataset.sqcat; sfx('sel'); draw(); });
+    const bk = $('#sqback', box); if (bk) bk.onclick = () => { cat = null; sfx('sel'); draw(); };
+    box.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
       b.classList.toggle('on', on); const ck = b.querySelector('.chk'); if (ck) { ck.classList.toggle('on', on); ck.textContent = on ? '✓' : ''; }
-      const cid = k.replace(/\d+$/, ''), n = PRESETS[cid].filter((q, i) => sel.has(cid + i)).length, hd = body.querySelector(`[data-oc="${cid}"]`);
-      if (hd) { const pl = hd.querySelector('.sqpill'); if (pl) { pl.textContent = n + ' GEWÄHLT'; pl.classList.toggle('off', !n); } }   // v3.305: Etikett ist immer da (Platz reserviert) → Kopf wird nie höher/niedriger
-      const ok = $('#sqok', body); if (ok) ok.textContent = sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen'); });
-    const commit = () => sel.forEach(k => { const cat = k.replace(/\d+$/, ''), i = +k.slice(cat.length); const p = PRESETS[cat][i]; S.habits.push({id: uid(), name: p.t, cat, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
-    $('#sqok', body).onclick = () => {
-      commit();
-      closeModal(); save(); if (fromOnboarding) obNext('quests'); else afterChange();   // v3.275: Erststart → Gegner (feste Reihenfolge)
-    };
-    // Eigene Quest: schon angehakte Vorlagen werden übernommen, dann öffnet das normale „Neue Quest“-Fenster.
-    // Im Onboarding geht es danach (gespeichert oder abgebrochen) wie gewohnt mit den Gegnern weiter.
-    $('#sqnew', body).onclick = () => {
-      commit(); sel.clear(); save(); sfx('sel');
-      if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
-      else { afterChange(); habitModal(); }
-    };
-    const mb = $('#mbody'); if (mb && open && _sqScroll) { _sqScroll = false; const el = mb.querySelector(`[data-oc="${open}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }   // nur beim Aufklappen, nicht bei jedem Tipp
+      $('#sqok', body).textContent = okTxt(); });
+  };
+  const commit = () => sel.forEach(k => { const c = k.replace(/\d+$/, ''), i = +k.slice(c.length); const p = PRESETS[c][i]; S.habits.push({id: uid(), name: p.t, cat: c, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
+  $('#sqok', body).onclick = () => {
+    commit();
+    closeModal(); save(); if (fromOnboarding) obNext('quests'); else afterChange();   // v3.275: Erststart → Gegner (feste Reihenfolge)
+  };
+  // Eigene Quest: schon angehakte Vorlagen werden übernommen, dann öffnet das normale „Neue Quest“-Fenster.
+  $('#sqnew', body).onclick = () => {
+    commit(); sel.clear(); save(); sfx('sel');
+    if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
+    else { afterChange(); habitModal(); }
   };
   draw();
 }
@@ -18547,12 +18690,13 @@ const GEO_MSG = {denied: 'Standort nicht erlaubt – in den Android-Einstellunge
 function geoMsg(r) { return GEO_MSG[r && r.why] || GEO_MSG.timeout; }
 
 // ---- Berechtigungen: einmal gesammelt am Anfang, später einzeln ----
+/* v3.349 (Andi, H2): sachlich wie eine System-Einstellung – Linien-Symbole (obIcon, 86-…) statt Emojis, kurze Zeilen, alles auf einer Seite */
 const PERMS = [
-  ['notif', '🔔', 'Benachrichtigungen', 'Erinnerungen an Quests und wenn dein Pixelmonster dich braucht.'],
-  ['steps', '👣', 'Schritte (Health Connect)', 'Deine Schritte kommen automatisch – Schrittziel bringt Münzen und XP.'],
-  ['loc', '📍', 'Ungefährer Standort', 'Nur für das Wetter im Display. Kein genauer Standort, keine Speicherung.'],
-  ['cam', '📷', 'Kamera', 'Für Selfies mit deinem Pixelmonster im Pixel-Rahmen.'],
-  ['bio', '🔒', 'Fingerabdruck / Gesicht', 'Schützt Tagebuch, Finanzen und Fotos. Einmal kurz testen.']
+  ['notif', 'bellring', 'Benachrichtigungen', 'Erinnerungen an Quests und dein Pixelmonster', '#7a5cff'],
+  ['steps', 'steps', 'Schritte (Health Connect)', 'Schrittziel bringt Münzen und XP', '#1faa6b'],
+  ['loc', 'pin', 'Ungefährer Standort', 'Nur fürs Wetter im Display, wird nicht gespeichert', '#ff7a3d'],
+  ['cam', 'camera', 'Kamera', 'Fotos und Selfies mit deinem Pixelmonster', '#18a8b8'],
+  ['bio', 'finger', 'Fingerabdruck / Gesicht', 'Schützt Tagebuch, Finanzen und Fotos', '#ff4f8b']
 ];
 const permState = () => (S.perm = S.perm || {});
 let silentLoc = false; // v3.161: stiller Abgleich zeigt keine Fehlermeldungen
@@ -18571,15 +18715,17 @@ async function permRequest(id) {
   } catch (e) { ok = false; }
   P[id] = ok ? 'ok' : 'no'; save(); try { renderTop(); renderView(); } catch (e) { logErr('64:98', e); } return ok;
 }
-function permModal(first, after) {   // after (v3.275): Erststart – danach weiter
-  const P = permState(); const native = isNativeApp();
-  const body = openModal(first ? 'Willkommen! Kurz einrichten' : 'Berechtigungen', `${first ? `<p>Damit alles funktioniert, braucht Pixel You ein paar Freigaben. Du kannst alle auf einmal erlauben oder einzeln – und alles später unter <b>Einstellungen → Sensoren & Daten</b> ändern.</p>` : '<p class="muted">Hier kannst du jede Freigabe einzeln erteilen oder erneut anfragen. Ganz entziehen geht in den Android-Einstellungen der App.</p>'}
-    ${PERMS.map(([id, i, n, d]) => `<div class="permrow ${P[id] || ''}"><span class="permi">${i}</span><span class="grow"><b>${n}</b><small>${d}</small></span><button class="btn sm ${P[id] === 'ok' ? 'ok' : ''}" data-perm="${id}">${P[id] === 'ok' ? '✓ Erlaubt' : P[id] === 'no' ? 'Nochmal' : 'Erlauben'}</button></div>`).join('')}
-    ${native ? '' : '<p class="hint">Im Browser gehen nicht alle Freigaben – in der Handy-App schon.</p>'}
-    <div class="permfoot">${(() => { const n = PERMS.filter(([id]) => P[id] === 'ok').length, all = n === PERMS.length; return `<div class="permprog"><i style="width:${Math.round(n / PERMS.length * 100)}%"></i></div><p class="permcnt">${n} von ${PERMS.length} erlaubt</p>${all ? '' : '<button class="btn pri permbig" id="permall">✓ Alle erlauben</button>'}<button class="btn permsec ${all ? 'ok permbig' : ''}" id="permlater">${all ? 'Fertig – weiter' : first ? 'Später entscheiden' : 'Schließen'}</button>`; })()}</div>`, () => { S.permAsked = true; S.permAskedV = 2; save(); if (after) after(); });
-  readable(body);
+function permModal(first, after) {   // after (v3.275): Erststart – danach weiter · v3.349 (Andi, H2): kompakt, eine Seite, professionell
+  const P = permState(); const native = isNativeApp(); const n = PERMS.filter(([id]) => P[id] === 'ok').length, all = n === PERMS.length;
+  const st = id => P[id] === 'ok' ? '<span class="obok">Erlaubt</span>' : `<button type="button" class="btn sm obask" data-perm="${id}">${P[id] === 'no' ? 'Nochmal' : 'Erlauben'}</button>`;
+  const body = openModal(first ? 'Einrichten' : 'Berechtigungen', `<p class="obintro">${first ? 'Pixel You braucht ein paar Freigaben. Erlaube alle auf einmal oder einzeln – ändern kannst du alles unter <b>Einstellungen → Sensoren &amp; Daten</b>.' : 'Jede Freigabe einzeln erteilen oder erneut anfragen. Ganz entziehen geht in den Android-Einstellungen der App.'}</p>
+    <div class="oblist">${PERMS.map(([id, icn, nm, d, c]) => `<div class="obrow ps-${P[id] || 'open'}"><span class="obic" style="--obc:${c}">${obIcon(icn, c)}</span><span class="obtx"><b>${nm}</b><small>${d}</small></span>${st(id)}</div>`).join('')}</div>
+    ${native ? '' : '<p class="obnote">Im Browser gehen nicht alle Freigaben – in der Handy-App schon.</p>'}
+    <div class="obfoot2"><div class="permprog" role="progressbar" aria-valuemin="0" aria-valuemax="${PERMS.length}" aria-valuenow="${n}"><i style="width:${Math.round(n / PERMS.length * 100)}%"></i></div><p class="permcnt">${n} von ${PERMS.length} erlaubt</p>
+    <div class="obfoot">${all ? '' : `<button class="btn" id="permlater">${first ? 'Später' : 'Schließen'}</button>`}<button class="btn ${all ? 'ok' : 'pri'} grow" id="${all ? 'permlater' : 'permall'}">${all ? 'Fertig – weiter' : 'Alle erlauben'}</button></div></div>`, () => { S.permAsked = true; S.permAskedV = 2; save(); if (after) after(); });
+  body.closest('.sheet').classList.add('obsheet', 'obpro'); readable(body);
   body.querySelectorAll('[data-perm]').forEach(b => b.onclick = async () => { b.disabled = true; b.textContent = '…'; const ok = await permRequest(b.dataset.perm); sfx(ok ? 'ok' : 'no'); if ($('#permlater')) permModal(first, after); });
-  const pall = $('#permall', body); if (pall) pall.onclick = async () => { const btn = $('#permall', body); btn.disabled = true; for (const [id] of PERMS) { if (permState()[id] === 'ok') continue; btn.textContent = 'Frage an: ' + PERMS.find(x => x[0] === id)[2] + ' …'; await permRequest(id); } sfx('ok'); const n = PERMS.filter(([id]) => permState()[id] === 'ok').length; toast(`✓ ${n} von ${PERMS.length} Freigaben erteilt.`); if ($('#permlater')) permModal(first, after); };
+  const pall = $('#permall', body); if (pall) pall.onclick = async () => { const btn = $('#permall', body); btn.disabled = true; for (const [id] of PERMS) { if (permState()[id] === 'ok') continue; btn.textContent = PERMS.find(x => x[0] === id)[2] + ' …'; await permRequest(id); } sfx('ok'); const k = PERMS.filter(([id]) => permState()[id] === 'ok').length; toast(`${k} von ${PERMS.length} Freigaben erteilt.`); if ($('#permlater') || $('#permall')) permModal(first, after); };
   $('#permlater', body).onclick = () => closeModal();
 }
 function permAutoAsk() { // beim ersten Start (nur Handy-App), sobald nichts anderes offen ist
@@ -30140,18 +30286,15 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 /* ===== v3.28: Profil – Name & Geburtstag des Nutzers ===== */
 function profileModal(first, next) { // next (v3.244): geht danach weiter (Erststart: zum Ei) – egal ob gespeichert oder „Später“
   const P = S.profile || {}; const p = S.pet; const SL = sleepCfg();
-  const body = openModal(first ? 'Wer bist du?' : 'Mein Profil', `<div class="center">${p && p.stage > 0 ? icPet(p, 72, 'happy') : first ? `<div class="row" style="justify-content:center">${icMon('glut', 6, false, 56)}${icMon('welle', 6, false, 56)}${icMon('spross', 6, false, 56)}</div>` : ic('smile', ['#ffd23f', '#ff8fc7'], 64)}</div>
-    ${first && !p ? '<div class="center"><div class="slogan">TIME TO PIX YOUR LIFE</div></div><p>Willkommen bei Pixel You! Dein Pixel-Ich wächst mit deinen Gewohnheiten.</p>' : ''}
-    <p>${first ? 'Damit dein Pixelmonster dich kennenlernt: Wie heißt du, und wann hast du Geburtstag? Danach suchst du dir dein Ei aus.' : 'Dein Name und Geburtstag.'}</p>
-    <div class="field"><label>Dein Name</label><input id="pfn" maxlength="20" value="${esc(P.name || '')}" placeholder="z. B. Andi"></div>
-    <div class="field"><label>Geburtstag (optional)</label><input id="pfb" type="date" value="${esc(P.bday || '')}"></div>
-    <div class="field"><label>Deine Stadt fürs Wetter (optional)</label><div class="row" style="gap:6px"><input id="pfcity" maxlength="40" placeholder="z. B. Köln" value="${esc((S.weather && S.weather.place) || '')}" style="flex:1;min-width:0"><button type="button" class="btn" id="pfcitys">Suchen</button></div><div id="pfcityres"></div><small class="hint">Dann spielt dein Display das echte Wetter nach. Ausschalten: Einstellungen → Wetter.</small></div>
-    <p class="hint">Ab Stufe 4 (Teen) sagt dein Pixelmonster deinen Namen. An deinem Geburtstag gibt es eine Überraschung und eine Erinnerung.</p>
-    <h4 class="sub">😴 Dein Schlafrhythmus</h4>
-    <div class="row" style="gap:8px"><div class="field grow"><label>Ins Bett</label><input type="time" step="900" id="pfbed" value="${toHM(SL.bedM)}"></div><div class="field grow"><label>Aufstehen</label><input type="time" step="900" id="pfwake" value="${toHM(SL.wakeM)}"></div></div>
+  /* v3.349 (Andi, H3): Einführungs-Fenster ohne Scrollen – Name und Geburtstag nebeneinander, kürzere Hinweise, Schlafzeiten in einer Zeile */
+  const body = openModal(first ? 'Wer bist du?' : 'Mein Profil', `<div class="pfhead">${p && p.stage > 0 ? icPet(p, 48, 'happy') : first ? `${icMon('glut', 6, false, 40)}${icMon('welle', 6, false, 40)}${icMon('spross', 6, false, 40)}` : ic('smile', ['#ffd23f', '#ff8fc7'], 44)}<p class="obintro">${first ? 'Damit dein Pixelmonster dich kennenlernt. Ab Stufe 4 sagt es deinen Namen, am Geburtstag gibt es eine Überraschung.' : 'Dein Name, Geburtstag und Schlafrhythmus.'}</p></div>
+    <div class="pfgrid"><div class="field"><label for="pfn">Dein Name</label><input id="pfn" maxlength="20" value="${esc(P.name || '')}" placeholder="z. B. Andi"></div><div class="field"><label for="pfb">Geburtstag <small>(optional)</small></label><input id="pfb" type="date" value="${esc(P.bday || '')}"></div></div>
+    <div class="field"><label for="pfcity">Deine Stadt fürs Wetter <small>(optional)</small></label><div class="row" style="gap:6px"><input id="pfcity" maxlength="40" placeholder="z. B. Köln" value="${esc((S.weather && S.weather.place) || '')}" style="flex:1;min-width:0"><button type="button" class="btn" id="pfcitys">Suchen</button></div><div id="pfcityres"></div></div>
+    <div class="pfsleep"><span class="pfsl">Schlafrhythmus</span><div class="field"><label for="pfbed">Ins Bett</label><input type="time" step="900" id="pfbed" value="${toHM(SL.bedM)}"></div><div class="field"><label for="pfwake">Aufstehen</label><input type="time" step="900" id="pfwake" value="${toHM(SL.wakeM)}"></div></div>
     <div class="sleepdur" id="pfdur"></div>
-    <p class="hint">Dein Pixelmonster schläft, wenn du schläfst. Eigene Zeiten fürs Wochenende findest du unter Einstellungen → Schlaf &amp; Tag.</p>
-    <div class="row" style="gap:8px">${first ? '<button class="btn" id="pflater">Später</button>' : ''}<button class="btn ok grow" id="pfok">Speichern</button></div>`, next ? () => next() : null);   // v3.244: Schließen (auch per X) führt weiter – v3.275: sofort (die Einführung wartet selbst), sonst öffnet der Takt in der Pause dasselbe Fenster noch einmal
+    <p class="obnote">Dein Pixelmonster schläft, wenn du schläfst. Wochenende und Wetter: Einstellungen.</p>
+    <div class="obfoot">${first ? '<button class="btn" id="pflater">Später</button>' : ''}<button class="btn ok grow" id="pfok">Speichern</button></div>`, next ? () => next() : null);   // v3.244: Schließen (auch per X) führt weiter – v3.275: sofort (die Einführung wartet selbst), sonst öffnet der Takt in der Pause dasselbe Fenster noch einmal
+  body.closest('.sheet').classList.add('obsheet');
   const pfDur = () => { const d = sleepDur(fromHM($('#pfbed', body).value), fromHM($('#pfwake', body).value)); const e = $('#pfdur', body); if (e) e.textContent = `≈ ${fmtHM(d)} Schlaf${d < 420 ? ' · etwas knapp 😪' : d > 600 ? ' · ganz schön lang 😴' : ' · gut so 👍'}`; };
   $('#pfbed', body).oninput = pfDur; $('#pfwake', body).oninput = pfDur; pfDur(); if (typeof wxCityBind === 'function') wxCityBind(body, 'pfcity'); /* v3.206 Stadt fürs Wetter */
   $('#pfok', body).onclick = () => { const name = $('#pfn').value.trim().slice(0, 20); if (!name) return toast('Gib deinen Namen ein.'); const isNew = !S.profile;
@@ -31480,7 +31623,9 @@ function sortItems(arr) { const s = S.ui.shopSort; const a = arr.slice(); if (s 
 function shopCard(i) { const own = S.owned[i.id]; const cnt = S.inv[i.id]; const rc = i.rar ? RAR[i.rar].c : '#1a1030'; return `<button class="shopit" data-item="${i.id}" style="--rc:${rc}">${shopIsFav(i.id) ? '<span class="sfavmark" aria-label="Favorit">★</span>' : ''}${icItem(i.id)}<span class="nm">${esc(i.name)}</span>${i.rar ? `<span class="rar">${RAR[i.rar].n}</span>` : ''}<span class="pr" style="${own ? 'background:#e2f8e2;color:#1d6b2a' : ''}">${own ? '✓ GEHÖRT DIR' : i.loot ? 'NUR BEUTE' : '● ' + i.price + ' M'}</span>${own ? '<span class="own">✓</span>' : cnt ? `<span class="own">×${cnt}</span>` : ''}${S.seen[i.id] === false ? '<span class="new">NEU</span>' : ''}</button>`; }
 /* v3.348 (Andi, F8): Der Shop ist ein reiner Shop. Obergruppen darüber, damit man schneller findet:
    Pixelmon = alles, was das Pixelmonster isst, trägt, spielt oder benutzt · Zuhause & Gerät = Zimmer, Deko, Upgrades fürs Zuhause, Gehäuse/Displays
-   Belohnungen = echte Belohnungen fürs eigene Leben (und Event-Items). Kein Inhalt fällt weg, nur die Ebene darüber ist neu. */
+   Belohnungen = echte Belohnungen fürs eigene Leben (und Event-Items). Kein Inhalt fällt weg, nur die Ebene darüber ist neu.
+   v3.349 (Andi): keine großen Obergruppen-Karten zum Aufklappen – alle Bereiche als kleine Knöpfe sofort sichtbar, unter einer
+   schmalen Überschrift je Obergruppe (Pixelmon · Zuhause & Gerät · Belohnungen). */
 const SHOP_SUPER = [
   {id: 'pet', n: 'Pixelmon', d: 'Essen, Spielzeug, Outfit, Spezial', grps: ['food', 'toy', 'outfit', 'special']},
   {id: 'home', n: 'Zuhause & Gerät', d: 'Hintergründe, Deko, Upgrades, Gehäuse', grps: ['bg', 'deco', 'upg', 'device']},
@@ -31490,8 +31635,7 @@ const SHOP_EVENTS = false; // Event-Items im Shop vorerst ausgeblendet (später 
 function viewShop() {
   const ev = SHOP_EVENTS ? activeEvent() : null; if ((!ev && S.ui.shopGrp === 'event') || !SHOP_GROUPS.some(g => g.id === S.ui.shopGrp)) S.ui.shopGrp = SHOP_GROUPS[0].id; const grp = S.ui.shopGrp; const SUP = shopSuperOf(grp); const G = SHOP_GROUPS.find(g => g.id === grp) || SHOP_GROUPS[0];
   let h = tutor('shop') + `<div class="panel"><h3><span>PIXEL-SHOP</span><span class="pill">${ITEMS.filter(i => !i.free && S.owned[i.id]).length}/${ITEMS.filter(i => !i.free && !CONSUMABLE(i.type)).length} GESAMMELT</span></h3>${ev && grp !== 'event' ? `<button class="evline" data-sg="event" style="--ec:${ev.col}">★ ${esc(ev.name)}: limitierte Items →</button>` : ''}
-    <div class="shopsup" role="tablist">${SHOP_SUPER.map(x => `<button type="button" role="tab" class="ssup ssup-${x.id} ${SUP.id === x.id ? 'on' : ''}" data-ssup="${x.id}" aria-selected="${SUP.id === x.id ? 'true' : 'false'}"><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button>`).join('')}</div>
-    ${(() => { const gs = SHOP_GROUPS.filter(g => SUP.grps.includes(g.id) && (g.id !== 'event' || ev)); return gs.length > 1 ? `<div class="chipgrid shopsub">${gs.map(g => `<button class="chip ${grp === g.id ? 'on' : ''}" data-sg="${g.id}">${g.n.toUpperCase()}</button>`).join('')}</div>` : ''; })()}
+    <div class="shopcats">${SHOP_SUPER.map(x => { const gs = SHOP_GROUPS.filter(g => x.grps.includes(g.id) && (g.id !== 'event' || ev)); return gs.length ? `<div class="shopcat shopcat-${x.id}"><span class="shopcl">${esc(x.n)}</span><div class="shopcc">${gs.map(g => `<button type="button" class="chip ${grp === g.id ? 'on' : ''}" data-sg="${g.id}" aria-pressed="${grp === g.id ? 'true' : 'false'}">${esc(g.n)}</button>`).join('')}</div></div>` : ''; }).join('')}</div>
     ${grp !== 'reward' ? `<div class="row" style="gap:6px"><select id="ssort" style="flex:1"><option value="price" ${S.ui.shopSort === 'price' ? 'selected' : ''}>Preis aufsteigend</option><option value="price_d" ${S.ui.shopSort === 'price_d' ? 'selected' : ''}>Preis absteigend</option><option value="rar" ${S.ui.shopSort === 'rar' ? 'selected' : ''}>Seltenheit</option><option value="name" ${S.ui.shopSort === 'name' ? 'selected' : ''}>Name</option></select><button class="chip sfavbtn ${S.ui.shopFav ? 'on' : ''}" id="sfav" aria-pressed="${S.ui.shopFav ? 'true' : 'false'}">★ FAVORITEN</button></div>` : ''}</div>`;
   if (grp === 'reward') {
     h += `<div class="panel rwpanel">${secHead('ECHTE BELOHNUNGEN', 'Gönn dir im echten Leben etwas – bezahlt mit hart erkämpften Münzen', '<button class="btn sm" id="radd">+ EIGENE</button>')}${S.rewards.map(r => `<div class="item"><div class="grow"><b>${esc(r.title)}</b><br><span class="pr">${r.cost} M</span></div><button class="btn sm ok" data-redeem="${r.id}" ${S.coins < r.cost ? 'disabled' : ''}>Einlösen</button><button class="btn sm" data-rdel="${r.id}">X</button></div>`).join('') || '<p class="muted">Noch keine Belohnungen.</p>'}</div>`;
@@ -31509,7 +31653,6 @@ function viewShop() {
 function bindShop() {
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = () => f(b));
   on('[data-sg]', b => { S.ui.shopGrp = b.dataset.sg; S.ui.shopLast = Object.assign({}, S.ui.shopLast, {[shopSuperOf(b.dataset.sg).id]: b.dataset.sg}); sfx('sel'); save(); renderView(); });
-  on('[data-ssup]', b => { const x = SHOP_SUPER.find(y => y.id === b.dataset.ssup); if (!x) return; const last = (S.ui.shopLast || {})[x.id]; S.ui.shopGrp = last && x.grps.includes(last) ? last : x.grps[0]; sfx('sel'); save(); renderView(); });
   on('[data-shopds]', b => designSheet(b.dataset.shopds));
   on('button[data-item]', b => itemModal(b.dataset.item));
   const ss = $('#ssort'); if (ss) ss.onchange = e => { S.ui.shopSort = e.target.value; save(); renderView(); };
@@ -31666,7 +31809,7 @@ function lookCommit(p, D) { // Entwurf sofort übernehmen und speichern
 }
 const lookSig = (p, X) => JSON.stringify([X ? X.look : p.look, X ? X.equip : p.equip, X ? X.bg : S.settings.bg, X ? X.upgPos : S.upgPos || {}, X ? X.upgHide : S.upgHide || {}, X ? X.showUpg : upgShown(), X ? X.name : p.name]) + (X ? decoSig(X.deco, X.decoPos) : decoSig(S.deco, S.decoPos));
 function lookChanged(p) { return !!lookSnap && lookSig(p) !== lookSig(p, lookSnap); }
-let lookTab = 'monster'; // Reiter im Aussehen-Fenster: 'monster' | 'room' (wird beim Schließen zurückgesetzt)
+let lookTab = 'monster'; // Reiter im Aussehen-Fenster: 'monster' | 'outfit' | 'room' (wird beim Schließen zurückgesetzt) – v3.349 (Andi, H1): Klamotten als eigener Reiter
 // v3.96: Tooltip mit der Funktion eines Items (Desktop: Maus drüberfahren; auf dem Handy steht der Text direkt in der Karte)
 const itemTip = id => ITEM[id] && ITEM[id].desc ? ` title="${esc(ITEM[id].desc)}"` : '';
 // Upgrades im Zimmer: eine Zeile pro Upgrade mit Funktion, Sichtbarkeit (Auge) und – falls verschiebbar – Position
@@ -31699,7 +31842,7 @@ function lookFiltBar() { const f = (S.ui && S.ui.lookFilt) || 'all', so = (S.ui 
   return `<div class="lookfilt"><div class="lfchips">${LOOK_FILT.map(([k, n]) => `<button class="chip ${f === k ? 'on' : ''}" data-lfilt="${k}">${n}</button>`).join('')}</div><label class="lfsort">Sortieren <select id="lfsort">${LOOK_SORT.map(([k, n]) => `<option value="${k}" ${so === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>`; }
 document.addEventListener('click', e => { const st = e.target.closest && e.target.closest('[data-lfav]'); if (!st) return; e.stopPropagation(); e.preventDefault(); const on = shopFavToggle(st.dataset.lfav); sfx(on ? 'coin' : 'sel'); st.classList.toggle('on', on); if ((S.ui.lookFilt || 'all') === 'fav' && !on && typeof lookModal === 'function') lookModal(); }, true);
 function lookModal(tab) {
-  if (tab === 'room' || tab === 'monster') lookTab = tab; // Klick-Handler reichen Events durch: nur echte Reiter-Namen zählen
+  if (tab === 'room' || tab === 'monster' || tab === 'outfit') lookTab = tab; // Klick-Handler reichen Events durch: nur echte Reiter-Namen zählen
   if (S.trip && S.pet && !S.pet.dead) { sfx('no'); return toast(`✈️ ${esc(S.pet.name || 'Dein Pixelmonster')} ist gerade auf Ausflug – das geht wieder, wenn es zurück ist.`); }
   const p = S.pet; if (!p || p.stage === 0 || p.dead) return toast('Erst braucht es ein geschlüpftes Pixelmonster.');
   if (!lookSnap || lookSnap.pid !== p.id) lookSnap = Object.assign(lookLive(p), {upgPos: lookClone(S.upgPos), upgHide: lookClone(S.upgHide), showUpg: upgShown(), name: p.name});
@@ -31710,15 +31853,16 @@ function lookModal(tab) {
   const dirty = isDirty();
   const worn = Object.values(D.equip).filter(Boolean).length;
   const body = openModal('Aussehen & Outfit', `<div class="lookstick"><div class="lookprev"><canvas id="lookcv" width="240" height="192"></canvas></div>
-      <div class="looktabs" role="tablist"><button role="tab" class="${lookTab === 'monster' ? 'on' : ''}" data-ltab="monster">🐾 Monster</button><button role="tab" class="${lookTab === 'room' ? 'on' : ''}" data-ltab="room">🏠 Zimmer</button></div>
+      <div class="looktabs lt3" role="tablist">${[['monster', 'Monster', 'Farbe & Muster', icMon(p.line, Math.max(1, p.stage), p.shiny, 26, 'happy', D.look)], ['outfit', 'Klamotten', worn ? worn + ' getragen' : 'Outfit-Teile', ic('tshirt', ['#9b6bff', '#ffcf3f'], 26)], ['room', 'Zimmer', 'Deko & Hintergrund', ic('house', ['#ffcf3f', '#ff8fc7'], 26)]].map(([k, n, sub, icon]) => `<button role="tab" class="lt lt-${k} ${lookTab === k ? 'on' : ''}" data-ltab="${k}" aria-selected="${lookTab === k ? 'true' : 'false'}"><span class="lti">${icon}</span><span class="ltx"><b>${n}</b><small>${esc(sub)}</small></span></button>`).join('')}</div>
       <div class="lookauto">✓ Wird sofort gespeichert${dirty ? ' · ↺ holt den Stand vom Öffnen zurück' : ''}</div>
-      <div class="lookbar"><button class="btn" id="lundo" ${dirty ? '' : 'disabled'}>↺ Rückgängig</button>${lookTab === 'monster' ? `<button class="btn" id="loff" ${worn ? '' : 'disabled'}>👕 Alles ablegen</button>` : ''}</div></div>
+      <div class="lookbar"><button class="btn" id="lundo" ${dirty ? '' : 'disabled'}>↺ Rückgängig</button>${lookTab === 'outfit' ? `<button class="btn" id="loff" ${worn ? '' : 'disabled'}>Alles ablegen</button>` : ''}</div></div>
     ${lookTab === 'monster' ? `
     <h4 class="sub">Name</h4><input id="lname" class="lkname" value="${esc(p.name)}" maxlength="14" enterkeyhint="done">
     ${lookFoldSec('look_col', 'Körperfarbe', D.look.col || LINES[p.line].base, `<div class="row wrap">${lookPicker('lcc', D.look.col || LINES[p.line].base, D.look.col && !LOOK_COLORS.includes(D.look.col))}${LOOK_COLORS.map(c => `<button class="swatch ${D.look.col === c ? 'on' : ''}" data-lc="${c || ''}" style="background:${c || LINES[p.line].base}">${c ? '' : '★'}</button>`).join('')}</div>`)}
     ${lookFoldSec('look_eye', 'Augenfarbe', D.look.eye || '#1a1030', `<div class="row wrap">${lookPicker('lec', D.look.eye || '#1a1030', D.look.eye && !EYE_COLORS.includes(D.look.eye))}${EYE_COLORS.map(c => `<button class="swatch ${(D.look.eye || '#1a1030') === c ? 'on' : ''}" data-le="${c}" style="background:${c}"></button>`).join('')}</div>`)}
     <h4 class="sub">Muster</h4>${lookPatRow(D.look)}
-    <h4 class="sub">Outfit-Teile</h4>${lookFiltBar()}
+    ` : ''}
+    ${lookTab === 'outfit' ? `${lookFiltBar()}
     ${ACC_SLOTS.map(sl => { const own0 = ITEMS.filter(i => i.type === sl && S.owned[i.id]); const own = lookList(own0, id => D.equip[sl] === id); if ((S.ui.lookFilt || 'all') !== 'all' && !own.length) return ''; return foldSec('look_' + sl, SLOT_NAMES[sl], own.length, own.length ? `<div class="grid4">${own.map(i => `<button class="shopit sm ${D.equip[sl] === i.id ? 'eq' : ''}" data-eq="${i.id}"${itemTip(i.id)} style="--rc:${RAR[i.rar].c}">${lookStar(i.id)}${icItem(i.id, 40)}<span class="nm">${esc(i.name)}</span></button>`).join('')}</div>` : '<p class="muted">Noch nichts – schau im Shop.</p>', D.equip[sl] ? ITEM[D.equip[sl]].name : '', (S.ui.lookFilt || 'all') !== 'all' || undefined); }).join('') || ((S.ui.lookFilt || 'all') !== 'all' ? lookEmpty() : '')}
     ` : ''}
     ${lookTab === 'room' ? `
@@ -31796,8 +31940,10 @@ function lookFoldSec(key, title, cur, inner) {
   return `<div class="fsec lkfold ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><i class="lkdot" style="background:${esc(cur || '#1a1030')}"></i><em>${open ? '▾' : '▸'}</em></button>${open ? `<div class="fbody">${inner}</div>` : ''}</div>`;
 }
 /* v3.282: Muster + Wangen in EINER Reihe (Schlüpfen und Aussehen gleich beschriftet) */
+/* v3.349 (Andi, H4): lesbar ohne mehr Platz – kleine Muster-Vorschau (CSS, kein Emoji) + Name in normaler Schrift, eine Reihe */
 function lookPatRow(look) {
-  return `<div class="lkpat">${Object.entries(PATTERNS).map(([k, n]) => `<button class="chip ${(look.pat || 'none') === k ? 'on' : ''}" data-lp="${k}">${n}</button>`).join('')}<button class="chip ${look.blush !== false ? 'on' : ''}" id="lblush">Wangen</button></div>`;
+  const b = (k, n, on, attr) => `<button type="button" class="lkp ${on ? 'on' : ''}" ${attr} aria-pressed="${on ? 'true' : 'false'}"><i class="lkpi lkpi-${k}" aria-hidden="true"></i><span>${n}</span></button>`;
+  return `<div class="lkpat">${Object.entries(PATTERNS).map(([k, n]) => b(k, n, (look.pat || 'none') === k, `data-lp="${k}"`)).join('')}${b('blush', 'Wangen', look.blush !== false, 'id="lblush"')}</div>`;
 }
 function foldSec(key, title, count, inner, sub = '', defOpen = count <= FOLD_MANY_SHOP) {
   const open = foldGet(key, defOpen);
@@ -33057,9 +33203,20 @@ function introFinish() {
 }
 /* ================= LEBENSZYKLUS & ONBOARDING ================= */
 function buryAndNewEgg() { const p = S.pet; S.graves.push(p); S.gen++; S.pet = null; save(); eggModal(); }
+/* v3.349 (Andi, H3): Ei-Auswahl ohne Scrollen – kleine Kacheln (Ei + erwachsene Form + Name), Antippen wählt aus,
+   darunter eine Zeile mit Element und Beschreibung, dann „Dieses Ei nehmen“. Vorher: 13 große Karten mit langen Texten. */
 function eggModal(first) { first = !!first && !S.onboard && !S.habits.length && !(S.foes || []).length;
-  const body = openModal(first ? 'Wähle dein Ei' : 'Ein neues Ei', `<p>${first ? 'Dein Pixel-Ich! Jedes Ei enthält ein anderes Pixelmonster mit eigenem Element. Später kannst du Farbe, Augen und Muster anpassen.' : 'Ein neuer Anfang. Welches Ei soll es sein?'}</p><div class="eggpick">${Object.entries(LINES).map(([id, L]) => `<button data-egg="${id}"><div class="row">${icMon(id, 0, false, 48)}${icMon(id, 6, false, 56)}</div><b class="px" style="font-size:8px">${L.name}</b><span class="muted">${L.elem} – ${L.desc}</span></button>`).join('')}<button data-egg="random">${ic('help', ['#ffcf3f'], 48)}<b class="px" style="font-size:8px">Überraschung</b><span class="muted">Zufälliges Ei</span></button></div>`);
-  body.querySelectorAll('[data-egg]').forEach(b => b.onclick = () => { let l = b.dataset.egg; if (l === 'random') l = pick(Object.keys(LINES)); S.pet = newPet(l); S.pet.gen = S.gen; if (!S.onboard && !S.chestDay) S.chestDay = dkey(); S.onboard = true; track('egg', {line: l}); sfx('hatch'); closeModal(); S.ui.tab = 'pet'; save(); renderTop(); renderView(); obNext('egg'); });   /* v3.275: weiter mit dem Profil (feste Reihenfolge, 40-ui-helpers.js) */
+  let cur = null; const ids = Object.keys(LINES);
+  const body = openModal(first ? 'Wähle dein Ei' : 'Ein neues Ei', `<p class="obintro">${first ? 'Jedes Ei enthält ein anderes Pixelmonster mit eigenem Element. Farbe, Augen und Muster passt du später an.' : 'Ein neuer Anfang. Welches Ei soll es sein?'}</p>
+    <div class="eggpick2">${ids.map(id => `<button type="button" data-egg="${id}" aria-pressed="false"><span class="egi">${icMon(id, 0, false, 30)}${icMon(id, 6, false, 40)}</span><b>${esc(LINES[id].name)}</b></button>`).join('')}<button type="button" data-egg="random" aria-pressed="false"><span class="egi">${ic('help', ['#ffcf3f'], 34)}</span><b>Überraschung</b></button></div>
+    <div class="eggdesc" id="eggdesc" aria-live="polite"><span class="muted">Tippe ein Ei an.</span></div>
+    <button class="btn pri bigbtn" id="eggok" disabled>Ei auswählen</button>`);
+  body.closest('.sheet').classList.add('obsheet');
+  body.querySelectorAll('[data-egg]').forEach(b => b.onclick = () => { cur = b.dataset.egg; sfx('sel');
+    body.querySelectorAll('[data-egg]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    const L = LINES[cur]; $('#eggdesc', body).innerHTML = cur === 'random' ? '<b>Überraschung</b> · ein zufälliges Ei – du erfährst es beim Schlüpfen.' : `<b>${esc(L.name)}</b> · ${esc(L.elem)} – ${esc(L.desc)}`;
+    const ok = $('#eggok', body); ok.disabled = false; ok.textContent = cur === 'random' ? 'Überraschungs-Ei nehmen' : `${L.name}-Ei nehmen`; });
+  $('#eggok', body).onclick = () => { if (!cur) return; let l = cur; if (l === 'random') l = pick(ids); S.pet = newPet(l); S.pet.gen = S.gen; if (!S.onboard && !S.chestDay) S.chestDay = dkey(); S.onboard = true; track('egg', {line: l}); sfx('hatch'); closeModal(); S.ui.tab = 'pet'; save(); renderTop(); renderView(); obNext('egg'); };   /* v3.275: weiter mit dem Profil (feste Reihenfolge, 40-ui-helpers.js) */
 }
 /* v3.274: Mehrfachauswahl wirklich nutzbar – ausgewählte Karten werden der Reihe nach angelegt (Warteschlange _sfQueue):
    „Weiter“ öffnet das Formular für die erste Auswahl; addFoeModal kehrt danach (Speichern oder „Zurück“) hierher zurück und
@@ -33087,48 +33244,39 @@ function showEvolution() {
   if (keep) $('#evkeep').onclick = () => { toast(`${esc(p.name)} bleibt ${esc(STAGE_NAMES[p.lookStage] || '')} – ändern: Einstellungen → Pixelmonster.`, 3500); after(); };
   renderTop(); renderView();
 }
+/* v3.349 (Andi, H3): Erinnerungen beim Einrichten – eine Seite ohne Scrollen, sachlich wie eine System-Einstellung:
+   die wichtigsten Schalter als Zeilen (mit Uhrzeit, wo es eine gibt). Alles Weitere (Alltag, Morgen/Nacht, Wochenrückblick …)
+   steht ausführlich unter Einstellungen → Erinnerungen und behält dort seine Standardwerte. */
+const OB_REMIND = [
+  ['daily', 'dailyTime', 'Tagesplan', 'Einmal am Tag: was heute ansteht', 'bell'],
+  ['streak', 'streakTime', 'Serien-Retter', 'Abends, bevor eine Serie reißt', 'flame'],
+  ['due', '', 'Fristen', 'Wenn eine Quest bald fällig ist', 'clock'],
+  [['pet', 'rescue'], '', 'Pixelmonster braucht dich', 'Hunger, Müdigkeit, Notfall', 'heart'],
+  ['trip', '', 'Zurück vom Ausflug', 'Wenn es wieder da ist', 'arrow'],
+  ['quiet', '', 'Nachts nicht stören', 'Ruhe während deiner Schlafzeit', 'moon']];
+const OB_ICON = {bell: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/>', flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+  heart: '<path d="M12 19s-7-4.4-7-9.2A3.8 3.8 0 0112 7.6a3.8 3.8 0 017 2.2C19 14.6 12 19 12 19z"/>', arrow: '<path d="M19 12H6M10.5 7.5L6 12l4.5 4.5"/>', moon: '<path d="M18.5 14.5A7 7 0 019.5 5.5a7 7 0 109 9z"/>',
+  bellring: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/>', steps: '<path d="M8 4c1.7 0 2.5 2 2.5 4.5S9.5 13 8 13s-2.5-2-2.5-4.5S6.3 4 8 4zM16 9c1.7 0 2.5 2 2.5 4.5S17.5 18 16 18s-2.5-2-2.5-4.5S14.3 9 16 9zM6.5 15h3v2.5a1.5 1.5 0 01-3 0zM14.5 20h3"/>',
+  pin: '<path d="M12 21s-6-6.2-6-11a6 6 0 0112 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>', camera: '<path d="M4 8.5a2 2 0 012-2h2l1.5-2h5l1.5 2h2a2 2 0 012 2V18a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/>',
+  finger: '<path d="M8 11a4 4 0 018 0v2M6 9.5a6 6 0 0112 0V13M12 11v5M10 19c1-1 1.5-2.5 1.5-4M14 19.5c.6-1.2 1-3 1-5"/>'};
+const obIcon = (k, c) => `<svg class="obi" viewBox="0 0 24 24" aria-hidden="true" style="--obc:${c}"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${OB_ICON[k] || ''}</g></svg>`;
 function askReminders(next) {   // next (v3.275): Erststart – danach weiter (Speichern, „Nicht jetzt“ oder X)
   S.settings.notif.asked = true; save();
-  // Entwurf: erst „Speichern“ übernimmt die Auswahl in die Einstellungen (Einstellungen → Erinnerungen zeigt dieselben Schalter ausführlich)
-  const dr = Object.assign({}, notifCfg());
-  // [Titel, Zeilen mit Uhrzeit [Schlüssel, Zeit-Schlüssel, Name], Schalter ohne Uhrzeit [Schlüssel, Name], Gruppen-Knopf?]
-  const GROUPS = [
-    ['✅ QUESTS', [['daily', 'dailyTime', 'Tägliche Erinnerung'], ['evening', 'eveningTime', 'Abend-Check'], ['streak', 'streakTime', '🔥 Serien-Retter']], [['quest', 'Einzelne Quests'], ['weekly', 'Wochenrückblick'], ['due', '⏰ Fristen']], true],
-    ['👾 PIXELMONSTER', [], [['pet', 'Bedürfnis-Alarme'], ['morning', 'Guten Morgen'], ['night', 'Gute Nacht'], ['trip', 'Zurück vom Ausflug'], ['rescue', '🆘 Rettungs-Alarm']], true],
-    ['🌱 ALLTAG', [['steps', 'stepsTime', 'Bewegung'], ['diary', 'diaryTime', 'Tagebuch'], ['money', 'moneyTime', 'Haushaltsbuch'], ['boss', 'bossTime', 'Arena']], [['water', 'Trinken 💧'], ['chest', 'Glückstruhe'], ['focusR', 'Fokus-Runde'], ['bossEve', 'Arena am Abend'], ['bday', 'Geburtstag']], true],
-    ['🌙 RUHE', [], [['quiet', 'Nachts nicht stören'], ['quietWe', 'Wochenende entspannt'], ['petInApp', 'Hinweise in der App']], false],
-  ];
-  const NOT_A_REMINDER = ['quiet', 'quietWe', 'petInApp'];
-  const chip = (k, lbl) => `<button class="chip ${dr[k] ? 'on' : ''}" data-rt="${k}">${dr[k] ? '✓ ' : ''}${lbl}</button>`;
-  const body = openModal('Erinnerungen einrichten', `<p class="muted">Wann und wobei soll dich dein Pixelmonster erinnern? Tippe an, was du möchtest – alles lässt sich später in den Einstellungen ändern.</p><div id="rsbox"></div>${btnRow('<button class="btn pri" id="rsave">Speichern</button><button class="btn" id="rno">Keine Erinnerungen</button>')}`, next || null);
-  readable(body);
-  const box = $('#rsbox', body);
-  const paint = () => {
-    box.innerHTML = GROUPS.map(([title, rows, chips, grpBtn]) => {
-      const keys = rows.map(r => r[0]).concat(chips.map(c => c[0]));
-      const any = keys.some(k => dr[k]);
-      const times = rows.filter(r => dr[r[0]]);
-      return `<h4 class="ngrp">${title}${grpBtn ? `<button class="ngbtn ${any ? '' : 'off'}" data-rg="${keys.join(',')}">${any ? 'alle aus' : 'alle an'}</button>` : ''}</h4>`
-        + `<div class="chips" style="flex-wrap:wrap;overflow:visible;padding:2px 0 4px">${rows.map(([k, , lbl]) => chip(k, lbl)).concat(chips.map(([k, lbl]) => chip(k, lbl))).join('')}</div>`
-        + times.map(([, tk, lbl]) => `<div class="nrow rstime"><span class="grow">🕒 ${lbl}</span><input type="time" class="ntime" data-rtime="${tk}" value="${dr[tk]}"></div>`).join('')
-        + (title.includes('ALLTAG') && dr.water ? `<div class="optrow">${[1, 2, 3].map(h => `<button data-rwater="${h}" class="opt ${(dr.waterEvery || 2) === h ? 'on' : ''}">alle ${h} Std.</button>`).join('')}</div>` : '');
-    }).join('');
-  };
-  box.onclick = e => {
-    const b = e.target.closest('[data-rt],[data-rg],[data-rwater]'); if (!b) return; sfx('sel');
-    if (b.dataset.rt) dr[b.dataset.rt] = !dr[b.dataset.rt];
-    else if (b.dataset.rg) { const ks = b.dataset.rg.split(','); const any = ks.some(k => dr[k]); ks.forEach(k => { dr[k] = !any; }); }
-    else dr.waterEvery = +b.dataset.rwater;
-    paint();
-  };
-  box.onchange = e => { const t = e.target.dataset && e.target.dataset.rtime; if (t) dr[t] = e.target.value || dr[t]; };
-  paint();
+  const dr = Object.assign({}, notifCfg()); const on = k => Array.isArray(k) ? k.some(x => dr[x]) : !!dr[k];
+  const COL = ['#7a5cff', '#ff7a3d', '#e8a400', '#ff4f8b', '#18a8b8', '#5a6aa8'];
+  const body = openModal('Erinnerungen einrichten', `<p class="obintro">Wobei soll dich dein Pixelmonster erinnern? Alles lässt sich später unter <b>Einstellungen → Erinnerungen</b> genauer einstellen.</p>
+    <div class="oblist">${OB_REMIND.map(([k, tk, n, d, icn], i) => { const id = Array.isArray(k) ? k.join(',') : k; return `<div class="obrow"><span class="obic" style="--obc:${COL[i]}">${obIcon(icn, COL[i])}</span><span class="obtx"><b>${n}</b><small>${d}</small></span>${tk ? `<input type="time" class="obtime" data-rtime="${tk}" value="${esc(dr[tk] || '')}" aria-label="Uhrzeit ${n}"${on(k) ? '' : ' disabled'}>` : ''}<button type="button" class="obsw ${on(k) ? 'on' : ''}" role="switch" aria-checked="${on(k) ? 'true' : 'false'}" aria-label="${n}" data-rt="${id}"><i></i></button></div>`; }).join('')}</div>
+    <div class="obfoot"><button class="btn" id="rno">Keine Erinnerungen</button><button class="btn pri grow" id="rsave">Speichern</button></div>`, next || null);
+  body.closest('.sheet').classList.add('obsheet', 'obpro'); readable(body);
+  body.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { const ks = b.dataset.rt.split(','), v = !ks.some(k => dr[k]); ks.forEach(k => { dr[k] = v; }); sfx('sel');
+    b.classList.toggle('on', v); b.setAttribute('aria-checked', v ? 'true' : 'false'); const t = b.parentElement.querySelector('.obtime'); if (t) t.disabled = !v; });
+  body.querySelectorAll('[data-rtime]').forEach(t => t.onchange = () => { if (t.value) dr[t.dataset.rtime] = t.value; });
   $('#rsave', body).onclick = async () => {
-    const any = GROUPS.some(g => g[1].concat(g[2]).some(r => !NOT_A_REMINDER.includes(r[0]) && dr[r[0]]));
+    const any = ['daily', 'evening', 'streak', 'quest', 'weekly', 'due', 'pet', 'morning', 'night', 'trip', 'rescue', 'steps', 'diary', 'money', 'boss', 'water', 'chest', 'focusR', 'bossEve', 'bday'].some(k => dr[k]);
     Object.assign(S.settings.notif, dr); S.settings.notif.on = any;
     let ok = true; if (any) ok = await askNotifPermission();
     scheduleNotifs(); save(); closeModal();
-    toast(!any ? 'Erinnerungen bleiben aus.' : ok ? '🔔 Erinnerungen gespeichert.' : 'Benachrichtigungen sind im System nicht erlaubt – Hinweise in der App funktionieren trotzdem.');
+    toast(!any ? 'Erinnerungen bleiben aus.' : ok ? 'Erinnerungen gespeichert.' : 'Benachrichtigungen sind im System nicht erlaubt – Hinweise in der App funktionieren trotzdem.');
   };
   $('#rno', body).onclick = () => closeModal();
 }

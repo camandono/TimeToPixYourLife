@@ -1,8 +1,19 @@
 /* ================= LEBENSZYKLUS & ONBOARDING ================= */
 function buryAndNewEgg() { const p = S.pet; S.graves.push(p); S.gen++; S.pet = null; save(); eggModal(); }
+/* v3.349 (Andi, H3): Ei-Auswahl ohne Scrollen – kleine Kacheln (Ei + erwachsene Form + Name), Antippen wählt aus,
+   darunter eine Zeile mit Element und Beschreibung, dann „Dieses Ei nehmen“. Vorher: 13 große Karten mit langen Texten. */
 function eggModal(first) { first = !!first && !S.onboard && !S.habits.length && !(S.foes || []).length;
-  const body = openModal(first ? 'Wähle dein Ei' : 'Ein neues Ei', `<p>${first ? 'Dein Pixel-Ich! Jedes Ei enthält ein anderes Pixelmonster mit eigenem Element. Später kannst du Farbe, Augen und Muster anpassen.' : 'Ein neuer Anfang. Welches Ei soll es sein?'}</p><div class="eggpick">${Object.entries(LINES).map(([id, L]) => `<button data-egg="${id}"><div class="row">${icMon(id, 0, false, 48)}${icMon(id, 6, false, 56)}</div><b class="px" style="font-size:8px">${L.name}</b><span class="muted">${L.elem} – ${L.desc}</span></button>`).join('')}<button data-egg="random">${ic('help', ['#ffcf3f'], 48)}<b class="px" style="font-size:8px">Überraschung</b><span class="muted">Zufälliges Ei</span></button></div>`);
-  body.querySelectorAll('[data-egg]').forEach(b => b.onclick = () => { let l = b.dataset.egg; if (l === 'random') l = pick(Object.keys(LINES)); S.pet = newPet(l); S.pet.gen = S.gen; if (!S.onboard && !S.chestDay) S.chestDay = dkey(); S.onboard = true; track('egg', {line: l}); sfx('hatch'); closeModal(); S.ui.tab = 'pet'; save(); renderTop(); renderView(); obNext('egg'); });   /* v3.275: weiter mit dem Profil (feste Reihenfolge, 40-ui-helpers.js) */
+  let cur = null; const ids = Object.keys(LINES);
+  const body = openModal(first ? 'Wähle dein Ei' : 'Ein neues Ei', `<p class="obintro">${first ? 'Jedes Ei enthält ein anderes Pixelmonster mit eigenem Element. Farbe, Augen und Muster passt du später an.' : 'Ein neuer Anfang. Welches Ei soll es sein?'}</p>
+    <div class="eggpick2">${ids.map(id => `<button type="button" data-egg="${id}" aria-pressed="false"><span class="egi">${icMon(id, 0, false, 30)}${icMon(id, 6, false, 40)}</span><b>${esc(LINES[id].name)}</b></button>`).join('')}<button type="button" data-egg="random" aria-pressed="false"><span class="egi">${ic('help', ['#ffcf3f'], 34)}</span><b>Überraschung</b></button></div>
+    <div class="eggdesc" id="eggdesc" aria-live="polite"><span class="muted">Tippe ein Ei an.</span></div>
+    <button class="btn pri bigbtn" id="eggok" disabled>Ei auswählen</button>`);
+  body.closest('.sheet').classList.add('obsheet');
+  body.querySelectorAll('[data-egg]').forEach(b => b.onclick = () => { cur = b.dataset.egg; sfx('sel');
+    body.querySelectorAll('[data-egg]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    const L = LINES[cur]; $('#eggdesc', body).innerHTML = cur === 'random' ? '<b>Überraschung</b> · ein zufälliges Ei – du erfährst es beim Schlüpfen.' : `<b>${esc(L.name)}</b> · ${esc(L.elem)} – ${esc(L.desc)}`;
+    const ok = $('#eggok', body); ok.disabled = false; ok.textContent = cur === 'random' ? 'Überraschungs-Ei nehmen' : `${L.name}-Ei nehmen`; });
+  $('#eggok', body).onclick = () => { if (!cur) return; let l = cur; if (l === 'random') l = pick(ids); S.pet = newPet(l); S.pet.gen = S.gen; if (!S.onboard && !S.chestDay) S.chestDay = dkey(); S.onboard = true; track('egg', {line: l}); sfx('hatch'); closeModal(); S.ui.tab = 'pet'; save(); renderTop(); renderView(); obNext('egg'); };   /* v3.275: weiter mit dem Profil (feste Reihenfolge, 40-ui-helpers.js) */
 }
 /* v3.274: Mehrfachauswahl wirklich nutzbar – ausgewählte Karten werden der Reihe nach angelegt (Warteschlange _sfQueue):
    „Weiter“ öffnet das Formular für die erste Auswahl; addFoeModal kehrt danach (Speichern oder „Zurück“) hierher zurück und
@@ -30,48 +41,39 @@ function showEvolution() {
   if (keep) $('#evkeep').onclick = () => { toast(`${esc(p.name)} bleibt ${esc(STAGE_NAMES[p.lookStage] || '')} – ändern: Einstellungen → Pixelmonster.`, 3500); after(); };
   renderTop(); renderView();
 }
+/* v3.349 (Andi, H3): Erinnerungen beim Einrichten – eine Seite ohne Scrollen, sachlich wie eine System-Einstellung:
+   die wichtigsten Schalter als Zeilen (mit Uhrzeit, wo es eine gibt). Alles Weitere (Alltag, Morgen/Nacht, Wochenrückblick …)
+   steht ausführlich unter Einstellungen → Erinnerungen und behält dort seine Standardwerte. */
+const OB_REMIND = [
+  ['daily', 'dailyTime', 'Tagesplan', 'Einmal am Tag: was heute ansteht', 'bell'],
+  ['streak', 'streakTime', 'Serien-Retter', 'Abends, bevor eine Serie reißt', 'flame'],
+  ['due', '', 'Fristen', 'Wenn eine Quest bald fällig ist', 'clock'],
+  [['pet', 'rescue'], '', 'Pixelmonster braucht dich', 'Hunger, Müdigkeit, Notfall', 'heart'],
+  ['trip', '', 'Zurück vom Ausflug', 'Wenn es wieder da ist', 'arrow'],
+  ['quiet', '', 'Nachts nicht stören', 'Ruhe während deiner Schlafzeit', 'moon']];
+const OB_ICON = {bell: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/>', flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+  heart: '<path d="M12 19s-7-4.4-7-9.2A3.8 3.8 0 0112 7.6a3.8 3.8 0 017 2.2C19 14.6 12 19 12 19z"/>', arrow: '<path d="M19 12H6M10.5 7.5L6 12l4.5 4.5"/>', moon: '<path d="M18.5 14.5A7 7 0 019.5 5.5a7 7 0 109 9z"/>',
+  bellring: '<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/>', steps: '<path d="M8 4c1.7 0 2.5 2 2.5 4.5S9.5 13 8 13s-2.5-2-2.5-4.5S6.3 4 8 4zM16 9c1.7 0 2.5 2 2.5 4.5S17.5 18 16 18s-2.5-2-2.5-4.5S14.3 9 16 9zM6.5 15h3v2.5a1.5 1.5 0 01-3 0zM14.5 20h3"/>',
+  pin: '<path d="M12 21s-6-6.2-6-11a6 6 0 0112 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>', camera: '<path d="M4 8.5a2 2 0 012-2h2l1.5-2h5l1.5 2h2a2 2 0 012 2V18a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="3.5"/>',
+  finger: '<path d="M8 11a4 4 0 018 0v2M6 9.5a6 6 0 0112 0V13M12 11v5M10 19c1-1 1.5-2.5 1.5-4M14 19.5c.6-1.2 1-3 1-5"/>'};
+const obIcon = (k, c) => `<svg class="obi" viewBox="0 0 24 24" aria-hidden="true" style="--obc:${c}"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${OB_ICON[k] || ''}</g></svg>`;
 function askReminders(next) {   // next (v3.275): Erststart – danach weiter (Speichern, „Nicht jetzt“ oder X)
   S.settings.notif.asked = true; save();
-  // Entwurf: erst „Speichern“ übernimmt die Auswahl in die Einstellungen (Einstellungen → Erinnerungen zeigt dieselben Schalter ausführlich)
-  const dr = Object.assign({}, notifCfg());
-  // [Titel, Zeilen mit Uhrzeit [Schlüssel, Zeit-Schlüssel, Name], Schalter ohne Uhrzeit [Schlüssel, Name], Gruppen-Knopf?]
-  const GROUPS = [
-    ['✅ QUESTS', [['daily', 'dailyTime', 'Tägliche Erinnerung'], ['evening', 'eveningTime', 'Abend-Check'], ['streak', 'streakTime', '🔥 Serien-Retter']], [['quest', 'Einzelne Quests'], ['weekly', 'Wochenrückblick'], ['due', '⏰ Fristen']], true],
-    ['👾 PIXELMONSTER', [], [['pet', 'Bedürfnis-Alarme'], ['morning', 'Guten Morgen'], ['night', 'Gute Nacht'], ['trip', 'Zurück vom Ausflug'], ['rescue', '🆘 Rettungs-Alarm']], true],
-    ['🌱 ALLTAG', [['steps', 'stepsTime', 'Bewegung'], ['diary', 'diaryTime', 'Tagebuch'], ['money', 'moneyTime', 'Haushaltsbuch'], ['boss', 'bossTime', 'Arena']], [['water', 'Trinken 💧'], ['chest', 'Glückstruhe'], ['focusR', 'Fokus-Runde'], ['bossEve', 'Arena am Abend'], ['bday', 'Geburtstag']], true],
-    ['🌙 RUHE', [], [['quiet', 'Nachts nicht stören'], ['quietWe', 'Wochenende entspannt'], ['petInApp', 'Hinweise in der App']], false],
-  ];
-  const NOT_A_REMINDER = ['quiet', 'quietWe', 'petInApp'];
-  const chip = (k, lbl) => `<button class="chip ${dr[k] ? 'on' : ''}" data-rt="${k}">${dr[k] ? '✓ ' : ''}${lbl}</button>`;
-  const body = openModal('Erinnerungen einrichten', `<p class="muted">Wann und wobei soll dich dein Pixelmonster erinnern? Tippe an, was du möchtest – alles lässt sich später in den Einstellungen ändern.</p><div id="rsbox"></div>${btnRow('<button class="btn pri" id="rsave">Speichern</button><button class="btn" id="rno">Keine Erinnerungen</button>')}`, next || null);
-  readable(body);
-  const box = $('#rsbox', body);
-  const paint = () => {
-    box.innerHTML = GROUPS.map(([title, rows, chips, grpBtn]) => {
-      const keys = rows.map(r => r[0]).concat(chips.map(c => c[0]));
-      const any = keys.some(k => dr[k]);
-      const times = rows.filter(r => dr[r[0]]);
-      return `<h4 class="ngrp">${title}${grpBtn ? `<button class="ngbtn ${any ? '' : 'off'}" data-rg="${keys.join(',')}">${any ? 'alle aus' : 'alle an'}</button>` : ''}</h4>`
-        + `<div class="chips" style="flex-wrap:wrap;overflow:visible;padding:2px 0 4px">${rows.map(([k, , lbl]) => chip(k, lbl)).concat(chips.map(([k, lbl]) => chip(k, lbl))).join('')}</div>`
-        + times.map(([, tk, lbl]) => `<div class="nrow rstime"><span class="grow">🕒 ${lbl}</span><input type="time" class="ntime" data-rtime="${tk}" value="${dr[tk]}"></div>`).join('')
-        + (title.includes('ALLTAG') && dr.water ? `<div class="optrow">${[1, 2, 3].map(h => `<button data-rwater="${h}" class="opt ${(dr.waterEvery || 2) === h ? 'on' : ''}">alle ${h} Std.</button>`).join('')}</div>` : '');
-    }).join('');
-  };
-  box.onclick = e => {
-    const b = e.target.closest('[data-rt],[data-rg],[data-rwater]'); if (!b) return; sfx('sel');
-    if (b.dataset.rt) dr[b.dataset.rt] = !dr[b.dataset.rt];
-    else if (b.dataset.rg) { const ks = b.dataset.rg.split(','); const any = ks.some(k => dr[k]); ks.forEach(k => { dr[k] = !any; }); }
-    else dr.waterEvery = +b.dataset.rwater;
-    paint();
-  };
-  box.onchange = e => { const t = e.target.dataset && e.target.dataset.rtime; if (t) dr[t] = e.target.value || dr[t]; };
-  paint();
+  const dr = Object.assign({}, notifCfg()); const on = k => Array.isArray(k) ? k.some(x => dr[x]) : !!dr[k];
+  const COL = ['#7a5cff', '#ff7a3d', '#e8a400', '#ff4f8b', '#18a8b8', '#5a6aa8'];
+  const body = openModal('Erinnerungen einrichten', `<p class="obintro">Wobei soll dich dein Pixelmonster erinnern? Alles lässt sich später unter <b>Einstellungen → Erinnerungen</b> genauer einstellen.</p>
+    <div class="oblist">${OB_REMIND.map(([k, tk, n, d, icn], i) => { const id = Array.isArray(k) ? k.join(',') : k; return `<div class="obrow"><span class="obic" style="--obc:${COL[i]}">${obIcon(icn, COL[i])}</span><span class="obtx"><b>${n}</b><small>${d}</small></span>${tk ? `<input type="time" class="obtime" data-rtime="${tk}" value="${esc(dr[tk] || '')}" aria-label="Uhrzeit ${n}"${on(k) ? '' : ' disabled'}>` : ''}<button type="button" class="obsw ${on(k) ? 'on' : ''}" role="switch" aria-checked="${on(k) ? 'true' : 'false'}" aria-label="${n}" data-rt="${id}"><i></i></button></div>`; }).join('')}</div>
+    <div class="obfoot"><button class="btn" id="rno">Keine Erinnerungen</button><button class="btn pri grow" id="rsave">Speichern</button></div>`, next || null);
+  body.closest('.sheet').classList.add('obsheet', 'obpro'); readable(body);
+  body.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { const ks = b.dataset.rt.split(','), v = !ks.some(k => dr[k]); ks.forEach(k => { dr[k] = v; }); sfx('sel');
+    b.classList.toggle('on', v); b.setAttribute('aria-checked', v ? 'true' : 'false'); const t = b.parentElement.querySelector('.obtime'); if (t) t.disabled = !v; });
+  body.querySelectorAll('[data-rtime]').forEach(t => t.onchange = () => { if (t.value) dr[t.dataset.rtime] = t.value; });
   $('#rsave', body).onclick = async () => {
-    const any = GROUPS.some(g => g[1].concat(g[2]).some(r => !NOT_A_REMINDER.includes(r[0]) && dr[r[0]]));
+    const any = ['daily', 'evening', 'streak', 'quest', 'weekly', 'due', 'pet', 'morning', 'night', 'trip', 'rescue', 'steps', 'diary', 'money', 'boss', 'water', 'chest', 'focusR', 'bossEve', 'bday'].some(k => dr[k]);
     Object.assign(S.settings.notif, dr); S.settings.notif.on = any;
     let ok = true; if (any) ok = await askNotifPermission();
     scheduleNotifs(); save(); closeModal();
-    toast(!any ? 'Erinnerungen bleiben aus.' : ok ? '🔔 Erinnerungen gespeichert.' : 'Benachrichtigungen sind im System nicht erlaubt – Hinweise in der App funktionieren trotzdem.');
+    toast(!any ? 'Erinnerungen bleiben aus.' : ok ? 'Erinnerungen gespeichert.' : 'Benachrichtigungen sind im System nicht erlaubt – Hinweise in der App funktionieren trotzdem.');
   };
   $('#rno', body).onclick = () => closeModal();
 }

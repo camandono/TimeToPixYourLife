@@ -67,6 +67,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 23:40 | v3.340 | `npm run verify` | 654/654 grün (+1 `pxy-modus.test.js`: Finale) |
 | 06.12. 09:05 | v3.347 | `npm run verify` | 663/663 grün (nur Texte) |
 | 06.12. 10:40 | v3.348 | `npm run verify` | 668/668 grün (+5 `geraet-design.test.js`; 3 Quelltext-Tests auf die neue Datei umgestellt) |
+| 06.12. 10:45 | v3.349 | `npm run verify` | Welle 2: neue `tests/einrichtung.test.js` (4), angepasst `starterquests`, `v3275`, `notification`, `geraet-design` |
 | 06.12. 05:10 | v3.346 | `npm run verify` | 663/663 grün (nur Grafik der Feder; per Screenshot geprüft) |
 | 05.12. 21:30 | v3.345 | `npm run verify` | 663/663 grün (+1 PXY-Leiste/Symbole/Anzeigen; PXY-Name und Reihenfolge) |
 | 05.12. 20:10 | v3.344 | `npm run verify` | 662/662 grün (+6 `pxy-design.test.js`: introwait, pxypet, PXY-Design, Migration v10, Clean-Fenster) |

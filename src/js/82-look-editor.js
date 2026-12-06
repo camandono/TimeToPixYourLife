@@ -12,7 +12,7 @@ function lookCommit(p, D) { // Entwurf sofort übernehmen und speichern
 }
 const lookSig = (p, X) => JSON.stringify([X ? X.look : p.look, X ? X.equip : p.equip, X ? X.bg : S.settings.bg, X ? X.upgPos : S.upgPos || {}, X ? X.upgHide : S.upgHide || {}, X ? X.showUpg : upgShown(), X ? X.name : p.name]) + (X ? decoSig(X.deco, X.decoPos) : decoSig(S.deco, S.decoPos));
 function lookChanged(p) { return !!lookSnap && lookSig(p) !== lookSig(p, lookSnap); }
-let lookTab = 'monster'; // Reiter im Aussehen-Fenster: 'monster' | 'room' (wird beim Schließen zurückgesetzt)
+let lookTab = 'monster'; // Reiter im Aussehen-Fenster: 'monster' | 'outfit' | 'room' (wird beim Schließen zurückgesetzt) – v3.349 (Andi, H1): Klamotten als eigener Reiter
 // v3.96: Tooltip mit der Funktion eines Items (Desktop: Maus drüberfahren; auf dem Handy steht der Text direkt in der Karte)
 const itemTip = id => ITEM[id] && ITEM[id].desc ? ` title="${esc(ITEM[id].desc)}"` : '';
 // Upgrades im Zimmer: eine Zeile pro Upgrade mit Funktion, Sichtbarkeit (Auge) und – falls verschiebbar – Position
@@ -45,7 +45,7 @@ function lookFiltBar() { const f = (S.ui && S.ui.lookFilt) || 'all', so = (S.ui 
   return `<div class="lookfilt"><div class="lfchips">${LOOK_FILT.map(([k, n]) => `<button class="chip ${f === k ? 'on' : ''}" data-lfilt="${k}">${n}</button>`).join('')}</div><label class="lfsort">Sortieren <select id="lfsort">${LOOK_SORT.map(([k, n]) => `<option value="${k}" ${so === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>`; }
 document.addEventListener('click', e => { const st = e.target.closest && e.target.closest('[data-lfav]'); if (!st) return; e.stopPropagation(); e.preventDefault(); const on = shopFavToggle(st.dataset.lfav); sfx(on ? 'coin' : 'sel'); st.classList.toggle('on', on); if ((S.ui.lookFilt || 'all') === 'fav' && !on && typeof lookModal === 'function') lookModal(); }, true);
 function lookModal(tab) {
-  if (tab === 'room' || tab === 'monster') lookTab = tab; // Klick-Handler reichen Events durch: nur echte Reiter-Namen zählen
+  if (tab === 'room' || tab === 'monster' || tab === 'outfit') lookTab = tab; // Klick-Handler reichen Events durch: nur echte Reiter-Namen zählen
   if (S.trip && S.pet && !S.pet.dead) { sfx('no'); return toast(`✈️ ${esc(S.pet.name || 'Dein Pixelmonster')} ist gerade auf Ausflug – das geht wieder, wenn es zurück ist.`); }
   const p = S.pet; if (!p || p.stage === 0 || p.dead) return toast('Erst braucht es ein geschlüpftes Pixelmonster.');
   if (!lookSnap || lookSnap.pid !== p.id) lookSnap = Object.assign(lookLive(p), {upgPos: lookClone(S.upgPos), upgHide: lookClone(S.upgHide), showUpg: upgShown(), name: p.name});
@@ -56,15 +56,16 @@ function lookModal(tab) {
   const dirty = isDirty();
   const worn = Object.values(D.equip).filter(Boolean).length;
   const body = openModal('Aussehen & Outfit', `<div class="lookstick"><div class="lookprev"><canvas id="lookcv" width="240" height="192"></canvas></div>
-      <div class="looktabs" role="tablist"><button role="tab" class="${lookTab === 'monster' ? 'on' : ''}" data-ltab="monster">🐾 Monster</button><button role="tab" class="${lookTab === 'room' ? 'on' : ''}" data-ltab="room">🏠 Zimmer</button></div>
+      <div class="looktabs lt3" role="tablist">${[['monster', 'Monster', 'Farbe & Muster', icMon(p.line, Math.max(1, p.stage), p.shiny, 26, 'happy', D.look)], ['outfit', 'Klamotten', worn ? worn + ' getragen' : 'Outfit-Teile', ic('tshirt', ['#9b6bff', '#ffcf3f'], 26)], ['room', 'Zimmer', 'Deko & Hintergrund', ic('house', ['#ffcf3f', '#ff8fc7'], 26)]].map(([k, n, sub, icon]) => `<button role="tab" class="lt lt-${k} ${lookTab === k ? 'on' : ''}" data-ltab="${k}" aria-selected="${lookTab === k ? 'true' : 'false'}"><span class="lti">${icon}</span><span class="ltx"><b>${n}</b><small>${esc(sub)}</small></span></button>`).join('')}</div>
       <div class="lookauto">✓ Wird sofort gespeichert${dirty ? ' · ↺ holt den Stand vom Öffnen zurück' : ''}</div>
-      <div class="lookbar"><button class="btn" id="lundo" ${dirty ? '' : 'disabled'}>↺ Rückgängig</button>${lookTab === 'monster' ? `<button class="btn" id="loff" ${worn ? '' : 'disabled'}>👕 Alles ablegen</button>` : ''}</div></div>
+      <div class="lookbar"><button class="btn" id="lundo" ${dirty ? '' : 'disabled'}>↺ Rückgängig</button>${lookTab === 'outfit' ? `<button class="btn" id="loff" ${worn ? '' : 'disabled'}>Alles ablegen</button>` : ''}</div></div>
     ${lookTab === 'monster' ? `
     <h4 class="sub">Name</h4><input id="lname" class="lkname" value="${esc(p.name)}" maxlength="14" enterkeyhint="done">
     ${lookFoldSec('look_col', 'Körperfarbe', D.look.col || LINES[p.line].base, `<div class="row wrap">${lookPicker('lcc', D.look.col || LINES[p.line].base, D.look.col && !LOOK_COLORS.includes(D.look.col))}${LOOK_COLORS.map(c => `<button class="swatch ${D.look.col === c ? 'on' : ''}" data-lc="${c || ''}" style="background:${c || LINES[p.line].base}">${c ? '' : '★'}</button>`).join('')}</div>`)}
     ${lookFoldSec('look_eye', 'Augenfarbe', D.look.eye || '#1a1030', `<div class="row wrap">${lookPicker('lec', D.look.eye || '#1a1030', D.look.eye && !EYE_COLORS.includes(D.look.eye))}${EYE_COLORS.map(c => `<button class="swatch ${(D.look.eye || '#1a1030') === c ? 'on' : ''}" data-le="${c}" style="background:${c}"></button>`).join('')}</div>`)}
     <h4 class="sub">Muster</h4>${lookPatRow(D.look)}
-    <h4 class="sub">Outfit-Teile</h4>${lookFiltBar()}
+    ` : ''}
+    ${lookTab === 'outfit' ? `${lookFiltBar()}
     ${ACC_SLOTS.map(sl => { const own0 = ITEMS.filter(i => i.type === sl && S.owned[i.id]); const own = lookList(own0, id => D.equip[sl] === id); if ((S.ui.lookFilt || 'all') !== 'all' && !own.length) return ''; return foldSec('look_' + sl, SLOT_NAMES[sl], own.length, own.length ? `<div class="grid4">${own.map(i => `<button class="shopit sm ${D.equip[sl] === i.id ? 'eq' : ''}" data-eq="${i.id}"${itemTip(i.id)} style="--rc:${RAR[i.rar].c}">${lookStar(i.id)}${icItem(i.id, 40)}<span class="nm">${esc(i.name)}</span></button>`).join('')}</div>` : '<p class="muted">Noch nichts – schau im Shop.</p>', D.equip[sl] ? ITEM[D.equip[sl]].name : '', (S.ui.lookFilt || 'all') !== 'all' || undefined); }).join('') || ((S.ui.lookFilt || 'all') !== 'all' ? lookEmpty() : '')}
     ` : ''}
     ${lookTab === 'room' ? `
@@ -142,8 +143,10 @@ function lookFoldSec(key, title, cur, inner) {
   return `<div class="fsec lkfold ${open ? 'open' : ''}"><button class="fhead" data-fold="${key}"><b>${title}</b><i class="lkdot" style="background:${esc(cur || '#1a1030')}"></i><em>${open ? '▾' : '▸'}</em></button>${open ? `<div class="fbody">${inner}</div>` : ''}</div>`;
 }
 /* v3.282: Muster + Wangen in EINER Reihe (Schlüpfen und Aussehen gleich beschriftet) */
+/* v3.349 (Andi, H4): lesbar ohne mehr Platz – kleine Muster-Vorschau (CSS, kein Emoji) + Name in normaler Schrift, eine Reihe */
 function lookPatRow(look) {
-  return `<div class="lkpat">${Object.entries(PATTERNS).map(([k, n]) => `<button class="chip ${(look.pat || 'none') === k ? 'on' : ''}" data-lp="${k}">${n}</button>`).join('')}<button class="chip ${look.blush !== false ? 'on' : ''}" id="lblush">Wangen</button></div>`;
+  const b = (k, n, on, attr) => `<button type="button" class="lkp ${on ? 'on' : ''}" ${attr} aria-pressed="${on ? 'true' : 'false'}"><i class="lkpi lkpi-${k}" aria-hidden="true"></i><span>${n}</span></button>`;
+  return `<div class="lkpat">${Object.entries(PATTERNS).map(([k, n]) => b(k, n, (look.pat || 'none') === k, `data-lp="${k}"`)).join('')}${b('blush', 'Wangen', look.blush !== false, 'id="lblush"')}</div>`;
 }
 function foldSec(key, title, count, inner, sub = '', defOpen = count <= FOLD_MANY_SHOP) {
   const open = foldGet(key, defOpen);
