@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.369 – Regel gegen springende Fenster
+
+Andi: Bei neuen oder geänderten Fenstern ändert sich immer wieder die Fenstergröße. Ursachen aus Changelog und Code gesammelt (v3.344 Messen nach Klassenwechsel, v3.348 Neu-Aufbau statt Umschalten, Start-Fenster-Etikett, v3.367 Bild-Vorschau) und als Regel mit Prüfschritten in `docs/01-regeln.md` §11 festgehalten.
+
 ### v3.368 – Doku-Abgleich
 
 Suche nach veralteten Begriffen (Erziehen, Sanduhr, alte Wesen-Namen, alter Repo-Name) und nach neuen Systemen ohne Doku (Dojo, Ausdauer, Freunde, Tagebuch-Seiten, PXY-Wechsel, Zerstörung Shop/Spielzeug, Ruhe hinter Fenstern). Alte Wesen-Namen: keine Treffer mehr. Konzept- und Archiv-Dateien (11, 13, archiv/) bleiben als Historie unverändert.

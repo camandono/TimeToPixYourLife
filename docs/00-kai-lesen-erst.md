@@ -15,7 +15,8 @@ PixelYou ist ein **Vanilla-JS-Habit-Tracker ohne Framework, ohne Bundler, ohne `
 > Es gibt **keine** `CLAUDE.md`, `AGENTS.md` oder `ARCHITECTURE.md` im Hauptordner (alte Verweise wurden in v3.188 entfernt). Alles Verbindliche steht in `docs/`.
 
 1. Diese Datei (5 Minuten). Danach **Modus-Frage** stellen (`docs/20-arbeitsmodus.md`).
-2. `docs/01-regeln.md` — verbindliche Regeln (Checkliste vor jedem Commit).
+2. `docs/01-regeln.md` — verbindliche Regeln (Checkliste vor jedem Commit). **Fenster gebaut oder geändert?** Dann zuerst Abschnitt 11 „Fenster dürfen nicht springen“.
+   **Immer:** `docs/28-benutzerfreundlichkeit.md` – Andis Standard für Bedienung, Bewegung, Geräte, Optik und Texte (gilt auch, wenn der Auftrag es nicht erwähnt).
 3. `docs/02-architektur.md` — Denkmodell, Spielstand `S`, Ablauf, bekannte Schulden.
 4. `docs/03-dateien-und-bau.md` — Dateikarte (Abschnitt 10, vom Lint geprüft), Build, Tests.
 5. `src/README.md` — Quellcode-Regeln, Dateipräfixe.

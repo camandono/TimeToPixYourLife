@@ -4,6 +4,13 @@
 
 ---
 
+## v3.369 – Regel: Fenster dürfen nicht springen (Doku) (06.12.2026)
+
+- Neue verbindliche Regel `docs/01-regeln.md` Abschnitt 11 (Andis Wunsch): warum Fenster ihre Größe ändern (Höhe folgt dem Inhalt, Fenster steht unten), 8 typische Ursachen mit bewährter Lösung, Prüfschritte für jedes neue oder geänderte Fenster.
+- Neuer Leitfaden `docs/28-benutzerfreundlichkeit.md` (Andis Wunsch): alle Punkte, die bisher in jedem Prompt standen (Fenster, 44-px-Tippflächen, reduzierte Bewegung, Ruhe, Ei/Konsole/PXY, Querformat, Einstellungen pro Gerät, PXY-Look, keine Emojis in der Pixelwelt, Texte, Datensicherheit, Prüfschritte). Gilt auch ohne Erwähnung im Auftrag.
+- Verweise in der Abgabe-Checkliste (Abschnitt 6, Punkte 9 und 10) und im Einstieg `docs/00-kai-lesen-erst.md`.
+- Kein Code geändert außer der Versionsnummer.
+
 ## v3.368 – Doku-Abgleich zum Abschluss des Sammelauftrags (06.12.2026)
 
 - Alle `docs/` gegen den Stand v3.367 geprüft (Andis Wunsch). Aktualisiert: GAMEPLAY_SYSTEMS (neuer Abschnitt Sammelauftrag), PROJECT_ARCHITECTURE (Ruhe hinter Fenstern, neue Schnittstellen), TECHNICAL_DECISIONS (D-018 PXY-Wechsel, D-019 Ruhe hinter Fenstern), TESTING (109 Dateien, 718 Tests), 09-algorithmen (Dojo statt Erziehen), 12-welt-ausflug (Schild-Farben, PXY-Regel, Sanduhr als Altstand), 16-register (CZ_DO/CZ_SIZE, MANNERS, EXERCISES, RK_MOVES), 21-pxy-konsole (PXY-Look, Leiste, Wechsel, CD-Anlauf), 22-arena (Set, Puppe, Attacken), 03/04/99 (Dojo-Bezeichnung, Handy-Prüfliste), 14-arbeitsprotokoll (Sammelauftrag, Hinweis zum alten Repo-Namen).
