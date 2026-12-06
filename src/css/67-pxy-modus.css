@@ -102,3 +102,6 @@ body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycds
 body.pxymode #view .device.pxyunfold{animation:pxyunfold .32s cubic-bezier(.6,0,.8,.4) both}
 @keyframes pxyunfold{0%{transform:none;filter:none}35%{transform:scale(1.02,.92);filter:brightness(1.3)}100%{transform:scale(.9,.06);filter:brightness(2.2)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyunfold{animation:none}}
+/* v3.361 (Andi: „liegt immer noch unter der PXY-Konsole“): Die PXY-Leiste steht direkt unter der Konsole (vor den Hinweisen),
+   hat Abstand zum Konsolen-Fuß und liegt sicher ÜBER dessen Schatten. */
+body.pxypet #view>.pxybar{position:relative;z-index:3;margin-top:14px!important}

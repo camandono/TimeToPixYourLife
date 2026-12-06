@@ -1329,6 +1329,12 @@ textarea#hdesc,textarea#fedesc{width:100%;box-sizing:border-box;resize:vertical;
 /* v3.228 neue Kacheln */
  .morepanel .menu button.mt-notes{background:linear-gradient(90deg,#fff 0 calc(100% - 60px),rgba(255,255,255,0) 100%),repeating-linear-gradient(transparent 0 8px,rgba(199,154,26,.35) 8px 9px) 0 12px/100% 100%,#fffbe0!important}
  .morepanel .menu button.mt-data{background:linear-gradient(var(--mo),var(--mo)) right 10px bottom 8px/26px 6px no-repeat,linear-gradient(var(--mo),var(--mo)) right 10px bottom 17px/26px 6px no-repeat,linear-gradient(var(--mo),var(--mo)) right 10px bottom 26px/26px 6px no-repeat,#fff!important}
+/* v3.361 (Andi): Baden und Klo haben eigene Fenster-Themen wie Füttern/Medizin – Badfliesen bzw. Holzdielen mit Kachel-Kopf */
+.sheet[data-nm=bath]{--nmc:#1fb6c8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23e9fbfd'/%3E%3Crect x='15' width='1' height='16' fill='%23c8eef3'/%3E%3Crect y='15' width='16' height='1' fill='%23c8eef3'/%3E%3C/svg%3E") 0 0/32px auto;background-color:#fff}
+.sheet[data-nm=bath]>h2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect width='24' height='24' fill='%235ce1e6'/%3E%3Crect x='4' y='14' width='5' height='5' fill='%23fff'/%3E%3Crect x='14' y='5' width='4' height='4' fill='%23fff'/%3E%3Crect x='5' y='15' width='2' height='2' fill='%23b8f4f7'/%3E%3C/svg%3E") 0 0/48px}
+.sheet[data-nm=klo]{--nmc:#b07a3a;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' shape-rendering='crispEdges'%3E%3Crect width='32' height='16' fill='%23fff7ea'/%3E%3Crect y='7' width='32' height='1' fill='%23f1e2c8'/%3E%3Crect y='15' width='32' height='1' fill='%23f1e2c8'/%3E%3Crect x='12' width='1' height='7' fill='%23f1e2c8'/%3E%3Crect x='26' y='8' width='1' height='7' fill='%23f1e2c8'/%3E%3C/svg%3E") 0 0/64px auto;background-color:#fff}
+.sheet[data-nm=klo]>h2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Crect width='24' height='24' fill='%2358d26b'/%3E%3Crect x='0' y='11' width='24' height='2' fill='%233fb950'/%3E%3Crect x='11' y='0' width='2' height='24' fill='%233fb950'/%3E%3C/svg%3E") 0 0/48px}
+.panel.poopanel h3{display:flex;align-items:center;gap:8px}
 /* v3.329 (Q1): Quest-Reiter im Clean-Design – hell, Systemschrift, keine Bilder/Pixel-Icons. Präfix .qc-, Variablen --qc-*.
    Akzent (--qc-acc) kommt aus der Pixelmon-Linie und ist schon auf ≥ 4,5 : 1 gegen --qc-bg abgedunkelt (44-view-quests-clean.js). */
 #view .qc{--qc-bg:#f6f7fb;--qc-card:#ffffff;--qc-ink:#1d2130;--qc-sub:#5a6072;--qc-line:#e3e6ee;--qc-r:16px;
@@ -1612,8 +1618,8 @@ body.focuslock #view .device .dpad,body.focuslock #view .device .dbtns,body.focu
 body:not(.focuslock) .flockcap{display:none}
 .baglist{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
 .bagit{display:flex;align-items:center;gap:10px;width:100%;padding:8px;background:#fff;border:2px solid #1a1030;box-shadow:2px 2px 0 #1a1030;text-align:left;color:#1a1030}
-.bagit canvas{flex:none;width:34px;height:34px}.bagit b{display:block;font-family:var(--rf)!important;font-size:15px!important;letter-spacing:0!important}.bagit b em{font-style:normal;font-family:var(--pf);font-size:8px;background:#ffd23f;border:2px solid #1a1030;padding:2px 4px;margin-left:4px}
-.bagit small{display:block;font-size:13px;color:#5a4a7a;line-height:1.3;margin-top:2px}.bagit>i{font-style:normal;font-size:20px;color:#9a8fb8}.bagfx{background:#e6fbff;border-color:#1a6cc2}
+.bagit canvas{flex:none;width:34px;height:34px}.bagit b{display:block;font-family:var(--rf,var(--pf))!important;font-size:15px!important;letter-spacing:0!important}.bagit b em{font-style:normal;font-family:var(--pf);font-size:8px;background:#ffd23f;border:2px solid #1a1030;padding:2px 4px;margin-left:4px}
+.bagit small{display:block;font-family:var(--tf);font-size:16px;color:#5a4a7a;line-height:1.3;margin-top:2px}.bagit>i{font-style:normal;font-size:20px;color:#9a8fb8}.bagfx{background:#e6fbff;border-color:#1a6cc2}
 .bosscard canvas{margin:0 auto}
 .trpips{display:flex;justify-content:center;gap:4px;margin:0 0 6px}.trpips i{width:12px;height:12px;border:2px solid #1a1030;background:#fff}.trpips i.ok{background:var(--ok)}.trpips i.no{background:var(--bad)}
 #stktb .stkcats{display:flex;gap:4px;overflow-x:auto;margin:0 0 6px;padding-bottom:2px}
@@ -3027,6 +3033,22 @@ body.pxypet #view .xpbtn{display:grid!important;grid-template-columns:46px minma
 body.pxypet #view .xpbtn > .pxib{grid-row:1/3;grid-column:1}
 body.pxypet #view .xpbtn > b{grid-column:2;align-self:end}
 body.pxypet #view .xpbtn > small{grid-column:2;align-self:start;line-height:1.25}
+
+/* v3.361 (Andi: „Baden und Klo im PXY-Modus nicht lesbar“): Bade- und Klo-Leiste im dunklen PXY-Look.
+   Vorher blieb der helle Textkasten der Pixel-Fassung stehen, die Schrift wurde aber hell → weiß auf hellgrau. */
+body.pxypet #view :is(.cleanpanel,.poopanel):not(.device *){padding:0 0 14px!important;overflow:hidden}
+body.pxypet #view :is(.cleanpanel,.poopanel)>h3{margin:0 0 12px!important;padding:12px 16px!important;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px!important;letter-spacing:.06em;
+  background:linear-gradient(90deg,var(--pkc) 0%,transparent 100%)!important;border:0!important;border-bottom:1px solid var(--pk-line)!important;color:#fff!important;text-shadow:none!important}
+body.pxypet #view .cleanpanel{--pkc:rgba(31,182,200,.38)}
+body.pxypet #view .poopanel{--pkc:rgba(176,122,58,.42)}
+body.pxypet #view :is(.cleanpanel,.poopanel)>h3 .pill{background:rgba(255,255,255,.12)!important;color:#fff!important;font:600 11px var(--pk-font)!important;padding:4px 10px!important}
+body.pxypet #view :is(.cleanpanel,.poopanel)>div:not(.xpbar):not(.row):not(.btnrow){margin:0 16px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+  color:var(--pk-ink)!important;font-size:15px!important;line-height:1.45!important}
+body.pxypet #view .cleanpanel .xpbar{margin:12px 16px!important;height:10px}
+body.pxypet #view .cleanpanel .xpbar b{background:linear-gradient(90deg,#1fb6c8,#5ce1e6)!important;border-radius:999px}
+body.pxypet #view :is(.cleanpanel,.poopanel) :is(.row,.btnrow){margin:12px 16px 0!important;gap:8px}
+body.pxypet #view :is(.cleanpanel,.poopanel) .btn{min-height:44px;font-size:14px!important;font-weight:600}
+body.pxypet #view .cleanpanel .bub{border-color:rgba(92,225,230,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7) 0 18%,rgba(92,225,230,.08) 20%)}
 /* v3.336 (S5a): PXY-Modus – Gerät als moderne PXY, CD-Regal als Reiter-Leiste, leichter PXY-Stil der Hauptreiter.
    Alles hängt an body.pxymode; ohne die Klasse ändert sich nichts. Keine fremden Marken. */
 body.pxymode{--pxy-ink:#e9ecf5;--pxy-blue:#5b8cff;--pxy-slab:#1c1e24;--pxy-slab2:#2a2d36}
@@ -3131,6 +3153,9 @@ body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycds
 body.pxymode #view .device.pxyunfold{animation:pxyunfold .32s cubic-bezier(.6,0,.8,.4) both}
 @keyframes pxyunfold{0%{transform:none;filter:none}35%{transform:scale(1.02,.92);filter:brightness(1.3)}100%{transform:scale(.9,.06);filter:brightness(2.2)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyunfold{animation:none}}
+/* v3.361 (Andi: „liegt immer noch unter der PXY-Konsole“): Die PXY-Leiste steht direkt unter der Konsole (vor den Hinweisen),
+   hat Abstand zum Konsolen-Fuß und liegt sicher ÜBER dessen Schatten. */
+body.pxypet #view>.pxybar{position:relative;z-index:3;margin-top:14px!important}
 /* ================= v3.351 (Sammelauftrag Welle 4): PXY-Feinschliff =================
    L3 Hinweis-Markierungen und weitere Pixelreste modern · L4 Sprechblasen lesbar · L5 eine gemeinsame Breite
    L10 Pflege-Knöpfe dick wie das Steuerkreuz · K3 Infozeile im PXY-Look. Nur im PXY-Modus (body.pxymode/pxypet). */
@@ -3375,6 +3400,12 @@ button.panel.shopds{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;
 .shopv .shopcc .chip[data-sg].on{background:var(--sgc,#9b6bff);color:#1a1030;text-shadow:none;border-left-color:#1a1030!important}
 .shopv .shopcat-life .chip{grid-column:span 2}
 @media (orientation:landscape) and (max-height:500px){.shopcats{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.shopcc{display:flex;flex-wrap:wrap}.shopv .shopcc .chip{padding:4px 10px;overflow:visible}.shopv .shopcat-life .chip{grid-column:auto}}
+/* v3.361 (Andi): „Belohnungen“ ist etwas anderes als die Shop-Bereiche → kleiner, schlichter Knopf statt breiter, fetter Kachel.
+   Tippfläche bleibt 44 px hoch. */
+.shopv .shopcat-life{flex-direction:row;align-items:center;gap:10px}
+.shopv .shopcat-life .shopcc{display:flex}
+.shopv .shopcc .chip[data-sg=reward]{grid-column:auto;width:auto;padding:4px 14px;font-size:12px;font-weight:500;border-width:1px!important;border-left-width:4px!important;box-shadow:none;background:transparent}
+.shopv .shopcc .chip[data-sg=reward].on{background:var(--sgc,#58d26b)}
 /* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
 #rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
 #rpc.intro #rpcpwr{pointer-events:none}
@@ -7622,7 +7653,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.360';
+const APP_VERSION = '3.361';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -13908,15 +13939,15 @@ function viewPet() {
   let h = tutor('pet') + `<div class="devtop ${frame !== 'console' ? 'eggtop' : 'contop'}">${stepChip()}${wxChip()}<span class="dtsp"></span><div class="framesw" role="group" aria-label="Gehäuse"><button data-frame="egg" class="${frame !== 'console' ? 'on' : ''}" aria-label="Ei-Ansicht" title="Ei">🥚</button><button data-frame="console" class="${frame === 'console' ? 'on' : ''}" aria-label="Konsolen-Ansicht" title="Konsole">🎮</button></div></div><div class="devwrap">${deviceMarkup(frame, sv, S.settings.shell, `<div class="lcdbox${p && p.weak && !p.dead ? ' weak' : ''}" id="lcdslot"></div>`)}</div>`;
   if (!p) return h + `<div class="panel center"><h3>NOCH KEIN EI</h3><p>Such dir ein Ei aus – daraus schlüpft dein Pixel-Monster.</p><button class="btn pri bigbtn" id="pickegg">🥚 Ei aussuchen</button></div>`;
   if (mode === 'clean') h += `<div class="panel cleanpanel"><i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><h3>BADEN <span class="pill">${cleanState.tool === 'schwamm' ? 'SCHWAMM' : cleanState.tool === 'schlauch' ? 'SCHLAUCH' : 'HOCHDRUCK'}</span></h3><div>Zieh mit dem Finger über dein Pixelmonster, bis aller Schmutz weg ist.</div><div class="xpbar"><b id="cleanbar" style="width:${Math.round(cleanState.prog * 100)}%"></b></div>${btnRow('<button class="btn" id="cancelmode">Abbrechen</button>' + (has('schlauch') ? '' : '<span class="hint">Mit dem Gartenschlauch aus dem Shop geht es schneller.</span>'))}</div>`;
-  if (mode === 'poop') h += `<div class="panel"><h3>KLO-DIENST</h3><div>${has('schaufel') && !window._noShovel ? 'Ein Tipp mit der Gold-Schaufel räumt alles in der Nähe weg.' : 'Tipp jedes Häufchen zweimal an, um es wegzuräumen. Mit der Gold-Schaufel geht’s schneller.'}</div>${btnRow((has('spuelung') ? '<button class="btn sec" id="flush">Turbo-Spülung!</button>' : '') + '<button class="btn" id="cancelmode">Fertig</button>')}</div>`;
+  if (mode === 'poop') h += `<div class="panel poopanel"><h3>KLO-DIENST</h3><div>${has('schaufel') && !window._noShovel ? 'Ein Tipp mit der Gold-Schaufel räumt alles in der Nähe weg.' : 'Tipp jedes Häufchen zweimal an, um es wegzuräumen. Mit der Gold-Schaufel geht’s schneller.'}</div>${btnRow((has('spuelung') ? '<button class="btn sec" id="flush">Turbo-Spülung!</button>' : '') + '<button class="btn" id="cancelmode">Fertig</button>')}</div>`;
   if (p.dead) return h + `<div class="panel center"><h3>R.I.P.</h3><p><b>${esc(p.name)}</b> ist an <b>${esc(p.cause)}</b> gestorben.<br>Stufe ${p.stage} (${STAGE_NAMES[p.stage]}), ${Math.max(1, daysBetween(new Date(p.born), new Date(p.died)) + 1)} Tage alt.</p><p class="muted">Deine Quests und Statistiken bleiben. Im Friedhof kannst du es später wiederbeleben.</p><button class="btn pri" id="newegg">Abschied nehmen & neues Ei</button></div>`;
   if (p.stage === 0) { const left = Math.max(0, Math.ceil((p.hatchAt - now()) / 1000)); h += `<div class="panel center"><h3>EIN EI!</h3><p>Es schlüpft in <b id="eggleft">${eggLeftTxt(left)}</b><br><small class="muted">Tipp aufs Ei oder drück die Tasten am Gerät, um es zu wärmen – das beschleunigt das Schlüpfen.</small></p><div class="tipbox">💡 Nutze die Zeit und trag schon mal deine Ziele und Gewohnheiten ein!<div class="row mt" style="gap:6px;justify-content:center"><button class="btn sm pri" id="eggq">Quests eintragen</button><button class="btn sm" id="eggf">Gewohnheits-Boss anlegen</button></div></div>${S.inv.bruter ? '<button class="btn sec" id="usebruter">Schnell-Brüter benutzen</button>' : ''}</div>`; }
+  if (p.stage > 0 && typeof pxyModeOn === 'function' && pxyModeOn()) h += pxyModeBar();   // v3.345 (Andi): eigener, aufklappbarer Bereich · v3.361 (Andi): direkt unter der Konsole, vor den Hinweisen
   h += weakBanner(p) + banners();
   if (p.stage > 0 && !p.name) h += `<div class="banner" id="namebanner" style="background:#ffe0ef">${icPet(p, 36)}<div class="grow"><b class="px" style="font-size:9px">NAME FEHLT</b><br>Gib deinem Pixelmonster einen Namen!</div><button class="btn sm pri">LOS</button></div>`;
   if (p.stage > 0) {
     const st = p.st; const nd = needs(p);
     const nf = !S.ui.needsOpen; // standardmäßig eingeklappt
-    if (typeof pxyModeOn === 'function' && pxyModeOn()) h += pxyModeBar();   // v3.345 (Andi): eigener, aufklappbarer Bereich ÜBER den Bedürfnissen
     h += `<div class="panel needpanel ${nd.length ? 'needbad' : 'needok'}"><button class="foldhead" id="needsfold">${secHead('BEDÜRFNISSE', nf ? '' : 'Das braucht dein Pixelmonster jetzt', `${nd.length ? `<span class="nstat bad"><i></i>${nd.length} offen</span>` : '<span class="nstat ok"><i></i>alles ok</span>'}<em class="fold">${nf ? '▸' : '▾'}</em>`)}</button>${nf ? `<div class="needmini">${[['Hunger', st.hunger, '#ff8a00'], ['Laune', st.fun, '#ff5ca8'], ['Hygiene', st.hygiene, '#2ec8c8'], ['Energie', st.energy, '#f2b400'], ['Gesundh.', st.health, '#3fbf55'], ['Diszipl.', st.discipline, '#9b6bff']].map(([n, v, c]) => `<span style="--c:${c}" data-v="${Math.round(v)}"><i><b style="height:${Math.max(6, Math.round(v))}%"></b></i><small>${n}</small></span>`).join('')}</div>` : `<div class="stats">
       ${[['Hunger', st.hunger, '#ff8a00'], ['Laune', st.fun, '#ff5ca8'], ['Hygiene', st.hygiene, '#2ec8c8'], ['Energie', st.energy, '#f2b400'], ['Gesundheit', st.health, '#3fbf55'], ['Disziplin', st.discipline, '#9b6bff']].map(([n, v, c]) => `<div class="stat" data-nd="${n}"><div class="lbl"><span>${n}</span><span class="muted">${Math.round(v)}</span></div>${bars(v, c)}</div>`).join('')}<div class="needtip" id="needtip"><b>💡 Tipp</b>Tippe auf ein Bedürfnis oder fahr mit dem Finger darüber.</div>
     </div>`}`;
@@ -31249,15 +31280,16 @@ FAQ.push(['Wo ist das Spielzeug nach dem Spielen?', 'Es bleibt im Zimmer deines 
 ACHIEVEMENTS.push(['tidy10', 'Ordnung muss sein', '10× Spielzeug aufgeräumt', s => (s.stats.tidy || 0) >= 10]);
 
 /* ===== v3.35: Upgrades selbst auswählen – Baden & Klo ===== */
-function toolPick(title, opts, go) {
+function toolPick(title, opts, go, theme) {   // v3.361: theme = eigenes Fenster-Thema (bath/klo)
   const body = openModal(title, `<p class="hint" style="margin-top:0">Womit möchtest du? Deine Wahl wird fürs nächste Mal gemerkt.</p><div class="baglist">${opts.map(o => `<button class="bagit ${o.last ? 'bagfx' : ''}" data-tp="${o.id}">${o.ic}<span class="grow"><b>${o.n}</b><small>${o.d}</small></span><i>›</i></button>`).join('')}</div>`);
+  if (theme && typeof themeSheet === 'function') themeSheet(theme);
   body.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { closeModal(); go(b.dataset.tp); });
 }
 { const _sc = window.startClean; window.startClean = function (...a) {
   if (window._cleanTool !== undefined && window._cleanTool !== null) return _sc.apply(this, a);
   const tools = [['schwamm', 'Schwamm', 'Handarbeit: gründlich rubbeln, dauert eine Weile.', 'sponge', ['#ffcf3f', '#7ae0ff']], ['schlauch', 'Gartenschlauch', 'Gut doppelt so schnell, breiter Wasserstrahl.', 'hose', ITEM.schlauch.c], ['hochdruck', 'Hochdruckreiniger', 'Der Turbo: riesiger Strahl, in Sekunden sauber.', 'washer', ITEM.hochdruck.c]].filter(t => t[0] === 'schwamm' || has(t[0]));
   if (tools.length < 2 || !needAlive()) return _sc.apply(this, a);
-  toolPick('Womit baden?', tools.map(([id, n, d, spr, c]) => ({id, n: n + (id !== 'schwamm' && has('seife') ? ' + Seifenschaum' : ''), d, ic: ic(spr, c, 34), last: S.ui.lastClean === id})), id => { S.ui.lastClean = id; window._cleanTool = id; _sc.apply(this, a); window._cleanTool = null; });
+  toolPick('Womit baden?', tools.map(([id, n, d, spr, c]) => ({id, n: n + (id !== 'schwamm' && has('seife') ? ' + Seifenschaum' : ''), d, ic: ic(spr, c, 34), last: S.ui.lastClean === id})), id => { S.ui.lastClean = id; window._cleanTool = id; _sc.apply(this, a); window._cleanTool = null; }, 'bath');
 }; }
 { const _sp = window.startPoop; window.startPoop = function (...a) {
   const p = S.pet; if (!p || !p.poops || !p.poops.length || (!has('schaufel') && !has('spuelung') && !has('roboter'))) { window._noShovel = false; return _sp.apply(this, a); }
@@ -31270,7 +31302,7 @@ function toolPick(title, opts, go) {
     if (id === 'roboter') { const left = (p.lastRobot || 0) + 72e5 - now(); if (left > 0) { sfx('no'); return toast(`Der Roboter lädt noch ${Math.ceil(left / 6e4)} Min.`); } const n = p.poops.length; window._robotRun = now(); p.lastRobot = now(); sfx('scrub'); S.ui.tab = 'pet'; renderView();
       setTimeout(() => { S.stats.poops = (S.stats.poops || 0) + n; p.poops = []; careXP(1); track('poop', {n, tool: 'roboter'}); anim = {type: 'happy', t0: now()}; save(); renderView(); toast(`Putz-Roboter: ${n} Häufchen weg!`); }, 1500); return; }
     if (id === 'spuelung') { const n = p.poops.length; S.ui.tab = 'pet'; renderView(); flush(); setTimeout(() => { careXP(1); track('poop', {n, tool: 'spuelung'}); anim = {type: 'happy', t0: now()}; save(); renderView(); toast(`Turbo-Spülung: ${n} Häufchen weggespült!`); }, 1300); return; } // die Welle selbst spült die Häufchen weg
-    _sp.apply(this, a); });
+    _sp.apply(this, a); }, 'klo');
 }; }
 // Roboter reagiert zeitnah (nicht erst beim nächsten 10-Minuten-Schritt der Simulation)
 setInterval(() => { try { const p = S && S.pet; if (!p || p.dead || p.stage === 0 || S.petPause || !has('roboter') || !p.poops.length || now() - (p.lastRobot || 0) <= 72e5 || document.hidden) return;

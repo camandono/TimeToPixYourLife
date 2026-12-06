@@ -41,3 +41,9 @@ button.panel.shopds{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;
 .shopv .shopcc .chip[data-sg].on{background:var(--sgc,#9b6bff);color:#1a1030;text-shadow:none;border-left-color:#1a1030!important}
 .shopv .shopcat-life .chip{grid-column:span 2}
 @media (orientation:landscape) and (max-height:500px){.shopcats{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.shopcc{display:flex;flex-wrap:wrap}.shopv .shopcc .chip{padding:4px 10px;overflow:visible}.shopv .shopcat-life .chip{grid-column:auto}}
+/* v3.361 (Andi): „Belohnungen“ ist etwas anderes als die Shop-Bereiche → kleiner, schlichter Knopf statt breiter, fetter Kachel.
+   Tippfläche bleibt 44 px hoch. */
+.shopv .shopcat-life{flex-direction:row;align-items:center;gap:10px}
+.shopv .shopcat-life .shopcc{display:flex}
+.shopv .shopcc .chip[data-sg=reward]{grid-column:auto;width:auto;padding:4px 14px;font-size:12px;font-weight:500;border-width:1px!important;border-left-width:4px!important;box-shadow:none;background:transparent}
+.shopv .shopcc .chip[data-sg=reward].on{background:var(--sgc,#58d26b)}

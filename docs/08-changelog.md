@@ -4,6 +4,13 @@
 
 ---
 
+## v3.361 – PXY: Baden, Klo und PXY-Leiste sauber; Belohnungen-Knopf schlichter (06.12.2026)
+
+- **Andi (PXY):** Die Bade- und Klo-Leiste unter der Konsole war im PXY-Modus nicht lesbar (helle Schrift auf hellem Kasten). Beide haben jetzt einen eigenen dunklen PXY-Stil mit farbigem Kopf (Bad türkis, Klo braun), gut lesbarer Schrift und 44 px hohen Knöpfen.
+- **Andi (PXY):** Die Leiste mit Gaming-Room, Spiele und PXY beenden steht jetzt direkt unter der Konsole, vor den Hinweisen, mit Abstand und sicher über dem Konsolenschatten.
+- Die Auswahl-Fenster „Womit baden?“ und „Aufräumen – womit?“ haben eigene Themen (Badfliesen, Holzdielen) wie Füttern und Medizin, und ihre Beschreibungen sind nicht mehr in übergroßer Pixelschrift.
+- **Andi (Shop):** „Belohnungen“ ist ein kleiner, schlichter Knopf neben der Überschrift statt einer breiten, fetten Kachel.
+
 ## v3.360 – Shop-Wurf und Spielzeug als Ziel draußen (06.12.2026)
 
 - **C1:** Ist das Pixelmon draußen und der Shop-Reiter offen, greift es sich sichtbare Artikel. **Spielzeug** wirft es richtig hinaus: es liegt dann draußen wie zugeworfenes Spielzeug, kostet nichts und gehört dir nicht. Verlässt du den Shop-Reiter oder endet der Ausflug, verschwindet es wieder. Bei allen anderen Artikeln fliegt nur das Bild heraus, Aufräumen holt es zurück. Liegt dasselbe Spielzeug schon draußen oder sind schon fünf draußen, fliegt nur das Bild, damit nie ein echtes Spielzeug verdrängt wird.
