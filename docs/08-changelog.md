@@ -4,6 +4,12 @@
 
 ---
 
+## v3.352 – Sammelauftrag Welle 4b: Herunterfahren der PXY, drei PXY-Hintergründe (06.12.2026)
+
+- **L1:** „PXY beenden“ fährt jetzt mit kurzer Animation herunter (etwa 1,9 s), spiegelverkehrt zum Hochfahren: Das Pixelmon zerfällt in Pixel, das PXY-Logo blinkt kurz auf, das Gerät klappt zu, und im gewohnten Gerät (Ei oder Konsole) setzen sich dieselben Pixel wieder zum Pixelmon zusammen. Beim Hoch- und Herunterfahren wird der aktuelle Stand verwendet (Stimmung, Outfit, Farben). Antippen, Esc oder App-Wechsel brechen sauber ab; „Bewegung reduzieren“ = ohne Animation. Wird der Reiter zwischendurch neu gezeichnet, läuft die Animation im neuen Display weiter (galt auch fürs Hochfahren).
+- **L11:** Ursache des Wechsel-Fehlers: Das alte Fenster „Gerät & Design“ hat die PXY-Kacheln nie mit einer Aktion verbunden (`pxyDesignBind` wurde nicht aufgerufen) – Antippen tat nichts, auch nicht „Standard“. Mit dem Neubau in v3.348 behoben, jetzt per Test abgesichert. Neu: drei selbst gezeichnete Hintergründe (Vektorgrafik): Neon-Stadt, Kosmos, Tiefsee. Sie ersetzen die Platzhalter 1–3 (gespeicherte Wahl bleibt), Platzhalter 4 entfällt (→ Standard). Austausch jederzeit in `src/js/67-pxy-hintergruende.js`.
+- **L9:** Status: Die digitale LED-Bedürfnisleiste ist seit v3.345 gebaut (leuchtende Segmente, Ziffern in Monospace) – entspricht der gewünschten Richtung, keine Änderung nötig.
+
 ## v3.351 – Sammelauftrag Welle 4a: PXY-Feinschliff, „Mehr“-Reihenfolge, Erklärungen in „Entwicklung“ (06.12.2026)
 
 Bestand geprüft (v3.344/3.345): LED-Bedürfnisleiste, PXY-Tasten-Optik der Pflege-Knöpfe und moderne Symbole waren schon da; Schritt-/Wetter-Stil griff nur in der Kopfleiste, nicht über dem Gerät.

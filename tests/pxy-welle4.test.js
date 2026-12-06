@@ -67,3 +67,36 @@ test('K3: Antippen einer Anzeige in „Entwicklung“ erklärt sie; nochmal tipp
   assert.match(J(a, `document.querySelector('#dinfo').textContent`), /Tippe auf eine Anzeige/);
   assert.deepEqual(a.jsErrors, []);
 });
+
+/* v3.352 (Welle 4b) */
+test('L11: PXY-Hintergrund wechselt in Gerät & Design (auch zurück zu Standard); drei selbst gezeichnete Motive', async () => {
+  const a = await app();
+  assert.deepEqual(J(a, `PXY_BGS.map(b => b.id + ':' + b.n + ':' + (b.img ? 'svg' : '-'))`), ['none:Standard:-', 'p1:Neon-Stadt:svg', 'p2:Kosmos:svg', 'p3:Tiefsee:svg']);
+  assert.equal(J(a, `PXY_BGS.slice(1).every(b => b.img.startsWith('data:image/svg+xml,'))`), true);
+  a.ev(`pxyModeSet(true); designSheet(); null`);
+  a.ev(`document.querySelector('[data-pxyds="bg"][data-id="p3"]').click(); document.querySelector('#dsok').click(); null`);
+  assert.equal(J(a, 'S.settings.pxyBg'), 'p3');
+  assert.match(J(a, `document.body.style.getPropertyValue('--pxy-pagebg')`), /^url\("data:image\/svg\+xml/);
+  a.ev(`designSheet(); document.querySelector('[data-pxyds="bg"][data-id="none"]').click(); document.querySelector('#dsok').click(); null`);
+  assert.equal(J(a, 'S.settings.pxyBg'), 'none', 'zurück zu Standard');
+  a.ev(`S.settings.pxyBg = 'p4'; null`);
+  assert.equal(J(a, 'pxyBgCur().id'), 'none', 'alter Platzhalter 4 → Standard');
+  a.ev(`pxyModeSet(false); null`);
+  assert.deepEqual(a.jsErrors, []);
+});
+
+test('L1: „PXY beenden“ fährt mit Animation herunter; Esc bricht sauber ab, der Modus ist danach aus', async () => {
+  const a = await app();
+  a.ev(`pxyModeSet(true); if (typeof pxyBootEnd === 'function') pxyBootEnd(true); S.ui.tab = 'pet'; renderView(); null`);
+  assert.equal(J(a, 'pxyModeOn()'), true);
+  assert.equal(J(a, 'pxyModeExit()'), true);
+  if (J(a, 'pxyShutOn()')) {
+    assert.equal(J(a, `!!document.querySelector('#lcdslot .pxyshut')`), true, 'Animation läuft im Display');
+    a.ev(`document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'})); null`);
+  }
+  assert.equal(J(a, 'pxyShutOn()'), false);
+  assert.equal(J(a, 'pxyModeOn()'), false, 'Modus aus');
+  assert.match(R('src/js/67-pxy-modus.js'), /monsterThumb\(p\.line, p\.stage, p\.shiny, size, pxyNowMood\(p\), p\.equip, p\.look\)/, 'aktueller Stand statt Standardbild');
+  assert.match(R('src/css/67-pxy-modus.css'), /prefers-reduced-motion:reduce\)\{body\.pxymode #view \.device\.pxyunfold\{animation:none\}/);
+  assert.deepEqual(a.jsErrors, []);
+});

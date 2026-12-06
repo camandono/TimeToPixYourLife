@@ -37,7 +37,7 @@ function pxyDesignHtml(mid = '') {
     <p class="hint" style="margin-top:0">Gilt im PXY-Modus. Übernommen wird erst mit <b>Speichern</b>.</p>${mid}
     <h4 class="sub">PXY-Gehäuse</h4><div class="dsgrid">${PXY_SHELLS.map(o => tile('shell', o, o.id === sh.id, `background:linear-gradient(165deg,${o.a},${o.b} 50%,${o.c});box-shadow:inset 0 0 0 2px ${o.acc}`)).join('')}</div>
     <h4 class="sub">PXY-Hintergrund <small class="muted">(Pixel-Reiter im PXY-Modus)</small></h4><div class="dsgrid">${PXY_BGS.map(o => tile('bg', o, o.id === bg.id, `background:${pxyBgCss(o).replace(/"/g, "'")}`)).join('')}</div>
-    <p class="hint">Eigene Hintergründe folgen. Die Platzhalter werden dann ersetzt.</p>`;
+    <p class="hint">Gilt für den Pixel-Reiter im PXY-Modus. „Standard“ führt jederzeit zurück.</p>`;
 }
 function pxyDesignBind(body, redraw) {
   body.querySelectorAll('[data-pxyds]').forEach(b => b.onclick = () => {

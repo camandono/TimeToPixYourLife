@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.352 – Welle 4b
+
+`pxyModeExit`/`pxyShutDraw`/`pxyShutSwitch`/`pxyShutEnd` in 67-pxy-modus.js (Knopf `pxyend` ruft `pxyModeExit`; `pxyModeSet(false)` bleibt sofort, z. B. für Tests). `pxyReattach` hängt Boot- und Shut-Canvas bei Neuzeichnen ins neue `#lcdslot`. Neue Datei `src/js/67-pxy-hintergruende.js` (SVG-Quellen, ~66 KB).
+
 ### v3.351 – Welle 4a
 
 Neue Datei `src/css/67-pxy-politur.css` (lädt nach 67-pxy-look/-modus). `moreSort`/`MORE_ORDER` in 81-view-more.js, `DEV_INFO` + Klick-Handler in 43-view-pet.js, PXI-Symbole für Schritte/Wetter in 67-pxy-design.js. Kontrast-Scan per Playwright (alle Textknoten in #view/#nav gegen den nächsten deckenden Hintergrund).
