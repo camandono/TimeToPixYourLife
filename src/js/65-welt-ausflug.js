@@ -24,7 +24,7 @@ const WALK_CFG = { dur: 10 * 60000, roomSpeed: 22, speed: 52, jumpUp: 120, gap: 
   zapGapMs: 3 * 60000, zapMinDist: 150, zapSize: .8,
   g: 1100, step: 1 / 120, accel: 260, decel: 320, crouch: .11, turnMs: 150 };   // v3.243 Physik: Schwerkraft, fester Rechenschritt, Anlaufen/Bremsen, Absprung-Hocke, Umdrehen vor dem Loslaufen   // v3.195 Gegner-Alarm: Abstand zwischen zwei Alarmen, Mindestabstand zur Figur, Größe (× Figur-Maßstab)
 const WALK_DOOR = { x: 61, y: 25, w: 16, h: 31 };   // Tür im Zimmer (LCD-Pixel, rechte Wand, steht auf GROUND) – v3.185 größer, deckt den Schrank ab
-const WALK_BTN = { x: 34, y: 22, w: 13, h: 16 };   // v3.362 (Sammelauftrag I2): Schild mitten im Display statt Sanduhr neben dem Port;      // v3.227: Sanduhr an der Wand links neben der Tür = Zurückrufen (zeigt die Restzeit); Tür antippen geht auch
+const WALK_BTN = { x: 33, y: 22, w: 15, h: 16 };   // v3.362 (Sammelauftrag I2): Schild mitten im Display statt Sanduhr neben dem Port;      // v3.227: Sanduhr an der Wand links neben der Tür = Zurückrufen (zeigt die Restzeit); Tür antippen geht auch
 const WALK_GLYPH = ['#####', '#...#', '#..##', '#...#', '#####'];
 // Stehpunkte: [Selektor, Typ, Merkmal]. Typ: boden (breit: laufen, Kante, Pause) · sockel (klein: draufstellen, umschauen)
 // · aussicht (oben an der Konsole: in die Ferne schauen) · versteck (Tab-Leiste: abtauchen, rausspitzen) · fenster (offenes Fenster)
@@ -143,6 +143,7 @@ const walkSay = t => `${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} ${t}`
 function walkStart() {
   const p = S.pet;
   if (S.walk || !needAlive()) return;
+  if (typeof pxySwitching === 'function' && pxySwitching()) return;   // v3.364: während die PXY wechselt, bleibt der Port zu
   if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Der Magische Port geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
   if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
@@ -215,24 +216,28 @@ function walkModal() {
    dahinter das INNENLEBEN des Geräts (Platine, Leiterbahnen, Chips, Kondensator, blinkende LEDs) mit magischem Schimmer und
    kreisenden Funken. open = 0 (zu) … 1 (offen), rev = 0…1 Erscheinen von unten nach oben. */
 /* v3.257: Die Holztür ist durch den Magischen Port ersetzt (walkPortalDraw, 65-welt-portal.js). */
-function walkBtnDraw(ctx, t) { // v3.362 (Sammelauftrag I2, Andi): SCHILD („Defender“) mitten im Display – erst farblos, füllt sich mit der Zeit
-  // von unten: unten rot, dann gelb, oben grün. Voll = die Zeit draußen ist um, der Port schließt sich. Unter 1 Min. blinkt der Rand.
+function walkBtnDraw(ctx, t) { // v3.362/363 (Sammelauftrag I2, Andi): SCHILD wie ein Defender-Schild mitten im Display – breit, runde Schultern,
+  // unten rund zulaufend, zweifarbig geteilt. Erst farblos, füllt sich mit der Zeit von unten. Die GANZE Füllung hat die Farbe der Phase:
+  // erstes Drittel rot, dann gelb, ab zwei Dritteln grün. Voll und grün = Haken, der Port schließt sich. Unter 1 Min. blinkt der Rand.
   const b = WALK_BTN, pal = LCD_MODE, fill = 1 - clamp(walkRem() / S.walk.dur, 0, 1), soon = walkRem() < WALK_CFG.warnMs, blink = soon && FRAME % 8 < 4;
-  const K = pal ? LCD_PAL[0] : (blink ? '#ffffff' : '#1a1030'), E = pal ? LCD_PAL[3] : '#d9d4e4', E2 = pal ? LCD_PAL[2] : '#bdb6cc', HI = pal ? LCD_PAL[3] : '#ffffff';
-  const ZC = pal ? [LCD_PAL[1], LCD_PAL[1], LCD_PAL[0]] : ['#ff4d5a', '#ffcf3f', '#58d26b'], ZD = pal ? ZC : ['#c8283a', '#d9a800', '#2f9e44'];
-  const x = b.x, y = b.y, w = b.w, h = b.h, cx = x + Math.floor(w / 2), hwMax = Math.floor(w / 2);
-  const hw = k => k < 9 ? hwMax : Math.max(0, hwMax - Math.ceil((k - 8) * hwMax / (h - 8)));
-  const lvl = Math.round(fill * (h - 2));   // gefüllte Reihen von unten (ohne Rand)
+  const ph = fill < 1 / 3 ? 0 : fill < 2 / 3 ? 1 : 2;
+  const K = pal ? LCD_PAL[0] : (blink ? '#ffffff' : '#1a1030'), E = pal ? LCD_PAL[3] : '#dcd7e6', E2 = pal ? LCD_PAL[2] : '#c4bdd2';
+  const C1 = pal ? LCD_PAL[1] : ['#ff4d5a', '#ffcf3f', '#3fbf55'][ph], C2 = pal ? LCD_PAL[1] : ['#c8283a', '#e0a800', '#2a9440'][ph], HI = pal ? LCD_PAL[3] : ['#ff9aa3', '#fff0a0', '#9af0a8'][ph];
+  const x = b.x, y = b.y, h = b.h, cx = x + Math.floor(b.w / 2);
+  const HW = [6, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 4, 3, 2, 1];   // halbe Breite je Reihe: runde Schultern oben, breiter Körper, runde Spitze
+  const lvl = Math.round(fill * (h - 2));
   for (let k = 0; k < h; k++) {
-    const r = hw(k), yy = y + k; if (k === 0 || r === 0) { R(ctx, cx - r, yy, r * 2 + 1, 1, K); continue; }
+    const r = HW[k] || 1, yy = y + k;
+    if (k === 0 || k === h - 1) { R(ctx, cx - r, yy, r * 2 + 1, 1, K); continue; }
     P(ctx, cx - r, yy, K); P(ctx, cx + r, yy, K);
-    const fromBot = h - 1 - k, filled = fromBot <= lvl && k < h - 1, z = fromBot < (h - 2) / 3 ? 0 : fromBot < (h - 2) * 2 / 3 ? 1 : 2;
-    for (let xx = cx - r + 1; xx <= cx + r - 1; xx++) P(ctx, xx, yy, filled ? (xx === cx + r - 1 ? ZD[z] : ZC[z]) : (xx > cx ? E2 : E));
-    if (k === h - 1) P(ctx, cx, yy, K);
+    const filled = (h - 1 - k) <= lvl;
+    for (let xx = cx - r + 1; xx <= cx + r - 1; xx++) {
+      const right = xx > cx, edge = xx === cx - r + 1 && k > 1 && k < h - 3;
+      P(ctx, xx, yy, filled ? (edge ? HI : right ? C2 : C1) : (right ? E2 : E));
+    }
   }
-  R(ctx, cx - 1, y + 3, 3, 1, K); R(ctx, cx, y + 2, 1, 3, K);   // kleines Wappen-Kreuz
-  if (!pal) { P(ctx, x + 2, y + 2, HI); P(ctx, x + 2, y + 3, HI); }   // Glanz
-  if (fill >= 2 / 3 && !pal && FRAME % 12 < 2) { P(ctx, x - 1, y + 1, '#fff1c2'); P(ctx, x + w, y + 4, '#fff1c2'); }   // grün = Schild wirkt, funkelt
+  if (fill >= .985 || ph === 2) { const W2 = pal ? LCD_PAL[3] : '#ffffff'; if (fill >= .985) { P(ctx, cx - 3, y + 7, W2); P(ctx, cx - 2, y + 8, W2); P(ctx, cx - 1, y + 9, W2); P(ctx, cx, y + 8, W2); P(ctx, cx + 1, y + 7, W2); P(ctx, cx + 2, y + 6, W2); P(ctx, cx + 3, y + 5, W2); } }   // voll: Haken
+  if (ph === 2 && !pal && FRAME % 12 < 2) { P(ctx, x - 1, y + 2, '#fff1c2'); P(ctx, x + b.w, y + 5, '#fff1c2'); }   // grün = Schild wirkt, funkelt
 }
 function walkTapHint(ctx, t) { // die ersten Male: kleiner Pfeil + Blinken zeigt, wo man zurückruft
   if ((S.ui.walkTap || 0) >= 3 || t > 7) return; const b = WALK_BTN, on = FRAME % 10 < 6; if (!on) return;

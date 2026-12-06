@@ -15,6 +15,7 @@ function pxyModeSync() {
 function pxyModeSet(on) {
   on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;
   const G = sagaState(); if (!!G.pxyMode === on) return on;
+  if (pxyNeedHome(() => pxyModeSet(on))) return false;   // v3.364 (Andi): Wechsel nur, wenn das Pixelmon im Gerät ist – sonst erst durch den Port zurück
   if (typeof simulate === 'function') simulate();   // bis jetzt normal rechnen, ab jetzt geschützt (bzw. wieder normal)
   G.pxyMode = on;
   if (on && !G.flags.pxyFirstOn) { G.flags.pxyFirstOn = now(); sagaLog('pxy_on'); }
@@ -72,16 +73,48 @@ function pxyBootPixels(size) {
   if (!L.length) for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) if ((x - 4.5) ** 2 + (y - 5) ** 2 < 20) L.push({x: x + (size - 10) / 2, y: y + (size - 10) / 2, c: '#9b6bff'});
   return L;
 }
+/* v3.364 (Andi): Die Ein-/Aus-Animation geht vom ECHTEN Pixelmon aus – gleiche Stelle im LCD (p.x, Boden), gleiche Stimmung, Outfit,
+   Farben. Die Leinwand der Animation hat das LCD-Raster (80×64), liegt deckungsgleich über dem Display, und solange sie läuft, ist das
+   Pixelmon im LCD unsichtbar und bleibt stehen (pxyPetHold). So gibt es nie zwei Pixelmon. Ohne Canvas (Tests): alte Ersatzform. */
+let _pxyHold = false;
+function pxyPetHoldSet(on) { _pxyHold = !!on; }
+function pxyPetHold() { return _pxyHold; }
+function pxyPetHidden() { return _pxyHold && !!S.pet && !S.pet.dead && S.pet.stage > 0; }
+function pxyPetPixels() {
+  const LW = typeof lcd !== 'undefined' && lcd && lcd.width ? lcd.width : 80, LH = typeof lcd !== 'undefined' && lcd && lcd.height ? lcd.height : 64, p = S.pet, L = [];
+  try {
+    if (p && !p.dead && p.stage > 0 && typeof document !== 'undefined') {
+      const cv = document.createElement('canvas'); cv.width = LW; cv.height = LH; const c = cv.getContext && cv.getContext('2d');
+      if (c) { c.imageSmoothingEnabled = false; const g = speciesGeo(p.stage, p.line);
+        drawPetCached(c, p.line, p.stage, { mood: pxyNowMood(p), shiny: p.shiny, blink: false, frame: typeof FRAME !== 'undefined' ? FRAME : 0, squash: 0, armsUp: false, step: false, look: p.look }, p.equip, Math.round(p.x), GROUND - g.bottom);
+        const d = c.getImageData(0, 0, LW, LH).data; for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) { const i = (y * LW + x) * 4; if (d[i + 3] > 40) L.push({ x, y, c: `rgb(${d[i]},${d[i + 1]},${d[i + 2]})` }); } }
+    }
+  } catch (e) { logErr('pxy:petpx', e); }
+  if (!L.length) { const size = 24, ox = Math.round((LW - size) / 2), oy = Math.round((LH - size) / 2); pxyBootPixels(size).forEach(q => L.push({ x: ox + q.x, y: oy + q.y, c: q.c })); }
+  return { W: LW, H: LH, L };
+}
+/* v3.364 (Andi): Modus-Wechsel nur mit Pixelmon im Gerät. Ist es draußen, holt der Port es zuerst zurück, danach läuft der Wechsel.
+   Gilt für jeden Weg in den Modus und hinaus (pxyModeSet, pxyModeExit). true = wartet. */
+let _pxyWait = null;
+function pxyNeedHome(next) {
+  if (!S.walk) return false; if (_pxyWait) return true;
+  if (typeof walkClose === 'function') walkClose('pxy');
+  toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmon')} kommt erst durch den Port zurück ins Gerät, dann wechselt die PXY.`, 3200);
+  const t0 = Date.now();
+  _pxyWait = setInterval(() => { if (S.walk && Date.now() - t0 < 30000) return; clearInterval(_pxyWait); _pxyWait = null; if (S.walk) return; setTimeout(() => { try { if (S.ui) S.ui.tab = 'pet'; next(); } catch (e) { logErr('pxy:home', e); } }, 350); }, 250);
+  return true;
+}
+const pxySwitching = () => !!(_pxyWait || pxyBootOn() || _pxyShut);
 function pxyBootEase(t) { t = Math.min(1, Math.max(0, t)); return 1 - Math.pow(1 - t, 3); }
 function pxyBootPlay() {
   if (pxyBootOn() || pxyBootQuiet()) return false;
   const box = document.querySelector('#lcdslot'); if (!box) return false;
-  const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
+  const LP = pxyPetPixels(), W = LP.W, H = LP.H;   // v3.364 (Andi): Leinwand = LCD-Raster, Pixel = das echte Pixelmon an seiner echten Stelle
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot'; cv.setAttribute('aria-label', 'PXY fährt hoch – antippen zum Überspringen'); cv.setAttribute('role', 'img');
   box.appendChild(cv); const dev = document.querySelector('#view .device'); if (dev && !dev.classList.contains('pxyfold')) { void dev.offsetWidth; dev.classList.add('pxyfold'); }   // v3.344: läuft schon seit pxyModeSet – nicht neu starten
   document.body.classList.add('pxyin');
-  const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
-  const parts = pxyBootPixels(size).map(q => ({ tx: ox + q.x, ty: oy + q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .45 }));
+  const parts = LP.L.map(q => ({ tx: q.x, ty: q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .45 }));
+  pxyPetHoldSet(true);
   const B = _pxyBoot = { cv, t0: performance.now(), raf: 0, parts, W, H, T: [] };
   track('pxy_boot', {});
   cv.addEventListener('pointerdown', e => { e.stopPropagation(); pxyBootEnd(true); });
@@ -112,7 +145,7 @@ function pxyBootDraw(B, t) {
   c.globalAlpha = 1;
 }
 function pxyBootEnd(skipped) {
-  const B = _pxyBoot; if (!B) return; _pxyBoot = null; cancelAnimationFrame(B.raf); B.T.forEach(clearTimeout);
+  const B = _pxyBoot; if (!B) return; _pxyBoot = null; cancelAnimationFrame(B.raf); B.T.forEach(clearTimeout); pxyPetHoldSet(false);
   document.body.classList.remove('pxyin'); const dev = document.querySelector('#view .device'); if (dev) dev.classList.remove('pxyfold');
   if (skipped) track('pxy_boot_skip', {});
   const cv = B.cv; if (!cv.isConnected) return; cv.classList.add('out'); setTimeout(() => cv.remove(), PXY_BOOT_MS.fade + 30);
@@ -131,15 +164,15 @@ let _pxyShut = null;
 function pxyShutOn() { return !!_pxyShut; }
 function pxyModeExit() {
   if (!pxyModeOn()) return false; if (_pxyShut) return true;
+  if (pxyNeedHome(pxyModeExit)) return true;   // v3.364: auch beim Ausschalten erst heimholen
   if (pxyBootOn()) pxyBootEnd(true);
   const box = document.querySelector('#lcdslot');
   if (pxyBootQuiet() || !box || typeof requestAnimationFrame !== 'function') { pxyModeSet(false); return true; }
-  const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
+  const LP = pxyPetPixels(), W = LP.W, H = LP.H;   // v3.364: echtes Pixelmon an seiner Stelle zerfällt
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot pxyshut'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'PXY fährt herunter – antippen zum Überspringen');
-  box.appendChild(cv);
-  const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
-  const pix = pxyBootPixels(size);
-  const parts = pix.map(q => ({ x: ox + q.x, y: oy + q.y, c: q.c, ex: Math.random() * W, ey: Math.random() * H, d: Math.random() * .4 }));
+  box.appendChild(cv); pxyPetHoldSet(true);
+  const pix = LP.L;
+  const parts = pix.map(q => ({ x: q.x, y: q.y, c: q.c, ex: Math.random() * W, ey: Math.random() * H, d: Math.random() * .4 }));
   const T = _pxyShut = { cv, t0: performance.now(), raf: 0, parts, pix, W, H, phase: 1, T: [] };
   track('pxy_shut', {});
   if (S.settings && S.settings.sound && !S.settings.mute) { try { [784, 659, 523].forEach((f, i) => tone(f, 0.3, 'sine', 0.5 + i * 0.16, sfxGain, 0.05)); } catch (e) { logErr('pxyshut:snd', e); } }
@@ -167,11 +200,10 @@ function pxyShutSwitch(T) {
   if (_pxyShut !== T) return; T.phase = 2; cancelAnimationFrame(T.raf);
   try { pxyModeSet(false); } catch (e) { logErr('pxyshut:off', e); }
   const box = document.querySelector('#lcdslot'); if (!box || typeof requestAnimationFrame !== 'function') return pxyShutEnd(false);
-  const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
+  const LP = pxyPetPixels(), W = LP.W, H = LP.H;   // v3.364: setzt sich an der echten Stelle wieder zusammen
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot pxyshut'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Pixelmon kehrt zurück');
   box.appendChild(cv); cv.addEventListener('pointerdown', e => { e.stopPropagation(); pxyShutEnd(true); });
-  const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
-  T.cv = cv; T.W = W; T.H = H; T.parts = T.pix.map(q => ({ tx: ox + q.x, ty: oy + q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .4 })); T.t0 = performance.now();
+  T.cv = cv; T.W = W; T.H = H; T.parts = LP.L.map(q => ({ tx: q.x, ty: q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .4 })); T.t0 = performance.now();
   const step = now2 => { if (_pxyShut !== T) return; if (!pxyReattach(cv)) return pxyShutEnd(false); const t = now2 - T.t0;
     const c = cv.getContext && cv.getContext('2d'); if (c) { c.clearRect(0, 0, W, H); c.fillStyle = '#0b0c12'; c.globalAlpha = Math.max(0, .85 - t / PXY_SHUT_MS.build); c.fillRect(0, 0, W, H); c.globalAlpha = 1;
       for (const q of T.parts) { const e = pxyBootEase((t / PXY_SHUT_MS.build - q.d) / (1 - .4)); c.globalAlpha = Math.min(1, .3 + e); c.fillStyle = q.c; c.fillRect(Math.round(q.sx + (q.tx - q.sx) * e), Math.round(q.sy + (q.ty - q.sy) * e), 1, 1); }
@@ -182,7 +214,7 @@ function pxyShutSwitch(T) {
 function pxyShutEnd(skipped) {
   const T = _pxyShut; if (!T) return; cancelAnimationFrame(T.raf); T.T.forEach(clearTimeout);
   if (T.phase === 1) { T.phase = 2; _pxyShut = null; try { pxyModeSet(false); } catch (e) { logErr('pxyshut:off2', e); } }
-  _pxyShut = null; if (skipped) track('pxy_shut_skip', {});
+  _pxyShut = null; pxyPetHoldSet(false); if (skipped) track('pxy_shut_skip', {});
   const dev = document.querySelector('#view .device'); if (dev) dev.classList.remove('pxyunfold');
   document.querySelectorAll('#lcdslot .pxyshut').forEach(cv => { cv.classList.add('out'); setTimeout(() => cv.remove(), PXY_SHUT_MS.fade + 30); });
 }

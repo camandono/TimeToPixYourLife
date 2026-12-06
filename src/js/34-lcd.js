@@ -8,7 +8,7 @@ const MENU = [
   {id: 'poop', g: ['..#..', '.###.', '.###.', '#####', '#####']},
   {id: 'clean', g: ['#####', '#.#.#', '#####', '.#.#.', '#.#.#']},
   {id: 'stats', g: ['....#', '...##', '..###', '.####', '#####']},
-  {id: 'disc', g: ['..#..', '#####', '.####', '.###.', '....#']},
+  {id: 'disc', g: ['##.##', '#.#.#', '.###.', '#####', '##.##']},   // v3.364: Kampfanzug mit Gürtel (Dojo)
 ];
 function lcdPalette() { const it = ITEM[S.settings.lcd] || ITEM.lcd_farbe; LCD_MODE = it.id !== 'lcd_farbe'; LCD_PAL = it.pal; }
 function setupLCD(cv) {
@@ -136,7 +136,7 @@ function render() {
       if ((p.x <= g.brx + 3 || p.x >= 77 - g.brx) && Math.random() < 0.015) { if (!lifeTiltReact('tilt_wall')) anim = {type: 'grumble', t0: now(), idle: true}; } // v3.159: Katalog-Auslöser tilt_wall
       else if (Math.abs(_tilt.g) > 22 && Math.random() < 0.012) { if (!lifeTiltReact('tilt_hard')) anim = {type: 'duck', t0: now(), idle: true}; } // v3.159: Katalog-Auslöser tilt_hard
     }
-    if (!lean && !anim && !(typeof _devPetPose !== 'undefined' && _devPetPose) && mode === 'normal' && !S.petPause && !(p.sleeping || p.lightOff) && !p.sick && !(p.ctrlUntil > now()) && FRAME % 4 === 0) { p.vx = p.vx || 1; const rl = typeof restlessOn === 'function' && restlessOn(); if (Math.random() < (rl ? 0.22 : 0.08)) p.vx = -p.vx; if (Math.random() < (rl ? 0.7 : 0.3)) p.x += p.vx * (rl ? 2 : 1); p.x = clamp(p.x, g.brx + 5 + (typeof compPad === 'function' ? compPad('L') : 0), (p.poops.length ? 54 : 76) - g.brx - 2 - (typeof compPad === 'function' ? compPad('R') : 0)); }
+    if (!lean && !anim && !(typeof _devPetPose !== 'undefined' && _devPetPose) && mode === 'normal' && !S.petPause && !(p.sleeping || p.lightOff) && !p.sick && !(p.ctrlUntil > now()) && !(typeof pxyPetHidden === 'function' && pxyPetHold()) && FRAME % 4 === 0) { p.vx = p.vx || 1; const rl = typeof restlessOn === 'function' && restlessOn(); if (Math.random() < (rl ? 0.22 : 0.08)) p.vx = -p.vx; if (Math.random() < (rl ? 0.7 : 0.3)) p.x += p.vx * (rl ? 2 : 1); p.x = clamp(p.x, g.brx + 5 + (typeof compPad === 'function' ? compPad('L') : 0), (p.poops.length ? 54 : 76) - g.brx - 2 - (typeof compPad === 'function' ? compPad('R') : 0)); }
     if (anim && !anim._lv && typeof lifeUpgrade === 'function') lifeUpgrade(); // v3.127: alte Engine-Animation → neue Reaktion (Pixelmon-Leben)
     let oy = GROUND - g.bottom, ox = Math.round(p.x); let mood = petMood(p); let squash = 0, armsUp = false, step = FRAME % 8 < 4;
     const at = anim ? (now() - anim.t0) / 1000 : 0; let limb = null, lie = null; // lie: Liegepose (pose.rot) · limb: optionale Einzelpose pro Arm/Bein (armL/armR/legL/legR), siehe limbArm() in 23-creatures.js
@@ -182,6 +182,7 @@ function render() {
     }
     if (typeof pfxLayer === 'function') pfxLayer(ctx, 'back', p, g, ox, oy); // Pixel-FX hinter dem Pixelmon
     const blink = FRAME % 37 === 0 || FRAME % 37 === 1;
+    const _pxyHid = typeof pxyPetHidden === 'function' && pxyPetHidden(); if (_pxyHid) { ctx.save(); ctx.globalAlpha = 0; }   // v3.364 (Andi): beim PXY-Wechsel ist das echte Pixelmon die Animation – nie zwei gleichzeitig
     if (anim && anim.type === 'evolve' && Math.floor(at * 8) % 2) { const g2 = speciesGeo(Math.max(1, p.stage - 1), p.line); drawPetCached(ctx, p.line, Math.max(1, p.stage - 1), {mood: 'happy', shiny: p.shiny, look: p.look}, {}, ox, GROUND - g2.bottom); }
     else if (anim && anim.type === 'shake') drawShaken(ctx, p, g, at);
     else if (anim && anim.type === 'laugh' && at >= 1 && at < 3.8) { // vor Lachen am Boden wälzen
@@ -195,6 +196,7 @@ function render() {
     }
     else if (lean) { const cy0 = oy + (g.top + g.bottom) / 2; ctx.save(); ctx.translate(Math.round(p.x), Math.round(cy0)); ctx.rotate(lean); drawPetCached(ctx, p.line, p.stage, {mood: Math.abs(lean) > .2 ? 'sad' : mood, shiny: p.shiny, blink, frame: FRAME, squash, armsUp: Math.abs(lean) > .2, step: FRAME % 4 < 2, look: p.look}, p.equip, 0, oy - cy0); ctx.restore(); }
     else drawPetCached(ctx, p.line, p.stage, Object.assign({mood, shiny: p.shiny, blink, frame: FRAME, squash, armsUp, step, look: p.look}, limb), p.equip, ox, oy);
+    if (_pxyHid) ctx.restore();
     if (typeof drawCompanion === 'function') { try { drawCompanion(ctx, p, g, Math.round(p.x), mode, anim, lean); } catch (e) { logErr('34:167', e); } }
     p.dirt.forEach(d => { P(ctx, ox + d.dx, oy + d.dy, '#6a4a2a'); P(ctx, ox + d.dx + 1, oy + d.dy, '#8a6a3a'); P(ctx, ox + d.dx, oy + d.dy + 1, '#8a6a3a'); });
     const headTop = oy + g.top;

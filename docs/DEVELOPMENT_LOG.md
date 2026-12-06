@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.364 – PXY-Wechsel und Dojo-Symbol
+
+`pxyPetPixels()` zeichnet das Pixelmon mit `drawPetCached` an `p.x`/Boden auf eine 80×64-Leinwand (LCD-Raster); Hoch- und Herunterfahren nutzen diese Pixel statt einer zentrierten Vorschau. `pxyPetHoldSet` blendet das Pixelmon im `render` aus (`pxyPetHidden`) und hält es an (`pxyPetHold`). `pxyNeedHome(next)` in `pxyModeSet`/`pxyModeExit` ruft `walkClose('pxy')` und startet den Wechsel nach der Heimkehr. `walkStart` wartet, solange `pxySwitching()`. Neues Sprite `gi`, PXI-Linie `gi`, LCD-Menü-Glyphe `disc`, `NEED_ICON.disc`.
+
 ### v3.363 – Freunde einladen
 
 Neue Datei `46-freunde-besuch.js` (`guestInvite`, `guestSend`, `guestsLeave`, `drawGuests`, `guestFace`, `guestMomentTick`, Register `GUEST_MOMENTS`, `guestTap`, `guestBtnHtml`/`guestBind`). Migration 13 (`S.guests`, `S.guestFun`). Hooks: `render` (34-lcd) zeichnet Gäste nach `drawVisitor`, `onLcdDown` fragt `guestTap`, `walkStart` ruft `guestsLeave('port')`, `maybeVisitor` pausiert bei Gästen, `friendsModal` zeigt die Knöpfe.

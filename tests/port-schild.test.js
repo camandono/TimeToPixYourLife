@@ -30,3 +30,25 @@ test('I2: einmal tippen fragt nach, doppelt tippen holt sofort zurück', async (
   assert.equal(J(a, `!!document.getElementById('wkback')`), false, 'nach Doppeltipp keine Frage');
   assert.equal(J(a, `_wk && _wk.phase`), 'back', 'Heimweg läuft');
 });
+
+test('v3.364: PXY-Wechsel nur mit Pixelmon im Gerät, Animation aus dem echten Pixelmon', async () => {
+  const a = await app();
+  a.ev(`S.pet.x = 22; null`);
+  const px = J(a, `pxyPetPixels()`);
+  assert.equal(px.W, 80); assert.equal(px.H, 64);
+  assert.ok(px.L.length > 10);
+  a.ev(`pxyPetHoldSet(true); null`); assert.equal(J(a, `pxyPetHidden()`), true); a.ev(`pxyPetHoldSet(false); null`);
+  a.ev(`S.walk = {start: now(), dur: 6e5}; _wk = {phase: 'out', t0: performance.now(), o: {st: 'walk'}}; null`);
+  assert.equal(J(a, `pxyNeedHome(() => {})`), true, 'draußen → erst heimholen');
+  assert.equal(J(a, `_wk.phase`), 'back', 'Port holt es zurück');
+  assert.equal(J(a, `pxySwitching()`), true);
+  a.ev(`clearInterval(_pxyWait); _pxyWait = null; S.walk = null; _wk = null; null`);
+  assert.equal(J(a, `pxyNeedHome(() => {})`), false, 'drinnen → sofort');
+});
+
+test('v3.364: Dojo-Symbol ist der Kampfanzug (Knopf, Bedürfnis-Blase, PXY)', async () => {
+  const a = await app();
+  assert.equal(J(a, `!!SPR.gi && SPR.gi.every(r => r.length === SPR.gi[0].length)`), true);
+  assert.equal(J(a, `NEED_ICON.disc[0]`), 'gi');
+  assert.equal(J(a, `!!PXI.gi`), true);
+});

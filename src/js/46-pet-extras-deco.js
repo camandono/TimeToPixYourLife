@@ -129,7 +129,7 @@ function checkBsod() {
 }
 
 /* ================= BEDÜRFNIS-ANZEIGEN (Denkblasen, Fliegen, Regenwolke …) ================= */
-const NEED_ICON = {feed: ['onigiri', ['#fff', '#1f5f2a']], play: ['fussball', ['#1a1030']], clean: ['sponge', ['#ffcf3f', '#3fb950']], med: ['syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']], light: ['moon', ['#ffe14f']], disc: ['heart', ['#ff3d6d']], tired: ['moon', ['#9b6bff']], poop: ['toilet', ['#cfd8ff']]};
+const NEED_ICON = {feed: ['onigiri', ['#fff', '#1f5f2a']], play: ['fussball', ['#1a1030']], clean: ['sponge', ['#ffcf3f', '#3fb950']], med: ['syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']], light: ['moon', ['#ffe14f']], disc: ['gi', ['#f6f4ee', '#2a2238', '#ffd23f', '#cfc8d8']], tired: ['moon', ['#9b6bff']], poop: ['toilet', ['#cfd8ff']]};
 function drawNeedFx(ctx, p, nd, ox, oy, g, headTop) {
   const list = nd.slice(); if (p.st.energy < 20 && !p.sleeping && !list.includes('tired')) list.push('tired');
   if (list.length) { const k = list[Math.floor(FRAME / 18) % list.length]; const left = ox > 44; const bx = left ? Math.max(1, ox - g.rx - 17) : Math.min(W - 16, ox + g.rx + 3), by = Math.max(9, headTop - 12);

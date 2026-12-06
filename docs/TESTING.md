@@ -82,6 +82,7 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 06.12. 15:20 | v3.361 | `npm run verify` | Kein neuer Test (reine Darstellung); geprüft per Bildschirmfoto Hoch- und Querformat, PXY und normal |
 | 06.12. 15:30 | v3.362 | `npm run verify` | Schild und Zurückrufen: `tests/port-schild.test.js` (2 Tests) |
 | 06.12. 15:45 | v3.363 | `npm run verify` | Freunde einladen: `tests/freunde-besuch.test.js` (4 Tests) |
+| 06.12. 16:00 | v3.364 | `npm run verify` | PXY-Wechsel und Dojo-Symbol: `tests/port-schild.test.js` +2 Tests (4) |
 | 06.12. 05:10 | v3.346 | `npm run verify` | 663/663 grün (nur Grafik der Feder; per Screenshot geprüft) |
 | 05.12. 21:30 | v3.345 | `npm run verify` | 663/663 grün (+1 PXY-Leiste/Symbole/Anzeigen; PXY-Name und Reihenfolge) |
 | 05.12. 20:10 | v3.344 | `npm run verify` | 662/662 grün (+6 `pxy-design.test.js`: introwait, pxypet, PXY-Design, Migration v10, Clean-Fenster) |

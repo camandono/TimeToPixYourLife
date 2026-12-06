@@ -4,6 +4,14 @@
 
 ---
 
+## v3.364 – PXY-Wechsel mit dem echten Pixelmon, Defender-Schild, Dojo-Symbol (06.12.2026)
+
+- **Andi (PXY-Wechsel):** Die Ein- und Aus-Animation geht jetzt vom echten Pixelmon aus: gleiche Stelle im Display, gleiche Stimmung, gleiches Outfit. Die Animation liegt deckungsgleich über dem Display, und solange sie läuft, ist das Pixelmon im LCD unsichtbar und bleibt stehen. Es gibt nie mehr zwei Pixelmon gleichzeitig.
+- **Andi (Regel in der App):** Den PXY-Modus gibt es nur mit Pixelmon im Gerät. Ist es draußen, holt der Port es zuerst zurück, dann läuft der Wechsel. Das gilt für Ein- und Ausschalten und für jeden Weg dorthin. Während des Wechsels bleibt der Port zu.
+- **Andi (Schild):** Das Schild hat die breite Form eines Defender-Schilds, zweifarbig geteilt. Die ganze Füllung hat die Farbe der Phase: erst rot, dann ganz gelb, am Ende ganz grün mit Haken.
+- **Andi (Dojo):** Neues Symbol für das Dojo, überall in der App: ein Kampfanzug mit Gürtel (Pflege-Knopf, Bedürfnis-Blase, LCD-Menü, PXY).
+- Freundebuch: Die Knöpfe stehen in allen Karten auf gleicher Höhe.
+
 ## v3.363 – Freunde einladen und gemeinsame Momente (06.12.2026)
 
 - **D1:** Im Freundebuch steht bei jedem Freund „Einladen“. Er kommt ins Display und bleibt bis 21 Uhr. Wer nach 19 Uhr einlädt, hat ihn bis zum nächsten Abend. Höchstens zwei Freunde gleichzeitig, nur drinnen. Die Gäste schauen, blinzeln, lachen und winken, lösen aber selbst nichts aus. Antippen: Der Freund winkt zurück. „Nach Hause“ schickt ihn heim. Geht das Pixelmon durch den Magischen Port hinaus, gehen die Freunde nach Hause. Freunde sind nie traurig.

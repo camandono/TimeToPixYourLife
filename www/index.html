@@ -2432,6 +2432,11 @@ body.pxymode .kscat{border-radius:12px;border-width:2px}
 .shopit .gbtn{margin-top:6px;min-height:44px;width:100%;padding:4px 2px;font-family:var(--pf)!important;font-size:7px!important;line-height:1.3;letter-spacing:0}
 .shopit .gbtn[aria-disabled=true]{opacity:.45}
 .shopit .gstate{display:block;margin-top:4px;font-family:var(--pf);font-size:7px;line-height:1.4;color:#1f7a3a}
+/* v3.364 (Andi): Einladen-Knöpfe in allen Freundes-Karten auf gleicher Höhe – Karte als Spalte, Knopf ganz unten */
+.grid3>.shopit:has(.gbtn){display:flex;flex-direction:column;align-items:center}
+.grid3>.shopit .gstate{margin-top:auto}
+.grid3>.shopit .gstate+.gbtn{margin-top:4px}
+.grid3>.shopit>.gbtn:only-of-type:not(.gstate+.gbtn){margin-top:auto}
 /* Auswahl-Kacheln im Foto-Dialog (Pose, Position, Pixel-Stil): gleiche Farbe, klar getrennt, aktive Kachel gefüllt */
 .pickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .pickgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -7680,7 +7685,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.363';
+const APP_VERSION = '3.364';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -8610,6 +8615,7 @@ Object.assign(SPR, {
   fridge: ["kkkkkkkkk.", "k1111111k.", "k111111kk.", "kkkkkkkkk.", "k1111111k.", "k111111kk.", "k1111111k.", "k1111111k.", "kkkkkkkkk.", ".k.....k.."],
   dreamcatcher: ["...kkkk...", "..k1..1k..", ".k1.k.1k..", ".k.k2k.k..", ".k1.k.1k..", "..k1..1k..", "...kkkk...", "..k.k.k...", "..3.3.3...", "..3...3..."],
   hourglass: [".kkkkkkk..", ".k22222k..", "..k111k...", "...k1k....", "....k.....", "...k.k....", "..k.1.k...", ".k11111k..", ".k22222k..", ".kkkkkkk.."],
+  gi: ["...kkk...kkk...", ".kk111kwk111kk.", "k11111kwk11111k", "k1111114k11111k", "k11kk1114k1kk1k", "k11k111k111k11k", "kkkk111k111kkkk", "...k111k111k...", "...k2222222k...", "...k2223222k...", "...k11k3k11k...", "...k11k3k11k...", "...k111k111k...", "...kkkk.kkkk..."],   // v3.364 (Andi): Dojo-Symbol appweit – Kampfanzug mit Gürtel (1 Anzug, 2 Gürtel, 3 Knoten, 4 Falte)
   gradcap: ["........k........", "......kk2kk......", "....kk22322kk....", "..kk2w2222322kk..", "kk2ww2222222322kk", "..kk2222222222k3.", "....kk2222222k.3.", "....k1kkkkkk1k.3.", "....k11111111k333", "....k11111111k333", ".....kkkkkkkk..3."],
   whistle: [".........kk....", ".kkkkkkkk11kk..", "k1ww1kk1ww111k.", "k111111111111k.", "k2222221111111k", ".kkkkk11111111k", "......k222222k.", "......k222222k3", ".......kk22kk.3", ".........kk..3."],
   coin2: ["...kkkk...", "..k1111k..", ".k11ww11k.", ".k1w11w1k.", ".k1w1111k.", ".k1w11w1k.", ".k11ww11k.", "..k1111k..", "...kkkk...", ".........."],
@@ -12559,7 +12565,7 @@ const MENU = [
   {id: 'poop', g: ['..#..', '.###.', '.###.', '#####', '#####']},
   {id: 'clean', g: ['#####', '#.#.#', '#####', '.#.#.', '#.#.#']},
   {id: 'stats', g: ['....#', '...##', '..###', '.####', '#####']},
-  {id: 'disc', g: ['..#..', '#####', '.####', '.###.', '....#']},
+  {id: 'disc', g: ['##.##', '#.#.#', '.###.', '#####', '##.##']},   // v3.364: Kampfanzug mit Gürtel (Dojo)
 ];
 function lcdPalette() { const it = ITEM[S.settings.lcd] || ITEM.lcd_farbe; LCD_MODE = it.id !== 'lcd_farbe'; LCD_PAL = it.pal; }
 function setupLCD(cv) {
@@ -12687,7 +12693,7 @@ function render() {
       if ((p.x <= g.brx + 3 || p.x >= 77 - g.brx) && Math.random() < 0.015) { if (!lifeTiltReact('tilt_wall')) anim = {type: 'grumble', t0: now(), idle: true}; } // v3.159: Katalog-Auslöser tilt_wall
       else if (Math.abs(_tilt.g) > 22 && Math.random() < 0.012) { if (!lifeTiltReact('tilt_hard')) anim = {type: 'duck', t0: now(), idle: true}; } // v3.159: Katalog-Auslöser tilt_hard
     }
-    if (!lean && !anim && !(typeof _devPetPose !== 'undefined' && _devPetPose) && mode === 'normal' && !S.petPause && !(p.sleeping || p.lightOff) && !p.sick && !(p.ctrlUntil > now()) && FRAME % 4 === 0) { p.vx = p.vx || 1; const rl = typeof restlessOn === 'function' && restlessOn(); if (Math.random() < (rl ? 0.22 : 0.08)) p.vx = -p.vx; if (Math.random() < (rl ? 0.7 : 0.3)) p.x += p.vx * (rl ? 2 : 1); p.x = clamp(p.x, g.brx + 5 + (typeof compPad === 'function' ? compPad('L') : 0), (p.poops.length ? 54 : 76) - g.brx - 2 - (typeof compPad === 'function' ? compPad('R') : 0)); }
+    if (!lean && !anim && !(typeof _devPetPose !== 'undefined' && _devPetPose) && mode === 'normal' && !S.petPause && !(p.sleeping || p.lightOff) && !p.sick && !(p.ctrlUntil > now()) && !(typeof pxyPetHidden === 'function' && pxyPetHold()) && FRAME % 4 === 0) { p.vx = p.vx || 1; const rl = typeof restlessOn === 'function' && restlessOn(); if (Math.random() < (rl ? 0.22 : 0.08)) p.vx = -p.vx; if (Math.random() < (rl ? 0.7 : 0.3)) p.x += p.vx * (rl ? 2 : 1); p.x = clamp(p.x, g.brx + 5 + (typeof compPad === 'function' ? compPad('L') : 0), (p.poops.length ? 54 : 76) - g.brx - 2 - (typeof compPad === 'function' ? compPad('R') : 0)); }
     if (anim && !anim._lv && typeof lifeUpgrade === 'function') lifeUpgrade(); // v3.127: alte Engine-Animation → neue Reaktion (Pixelmon-Leben)
     let oy = GROUND - g.bottom, ox = Math.round(p.x); let mood = petMood(p); let squash = 0, armsUp = false, step = FRAME % 8 < 4;
     const at = anim ? (now() - anim.t0) / 1000 : 0; let limb = null, lie = null; // lie: Liegepose (pose.rot) · limb: optionale Einzelpose pro Arm/Bein (armL/armR/legL/legR), siehe limbArm() in 23-creatures.js
@@ -12733,6 +12739,7 @@ function render() {
     }
     if (typeof pfxLayer === 'function') pfxLayer(ctx, 'back', p, g, ox, oy); // Pixel-FX hinter dem Pixelmon
     const blink = FRAME % 37 === 0 || FRAME % 37 === 1;
+    const _pxyHid = typeof pxyPetHidden === 'function' && pxyPetHidden(); if (_pxyHid) { ctx.save(); ctx.globalAlpha = 0; }   // v3.364 (Andi): beim PXY-Wechsel ist das echte Pixelmon die Animation – nie zwei gleichzeitig
     if (anim && anim.type === 'evolve' && Math.floor(at * 8) % 2) { const g2 = speciesGeo(Math.max(1, p.stage - 1), p.line); drawPetCached(ctx, p.line, Math.max(1, p.stage - 1), {mood: 'happy', shiny: p.shiny, look: p.look}, {}, ox, GROUND - g2.bottom); }
     else if (anim && anim.type === 'shake') drawShaken(ctx, p, g, at);
     else if (anim && anim.type === 'laugh' && at >= 1 && at < 3.8) { // vor Lachen am Boden wälzen
@@ -12746,6 +12753,7 @@ function render() {
     }
     else if (lean) { const cy0 = oy + (g.top + g.bottom) / 2; ctx.save(); ctx.translate(Math.round(p.x), Math.round(cy0)); ctx.rotate(lean); drawPetCached(ctx, p.line, p.stage, {mood: Math.abs(lean) > .2 ? 'sad' : mood, shiny: p.shiny, blink, frame: FRAME, squash, armsUp: Math.abs(lean) > .2, step: FRAME % 4 < 2, look: p.look}, p.equip, 0, oy - cy0); ctx.restore(); }
     else drawPetCached(ctx, p.line, p.stage, Object.assign({mood, shiny: p.shiny, blink, frame: FRAME, squash, armsUp, step, look: p.look}, limb), p.equip, ox, oy);
+    if (_pxyHid) ctx.restore();
     if (typeof drawCompanion === 'function') { try { drawCompanion(ctx, p, g, Math.round(p.x), mode, anim, lean); } catch (e) { logErr('34:167', e); } }
     p.dirt.forEach(d => { P(ctx, ox + d.dx, oy + d.dy, '#6a4a2a'); P(ctx, ox + d.dx + 1, oy + d.dy, '#8a6a3a'); P(ctx, ox + d.dx, oy + d.dy + 1, '#8a6a3a'); });
     const headTop = oy + g.top;
@@ -13985,7 +13993,7 @@ function viewPet() {
     </div>`}`;
     /* v3.351 (Andi, K2): Pflege-Symbole nach ihrem sichtbaren Inhalt zentrieren (ic(..., 1) → data-ctr) – z. B. die Glühbirne saß 1 Pixel links */
     const acts = [['feed', 'Füttern', 'sushi', ['#ff8a5c', '#f6f6f6']], ['play', 'Spielen', 'fussball', ['#1a1030']], ['clean', 'Baden', 'schwamm', ['#ffd23f', '#d9a800', '#3fb950']], ['poop', 'Klo', 'poop', ['#8a5a2a']], ['med', 'Medizin', 'syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']],
-      ['light', 'Licht', 'bulb', ['#c9c9d9', '#c9c9d9', p.lightOff ? '#555' : '#ffe14f']], ['pet', 'Kuscheln', 'heart', ['#ff3d6d']], ['disc', 'Dojo', 'gradcap', ['#3a2a6a', '#7a5cd0', '#ffd23f']], ['train', 'Training', 'dumbbell', ['#c9c9d9', '#ff6b3d']], ['wardrobe', 'Outfit', 'tshirt', ['#9b6bff', '#ffcf3f']]];
+      ['light', 'Licht', 'bulb', ['#c9c9d9', '#c9c9d9', p.lightOff ? '#555' : '#ffe14f']], ['pet', 'Kuscheln', 'heart', ['#ff3d6d']], ['disc', 'Dojo', 'gi', ['#f6f4ee', '#2a2238', '#ffd23f', '#cfc8d8']], ['train', 'Training', 'dumbbell', ['#c9c9d9', '#ff6b3d']], ['wardrobe', 'Outfit', 'tshirt', ['#9b6bff', '#ffcf3f']]];
     h += `<div class="actions mt">${acts.map(([id, n, spr, c]) => `<button class="act arc ${nd.includes(id) ? 'hot' : ''}" data-act="${id}" style="--ac:${({feed: '#ff8a3d', play: '#3fa9ff', clean: '#2ec8c8', poop: '#b07a3a', med: '#ff3d5a', light: '#ffd23f', cuddle: '#ff5ca8', disc: '#9b6bff', train: '#58d26b', look: '#c67bff', portal: '#ff8a00'})[id] || '#9b6bff'}">${ic(spr, c, 28, 1)}<span>${n}</span></button>`).join('')}</div>${updFnHtml()}</div>`;   /* v3.258: Update-Funktionen eigener, einklappbarer Bereich */
     h += erlebenPanel(p);
     const L = LINES[p.line]; const nx = p.stage < 10 ? STAGE_XP[p.stage + 1] : null; const pr = nx ? Math.max(0, Math.min(1, (p.xp - STAGE_XP[p.stage]) / (nx - STAGE_XP[p.stage]))) : 1; const age = daysBetween(new Date(p.born), new Date()) + 1; const bl = Math.floor((p.bond || 0) / 50);
@@ -15767,7 +15775,7 @@ function checkBsod() {
 }
 
 /* ================= BEDÜRFNIS-ANZEIGEN (Denkblasen, Fliegen, Regenwolke …) ================= */
-const NEED_ICON = {feed: ['onigiri', ['#fff', '#1f5f2a']], play: ['fussball', ['#1a1030']], clean: ['sponge', ['#ffcf3f', '#3fb950']], med: ['syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']], light: ['moon', ['#ffe14f']], disc: ['heart', ['#ff3d6d']], tired: ['moon', ['#9b6bff']], poop: ['toilet', ['#cfd8ff']]};
+const NEED_ICON = {feed: ['onigiri', ['#fff', '#1f5f2a']], play: ['fussball', ['#1a1030']], clean: ['sponge', ['#ffcf3f', '#3fb950']], med: ['syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']], light: ['moon', ['#ffe14f']], disc: ['gi', ['#f6f4ee', '#2a2238', '#ffd23f', '#cfc8d8']], tired: ['moon', ['#9b6bff']], poop: ['toilet', ['#cfd8ff']]};
 function drawNeedFx(ctx, p, nd, ox, oy, g, headTop) {
   const list = nd.slice(); if (p.st.energy < 20 && !p.sleeping && !list.includes('tired')) list.push('tired');
   if (list.length) { const k = list[Math.floor(FRAME / 18) % list.length]; const left = ox > 44; const bx = left ? Math.max(1, ox - g.rx - 17) : Math.min(W - 16, ox + g.rx + 3), by = Math.max(9, headTop - 12);
@@ -19907,7 +19915,7 @@ const WALK_CFG = { dur: 10 * 60000, roomSpeed: 22, speed: 52, jumpUp: 120, gap: 
   zapGapMs: 3 * 60000, zapMinDist: 150, zapSize: .8,
   g: 1100, step: 1 / 120, accel: 260, decel: 320, crouch: .11, turnMs: 150 };   // v3.243 Physik: Schwerkraft, fester Rechenschritt, Anlaufen/Bremsen, Absprung-Hocke, Umdrehen vor dem Loslaufen   // v3.195 Gegner-Alarm: Abstand zwischen zwei Alarmen, Mindestabstand zur Figur, Größe (× Figur-Maßstab)
 const WALK_DOOR = { x: 61, y: 25, w: 16, h: 31 };   // Tür im Zimmer (LCD-Pixel, rechte Wand, steht auf GROUND) – v3.185 größer, deckt den Schrank ab
-const WALK_BTN = { x: 34, y: 22, w: 13, h: 16 };   // v3.362 (Sammelauftrag I2): Schild mitten im Display statt Sanduhr neben dem Port;      // v3.227: Sanduhr an der Wand links neben der Tür = Zurückrufen (zeigt die Restzeit); Tür antippen geht auch
+const WALK_BTN = { x: 33, y: 22, w: 15, h: 16 };   // v3.362 (Sammelauftrag I2): Schild mitten im Display statt Sanduhr neben dem Port;      // v3.227: Sanduhr an der Wand links neben der Tür = Zurückrufen (zeigt die Restzeit); Tür antippen geht auch
 const WALK_GLYPH = ['#####', '#...#', '#..##', '#...#', '#####'];
 // Stehpunkte: [Selektor, Typ, Merkmal]. Typ: boden (breit: laufen, Kante, Pause) · sockel (klein: draufstellen, umschauen)
 // · aussicht (oben an der Konsole: in die Ferne schauen) · versteck (Tab-Leiste: abtauchen, rausspitzen) · fenster (offenes Fenster)
@@ -20026,6 +20034,7 @@ const walkSay = t => `${esc((S.pet && S.pet.name) || 'Dein Pixelmonster')} ${t}`
 function walkStart() {
   const p = S.pet;
   if (S.walk || !needAlive()) return;
+  if (typeof pxySwitching === 'function' && pxySwitching()) return;   // v3.364: während die PXY wechselt, bleibt der Port zu
   if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Der Magische Port geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
   if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
@@ -20098,24 +20107,28 @@ function walkModal() {
    dahinter das INNENLEBEN des Geräts (Platine, Leiterbahnen, Chips, Kondensator, blinkende LEDs) mit magischem Schimmer und
    kreisenden Funken. open = 0 (zu) … 1 (offen), rev = 0…1 Erscheinen von unten nach oben. */
 /* v3.257: Die Holztür ist durch den Magischen Port ersetzt (walkPortalDraw, 65-welt-portal.js). */
-function walkBtnDraw(ctx, t) { // v3.362 (Sammelauftrag I2, Andi): SCHILD („Defender“) mitten im Display – erst farblos, füllt sich mit der Zeit
-  // von unten: unten rot, dann gelb, oben grün. Voll = die Zeit draußen ist um, der Port schließt sich. Unter 1 Min. blinkt der Rand.
+function walkBtnDraw(ctx, t) { // v3.362/363 (Sammelauftrag I2, Andi): SCHILD wie ein Defender-Schild mitten im Display – breit, runde Schultern,
+  // unten rund zulaufend, zweifarbig geteilt. Erst farblos, füllt sich mit der Zeit von unten. Die GANZE Füllung hat die Farbe der Phase:
+  // erstes Drittel rot, dann gelb, ab zwei Dritteln grün. Voll und grün = Haken, der Port schließt sich. Unter 1 Min. blinkt der Rand.
   const b = WALK_BTN, pal = LCD_MODE, fill = 1 - clamp(walkRem() / S.walk.dur, 0, 1), soon = walkRem() < WALK_CFG.warnMs, blink = soon && FRAME % 8 < 4;
-  const K = pal ? LCD_PAL[0] : (blink ? '#ffffff' : '#1a1030'), E = pal ? LCD_PAL[3] : '#d9d4e4', E2 = pal ? LCD_PAL[2] : '#bdb6cc', HI = pal ? LCD_PAL[3] : '#ffffff';
-  const ZC = pal ? [LCD_PAL[1], LCD_PAL[1], LCD_PAL[0]] : ['#ff4d5a', '#ffcf3f', '#58d26b'], ZD = pal ? ZC : ['#c8283a', '#d9a800', '#2f9e44'];
-  const x = b.x, y = b.y, w = b.w, h = b.h, cx = x + Math.floor(w / 2), hwMax = Math.floor(w / 2);
-  const hw = k => k < 9 ? hwMax : Math.max(0, hwMax - Math.ceil((k - 8) * hwMax / (h - 8)));
-  const lvl = Math.round(fill * (h - 2));   // gefüllte Reihen von unten (ohne Rand)
+  const ph = fill < 1 / 3 ? 0 : fill < 2 / 3 ? 1 : 2;
+  const K = pal ? LCD_PAL[0] : (blink ? '#ffffff' : '#1a1030'), E = pal ? LCD_PAL[3] : '#dcd7e6', E2 = pal ? LCD_PAL[2] : '#c4bdd2';
+  const C1 = pal ? LCD_PAL[1] : ['#ff4d5a', '#ffcf3f', '#3fbf55'][ph], C2 = pal ? LCD_PAL[1] : ['#c8283a', '#e0a800', '#2a9440'][ph], HI = pal ? LCD_PAL[3] : ['#ff9aa3', '#fff0a0', '#9af0a8'][ph];
+  const x = b.x, y = b.y, h = b.h, cx = x + Math.floor(b.w / 2);
+  const HW = [6, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 4, 3, 2, 1];   // halbe Breite je Reihe: runde Schultern oben, breiter Körper, runde Spitze
+  const lvl = Math.round(fill * (h - 2));
   for (let k = 0; k < h; k++) {
-    const r = hw(k), yy = y + k; if (k === 0 || r === 0) { R(ctx, cx - r, yy, r * 2 + 1, 1, K); continue; }
+    const r = HW[k] || 1, yy = y + k;
+    if (k === 0 || k === h - 1) { R(ctx, cx - r, yy, r * 2 + 1, 1, K); continue; }
     P(ctx, cx - r, yy, K); P(ctx, cx + r, yy, K);
-    const fromBot = h - 1 - k, filled = fromBot <= lvl && k < h - 1, z = fromBot < (h - 2) / 3 ? 0 : fromBot < (h - 2) * 2 / 3 ? 1 : 2;
-    for (let xx = cx - r + 1; xx <= cx + r - 1; xx++) P(ctx, xx, yy, filled ? (xx === cx + r - 1 ? ZD[z] : ZC[z]) : (xx > cx ? E2 : E));
-    if (k === h - 1) P(ctx, cx, yy, K);
+    const filled = (h - 1 - k) <= lvl;
+    for (let xx = cx - r + 1; xx <= cx + r - 1; xx++) {
+      const right = xx > cx, edge = xx === cx - r + 1 && k > 1 && k < h - 3;
+      P(ctx, xx, yy, filled ? (edge ? HI : right ? C2 : C1) : (right ? E2 : E));
+    }
   }
-  R(ctx, cx - 1, y + 3, 3, 1, K); R(ctx, cx, y + 2, 1, 3, K);   // kleines Wappen-Kreuz
-  if (!pal) { P(ctx, x + 2, y + 2, HI); P(ctx, x + 2, y + 3, HI); }   // Glanz
-  if (fill >= 2 / 3 && !pal && FRAME % 12 < 2) { P(ctx, x - 1, y + 1, '#fff1c2'); P(ctx, x + w, y + 4, '#fff1c2'); }   // grün = Schild wirkt, funkelt
+  if (fill >= .985 || ph === 2) { const W2 = pal ? LCD_PAL[3] : '#ffffff'; if (fill >= .985) { P(ctx, cx - 3, y + 7, W2); P(ctx, cx - 2, y + 8, W2); P(ctx, cx - 1, y + 9, W2); P(ctx, cx, y + 8, W2); P(ctx, cx + 1, y + 7, W2); P(ctx, cx + 2, y + 6, W2); P(ctx, cx + 3, y + 5, W2); } }   // voll: Haken
+  if (ph === 2 && !pal && FRAME % 12 < 2) { P(ctx, x - 1, y + 2, '#fff1c2'); P(ctx, x + b.w, y + 5, '#fff1c2'); }   // grün = Schild wirkt, funkelt
 }
 function walkTapHint(ctx, t) { // die ersten Male: kleiner Pfeil + Blinken zeigt, wo man zurückruft
   if ((S.ui.walkTap || 0) >= 3 || t > 7) return; const b = WALK_BTN, on = FRAME % 10 < 6; if (!on) return;
@@ -26499,6 +26512,7 @@ const PXI = {
   heart: '<path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0112 6.6a4.2 4.2 0 017.5 2.9c0 5.6-7.5 10-7.5 10z"/>',
   flame: '<path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.3 2.6-5 3.4-8.4 1.9 1.3 2.6 3 2.6 4.6 1-.8 1.6-2 1.6-3.4 2.4 1.7 4.4 4.3 4.4 7.2 0 3.2-2.4 5.6-6 5.6z"/>',
   bolt: '<path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/>',
+  gi: '<path d="M8 3.5 4 6l-1.5 5 3 1L7 9.5V21h10V9.5l1.5 2.5 3-1L20 6l-4-2.5"/><path d="M8 3.5l4 6 4-6"/><path d="M7 14h10"/><path d="M11 14l-1 4M13 14l1 4"/>',   // v3.364: Dojo-Kampfanzug
   dumbbell: '<path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"/>',
   apple: '<path d="M12 7.5c-1.5-1.2-5.5-1.3-6.5 2.5-.9 3.5 1.4 9.5 4.2 9.5 1 0 1.4-.6 2.3-.6s1.3.6 2.3.6c2.8 0 5.1-6 4.2-9.5-1-3.8-5-3.7-6.5-2.5z"/><path d="M12 7.5c0-2 .8-3.3 2.5-4"/>',
   moon: '<path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/>',
@@ -27098,6 +27112,7 @@ function pxyModeSync() {
 function pxyModeSet(on) {
   on = !!on; if (on && !(typeof pxyUnlocked === 'function' && pxyUnlocked())) return false;
   const G = sagaState(); if (!!G.pxyMode === on) return on;
+  if (pxyNeedHome(() => pxyModeSet(on))) return false;   // v3.364 (Andi): Wechsel nur, wenn das Pixelmon im Gerät ist – sonst erst durch den Port zurück
   if (typeof simulate === 'function') simulate();   // bis jetzt normal rechnen, ab jetzt geschützt (bzw. wieder normal)
   G.pxyMode = on;
   if (on && !G.flags.pxyFirstOn) { G.flags.pxyFirstOn = now(); sagaLog('pxy_on'); }
@@ -27155,16 +27170,48 @@ function pxyBootPixels(size) {
   if (!L.length) for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) if ((x - 4.5) ** 2 + (y - 5) ** 2 < 20) L.push({x: x + (size - 10) / 2, y: y + (size - 10) / 2, c: '#9b6bff'});
   return L;
 }
+/* v3.364 (Andi): Die Ein-/Aus-Animation geht vom ECHTEN Pixelmon aus – gleiche Stelle im LCD (p.x, Boden), gleiche Stimmung, Outfit,
+   Farben. Die Leinwand der Animation hat das LCD-Raster (80×64), liegt deckungsgleich über dem Display, und solange sie läuft, ist das
+   Pixelmon im LCD unsichtbar und bleibt stehen (pxyPetHold). So gibt es nie zwei Pixelmon. Ohne Canvas (Tests): alte Ersatzform. */
+let _pxyHold = false;
+function pxyPetHoldSet(on) { _pxyHold = !!on; }
+function pxyPetHold() { return _pxyHold; }
+function pxyPetHidden() { return _pxyHold && !!S.pet && !S.pet.dead && S.pet.stage > 0; }
+function pxyPetPixels() {
+  const LW = typeof lcd !== 'undefined' && lcd && lcd.width ? lcd.width : 80, LH = typeof lcd !== 'undefined' && lcd && lcd.height ? lcd.height : 64, p = S.pet, L = [];
+  try {
+    if (p && !p.dead && p.stage > 0 && typeof document !== 'undefined') {
+      const cv = document.createElement('canvas'); cv.width = LW; cv.height = LH; const c = cv.getContext && cv.getContext('2d');
+      if (c) { c.imageSmoothingEnabled = false; const g = speciesGeo(p.stage, p.line);
+        drawPetCached(c, p.line, p.stage, { mood: pxyNowMood(p), shiny: p.shiny, blink: false, frame: typeof FRAME !== 'undefined' ? FRAME : 0, squash: 0, armsUp: false, step: false, look: p.look }, p.equip, Math.round(p.x), GROUND - g.bottom);
+        const d = c.getImageData(0, 0, LW, LH).data; for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) { const i = (y * LW + x) * 4; if (d[i + 3] > 40) L.push({ x, y, c: `rgb(${d[i]},${d[i + 1]},${d[i + 2]})` }); } }
+    }
+  } catch (e) { logErr('pxy:petpx', e); }
+  if (!L.length) { const size = 24, ox = Math.round((LW - size) / 2), oy = Math.round((LH - size) / 2); pxyBootPixels(size).forEach(q => L.push({ x: ox + q.x, y: oy + q.y, c: q.c })); }
+  return { W: LW, H: LH, L };
+}
+/* v3.364 (Andi): Modus-Wechsel nur mit Pixelmon im Gerät. Ist es draußen, holt der Port es zuerst zurück, danach läuft der Wechsel.
+   Gilt für jeden Weg in den Modus und hinaus (pxyModeSet, pxyModeExit). true = wartet. */
+let _pxyWait = null;
+function pxyNeedHome(next) {
+  if (!S.walk) return false; if (_pxyWait) return true;
+  if (typeof walkClose === 'function') walkClose('pxy');
+  toast(`${esc((S.pet && S.pet.name) || 'Dein Pixelmon')} kommt erst durch den Port zurück ins Gerät, dann wechselt die PXY.`, 3200);
+  const t0 = Date.now();
+  _pxyWait = setInterval(() => { if (S.walk && Date.now() - t0 < 30000) return; clearInterval(_pxyWait); _pxyWait = null; if (S.walk) return; setTimeout(() => { try { if (S.ui) S.ui.tab = 'pet'; next(); } catch (e) { logErr('pxy:home', e); } }, 350); }, 250);
+  return true;
+}
+const pxySwitching = () => !!(_pxyWait || pxyBootOn() || _pxyShut);
 function pxyBootEase(t) { t = Math.min(1, Math.max(0, t)); return 1 - Math.pow(1 - t, 3); }
 function pxyBootPlay() {
   if (pxyBootOn() || pxyBootQuiet()) return false;
   const box = document.querySelector('#lcdslot'); if (!box) return false;
-  const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
+  const LP = pxyPetPixels(), W = LP.W, H = LP.H;   // v3.364 (Andi): Leinwand = LCD-Raster, Pixel = das echte Pixelmon an seiner echten Stelle
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot'; cv.setAttribute('aria-label', 'PXY fährt hoch – antippen zum Überspringen'); cv.setAttribute('role', 'img');
   box.appendChild(cv); const dev = document.querySelector('#view .device'); if (dev && !dev.classList.contains('pxyfold')) { void dev.offsetWidth; dev.classList.add('pxyfold'); }   // v3.344: läuft schon seit pxyModeSet – nicht neu starten
   document.body.classList.add('pxyin');
-  const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
-  const parts = pxyBootPixels(size).map(q => ({ tx: ox + q.x, ty: oy + q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .45 }));
+  const parts = LP.L.map(q => ({ tx: q.x, ty: q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .45 }));
+  pxyPetHoldSet(true);
   const B = _pxyBoot = { cv, t0: performance.now(), raf: 0, parts, W, H, T: [] };
   track('pxy_boot', {});
   cv.addEventListener('pointerdown', e => { e.stopPropagation(); pxyBootEnd(true); });
@@ -27195,7 +27242,7 @@ function pxyBootDraw(B, t) {
   c.globalAlpha = 1;
 }
 function pxyBootEnd(skipped) {
-  const B = _pxyBoot; if (!B) return; _pxyBoot = null; cancelAnimationFrame(B.raf); B.T.forEach(clearTimeout);
+  const B = _pxyBoot; if (!B) return; _pxyBoot = null; cancelAnimationFrame(B.raf); B.T.forEach(clearTimeout); pxyPetHoldSet(false);
   document.body.classList.remove('pxyin'); const dev = document.querySelector('#view .device'); if (dev) dev.classList.remove('pxyfold');
   if (skipped) track('pxy_boot_skip', {});
   const cv = B.cv; if (!cv.isConnected) return; cv.classList.add('out'); setTimeout(() => cv.remove(), PXY_BOOT_MS.fade + 30);
@@ -27214,15 +27261,15 @@ let _pxyShut = null;
 function pxyShutOn() { return !!_pxyShut; }
 function pxyModeExit() {
   if (!pxyModeOn()) return false; if (_pxyShut) return true;
+  if (pxyNeedHome(pxyModeExit)) return true;   // v3.364: auch beim Ausschalten erst heimholen
   if (pxyBootOn()) pxyBootEnd(true);
   const box = document.querySelector('#lcdslot');
   if (pxyBootQuiet() || !box || typeof requestAnimationFrame !== 'function') { pxyModeSet(false); return true; }
-  const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
+  const LP = pxyPetPixels(), W = LP.W, H = LP.H;   // v3.364: echtes Pixelmon an seiner Stelle zerfällt
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot pxyshut'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'PXY fährt herunter – antippen zum Überspringen');
-  box.appendChild(cv);
-  const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
-  const pix = pxyBootPixels(size);
-  const parts = pix.map(q => ({ x: ox + q.x, y: oy + q.y, c: q.c, ex: Math.random() * W, ey: Math.random() * H, d: Math.random() * .4 }));
+  box.appendChild(cv); pxyPetHoldSet(true);
+  const pix = LP.L;
+  const parts = pix.map(q => ({ x: q.x, y: q.y, c: q.c, ex: Math.random() * W, ey: Math.random() * H, d: Math.random() * .4 }));
   const T = _pxyShut = { cv, t0: performance.now(), raf: 0, parts, pix, W, H, phase: 1, T: [] };
   track('pxy_shut', {});
   if (S.settings && S.settings.sound && !S.settings.mute) { try { [784, 659, 523].forEach((f, i) => tone(f, 0.3, 'sine', 0.5 + i * 0.16, sfxGain, 0.05)); } catch (e) { logErr('pxyshut:snd', e); } }
@@ -27250,11 +27297,10 @@ function pxyShutSwitch(T) {
   if (_pxyShut !== T) return; T.phase = 2; cancelAnimationFrame(T.raf);
   try { pxyModeSet(false); } catch (e) { logErr('pxyshut:off', e); }
   const box = document.querySelector('#lcdslot'); if (!box || typeof requestAnimationFrame !== 'function') return pxyShutEnd(false);
-  const r = box.getBoundingClientRect(), W = 120, H = Math.max(40, Math.round(W * ((r.height || 68) / (r.width || 120))));
+  const LP = pxyPetPixels(), W = LP.W, H = LP.H;   // v3.364: setzt sich an der echten Stelle wieder zusammen
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pxyboot pxyshut'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Pixelmon kehrt zurück');
   box.appendChild(cv); cv.addEventListener('pointerdown', e => { e.stopPropagation(); pxyShutEnd(true); });
-  const size = Math.max(16, Math.min(48, Math.round(H * .62))), ox = Math.round((W - size) / 2), oy = Math.round((H - size) / 2) + 2;
-  T.cv = cv; T.W = W; T.H = H; T.parts = T.pix.map(q => ({ tx: ox + q.x, ty: oy + q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .4 })); T.t0 = performance.now();
+  T.cv = cv; T.W = W; T.H = H; T.parts = LP.L.map(q => ({ tx: q.x, ty: q.y, c: q.c, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * .4 })); T.t0 = performance.now();
   const step = now2 => { if (_pxyShut !== T) return; if (!pxyReattach(cv)) return pxyShutEnd(false); const t = now2 - T.t0;
     const c = cv.getContext && cv.getContext('2d'); if (c) { c.clearRect(0, 0, W, H); c.fillStyle = '#0b0c12'; c.globalAlpha = Math.max(0, .85 - t / PXY_SHUT_MS.build); c.fillRect(0, 0, W, H); c.globalAlpha = 1;
       for (const q of T.parts) { const e = pxyBootEase((t / PXY_SHUT_MS.build - q.d) / (1 - .4)); c.globalAlpha = Math.min(1, .3 + e); c.fillStyle = q.c; c.fillRect(Math.round(q.sx + (q.tx - q.sx) * e), Math.round(q.sy + (q.ty - q.sy) * e), 1, 1); }
@@ -27265,7 +27311,7 @@ function pxyShutSwitch(T) {
 function pxyShutEnd(skipped) {
   const T = _pxyShut; if (!T) return; cancelAnimationFrame(T.raf); T.T.forEach(clearTimeout);
   if (T.phase === 1) { T.phase = 2; _pxyShut = null; try { pxyModeSet(false); } catch (e) { logErr('pxyshut:off2', e); } }
-  _pxyShut = null; if (skipped) track('pxy_shut_skip', {});
+  _pxyShut = null; pxyPetHoldSet(false); if (skipped) track('pxy_shut_skip', {});
   const dev = document.querySelector('#view .device'); if (dev) dev.classList.remove('pxyunfold');
   document.querySelectorAll('#lcdslot .pxyshut').forEach(cv => { cv.classList.add('out'); setTimeout(() => cv.remove(), PXY_SHUT_MS.fade + 30); });
 }

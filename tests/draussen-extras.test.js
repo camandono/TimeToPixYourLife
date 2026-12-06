@@ -33,7 +33,7 @@ test('Spielzeug zuwerfen: draußen statt Zimmer, verschwindet beim Reiterwechsel
   assert.match(X, /function walkToyEffect\(id\)/); assert.doesNotMatch(X, /window\.useToy = /);
 });
 test('Magisches Tor (v3.257 statt Tür): Pixel-Tor im Zimmer, Schild/Tor zum Zurückrufen (v3.362); Golf: echtes Loch ohne Fahne', () => {
-  assert.match(A, /const WALK_BTN = \{ x: 34, y: 22, w: 13, h: 16 \};/); assert.match(A, /walkPortalDraw\(ctx, open, t \+ performance\.now\(\) \/ 1000\);/); assert.match(A, /walkRoomPetAt\(ctx, p, q\.mx, q\.my, q\.sc, q\.al, q\.rot/);
+  assert.match(A, /const WALK_BTN = \{ x: 33, y: 22, w: 15, h: 16 \};/); assert.match(A, /walkPortalDraw\(ctx, open, t \+ performance\.now\(\) \/ 1000\);/); assert.match(A, /walkRoomPetAt\(ctx, p, q\.mx, q\.my, q\.sc, q\.al, q\.rot/);
   assert.match(A, /onBtn \|\| onDoor\)\) \{ walkRecallTap\(\); return true; \}/);
   assert.match(A, /function walkHoleDraw\(c, x, y, rx, ry, b, glow\)/); assert.doesNotMatch(A.slice(A.indexOf('function walkGolfDraw'), A.indexOf('/* ---------- Enterhaken:')), /ff3d6d|Fähnchen/);
 });
