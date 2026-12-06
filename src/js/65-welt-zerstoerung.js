@@ -101,13 +101,13 @@ function czTick(o, w, ts, dt) {
      Angriffe, die zur Lage passen, öfter (viele Ziele → Fläche; wenige → präzise; brennt etwas → Wasser).
    - Kleine Geschichten: nach manchen Angriffen folgt mit 35 % ein passender (CZ_FOLLOW).
    - Tempo nach Größe: kurze Pausen nach kleinen, eine Verschnaufpause (mit Jubel-Pose) nach großen Angriffen. */
-const CZ_SIZE = { small: ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben', 'kratzer', 'funken', 'pixelstaub', 'mini_bombe', 'sanft', 'dornen'], mid: ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel', 'wohlfuehl', 'heilregen', 'flammenwand', 'aura'], big: ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'] };
+const CZ_SIZE = { small: ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben', 'kratzer', 'funken', 'pixelstaub', 'mini_bombe', 'sanft', 'dornen', 'shopwurf', 'spielzeugkick'], mid: ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel', 'wohlfuehl', 'heilregen', 'flammenwand', 'aura'], big: ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'] };
 const czActSize = id => CZ_SIZE.big.includes(id) ? 'big' : CZ_SIZE.mid.includes(id) ? 'mid' : 'small';
 const CZ_FOLLOW = { feuer: ['wasser'], blitz: ['energie', 'feuer'], ranke: ['feuer'], farbe: ['kritzel'], schraube: ['messer'], freeze: ['bombe', 'splitter'], wasser: ['blitz'], wohlfuehl: ['pixelstaub'], funken: ['kratzer'], mini_bombe: ['bombe'] };
 function czPickAct(C, pool, targets) {
   const hist = C.hist || [], many = (targets || []).length > 12, few = (targets || []).length < 5;
   const W = pool.map(id => { let w = 1 / (1 + 2 * hist.filter(h => h === id).length); if (hist[hist.length - 1] === id) w *= .15;
-    const sz = czActSize(id); if (many && sz === 'mid') w *= 1.4; if (few && sz === 'small') w *= 1.4; if (id === 'wasser') w *= C.fires.length ? 2.2 : .6; return Math.max(.01, w); });
+    const sz = czActSize(id); if (many && sz === 'mid') w *= 1.4; if (few && sz === 'small') w *= 1.4; if (id === 'wasser') w *= C.fires.length ? 2.2 : .6; if (id === 'shopwurf') w *= S.ui && S.ui.tab === 'shop' ? 3 : .2; if (id === 'spielzeugkick') w *= typeof czToyTargets === 'function' && czToyTargets().length ? 2 : .2; return Math.max(.01, w); });
   let x = Math.random() * W.reduce((a, b) => a + b, 0); for (let i = 0; i < pool.length; i++) { x -= W[i]; if (x <= 0) return pool[i]; } return pool[pool.length - 1];
 }
 function czNextAct(C, ts) {

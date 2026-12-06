@@ -22,7 +22,7 @@
    Spielstand: S.outToys = [{id, t, fx, fy}] (fx/fy = Anteil der Bildschirmbreite/-höhe zum Wiederfinden nach Neustart). Laufzeit nur in _ot. */
 const OT_MAX = 5, OT_G = 1500;
 const _ot = { cv: null, items: [], raf: 0, last: 0, scanT: 0, plats: [], tc: null, sup: 0 };
-const outToys = () => { S.outToys = (Array.isArray(S.outToys) ? S.outToys : []).filter(t => ITEM[t.id] && now() - t.t < 24 * 36e5); return S.outToys; };
+const outToys = () => { S.outToys = (Array.isArray(S.outToys) ? S.outToys : []).filter(t => ITEM[t.id] && now() - t.t < 24 * 36e5 && !(t.tmp && !czShopToyKeep()/* v3.360: t.tmp = aus dem Shop geworfen (C1), nur solange draußen + Shop-Reiter */)); return S.outToys; };
 const outToysN = () => outToys().length;
 const otK = () => clamp(Math.round(innerWidth / 130), 2, 3) * 1.45;
 const OT_ROUND = ['ball', 'huepfball', 'kristallkugel', 'schneekugel', 'frisbee'];
@@ -189,9 +189,9 @@ function otFrame(ts) {
   if (cv.width !== innerWidth || cv.height !== innerHeight) { cv.width = innerWidth; cv.height = innerHeight; }
   const dt = Math.min(.04, (ts - _ot.last) / 1000); _ot.last = ts; c.clearRect(0, 0, cv.width, cv.height); c.imageSmoothingEnabled = false;
   const hide = !!document.querySelector('#mod .sheet') || document.hidden;
-  _ot.items.forEach(q => { if (q.cv) q.cv.style.display = hide ? 'none' : ''; });
+  _ot.items.forEach(q => { if (q.cv) q.cv.style.display = hide || (q.brk && ts < q.brk) ? 'none' : ''; });   // v3.360 (C2): q.brk = kurz kaputt, kommt dann heil zurück
   if (hide) return;   // Fenster offen: Spielzeug ruht unsichtbar
-  try { otScan(ts, false); _ot.items.forEach(q => otStep(q, dt, ts)); otCollide(); _ot.items.forEach(q => otPlace(q, ts, c)); if (Math.floor(ts / 2000) !== _ot.memT) { _ot.memT = Math.floor(ts / 2000); otRemember(); } } catch (e) { logErr('ot:frame', e); }
+  try { otScan(ts, false); _ot.items.forEach(q => otStep(q, dt, ts)); otCollide(); _ot.items.forEach(q => otPlace(q, ts, c)); if (Math.floor(ts / 2000) !== _ot.memT) { _ot.memT = Math.floor(ts / 2000); otRemember(); czShopToySweep(); } } catch (e) { logErr('ot:frame', e); }
   for (let i = _otPuff.length - 1; i >= 0; i--) { const z = _otPuff[i]; z.life -= dt; if (z.life <= 0) { _otPuff.splice(i, 1); continue; } z.x += z.vx * dt; z.y += z.vy * dt; c.globalAlpha = Math.min(1, z.life * 2); c.fillStyle = z.c; c.fillRect(Math.round(z.x), Math.round(z.y), 3, 3); } c.globalAlpha = 1;
   if (!_ot.items.length && !_otPuff.length) otEnsure();
 }

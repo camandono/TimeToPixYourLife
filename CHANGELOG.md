@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.360: Pixelmon wirft draußen Shop-Spielzeug hinaus und zertrümmert Spielzeug (kommt heil zurück)
 - v3.359: Training wird Ausdauertraining: Kraftzirkel + Yoga, Ausdauer verlängert die Zeit draußen
 - v3.358: Trainingspuppe in der Arena: Attacken in Ruhe ausprobieren
 - v3.357: Dojo statt Erziehen, Alltag einmal pro Woche mit drei passenden Antworten

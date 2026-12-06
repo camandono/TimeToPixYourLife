@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.360 – Shop-Wurf und Spielzeug-Ziel
+
+Neue Datei `65-welt-zerstoerung-spielzeug.js` mit `CZ_DO.shopwurf` und `CZ_DO.spielzeugkick`. Shop-Spielzeug läuft über `outToyAdd` mit `tmp: 1`; `outToys()` filtert es, sobald `czShopToyKeep()` falsch ist, `czShopToySweep()` (alle 2 s aus `otFrame`) räumt die Leinwände mit einer Wolke weg. Zertrümmern setzt `q.brk` (Leinwand unsichtbar) und `q.realT0` (Funkeln beim Wiederkommen). `czPickAct` gewichtet `shopwurf` im Shop ×3 und `spielzeugkick` bei Spielzeug draußen ×2.
+
 ### v3.359 – Ausdauer
 
 Neue Datei `61-ausdauer.js` (`stamCalc`, `stamWalkMs`, `stamTrainDone`, `stamHtml`). `stamCalc` rechnet höchstens 150 Tage aus `h.rew[Tag].n` und `S.stamina.tr` nach und merkt sich das Ergebnis, bis sich Tag, Quest-Zähler oder Trainingstage ändern. `walkStart` nutzt `stamWalkMs()`. `EXERCISES` hat nur noch `kraft` und `yoga`, `kzMode(i)` legt die Takte fest.

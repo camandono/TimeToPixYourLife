@@ -122,6 +122,9 @@ Beim Start in `idb`-Stand holt `preloadExtras()` die Daten in `XMEM`, `readExtra
 
 ### Sammelauftrag (ab v3.348)
 - v3.348 (Migration v11, Schema 11): `S.stk.pxy` – Sticker-Gestaltung der PXY (wie `S.stk.egg`/`S.stk.console`); im PXY-Modus klebt alles dort (`stkFrame()` = `'pxy'`). `defaultState()` legt `S.stk` jetzt gleich an. `S.ui.shopLast` (`{Obergruppe: Bereich}`) merkt den zuletzt gewählten Shop-Bereich je Obergruppe; ein alter `S.ui.shopGrp = 'sticker'` wird zu `'device'`.
+- v3.355–3.357 (Migration v12, Schema 12): `S.pet.atk` (`{Attacke: {lv 0–3, pr}}`, Dojo/Attacken lernen), `S.pet.atkDay` (`{day, n:{Attacke: Versuche}}`), `S.pet.rkSet` (4 Set-Plätze der Arena, `null` = Standard), `S.pet.manners` (Alltag einmal pro Woche: `{wk, id, day, res, live, liveAt, ok, total, recent}`), `S.stamina` (`{v, day, done, last}`).
+- v3.359: `S.stamina.tr` = Tage mit Kraftzirkel/Yoga. `S.stamina.v` ist nur ein Zwischenwert: Die Ausdauer wird immer aus `h.rew[Tag].n` und `tr` neu berechnet (`stamCalc`).
+- v3.360: Einträge in `S.outToys` können `tmp: 1` tragen (aus dem Shop geworfenes Spielzeug, C1). Sie gelten nur, solange das Pixelmon draußen und der Shop-Reiter offen ist, und werden sonst von `outToys()` entfernt. `S.stats.toySmash` zählt zertrümmertes Spielzeug (C2, kommt immer heil zurück).
 
 ### Tagebuch-Einträge: neue optionale Felder (v3.200)
 `S.diary[]` – `ti` (Überschrift), `pp` (Papier: linie/kariert/rosa/mint/himmel/nacht, Standard linie), `st` (bis zu 3 Sticker-Emojis). Fehlen sie, wird der Eintrag wie bisher gezeigt – keine Migration nötig. `S.ui.diaryPP` = zuletzt gewähltes Papier.

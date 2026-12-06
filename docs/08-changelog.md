@@ -4,6 +4,12 @@
 
 ---
 
+## v3.360 – Shop-Wurf und Spielzeug als Ziel draußen (06.12.2026)
+
+- **C1:** Ist das Pixelmon draußen und der Shop-Reiter offen, greift es sich sichtbare Artikel. **Spielzeug** wirft es richtig hinaus: es liegt dann draußen wie zugeworfenes Spielzeug, kostet nichts und gehört dir nicht. Verlässt du den Shop-Reiter oder endet der Ausflug, verschwindet es wieder. Bei allen anderen Artikeln fliegt nur das Bild heraus, Aufräumen holt es zurück. Liegt dasselbe Spielzeug schon draußen oder sind schon fünf draußen, fliegt nur das Bild, damit nie ein echtes Spielzeug verdrängt wird.
+- **C2:** Spielzeug, das draußen liegt, ist jetzt ein Angriffsziel. Das Pixelmon hüpft hin und zertrümmert es, Splitter fliegen in den Farben des Spielzeugs. Nach gut zwei Sekunden taucht es funkelnd und heil wieder auf. Nichts geht verloren.
+- Spielstand-Doku (docs/04) um die Felder aus Welle 5 ergänzt.
+
 ## v3.359 – Ausdauertraining: Kraftzirkel, Yoga und Ausdauer (06.12.2026)
 
 - **B1:** Hanteln und Seilspringen sind jetzt ein Spiel, der **Kraftzirkel**: 12 Wiederholungen, immer zwei Hantel- und zwei Seil-Takte im Wechsel. Treffer in Folge bauen eine Combo auf, alle 5 Treffer wird es schneller. Yoga bleibt. Keine Emojis mehr in den Meldungen.
