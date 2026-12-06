@@ -92,22 +92,25 @@ const stkVisible = () => { const T = stkState(); return STICKERS.filter(s => !s.
 const STK = Object.fromEntries(STICKERS.map(s => [s.id, s]));
 const STK_RAR = {Common: ['Gewöhnlich', '#9a96aa'], Rare: ['Selten', '#3fa9ff'], Epic: ['Episch', '#9b5cff'], Holo: ['Holo', '#ff5ca8']};
 const STK_MAX = 12; const stkMax = () => typeof has === 'function' && has('albumdeluxe') ? 20 : STK_MAX; /* v3.252: Sticker-Album-Deluxe */
-function stkState() { S.stk = S.stk || {}; const T = S.stk; T.own = T.own || {}; T.egg = T.egg || []; T.console = T.console || []; return T; }
-const stkFrame = () => S.settings.frame === 'console' ? 'console' : 'egg';
+function stkState() { S.stk = S.stk || {}; const T = S.stk; T.own = T.own || {}; T.egg = T.egg || []; T.console = T.console || []; T.pxy = T.pxy || []; return T; }
+/* v3.348 (Andi, F7): eigene Sticker-Gestaltung je Gerät – Ei, Konsole und PXY (im PXY-Modus klebt alles auf der PXY) */
+const STK_FRAMES = ['egg', 'console', 'pxy'];
+const stkFrame = () => typeof pxyModeOn === 'function' && pxyModeOn() ? 'pxy' : S.settings.frame === 'console' ? 'console' : 'egg';
+const stkFrameName = f => f === 'pxy' ? 'die PXY' : f === 'console' ? 'die Konsole' : 'das Ei';
 function stkLayer(frame, edit) {
-  const T = edit && stkDraft ? stkDraft : stkState(); const L = T[frame === 'console' ? 'console' : 'egg'];
+  const T = edit && stkDraft ? stkDraft : stkState(); const L = T[STK_FRAMES.includes(frame) ? frame : 'egg'] || [];
   return `<div class="stklayer ${edit ? 'edit' : ''}">${L.map((p, i) => { const s = STK[p.id]; if (!s) return ''; return `<img class="stk ${s.rar === 'Holo' ? 'holo' : ''} ${edit && stkSel === i ? 'sel' : ''}" data-stk="${i}" src="${s.img}" alt="${esc(s.name)}" draggable="false" style="left:${p.x}%;top:${p.y}%;width:${Math.round(18 * (p.s || 1))}%;transform:translate(-50%,-50%) rotate(${p.r || 0}deg)">`; }).join('')}</div>`;
 }
 // --- Sticker-Shop & Album ---
 function stickerModal(tab) {
   const T = stkState(); tab = tab || S.ui.stkTab || 'shop'; S.ui.stkTab = tab; const VIS = stkVisible(); const cats = [...new Set(VIS.map(s => s.cat))]; const ownN = VIS.filter(s => T.own[s.id]).length;
-  const card = s => { const own = T.own[s.id]; const [rn, rc] = STK_RAR[s.rar]; const used = ['egg', 'console'].filter(f => T[f].some(p => p.id === s.id));
-    return `<button class="stkcard ${own ? 'own' : ''} ${s.rar === 'Holo' ? 'holo' : ''}" data-stkbuy="${s.id}" style="--rc:${rc}">${s.neu && !own ? '<span class="stknew">NEU</span>' : ''}<span class="stkimg"><img src="${s.img}" alt="" draggable="false" class="${s.rar === 'Holo' ? 'holo' : ''}"></span><b>${esc(s.name)}</b><span class="stkrar">${rn}</span>${own ? `<span class="stkown">${used.length ? '✓ klebt auf ' + used.map(f => f === 'egg' ? 'Ei' : 'Konsole').join(' + ') : '✓ im Album'}</span>` : s.reward ? '<span class="stkpr">Belohnung</span>' : `<span class="stkpr">${s.price} M</span>`}</button>`; };
+  const card = s => { const own = T.own[s.id]; const [rn, rc] = STK_RAR[s.rar]; const used = STK_FRAMES.filter(f => (T[f] || []).some(p => p.id === s.id));
+    return `<button class="stkcard ${own ? 'own' : ''} ${s.rar === 'Holo' ? 'holo' : ''}" data-stkbuy="${s.id}" style="--rc:${rc}">${s.neu && !own ? '<span class="stknew">NEU</span>' : ''}<span class="stkimg"><img src="${s.img}" alt="" draggable="false" class="${s.rar === 'Holo' ? 'holo' : ''}"></span><b>${esc(s.name)}</b><span class="stkrar">${rn}</span>${own ? `<span class="stkown">${used.length ? '✓ klebt auf ' + used.map(f => f === 'egg' ? 'Ei' : f === 'pxy' ? 'PXY' : 'Konsole').join(' + ') : '✓ im Album'}</span>` : s.reward ? '<span class="stkpr">Belohnung</span>' : `<span class="stkpr">${s.price} M</span>`}</button>`; };
   const list = tab === 'album' ? VIS.filter(s => T.own[s.id]) : VIS;
   const html = `<div class="seg" style="margin-bottom:8px"><button data-stab="shop" class="${tab === 'shop' ? 'on' : ''}">Shop</button><button data-stab="album" class="${tab === 'album' ? 'on' : ''}">Mein Album (${ownN}/${VIS.length})</button></div>
     <div class="stkbar"><span>🪙 ${S.coins} Münzen</span><button class="btn sm pri" id="stkedit">Bekleben</button></div>${tab === 'album' && typeof stkSetsHtml === 'function' ? stkSetsHtml() : ''}
-    ${list.length ? cats.map(c => { const l = list.filter(s => s.cat === c); return l.length ? `<h4 class="sub">${esc(c)}</h4><div class="stkgrid">${l.map(card).join('')}</div>` : ''; }).join('') : '<p class="muted center">Noch keine Sticker. Schau im Shop vorbei!</p>'}
-    <p class="hint">Gekaufte Sticker kannst du auf dein Ei und deine Konsole kleben – jedes Gerät hat seine eigene Gestaltung.</p>`;
+    ${list.length ? cats.filter(c => list.some(s => s.cat === c)).map((c, k) => { const l = list.filter(s => s.cat === c); return dsFold('stkm_' + tab + '_' + c, esc(c), `<div class="stkgrid">${l.map(card).join('')}</div>`, k === 0, String(l.length)); }).join('') : '<p class="muted center">Noch keine Sticker. Schau im Shop vorbei!</p>'}
+    <p class="hint">Gekaufte Sticker kannst du auf Ei, Konsole und PXY kleben – jedes Gerät hat seine eigene Gestaltung.</p>`;
   const body = openModal('Sticker', html); themeSheet('look');
   body.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => { sfx('sel'); stickerModal(b.dataset.stab); });
   $('#stkedit', body).onclick = () => { closeModal(); stkEditStart(); };
@@ -118,7 +121,7 @@ function stkDetail(id, from) {
   const body = openModal(s.name, `<div class="stkbig" style="--rc:${rc}"><img src="${s.img}" class="${s.rar === 'Holo' ? 'holo' : ''}" alt=""></div><p class="center"><span class="stkrar" style="--rc:${rc}">${rn}</span> · ${esc(s.cat)}</p>${s.d ? `<p class="hint center stkdesc">${esc(s.d)}</p>` : ''}
     ${own ? `<button class="btn pri" id="stkuse" style="width:100%">Aufkleben</button>` : s.reward && typeof STK_REWARD !== 'undefined' ? `<p class="hint center"><b>Belohnungs-Sticker</b> – gibt es nicht im Shop. Du bekommst ihn für: ${esc((STK_REWARD[s.reward] || {}).n || 'eine Leistung')}.</p>` : `<button class="btn pri" id="stkbuy" style="width:100%" ${S.coins < s.price ? 'disabled' : ''}>Kaufen für ${s.price} Münzen</button>${S.coins < s.price ? `<p class="hint center">Dir fehlen noch ${s.price - S.coins} Münzen.</p>` : ''}`}
     <button class="btn mt" id="stkback" style="width:100%">Zurück</button>`); themeSheet('look');
-  $('#stkback', body).onclick = () => { if (from === 'shop') { closeModal(); renderView(); } else stickerModal(); };
+  $('#stkback', body).onclick = () => { if (from === 'design') designSheet('stk'); else if (from === 'shop') { closeModal(); renderView(); } else stickerModal(); };
   const bu = $('#stkbuy', body); if (bu) bu.onclick = () => { if (S.coins < s.price) return; S.coins -= s.price; T.own[id] = true; track('buy', {item: s.name, coins: -s.price}); sfx('chest'); save(); renderTop(); if (from === 'shop') renderView(); toast(`✨ Sticker <b>${esc(s.name)}</b> gekauft!`); stkDetail(id, from); };
   const us = $('#stkuse', body); if (us) us.onclick = () => { closeModal(); stkEditStart(id); };
 }
@@ -126,9 +129,9 @@ function stkDetail(id, from) {
 let stkSel = -1, stkEditing = false, stkFrame0 = null, stkDraft = null;
 const stkEd = () => stkEditing && stkDraft ? stkDraft : stkState();
 const stkDirtyF = f => { if (!stkDraft) return false; return JSON.stringify(stkState()[f]) !== JSON.stringify(stkDraft[f]); };
-const stkDirty = () => { if (!stkDraft) return false; const T = stkState(); return JSON.stringify([T.egg, T.console]) !== JSON.stringify([stkDraft.egg, stkDraft.console]); };
+const stkDirty = () => { if (!stkDraft) return false; const T = stkState(); return STK_FRAMES.some(f => JSON.stringify(T[f]) !== JSON.stringify(stkDraft[f])); };
 function stkEditStart(addId) {
-  S.ui.tab = 'pet'; const T0 = stkState(); stkDraft = {own: T0.own, egg: JSON.parse(JSON.stringify(T0.egg)), console: JSON.parse(JSON.stringify(T0.console))}; stkEditing = true; document.body.classList.add('stkedit'); stkSel = -1; stkFrame0 = S.settings.frame; renderNav(); renderView(); window.scrollTo(0, 0);
+  S.ui.tab = 'pet'; const T0 = stkState(); stkDraft = {own: T0.own, egg: JSON.parse(JSON.stringify(T0.egg)), console: JSON.parse(JSON.stringify(T0.console)), pxy: JSON.parse(JSON.stringify(T0.pxy))}; stkEditing = true; document.body.classList.add('stkedit'); stkSel = -1; stkFrame0 = S.settings.frame; renderNav(); renderView(); window.scrollTo(0, 0);
   if (addId) stkAdd(addId); stkToolbar(); tutor('stk');
 }
 // Ist ein Punkt (Bildschirm-Koordinaten) auf dem Gehäuse? Display und Außenbereich sind tabu.
@@ -150,10 +153,10 @@ function stkToolbar() {
   let tb = document.getElementById('stktb'); if (!stkEditing) { if (tb) tb.remove(); stkHud(); return; }
   const T = stkEd(), f = stkFrame(); const used = new Set(T[f].map(p => p.id)); const own = STICKERS.filter(s => T.own[s.id]);
   if (!tb) { tb = document.createElement('div'); tb.id = 'stktb'; document.body.appendChild(tb); }
-  tb.innerHTML = `<div class="stktop"><div class="stkfr"><button data-stf="egg" class="${f === 'egg' ? 'on' : ''}">Ei</button><button data-stf="console" class="${f === 'console' ? 'on' : ''}">Konsole</button></div><i class="stkgap"></i><button class="btn sm" id="stkcancel">Abbrechen</button><button class="btn sm ok" id="stkdone">Speichern</button></div>
+  tb.innerHTML = `<div class="stktop"><div class="stkfr">${f === 'pxy' ? '<button data-stf="pxy" class="on" aria-pressed="true">PXY</button>' : `<button data-stf="egg" class="${f === 'egg' ? 'on' : ''}">Ei</button><button data-stf="console" class="${f === 'console' ? 'on' : ''}">Konsole</button>`}</div><i class="stkgap"></i><button class="btn sm" id="stkcancel">Abbrechen</button><button class="btn sm ok" id="stkdone">Speichern</button></div>
     <div class="stktools"><small class="stkcnt">${T[f].length}/${stkMax()}${stkDirtyF(f) ? '<b class="stkchg"> ●</b>' : ''}</small>${stkSel >= 0 && T[f][stkSel] ? `<button data-st="r-" aria-label="Links drehen">⟲</button><button data-st="r+" aria-label="Rechts drehen">⟳</button><button data-st="up">Vorne</button><button data-st="del" class="bad">Ablösen</button><button data-st="none" class="ghost">Fertig</button>` : `<span class="stkhint">${stkDirtyF(f) ? '<b class="stkchg">Ungespeichert</b> · ' : ''}Antippen = aufkleben · halten & ziehen = platzieren · wischen = blättern</span>`}</div>
-    ${own.length > 8 ? `<div class="stkcats">${['Alle', ...new Set(own.map(s => s.cat))].map(c => `<button data-stkc="${esc(c)}" class="${(window._stkCat || 'Alle') === c ? 'on' : ''}">${esc(c.split('/')[0])}</button>`).join('')}</div>` : ''}<div class="stktray">${own.length ? own.filter(s => !window._stkCat || window._stkCat === 'Alle' || s.cat === window._stkCat || own.length <= 8).map(s => `<button data-stadd="${s.id}" class="${used.has(s.id) ? 'used' : ''}"><img src="${s.img}" alt="${esc(s.name)}" draggable="false"></button>`).join('') : '<span class="stkhint">Noch keine Sticker – kauf welche im Shop.</span>'}<button class="stkshop" id="stkshop">Shop</button></div>`;
-  tb.querySelector('#stkdone').onclick = () => stkEditEnd(true); tb.querySelector('#stkcancel').onclick = stkCancel; const shp = tb.querySelector('#stkshop'); if (shp) shp.onclick = () => { if (stkDirty()) return toast('Erst speichern oder abbrechen – dann geht’s in den Shop.'); stkEditEnd(false); S.ui.tab = 'shop'; S.ui.shopGrp = 'sticker'; save(); renderNav(); renderView(); };
+    ${own.length > 8 ? `<div class="stkcats">${['Alle', ...new Set(own.map(s => s.cat))].map(c => `<button data-stkc="${esc(c)}" class="${(window._stkCat || 'Alle') === c ? 'on' : ''}">${esc(c.split('/')[0])}</button>`).join('')}</div>` : ''}<div class="stktray">${own.length ? own.filter(s => !window._stkCat || window._stkCat === 'Alle' || s.cat === window._stkCat || own.length <= 8).map(s => `<button data-stadd="${s.id}" class="${used.has(s.id) ? 'used' : ''}"><img src="${s.img}" alt="${esc(s.name)}" draggable="false"></button>`).join('') : '<span class="stkhint">Noch keine Sticker – hol dir welche unter Gerät & Design.</span>'}<button class="stkshop" id="stkshop">Mehr Sticker</button></div>`;
+  tb.querySelector('#stkdone').onclick = () => stkEditEnd(true); tb.querySelector('#stkcancel').onclick = stkCancel; const shp = tb.querySelector('#stkshop'); if (shp) shp.onclick = () => { if (stkDirty()) return toast('Erst speichern oder abbrechen – dann geht’s in den Shop.'); stkEditEnd(false); designSheet('stk'); }; /* v3.348: Sticker gibt es in Gerät & Design */
   tb.querySelectorAll('[data-stf]').forEach(b => b.onclick = () => stkSwitch(b.dataset.stf));
   tb.querySelectorAll('[data-stkc]').forEach(b => b.onclick = () => { window._stkCat = b.dataset.stkc; sfx('sel'); const sl = tb.querySelector('.stkcats').scrollLeft; stkToolbar(); const c2 = document.querySelector('#stktb .stkcats'); if (c2) c2.scrollLeft = sl; });
   tb.querySelectorAll('[data-stadd]').forEach(b => b.onpointerdown = e => stkTrayDrag(e, b.dataset.stadd));
@@ -189,8 +192,8 @@ function stkTrayDrag(e, id) {
   document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
 }
 function stkEditEnd(keep) {
-  const T = stkState(); const dirty = stkDirty(); const had = new Set([...T.egg, ...T.console].map(p => p.id)); let added = [];
-  if (keep && stkDraft) { added = [...stkDraft.egg, ...stkDraft.console].map(p => p.id).filter(id => !had.has(id)); T.egg = stkDraft.egg; T.console = stkDraft.console; }
+  const T = stkState(); const dirty = stkDirty(); const had = new Set([...T.egg, ...T.console, ...T.pxy].map(p => p.id)); let added = [];
+  if (keep && stkDraft) { added = [...stkDraft.egg, ...stkDraft.console, ...stkDraft.pxy].map(p => p.id).filter(id => !had.has(id)); T.egg = stkDraft.egg; T.console = stkDraft.console; T.pxy = stkDraft.pxy; }
   if (added.length && typeof stkReact === 'function') stkReact(added); /* v3.253: Pixelmon kommentiert neue Sticker */
   stkEditing = false; stkDraft = null; document.body.classList.remove('stkedit'); stkSel = -1; const tb = document.getElementById('stktb'); if (tb) tb.remove(); stkHud(); save(); renderView();
   toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); window._stkFitDone = null; stkFit(); /* v3.318: vorher Wrapper in derselben Datei */ }
@@ -228,10 +231,10 @@ function stkBind() {
   stkHud();
 }
 
-function stkShopHtml() {
+function stkShopHtml() { /* v3.348 (Andi, F4/F6): Sticker-Sammlung steht in Gerät & Design – Kategorien klappbar (dsFold) */
   const T = stkState(); const VIS = stkVisible(); const cats = [...new Set(VIS.map(s => s.cat))]; const ownN = VIS.filter(s => T.own[s.id]).length;
   const card = s => { const own = T.own[s.id]; const [rn, rc] = STK_RAR[s.rar]; return `<button class="stkcard ${own ? 'own' : ''} ${s.rar === 'Holo' ? 'holo' : ''}" data-stkbuy="${s.id}" style="--rc:${rc}">${s.neu && !own ? '<span class="stknew">NEU</span>' : ''}<span class="stkimg"><img src="${s.img}" alt="" draggable="false" class="${s.rar === 'Holo' ? 'holo' : ''}"></span><b>${esc(s.name)}</b><span class="stkrar">${rn}</span>${own ? '<span class="stkown">✓ gesammelt</span>' : s.reward ? '<span class="stkpr">Belohnung</span>' : `<span class="stkpr">${s.price} M</span>`}</button>`; };
-  return `<div class="panel stkintro"><div class="row" style="gap:8px;align-items:center"><span class="grow"><b>Sticker</b> <small class="muted">${ownN}/${VIS.length} gesammelt</small></span><button class="btn sm pri" id="stkgo">Bekleben</button></div><p class="hint" style="margin:6px 0 0">Für Ei und Konsole. Bekleben auch unter Mehr → Gerät & Design.</p></div>` + cats.map(c => `<div class="panel"><h3>${esc(c).toUpperCase()}</h3><div class="stkgrid">${VIS.filter(s => s.cat === c).map(card).join('')}</div></div>`).join('');
+  return `<div class="stkintro"><div class="row" style="gap:8px;align-items:center"><span class="grow"><b>Sticker-Sammlung</b> <small class="muted">${ownN}/${VIS.length} gesammelt</small></span><button class="btn sm pri" id="stkgo">Bekleben</button></div><p class="hint" style="margin:6px 0 0">Ei, Konsole und PXY haben je ihre eigene Gestaltung.</p></div>` + cats.map((c, k) => { const l = VIS.filter(s => s.cat === c); const n = l.filter(s => T.own[s.id]).length; return dsFold('stkc_' + c, esc(c), `<div class="stkgrid">${l.map(card).join('')}</div>`, k === 0, `${n}/${l.length}`); }).join('');
 }
 
 // Während des Beklebens: alles außer Gerät und Sticker-Leiste gesperrt – raus nur über Abbrechen oder Speichern
@@ -241,11 +244,11 @@ document.addEventListener('click', e => { if (typeof stkEditing === 'undefined' 
 
 // Ei und Konsole werden getrennt gespeichert: vor dem Wechsel wird nach den Änderungen am aktuellen Gerät gefragt
 function stkSwitch(t) {
-  const f = stkFrame(); if (t === f) return; const nm = x => x === 'egg' ? 'dem Ei' : 'der Konsole';
+  const f = stkFrame(); if (t === f || t === 'pxy' || f === 'pxy') return; /* v3.348: im PXY-Modus klebt alles auf der PXY */ const nm = x => x === 'egg' ? 'dem Ei' : 'der Konsole';
   const go = () => { S.settings.frame = t; stkSel = -1; save(); renderView(); sfx('sel'); toast(`Jetzt beklebst du ${t === 'egg' ? 'das Ei' : 'die Konsole'}.`); };
   if (!stkDirtyF(f)) return go();
   const tb = document.getElementById('stktb'); if (!tb) return go(); const top = tb.querySelector('.stktop');
-  top.outerHTML = `<div class="stkask"><b>Änderungen an ${nm(f)} speichern?</b><small>Ei und Konsole werden getrennt gespeichert.</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ok grow" id="stkaskS">Speichern</button><button class="btn sm grow" id="stkaskD">Verwerfen</button><button class="btn sm" id="stkaskX">Zurück</button></div></div>`;
+  top.outerHTML = `<div class="stkask"><b>Änderungen an ${nm(f)} speichern?</b><small>Ei, Konsole und PXY werden getrennt gespeichert.</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ok grow" id="stkaskS">Speichern</button><button class="btn sm grow" id="stkaskD">Verwerfen</button><button class="btn sm" id="stkaskX">Zurück</button></div></div>`;
   tb.querySelector('#stkaskS').onclick = () => { const T = stkState(); T[f] = JSON.parse(JSON.stringify(stkDraft[f])); save(); toast(`✨ Sticker auf ${nm(f)} gespeichert.`); go(); };
   tb.querySelector('#stkaskD').onclick = () => { stkDraft[f] = JSON.parse(JSON.stringify(stkState()[f])); go(); };
   tb.querySelector('#stkaskX').onclick = () => stkToolbar();

@@ -9,20 +9,27 @@ function shopItems(grp) {
 }
 function sortItems(arr) { const s = S.ui.shopSort; const a = arr.slice(); if (s === 'price') a.sort((x, y) => x.price - y.price); if (s === 'price_d') a.sort((x, y) => y.price - x.price); if (s === 'name') a.sort((x, y) => x.name.localeCompare(y.name)); if (s === 'rar') a.sort((x, y) => (RAR_ORDER[y.rar] || 0) - (RAR_ORDER[x.rar] || 0)); return a; }
 function shopCard(i) { const own = S.owned[i.id]; const cnt = S.inv[i.id]; const rc = i.rar ? RAR[i.rar].c : '#1a1030'; return `<button class="shopit" data-item="${i.id}" style="--rc:${rc}">${shopIsFav(i.id) ? '<span class="sfavmark" aria-label="Favorit">★</span>' : ''}${icItem(i.id)}<span class="nm">${esc(i.name)}</span>${i.rar ? `<span class="rar">${RAR[i.rar].n}</span>` : ''}<span class="pr" style="${own ? 'background:#e2f8e2;color:#1d6b2a' : ''}">${own ? '✓ GEHÖRT DIR' : i.loot ? 'NUR BEUTE' : '● ' + i.price + ' M'}</span>${own ? '<span class="own">✓</span>' : cnt ? `<span class="own">×${cnt}</span>` : ''}${S.seen[i.id] === false ? '<span class="new">NEU</span>' : ''}</button>`; }
+/* v3.348 (Andi, F8): Der Shop ist ein reiner Shop. Obergruppen darüber, damit man schneller findet:
+   Pixelmon = alles, was das Pixelmonster isst, trägt, spielt oder benutzt · Zuhause & Gerät = Zimmer, Deko, Upgrades fürs Zuhause, Gehäuse/Displays
+   Belohnungen = echte Belohnungen fürs eigene Leben (und Event-Items). Kein Inhalt fällt weg, nur die Ebene darüber ist neu. */
+const SHOP_SUPER = [
+  {id: 'pet', n: 'Pixelmon', d: 'Essen, Spielzeug, Outfit, Spezial', grps: ['food', 'toy', 'outfit', 'special']},
+  {id: 'home', n: 'Zuhause & Gerät', d: 'Hintergründe, Deko, Upgrades, Gehäuse', grps: ['bg', 'deco', 'upg', 'device']},
+  {id: 'life', n: 'Belohnungen', d: 'Echte Belohnungen für dich', grps: ['reward', 'event']}];
+const shopSuperOf = g => SHOP_SUPER.find(x => x.grps.includes(g)) || SHOP_SUPER[0];
 const SHOP_EVENTS = false; // Event-Items im Shop vorerst ausgeblendet (später wieder einschalten)
 function viewShop() {
-  const ev = SHOP_EVENTS ? activeEvent() : null; if (!ev && S.ui.shopGrp === 'event') S.ui.shopGrp = SHOP_GROUPS[0].id; const grp = S.ui.shopGrp; const G = SHOP_GROUPS.find(g => g.id === grp) || SHOP_GROUPS[0];
+  const ev = SHOP_EVENTS ? activeEvent() : null; if ((!ev && S.ui.shopGrp === 'event') || !SHOP_GROUPS.some(g => g.id === S.ui.shopGrp)) S.ui.shopGrp = SHOP_GROUPS[0].id; const grp = S.ui.shopGrp; const SUP = shopSuperOf(grp); const G = SHOP_GROUPS.find(g => g.id === grp) || SHOP_GROUPS[0];
   let h = tutor('shop') + `<div class="panel"><h3><span>PIXEL-SHOP</span><span class="pill">${ITEMS.filter(i => !i.free && S.owned[i.id]).length}/${ITEMS.filter(i => !i.free && !CONSUMABLE(i.type)).length} GESAMMELT</span></h3>${ev && grp !== 'event' ? `<button class="evline" data-sg="event" style="--ec:${ev.col}">★ ${esc(ev.name)}: limitierte Items →</button>` : ''}
-    <div class="chipgrid">${SHOP_GROUPS.filter(g => g.id !== 'event' || ev).map(g => `<button class="chip ${grp === g.id ? 'on' : ''}" data-sg="${g.id}">${g.n.toUpperCase()}</button>`).join('')}</div>
+    <div class="shopsup" role="tablist">${SHOP_SUPER.map(x => `<button type="button" role="tab" class="ssup ssup-${x.id} ${SUP.id === x.id ? 'on' : ''}" data-ssup="${x.id}" aria-selected="${SUP.id === x.id ? 'true' : 'false'}"><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button>`).join('')}</div>
+    ${(() => { const gs = SHOP_GROUPS.filter(g => SUP.grps.includes(g.id) && (g.id !== 'event' || ev)); return gs.length > 1 ? `<div class="chipgrid shopsub">${gs.map(g => `<button class="chip ${grp === g.id ? 'on' : ''}" data-sg="${g.id}">${g.n.toUpperCase()}</button>`).join('')}</div>` : ''; })()}
     ${grp !== 'reward' ? `<div class="row" style="gap:6px"><select id="ssort" style="flex:1"><option value="price" ${S.ui.shopSort === 'price' ? 'selected' : ''}>Preis aufsteigend</option><option value="price_d" ${S.ui.shopSort === 'price_d' ? 'selected' : ''}>Preis absteigend</option><option value="rar" ${S.ui.shopSort === 'rar' ? 'selected' : ''}>Seltenheit</option><option value="name" ${S.ui.shopSort === 'name' ? 'selected' : ''}>Name</option></select><button class="chip sfavbtn ${S.ui.shopFav ? 'on' : ''}" id="sfav" aria-pressed="${S.ui.shopFav ? 'true' : 'false'}">★ FAVORITEN</button></div>` : ''}</div>`;
   if (grp === 'reward') {
     h += `<div class="panel rwpanel">${secHead('ECHTE BELOHNUNGEN', 'Gönn dir im echten Leben etwas – bezahlt mit hart erkämpften Münzen', '<button class="btn sm" id="radd">+ EIGENE</button>')}${S.rewards.map(r => `<div class="item"><div class="grow"><b>${esc(r.title)}</b><br><span class="pr">${r.cost} M</span></div><button class="btn sm ok" data-redeem="${r.id}" ${S.coins < r.cost ? 'disabled' : ''}>Einlösen</button><button class="btn sm" data-rdel="${r.id}">X</button></div>`).join('') || '<p class="muted">Noch keine Belohnungen.</p>'}</div>`;
     return h;
   }
-  if (grp === 'sticker') return h + stkShopHtml();
   let items = shopItems(grp); if (S.ui.shopFav) { items = items.filter(i => shopIsFav(i.id)); if (!items.length) return h + `<div class="panel sfavempty"><div class="sfavstar">★</div><b>Noch keine Favoriten in „${esc(G.n)}“</b><p>Tippe ein Item an und markiere es im Fenster mit dem <b>Stern</b>. Mit „★ Favoriten“ siehst du dann nur deine Lieblinge.</p></div>`; } /* v3.220: Favoriten statt „Nur neue“ */
-  if (grp === 'device' && typeof fwShopHtml === 'function') h += fwShopHtml(); // v3.187: Pixel-Update-Datenträger
-  if (grp === 'bg') h += pbgShopHtml(); // eigene Foto-Hintergründe (wie „Eigene Sticker“ im Sticker-Shop)
+  if (grp === 'device' || grp === 'bg') h += `<button type="button" class="panel shopds" data-shopds="${grp === 'bg' ? 'bg' : 'stk'}"><b>${grp === 'bg' ? 'Eigene Foto-Hintergründe' : 'Sticker, Pixel-Update, eigene Fotos'}</b><small>${grp === 'bg' ? 'Foto machen oder wählen' : 'Alles fürs Gerät'} – jetzt in Gerät &amp; Design</small><em aria-hidden="true">›</em></button>`; /* v3.348 (F2–F4): Gerät-Sachen stehen in Gerät & Design */
   if (G.sub) { let first = true; G.sub.forEach(([k, n]) => { const sub = sortItems(items.filter(i => G.key ? i[G.key] === k : grp === 'food' ? i.kind === k : grp === 'upg' ? i.grp === k : grp === 'deco' ? i.slot === k : i.type === k)); /* v3.210: G.key = Feld der Untergruppe (Deko: Thema, Spielzeug/Spezial: sg) */ if (!sub.length) return; const key = 'shop_' + grp + '_' + k; first = false; /* v3.257: Standard aus foldSec (bis 6 Artikel offen) */
     const nNew = sub.filter(i => i.neu && !S.owned[i.id]).length, nOwn = sub.filter(i => S.owned[i.id]).length; h += `<div class="panel shopfold">${foldSec(key, n, sub.length, `<div class="grid3">${sub.map(shopCard).join('')}</div>`, (nNew ? nNew + ' neu · ' : '') + nOwn + ' gesammelt')}</div>`; }); }
   else h += `<div class="panel"><div class="grid3">${grp === 'bg' ? bgGridHtml(items, shopCard, sortItems) : sortItems(items).map(shopCard).join('')}</div></div>`;
@@ -31,11 +38,11 @@ function viewShop() {
   return h;
 }
 function bindShop() {
-  document.querySelectorAll('#view [data-stkbuy]').forEach(b => b.onclick = () => stkDetail(b.dataset.stkbuy, 'shop')); { const g = document.getElementById('stkgo'); if (g) g.onclick = () => stkEditStart(); }
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = () => f(b));
-  on('[data-sg]', b => { S.ui.shopGrp = b.dataset.sg; sfx('sel'); save(); renderView(); });
+  on('[data-sg]', b => { S.ui.shopGrp = b.dataset.sg; S.ui.shopLast = Object.assign({}, S.ui.shopLast, {[shopSuperOf(b.dataset.sg).id]: b.dataset.sg}); sfx('sel'); save(); renderView(); });
+  on('[data-ssup]', b => { const x = SHOP_SUPER.find(y => y.id === b.dataset.ssup); if (!x) return; const last = (S.ui.shopLast || {})[x.id]; S.ui.shopGrp = last && x.grps.includes(last) ? last : x.grps[0]; sfx('sel'); save(); renderView(); });
+  on('[data-shopds]', b => designSheet(b.dataset.shopds));
   on('button[data-item]', b => itemModal(b.dataset.item));
-  if (typeof fwShopBind === 'function') fwShopBind(document.getElementById('view'));
   const ss = $('#ssort'); if (ss) ss.onchange = e => { S.ui.shopSort = e.target.value; save(); renderView(); };
   on('#sfav', () => { S.ui.shopFav = !S.ui.shopFav; sfx('sel'); save(); renderView(); });
   on('[data-redeem]', b => { const r = S.rewards.find(x => x.id === b.dataset.redeem); if (S.coins < r.cost) return; S.coins -= r.cost; S.stats.rewards++; track('reward', {name: r.title, cost: r.cost}); sfx('chest'); openModal('Belohnung!', `<div class="center">${icItem('wuerfel', 80)}<p class="bigtxt">${esc(r.title)}</p><p>Du hast es dir verdient!</p></div>`); afterChange(); });

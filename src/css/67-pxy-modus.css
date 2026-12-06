@@ -10,8 +10,10 @@ body.pxymode #view .device::before{display:none!important}
 body.pxymode #view .device::after{content:"PXY"!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;
   margin:12px auto 0;text-align:center;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.5em;color:#8f97aa;opacity:1!important}
 body.pxymode #view .device .brand,body.pxymode #view .device .dpad,body.pxymode #view .device .dbtns,body.pxymode #view .device .cstripe,body.pxymode #view .device .ledrow,
-body.pxymode #view .device .stk,body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
-body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell,body.pxymode #view .device [class*="stklayer"]{display:none!important}
+body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
+body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell{display:none!important}
+/* v3.348 (Andi, F7): Sticker auch auf der PXY – eigene Gestaltung (S.stk.pxy), zugeschnitten auf die abgerundete Form */
+body.pxymode #view .device .stklayer{clip-path:inset(0 round 26px)!important;z-index:2}
 body.pxymode #view .device .bezel{background:#0b0c10!important;border:2px solid #000!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
 body.pxymode #view .device::marker{content:none}
 body.pxymode #view .devtop .framesw{display:none}

@@ -96,41 +96,57 @@ function ownStkMask(x, N, shape) {
   else if (shape === 'cloud') { [[-0.5, 0.2, 0.4], [-0.05, -0.2, 0.5], [0.5, 0.1, 0.42], [0.05, 0.3, 0.45]].forEach(([dx, dy, r]) => { c.moveTo(cx + dx * R + r * R, cy + dy * R); c.arc(cx + dx * R, cy + dy * R, r * R, 0, Math.PI * 2); }); c.rect(cx - R * 0.5, cy + R * 0.2, R * 1.0, R * 0.55); }
   c.fill(); x.globalCompositeOperation = 'destination-in'; x.drawImage(m, 0, 0); x.globalCompositeOperation = 'source-over';
 }
+/* v3.348 (Andi, F7): glatter weißer Rand wie bei echten Stickern. Der Rand entsteht aus der glatten Form (nicht aus den
+   Pixel-Kanten), in 128er-Auflösung und mit weicher Kante; „Pixel-Look“ verpixelt nur noch das Motiv. o.dx/o.dy verschieben das Bild. */
+const OWNSTK_N = 128;
 function ownStkProcess(img, o) {
-  const N = 64, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'); const sq = Math.min(img.width, img.height) / o.zoom; x.imageSmoothingEnabled = true; x.drawImage(img, (img.width - sq) / 2, (img.height - sq) / 2, sq, sq, 4, 4, N - 8, N - 8);
-  let d;
-  if (o.shape && o.shape !== 'orig') ownStkMask(x, N, o.shape);
-  d = x.getImageData(0, 0, N, N);
-  if (o.pixel) { const s2 = document.createElement('canvas'); s2.width = s2.height = 32; const y = s2.getContext('2d'); x.putImageData(d, 0, 0); y.drawImage(cv, 0, 0, 32, 32); x.clearRect(0, 0, N, N); x.imageSmoothingEnabled = false; x.drawImage(s2, 0, 0, N, N); d = x.getImageData(0, 0, N, N); for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 110 ? 255 : 0; }
-  if (o.rim) { const b = d.data, src = new Uint8ClampedArray(b); for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) { const i = (py * N + px) * 4; if (src[i + 3]) continue; let hit = false; for (let dy = -2; dy <= 2 && !hit; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = px + dx, yy = py + dy; if (xx >= 0 && yy >= 0 && xx < N && yy < N && src[(yy * N + xx) * 4 + 3] > 0 && dx * dx + dy * dy <= 5) { hit = true; break; } } if (hit) { b[i] = 255; b[i + 1] = 255; b[i + 2] = 255; b[i + 3] = 255; } } }
-  x.putImageData(d, 0, 0); return cv;
+  const N = OWNSTK_N, pad = o.rim ? 10 : 4, inner = N - pad * 2; const mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
+  const art = mk(), x = art.getContext('2d'); const sq = Math.min(img.width, img.height) / (o.zoom || 1);
+  { const lx = (img.width - sq) / (2 * sq), ly = (img.height - sq) / (2 * sq); o.dx = clamp(o.dx || 0, -lx, lx); o.dy = clamp(o.dy || 0, -ly, ly); } /* nur so weit, wie das Bild reicht */
+  const sx = (img.width - sq) / 2 - (o.dx || 0) * sq, sy = (img.height - sq) / 2 - (o.dy || 0) * sq;
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, sx, sy, sq, sq, pad, pad, inner, inner);
+  const shape = mk(), sc = shape.getContext('2d'); /* glatte Silhouette: Form oder Rechteck mit runden Ecken */
+  if (o.shape && o.shape !== 'orig') { sc.fillStyle = '#000'; sc.fillRect(0, 0, N, N); ownStkMask(sc, N, o.shape); }
+  else { sc.fillStyle = '#000'; sc.beginPath(); const r = 10, a = pad, b = N - pad; sc.moveTo(a + r, a); sc.arcTo(b, a, b, b, r); sc.arcTo(b, b, a, b, r); sc.arcTo(a, b, a, a, r); sc.arcTo(a, a, b, a, r); sc.closePath(); sc.fill(); }
+  if (o.pixel) { const s2 = document.createElement('canvas'); s2.width = s2.height = 32; const y = s2.getContext('2d'); y.imageSmoothingEnabled = true; y.drawImage(art, 0, 0, 32, 32); x.clearRect(0, 0, N, N); x.imageSmoothingEnabled = false; x.drawImage(s2, 0, 0, N, N); }
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(shape, 0, 0); x.globalCompositeOperation = 'source-over';
+  if (!o.rim) return art;
+  const out = mk(), oc = out.getContext('2d'); const sil = mk(), slc = sil.getContext('2d'); slc.drawImage(shape, 0, 0); slc.globalCompositeOperation = 'source-in'; slc.fillStyle = '#fff'; slc.fillRect(0, 0, N, N);
+  const R = 6; for (let k = 0; k < 24; k++) { const an = k / 24 * Math.PI * 2; oc.drawImage(sil, Math.cos(an) * R, Math.sin(an) * R); } oc.drawImage(sil, 0, 0);
+  oc.save(); oc.globalCompositeOperation = 'destination-over'; oc.shadowColor = 'rgba(0,0,0,.28)'; oc.shadowBlur = 3; oc.shadowOffsetY = 1; oc.drawImage(out, 0, 0); oc.restore();
+  oc.drawImage(art, 0, 0); return out;
 }
 function ownStkEditor() {
-  if ((S.ownStk || []).length >= OWNSTK_MAX) return toast(`Maximal ${OWNSTK_MAX} eigene Sticker – lösche erst einen.`); let img = null; const o = {zoom: 1, shape: 'orig', pixel: true, rim: true};
-  const body = openModal('Eigener Sticker', `<p style="margin-top:0">Foto machen oder Bild wählen – daraus wird ein Sticker für dein Ei und deine Konsole (${(S.ownStk || []).length}/${OWNSTK_MAX} belegt).</p>
+  if ((S.ownStk || []).length >= OWNSTK_MAX) return toast(`Maximal ${OWNSTK_MAX} eigene Sticker – lösche erst einen.`); let img = null; const o = {zoom: 1, dx: 0, dy: 0, shape: 'orig', pixel: false, rim: true}; /* v3.348: Pixel-Look Standard aus (glatter Sticker), Bild verschiebbar */
+  const body = openModal('Eigener Sticker', `<p style="margin-top:0">Foto machen oder Bild wählen – daraus wird ein Sticker für Ei, Konsole und PXY (${(S.ownStk || []).length}/${OWNSTK_MAX} belegt).</p>
     <div class="row" style="gap:8px"><label class="btn ok grow pbgpick">Foto machen<input type="file" accept="image/*" capture="environment" id="osc" hidden></label><label class="btn grow pbgpick">Aus Galerie<input type="file" accept="image/*" id="osg" hidden></label></div>
-    <div class="ospv"><canvas id="oscv" width="64" height="64"></canvas><span id="oshint">Noch kein Bild</span></div>
-    <div id="osopt" style="display:none"><div class="field"><label>Zoom</label><input type="range" min="1" max="3" step="0.05" value="1" id="osz" style="border:none;padding:0"></div>
+    <div class="ospv"><canvas id="oscv" width="128" height="128"></canvas><span id="oshint">Noch kein Bild</span></div>
+    <div id="osopt" style="display:none"><p class="hint center" style="margin:2px 0 6px">Mit dem Finger verschieben · Zoom mit dem Regler</p><div class="field"><label>Zoom</label><input type="range" min="1" max="3" step="0.05" value="1" id="osz" style="border:none;padding:0"></div>
     <div class="field"><label>Form</label><div class="shapegrid">${OWNSTK_SHAPES.map(([id, n, ic]) => `<button class="shapeb ${id === 'orig' ? 'on' : ''}" data-osshape="${id}" aria-label="${n}"><span>${ic}</span><small>${n}</small></button>`).join('')}</div></div>
-    <div class="chips" style="flex-wrap:wrap;gap:6px"><button class="chip on" data-oso="pixel">Pixel-Look</button><button class="chip on" data-oso="rim">Weißer Sticker-Rand</button></div>
+    <div class="chips" style="flex-wrap:wrap;gap:6px"><button class="chip" data-oso="pixel">Pixel-Look</button><button class="chip on" data-oso="rim">Weißer Sticker-Rand</button></div>
     <div class="field mt"><label>Name</label><input id="osn" maxlength="18" value="Mein Sticker ${(S.ownStk || []).length + 1}"></div>
     <div class="row" style="gap:8px"><button class="btn" id="osno">Abbrechen</button><button class="btn ok grow" id="osok">Als Sticker speichern</button></div></div>`);
-  const cv = $('#oscv', body), cx = cv.getContext('2d'); const draw = () => { if (!img) return; cx.clearRect(0, 0, 64, 64); cx.drawImage(ownStkProcess(img, o), 0, 0); };
-  const load = f => { if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { img = im; $('#osopt', body).style.display = ''; $('#oshint', body).style.display = 'none'; draw(); }; im.src = r.result; }; r.readAsDataURL(f); };
+  const cv = $('#oscv', body), cx = cv.getContext('2d'); const draw = () => { if (!img) return; cx.clearRect(0, 0, 128, 128); cx.drawImage(ownStkProcess(img, o), 0, 0); };
+  const back = () => { if (window._osFromDesign) { window._osFromDesign = false; designSheet('stk'); } else closeModal(); };
+  cv.onpointerdown = e => { if (!img) return; e.preventDefault(); const R0 = cv.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, ox = o.dx, oy = o.dy; let t = 0;
+    const mv = ev => { o.dx = ox + (ev.clientX - x0) / R0.width; o.dy = oy + (ev.clientY - y0) / R0.height; if (!t) t = requestAnimationFrame(() => { t = 0; draw(); }); };
+    const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); };
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up); };
+  const load = f => { if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { img = im; o.dx = o.dy = 0; $('#osopt', body).style.display = ''; $('#oshint', body).style.display = 'none'; draw(); }; im.src = r.result; }; r.readAsDataURL(f); };
   $('#osc', body).onchange = e => load(e.target.files[0]); $('#osg', body).onchange = e => load(e.target.files[0]); $('#osz', body).oninput = e => { o.zoom = +e.target.value; draw(); };
   body.querySelectorAll('[data-oso]').forEach(b => b.onclick = () => { o[b.dataset.oso] = !o[b.dataset.oso]; b.classList.toggle('on', o[b.dataset.oso]); sfx('sel'); draw(); });
   body.querySelectorAll('[data-osshape]').forEach(b => b.onclick = () => { o.shape = b.dataset.osshape; body.querySelectorAll('[data-osshape]').forEach(x => x.classList.toggle('on', x === b)); sfx('sel'); draw(); });
-  $('#osno', body).onclick = () => closeModal();
+  $('#osno', body).onclick = back;
   $('#osok', body).onclick = () => { if (!img) return toast('Erst ein Bild wählen.'); const id = 'cstk_' + Date.now().toString(36); S.ownStk = S.ownStk || []; S.ownStk.push({id, name: ($('#osn', body).value || 'Mein Sticker').trim().slice(0, 18), img: ownStkProcess(img, o).toDataURL('image/png')});
-    ownStkRegister(); S.stats.ownStk = (S.stats.ownStk || 0) + 1; track('own_sticker', {}); save(); sfx('fanfare'); closeModal(); toast('Sticker gespeichert – tippe auf „Bekleben“, um ihn aufzukleben.'); try { S.ui.tab = 'shop'; S.ui.shopGrp = 'sticker'; renderNav(); renderView(); } catch (e) { logErr('75:125', e); } };
+    ownStkRegister(); S.stats.ownStk = (S.stats.ownStk || 0) + 1; track('own_sticker', {}); save(); sfx('fanfare'); toast('Sticker gespeichert – tippe auf „Bekleben“, um ihn aufzukleben.'); try { window._osFromDesign = false; designSheet('stk'); } catch (e) { logErr('75:125', e); } };
 }
-function ownStkDelete(id) { { const g = (S.ownStk || []).find(x => x.id === id); if (g && typeof trashPut === 'function') trashPut('ownstk', g.name || 'Eigener Sticker', g); } S.ownStk = (S.ownStk || []).filter(x => x.id !== id); const T = stkState(); T.egg = T.egg.filter(x => x.id !== id); T.console = T.console.filter(x => x.id !== id); delete T.own[id]; const i = STICKERS.findIndex(s => s.id === id); if (i >= 0) STICKERS.splice(i, 1); delete STK[id]; save(); renderView(); toast('Eigener Sticker gelöscht.'); }
+function ownStkDelete(id) { { const g = (S.ownStk || []).find(x => x.id === id); if (g && typeof trashPut === 'function') trashPut('ownstk', g.name || 'Eigener Sticker', g); } S.ownStk = (S.ownStk || []).filter(x => x.id !== id); const T = stkState(); STK_FRAMES.forEach(f => { T[f] = T[f].filter(x => x.id !== id); }); delete T.own[id]; const i = STICKERS.findIndex(s => s.id === id); if (i >= 0) STICKERS.splice(i, 1); delete STK[id]; save(); renderView(); toast('Eigener Sticker gelöscht.'); }
 { const _sh = window.stkShopHtml; window.stkShopHtml = function (...a) { const L = S.ownStk || []; return `<div class="panel ownstk"><div class="row" style="align-items:center;gap:8px"><span class="grow"><b>Eigene Sticker</b> <small class="muted">${L.length}/${OWNSTK_MAX} · aus deinen Fotos</small></span>${L.length < OWNSTK_MAX ? '<button class="btn sm ok" data-osadd="1">+ Hochladen</button>' : ''}</div>
   <div class="osgrid">${L.map(x => `<div class="osit"><img src="${x.img}" alt=""><small>${esc(x.name)}</small><button class="pbgx" data-osdel="${x.id}" aria-label="Löschen">×</button></div>`).join('')}${Array.from({length: OWNSTK_MAX - L.length}, () => '<div class="osit empty" data-osadd="1"><b>+</b></div>').join('')}</div></div>` + _sh.apply(this, a); }; }
 document.addEventListener('click', e => { const t = e.target.closest && e.target; if (!t) return; if (t.closest('[data-osadd]')) { ownStkEditor(); return; } const d = t.closest('[data-osdel]'); if (d) { if (!d.dataset.sure) return sureBox(d, 'Diesen eigenen Sticker löschen? Er verschwindet auch von deinen Geräten.', 'Ja, löschen'); ownStkDelete(d.dataset.osdel); } });
 hooks.before('boot', () => ownStkRegister());
 try { EV_NAMES.own_sticker = 'Eigener Sticker'; } catch (e) { logErr('75:132', e); }
-FAQ.push(['Kann ich eigene Sticker machen?', 'Ja, bis zu 6: Shop → Sticker → „+ Hochladen“. Foto machen oder Bild wählen, dann eine Form wählen (Original, Kreis, Stern, Herz, Raute, Blume oder Wolke). Pixel-Look und weißer Sticker-Rand sind zuschaltbar. Danach findest du ihn beim Bekleben unter „Eigene“. Löschen über das × am Sticker.']);
+FAQ.push(['Kann ich eigene Sticker machen?', 'Ja, bis zu 6: Gerät & Design → Sticker → „+ Hochladen“. Foto machen oder Bild wählen, dann eine Form wählen (Original, Kreis, Stern, Herz, Raute, Blume oder Wolke). Das Bild lässt sich mit dem Finger verschieben und zoomen. Pixel-Look und weißer Sticker-Rand (glatt wie ein echter Sticker) sind zuschaltbar. Danach findest du ihn beim Bekleben unter „Eigene“. Löschen über das × am Sticker.']);
 /* v3.60: Android-Leiste wie bei normalen Apps standardmäßig sichtbar (einmalige Umstellung) */
 hooks.before('boot', () => { S.settings = S.settings || {}; if (S.settings.navMig !== 2) { S.settings.showNav = true; S.settings.navMig = 2; save(); } });
 /* v3.60: Geräte-Vorschau zeigt nur Gehäuse, Display & Hintergrund – ohne Pixelmonster */

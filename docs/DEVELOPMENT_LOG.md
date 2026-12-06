@@ -107,6 +107,12 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### W1 – Shop und Gerät & Design (v3.348)
+1. F1–F8 · 3. neu `src/js/84-geraet-design.js`, `src/css/68-geraet-design.css`, `tests/geraet-design.test.js`; geändert `80-view-shop.js` (`SHOP_SUPER`), `12-data-items.js`, `71-patches-v2.80.js` (Sticker je Gerät, `stkShopHtml`), `74-…` (`designSheet` entfernt, `pbgBack` 'design', Shop-Fotos raus), `75-…` (`ownStkProcess`, Verschieben), `43-view-pet.js` (`deviceMarkup` 5. Parameter), `84-view-settings.js`, `30-state.js` (v11), CSS `67-pxy-modus.css`
+4. Shop mischte Gerät-Sachen; G&D baute bei jeder Auswahl neu; PXY ohne Sticker; Rand pixelig.
+6. F1: im Browser und mit Touch-Emulation (Foto wählen, speichern, Anzeige) fehlerfrei – Ursache auf Android nicht nachstellbar, Rückfrage an Andi. F7 PXY: CSS `body.pxymode … [class*=stklayer]{display:none}` und nur zwei Fächer (egg/console).
+10. Playwright 390×844 und 844×390: Shop, G&D, Klappen/Auswahl (0 px Versatz gemessen), PXY-Sticker setzen → neu laden → bleibt, Ei getrennt; eigener Sticker mit Stern-Form.
+
 ### W0 – Namen (v3.347)
 1. E1 · 3. `13-data-monster-lines.js`, `73-patches-v3.24-v3.38.js`, `78-wesen-fuchs-robo.js`, `78-wesen-urzeit-haufen.js` (Kommentar), `23-creatures.js`, `67-3dpx-viewer.js`, `46-pet-extras-deco.js`, Spiele-Bündel `src/games/*/game.js` + Quelle `tools/games/pixel-racing/src/*`, Doku 02/03/10, `src/README.md`
 7. Reines Umbenennen, Schlüssel bleiben. In `docs/10` stand bei `spross` fälschlich „Baumwesen“ – jetzt „Pilz“.

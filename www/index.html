@@ -2899,8 +2899,10 @@ body.pxymode #view .device::before{display:none!important}
 body.pxymode #view .device::after{content:"PXY"!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;
   margin:12px auto 0;text-align:center;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.5em;color:#8f97aa;opacity:1!important}
 body.pxymode #view .device .brand,body.pxymode #view .device .dpad,body.pxymode #view .device .dbtns,body.pxymode #view .device .cstripe,body.pxymode #view .device .ledrow,
-body.pxymode #view .device .stk,body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
-body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell,body.pxymode #view .device [class*="stklayer"]{display:none!important}
+body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
+body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell{display:none!important}
+/* v3.348 (Andi, F7): Sticker auch auf der PXY – eigene Gestaltung (S.stk.pxy), zugeschnitten auf die abgerundete Form */
+body.pxymode #view .device .stklayer{clip-path:inset(0 round 26px)!important;z-index:2}
 body.pxymode #view .device .bezel{background:#0b0c10!important;border:2px solid #000!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
 body.pxymode #view .device::marker{content:none}
 body.pxymode #view .devtop .framesw{display:none}
@@ -2983,6 +2985,43 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .cshell{animation:pxycdspin 6s linear infinite}
 @keyframes pxycdspin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .cshell{animation:none}}
+/* ===== v3.348 (Sammelauftrag Welle 1): Gerät & Design mit klappbaren Bereichen, Shop-Obergruppen ===== */
+/* Klappbare Bereiche in „Gerät & Design“ – Pixel-Stil wie die übrigen Fenster, Kopf mindestens 44 px hoch */
+.dsfold{border:2px solid #1a1030;background:#fff;margin:8px 0;box-shadow:2px 2px 0 #1a1030}
+.dsfh{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:#f3ecff;border:0;padding:8px 10px;text-align:left;color:#1a1030;cursor:pointer}
+.dsfh b{font-family:var(--pf);font-size:9px;line-height:1.4}.dsfh b small{font-family:system-ui,sans-serif;font-size:11px;font-weight:600}
+.dsfh>small{flex:1;text-align:right;font:600 12px/1.2 system-ui,sans-serif;color:#5a4d7a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dsfh>b{flex:none}.dsfh>b+em{margin-left:auto}
+.dsfh em{flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #1a1030;transition:transform .15s;transform:rotate(-90deg)}
+.dsfold.open>.dsfh em{transform:none}.dsfold.open>.dsfh{border-bottom:2px solid #1a1030}
+.dsfb{padding:8px 8px 4px}.dsfb[hidden]{display:none!important}
+.dsfb .dslinks{margin:0 0 10px}
+.dsfb .stkintro{margin:0 0 8px}.dsfb .stkintro b{font-family:var(--pf);font-size:9px}
+.dsfb .dsfold{box-shadow:none;margin:6px 0}.dsfb .dsfold .dsfh{background:#fff8ea;min-height:44px}
+.dsfb .panel.ownstk{margin:0 0 8px;padding:8px}
+.dsfw{border:2px dashed #c9bde4;padding:8px;background:#1a1030;color:#d8ffe0}.dsfw h3{display:none}.dsfw .fwl{font-family:var(--pf);font-size:8px;line-height:1.6;margin:2px 0}
+@media (prefers-reduced-motion:reduce){.dsfh em{transition:none}}
+/* Eigene Foto-Hintergründe (F2) – Verwaltung direkt unter dem Raster „Display-Hintergrund“ */
+.dspbg{border-top:2px dashed #c9bde4;margin-top:4px;padding-top:8px}
+.dspbgh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dspbgh b{font-family:var(--pf);font-size:9px}.dspbgh small{flex:1;font:600 12px/1.25 system-ui,sans-serif;color:#5a4d7a;min-width:140px}
+.dspbgh .btn{min-height:44px}
+.dspbgl{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.dspbgit{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:4px;border:2px solid #1a1030;background:#fff}
+.dspbgit img{width:72px;aspect-ratio:80/64;image-rendering:pixelated;object-fit:cover}.dspbgit small{font:600 11px/1.2 system-ui,sans-serif;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dspbgit .pbgx{position:absolute;right:-8px;top:-8px;min-width:30px;min-height:30px}
+/* Shop: Obergruppen (F8) – drei große Reiter, darunter die bekannten Bereiche */
+.shopsup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.ssup{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:56px;padding:7px 8px;text-align:left;background:#fff;border:3px solid #1a1030;box-shadow:3px 3px 0 #1a1030;color:#1a1030;cursor:pointer}
+.ssup b{font-family:var(--pf);font-size:9px;line-height:1.35}.ssup small{font:600 11px/1.2 system-ui,sans-serif;color:#5a4d7a}
+.ssup.on{background:#ffd23f;transform:translate(2px,2px);box-shadow:1px 1px 0 #1a1030}.ssup.on small{color:#1a1030}
+.ssup-pet{border-top:6px solid #ff5ca8}.ssup-home{border-top:6px solid #3fa9ff}.ssup-life{border-top:6px solid #1faa4b}
+.shopsub{margin-top:2px}
+button.panel.shopds{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;width:100%;min-height:56px;text-align:left;cursor:pointer;background:linear-gradient(135deg,#f3ecff,#e6f3ff);color:#1a1030}
+.shopds b{font-family:var(--pf);font-size:9px;flex-basis:calc(100% - 30px)}.shopds small{font:600 12px/1.25 system-ui,sans-serif;color:#4a3d6e;flex:1}.shopds em{font-style:normal;font-weight:900;font-size:22px;color:#8a5cff;margin-left:auto}
+@media (max-width:360px){.ssup small{display:none}.ssup{min-height:48px}}
+.dsfb .ownstk .osit{min-height:76px}.dsfb .ownstk .osit img{width:48px;height:48px}.dsfb .ownstk .osgrid{gap:6px}
+/* Querformat: Vorschau scrollt mit, sonst bleibt kaum Platz für die Auswahl */
+@media (orientation:landscape) and (max-height:520px){.dssheet .dsprev{position:static}}
 /* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
 #rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
 #rpc.intro #rpcpwr{pointer-events:none}
@@ -7230,7 +7269,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.347';
+const APP_VERSION = '3.348';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -7976,7 +8015,7 @@ const SHOP_GROUPS = [
  {id:'bg',    n:'Zuhause'},
  {id:'deco',  n:'Deko',       sub:[['wand','Wand'],['boden','Boden'],['decke','Decke']]},
  {id:'device',n:'Gerät',      sub:[['shell','Gehäuse'],['lcd','Display']]},
- {id:'sticker',n:'Sticker'},
+ /* v3.348 (Andi, F4): Sticker stehen in Gerät & Design (84-geraet-design.js) */
  {id:'upg',   n:'Upgrades',   sub:[['quest','Quests'],['clean','Baden'],['klo','Klo'],['pflege','Pflege'],['garten','Garten'],['bonus','Boni'],['extra','Extras'],['werkzeug','Werkzeug']]}, /* v3.249: Garten fehlte (Upgrades waren unsichtbar), Werkzeug, Quests, Extras neu */
  {id:'special',n:'Spezial'},
  {id:'reward',n:'Belohnungen'},
@@ -8086,7 +8125,7 @@ const FAQ = [
   ['Was ist der Perfekte Tag?', 'Erledigst du alle geplanten Quests (mindestens 3), gibt es einen Bonus mit XP und Münzen. Nimmst du eine zurück, wird der Bonus wieder abgezogen.'],
   ['Kann ich eine Quest genauer beschreiben?', 'Ja – im Quest-Fenster unter „Beschreibung“. Sie erscheint klein unter dem Namen, in der Statistik, bei Favoriten und Projekten und in der Erinnerung.'],
   ['Wie funktionieren Projekte?', 'Im Quests-Reiter auf „＋ PROJEKT“ ein Projekt anlegen oder im Quest-Fenster eins auswählen. Oben in der Filterleiste „PROJEKT ▾“ filtert nach einem Projekt, „Projekte“ zeigt alle Quests als Projekt-Ordner mit Fortschritt; ⋯ öffnet Ziel, Frist, Farbe und Statistik.'],
-  ['Wie klebe ich Sticker auf mein Gerät?', 'Shop → Sticker kaufen → „Bekleben“. Antippen zum Auswählen, ziehen zum Verschieben, unten skalieren, drehen oder ablösen. Ei und Konsole haben eigene Sticker.'],
+  ['Wie klebe ich Sticker auf mein Gerät?', 'Gerät & Design (Gehäuse lange drücken) → Sticker: kaufen, dann „Sticker bekleben“. Ei, Konsole und PXY haben je ihre eigene Gestaltung. Antippen zum Auswählen, ziehen zum Verschieben, unten skalieren, drehen oder ablösen. Ei und Konsole haben eigene Sticker.'],
   ['Was bringt die Widerstands-Combo in der Arena?', 'Widerstehst du einem Gewohnheits-Boss an mehreren Tagen hintereinander, steigt der Schaden um 20 % pro Tag (bis +100 %). Ist er unter 25 % HP, zählt dein Widerstand doppelt. Verklickt? Nochmal auf „✓ HEUTE“ tippen nimmt es zurück.'],
   ['Was kann der SOS-Knopf?', 'Einen Werkzeugkasten gegen den Drang: Atemübung (ruhiges Vollbild), Monster-Kampf (Tipp-Spiel gegen einen deiner Gegner, ohne Gegner gegen den inneren Schweinehund), 5-4-3-2-1-Übung, Ablenk-Würfel und deine eigenen Gründe. Danach kannst du es als „Widerstanden“ werten.'],
   ['Mein Widget bleibt leer – was tun?', 'Einstellungen → Handy-Widget → „🩺 Widget prüfen“ zeigt, wo es hakt. Hilft oft: „Einfaches Widget“ einschalten, Widget entfernen und neu hinzufügen; bei Xiaomi zusätzlich Autostart für die App erlauben.'],
@@ -11434,12 +11473,12 @@ function defaultState() {
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, questDesign: 'pixel', saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', pxyShell: 'graphit', pxyBg: 'none', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
-    gameStats: {}, gameDaily: null, saga: sagaDefault(), ui: {tab: 'pet', shopGrp: 'food', shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
+    gameStats: {}, gameDaily: null, saga: sagaDefault(), stk: {own: {}, egg: [], console: [], pxy: []}, ui: {tab: 'pet', shopGrp: 'food', shopLast: {}, shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
    Ein unlesbarer Stand wird NIE einfach überschrieben: er wird vorher unter KEY+'_corrupt' gerettet. */
-const SCHEMA_V = 10; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
+const SCHEMA_V = 11; // erhöhen, sobald unten eine neue Migration in MIGRATIONS dazukommt
 /* Einmalige Umbauten für alte Spielstände. Jeder Eintrag läuft genau einmal pro Spielstand (schema < v).
    Beispiel:  {v: 2, name: 'Quest-Feld umbenannt', run: s => s.habits.forEach(h => { h.xx = h.yy; })} */
 const MIGRATIONS = [
@@ -11483,6 +11522,10 @@ const MIGRATIONS = [
   }},
   {v: 10, name: 'PXY-Design (Gehäuse und Hintergrund im PXY-Modus) anlegen', run: st => { // v3.344
     st.settings = st.settings || {}; if (typeof st.settings.pxyShell !== 'string') st.settings.pxyShell = 'graphit'; if (typeof st.settings.pxyBg !== 'string') st.settings.pxyBg = 'none';
+  }},
+  {v: 11, name: 'Sticker je Gerät auch für die PXY; Shop-Bereich „Sticker“ zog nach Gerät & Design', run: st => { // v3.348
+    st.stk = st.stk && typeof st.stk === 'object' ? st.stk : {}; ['egg', 'console', 'pxy'].forEach(k => { if (!Array.isArray(st.stk[k])) st.stk[k] = []; }); if (!st.stk.own || typeof st.stk.own !== 'object') st.stk.own = {};
+    if (st.ui && st.ui.shopGrp === 'sticker') st.ui.shopGrp = 'device';
   }}
 ];
 /* v3.323: Spielstand der Retro-PC-Story (docs/26-story-konzept.md). NICHT S.story – das gehört zum Story-Buch (stState). */
@@ -13466,8 +13509,8 @@ function drawTraitRadar() { const CATS = usedCats();
   ctx.font = '700 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   CATS.forEach((c, i) => { const [x, y] = pt(i, R0 + 24); ctx.fillStyle = c.col; ctx.fillText(c.trait, x, y - 7); ctx.fillStyle = '#1a1030'; ctx.fillText('Lv ' + vals[i], x, y + 8); });
 }
-function deviceMarkup(frame, sv, shellId, lcdInner) { return `<div class="device ${frame === 'console' ? 'console' : ''} ${sv.clear ? 'clear' : ''} ${S.settings.shellPrintStrong ? 'pstrong' : ''}" style="${sv.style}" data-shell="${esc(sv.id || shellId || '')}" data-night="${shellNight() ? 1 : 0}"><div class="shellfx"></div><div class="chain eggonly"><i></i></div><div class="shellprint" style='background-image:${shellPrint(shellId)}'></div><div class="gloss"></div><div class="pwr consoleonly">◂ OFF · ON ▸</div>
-   <div class="brand eggonly">PIXEL YOU</div>${stkLayer(frame, typeof stkEditing !== "undefined" && stkEditing)}
+function deviceMarkup(frame, sv, shellId, lcdInner, stkF) { /* v3.348: stkF = Sticker-Gestaltung (egg/console/pxy); Standard: die des aktiven Geräts (im PXY-Modus die PXY) */ return `<div class="device ${frame === 'console' ? 'console' : ''} ${sv.clear ? 'clear' : ''} ${S.settings.shellPrintStrong ? 'pstrong' : ''}" style="${sv.style}" data-shell="${esc(sv.id || shellId || '')}" data-night="${shellNight() ? 1 : 0}"><div class="shellfx"></div><div class="chain eggonly"><i></i></div><div class="shellprint" style='background-image:${shellPrint(shellId)}'></div><div class="gloss"></div><div class="pwr consoleonly">◂ OFF · ON ▸</div>
+   <div class="brand eggonly">PIXEL YOU</div>${stkLayer(stkF || (typeof stkFrame === "function" ? stkFrame() : frame), !stkF && typeof stkEditing !== "undefined" && stkEditing)}
    <div class="bezel"><div class="cstripe consoleonly"><b></b><span>PIXEL MATRIX · 8-BIT SOUND</span><b></b></div><div class="ledrow consoleonly"><i class="led"></i><span>POWER</span></div>${lcdInner}<div class="glass"></div></div>
    <div class="brand consoleonly">PIXEL YOU <span style="font-size:6px">POCKET</span></div>
    <div class="dpad"><i class="h"></i><i class="v"></i><button class="dp up" data-dp="up" aria-label="Hoch: Menü"></button><button class="dp left" data-dp="left" aria-label="Links"></button><button class="dp right" data-dp="right" aria-label="Rechts"></button><button class="dp down" data-dp="down" aria-label="Runter: Was steht an? (nochmal = abhaken)"></button></div><div class="grill"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ssbtns consoleonly"><button class="ssb" data-ss="select" aria-label="Select: Ausraster"><i></i><span>SELECT</span></button><button class="ssb" data-ss="start" aria-label="Start: Disco"><i></i><span>START</span></button></div><div class="abwell consoleonly"></div>
@@ -19254,7 +19297,7 @@ function walkStart() {
   const p = S.pet;
   if (S.walk || !needAlive()) return;
   if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Der Magische Port geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
-  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Shop → Gerät).'); }   // v3.257
+  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
   const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
   closeModal(); anim = null; S.walk = { start: now(), dur: WALK_CFG.dur };
@@ -24036,7 +24079,7 @@ ACHIEVEMENTS.push(['fw1', 'Erstes Update', 'Ein Pixel-Update selbst installiert'
   ['fw5', 'Topaktuell', 'Gerät auf Pixel OS 5.0 gebracht', s => !!(s.fw && s.fw.ver >= 5 && (s.stats.fwInstalls || 0) >= 1)],
   ['fwclean', 'Virenfrei', 'Ein Update installiert, bevor ein Virus kam', s => (s.stats.fwClean || 0) >= 1],
   ['fwcure', 'Antivirus', 'Einen Virus mit einem Update besiegt', s => (s.stats.fwCured || 0) >= 1]);
-FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', `Dein Gerät (Ei oder Konsole) braucht ${FW_STAGES.length} Updates, fällig bei Stufe ${FW_STAGES.slice(0, -1).join(', ')} und ${FW_STAGES[FW_STAGES.length - 1]}. Update 1 bringt den Bildschirmschoner, Update 3 die PXY, Update 4 3DPX – und Update 2 hat eine Überraschung. Oben links im Zimmer blinkt dann eine Diskette, und unter UPDATE-FUNKTIONEN erscheint der Knopf „Update“. Beides öffnet den Retro-PC im Programm „Updater“. Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und eine leere 5¼″-Diskette (Updater oder Shop → Gerät). Dein Pixelmonster tippt den Code und brennt ihn, du legst die Diskette ein, und die PIXEL-VM installiert das Update. Szenen, die du schon gesehen hast, findest du im Retro-PC unter „Wiedergabe“. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.`]);
+FAQ.push(['Was ist das Pixel-Update und woher kommt der Virus?', `Dein Gerät (Ei oder Konsole) braucht ${FW_STAGES.length} Updates, fällig bei Stufe ${FW_STAGES.slice(0, -1).join(', ')} und ${FW_STAGES[FW_STAGES.length - 1]}. Update 1 bringt den Bildschirmschoner, Update 3 die PXY, Update 4 3DPX – und Update 2 hat eine Überraschung. Oben links im Zimmer blinkt dann eine Diskette, und unter UPDATE-FUNKTIONEN erscheint der Knopf „Update“. Beides öffnet den Retro-PC im Programm „Updater“. Du brauchst Programmcode – den sammelst du automatisch mit Quests (leicht 1, mittel 2, schwer 3 Zeilen, Gegner widerstanden 1, Boss besiegt 5) – und eine leere 5¼″-Diskette (Updater oder Gerät & Design → Pixel-Update). Dein Pixelmonster tippt den Code und brennt ihn, du legst die Diskette ein, und die PIXEL-VM installiert das Update. Szenen, die du schon gesehen hast, findest du im Retro-PC unter „Wiedergabe“. Nach 3 Tagen ohne Update flackert das Display (Virus) – das ist nur Optik und verschwindet mit dem Update. Die Pause hält die Frist an.`]);
 /* ================= RETRO-PC-STORY „SAGA“ (v3.323, Etappe S1) =================
    Die Story „Retro-PC bis 3D“ (docs/26-story-konzept.md): Im Keller steht der Retro-PC „Consuetudo IA 13“, darauf läuft eine
    virtuelle Maschine mit Pixel OS, und dort lebt das Pixelmonster. Alles, was sich später verändert, kommt als Pixel-Update.
@@ -25453,7 +25496,7 @@ function saverSysBars(hide) {
   } catch (e) { logErr('67:bars', e); }
 }
 function saverStart() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Gerät & Design → Pixel-Update.'); }
   if (saverActive()) return;
   if (!saverLoad()) return toast('Der Bildschirmschoner konnte nicht geladen werden.', 3500);
   const c = saverCfg(), sp = SAVER_SPEEDS.find(x => x[0] === c.speed) || SAVER_SPEEDS[1];
@@ -25491,7 +25534,7 @@ function saverStart() {
 }
 
 function saverModal() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Gerät & Design → Pixel-Update.'); }
   const c = saverCfg();
   // 3 gespeicherte Presets laden
   const presets = (S.settings.saverPresets && Array.isArray(S.settings.saverPresets)) ? S.settings.saverPresets : ['', '', ''];
@@ -28692,22 +28735,25 @@ const stkVisible = () => { const T = stkState(); return STICKERS.filter(s => !s.
 const STK = Object.fromEntries(STICKERS.map(s => [s.id, s]));
 const STK_RAR = {Common: ['Gewöhnlich', '#9a96aa'], Rare: ['Selten', '#3fa9ff'], Epic: ['Episch', '#9b5cff'], Holo: ['Holo', '#ff5ca8']};
 const STK_MAX = 12; const stkMax = () => typeof has === 'function' && has('albumdeluxe') ? 20 : STK_MAX; /* v3.252: Sticker-Album-Deluxe */
-function stkState() { S.stk = S.stk || {}; const T = S.stk; T.own = T.own || {}; T.egg = T.egg || []; T.console = T.console || []; return T; }
-const stkFrame = () => S.settings.frame === 'console' ? 'console' : 'egg';
+function stkState() { S.stk = S.stk || {}; const T = S.stk; T.own = T.own || {}; T.egg = T.egg || []; T.console = T.console || []; T.pxy = T.pxy || []; return T; }
+/* v3.348 (Andi, F7): eigene Sticker-Gestaltung je Gerät – Ei, Konsole und PXY (im PXY-Modus klebt alles auf der PXY) */
+const STK_FRAMES = ['egg', 'console', 'pxy'];
+const stkFrame = () => typeof pxyModeOn === 'function' && pxyModeOn() ? 'pxy' : S.settings.frame === 'console' ? 'console' : 'egg';
+const stkFrameName = f => f === 'pxy' ? 'die PXY' : f === 'console' ? 'die Konsole' : 'das Ei';
 function stkLayer(frame, edit) {
-  const T = edit && stkDraft ? stkDraft : stkState(); const L = T[frame === 'console' ? 'console' : 'egg'];
+  const T = edit && stkDraft ? stkDraft : stkState(); const L = T[STK_FRAMES.includes(frame) ? frame : 'egg'] || [];
   return `<div class="stklayer ${edit ? 'edit' : ''}">${L.map((p, i) => { const s = STK[p.id]; if (!s) return ''; return `<img class="stk ${s.rar === 'Holo' ? 'holo' : ''} ${edit && stkSel === i ? 'sel' : ''}" data-stk="${i}" src="${s.img}" alt="${esc(s.name)}" draggable="false" style="left:${p.x}%;top:${p.y}%;width:${Math.round(18 * (p.s || 1))}%;transform:translate(-50%,-50%) rotate(${p.r || 0}deg)">`; }).join('')}</div>`;
 }
 // --- Sticker-Shop & Album ---
 function stickerModal(tab) {
   const T = stkState(); tab = tab || S.ui.stkTab || 'shop'; S.ui.stkTab = tab; const VIS = stkVisible(); const cats = [...new Set(VIS.map(s => s.cat))]; const ownN = VIS.filter(s => T.own[s.id]).length;
-  const card = s => { const own = T.own[s.id]; const [rn, rc] = STK_RAR[s.rar]; const used = ['egg', 'console'].filter(f => T[f].some(p => p.id === s.id));
-    return `<button class="stkcard ${own ? 'own' : ''} ${s.rar === 'Holo' ? 'holo' : ''}" data-stkbuy="${s.id}" style="--rc:${rc}">${s.neu && !own ? '<span class="stknew">NEU</span>' : ''}<span class="stkimg"><img src="${s.img}" alt="" draggable="false" class="${s.rar === 'Holo' ? 'holo' : ''}"></span><b>${esc(s.name)}</b><span class="stkrar">${rn}</span>${own ? `<span class="stkown">${used.length ? '✓ klebt auf ' + used.map(f => f === 'egg' ? 'Ei' : 'Konsole').join(' + ') : '✓ im Album'}</span>` : s.reward ? '<span class="stkpr">Belohnung</span>' : `<span class="stkpr">${s.price} M</span>`}</button>`; };
+  const card = s => { const own = T.own[s.id]; const [rn, rc] = STK_RAR[s.rar]; const used = STK_FRAMES.filter(f => (T[f] || []).some(p => p.id === s.id));
+    return `<button class="stkcard ${own ? 'own' : ''} ${s.rar === 'Holo' ? 'holo' : ''}" data-stkbuy="${s.id}" style="--rc:${rc}">${s.neu && !own ? '<span class="stknew">NEU</span>' : ''}<span class="stkimg"><img src="${s.img}" alt="" draggable="false" class="${s.rar === 'Holo' ? 'holo' : ''}"></span><b>${esc(s.name)}</b><span class="stkrar">${rn}</span>${own ? `<span class="stkown">${used.length ? '✓ klebt auf ' + used.map(f => f === 'egg' ? 'Ei' : f === 'pxy' ? 'PXY' : 'Konsole').join(' + ') : '✓ im Album'}</span>` : s.reward ? '<span class="stkpr">Belohnung</span>' : `<span class="stkpr">${s.price} M</span>`}</button>`; };
   const list = tab === 'album' ? VIS.filter(s => T.own[s.id]) : VIS;
   const html = `<div class="seg" style="margin-bottom:8px"><button data-stab="shop" class="${tab === 'shop' ? 'on' : ''}">Shop</button><button data-stab="album" class="${tab === 'album' ? 'on' : ''}">Mein Album (${ownN}/${VIS.length})</button></div>
     <div class="stkbar"><span>🪙 ${S.coins} Münzen</span><button class="btn sm pri" id="stkedit">Bekleben</button></div>${tab === 'album' && typeof stkSetsHtml === 'function' ? stkSetsHtml() : ''}
-    ${list.length ? cats.map(c => { const l = list.filter(s => s.cat === c); return l.length ? `<h4 class="sub">${esc(c)}</h4><div class="stkgrid">${l.map(card).join('')}</div>` : ''; }).join('') : '<p class="muted center">Noch keine Sticker. Schau im Shop vorbei!</p>'}
-    <p class="hint">Gekaufte Sticker kannst du auf dein Ei und deine Konsole kleben – jedes Gerät hat seine eigene Gestaltung.</p>`;
+    ${list.length ? cats.filter(c => list.some(s => s.cat === c)).map((c, k) => { const l = list.filter(s => s.cat === c); return dsFold('stkm_' + tab + '_' + c, esc(c), `<div class="stkgrid">${l.map(card).join('')}</div>`, k === 0, String(l.length)); }).join('') : '<p class="muted center">Noch keine Sticker. Schau im Shop vorbei!</p>'}
+    <p class="hint">Gekaufte Sticker kannst du auf Ei, Konsole und PXY kleben – jedes Gerät hat seine eigene Gestaltung.</p>`;
   const body = openModal('Sticker', html); themeSheet('look');
   body.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => { sfx('sel'); stickerModal(b.dataset.stab); });
   $('#stkedit', body).onclick = () => { closeModal(); stkEditStart(); };
@@ -28718,7 +28764,7 @@ function stkDetail(id, from) {
   const body = openModal(s.name, `<div class="stkbig" style="--rc:${rc}"><img src="${s.img}" class="${s.rar === 'Holo' ? 'holo' : ''}" alt=""></div><p class="center"><span class="stkrar" style="--rc:${rc}">${rn}</span> · ${esc(s.cat)}</p>${s.d ? `<p class="hint center stkdesc">${esc(s.d)}</p>` : ''}
     ${own ? `<button class="btn pri" id="stkuse" style="width:100%">Aufkleben</button>` : s.reward && typeof STK_REWARD !== 'undefined' ? `<p class="hint center"><b>Belohnungs-Sticker</b> – gibt es nicht im Shop. Du bekommst ihn für: ${esc((STK_REWARD[s.reward] || {}).n || 'eine Leistung')}.</p>` : `<button class="btn pri" id="stkbuy" style="width:100%" ${S.coins < s.price ? 'disabled' : ''}>Kaufen für ${s.price} Münzen</button>${S.coins < s.price ? `<p class="hint center">Dir fehlen noch ${s.price - S.coins} Münzen.</p>` : ''}`}
     <button class="btn mt" id="stkback" style="width:100%">Zurück</button>`); themeSheet('look');
-  $('#stkback', body).onclick = () => { if (from === 'shop') { closeModal(); renderView(); } else stickerModal(); };
+  $('#stkback', body).onclick = () => { if (from === 'design') designSheet('stk'); else if (from === 'shop') { closeModal(); renderView(); } else stickerModal(); };
   const bu = $('#stkbuy', body); if (bu) bu.onclick = () => { if (S.coins < s.price) return; S.coins -= s.price; T.own[id] = true; track('buy', {item: s.name, coins: -s.price}); sfx('chest'); save(); renderTop(); if (from === 'shop') renderView(); toast(`✨ Sticker <b>${esc(s.name)}</b> gekauft!`); stkDetail(id, from); };
   const us = $('#stkuse', body); if (us) us.onclick = () => { closeModal(); stkEditStart(id); };
 }
@@ -28726,9 +28772,9 @@ function stkDetail(id, from) {
 let stkSel = -1, stkEditing = false, stkFrame0 = null, stkDraft = null;
 const stkEd = () => stkEditing && stkDraft ? stkDraft : stkState();
 const stkDirtyF = f => { if (!stkDraft) return false; return JSON.stringify(stkState()[f]) !== JSON.stringify(stkDraft[f]); };
-const stkDirty = () => { if (!stkDraft) return false; const T = stkState(); return JSON.stringify([T.egg, T.console]) !== JSON.stringify([stkDraft.egg, stkDraft.console]); };
+const stkDirty = () => { if (!stkDraft) return false; const T = stkState(); return STK_FRAMES.some(f => JSON.stringify(T[f]) !== JSON.stringify(stkDraft[f])); };
 function stkEditStart(addId) {
-  S.ui.tab = 'pet'; const T0 = stkState(); stkDraft = {own: T0.own, egg: JSON.parse(JSON.stringify(T0.egg)), console: JSON.parse(JSON.stringify(T0.console))}; stkEditing = true; document.body.classList.add('stkedit'); stkSel = -1; stkFrame0 = S.settings.frame; renderNav(); renderView(); window.scrollTo(0, 0);
+  S.ui.tab = 'pet'; const T0 = stkState(); stkDraft = {own: T0.own, egg: JSON.parse(JSON.stringify(T0.egg)), console: JSON.parse(JSON.stringify(T0.console)), pxy: JSON.parse(JSON.stringify(T0.pxy))}; stkEditing = true; document.body.classList.add('stkedit'); stkSel = -1; stkFrame0 = S.settings.frame; renderNav(); renderView(); window.scrollTo(0, 0);
   if (addId) stkAdd(addId); stkToolbar(); tutor('stk');
 }
 // Ist ein Punkt (Bildschirm-Koordinaten) auf dem Gehäuse? Display und Außenbereich sind tabu.
@@ -28750,10 +28796,10 @@ function stkToolbar() {
   let tb = document.getElementById('stktb'); if (!stkEditing) { if (tb) tb.remove(); stkHud(); return; }
   const T = stkEd(), f = stkFrame(); const used = new Set(T[f].map(p => p.id)); const own = STICKERS.filter(s => T.own[s.id]);
   if (!tb) { tb = document.createElement('div'); tb.id = 'stktb'; document.body.appendChild(tb); }
-  tb.innerHTML = `<div class="stktop"><div class="stkfr"><button data-stf="egg" class="${f === 'egg' ? 'on' : ''}">Ei</button><button data-stf="console" class="${f === 'console' ? 'on' : ''}">Konsole</button></div><i class="stkgap"></i><button class="btn sm" id="stkcancel">Abbrechen</button><button class="btn sm ok" id="stkdone">Speichern</button></div>
+  tb.innerHTML = `<div class="stktop"><div class="stkfr">${f === 'pxy' ? '<button data-stf="pxy" class="on" aria-pressed="true">PXY</button>' : `<button data-stf="egg" class="${f === 'egg' ? 'on' : ''}">Ei</button><button data-stf="console" class="${f === 'console' ? 'on' : ''}">Konsole</button>`}</div><i class="stkgap"></i><button class="btn sm" id="stkcancel">Abbrechen</button><button class="btn sm ok" id="stkdone">Speichern</button></div>
     <div class="stktools"><small class="stkcnt">${T[f].length}/${stkMax()}${stkDirtyF(f) ? '<b class="stkchg"> ●</b>' : ''}</small>${stkSel >= 0 && T[f][stkSel] ? `<button data-st="r-" aria-label="Links drehen">⟲</button><button data-st="r+" aria-label="Rechts drehen">⟳</button><button data-st="up">Vorne</button><button data-st="del" class="bad">Ablösen</button><button data-st="none" class="ghost">Fertig</button>` : `<span class="stkhint">${stkDirtyF(f) ? '<b class="stkchg">Ungespeichert</b> · ' : ''}Antippen = aufkleben · halten & ziehen = platzieren · wischen = blättern</span>`}</div>
-    ${own.length > 8 ? `<div class="stkcats">${['Alle', ...new Set(own.map(s => s.cat))].map(c => `<button data-stkc="${esc(c)}" class="${(window._stkCat || 'Alle') === c ? 'on' : ''}">${esc(c.split('/')[0])}</button>`).join('')}</div>` : ''}<div class="stktray">${own.length ? own.filter(s => !window._stkCat || window._stkCat === 'Alle' || s.cat === window._stkCat || own.length <= 8).map(s => `<button data-stadd="${s.id}" class="${used.has(s.id) ? 'used' : ''}"><img src="${s.img}" alt="${esc(s.name)}" draggable="false"></button>`).join('') : '<span class="stkhint">Noch keine Sticker – kauf welche im Shop.</span>'}<button class="stkshop" id="stkshop">Shop</button></div>`;
-  tb.querySelector('#stkdone').onclick = () => stkEditEnd(true); tb.querySelector('#stkcancel').onclick = stkCancel; const shp = tb.querySelector('#stkshop'); if (shp) shp.onclick = () => { if (stkDirty()) return toast('Erst speichern oder abbrechen – dann geht’s in den Shop.'); stkEditEnd(false); S.ui.tab = 'shop'; S.ui.shopGrp = 'sticker'; save(); renderNav(); renderView(); };
+    ${own.length > 8 ? `<div class="stkcats">${['Alle', ...new Set(own.map(s => s.cat))].map(c => `<button data-stkc="${esc(c)}" class="${(window._stkCat || 'Alle') === c ? 'on' : ''}">${esc(c.split('/')[0])}</button>`).join('')}</div>` : ''}<div class="stktray">${own.length ? own.filter(s => !window._stkCat || window._stkCat === 'Alle' || s.cat === window._stkCat || own.length <= 8).map(s => `<button data-stadd="${s.id}" class="${used.has(s.id) ? 'used' : ''}"><img src="${s.img}" alt="${esc(s.name)}" draggable="false"></button>`).join('') : '<span class="stkhint">Noch keine Sticker – hol dir welche unter Gerät & Design.</span>'}<button class="stkshop" id="stkshop">Mehr Sticker</button></div>`;
+  tb.querySelector('#stkdone').onclick = () => stkEditEnd(true); tb.querySelector('#stkcancel').onclick = stkCancel; const shp = tb.querySelector('#stkshop'); if (shp) shp.onclick = () => { if (stkDirty()) return toast('Erst speichern oder abbrechen – dann geht’s in den Shop.'); stkEditEnd(false); designSheet('stk'); }; /* v3.348: Sticker gibt es in Gerät & Design */
   tb.querySelectorAll('[data-stf]').forEach(b => b.onclick = () => stkSwitch(b.dataset.stf));
   tb.querySelectorAll('[data-stkc]').forEach(b => b.onclick = () => { window._stkCat = b.dataset.stkc; sfx('sel'); const sl = tb.querySelector('.stkcats').scrollLeft; stkToolbar(); const c2 = document.querySelector('#stktb .stkcats'); if (c2) c2.scrollLeft = sl; });
   tb.querySelectorAll('[data-stadd]').forEach(b => b.onpointerdown = e => stkTrayDrag(e, b.dataset.stadd));
@@ -28789,8 +28835,8 @@ function stkTrayDrag(e, id) {
   document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
 }
 function stkEditEnd(keep) {
-  const T = stkState(); const dirty = stkDirty(); const had = new Set([...T.egg, ...T.console].map(p => p.id)); let added = [];
-  if (keep && stkDraft) { added = [...stkDraft.egg, ...stkDraft.console].map(p => p.id).filter(id => !had.has(id)); T.egg = stkDraft.egg; T.console = stkDraft.console; }
+  const T = stkState(); const dirty = stkDirty(); const had = new Set([...T.egg, ...T.console, ...T.pxy].map(p => p.id)); let added = [];
+  if (keep && stkDraft) { added = [...stkDraft.egg, ...stkDraft.console, ...stkDraft.pxy].map(p => p.id).filter(id => !had.has(id)); T.egg = stkDraft.egg; T.console = stkDraft.console; T.pxy = stkDraft.pxy; }
   if (added.length && typeof stkReact === 'function') stkReact(added); /* v3.253: Pixelmon kommentiert neue Sticker */
   stkEditing = false; stkDraft = null; document.body.classList.remove('stkedit'); stkSel = -1; const tb = document.getElementById('stktb'); if (tb) tb.remove(); stkHud(); save(); renderView();
   toast(keep ? '✨ Sticker gespeichert.' : dirty ? 'Änderungen verworfen.' : 'Bearbeiten beendet.'); window._stkFitDone = null; stkFit(); /* v3.318: vorher Wrapper in derselben Datei */ }
@@ -28828,10 +28874,10 @@ function stkBind() {
   stkHud();
 }
 
-function stkShopHtml() {
+function stkShopHtml() { /* v3.348 (Andi, F4/F6): Sticker-Sammlung steht in Gerät & Design – Kategorien klappbar (dsFold) */
   const T = stkState(); const VIS = stkVisible(); const cats = [...new Set(VIS.map(s => s.cat))]; const ownN = VIS.filter(s => T.own[s.id]).length;
   const card = s => { const own = T.own[s.id]; const [rn, rc] = STK_RAR[s.rar]; return `<button class="stkcard ${own ? 'own' : ''} ${s.rar === 'Holo' ? 'holo' : ''}" data-stkbuy="${s.id}" style="--rc:${rc}">${s.neu && !own ? '<span class="stknew">NEU</span>' : ''}<span class="stkimg"><img src="${s.img}" alt="" draggable="false" class="${s.rar === 'Holo' ? 'holo' : ''}"></span><b>${esc(s.name)}</b><span class="stkrar">${rn}</span>${own ? '<span class="stkown">✓ gesammelt</span>' : s.reward ? '<span class="stkpr">Belohnung</span>' : `<span class="stkpr">${s.price} M</span>`}</button>`; };
-  return `<div class="panel stkintro"><div class="row" style="gap:8px;align-items:center"><span class="grow"><b>Sticker</b> <small class="muted">${ownN}/${VIS.length} gesammelt</small></span><button class="btn sm pri" id="stkgo">Bekleben</button></div><p class="hint" style="margin:6px 0 0">Für Ei und Konsole. Bekleben auch unter Mehr → Gerät & Design.</p></div>` + cats.map(c => `<div class="panel"><h3>${esc(c).toUpperCase()}</h3><div class="stkgrid">${VIS.filter(s => s.cat === c).map(card).join('')}</div></div>`).join('');
+  return `<div class="stkintro"><div class="row" style="gap:8px;align-items:center"><span class="grow"><b>Sticker-Sammlung</b> <small class="muted">${ownN}/${VIS.length} gesammelt</small></span><button class="btn sm pri" id="stkgo">Bekleben</button></div><p class="hint" style="margin:6px 0 0">Ei, Konsole und PXY haben je ihre eigene Gestaltung.</p></div>` + cats.map((c, k) => { const l = VIS.filter(s => s.cat === c); const n = l.filter(s => T.own[s.id]).length; return dsFold('stkc_' + c, esc(c), `<div class="stkgrid">${l.map(card).join('')}</div>`, k === 0, `${n}/${l.length}`); }).join('');
 }
 
 // Während des Beklebens: alles außer Gerät und Sticker-Leiste gesperrt – raus nur über Abbrechen oder Speichern
@@ -28841,11 +28887,11 @@ document.addEventListener('click', e => { if (typeof stkEditing === 'undefined' 
 
 // Ei und Konsole werden getrennt gespeichert: vor dem Wechsel wird nach den Änderungen am aktuellen Gerät gefragt
 function stkSwitch(t) {
-  const f = stkFrame(); if (t === f) return; const nm = x => x === 'egg' ? 'dem Ei' : 'der Konsole';
+  const f = stkFrame(); if (t === f || t === 'pxy' || f === 'pxy') return; /* v3.348: im PXY-Modus klebt alles auf der PXY */ const nm = x => x === 'egg' ? 'dem Ei' : 'der Konsole';
   const go = () => { S.settings.frame = t; stkSel = -1; save(); renderView(); sfx('sel'); toast(`Jetzt beklebst du ${t === 'egg' ? 'das Ei' : 'die Konsole'}.`); };
   if (!stkDirtyF(f)) return go();
   const tb = document.getElementById('stktb'); if (!tb) return go(); const top = tb.querySelector('.stktop');
-  top.outerHTML = `<div class="stkask"><b>Änderungen an ${nm(f)} speichern?</b><small>Ei und Konsole werden getrennt gespeichert.</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ok grow" id="stkaskS">Speichern</button><button class="btn sm grow" id="stkaskD">Verwerfen</button><button class="btn sm" id="stkaskX">Zurück</button></div></div>`;
+  top.outerHTML = `<div class="stkask"><b>Änderungen an ${nm(f)} speichern?</b><small>Ei, Konsole und PXY werden getrennt gespeichert.</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ok grow" id="stkaskS">Speichern</button><button class="btn sm grow" id="stkaskD">Verwerfen</button><button class="btn sm" id="stkaskX">Zurück</button></div></div>`;
   tb.querySelector('#stkaskS').onclick = () => { const T = stkState(); T[f] = JSON.parse(JSON.stringify(stkDraft[f])); save(); toast(`✨ Sticker auf ${nm(f)} gespeichert.`); go(); };
   tb.querySelector('#stkaskD').onclick = () => { stkDraft[f] = JSON.parse(JSON.stringify(stkState()[f])); go(); };
   tb.querySelector('#stkaskX').onclick = () => stkToolbar();
@@ -30280,11 +30326,11 @@ function pbgRender(img, o) {
       if (yy === top) c = o.floor === 'wiese' ? F[2] : F[2]; x.fillStyle = c; x.fillRect(xx, yy, 1, 1); } }
   return cv;
 }
-// v3.157: Der Foto-Editor wird auch aus dem Shop („Zuhause“) geöffnet – danach dorthin zurück, nicht ins Aussehen-Fenster
+// v3.157: Der Foto-Editor wird auch von außerhalb des Aussehen-Fensters geöffnet – danach dorthin zurück · v3.348 (Andi, F2): aus „Gerät & Design“
 let _pbgFrom = 'look';
-function pbgBack() { if (_pbgFrom === 'shop') { closeModal(); renderView(); } else lookModal('room'); }
+function pbgBack() { if (_pbgFrom === 'design') designSheet('bg'); else if (_pbgFrom === 'shop') { closeModal(); renderView(); } else lookModal('room'); }
 function pbgEditor(slot, from) {
-  _pbgFrom = from === 'shop' ? 'shop' : 'look';
+  _pbgFrom = from === 'design' || from === 'shop' ? from : 'look';
   const list = pbgList(); if (slot == null && list.length >= PBG_MAX) return toast(`Maximal ${PBG_MAX} eigene Hintergründe – lösche erst einen.`);
   let img = null; const o = {zoom: 1, dx: 0, dy: 0, style: 'farbe', dither: true, floor: 'none'};
   const body = openModal('Eigener Hintergrund', `<p style="margin-top:0">Mach ein Foto oder wähle eins aus – es wird in echten Pixel-Look umgewandelt. Gespeichert wird nur die kleine Pixel-Version.</p>
@@ -30315,20 +30361,8 @@ function pbgEditor(slot, from) {
     pbgRegister(); try { _itemIconCache.clear(); } catch (e) { logErr('74:60', e); } if (lookDraft) lookDraft.bg = b.id; S.settings.bg = b.id; track('photo_bg', {n: list.length}); save(); sfx('fanfare');
     setTimeout(() => { if (S.pet && S.pet.stage > 0) petSay('Wo sind wir denn hier? Gefällt mir!', true); }, 600); toast(`<b>${esc(name)}</b> ist jetzt dein Hintergrund.`); pbgBack(); };
 }
-function pbgDelete(id, from) { _pbgFrom = from === 'shop' ? 'shop' : 'look'; const list = pbgList(); const i = list.findIndex(x => x.id === id); if (i < 0) return; { const g = list[i]; if (typeof trashPut === 'function') trashPut('pbg', g.name || 'Foto-Hintergrund', g); } list.splice(i, 1); delete BG_DRAW[id]; delete ITEM[id]; delete S.owned[id]; if (S.settings.bg === id) S.settings.bg = 'bg_zimmer'; if (lookDraft && lookDraft.bg === id) lookDraft.bg = S.settings.bg; track('photo_bg_del', {}); save(); toast('Foto-Hintergrund im Papierkorb (Mehr → Papierkorb).'); pbgBack(); }
-/* v3.157: Eigene Foto-Hintergründe auch im Shop → „Zuhause“ – gleich aufgebaut wie „Eigene Sticker“ im Sticker-Shop:
-   Kopfzeile mit Zähler und „+ Foto“, Kacheln (antippen = als Hintergrund nutzen, × = löschen mit Rückfrage), leere „+“-Plätze. */
-function pbgShopHtml() {
-  const L = pbgList(), cur = S.settings.bg;
-  return `<div class="panel ownstk pbgshop"><div class="row" style="align-items:center;gap:8px"><span class="grow"><b>Eigene Hintergründe</b> <small class="muted">${L.length}/${PBG_MAX} · aus deinen Fotos</small></span>${L.length < PBG_MAX ? '<button class="btn sm ok" data-pbgshopadd="1">+ Foto</button>' : ''}</div>
-  <div class="osgrid">${L.map(b => `<div class="osit ${cur === b.id ? 'on' : ''}" data-pbgshopuse="${b.id}" role="button" tabindex="0" aria-label="${esc(b.name)} als Hintergrund nutzen"><img src="${b.img}" alt=""><small>${esc(b.name)}</small>${cur === b.id ? '<span class="pbgon">✓</span>' : ''}<button class="pbgx" data-pbgshopdel="${b.id}" aria-label="Löschen">×</button></div>`).join('')}${Array.from({length: PBG_MAX - L.length}, () => '<div class="osit empty" data-pbgshopadd="1"><b>+</b></div>').join('')}</div></div>`;
-}
-document.addEventListener('click', e => {
-  const t = e.target; if (!t || !t.closest) return;
-  const d = t.closest('[data-pbgshopdel]'); if (d) { e.stopPropagation(); if (!d.dataset.sure) return sureBox(d, 'Diesen Foto-Hintergrund löschen?', 'Ja, löschen'); return pbgDelete(d.dataset.pbgshopdel, 'shop'); }
-  if (t.closest('[data-pbgshopadd]')) return pbgEditor(null, 'shop');
-  const u = t.closest('[data-pbgshopuse]'); if (u) { const id = u.dataset.pbgshopuse; if (S.settings.bg === id) return; S.settings.bg = id; sfx('ok'); save(); renderView(); toast(`<b>${esc((ITEM[id] || {}).name || 'Foto')}</b> ist jetzt dein Hintergrund.`); }
-});
+function pbgDelete(id, from) { _pbgFrom = from === 'design' || from === 'shop' ? from : 'look'; const list = pbgList(); const i = list.findIndex(x => x.id === id); if (i < 0) return; { const g = list[i]; if (typeof trashPut === 'function') trashPut('pbg', g.name || 'Foto-Hintergrund', g); } list.splice(i, 1); delete BG_DRAW[id]; delete ITEM[id]; delete S.owned[id]; if (S.settings.bg === id) S.settings.bg = 'bg_zimmer'; if (lookDraft && lookDraft.bg === id) lookDraft.bg = S.settings.bg; track('photo_bg_del', {}); save(); toast('Foto-Hintergrund im Papierkorb (Mehr → Papierkorb).'); pbgBack(); }
+/* v3.348 (Andi, F2): „Eigene Hintergründe“ stehen nicht mehr im Shop, sondern in Gerät & Design direkt unter „Display-Hintergrund“ (dsPbgHtml in 84-geraet-design.js). */
 // In der Garderobe: eigene Fotos + „Foto hinzufügen“ direkt im Abschnitt Hintergrund
 function pbgInject() {
   const mb = $('#mbody'); if (!mb) return; const any = mb.querySelector('[data-bg]'); if (!any) return; const grid = any.parentElement; if (grid.querySelector('.pbgsec')) return;
@@ -30341,7 +30375,7 @@ function pbgInject() {
   const ad = $('#pbgadd', sec); if (ad) ad.onclick = () => pbgEditor(null);
 }
 hooks.before('boot', () => pbgRegister());
-FAQ.push(['Wie nutze ich ein eigenes Foto als Hintergrund?', 'Shop → Zuhause → „Eigene Hintergründe“ → „+ Foto“, oder Aussehen → Zimmer → Hintergrund → „+ Foto“ (oder Gehäuse lange drücken). Foto machen oder aus der Galerie wählen, zuschneiden, Look wählen (Pixel-Farbe, Game-Boy-Grün, Sepia, Abendlicht) – fertig. Bis zu 3 eigene Hintergründe, von Anfang an frei. Gespeichert wird nur die kleine Pixel-Version, nie das Originalfoto.']);
+FAQ.push(['Wie nutze ich ein eigenes Foto als Hintergrund?', 'Gerät & Design (Gehäuse lange drücken oder Mehr → Gerät & Design) → Display-Hintergrund → „Eigene Fotos“ → „+ Foto“, oder Aussehen → Zimmer → Hintergrund → „+ Foto“ (oder Gehäuse lange drücken). Foto machen oder aus der Galerie wählen, zuschneiden, Look wählen (Pixel-Farbe, Game-Boy-Grün, Sepia, Abendlicht) – fertig. Bis zu 3 eigene Hintergründe, von Anfang an frei. Gespeichert wird nur die kleine Pixel-Version, nie das Originalfoto.']);
 ACHIEVEMENTS.push(['photobg', 'Bei mir zuhause', 'Einen eigenen Foto-Hintergrund angelegt', s => (s.photoBgs || []).length > 0]);
 try { EV_NAMES.photo_bg = 'Foto-Hintergrund angelegt'; EV_NAMES.photo_bg_del = 'Foto-Hintergrund gelöscht'; } catch (e) { logErr('74:79', e); }
 
@@ -30465,46 +30499,7 @@ setInterval(() => { try { const p = S && S.pet; if (!p || p.dead || p.stage === 
 // Schütteln: alles im Zimmer hüpft durcheinander
 { const _ts = window.triggerShake; if (typeof _ts === 'function') window.triggerShake = function (...a) { try { toysOut().forEach(t => { const q = _toyP[t.id]; if (q) { q.vy = -2 - Math.random() * 2; q.vx = (Math.random() - .5) * 4; q.hop = 8; } }); if (S.visitor) S.visitor.shook = now(); } catch (e) { logErr('74:175', e); } return _ts.apply(this, a); }; }
 
-/* ===== v3.38: Gehäuse lange drücken → Gerät & Design, Änderungen erst mit „Speichern“ ===== */
-function designSheet() {
-  const st = S.settings; const orig = {frame: st.frame || 'egg', shellBy: Object.assign({}, st.shellBy), lcdBy: Object.assign({}, st.lcdBy), bg: st.bg, sky: st.petSky, shellPrintBy: Object.assign({}, st.shellPrintBy), shellPrintStrongBy: Object.assign({}, st.shellPrintStrongBy), pxyShell: st.pxyShell, pxyBg: st.pxyBg}; let saved = false; let dsView = typeof pxyModeOn === 'function' && pxyModeOn() ? 'pxy' : 'dev';
-  const own = t => ITEMS.filter(i => i.type === t && (S.owned[i.id] || i.price === 0));
-  const apply = () => { try { renderView(); } catch (e) { logErr('74:181', e); } };
-  const draw = () => {
-    const shells = own('shell'), lcds = own('lcd'), bgs = [...own('bg'), ...pbgList().map(b => ITEM[b.id]).filter(Boolean)];
-    const grid = (arr, cur, key) => `<div class="dsgrid">${arr.map(i => `<button class="dsit ${cur === i.id ? 'on' : ''}" data-ds="${key}" data-id="${i.id}">${key === 'bg' && i.id.startsWith('bgf_') ? `<img src="${(pbgList().find(b => b.id === i.id) || {}).img}" alt="">` : icItem(i.id, 30)}<span>${esc(i.name)}</span></button>`).join('')}</div>`;
-    const sh0 = document.querySelector('#modalRoot .sheet'), sy = sh0 && sh0.querySelector('.dsprev') ? sh0.scrollTop : 0; const old = document.querySelector('#view #devprev, #modalRoot #devprev'); if (old) old.id = 'devprev0';
-    /* v3.344 (Andi): ab Update 3 dritter Knopf „PXY“ – Gehäuse und Hintergründe im PXY-Stil (67-pxy-design.js) */
-    const pxOk = typeof pxyUnlocked === 'function' && pxyUnlocked(), pxV = pxOk && dsView === 'pxy';
-    const segH = `<div class="field"><label>Gerät</label><div class="seg dsframe${pxOk ? ' dsf3' : ''}"><button data-dsf="egg" class="${!pxV && st.frame !== 'console' ? 'on' : ''}">Ei</button><button data-dsf="console" class="${!pxV && st.frame === 'console' ? 'on' : ''}">Konsole</button>${pxOk ? `<button data-dsf="pxy" class="${pxV ? 'on' : ''}">PXY</button>` : ''}</div></div>`;
-    const footH = `<div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`;
-    const body = openModal('Gerät & Design', pxV ? pxyDesignHtml(segH) + footH : `<div class="devprev dsprev" id="devprev"></div><p class="hint" style="margin-top:0">Übernommen wird erst mit <b>Speichern</b>.</p>
-      ${segH}
-      <h4 class="sub">Gehäuse <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(shells, st.shell, 'shell')}
-      <h4 class="sub">Display <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(lcds, st.lcd, 'lcd')}
-      <h4 class="sub">Display-Hintergrund <small class="muted">(für beide)</small></h4>${grid(bgs, st.bg, 'bg')}
-      <h4 class="sub">Gehäusemuster <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${(() => { /* v3.257: Vorschau-Kacheln statt Wortknöpfe, Stärke nur sichtbar, wenn ein Muster gewählt ist */
-        const cur = st.shellPrint === 'auto' ? shellPrintAuto('auto', st.shell) : (st.shellPrint || 'none');   /* v3.262 (Andi): Kachel „Passend: …“ entfernt – sie zeigte nur ein Muster doppelt; altes „auto“ wird als das passende Thema markiert */
-        const tile = (k, n, th) => `<button class="dspt ${cur === k ? 'on' : ''}" data-dsp="${k}" aria-label="Gehäusemuster ${esc(n)}${cur === k ? ' (gewählt)' : ''}"><i style="${th ? `background-image:${shellPrintTheme(th).replace(/"/g, "'")}` : ''}">${th ? '' : '⊘'}</i><span>${esc(n)}</span></button>`;
-        return `<div class="dsptgrid">${tile('none', 'Ohne', '')}${Object.entries(SHELL_THEMES).map(([k, v]) => tile(k, v.n, k)).join('')}</div>
-        ${cur !== 'none' ? `<div class="field mt dspk"><label>Wie kräftig?</label><div class="seg">${[['', 'Zart'], ['1', 'Deutlich']].map(([k, n]) => `<button class="${(st.shellPrintStrong ? '1' : '') === k ? 'on' : ''}" data-dspk="${k}">${n}</button>`).join('')}</div></div>` : ''}`; })()}
-      <h4 class="sub">Außen-Hintergrund <small class="muted">(rund ums Gerät)</small></h4><div class="dssky">${pskySettingsHtml().replace('<label>Hintergrund Pixel-Ansicht</label>', '')}</div>
-      <div class="dslinks"><button id="dsstk"><b>Sticker bekleben</b><small>Speichert dein Design</small></button><button id="dsshop"><b>Mehr im Shop</b><small>Gehäuse, Displays, Hintergründe</small></button></div>
-      <div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`, () => { if (!saved) { st.frame = orig.frame; st.shellBy = orig.shellBy; st.lcdBy = orig.lcdBy; st.bg = orig.bg; st.petSky = orig.sky; st.shellPrintBy = orig.shellPrintBy; st.shellPrintStrongBy = orig.shellPrintStrongBy; st.pxyShell = orig.pxyShell; st.pxyBg = orig.pxyBg; if (typeof pxyLookApply === 'function') pxyLookApply(); try { installFrameLooks(); } catch (e) { logErr('74:193', e); } apply(); } const o2 = document.getElementById('devprev0'); if (o2) o2.id = 'devprev'; });
-    { const dp = $('#devprev', body); if (dp) devicePreview(dp); const sh1 = body.closest('.sheet'); if (sh1 && sy) sh1.scrollTop = sy; }
-    body.querySelectorAll('[data-dsf]').forEach(b => b.onclick = () => { if (b.dataset.dsf === 'pxy') dsView = 'pxy'; else { dsView = 'dev'; st.frame = b.dataset.dsf; } sfx('sel'); apply(); draw(); });
-    if (pxV) pxyDesignBind(body, draw);
-    body.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { st[b.dataset.ds] = b.dataset.id; sfx('sel'); apply(); draw(); });
-    body.querySelectorAll('[data-dsp]').forEach(b => b.onclick = () => { st.shellPrint = b.dataset.dsp; sfx('sel'); apply(); draw(); });
-    body.querySelectorAll('[data-dspk]').forEach(b => b.onclick = () => { st.shellPrintStrong = !!b.dataset.dspk; sfx('sel'); apply(); draw(); }); /* v3.251: Muster zart/deutlich */
-    $('#dsno', body).onclick = () => closeModal();
-    $('#dsok', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); };
-    if (!pxV) $('#dsstk', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); setTimeout(() => stkEditStart(), 80); }; /* v3.263: Design wird vor dem Bekleben übernommen – vorher setzte closeModal() alles zurück (saved war false) */
-    if (!pxV) $('#dsshop', body).onclick = () => { closeModal(); S.ui.tab = 'shop'; renderNav(); renderView(); };
-  };
-  // st.shellBy/lcdBy sind Objekte – für die Vorschau Kopien bearbeiten, damit Abbrechen sauber zurücksetzt
-  st.shellBy = Object.assign({}, st.shellBy); st.lcdBy = Object.assign({}, st.lcdBy); st.shellPrintBy = Object.assign({}, st.shellPrintBy); st.shellPrintStrongBy = Object.assign({}, st.shellPrintStrongBy); try { installFrameLooks(); } catch (e) { logErr('74:203', e); } draw();
-}
+/* ===== v3.38: Gehäuse lange drücken → Gerät & Design (designSheet steht seit v3.348 in 84-geraet-design.js) ===== */
 { let lpT = 0, lpXY = null;
   document.addEventListener('pointerdown', e => { const dv = e.target.closest && e.target.closest('#view .device'); if (!dv || e.target.closest('canvas, button, .stk, #toytidy, #discooff') || document.body.classList.contains('stkedit') || (S && S.focus)) return;
     if (!S || !S.ui || S.ui.tab !== 'pet' || document.getElementById('mod') || (typeof screenCovered === 'function' && screenCovered()) || /\b(pxyopen|rpcopen|dpxopen)\b/.test(document.body.className)) return;   // v3.299: nur im Pixel-Reiter, nie hinter PXY/Retro-PC/Fenstern
@@ -30771,41 +30766,57 @@ function ownStkMask(x, N, shape) {
   else if (shape === 'cloud') { [[-0.5, 0.2, 0.4], [-0.05, -0.2, 0.5], [0.5, 0.1, 0.42], [0.05, 0.3, 0.45]].forEach(([dx, dy, r]) => { c.moveTo(cx + dx * R + r * R, cy + dy * R); c.arc(cx + dx * R, cy + dy * R, r * R, 0, Math.PI * 2); }); c.rect(cx - R * 0.5, cy + R * 0.2, R * 1.0, R * 0.55); }
   c.fill(); x.globalCompositeOperation = 'destination-in'; x.drawImage(m, 0, 0); x.globalCompositeOperation = 'source-over';
 }
+/* v3.348 (Andi, F7): glatter weißer Rand wie bei echten Stickern. Der Rand entsteht aus der glatten Form (nicht aus den
+   Pixel-Kanten), in 128er-Auflösung und mit weicher Kante; „Pixel-Look“ verpixelt nur noch das Motiv. o.dx/o.dy verschieben das Bild. */
+const OWNSTK_N = 128;
 function ownStkProcess(img, o) {
-  const N = 64, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'); const sq = Math.min(img.width, img.height) / o.zoom; x.imageSmoothingEnabled = true; x.drawImage(img, (img.width - sq) / 2, (img.height - sq) / 2, sq, sq, 4, 4, N - 8, N - 8);
-  let d;
-  if (o.shape && o.shape !== 'orig') ownStkMask(x, N, o.shape);
-  d = x.getImageData(0, 0, N, N);
-  if (o.pixel) { const s2 = document.createElement('canvas'); s2.width = s2.height = 32; const y = s2.getContext('2d'); x.putImageData(d, 0, 0); y.drawImage(cv, 0, 0, 32, 32); x.clearRect(0, 0, N, N); x.imageSmoothingEnabled = false; x.drawImage(s2, 0, 0, N, N); d = x.getImageData(0, 0, N, N); for (let i = 3; i < d.data.length; i += 4) d.data[i] = d.data[i] > 110 ? 255 : 0; }
-  if (o.rim) { const b = d.data, src = new Uint8ClampedArray(b); for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) { const i = (py * N + px) * 4; if (src[i + 3]) continue; let hit = false; for (let dy = -2; dy <= 2 && !hit; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = px + dx, yy = py + dy; if (xx >= 0 && yy >= 0 && xx < N && yy < N && src[(yy * N + xx) * 4 + 3] > 0 && dx * dx + dy * dy <= 5) { hit = true; break; } } if (hit) { b[i] = 255; b[i + 1] = 255; b[i + 2] = 255; b[i + 3] = 255; } } }
-  x.putImageData(d, 0, 0); return cv;
+  const N = OWNSTK_N, pad = o.rim ? 10 : 4, inner = N - pad * 2; const mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
+  const art = mk(), x = art.getContext('2d'); const sq = Math.min(img.width, img.height) / (o.zoom || 1);
+  { const lx = (img.width - sq) / (2 * sq), ly = (img.height - sq) / (2 * sq); o.dx = clamp(o.dx || 0, -lx, lx); o.dy = clamp(o.dy || 0, -ly, ly); } /* nur so weit, wie das Bild reicht */
+  const sx = (img.width - sq) / 2 - (o.dx || 0) * sq, sy = (img.height - sq) / 2 - (o.dy || 0) * sq;
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, sx, sy, sq, sq, pad, pad, inner, inner);
+  const shape = mk(), sc = shape.getContext('2d'); /* glatte Silhouette: Form oder Rechteck mit runden Ecken */
+  if (o.shape && o.shape !== 'orig') { sc.fillStyle = '#000'; sc.fillRect(0, 0, N, N); ownStkMask(sc, N, o.shape); }
+  else { sc.fillStyle = '#000'; sc.beginPath(); const r = 10, a = pad, b = N - pad; sc.moveTo(a + r, a); sc.arcTo(b, a, b, b, r); sc.arcTo(b, b, a, b, r); sc.arcTo(a, b, a, a, r); sc.arcTo(a, a, b, a, r); sc.closePath(); sc.fill(); }
+  if (o.pixel) { const s2 = document.createElement('canvas'); s2.width = s2.height = 32; const y = s2.getContext('2d'); y.imageSmoothingEnabled = true; y.drawImage(art, 0, 0, 32, 32); x.clearRect(0, 0, N, N); x.imageSmoothingEnabled = false; x.drawImage(s2, 0, 0, N, N); }
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(shape, 0, 0); x.globalCompositeOperation = 'source-over';
+  if (!o.rim) return art;
+  const out = mk(), oc = out.getContext('2d'); const sil = mk(), slc = sil.getContext('2d'); slc.drawImage(shape, 0, 0); slc.globalCompositeOperation = 'source-in'; slc.fillStyle = '#fff'; slc.fillRect(0, 0, N, N);
+  const R = 6; for (let k = 0; k < 24; k++) { const an = k / 24 * Math.PI * 2; oc.drawImage(sil, Math.cos(an) * R, Math.sin(an) * R); } oc.drawImage(sil, 0, 0);
+  oc.save(); oc.globalCompositeOperation = 'destination-over'; oc.shadowColor = 'rgba(0,0,0,.28)'; oc.shadowBlur = 3; oc.shadowOffsetY = 1; oc.drawImage(out, 0, 0); oc.restore();
+  oc.drawImage(art, 0, 0); return out;
 }
 function ownStkEditor() {
-  if ((S.ownStk || []).length >= OWNSTK_MAX) return toast(`Maximal ${OWNSTK_MAX} eigene Sticker – lösche erst einen.`); let img = null; const o = {zoom: 1, shape: 'orig', pixel: true, rim: true};
-  const body = openModal('Eigener Sticker', `<p style="margin-top:0">Foto machen oder Bild wählen – daraus wird ein Sticker für dein Ei und deine Konsole (${(S.ownStk || []).length}/${OWNSTK_MAX} belegt).</p>
+  if ((S.ownStk || []).length >= OWNSTK_MAX) return toast(`Maximal ${OWNSTK_MAX} eigene Sticker – lösche erst einen.`); let img = null; const o = {zoom: 1, dx: 0, dy: 0, shape: 'orig', pixel: false, rim: true}; /* v3.348: Pixel-Look Standard aus (glatter Sticker), Bild verschiebbar */
+  const body = openModal('Eigener Sticker', `<p style="margin-top:0">Foto machen oder Bild wählen – daraus wird ein Sticker für Ei, Konsole und PXY (${(S.ownStk || []).length}/${OWNSTK_MAX} belegt).</p>
     <div class="row" style="gap:8px"><label class="btn ok grow pbgpick">Foto machen<input type="file" accept="image/*" capture="environment" id="osc" hidden></label><label class="btn grow pbgpick">Aus Galerie<input type="file" accept="image/*" id="osg" hidden></label></div>
-    <div class="ospv"><canvas id="oscv" width="64" height="64"></canvas><span id="oshint">Noch kein Bild</span></div>
-    <div id="osopt" style="display:none"><div class="field"><label>Zoom</label><input type="range" min="1" max="3" step="0.05" value="1" id="osz" style="border:none;padding:0"></div>
+    <div class="ospv"><canvas id="oscv" width="128" height="128"></canvas><span id="oshint">Noch kein Bild</span></div>
+    <div id="osopt" style="display:none"><p class="hint center" style="margin:2px 0 6px">Mit dem Finger verschieben · Zoom mit dem Regler</p><div class="field"><label>Zoom</label><input type="range" min="1" max="3" step="0.05" value="1" id="osz" style="border:none;padding:0"></div>
     <div class="field"><label>Form</label><div class="shapegrid">${OWNSTK_SHAPES.map(([id, n, ic]) => `<button class="shapeb ${id === 'orig' ? 'on' : ''}" data-osshape="${id}" aria-label="${n}"><span>${ic}</span><small>${n}</small></button>`).join('')}</div></div>
-    <div class="chips" style="flex-wrap:wrap;gap:6px"><button class="chip on" data-oso="pixel">Pixel-Look</button><button class="chip on" data-oso="rim">Weißer Sticker-Rand</button></div>
+    <div class="chips" style="flex-wrap:wrap;gap:6px"><button class="chip" data-oso="pixel">Pixel-Look</button><button class="chip on" data-oso="rim">Weißer Sticker-Rand</button></div>
     <div class="field mt"><label>Name</label><input id="osn" maxlength="18" value="Mein Sticker ${(S.ownStk || []).length + 1}"></div>
     <div class="row" style="gap:8px"><button class="btn" id="osno">Abbrechen</button><button class="btn ok grow" id="osok">Als Sticker speichern</button></div></div>`);
-  const cv = $('#oscv', body), cx = cv.getContext('2d'); const draw = () => { if (!img) return; cx.clearRect(0, 0, 64, 64); cx.drawImage(ownStkProcess(img, o), 0, 0); };
-  const load = f => { if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { img = im; $('#osopt', body).style.display = ''; $('#oshint', body).style.display = 'none'; draw(); }; im.src = r.result; }; r.readAsDataURL(f); };
+  const cv = $('#oscv', body), cx = cv.getContext('2d'); const draw = () => { if (!img) return; cx.clearRect(0, 0, 128, 128); cx.drawImage(ownStkProcess(img, o), 0, 0); };
+  const back = () => { if (window._osFromDesign) { window._osFromDesign = false; designSheet('stk'); } else closeModal(); };
+  cv.onpointerdown = e => { if (!img) return; e.preventDefault(); const R0 = cv.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, ox = o.dx, oy = o.dy; let t = 0;
+    const mv = ev => { o.dx = ox + (ev.clientX - x0) / R0.width; o.dy = oy + (ev.clientY - y0) / R0.height; if (!t) t = requestAnimationFrame(() => { t = 0; draw(); }); };
+    const up = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); };
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up); };
+  const load = f => { if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { img = im; o.dx = o.dy = 0; $('#osopt', body).style.display = ''; $('#oshint', body).style.display = 'none'; draw(); }; im.src = r.result; }; r.readAsDataURL(f); };
   $('#osc', body).onchange = e => load(e.target.files[0]); $('#osg', body).onchange = e => load(e.target.files[0]); $('#osz', body).oninput = e => { o.zoom = +e.target.value; draw(); };
   body.querySelectorAll('[data-oso]').forEach(b => b.onclick = () => { o[b.dataset.oso] = !o[b.dataset.oso]; b.classList.toggle('on', o[b.dataset.oso]); sfx('sel'); draw(); });
   body.querySelectorAll('[data-osshape]').forEach(b => b.onclick = () => { o.shape = b.dataset.osshape; body.querySelectorAll('[data-osshape]').forEach(x => x.classList.toggle('on', x === b)); sfx('sel'); draw(); });
-  $('#osno', body).onclick = () => closeModal();
+  $('#osno', body).onclick = back;
   $('#osok', body).onclick = () => { if (!img) return toast('Erst ein Bild wählen.'); const id = 'cstk_' + Date.now().toString(36); S.ownStk = S.ownStk || []; S.ownStk.push({id, name: ($('#osn', body).value || 'Mein Sticker').trim().slice(0, 18), img: ownStkProcess(img, o).toDataURL('image/png')});
-    ownStkRegister(); S.stats.ownStk = (S.stats.ownStk || 0) + 1; track('own_sticker', {}); save(); sfx('fanfare'); closeModal(); toast('Sticker gespeichert – tippe auf „Bekleben“, um ihn aufzukleben.'); try { S.ui.tab = 'shop'; S.ui.shopGrp = 'sticker'; renderNav(); renderView(); } catch (e) { logErr('75:125', e); } };
+    ownStkRegister(); S.stats.ownStk = (S.stats.ownStk || 0) + 1; track('own_sticker', {}); save(); sfx('fanfare'); toast('Sticker gespeichert – tippe auf „Bekleben“, um ihn aufzukleben.'); try { window._osFromDesign = false; designSheet('stk'); } catch (e) { logErr('75:125', e); } };
 }
-function ownStkDelete(id) { { const g = (S.ownStk || []).find(x => x.id === id); if (g && typeof trashPut === 'function') trashPut('ownstk', g.name || 'Eigener Sticker', g); } S.ownStk = (S.ownStk || []).filter(x => x.id !== id); const T = stkState(); T.egg = T.egg.filter(x => x.id !== id); T.console = T.console.filter(x => x.id !== id); delete T.own[id]; const i = STICKERS.findIndex(s => s.id === id); if (i >= 0) STICKERS.splice(i, 1); delete STK[id]; save(); renderView(); toast('Eigener Sticker gelöscht.'); }
+function ownStkDelete(id) { { const g = (S.ownStk || []).find(x => x.id === id); if (g && typeof trashPut === 'function') trashPut('ownstk', g.name || 'Eigener Sticker', g); } S.ownStk = (S.ownStk || []).filter(x => x.id !== id); const T = stkState(); STK_FRAMES.forEach(f => { T[f] = T[f].filter(x => x.id !== id); }); delete T.own[id]; const i = STICKERS.findIndex(s => s.id === id); if (i >= 0) STICKERS.splice(i, 1); delete STK[id]; save(); renderView(); toast('Eigener Sticker gelöscht.'); }
 { const _sh = window.stkShopHtml; window.stkShopHtml = function (...a) { const L = S.ownStk || []; return `<div class="panel ownstk"><div class="row" style="align-items:center;gap:8px"><span class="grow"><b>Eigene Sticker</b> <small class="muted">${L.length}/${OWNSTK_MAX} · aus deinen Fotos</small></span>${L.length < OWNSTK_MAX ? '<button class="btn sm ok" data-osadd="1">+ Hochladen</button>' : ''}</div>
   <div class="osgrid">${L.map(x => `<div class="osit"><img src="${x.img}" alt=""><small>${esc(x.name)}</small><button class="pbgx" data-osdel="${x.id}" aria-label="Löschen">×</button></div>`).join('')}${Array.from({length: OWNSTK_MAX - L.length}, () => '<div class="osit empty" data-osadd="1"><b>+</b></div>').join('')}</div></div>` + _sh.apply(this, a); }; }
 document.addEventListener('click', e => { const t = e.target.closest && e.target; if (!t) return; if (t.closest('[data-osadd]')) { ownStkEditor(); return; } const d = t.closest('[data-osdel]'); if (d) { if (!d.dataset.sure) return sureBox(d, 'Diesen eigenen Sticker löschen? Er verschwindet auch von deinen Geräten.', 'Ja, löschen'); ownStkDelete(d.dataset.osdel); } });
 hooks.before('boot', () => ownStkRegister());
 try { EV_NAMES.own_sticker = 'Eigener Sticker'; } catch (e) { logErr('75:132', e); }
-FAQ.push(['Kann ich eigene Sticker machen?', 'Ja, bis zu 6: Shop → Sticker → „+ Hochladen“. Foto machen oder Bild wählen, dann eine Form wählen (Original, Kreis, Stern, Herz, Raute, Blume oder Wolke). Pixel-Look und weißer Sticker-Rand sind zuschaltbar. Danach findest du ihn beim Bekleben unter „Eigene“. Löschen über das × am Sticker.']);
+FAQ.push(['Kann ich eigene Sticker machen?', 'Ja, bis zu 6: Gerät & Design → Sticker → „+ Hochladen“. Foto machen oder Bild wählen, dann eine Form wählen (Original, Kreis, Stern, Herz, Raute, Blume oder Wolke). Das Bild lässt sich mit dem Finger verschieben und zoomen. Pixel-Look und weißer Sticker-Rand (glatt wie ein echter Sticker) sind zuschaltbar. Danach findest du ihn beim Bekleben unter „Eigene“. Löschen über das × am Sticker.']);
 /* v3.60: Android-Leiste wie bei normalen Apps standardmäßig sichtbar (einmalige Umstellung) */
 hooks.before('boot', () => { S.settings = S.settings || {}; if (S.settings.navMig !== 2) { S.settings.showNav = true; S.settings.navMig = 2; save(); } });
 /* v3.60: Geräte-Vorschau zeigt nur Gehäuse, Display & Hintergrund – ohne Pixelmonster */
@@ -31467,20 +31478,27 @@ function shopItems(grp) {
 }
 function sortItems(arr) { const s = S.ui.shopSort; const a = arr.slice(); if (s === 'price') a.sort((x, y) => x.price - y.price); if (s === 'price_d') a.sort((x, y) => y.price - x.price); if (s === 'name') a.sort((x, y) => x.name.localeCompare(y.name)); if (s === 'rar') a.sort((x, y) => (RAR_ORDER[y.rar] || 0) - (RAR_ORDER[x.rar] || 0)); return a; }
 function shopCard(i) { const own = S.owned[i.id]; const cnt = S.inv[i.id]; const rc = i.rar ? RAR[i.rar].c : '#1a1030'; return `<button class="shopit" data-item="${i.id}" style="--rc:${rc}">${shopIsFav(i.id) ? '<span class="sfavmark" aria-label="Favorit">★</span>' : ''}${icItem(i.id)}<span class="nm">${esc(i.name)}</span>${i.rar ? `<span class="rar">${RAR[i.rar].n}</span>` : ''}<span class="pr" style="${own ? 'background:#e2f8e2;color:#1d6b2a' : ''}">${own ? '✓ GEHÖRT DIR' : i.loot ? 'NUR BEUTE' : '● ' + i.price + ' M'}</span>${own ? '<span class="own">✓</span>' : cnt ? `<span class="own">×${cnt}</span>` : ''}${S.seen[i.id] === false ? '<span class="new">NEU</span>' : ''}</button>`; }
+/* v3.348 (Andi, F8): Der Shop ist ein reiner Shop. Obergruppen darüber, damit man schneller findet:
+   Pixelmon = alles, was das Pixelmonster isst, trägt, spielt oder benutzt · Zuhause & Gerät = Zimmer, Deko, Upgrades fürs Zuhause, Gehäuse/Displays
+   Belohnungen = echte Belohnungen fürs eigene Leben (und Event-Items). Kein Inhalt fällt weg, nur die Ebene darüber ist neu. */
+const SHOP_SUPER = [
+  {id: 'pet', n: 'Pixelmon', d: 'Essen, Spielzeug, Outfit, Spezial', grps: ['food', 'toy', 'outfit', 'special']},
+  {id: 'home', n: 'Zuhause & Gerät', d: 'Hintergründe, Deko, Upgrades, Gehäuse', grps: ['bg', 'deco', 'upg', 'device']},
+  {id: 'life', n: 'Belohnungen', d: 'Echte Belohnungen für dich', grps: ['reward', 'event']}];
+const shopSuperOf = g => SHOP_SUPER.find(x => x.grps.includes(g)) || SHOP_SUPER[0];
 const SHOP_EVENTS = false; // Event-Items im Shop vorerst ausgeblendet (später wieder einschalten)
 function viewShop() {
-  const ev = SHOP_EVENTS ? activeEvent() : null; if (!ev && S.ui.shopGrp === 'event') S.ui.shopGrp = SHOP_GROUPS[0].id; const grp = S.ui.shopGrp; const G = SHOP_GROUPS.find(g => g.id === grp) || SHOP_GROUPS[0];
+  const ev = SHOP_EVENTS ? activeEvent() : null; if ((!ev && S.ui.shopGrp === 'event') || !SHOP_GROUPS.some(g => g.id === S.ui.shopGrp)) S.ui.shopGrp = SHOP_GROUPS[0].id; const grp = S.ui.shopGrp; const SUP = shopSuperOf(grp); const G = SHOP_GROUPS.find(g => g.id === grp) || SHOP_GROUPS[0];
   let h = tutor('shop') + `<div class="panel"><h3><span>PIXEL-SHOP</span><span class="pill">${ITEMS.filter(i => !i.free && S.owned[i.id]).length}/${ITEMS.filter(i => !i.free && !CONSUMABLE(i.type)).length} GESAMMELT</span></h3>${ev && grp !== 'event' ? `<button class="evline" data-sg="event" style="--ec:${ev.col}">★ ${esc(ev.name)}: limitierte Items →</button>` : ''}
-    <div class="chipgrid">${SHOP_GROUPS.filter(g => g.id !== 'event' || ev).map(g => `<button class="chip ${grp === g.id ? 'on' : ''}" data-sg="${g.id}">${g.n.toUpperCase()}</button>`).join('')}</div>
+    <div class="shopsup" role="tablist">${SHOP_SUPER.map(x => `<button type="button" role="tab" class="ssup ssup-${x.id} ${SUP.id === x.id ? 'on' : ''}" data-ssup="${x.id}" aria-selected="${SUP.id === x.id ? 'true' : 'false'}"><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button>`).join('')}</div>
+    ${(() => { const gs = SHOP_GROUPS.filter(g => SUP.grps.includes(g.id) && (g.id !== 'event' || ev)); return gs.length > 1 ? `<div class="chipgrid shopsub">${gs.map(g => `<button class="chip ${grp === g.id ? 'on' : ''}" data-sg="${g.id}">${g.n.toUpperCase()}</button>`).join('')}</div>` : ''; })()}
     ${grp !== 'reward' ? `<div class="row" style="gap:6px"><select id="ssort" style="flex:1"><option value="price" ${S.ui.shopSort === 'price' ? 'selected' : ''}>Preis aufsteigend</option><option value="price_d" ${S.ui.shopSort === 'price_d' ? 'selected' : ''}>Preis absteigend</option><option value="rar" ${S.ui.shopSort === 'rar' ? 'selected' : ''}>Seltenheit</option><option value="name" ${S.ui.shopSort === 'name' ? 'selected' : ''}>Name</option></select><button class="chip sfavbtn ${S.ui.shopFav ? 'on' : ''}" id="sfav" aria-pressed="${S.ui.shopFav ? 'true' : 'false'}">★ FAVORITEN</button></div>` : ''}</div>`;
   if (grp === 'reward') {
     h += `<div class="panel rwpanel">${secHead('ECHTE BELOHNUNGEN', 'Gönn dir im echten Leben etwas – bezahlt mit hart erkämpften Münzen', '<button class="btn sm" id="radd">+ EIGENE</button>')}${S.rewards.map(r => `<div class="item"><div class="grow"><b>${esc(r.title)}</b><br><span class="pr">${r.cost} M</span></div><button class="btn sm ok" data-redeem="${r.id}" ${S.coins < r.cost ? 'disabled' : ''}>Einlösen</button><button class="btn sm" data-rdel="${r.id}">X</button></div>`).join('') || '<p class="muted">Noch keine Belohnungen.</p>'}</div>`;
     return h;
   }
-  if (grp === 'sticker') return h + stkShopHtml();
   let items = shopItems(grp); if (S.ui.shopFav) { items = items.filter(i => shopIsFav(i.id)); if (!items.length) return h + `<div class="panel sfavempty"><div class="sfavstar">★</div><b>Noch keine Favoriten in „${esc(G.n)}“</b><p>Tippe ein Item an und markiere es im Fenster mit dem <b>Stern</b>. Mit „★ Favoriten“ siehst du dann nur deine Lieblinge.</p></div>`; } /* v3.220: Favoriten statt „Nur neue“ */
-  if (grp === 'device' && typeof fwShopHtml === 'function') h += fwShopHtml(); // v3.187: Pixel-Update-Datenträger
-  if (grp === 'bg') h += pbgShopHtml(); // eigene Foto-Hintergründe (wie „Eigene Sticker“ im Sticker-Shop)
+  if (grp === 'device' || grp === 'bg') h += `<button type="button" class="panel shopds" data-shopds="${grp === 'bg' ? 'bg' : 'stk'}"><b>${grp === 'bg' ? 'Eigene Foto-Hintergründe' : 'Sticker, Pixel-Update, eigene Fotos'}</b><small>${grp === 'bg' ? 'Foto machen oder wählen' : 'Alles fürs Gerät'} – jetzt in Gerät &amp; Design</small><em aria-hidden="true">›</em></button>`; /* v3.348 (F2–F4): Gerät-Sachen stehen in Gerät & Design */
   if (G.sub) { let first = true; G.sub.forEach(([k, n]) => { const sub = sortItems(items.filter(i => G.key ? i[G.key] === k : grp === 'food' ? i.kind === k : grp === 'upg' ? i.grp === k : grp === 'deco' ? i.slot === k : i.type === k)); /* v3.210: G.key = Feld der Untergruppe (Deko: Thema, Spielzeug/Spezial: sg) */ if (!sub.length) return; const key = 'shop_' + grp + '_' + k; first = false; /* v3.257: Standard aus foldSec (bis 6 Artikel offen) */
     const nNew = sub.filter(i => i.neu && !S.owned[i.id]).length, nOwn = sub.filter(i => S.owned[i.id]).length; h += `<div class="panel shopfold">${foldSec(key, n, sub.length, `<div class="grid3">${sub.map(shopCard).join('')}</div>`, (nNew ? nNew + ' neu · ' : '') + nOwn + ' gesammelt')}</div>`; }); }
   else h += `<div class="panel"><div class="grid3">${grp === 'bg' ? bgGridHtml(items, shopCard, sortItems) : sortItems(items).map(shopCard).join('')}</div></div>`;
@@ -31489,11 +31507,11 @@ function viewShop() {
   return h;
 }
 function bindShop() {
-  document.querySelectorAll('#view [data-stkbuy]').forEach(b => b.onclick = () => stkDetail(b.dataset.stkbuy, 'shop')); { const g = document.getElementById('stkgo'); if (g) g.onclick = () => stkEditStart(); }
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.onclick = () => f(b));
-  on('[data-sg]', b => { S.ui.shopGrp = b.dataset.sg; sfx('sel'); save(); renderView(); });
+  on('[data-sg]', b => { S.ui.shopGrp = b.dataset.sg; S.ui.shopLast = Object.assign({}, S.ui.shopLast, {[shopSuperOf(b.dataset.sg).id]: b.dataset.sg}); sfx('sel'); save(); renderView(); });
+  on('[data-ssup]', b => { const x = SHOP_SUPER.find(y => y.id === b.dataset.ssup); if (!x) return; const last = (S.ui.shopLast || {})[x.id]; S.ui.shopGrp = last && x.grps.includes(last) ? last : x.grps[0]; sfx('sel'); save(); renderView(); });
+  on('[data-shopds]', b => designSheet(b.dataset.shopds));
   on('button[data-item]', b => itemModal(b.dataset.item));
-  if (typeof fwShopBind === 'function') fwShopBind(document.getElementById('view'));
   const ss = $('#ssort'); if (ss) ss.onchange = e => { S.ui.shopSort = e.target.value; save(); renderView(); };
   on('#sfav', () => { S.ui.shopFav = !S.ui.shopFav; sfx('sel'); save(); renderView(); });
   on('[data-redeem]', b => { const r = S.rewards.find(x => x.id === b.dataset.redeem); if (S.coins < r.cost) return; S.coins -= r.cost; S.stats.rewards++; track('reward', {name: r.title, cost: r.cost}); sfx('chest'); openModal('Belohnung!', `<div class="center">${icItem('wuerfel', 80)}<p class="bigtxt">${esc(r.title)}</p><p>Du hast es dir verdient!</p></div>`); afterChange(); });
@@ -31891,13 +31909,102 @@ function graveyardModal() {
 }
 // helpModal: siehe p5t.js
 
+/* ================= GERÄT & DESIGN (v3.348, Sammelauftrag Welle 1) =================
+   Vorher in 74-patches-v3.33-v3.50.js (v3.38). Seit v3.348 ist der Shop ein reiner Shop – alles, was das Gerät betrifft, steht hier:
+   - Gehäuse, Display, Display-Hintergrund + direkt darunter „Eigene Fotos“ (F2), Gehäusemuster, Außen-Hintergrund
+   - Sticker: Bekleben, eigene Sticker, Sammlung mit klappbaren Kategorien (F4, F6) – je Gerät eigene Gestaltung (Ei, Konsole, PXY; F7)
+   - Pixel-Update (Datenträger kaufen/einstecken) ganz unten (F3)
+   Klappbare Bereiche (dsFold) klappen an Ort und Stelle, ohne das Fenster neu aufzubauen – nichts springt (F5, Regel 4.1).
+   Auswahl (Gehäuse, Display, Hintergrund, Muster) markiert ebenfalls nur um und frischt die Vorschau auf.
+   Übernommen wird erst mit „Speichern“, „Abbrechen“ stellt zurück. Wer in ein Unterfenster wechselt (Sticker kaufen, Foto, Update),
+   übernimmt vorher den Entwurf – danach geht es zurück an dieselbe Stelle. */
+
+/** Klappbarer Bereich: key merkt sich die Wahl (40-klappen.js, gilt für den Tag), defOpen = Standard. Antippen klappt an Ort und Stelle. */
+function dsFold(key, title, inner, defOpen, sub = '') {
+  const open = foldGet('ds_' + key, defOpen);
+  return `<section class="dsfold ${open ? 'open' : ''}" data-dsfk="${esc(key)}"><button type="button" class="dsfh" data-dsfold="${esc(key)}" aria-expanded="${open ? 'true' : 'false'}"><b>${title}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<em aria-hidden="true"></em></button><div class="dsfb"${open ? '' : ' hidden'}>${inner}</div></section>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-dsfold]'); if (!b) return; const sec = b.closest('.dsfold'); if (!sec) return;
+  const open = !sec.classList.contains('open'); sec.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const bd = sec.querySelector(':scope > .dsfb'); if (bd) bd.hidden = !open; foldSet('ds_' + b.dataset.dsfold, open); sfx('sel');
+});
+
+/* F2: eigene Foto-Hintergründe verwalten – Auswahl geschieht oben im Raster „Display-Hintergrund“ (dort stehen die Fotos mit drin) */
+function dsPbgHtml() {
+  const L = pbgList();
+  return `<div class="dspbg"><div class="dspbgh"><b>Eigene Fotos</b><small>${L.length}/${PBG_MAX} · Foto machen oder wählen → Pixel-Look</small>${L.length < PBG_MAX ? '<button type="button" class="btn sm ok" data-dspbgadd="1">+ Foto</button>' : ''}</div>
+    ${L.length ? `<div class="dspbgl">${L.map(b => `<span class="dspbgit"><img src="${b.img}" alt=""><small>${esc(b.name)}</small><button type="button" class="pbgx" data-dspbgdel="${b.id}" aria-label="${esc(b.name)} löschen">×</button></span>`).join('')}</div>` : ''}</div>`;
+}
+
+function designSheet(openSec) {
+  const st = S.settings; const orig = {frame: st.frame || 'egg', shellBy: Object.assign({}, st.shellBy), lcdBy: Object.assign({}, st.lcdBy), bg: st.bg, sky: st.petSky, shellPrintBy: Object.assign({}, st.shellPrintBy), shellPrintStrongBy: Object.assign({}, st.shellPrintStrongBy), pxyShell: st.pxyShell, pxyBg: st.pxyBg}; let saved = false; let dsView = typeof pxyModeOn === 'function' && pxyModeOn() ? 'pxy' : 'dev';
+  if (openSec) foldSet('ds_' + openSec, true);
+  const own = t => ITEMS.filter(i => i.type === t && (S.owned[i.id] || i.price === 0));
+  const apply = () => { try { renderView(); } catch (e) { logErr('84ds:apply', e); } };
+  /* Entwurf übernehmen, bevor ein anderes Fenster aufgeht (sonst setzt das Schließen alles zurück) */
+  const commit = () => { saved = true; track('design', {frame: st.frame}); save(); };
+  const draw = () => {
+    const shells = own('shell'), lcds = own('lcd'), bgs = [...own('bg'), ...pbgList().map(b => ITEM[b.id]).filter(Boolean)];
+    const grid = (arr, cur, key) => `<div class="dsgrid">${arr.map(i => `<button type="button" class="dsit ${cur === i.id ? 'on' : ''}" data-ds="${key}" data-id="${i.id}" aria-pressed="${cur === i.id ? 'true' : 'false'}">${key === 'bg' && i.id.startsWith('bgf_') ? `<img src="${(pbgList().find(b => b.id === i.id) || {}).img}" alt="">` : icItem(i.id, 30)}<span>${esc(i.name)}</span></button>`).join('')}</div>`;
+    const sh0 = document.querySelector('#modalRoot .sheet'), sy = sh0 ? sh0.scrollTop : 0; const old = document.querySelector('#view #devprev, #modalRoot #devprev'); if (old) old.id = 'devprev0';
+    /* v3.344 (Andi): ab Update 3 dritter Knopf „PXY“ – Gehäuse und Hintergründe im PXY-Stil (67-pxy-design.js) */
+    const pxOk = typeof pxyUnlocked === 'function' && pxyUnlocked(), pxV = pxOk && dsView === 'pxy'; const fn = st.frame === 'console' ? 'Konsole' : 'Ei';
+    const segH = `<div class="field"><label>Gerät</label><div class="seg dsframe${pxOk ? ' dsf3' : ''}"><button data-dsf="egg" class="${!pxV && st.frame !== 'console' ? 'on' : ''}">Ei</button><button data-dsf="console" class="${!pxV && st.frame === 'console' ? 'on' : ''}">Konsole</button>${pxOk ? `<button data-dsf="pxy" class="${pxV ? 'on' : ''}">PXY</button>` : ''}</div></div>`;
+    const stkF = pxV ? 'PXY' : fn, stkN = (stkState()[pxV ? 'pxy' : stkFrame() === 'pxy' ? 'pxy' : st.frame === 'console' ? 'console' : 'egg'] || []).length;
+    const stkSec = dsFold('stk', 'Sticker', `<div class="dslinks"><button type="button" id="dsstk"><b>Sticker bekleben</b><small>${esc(stkF)} · ${stkN}/${stkMax()} beklebt · speichert dein Design</small></button><button type="button" id="dsshop"><b>Mehr im Shop</b><small>Gehäuse, Displays, Hintergründe</small></button></div>${typeof stkShopHtml === 'function' ? stkShopHtml() : ''}`, openSec === 'stk', `${stkVisible().filter(s => stkState().own[s.id]).length} gesammelt`);
+    const fwSec = typeof fwShopHtml === 'function' ? dsFold('fw', 'Pixel-Update', fwShopHtml().replace('<div class="panel fwshop">', '<div class="fwshop dsfw">'), openSec === 'fw' || !!(fwState().due && !fwState().ready), 'Pixel OS ' + fwOs(fwState().ver)) : '';
+    const footH = `<div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`;
+    const prCur = st.shellPrint === 'auto' ? shellPrintAuto('auto', st.shell) : (st.shellPrint || 'none');
+    const tile = (k, n, th) => `<button type="button" class="dspt ${prCur === k ? 'on' : ''}" data-dsp="${k}" aria-pressed="${prCur === k ? 'true' : 'false'}" aria-label="Gehäusemuster ${esc(n)}"><i style="${th ? `background-image:${shellPrintTheme(th).replace(/"/g, "'")}` : ''}">${th ? '' : '⊘'}</i><span>${esc(n)}</span></button>`;
+    const printH = `<div class="dsptgrid">${tile('none', 'Ohne', '')}${Object.entries(SHELL_THEMES).map(([k, v]) => tile(k, v.n, k)).join('')}</div>
+        <div class="field mt dspk"${prCur === 'none' ? ' hidden' : ''}><label>Wie kräftig?</label><div class="seg">${[['', 'Zart'], ['1', 'Deutlich']].map(([k, n]) => `<button class="${(st.shellPrintStrong ? '1' : '') === k ? 'on' : ''}" data-dspk="${k}">${n}</button>`).join('')}</div></div>`;
+    const bgName = (ITEM[st.bg] || {}).name || '';
+    const devH = `<div class="devprev dsprev" id="devprev"></div><p class="hint" style="margin-top:0">Übernommen wird erst mit <b>Speichern</b>.</p>${segH}
+      ${dsFold('shell', `Gehäuse <small class="muted">(nur ${fn})</small>`, grid(shells, st.shell, 'shell'), openSec ? openSec === 'shell' : true, '')}
+      ${dsFold('lcd', `Display <small class="muted">(nur ${fn})</small>`, grid(lcds, st.lcd, 'lcd'), openSec === 'lcd', '')}
+      ${dsFold('bg', `Display-Hintergrund <small class="muted">(für beide)</small>`, grid(bgs, st.bg, 'bg') + dsPbgHtml(), openSec === 'bg', bgName)}
+      ${dsFold('print', `Gehäusemuster <small class="muted">(nur ${fn})</small>`, printH, openSec === 'print', '')}
+      ${dsFold('sky', 'Außen-Hintergrund <small class="muted">(rund ums Gerät)</small>', `<div class="dssky">${pskySettingsHtml().replace('<label>Hintergrund Pixel-Ansicht</label>', '')}</div>`, openSec === 'sky', '')}
+      ${stkSec}${fwSec}${footH}`;
+    const body = openModal('Gerät & Design', pxV ? pxyDesignHtml(segH) + stkSec + fwSec + footH : devH, () => { if (!saved) { st.frame = orig.frame; st.shellBy = orig.shellBy; st.lcdBy = orig.lcdBy; st.bg = orig.bg; st.petSky = orig.sky; st.shellPrintBy = orig.shellPrintBy; st.shellPrintStrongBy = orig.shellPrintStrongBy; st.pxyShell = orig.pxyShell; st.pxyBg = orig.pxyBg; if (typeof pxyLookApply === 'function') pxyLookApply(); try { installFrameLooks(); } catch (e) { logErr('84ds:close', e); } apply(); } const o2 = document.getElementById('devprev0'); if (o2) o2.id = 'devprev'; });
+    body.closest('.sheet').classList.add('dssheet');
+    const prev = () => { const dp = $('#devprev', body); if (dp) devicePreview(dp); };
+    prev(); { const sh1 = body.closest('.sheet'); if (sh1 && sy) sh1.scrollTop = sy; }
+    if (openSec && !sy) { const sec = body.querySelector(`[data-dsfk="${openSec}"]`); if (sec) setTimeout(() => { try { const sh = body.closest('.sheet'), r = sec.getBoundingClientRect(), r0 = sh.getBoundingClientRect(), pv = body.querySelector('.dsprev'); sh.scrollTop += r.top - r0.top - (pv && getComputedStyle(pv).position === 'sticky' ? pv.offsetHeight : 0) - 8; } catch (e) { logErr('84ds:scroll', e); } }, 30); }
+    /* Auswahl an Ort und Stelle markieren, nicht neu aufbauen (F5: nichts springt) */
+    const mark = (sel, on) => body.querySelectorAll(sel).forEach(x => { const v = on(x); x.classList.toggle('on', v); if (x.hasAttribute('aria-pressed')) x.setAttribute('aria-pressed', v ? 'true' : 'false'); });
+    body.querySelectorAll('[data-dsf]').forEach(b => b.onclick = () => { if (b.dataset.dsf === 'pxy') dsView = 'pxy'; else { dsView = 'dev'; st.frame = b.dataset.dsf; } sfx('sel'); apply(); draw(); });
+    if (pxV) pxyDesignBind(body, draw);
+    body.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { const k = b.dataset.ds; st[k] = b.dataset.id; sfx('sel'); apply(); mark(`[data-ds="${k}"]`, x => x.dataset.id === st[k]); if (k === 'bg') { const s2 = body.querySelector('[data-dsfk="bg"] .dsfh small'); if (s2) s2.textContent = (ITEM[st.bg] || {}).name || ''; } prev(); });
+    body.querySelectorAll('[data-dsp]').forEach(b => b.onclick = () => { st.shellPrint = b.dataset.dsp; sfx('sel'); apply(); mark('[data-dsp]', x => x.dataset.dsp === st.shellPrint); const pk = body.querySelector('.dspk'); if (pk) pk.hidden = st.shellPrint === 'none'; prev(); });
+    body.querySelectorAll('[data-dspk]').forEach(b => b.onclick = () => { st.shellPrintStrong = !!b.dataset.dspk; sfx('sel'); apply(); mark('[data-dspk]', x => (x.dataset.dspk === '1') === !!st.shellPrintStrong); prev(); }); /* v3.251: Muster zart/deutlich */
+    $('#dsno', body).onclick = () => closeModal();
+    $('#dsok', body).onclick = () => { commit(); closeModal(); toast('Design gespeichert.'); };
+    $('#dsstk', body).onclick = () => { commit(); closeModal(); toast('Design gespeichert.'); setTimeout(() => stkEditStart(), 80); }; /* v3.263: Design wird vor dem Bekleben übernommen */
+    $('#dsshop', body).onclick = () => { commit(); closeModal(); S.ui.tab = 'shop'; S.ui.shopGrp = 'device'; save(); renderNav(); renderView(); window.scrollTo(0, 0); };
+    { const g = $('#stkgo', body); if (g) g.onclick = () => $('#dsstk', body).click(); }
+    /* Unterfenster: Sticker kaufen, eigene Sticker, eigene Fotos, Pixel-Update – vorher übernehmen, danach hierher zurück */
+    body.addEventListener('click', e => { const t = e.target.closest ? e.target : null; if (!t) return;
+      const sb = t.closest('[data-stkbuy]'); if (sb) { e.stopPropagation(); commit(); stkDetail(sb.dataset.stkbuy, 'design'); return; }
+      if (t.closest('[data-osadd]')) { e.stopPropagation(); commit(); window._osFromDesign = true; ownStkEditor(); return; }
+      const od = t.closest('[data-osdel]'); if (od) { e.stopPropagation(); if (!od.dataset.sure) return sureBox(od, 'Diesen eigenen Sticker löschen? Er verschwindet auch von deinen Geräten.', 'Ja, löschen'); commit(); ownStkDelete(od.dataset.osdel); designSheet('stk'); return; }
+      if (t.closest('[data-dspbgadd]')) { e.stopPropagation(); commit(); pbgEditor(null, 'design'); return; }
+      const pd = t.closest('[data-dspbgdel]'); if (pd) { e.stopPropagation(); if (!pd.dataset.sure) return sureBox(pd, 'Diesen Foto-Hintergrund löschen?', 'Ja, löschen'); commit(); pbgDelete(pd.dataset.dspbgdel, 'design'); return; }
+      if (t.closest('#fwshopbuy')) { e.stopPropagation(); commit(); fwBuy(); designSheet('fw'); return; }
+      if (t.closest('#fwshopgo')) { e.stopPropagation(); commit(); closeModal(); fwModal(); return; }
+    });
+  };
+  // st.shellBy/lcdBy sind Objekte – für die Vorschau Kopien bearbeiten, damit Abbrechen sauber zurücksetzt
+  st.shellBy = Object.assign({}, st.shellBy); st.lcdBy = Object.assign({}, st.lcdBy); st.shellPrintBy = Object.assign({}, st.shellPrintBy); st.shellPrintStrongBy = Object.assign({}, st.shellPrintStrongBy); try { installFrameLooks(); } catch (e) { logErr('84ds:init', e); } draw();
+}
 /* ================= EINSTELLUNGEN ================= */
 let verTaps = 0;
 let settingsSec = null;
 const SET_SECS = {'GERÄT': ['🎮', 'Gerät & Display', 'Rahmen, Gehäuse, Display-Farbe, Quest-Ansicht'], 'KLANG': ['🔊', 'Klang, Musik & Geräusche', 'Allgemein, Musik, Tasten, Pixelmonster-Geräusche'], 'ERINNERUNGEN': ['🔔', 'Erinnerungen', 'Quest- und Pixelmonster-Benachrichtigungen'], 'PIXELMONSTER': ['👾', 'Pixelmonster', 'Aussehen, Eigenleben, Sprechblasen, Morgenruhe, Draußen'], 'SCHLAF & TAG': ['😴', 'Schlaf & Tagesbeginn', 'Schlafenszeiten, Wochenende, wann ein neuer Tag beginnt'], 'PAUSE & SCHONUNG': ['🛟', 'Pause & Schonung', 'Normal, Schonmodus, Ruhemodus, Pause · Magische Bohne'], 'SENSOREN': ['📡', 'Sensoren & Daten', 'Schrittzähler, Health Connect, Wetter'], 'DATENSCHUTZ': ['🔒', 'Datenschutz', 'Tagebuch, Finanzen & Fotos mit Fingerabdruck schützen'], 'WIDGET': ['📱', 'Handy-Widget', 'Pixelmonster & Quests auf dem Startbildschirm'], 'BACKUP': ['💾', 'Backup', 'Automatisch sichern & wiederherstellen'], 'GEFAHRENZONE': ['⚠️', 'Zurücksetzen', 'Alles löschen und neu starten']};
 function devicePreview(box) {
   try { lcdPalette(); const cv = lcdSnapshot(); const url = cv.toDataURL();
-    box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><img src="${url}" alt="" style="width:100%;height:100%;image-rendering:pixelated;display:block"></div>`)}</div><small>VORSCHAU</small>`;
+    box.innerHTML = `<div class="dpscale">${deviceMarkup(S.settings.frame, shellVars(), S.settings.shell, `<div class="lcdbox"><img src="${url}" alt="" style="width:100%;height:100%;image-rendering:pixelated;display:block"></div>`, S.settings.frame === 'console' ? 'console' : 'egg')}</div><small>VORSCHAU</small>`;
     const sc = box.querySelector('.dpscale'), d = sc.firstElementChild; const k = 150 / d.offsetWidth; sc.style.transform = `scale(${k})`; box.style.paddingTop = S.settings.frame === 'console' ? '4px' : '16px';
     const fit = () => { const top = sc.getBoundingClientRect().top; let mb = 0; sc.querySelectorAll('*').forEach(el => { const r = el.getBoundingClientRect(); if (r.height) mb = Math.max(mb, r.bottom - top); }); sc.style.marginBottom = Math.ceil(mb - sc.offsetHeight + 6) + 'px'; }; fit(); requestAnimationFrame(fit);
   } catch (e) { box.remove(); }
@@ -31906,7 +32013,7 @@ function settingsModal() {
   const s = S.settings, n = s.notif; const owned = t => ITEMS.filter(i => i.type === t && S.owned[i.id]);
   const tog = (id, v, label, sub) => `<div class="item"><span class="grow">${label}${sub ? `<br><small class="muted">${sub}</small>` : ''}</span><button class="chk ${v ? 'on' : ''}" data-tog="${id}">${v ? '✓' : ''}</button></div>`;
   const body = openModal('Einstellungen', `
-   <div class="panel" style="margin:0 0 10px"><h3>GERÄT</h3><div class="devprev" id="devprev"></div><div class="stkset"><b>Sticker</b><small>Beklebe dein Ei und deine Konsole – jedes Gerät hat seine eigene Gestaltung.</small><button class="btn sm pri" id="setstk" style="width:100%;margin-top:6px">Sticker bekleben</button></div>${tog('bgTod', s.bgTod !== false, 'Hintergrund folgt der Tageszeit', 'Morgens rosa, abends orange, nachts dunkel mit Sternen – Fenster und Lampen leuchten')}${tog('bgMove', s.bgMove !== false, 'Bewegte Hintergründe', 'Wolken, Vögel, Schmetterlinge, Schnee, Blüten, Blasen und Sterne')}${tog('stkPixel', s.stkPixel === true, 'Sticker im Pixel-Look', 'Gezeichnete Sticker werden gepixelt, damit alles zum Pixelstil passt')}${tog('upgNotes', s.upgNotes !== false, 'Upgrade-Meldungen', 'Kurzer Hinweis, wenn ein Upgrade zum ersten Mal am Tag wirkt')}${tog('bgSeason', !!s.bgSeason, 'Hintergrund passt sich der Jahreszeit an', 'Im Winter Schnee auf allen Szenen, im Herbst Blätter, im Frühling Blüten')}
+   <div class="panel" style="margin:0 0 10px"><h3>GERÄT</h3><div class="devprev" id="devprev"></div><div class="stkset"><b>Sticker</b><small>Beklebe Ei, Konsole und PXY – jedes Gerät hat seine eigene Gestaltung. Sammlung und eigene Sticker: Gerät &amp; Design.</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn sm pri grow" id="setstk">Sticker bekleben</button><button class="btn sm grow" id="setstkshop">Sticker-Sammlung</button></div></div>${tog('bgTod', s.bgTod !== false, 'Hintergrund folgt der Tageszeit', 'Morgens rosa, abends orange, nachts dunkel mit Sternen – Fenster und Lampen leuchten')}${tog('bgMove', s.bgMove !== false, 'Bewegte Hintergründe', 'Wolken, Vögel, Schmetterlinge, Schnee, Blüten, Blasen und Sterne')}${tog('stkPixel', s.stkPixel === true, 'Sticker im Pixel-Look', 'Gezeichnete Sticker werden gepixelt, damit alles zum Pixelstil passt')}${tog('upgNotes', s.upgNotes !== false, 'Upgrade-Meldungen', 'Kurzer Hinweis, wenn ein Upgrade zum ersten Mal am Tag wirkt')}${tog('bgSeason', !!s.bgSeason, 'Hintergrund passt sich der Jahreszeit an', 'Im Winter Schnee auf allen Szenen, im Herbst Blätter, im Frühling Blüten')}
     <div class="field"><label>Bildschirmausrichtung</label><div class="seg">${['auto', 'portrait'].map(v => `<button data-orient="${v}" class="${s.orient === v ? 'on' : ''}">${v === 'auto' ? 'Auto (mit Querformat)' : 'Nur Hochformat'}</button>`).join('')}</div><small class="muted">Auto = Querformat auf Handys erlaubt. Nur Hochformat = App dreht sich nie.</small></div>
     <div class="field"><label>Quest-Ansicht</label><div class="seg">${[['pixel', 'Pixel'], ['clean', 'Clean']].map(([v, t]) => `<button data-qdesign="${v}" class="${(s.questDesign || 'pixel') === v ? 'on' : ''}" aria-pressed="${(s.questDesign || 'pixel') === v}">${t}</button>`).join('')}</div><small class="muted">Clean = ruhiger, heller Quest-Reiter mit normaler Schrift. Gleiche Quests und Belohnungen, nur ein anderes Aussehen.</small></div>
     ${pskySettingsHtml()}${tog('pxyGlare', s.pxyGlare !== false, '🎮 PXY: Glas spiegelt beim Neigen', 'Dezenter Lichtreflex auf dem PXY-Display, folgt der Neigung des Handys. Steht still bei „Animationen entfernen“.')}<button class="btn ok" id="sdesign" style="width:100%;margin:6px 0">Ei/Konsole, Gehäuse, Display &amp; Hintergrund ändern</button><p class="hint" style="margin-top:2px">Tipp: Das geht auch, wenn du das Gehäuse auf der Pixel-Seite kurz gedrückt hältst.</p>${tog('showUpg', s.showUpg !== false, 'Upgrades im Zimmer anzeigen', 'Zeigt Klee, Kristall, Napf, Nachtlicht, Sessel, Futterautomat, Erste-Hilfe-Kasten und Putzroboter im Pixel-Bild. Aus = nur das Bild verschwindet, die Wirkung bleibt immer aktiv. Einzeln ausblenden oder verschieben: Aussehen &amp; Outfit → Upgrades im Zimmer')}${tog('showNav', !!s.showNav, 'Android-Tasten unten anzeigen', 'Zurück, Home und Übersicht bleiben dauerhaft sichtbar und bedienbar – wie bei anderen Apps. Aus = Vollbild (Tasten per Wischen vom Rand)')}<div style="display:none"><div class="field"><label>Rahmen</label><div class="seg"><button data-frame="egg" class="${s.frame !== 'console' ? 'on' : ''}">Ei-Handheld</button><button data-frame="console" class="${s.frame === 'console' ? 'on' : ''}">Taschen-Konsole</button></div></div>
@@ -32041,7 +32148,7 @@ function settingsModal() {
     save(); settingsModal(); renderView();
   });
   
-  bindBackupPanel(body, settingsModal); { const a1 = body.querySelector('#setstk'); if (a1) a1.onclick = () => { closeModal(); stkEditStart(); }; const a2 = body.querySelector('#setstkshop'); if (a2) a2.onclick = () => { closeModal(); S.ui.tab = 'shop'; S.ui.shopGrp = 'sticker'; save(); renderNav(); renderView(); window.scrollTo(0, 0); }; } { const wa = body.querySelector('#wadd'); if (wa) wa.onclick = widgetAdd; const wd = body.querySelector('#wdiag'); if (wd) wd.onclick = () => widgetDiag(body.querySelector('#wdiagout')); }
+  bindBackupPanel(body, settingsModal); { const a1 = body.querySelector('#setstk'); if (a1) a1.onclick = () => { closeModal(); stkEditStart(); }; const a2 = body.querySelector('#setstkshop'); if (a2) a2.onclick = () => { closeModal(); setTimeout(() => designSheet('stk'), 60); }; /* v3.348: Sticker stehen in Gerät & Design */ } { const wa = body.querySelector('#wadd'); if (wa) wa.onclick = widgetAdd; const wd = body.querySelector('#wdiag'); if (wd) wd.onclick = () => widgetDiag(body.querySelector('#wdiagout')); }
   $('#sreset').onclick = () => hardResetModal();
   // Gliederung: Übersicht mit Unterseiten statt einer langen Liste
   const panels = [...body.children].filter(el => el.classList.contains('panel'));

@@ -75,7 +75,7 @@ test('v3.187 Schritt 3: Shop-Feld, Rucksack, Erfolge, FAQ – Datenträger ist k
   assert.match(src, /function fwShopHtml\(\)/); assert.match(src, /function fwBagHtml\(\)/);
   ['fw1', 'fw5', 'fwclean', 'fwcure'].forEach(id => assert.match(src, new RegExp("\\['" + id + "'")));
   assert.match(src, /FAQ\.push\(\['Was ist das Pixel-Update/);
-  assert.match(read('src/js/80-view-shop.js'), /grp === 'device' && typeof fwShopHtml === 'function'/);
+  assert.match(read('src/js/84-geraet-design.js'), /typeof fwShopHtml === 'function' \? dsFold\('fw', 'Pixel-Update'/); // v3.348 (F3): Pixel-Update steht in Gerät & Design
   assert.match(read('src/js/81-view-more.js'), /typeof fwBagHtml === 'function' \? fwBagHtml\(\)/);
   assert.ok(!/ITEMS\.push|I\(\{/.test(src), 'kein Eintrag in ITEMS');
   const walk = read('src/js/65-welt-ausflug.js'); ['door1', 'door10', 'golf1', 'rope10'].forEach(id => assert.match(walk, new RegExp("\\['" + id + "'")));

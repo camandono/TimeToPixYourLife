@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.348: Welle 1 – Shop mit Obergruppen; Gerät & Design klappbar mit eigenen Fotos, Sticker-Sammlung und Pixel-Update; Sticker auch auf der PXY; glatte eigene Sticker.
 - v3.347: Welle 0 – Pixelmon-Namen vereinheitlicht: Pilz, Kristall, Baum, Roboter, Fuchs.
 
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)

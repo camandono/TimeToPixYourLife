@@ -68,7 +68,7 @@ test('Migration v10 legt pxyShell/pxyBg an', async () => {
   const a = await app(3);
   const r = J(a, `(() => { const st = {settings: {}}; MIGRATIONS.find(m => m.v === 10).run(st); return st.settings; })()`);
   assert.deepEqual(r, {pxyShell: 'graphit', pxyBg: 'none'});
-  assert.equal(J(a, 'SCHEMA_V'), 10);
+  assert.ok(J(a, 'SCHEMA_V') >= 10); // v3.348: Schema 11 (Sticker PXY)
 });
 
 test('Clean-Quests: Fenster „Neue Quest“ und „Favoriten“ im Clean-Stil, andere Fenster nicht', async () => {

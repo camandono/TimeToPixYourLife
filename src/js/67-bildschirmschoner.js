@@ -50,7 +50,7 @@ function saverSysBars(hide) {
   } catch (e) { logErr('67:bars', e); }
 }
 function saverStart() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Gerät & Design → Pixel-Update.'); }
   if (saverActive()) return;
   if (!saverLoad()) return toast('Der Bildschirmschoner konnte nicht geladen werden.', 3500);
   const c = saverCfg(), sp = SAVER_SPEEDS.find(x => x[0] === c.speed) || SAVER_SPEEDS[1];
@@ -88,7 +88,7 @@ function saverStart() {
 }
 
 function saverModal() {
-  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Shop → Gerät.'); }
+  if (!saverUnlocked()) { sfx('no'); return toast('🔒 Der Bildschirmschoner kommt mit dem ersten Pixel-Update (Pixel OS 1.0) – Gerät & Design → Pixel-Update.'); }
   const c = saverCfg();
   // 3 gespeicherte Presets laden
   const presets = (S.settings.saverPresets && Array.isArray(S.settings.saverPresets)) ? S.settings.saverPresets : ['', '', ''];

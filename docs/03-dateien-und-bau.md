@@ -251,6 +251,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `81-view-more.js` | VIEW: MEHR |
 | `82-look-editor.js` | AUSSEHEN & OUTFIT |
 | `83-views-stats-diary-money-trophies.js` | STATISTIK & VERLAUF |
+| `84-geraet-design.js` | v3.348: Gerät & Design (`designSheet`, klappbare Bereiche `dsFold`, eigene Fotos `dsPbgHtml`, Sticker-Sammlung, Pixel-Update) – vorher in `74-patches-v3.33-v3.50.js` |
 | `84-view-settings.js` | EINSTELLUNGEN |
 | `85-view-games.js` | SPIELE: `startGame`, `gameResult`, `setupGameCanvas` (Pixel-Regen liegt seit v3.316 in `85-spiele-regen.js`) |
 | `85-spiele-kern.js` | v3.315: SPIEL-KERN für alle Minispiele: Sitzung (`gkBegin`/`gkEnd`, `gkNext` statt `requestAnimationFrame`, Doppelstart-Sperre), Bereit-/Pause-Schicht (`gkPause`/`gkResume`, Auto-Pause im Hintergrund), Statistik `S.gameStats` und Medaillen Bronze/Silber/Gold (`GAME_META`, `gkRecord`) |
@@ -315,6 +316,7 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `69-retro-pc-intro.css` | Intro Kapitel 0 (v3.324): `#rpc.intro`, VM-Fenster `.ivm` (seit v3.325 auch vom Updater genutzt), Segment-Balken, Start-Knopf, Zoom `.izoom`, Phosphor-Blitz `#introflash`, Kurzfassung `.ifade` |
 | `67-pxy-look.css` | PXY-Look (v3.344): `body.pxypet` – ganzer Pixel-Reiter dunkel, Systemschrift, runde Flächen; Vorschau/Kacheln des PXY-Bereichs in „Gerät & Design“ (`.pxydsprev`, `.dsf3`) |
 | `67-pxy-modus.css` | PXY-Modus (v3.336): `body.pxymode` – Gerät als moderne PXY, CD-Regal-Nav (v3.337 echte CDs mit Glanz/Glitzer), `.pxybar`, `.pxyboot`, `.pxyfold`, `body.pxyin`, v3.338 `.pxyroom` |
+| `68-geraet-design.css` | Gerät & Design (v3.348): klappbare Bereiche `.dsfold`, eigene Fotos `.dspbg`, Shop-Obergruppen `.shopsup`, Hinweis-Karte `.shopds` |
 | `66-holzpferd.css` | Holzpferd (v3.335): `.hrs` (Wippen, Wegspringen `.hop`, Fund `.got`), still bei reduzierter Bewegung |
 | `69-retro-pc-logbuch.css` | Logbuch (v3.333): `.logm-wrap`, `.loglist`, `.logrow`, Bericht-Karte `.logbuild`; v3.334 Desktop-Karte `.rbuild` |
 | `69-retro-pc-updater.css` | Updater + Update-Szenen (v3.325): `#rpc.updbusy`, `#updskip`, rotes `!` (`.rdue`), Updater-Schirm `.updm`, Diskette am Laufwerk `.upddisk`, Laufwerkslampe, Schoner-Szene `.updsv`, Wiedergabe `.reprow`, Kopf-Hinweis `.updfndue` |

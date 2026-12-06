@@ -4,6 +4,16 @@
 
 ---
 
+## v3.348 – Welle 1: Shop und Gerät & Design (06.12.2026)
+
+- **Shop = reiner Shop (F8):** drei Obergruppen über den Bereichen: **Pixelmon** (Essen, Spielzeug, Outfit, Spezial), **Zuhause & Gerät** (Zuhause, Deko, Upgrades, Gerät), **Belohnungen**. Der zuletzt gewählte Bereich je Obergruppe bleibt (`S.ui.shopLast`). In „Zuhause“ und „Gerät“ führt eine Karte nach Gerät & Design.
+- **Gerät & Design neu (F2–F5):** eigene Datei `84-geraet-design.js` (vorher in `74-…`). Alle Bereiche klappbar (`dsFold`), klappen an Ort und Stelle; Auswahl markiert nur um – das Fenster wird nicht neu aufgebaut und springt nicht. Reihenfolge: Gehäuse, Display, Display-Hintergrund (direkt darunter **Eigene Fotos** mit „+ Foto“/Löschen), Gehäusemuster, Außen-Hintergrund, **Sticker** (Überschrift, „Sticker bekleben“, „Mehr im Shop“, eigene Sticker, Sammlung), **Pixel-Update** ganz unten. Wer in ein Unterfenster geht (Sticker kaufen, Foto, Update), übernimmt vorher den Entwurf und kommt danach an dieselbe Stelle zurück. Querformat: Vorschau scrollt mit.
+- **Sticker-Kategorien klappbar (F6):** in Gerät & Design und im Sticker-Fenster.
+- **Sticker auf der PXY (F7):** eigene Gestaltung je Gerät (Ei, Konsole, PXY; `S.stk.pxy`, Migration v11). Im PXY-Modus zeigt die Bearbeiten-Leiste „PXY“, im PXY-Bereich von Gerät & Design gibt es „Sticker bekleben“. Die PXY blendete Sticker vorher per CSS aus.
+- **Eigene Sticker (F7):** glatter weißer Rand aus der glatten Form (128 px statt 64 px, weiche Kante, leichter Schatten), „Pixel-Look“ verpixelt nur noch das Motiv und ist standardmäßig aus. Das Bild lässt sich jetzt mit dem Finger verschieben (vorher nur Zoom).
+- **Eigener Hintergrund (F1):** im Browser (auch mit Touch) einwandfrei – Ursache auf dem Handy noch offen, siehe Abgabe.
+- Texte/FAQ: Wege „Shop → Sticker/Gerät“ zeigen auf Gerät & Design. Test: `tests/geraet-design.test.js` (5 Tests).
+
 ## v3.347 – Welle 0: Namen der Pixelmon vereinheitlicht (06.12.2026)
 
 - **Namen (E1):** Pilzwesen heißt jetzt **Pilz**, Kristallwesen **Kristall**, Baumwesen **Baum**, Mega-Roboter **Roboter**, Mondfuchs **Fuchs** – in Einrichtung, Kopfleiste, Legenden-Texten, 3DPX-Betrachter (`DPX_LINES`), Pixel Racing/Runner (Fahrernamen) und Doku. Interne Schlüssel (`spross`, `kristall`, `baum`, `robo`, `fuchs`) bleiben.
