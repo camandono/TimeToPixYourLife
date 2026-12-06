@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.355 – Welle 5 Schritt 2
+
+Neue Dateien `61-kampfschule.js` (ATK_CATS, ATK_NAMES, atkState/atkOpen/atkOutOk/atkCode, Oberfläche ksRender/ksPick/ksKey/ksResult, Bühne ksStage, atkPotion) und `65-welt-zerstoerung-lernen.js` (CZ_DO heilregen/aura/flammenwand/dornen, czHealAround). Die alte Trick-Schule (TRICKS, trickPick … trickButtons) ist aus 61-training-cuddle.js entfernt; `trickIdlePool` nutzt jetzt gelernte Attacken. `czNextAct` nimmt die Größen aus `CZ_SIZE` (keine Kopie mehr) und filtert den Pool mit `atkOutOk`, ebenso der Ersatz-Versuch und `btEntries`. Migration 12 legt die neuen Felder an. PXI-Symbole bomb, sword, drop ergänzt.
+
 ### v3.354 – Welle 5 Schritt 1
 
 `MANNERS` in 61-training-cuddle.js neu (24 Einträge), `MN_GOOD` wird aus `a === 'lob'` abgeleitet. `mannersToday` löscht `manners.live`, wenn die ID nicht mehr existiert. `discModal` setzt `S.ui.discTab` bei jedem Öffnen auf `tricks` (oder `manners` bei wartendem Moment). Die Kampfschule zeigt noch die alten Tricks, die Attacken kommen in Schritt 2.

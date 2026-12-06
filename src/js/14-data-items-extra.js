@@ -264,7 +264,7 @@ T('spielfernrohr', 'Fernrohr', 100, 'scope', ['#c98a4a'], {f: 22, d: 4}, 'Sterne
  ['trainingsmatte', 'Trainingsmatte', 260, 'mat', ['#3fa9ff', '#ffcf3f'], 'Training kostet ein Drittel weniger Energie.', 'pflege'],
  ['traumfaenger', 'Traumfänger', 320, 'dreamcatcher', ['#c98a4a', '#9b6bff', '#ff8fd0'], 'Nickerchen am Tag laden doppelt so viel Energie.', 'pflege'], /* v3.249: nicht mehr dasselbe wie der Massage-Sessel */
  ['kuehlschrank', 'Kühlschrank', 600, 'fridge', ['#e8f0ff'], 'Jeden Tag liegt ein zufälliger Snack im Rucksack.', 'pflege'],
- ['trickpfeife', 'Trick-Pfeife', 240, 'whistle', ['#c9c9d9', '#8f8fa3', '#5ce1e6'], 'Tricks klappen 10 % öfter beim Üben.', 'pflege'],
+ ['trickpfeife', 'Kampf-Pfeife', 240, 'whistle', ['#c9c9d9', '#8f8fa3', '#5ce1e6'], 'Attacken lernen sich in der Kampfschule schneller.', 'pflege'],
  ['muenzmagnet', 'Münz-Magnet', 700, 'magnet', ['#e83a3a', '#c9c9d9'], '+5 % Münzen aus allen Quellen.', 'bonus'],
  ['gluecksmuenze', 'Glücksmünze', 450, 'coin2', ['#ffcf3f'], 'Die tägliche Glückstruhe enthält 50 % mehr Münzen.', 'bonus'],
  ['schrittmedaille', 'Schritt-Medaille', 300, 'coin2', ['#58d26b'], 'Doppelte Belohnung, wenn du dein Schrittziel schaffst.', 'bonus'],
@@ -285,7 +285,7 @@ T('spielfernrohr', 'Fernrohr', 100, 'scope', ['#c98a4a'], {f: 22, d: 4}, 'Sterne
  ['wunderduenger', 'Wunder-Dünger', 90, 'potion', ['#3fb950', '#fff', '#a0623a'], 'Alle Pflanzen im Garten sind sofort erntereif.'],
  ['samenpaket', 'Samenpaket', 50, 'seedbag', ['#e8c078', '#3fb950'], '3 zufällige Samen für deinen Garten.'],
  ['teleportstein', 'Teleport-Stein', 70, 'crystal', ['#7ae0ff'], 'Holt dein Pixelmonster sofort vom Ausflug zurück – mit Beute.'],
- ['tricktrank', 'Trick-Trank', 85, 'potion', ['#ff8fd0', '#fff', '#9b6bff'], 'Alle freigeschalteten Tricks +25 % Übung.'],
+ ['tricktrank', 'Kampf-Trank', 85, 'potion', ['#ff8fd0', '#fff', '#9b6bff'], 'Alle lernbaren Attacken +25 % Übung.'],
  ['xpbonbon', 'XP-Bonbon', 50, 'candy', ['#5ce1e6', '#9b6bff'], '+150 XP.'],
  ['farbtrank', 'Regenbogen-Trank', 65, 'potion', ['#ff3d3d', '#fff', '#3fa9ff'], 'Gibt deinem Pixelmonster eine zufällige neue Körperfarbe.'],
  ['grossheiltrank', 'Großer Heiltrank', 90, 'potion', ['#e83a3a', '#fff', '#ffcf3f'], 'Heilt jede Krankheit, Gesundheit voll.'],

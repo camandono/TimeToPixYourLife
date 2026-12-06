@@ -1,131 +1,4 @@
-/* ================= ERZIEHEN: BENIMM-MOMENTE & TRICK-SCHULE (v3.92) ================= */
-// Dein Pixelmonster lernt Kommandos. Jedes richtig ausgeführte Kommando bringt Übung – bei 100 % sitzt der Trick.
-const TRICKS = [
-  {id: 'sitz', n: 'Sitz!', ic: '🪑', code: ['A', 'A'], d: 'Setzt sich brav hin'},
-  {id: 'pfote', n: 'Pfote!', ic: '🖐️', code: ['B', 'A'], d: 'Gibt dir die Pfote'},
-  {id: 'huepf', n: 'Hüpf!', ic: '⤴️', code: ['C', 'C', 'A'], d: 'Macht einen Riesensprung'},
-  {id: 'rolle', n: 'Rolle!', ic: '🔄', code: ['A', 'C', 'B'], d: 'Rollt sich einmal um sich selbst'},
-  {id: 'tanz', n: 'Tanz!', ic: '🕺', code: ['B', 'C', 'B', 'C'], d: 'Legt eine Disco-Einlage hin'},
-  {id: 'peng', n: 'Peng!', ic: '💥', code: ['C', 'A', 'A', 'B'], d: 'Stellt sich tot – Oscar-reif'},
-  {id: 'verbeug', n: 'Verbeugung!', ic: '🎩', code: ['A', 'B', 'C', 'B', 'A'], d: 'Verbeugt sich wie ein Gentleman'},
-  {id: 'kreisel', n: 'Kreisel!', ic: '🌀', code: ['C', 'B', 'A', 'C', 'B', 'A'], d: 'Dreht sich dreimal wie ein Kreisel'},
-];
-const TRICK_MS = 1900;
-function trickState(p) { p.tricks = p.tricks || {}; TRICKS.forEach(t => { if (p.tricks[t.id] == null) p.tricks[t.id] = 0; }); return p.tricks; }
-const trickOpen = (p, i) => i === 0 || trickState(p)[TRICKS[i - 1].id] >= 100;
-const trickLearned = p => TRICKS.filter(t => trickState(p)[t.id] >= 100).map(t => t.id);
-// Pose eines Tricks zum Zeitpunkt a (0..1)
-function trickPose(id, a, g) {
-  const o = {dx: 0, dy: 0, rot: 0, squash: 0, armsUp: false, mood: 'happy', lie: false};
-  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-  switch (id) {
-    case 'sitz': o.squash = a > .15 && a < .9 ? 1 : 0; o.dy = a > .15 && a < .9 ? 2 : 0; o.mood = 'happy'; break;
-    case 'pfote': o.armsUp = a > .2 && a < .85 && Math.floor(a * 14) % 2 === 0; o.dx = a > .2 && a < .85 ? 2 : 0; break;
-    case 'huepf': { const h = a < .7 ? Math.sin(a / .7 * Math.PI) : 0; o.dy = -Math.round(h * 16); o.armsUp = h > .2; o.squash = a < .08 || (a > .7 && a < .8) ? 1 : 0; break; }
-    case 'rolle': o.rot = a > .1 && a < .8 ? ease((a - .1) / .7) * Math.PI * 2 : 0; o.dx = a > .1 && a < .8 ? Math.round(Math.sin((a - .1) / .7 * Math.PI) * 6) : 0; break;
-    case 'tanz': o.dx = Math.round(Math.sin(a * 20) * 3); o.armsUp = Math.floor(a * 10) % 2 === 0; o.dy = -(Math.floor(a * 10) % 2); break;
-    case 'peng': o.rot = a > .2 && a < .8 ? Math.min(1, (a - .2) * 8) * Math.PI / 2 : a >= .8 ? Math.max(0, 1 - (a - .8) * 8) * Math.PI / 2 : 0; o.lie = a > .2 && a < .85; o.mood = a > .3 && a < .8 ? 'sleep' : 'happy'; break;
-    case 'verbeug': o.rot = a > .2 && a < .75 ? -Math.sin((a - .2) / .55 * Math.PI) * .55 : 0; o.armsUp = a > .75; break;
-    case 'kreisel': o.flip = Math.floor(a * 18) % 2 === 1 && a < .85; o.dy = -Math.round(Math.abs(Math.sin(a * Math.PI * 3)) * 3); o.armsUp = true; break;
-  }
-  return o;
-}
-let _ts = null; // laufende Trick-Bühne
-function trickStage(cv) {
-  const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const p = S.pet; const g = speciesGeo(p.stage, p.line);
-  const draw = () => {
-    if (!cv.isConnected) { _ts = null; return; }
-    const st = _ts; const t = now(); const old = LCD_MODE; LCD_MODE = false; const f = Math.floor(t / 120);
-    // Hintergrund: Trainingsplatz
-    R(ctx, 0, 0, 80, 56, '#9fe0ff'); R(ctx, 0, 0, 80, 6, '#bfeaff');
-    const cx = (f >> 1) % 100 - 10; R(ctx, cx, 6, 8, 2, '#ffffff'); R(ctx, cx + 2, 5, 4, 1, '#ffffff'); R(ctx, (cx + 52) % 100 - 10, 11, 6, 2, '#ffffff');
-    R(ctx, 0, 34, 80, 22, '#7ad97a'); for (let x = 0; x < 80; x += 3) P(ctx, x + (x % 2), 34, '#5cc45c'); R(ctx, 0, 46, 80, 10, '#6acb6a');
-    for (let x = 2; x < 80; x += 8) { R(ctx, x, 26, 2, 9, '#c98a54'); } R(ctx, 0, 28, 80, 1, '#e0a86a'); R(ctx, 0, 31, 80, 1, '#e0a86a');
-    R(ctx, 4, 12, 18, 12, '#5e3a1e'); R(ctx, 5, 13, 16, 10, '#2f6a4a'); stxt(ctx, 'ABC', 6, 15, '#ffffff'); R(ctx, 12, 24, 2, 10, '#5e3a1e');
-    [[64, 40], [72, 44]].forEach(([x, y]) => { R(ctx, x, y, 5, 1, '#ff8a00'); R(ctx, x + 1, y - 2, 3, 2, '#ff8a00'); R(ctx, x + 2, y - 4, 1, 2, '#ff8a00'); R(ctx, x + 1, y - 2, 3, 1, '#ffffff'); });
-    // Pixelmonster
-    let a = st && st.t0 ? (t - st.t0) / TRICK_MS : 1; if (a > 1) a = 1;
-    const pose = st && st.t0 && a < 1 ? trickPose(st.shown, a, g) : {dx: 0, dy: 0, rot: 0, squash: 0, armsUp: false, mood: st && st.res === 'ok' && t - st.t0 < TRICK_MS + 1600 ? 'happy' : 'happy'};
-    const ox = 34 + pose.dx; let oy = 48 - g.bottom + pose.dy; if (oy + g.top < 1) oy = 1 - g.top; const cy = oy + (g.top + g.bottom) / 2;
-    const idleBob = !st || !st.t0 || a >= 1 ? (f % 8 < 4 ? 0 : 1) : 0;
-    ctx.save(); ctx.translate(ox, cy + idleBob); if (pose.rot) ctx.rotate(pose.rot); if (pose.flip) ctx.scale(-1, 1);
-    drawPetCached(ctx, p.line, p.stage, {mood: pose.mood, shiny: p.shiny, blink: f % 30 === 0, frame: f, squash: pose.squash, armsUp: pose.armsUp, step: false, look: p.look}, p.equip, 0, oy - cy);
-    ctx.restore();
-    if (pose.lie && Math.floor(t / 300) % 2) stxt(ctx, 'x', ox + g.rx + 2, cy - 6, '#1a1030');
-    // Trainer-Hand mit Leckerli
-    if (st && st.t0 && t - st.t0 < TRICK_MS + 1400) {
-      const ht = t - st.t0; const hx = ht < 300 ? 80 - ht / 300 * 16 : 64; R(ctx, hx, 20, 10, 6, '#ffd2a8'); R(ctx, hx - 3, 21, 4, 2, '#ffd2a8'); R(ctx, hx, 26, 10, 1, '#d9a27a'); R(ctx, hx + 9, 19, 3, 9, '#3fa9ff');
-      if (!(st.res === 'ok' && ht > TRICK_MS)) { R(ctx, hx - 5, 18, 4, 3, '#c98a54'); P(ctx, hx - 4, 19, '#7a4a2a'); P(ctx, hx - 2, 18, '#7a4a2a'); }
-      // Sprechblase mit Kommando
-      if (ht > TRICK_MS) { // Ergebnis
-        const r = ht - TRICK_MS;
-        if (st.res === 'ok') { const k = Math.min(1, r / 400); P(ctx, Math.round(hx - 4 - k * (hx - 4 - ox)), Math.round(19 + k * (oy + g.eyeY + 3 - 19)), '#c98a54'); for (let i = 0; i < 3; i++) if ((f + i) % 4 < 3) drawMiniHeart(ctx, ox - 10 + i * 9, oy + g.top - 6 - ((r / 120 + i * 3) % 8)); }
-        else { R(ctx, ox + g.rx, oy + g.top - 9, 7, 8, '#ffffff'); R(ctx, ox + g.rx - 1, oy + g.top - 8, 1, 6, '#8a80a0'); R(ctx, ox + g.rx + 7, oy + g.top - 8, 1, 6, '#8a80a0'); stxt(ctx, '?', ox + g.rx + 2, oy + g.top - 8, '#7a4ad0'); }
-      }
-    }
-    if (st && st.party && t - st.party < 2500) for (let i = 0; i < 18; i++) P(ctx, (i * 37 + 7) % 80, ((t - st.party) / 30 * (1 + i % 3) + i * 11) % 56, ['#ff5ca8', '#ffcf3f', '#5ce1e6', '#58d26b'][i % 4]);
-    LCD_MODE = old; requestAnimationFrame(draw);
-  };
-  _ts = _ts || {}; requestAnimationFrame(draw);
-}
-// --- Kampfschule (bis v3.353 Trick-Schule): Jeder Trick hat einen Kommando-Code aus A/B/C. Erst mit Spickzettel, dann kurz gezeigt, dann auswendig. ---
-const trickHintMode = v => v < 34 ? 'show' : v < 67 ? 'flash' : 'none';
-const codeHtml = (code, hide) => code.map(c => `<i class="kc kc${c} ${hide ? 'hid' : ''}">${hide ? '?' : c}</i>`).join('');
-let _tk = null; // laufende Eingabe {id, input:[], demo}
-function trickPick(id) {
-  const p = S.pet; const T = trickState(p); const v = Math.min(100, T[id]); const tr = TRICKS.find(t => t.id === id); if (!tr) return;
-  const demo = !!S.ui.trickShow; _tk = {id, input: [], demo};
-  const mode = demo ? 'none' : trickHintMode(v);
-  const box = $('#tkcode'); if (box) { box.innerHTML = `<b class="tkname">${tr.n}</b><span class="tkcode">${codeHtml(tr.code, mode === 'none')}</span><span class="tkin" id="tkin">${tr.code.map(() => '<i></i>').join('')}</span>`; }
-  if (mode === 'flash') setTimeout(() => { if (_tk && _tk.id === id && !_tk.input.length) document.querySelectorAll('.tkcode .kc').forEach(e => { e.classList.add('hid'); e.textContent = '?'; }); }, 1600);
-  const msg = $('#trmsg'); if (msg) msg.innerHTML = demo ? `🎭 Gib den Code für <b>${tr.n}</b> ein – aus dem Kopf!` : mode === 'show' ? `Drück die Knöpfe in dieser Reihenfolge: <b>${tr.code.join(' · ')}</b>` : mode === 'flash' ? 'Gut merken – der Code verschwindet gleich!' : `Jetzt aus dem Kopf: Wie geht <b>${tr.n}</b>?`;
-  document.querySelectorAll('.trbtn').forEach(b => b.classList.toggle('sel', b.dataset.tr === id)); sfx('sel');
-}
-function trickKey(k) {
-  const p = S.pet; if (!needAlive()) return; if (_ts && _ts.t0 && now() - _ts.t0 < TRICK_MS + 200) return;
-  const freeplay = !_tk; if (freeplay) { if (!S.ui.trickShow) return toast('Wähle zuerst einen Trick aus der Liste.'); _tk = {id: null, input: [], demo: true}; }
-  if (!_tk.demo) { if (p.sleeping || p.lightOff) return toast('Pssst – es schläft gerade.'); if (p.st.energy < 5) return toast('Zu müde zum Üben. Lass es erst ausruhen.'); }
-  _tk.input.push(k); sfx('pet');
-  const pips = $('#tkin'); if (pips) pips.innerHTML = (_tk.id ? TRICKS.find(t => t.id === _tk.id).code : _tk.input).map((_, i) => `<i class="${_tk.input[i] ? 'kc kc' + _tk.input[i] : ''}">${_tk.input[i] || ''}</i>`).join('');
-  if (_tk.id) { const code = TRICKS.find(t => t.id === _tk.id).code, i = _tk.input.length - 1;
-    if (_tk.input[i] !== code[i]) return trickResult(false);
-    if (_tk.input.length === code.length) return trickResult(true);
-  } else { // Vorführ-Modus ohne Auswahl: passt die Eingabe zu einem gelernten Trick?
-    const learned = TRICKS.filter(t => trickState(p)[t.id] >= 100); const hit = learned.find(t => t.code.join('') === _tk.input.join(''));
-    if (hit) { _tk.id = hit.id; return trickResult(true); }
-    if (!learned.some(t => t.code.join('').startsWith(_tk.input.join('')))) { _tk = null; const m = $('#trmsg'); if (m) m.innerHTML = '🤷 Diesen Code kennt es nicht. Nochmal!'; sfx('no'); trickButtons(); }
-  }
-}
-function trickResult(ok) {
-  const p = S.pet; const T = trickState(p); const id = _tk.id; const tr = TRICKS.find(t => t.id === id); const demo = _tk.demo; const i = TRICKS.indexOf(tr);
-  const shown = ok ? id : pick(TRICKS.filter(t => t.id !== id)).id;
-  if (!demo) p.st.energy = clamp(p.st.energy - 3, 0, 100);
-  _ts = Object.assign(_ts || {}, {t0: now(), shown, res: ok ? 'ok' : 'no', id});
-  const bub = $('#trbub'); if (bub) { bub.textContent = tr.n; bub.classList.add('on'); setTimeout(() => bub.classList.remove('on'), TRICK_MS * .6); }
-  _tk = null;
-  setTimeout(() => {
-    const msg = $('#trmsg'); let txt = '';
-    if (demo && ok) { p.st.fun = clamp(p.st.fun + 2, 0, 100); txt = `👏 ${esc(p.name)} zeigt stolz: <b>${tr.n}</b>`; sfx('pet'); }
-    else if (ok) {
-      const before = T[id], mode = trickHintMode(before); const base = mode === 'show' ? 14 : mode === 'flash' ? 18 : 24;
-      const gain = before >= 100 ? 0 : Math.min(100 - before, base + Math.floor(p.st.discipline / 12) + (upgUse('trickpfeife') ? 4 : 0)); T[id] = before + gain;
-      p.st.discipline = clamp(p.st.discipline + 3, 0, 100); p.st.fun = clamp(p.st.fun + 2, 0, 100); careXP(1); sfx('ok');
-      if (before < 100 && T[id] >= 100) { addCoins(15); S.stats.tricks = (S.stats.tricks || 0) + 1; _ts.party = now(); sfx('fanfare'); track('trick', {name: tr.n}); txt = `🎓 <b>Trick gelernt: ${tr.n}</b> +15 Münzen! ${esc(p.name)} zeigt ihn jetzt auch mal von allein.${TRICKS[i + 1] ? ` Neu freigeschaltet: <b>${TRICKS[i + 1].n}</b>` : ''}`; }
-      else if (gain) { const nm = trickHintMode(T[id]); txt = `✓ Richtig! <b>${tr.n}</b> +${gain} % · Disziplin +3${nm !== mode ? (nm === 'flash' ? '<br><small>Ab jetzt siehst du den Code nur noch kurz.</small>' : '<br><small>Ab jetzt ohne Spickzettel – aus dem Kopf!</small>') : ''}`; }
-      else txt = '✓ Perfekt – den Trick kann es schon.';
-    } else { const w = TRICKS.find(t => t.id === shown); txt = demo ? `🤔 Falscher Code – es macht <b>${w.n}</b>. Nochmal!` : `🤔 Falscher Knopf – es macht <b>${w.n}</b> statt <b>${tr.n}</b>. Schau dir den Code nochmal an.`; sfx('no'); if (!demo) p.st.discipline = clamp(p.st.discipline + 1, 0, 100); }
-    track('disc', {kind: 'trick', trick: id, ok: ok ? 1 : 0}); save();
-    if (msg) msg.innerHTML = txt; trickButtons(); discMeter();
-  }, TRICK_MS);
-}
-function trickButtons() {
-  const box = $('#trbtns'); if (!box) return; const p = S.pet; const T = trickState(p);
-  box.innerHTML = TRICKS.map((t, i) => { const open = trickOpen(p, i), v = Math.min(100, T[t.id]), md = trickHintMode(v);
-    return `<button class="trbtn ${v >= 100 ? 'done' : ''}" data-tr="${t.id}" ${open ? '' : 'disabled'}><b>${open ? t.n : '???'}</b><span class="tkmini">${open ? codeHtml(t.code, v >= 34) : codeHtml(t.code.map(() => ''), true)}</span><i><i style="width:${v}%"></i></i><small>${!open ? 'erst vorherigen lernen' : v >= 100 ? 'gelernt ★' : `${v} % · ${md === 'show' ? 'mit Spickzettel' : md === 'flash' ? 'Code kurz sehen' : 'aus dem Kopf'}`}</small></button>`; }).join('');
-  box.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => trickPick(b.dataset.tr));
-  const cb = $('#tkcode'); if (cb && !_tk) cb.innerHTML = `<b class="tkname">${S.ui.trickShow ? 'VORFÜHRUNG' : 'KOMMANDO'}</b><span class="tkhint">${S.ui.trickShow ? 'Code eintippen – oder Trick wählen' : 'Wähle unten einen Trick'}</span>`;
-}
-
+/* ================= ERZIEHEN: BENIMM-MOMENTE (v3.92) & KAMPFSCHULE (v3.355, 61-kampfschule.js) ================= */
 // --- Benimm-Momente: 3 Alltagssituationen pro Tag, du entscheidest, wie du reagierst ---
 const DISC_ACTS = {lob: ['Loben', '#58d26b'], erm: ['Ermahnen', '#ff5c5c'], abl: ['Ablenken', '#5ce1e6'], ign: ['Ignorieren', '#b8a8e0'], tro: ['Trösten', '#ff8fc7']};
 /* v3.354 (Sammelauftrag A1): Alltag-Momente für Erwachsene – augenzwinkernd, strikt jugendfrei. Ersetzt die 18 kindlichen Momente. */
@@ -222,37 +95,28 @@ function discMeter() { const p = S.pet, el = $('#discmeter'); if (!el || !p) ret
 function discRender() {
   const box = $('#discbody'); if (!box) return; const tab = S.ui.discTab || 'tricks';
   document.querySelectorAll('[data-dtab]').forEach(b => b.classList.toggle('on', b.dataset.dtab === tab)); discMeter();
-  if (tab === 'manners') { _ts = null; box.innerHTML = mannersHtml(); hydrate(box);
+  if (tab === 'manners') { _ks = null; box.innerHTML = mannersHtml(); hydrate(box);
     { const pm = S.pet.manners, D = pm.done, lastD = D[D.length - 1], M = mannersToday(S.pet), cur = (pm.live && M.find(m => m.id === pm.live)) || M.find(m => !D.some(d => d.id === m.id)); mannersScene($('#mncv', box), pm.show && lastD ? MANNERS.find(m => m.id === lastD.id) : cur, pm.show ? lastD : null); }
     box.querySelectorAll('[data-mn]').forEach(b => b.onclick = () => { const [m, a] = b.dataset.mn.split('|'); mannersAnswer(m, a); });
     const nx = $('#mnnext', box); if (nx) nx.onclick = () => { S.pet.manners.show = false; sfx('sel'); discRender(); };
     return; }
-  const p = S.pet; const learned = trickLearned(p).length;
-  box.innerHTML = `<div class="trstage"><canvas id="trcv" width="80" height="56"></canvas><div class="trbub" id="trbub"></div></div>
-    <div class="trmsg" id="trmsg">Wähle einen Trick und gib seinen Code mit A · B · C ein. Jeder Versuch kostet 3 Energie.</div>
-    <div class="tkpad"><div class="tkbox" id="tkcode"></div><div class="tkkeys">${['A', 'B', 'C'].map(k => `<button class="tkkey" data-tk="${k}" aria-label="Knopf ${k}">${k}</button>`).join('')}</div></div>
-    <div class="row" style="justify-content:space-between;align-items:center;margin:10px 0 6px"><b class="px" style="font-size:9px">TRICKS ${learned}/${TRICKS.length}</b>${learned ? `<button class="chip ${S.ui.trickShow ? 'on' : ''}" id="trshow">VORFÜHR-MODUS</button>` : ''}</div>
-    <div class="trbtns" id="trbtns"></div>`;
-  box.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => trickKey(b.dataset.tk));
-  const sh = $('#trshow', box); if (sh) sh.onclick = () => { S.ui.trickShow = !S.ui.trickShow; _tk = null; sh.classList.toggle('on', S.ui.trickShow); $('#trmsg').innerHTML = S.ui.trickShow ? '🎭 Vorführ-Modus: Tipp einfach den Code eines gelernten Tricks ein – kostet keine Energie.' : 'Übungs-Modus: Wähle einen Trick.'; trickButtons(); };
-  _ts = null; _tk = null; trickStage($('#trcv', box)); trickButtons();
+  ksRender(box);
 }
 function discModal() {
-  if (!needAlive()) return; const p = S.pet; trickState(p); mannersToday(p); S.ui.trickShow = false; _tk = null;
+  if (!needAlive()) return; const p = S.pet; atkState(p); mannersToday(p); _kk = null;
   S.ui.discTab = p.manners && p.manners.live ? 'manners' : 'tricks'; /* v3.354 (A4): Kampfschule zuerst, wartender Alltags-Moment hat Vorrang */ /* v3.282: wartender Alltags-Moment zuerst */
   const body = openModal('Erziehen', `
     ${p.fakeCall ? `<div class="banner" style="background:#ffe8a8;margin:0 0 10px"><span class="duebic">${ic('excl', ['#ffd23f'], 26, 1)}</span><div class="grow"><b class="px" style="font-size:9px">ES QUENGELT!</b><br>Es ruft – aber eigentlich fehlt ihm nichts.</div><button class="btn sm bad" id="scold">Ermahnen</button></div>` : ''}
     <div class="discmeter" id="discmeter"></div>
     <div class="qgseg discseg"><button data-dtab="tricks">Kampfschule</button><button data-dtab="manners">Alltag</button></div>
-    <div id="discbody"></div>`, () => { _ts = null; _tk = null; });
+    <div id="discbody"></div>`, () => { _ks = null; _kk = null; });
   const sc = $('#scold', body); if (sc) sc.onclick = () => discipline('scold');
   body.querySelectorAll('[data-dtab]').forEach(b => b.onclick = () => { S.ui.discTab = b.dataset.dtab; sfx('sel'); discRender(); });
   discRender();
 }
 
-// Gelernte Tricks tauchen auf dem Hauptbildschirm als spontane Gesten auf
-const TRICK_IDLE = {sitz: 'duck', pfote: 'wave', huepf: 'hop', rolle: 'spinjump', tanz: 'dance', verbeug: 'stretch', kreisel: 'spinjump'};
-function trickIdlePool(p) { return p && p.tricks ? trickLearned(p).map(id => TRICK_IDLE[id]).filter(Boolean) : []; }
+// v3.355: Wer Attacken gelernt hat, zeigt auf dem Hauptbildschirm ab und zu eine kleine Kampfpose
+function trickIdlePool(p) { const n = p ? atkLearned(p).length : 0; return n ? (n >= 6 ? ['spinjump', 'hop', 'stretch'] : ['spinjump']) : []; }
 /* ================= KUSCHELN & TRAINING ================= */
 // Kuscheln: mit dem Finger über das Pixelmonster streicheln – Kopf kraulen, Bauch kitzeln, die geheime Kitzelstelle finden.
 let _cud = null;

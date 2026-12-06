@@ -4,6 +4,14 @@
 
 ---
 
+## v3.355 – Sammelauftrag Welle 5, Schritt 2: Attacken lernen in der Kampfschule (06.12.2026)
+
+- **A3:** Die Kampfschule lehrt jetzt 22 Attacken in 9 Kategorien (Heilen, Feuer, Bomben, Schneiden, Blitz & Energie, Eis & Wasser, Wucht & Wind, Natur, Magie & Chaos) statt Sitz, Pfote & Co. Jede Attacke hat Stufe 0–3 (Sterne). In einer Kategorie wird die nächste Attacke erst lernbar, wenn die vorige gelernt ist. Draußen setzt das Pixelmon Lern-Attacken erst ein, wenn sie gelernt sind und der Port offen ist; Bilder, Buchstaben, Kritzeln, Farbe, Schraube, Kratzer, Funken, Pixelstaub und Sanft bleiben frei. Gilt auch für den Battle Controller. Vier neue Attacken draußen: Heilregen, Schutz-Aura, Flammenwand, Dornenfalle.
+- **A2:** Das Merkspiel wird mit jeder Stufe schwerer: Code 4/5/6 Zeichen, Zeigezeit 1,6/1,2/0,9 s, 3/4/5 Runden bis zur nächsten Stufe, ab Stufe 3 mit vierter Taste D. Pro Attacke zählen höchstens 3 gewonnene Runden am Tag.
+- **Andi (Bild):** Die Kampfschule zeigt einen Boxring mit Trainingspuppe, der Kopf des Erziehen-Fensters eine Dojo-Holzwand mit Lampion und rotem Gurt statt der Tafel, der Grund helle Matten statt Schulheft-Linien.
+- Shop: Trick-Trank heißt Kampf-Trank (+25 % auf alle lernbaren Attacken), Trick-Pfeife heißt Kampf-Pfeife (schneller lernen).
+- Spielstand Schema 12: `pet.atk`, `pet.atkDay`, `pet.rkSet`, `stamina` (Arena-Set und Ausdauer folgen in den nächsten Schritten).
+
 ## v3.354 – Sammelauftrag Welle 5, Schritt 1: Kampfschule vorne, neue Alltag-Momente (06.12.2026)
 
 - **A4:** Im Erziehen-Fenster steht die Kampfschule (bisher „Trick-Schule“) jetzt als erster Reiter und ist beim Öffnen gewählt. Wartet gerade ein Alltags-Moment, öffnet das Fenster wie bisher dort.

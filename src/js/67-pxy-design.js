@@ -80,7 +80,10 @@ Object.assign(PXI, {
   thunder: '<path d="M7 13h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 13z"/><path d="M12.5 13l-2.5 4h3l-2 4"/>',
   fog: '<path d="M4 9h16M6 13h12M4 17h16"/>',
   wind: '<path d="M3 9h11a2.5 2.5 0 10-2.5-2.5M3 15h15a2.5 2.5 0 11-2.5 2.5M3 12h8"/>',
-  hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5"/>'
+  hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5"/>',
+  bomb: '<circle cx="11" cy="14" r="6"/><path d="M15 9.5l2-2M17 7.5l1.5-1.5M19.5 4.5l.5-.5M18 3.5v1M21 6h-1"/>', /* v3.355: Kampfschule */
+  sword: '<path d="M14.5 4.5H19.5V9.5L9 20l-5-5z"/><path d="M6.5 13.5l4 4M3.5 20.5l2-2"/>',
+  drop: '<path d="M12 3.5c3.5 4.5 6 7.6 6 10.5a6 6 0 01-12 0c0-2.9 2.5-6 6-10.5z"/>',
 });
 const PXI_WX = {sun: 'sun', hot: 'sun', partly: 'partly', cloudy: 'cloud', fog: 'fog', drizzle: 'rain', rain: 'rain', storm: 'rain', thunder: 'thunder', snow: 'snow', blizzard: 'snow', wind: 'wind', night: 'moon'};
 const PXI_CAT = {fit: 'dumbbell', health: 'heart', food: 'apple', mind: 'moon', crea: 'brush', learn: 'book', money: 'coin', social: 'people', home: 'house'};
