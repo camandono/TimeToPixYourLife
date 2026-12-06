@@ -173,8 +173,10 @@ em.up,b.up,i.up{color:#2f9e44}em.dn,b.dn,i.dn{color:#e03131}
 svg.spark{display:block}
 .bsod{position:absolute;inset:0;z-index:5;background:#0000aa;color:#fff;font-family:'Lucida Console',Consolas,ui-monospace,monospace;font-size:clamp(6px,2.1vw,8px);line-height:1.2;padding:5px 6px;overflow:hidden;cursor:pointer}
 .bsod p{margin:0 0 4px}.bsod .blink{animation:bsblink 1s steps(2) infinite}@keyframes bsblink{50%{opacity:0}}
-.lcdbubble{position:absolute;left:8%;right:8%;top:15%;z-index:5;background:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;padding:3px 5px;text-align:center;font-family:var(--pf);font-size:8px;line-height:1.4;animation:up .2s steps(3)}
+.lcdbubble{position:absolute;left:8%;right:8%;top:15%;z-index:5;background:#fff;color:#1a1030;border:2px solid #000;box-shadow:2px 2px 0 #000;padding:3px 5px;text-align:center;font-family:var(--pf);font-size:8px;line-height:1.4;animation:up .2s steps(3)}
 .lcdbubble small{display:block;font-family:var(--tf);font-size:12px;line-height:1}
+/* v3.351 (L4): solange die Lach-Blase steht, keine zweite Sprechblase darüber (sie lagen übereinander) */
+#lcdslot:has(.lcdbubble) .petbub{visibility:hidden}
 .sleepbox{background:#f3eefc;border:2px solid #000;padding:8px;margin-bottom:8px}
 .sleepbox>label{font-family:var(--pf);font-size:9px;display:block;margin-bottom:2px}
 .sleepbox .chip{font-size:7px}

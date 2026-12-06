@@ -118,7 +118,7 @@ function bsodPrank() {
   const el = $('#bsod'); if (!el) return; el.innerHTML = '<p class="center" style="margin-top:40%">Neustart …</p>'; sfx('sel');
   setTimeout(() => { bsodOn = false; const b = $('#bsod'); if (b) b.remove(); const p = S.pet; let neu = false; try { neu = typeof pfxCanRun === 'function' && pfxCanRun() && pfxStart('react-laughfloor', {source: 'game'}); } catch (e) { logErr('46:96', e); } // neue Pixel-FX-Reaktion, sonst alte Engine-Animation
     if (!neu) { anim = {type: 'laugh', t0: now(), idle: true}; sfx('laugh'); }
-    const box = $('#lcdslot'); if (box) { box.insertAdjacentHTML('beforeend', `<div class="lcdbubble" id="lbub">HAHA! 😂 Reingelegt!<br><small>${esc(p.name || 'Dein Pixelmonster')} hat sich nur einen Scherz erlaubt.</small></div>`); setTimeout(() => { const x = $('#lbub'); if (x) x.remove(); }, 4200); }
+    const box = $('#lcdslot'); if (box) { box.insertAdjacentHTML('beforeend', `<div class="lcdbubble" id="lbub">HAHA! Reingelegt!<br><small>${esc(p.name || 'Dein Pixelmonster')} hat sich nur einen Scherz erlaubt.</small></div>`); setTimeout(() => { const x = $('#lbub'); if (x) x.remove(); }, 4200); }
     if (!S.stats.easter) { S.stats.easter = 1; addCoins(25); setTimeout(() => toast('🥚 Easter Egg gefunden! +25 Münzen'), 4300); } track('easter', {name: 'Bluescreen'}); save(); renderTop(); }, 700);
 }
 function checkBsod() {

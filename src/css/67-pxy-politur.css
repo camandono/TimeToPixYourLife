@@ -1,0 +1,74 @@
+/* ================= v3.351 (Sammelauftrag Welle 4): PXY-Feinschliff =================
+   L3 Hinweis-Markierungen und weitere Pixelreste modern · L4 Sprechblasen lesbar · L5 eine gemeinsame Breite
+   L10 Pflege-Knöpfe dick wie das Steuerkreuz · K3 Infozeile im PXY-Look. Nur im PXY-Modus (body.pxymode/pxypet). */
+
+/* L5: Konsole, PXY-Leiste und alle Kästen im Pixel-Reiter auf EINE Breite (die der Konsole) – auch im Querformat */
+body.pxypet #view{--pxyw:min(94vw,var(--dev-w,360px))}
+body.pxypet #view>.panel,body.pxypet #view>.pxybar,body.pxypet #view>.banner,body.pxypet #view>.devtop{width:var(--pxyw)!important;max-width:var(--pxyw)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+body.pxypet #view .devwrap{display:flex;justify-content:center}
+
+/* L3: Neuigkeiten-Markierungen an den CDs – runde, leuchtende Punkte und Zahlen-Pillen statt Pixel-Quadraten */
+body.pxymode #nav.cartnav .dot{width:12px;height:12px;border-radius:50%;background:#ff4d5e;border:2px solid #0d0f15;box-shadow:0 0 8px rgba(255,77,94,.75)}
+body.pxymode #nav.cartnav .dot.num,body.pxymode #nav.cartnav .dot.ddot{width:auto;height:18px;min-width:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;
+  font:700 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;letter-spacing:0;animation:none}
+body.pxymode #nav.cartnav .dot.ddot{background:#ff8a3d;box-shadow:0 0 8px rgba(255,138,61,.7)}
+body.pxymode #nav.cartnav .dot.ddot.dc-over{background:#ff4d5e}
+
+/* L3: „Achtung“-Marke an den Pflege-Knöpfen – runder Punkt statt Pixel-Kasten, ruhiges Leuchten statt Blinken */
+body.pxypet #view .act.arc.hot{animation:none}
+body.pxypet #view .act.arc.hot:after{top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:2px solid #0d0f15;background:#ff4d5e;color:#fff;
+  font:800 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 0 8px rgba(255,77,94,.7)}
+
+/* L3: Aufräumen-Knopf im Display und Kopf „Update-Funktionen“ im PXY-Look */
+body.pxymode #view .toytidy{border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,17,23,.82);color:#e9ecf5;box-shadow:0 2px 8px rgba(0,0,0,.45);
+  font:600 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:7px 11px;min-height:32px;backdrop-filter:blur(4px)}
+body.pxymode #view .toytidy i{border-radius:3px;border:0;background:#ffcf6a}
+body.pxypet #view .updfn{border-top:1px solid var(--pk-line)}
+body.pxypet #view .updfnhead{min-height:44px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body.pxypet #view .updfnhead em{font-style:normal;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:#ff8a3d;color:#1a1030!important;font-weight:800}
+body.pxypet #view .updfnhead i{font-style:normal;color:var(--pk-mut)!important;font-size:14px!important}
+body.pxypet #view .updfndue{border-radius:999px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px}
+
+/* L4: Alles IM Display ist Pixelwelt mit hellem Grund – dunkle Schrift (vorher erbte die Lach-Blase das helle PXY-Weiß: 1,2 : 1) */
+body.pxymode #view .lcdbox{color:#1a1030}
+body.pxymode #view .lcdbubble{color:#1a1030}
+body.pxymode #view .lcdbubble small{color:#3a3050}
+body.pxypet #view :is(.tutor .bubble,.tipbox){color:#1a1030}
+
+/* PXY-Knopf „Spiele“ und Stufen-Pille mit genug Kontrast */
+body.pxymode .pxyb.pri,body.pxypet .pxyb.pri{background:#2f5fcf;border-color:#5b8cff;color:#fff}
+body.pxypet #view .lvpill{background:#c2306f!important}
+
+/* L10: Pflege-Knöpfe wirken dick wie das PXY-Steuerkreuz – Kunststoff-Verlauf, hohe Kante, Mulde; Licht beim Drücken bleibt */
+body.pxypet #view .actions{row-gap:14px}
+body.pxypet #view .actions .act{background:radial-gradient(ellipse at 50% 35%,#4a4f5b 0,#383c46 45%,#2a2d35 100%),linear-gradient(180deg,#454a54,#1f2227)!important;
+  border:1px solid #0b0c0f!important;border-radius:18px!important;
+  box-shadow:0 6px 0 #14161b,0 7px 0 #000,0 10px 14px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.35),inset 0 -6px 0 color-mix(in srgb,var(--ac,#5b8cff) 55%,transparent)!important}
+body.pxypet #view .actions .act:active{transform:translateY(5px)!important;
+  box-shadow:0 1px 0 #14161b,0 2px 0 #000,inset 0 2px 4px rgba(0,0,0,.5),inset 0 -3px 0 var(--ac,#5b8cff),0 0 16px color-mix(in srgb,var(--ac,#5b8cff) 70%,transparent)!important}
+body.pxypet #view .actions .act.hot{border-color:var(--ac,#5b8cff)!important;
+  box-shadow:0 6px 0 #14161b,0 7px 0 #000,0 0 16px color-mix(in srgb,var(--ac,#5b8cff) 60%,transparent),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -6px 0 color-mix(in srgb,var(--ac,#5b8cff) 70%,transparent)!important}
+@media (prefers-reduced-motion:reduce){body.pxypet #view .actions .act:active{transform:none!important}}
+
+/* K3: Infozeile der Entwicklung im PXY-Look */
+body.pxypet #view .dinfo{border:1px solid var(--pk-line);border-radius:12px;background:var(--pk-well,#0b0d12);color:#c3cad9}
+body.pxypet #view .dinfo.on{border-color:var(--pk-acc);color:var(--pk-ink);background:var(--pk-card2)}
+body.pxypet #view .dtile.dsel{box-shadow:0 0 0 2px var(--pk-acc)!important}
+body.pxypet #view :is(.stagedots,.rbbar,.pxdig,.nextsil).dsel{outline:2px solid var(--pk-acc);outline-offset:3px}
+
+/* L3: Meldungen (Toasts) und Status-Punkt der Bedürfnisse im PXY-Look statt Pixel-Kasten */
+body.pxymode .toast{background:rgba(24,27,35,.96);color:#e9ecf5;border:1px solid #3a4054;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:14px;line-height:1.35;padding:9px 14px;animation:none}
+body.pxymode .toast *{font-family:inherit!important;font-size:inherit!important;color:inherit}
+body.pxymode .toast b{color:#9fb8ff}
+body.pxypet #view .nstat i{border-radius:50%;box-shadow:0 0 6px currentColor}
+
+/* L2: Schrittzähler und Wetter über dem Gerät im PXY-Look (Ei, Konsole, Querformat) – Karte, Systemschrift, Linien-Symbol */
+body.pxypet #view .devtop :is(.stepchip,.wxchip){background:var(--pk-card2)!important;border:1px solid var(--pk-line)!important;border-radius:12px!important;box-shadow:none!important;color:var(--pk-ink)!important;height:40px;overflow:hidden}
+body.pxypet #view .devtop .stepchip.done{background:#173322!important;border-color:#2f7a48!important}
+body.pxypet #view .devtop :is(.stepchip .sci,.wxchip span){display:grid;place-items:center;color:var(--pk-acc)}
+body.pxypet #view .devtop :is(.stepchip .scv b,.wxchip b){font:700 13px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:var(--pk-ink)!important;letter-spacing:0!important}
+body.pxypet #view .devtop :is(.stepchip .scv small,.wxchip small){font:600 10px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:var(--pk-mut)!important;letter-spacing:.04em}
+body.pxypet #view .devtop .stepchip .scb{height:3px;background:#262b38;border-radius:0 0 12px 12px}
+body.pxypet #view .devtop .stepchip .scb i{background:var(--pk-acc)}
+body.pxypet #view .devtop .stepchip.done .scb i{background:#51cf66}

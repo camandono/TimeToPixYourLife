@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.351 – Welle 4a
+
+Neue Datei `src/css/67-pxy-politur.css` (lädt nach 67-pxy-look/-modus). `moreSort`/`MORE_ORDER` in 81-view-more.js, `DEV_INFO` + Klick-Handler in 43-view-pet.js, PXI-Symbole für Schritte/Wetter in 67-pxy-design.js. Kontrast-Scan per Playwright (alle Textknoten in #view/#nav gegen den nächsten deckenden Hintergrund).
+
 ### v3.350 – Welle 3 (J1–J9)
 
 `qcCatIc` in 44-view-quests-clean.js (pxCatIcon bei pxLook), `#projq` neben Favoriten, `ckEditRow` + Editor im habitModal (sync liest `.ckin` + offene Eingabe). Stil in 44-quests-clean.css (Abschnitt v3.350) und 60-quest-hud.css (Checklisten-Editor Pixel). Emoji aus `todField`, `projPicker`, Erinnerung und Archivieren entfernt.

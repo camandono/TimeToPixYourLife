@@ -4,6 +4,22 @@
 
 ---
 
+## v3.351 – Sammelauftrag Welle 4a: PXY-Feinschliff, „Mehr“-Reihenfolge, Erklärungen in „Entwicklung“ (06.12.2026)
+
+Bestand geprüft (v3.344/3.345): LED-Bedürfnisleiste, PXY-Tasten-Optik der Pflege-Knöpfe und moderne Symbole waren schon da; Schritt-/Wetter-Stil griff nur in der Kopfleiste, nicht über dem Gerät.
+
+- **L2:** Schrittzähler und Wetter über dem Gerät im PXY-Look (Karte, Systemschrift, Linien-Symbole statt Emoji) – Ei, Konsole, Querformat.
+- **L3:** Pixel-Reste im PXY-Modus modernisiert: Neuigkeiten-Punkte und Zahlen an den CDs (rund, leuchtend), Achtung-Marke an Pflege-Knöpfen (rund, kein Blinken), Aufräumen-Knopf im Display, Kopf „Update-Funktionen“, Meldungen (Toasts), Status-Punkt der Bedürfnisse. Gefundene Stellen: `#nav .dot/.num/.ddot`, `.act.arc.hot:after`, `.toytidy`, `.updfnhead`, `.toast`, `.nstat i`, `.stepchip/.wxchip` in `.devtop`.
+- **L4:** Ursache: Die Lach-Blase nach dem Bluescreen (`.lcdbubble`) hatte keine eigene Schriftfarbe und erbte im PXY-Modus das helle PXY-Weiß (Kontrast 1,2 : 1) und lag zusätzlich über der normalen Sprechblase. Jetzt dunkle Schrift für alles im Display, Sprechblase pausiert solange, Emoji entfernt. Kontrast-Scan aller Texte im PXY-Pixel-Reiter: keine Stelle mehr unter 3 : 1 (auch „Spiele“-Knopf und LV-Pille nachgeschärft).
+- **L5:** Konsole, PXY-Leiste und alle Kästen im Pixel-Reiter haben eine gemeinsame Breite (die der Konsole), auch im Querformat (vorher 372 / 456 / 480 px).
+- **L6:** Nur der Aufdruck der CD dreht sich (1,6 s pro Umdrehung), Schale, Spiegelung und Beschriftung stehen still. Bewegung reduzieren = still.
+- **L7:** „Mehr“: PX-OS vor System, System ganz unten; darin Daten · Firewall / Hilfe & FAQ · Einstellungen (alle Modi).
+- **L8:** Runde Kästen nur noch im Pixel-Reiter des PXY-Modus; „Mehr“ bleibt eckig (Regel griff vorher für jeden Reiter).
+- **L10:** Pflege-Knöpfe dick wie das Steuerkreuz: Kunststoff-Verlauf, hohe Kante, beim Drücken tiefer mit Farblicht.
+- **K2:** Pflege-Symbole werden nach ihrem sichtbaren Inhalt zentriert (Glühbirne saß 1 Pixel links; galt in allen Darstellungen).
+- **K3:** „Entwicklung“: Antippen einer Anzeige (Stufen, XP-Leiste, Digitalanzeige, nächste Form, alle Kacheln) erklärt sie in einer Infozeile fester Höhe; keine neuen Knöpfe.
+- Shop: gewählter Bereich mit dunkler Schrift (Kontrast).
+
 ## v3.350 – Sammelauftrag Welle 3: Clean-Quests „sauber, aber deutlich“ (06.12.2026)
 
 Status vorab geprüft: „Neue Quest“ war seit v3.344 schon farbig (J2 erledigt); Stern grau, Schalter-Knopf eckig, Kategorien nur als Punkt, „Projekt anlegen“ nur im Filter.

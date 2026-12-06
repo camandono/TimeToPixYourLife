@@ -69,7 +69,7 @@ body.pxymode #nav.cartnav > button.cartb.on .cshell{box-shadow:0 3px 0 #05060a,0
 
 /* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
 body.pxymode{background-color:#151720}
-body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
+body.pxypet #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}   /* v3.351 (L8): nur im Pixel-Reiter – „Mehr“ und andere Reiter bleiben eckig */
 body.pxymode .top{background:linear-gradient(#20232c,#171920)}
 
 /* v3.337 (S5b): B6 Umbau · B7/B8 Hochfahren im Display */
@@ -93,6 +93,8 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 #lcdslot .pxyroomhint{position:absolute;right:6px;bottom:4px;padding:1px 6px;border-radius:6px;background:rgba(10,11,16,.75);color:#cfe0ff;font:600 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none}
 .pxyb.on{background:#2c3a66;border-color:#9fb8ff}
 /* v3.345 (Andi): gewählte CD hebt sich (wie bisher) UND dreht sich langsam */
-body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .cshell{animation:pxycdspin 6s linear infinite}
-@keyframes pxycdspin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .cshell{animation:none}}
+/* v3.351 (Andi, L6): Nur der Aufdruck der CD dreht sich – schnell wie eine echte CD. Schale, Regenbogen-Spiegelung und
+   Beschriftung („Pixel“, „Quests“ …) bleiben gerade stehen (die Spiegelung hängt am Licht, nicht an der Drehung). */
+body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycdspin 1.6s linear infinite}
+@keyframes pxycdspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .clabel{animation:none}}

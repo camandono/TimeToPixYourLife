@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.351: Welle 4a – PXY-Feinschliff (CD, Hinweis-Punkte, Blasen, Breite, Pflege-Knöpfe), „Mehr“-Reihenfolge, Erklärungen in „Entwicklung“
 - v3.350: Welle 3 – Clean-Quests farbig und deutlich, Projekte-Knopf, Checkliste als Zeilen, PXY-Symbole
 - v3.349: Welle 2 – Aussehen-Reiter, lesbare Muster, kompakte Einrichtung ohne Scrollen, Shop-Bereiche als kleine Knöpfe
 - v3.348: Welle 1 – Shop mit Obergruppen; Gerät & Design klappbar mit eigenen Fotos, Sticker-Sammlung und Pixel-Update; Sticker auch auf der PXY; glatte eigene Sticker.

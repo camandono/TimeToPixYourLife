@@ -357,3 +357,11 @@ body.mopen{overflow:hidden;overscroll-behavior:none}.modal{overscroll-behavior:c
 
 /* v3.305: „N GEWÄHLT“ im Standard-Quest-Fenster reserviert seinen Platz (kein Springen beim ersten Haken) */
 .cathead .sqpill{flex:none;min-width:86px;text-align:center;white-space:nowrap;box-sizing:border-box}.cathead .sqpill.off{visibility:hidden}
+/* v3.351 (Andi, K3): Entwicklung – Anzeigen erklären sich beim Antippen (Infozeile mit fester Höhe, kein Springen) */
+.devpanel [data-dinfo]{cursor:help;-webkit-tap-highlight-color:transparent}
+.devpanel [data-dinfo]:focus-visible{outline:3px solid #7a5cff;outline-offset:2px}
+.devpanel .dtile.dsel{background:#fff8d6;box-shadow:0 0 0 3px #ffd23f,3px 3px 0 #1a1030}
+.devpanel .stagedots.dsel,.devpanel .rbbar.dsel,.devpanel .pxdig.dsel,.devpanel .nextsil.dsel{outline:3px solid #ffd23f;outline-offset:2px}
+.dinfo{min-height:3.9em;margin:10px 0 0;padding:7px 10px;border:2px dashed #c9bfe6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.3;color:#5a4a78;display:block;box-sizing:border-box}
+.dinfo.on{border-style:solid;border-color:#ffd23f;background:#fffbe8;color:#1a1030}
+.dinfo b{margin-right:4px}

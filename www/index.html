@@ -182,8 +182,10 @@ em.up,b.up,i.up{color:#2f9e44}em.dn,b.dn,i.dn{color:#e03131}
 svg.spark{display:block}
 .bsod{position:absolute;inset:0;z-index:5;background:#0000aa;color:#fff;font-family:'Lucida Console',Consolas,ui-monospace,monospace;font-size:clamp(6px,2.1vw,8px);line-height:1.2;padding:5px 6px;overflow:hidden;cursor:pointer}
 .bsod p{margin:0 0 4px}.bsod .blink{animation:bsblink 1s steps(2) infinite}@keyframes bsblink{50%{opacity:0}}
-.lcdbubble{position:absolute;left:8%;right:8%;top:15%;z-index:5;background:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;padding:3px 5px;text-align:center;font-family:var(--pf);font-size:8px;line-height:1.4;animation:up .2s steps(3)}
+.lcdbubble{position:absolute;left:8%;right:8%;top:15%;z-index:5;background:#fff;color:#1a1030;border:2px solid #000;box-shadow:2px 2px 0 #000;padding:3px 5px;text-align:center;font-family:var(--pf);font-size:8px;line-height:1.4;animation:up .2s steps(3)}
 .lcdbubble small{display:block;font-family:var(--tf);font-size:12px;line-height:1}
+/* v3.351 (L4): solange die Lach-Blase steht, keine zweite Sprechblase darüber (sie lagen übereinander) */
+#lcdslot:has(.lcdbubble) .petbub{visibility:hidden}
 .sleepbox{background:#f3eefc;border:2px solid #000;padding:8px;margin-bottom:8px}
 .sleepbox>label{font-family:var(--pf);font-size:9px;display:block;margin-bottom:2px}
 .sleepbox .chip{font-size:7px}
@@ -812,6 +814,14 @@ body.mopen{overflow:hidden;overscroll-behavior:none}.modal{overscroll-behavior:c
 
 /* v3.305: „N GEWÄHLT“ im Standard-Quest-Fenster reserviert seinen Platz (kein Springen beim ersten Haken) */
 .cathead .sqpill{flex:none;min-width:86px;text-align:center;white-space:nowrap;box-sizing:border-box}.cathead .sqpill.off{visibility:hidden}
+/* v3.351 (Andi, K3): Entwicklung – Anzeigen erklären sich beim Antippen (Infozeile mit fester Höhe, kein Springen) */
+.devpanel [data-dinfo]{cursor:help;-webkit-tap-highlight-color:transparent}
+.devpanel [data-dinfo]:focus-visible{outline:3px solid #7a5cff;outline-offset:2px}
+.devpanel .dtile.dsel{background:#fff8d6;box-shadow:0 0 0 3px #ffd23f,3px 3px 0 #1a1030}
+.devpanel .stagedots.dsel,.devpanel .rbbar.dsel,.devpanel .pxdig.dsel,.devpanel .nextsil.dsel{outline:3px solid #ffd23f;outline-offset:2px}
+.dinfo{min-height:3.9em;margin:10px 0 0;padding:7px 10px;border:2px dashed #c9bfe6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.3;color:#5a4a78;display:block;box-sizing:border-box}
+.dinfo.on{border-style:solid;border-color:#ffd23f;background:#fffbe8;color:#1a1030}
+.dinfo b{margin-right:4px}
 /* ===== SPIEL-WELT: ein Kachel-Typ, ruhige Überschriften, einheitliche Abzeichen ===== */
 .sechead small{font-size:13.5px;line-height:1.25;margin-top:4px}
 #view .panel>p,#view .panel>.hint{font-size:14px;line-height:1.35}
@@ -3016,7 +3026,7 @@ body.pxymode #nav.cartnav > button.cartb.on .cshell{box-shadow:0 3px 0 #05060a,0
 
 /* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
 body.pxymode{background-color:#151720}
-body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
+body.pxypet #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}   /* v3.351 (L8): nur im Pixel-Reiter – „Mehr“ und andere Reiter bleiben eckig */
 body.pxymode .top{background:linear-gradient(#20232c,#171920)}
 
 /* v3.337 (S5b): B6 Umbau · B7/B8 Hochfahren im Display */
@@ -3040,9 +3050,85 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 #lcdslot .pxyroomhint{position:absolute;right:6px;bottom:4px;padding:1px 6px;border-radius:6px;background:rgba(10,11,16,.75);color:#cfe0ff;font:600 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none}
 .pxyb.on{background:#2c3a66;border-color:#9fb8ff}
 /* v3.345 (Andi): gewählte CD hebt sich (wie bisher) UND dreht sich langsam */
-body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .cshell{animation:pxycdspin 6s linear infinite}
-@keyframes pxycdspin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .cshell{animation:none}}
+/* v3.351 (Andi, L6): Nur der Aufdruck der CD dreht sich – schnell wie eine echte CD. Schale, Regenbogen-Spiegelung und
+   Beschriftung („Pixel“, „Quests“ …) bleiben gerade stehen (die Spiegelung hängt am Licht, nicht an der Drehung). */
+body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycdspin 1.6s linear infinite}
+@keyframes pxycdspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .clabel{animation:none}}
+/* ================= v3.351 (Sammelauftrag Welle 4): PXY-Feinschliff =================
+   L3 Hinweis-Markierungen und weitere Pixelreste modern · L4 Sprechblasen lesbar · L5 eine gemeinsame Breite
+   L10 Pflege-Knöpfe dick wie das Steuerkreuz · K3 Infozeile im PXY-Look. Nur im PXY-Modus (body.pxymode/pxypet). */
+
+/* L5: Konsole, PXY-Leiste und alle Kästen im Pixel-Reiter auf EINE Breite (die der Konsole) – auch im Querformat */
+body.pxypet #view{--pxyw:min(94vw,var(--dev-w,360px))}
+body.pxypet #view>.panel,body.pxypet #view>.pxybar,body.pxypet #view>.banner,body.pxypet #view>.devtop{width:var(--pxyw)!important;max-width:var(--pxyw)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+body.pxypet #view .devwrap{display:flex;justify-content:center}
+
+/* L3: Neuigkeiten-Markierungen an den CDs – runde, leuchtende Punkte und Zahlen-Pillen statt Pixel-Quadraten */
+body.pxymode #nav.cartnav .dot{width:12px;height:12px;border-radius:50%;background:#ff4d5e;border:2px solid #0d0f15;box-shadow:0 0 8px rgba(255,77,94,.75)}
+body.pxymode #nav.cartnav .dot.num,body.pxymode #nav.cartnav .dot.ddot{width:auto;height:18px;min-width:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;
+  font:700 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;letter-spacing:0;animation:none}
+body.pxymode #nav.cartnav .dot.ddot{background:#ff8a3d;box-shadow:0 0 8px rgba(255,138,61,.7)}
+body.pxymode #nav.cartnav .dot.ddot.dc-over{background:#ff4d5e}
+
+/* L3: „Achtung“-Marke an den Pflege-Knöpfen – runder Punkt statt Pixel-Kasten, ruhiges Leuchten statt Blinken */
+body.pxypet #view .act.arc.hot{animation:none}
+body.pxypet #view .act.arc.hot:after{top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:2px solid #0d0f15;background:#ff4d5e;color:#fff;
+  font:800 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 0 8px rgba(255,77,94,.7)}
+
+/* L3: Aufräumen-Knopf im Display und Kopf „Update-Funktionen“ im PXY-Look */
+body.pxymode #view .toytidy{border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,17,23,.82);color:#e9ecf5;box-shadow:0 2px 8px rgba(0,0,0,.45);
+  font:600 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:7px 11px;min-height:32px;backdrop-filter:blur(4px)}
+body.pxymode #view .toytidy i{border-radius:3px;border:0;background:#ffcf6a}
+body.pxypet #view .updfn{border-top:1px solid var(--pk-line)}
+body.pxypet #view .updfnhead{min-height:44px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body.pxypet #view .updfnhead em{font-style:normal;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:#ff8a3d;color:#1a1030!important;font-weight:800}
+body.pxypet #view .updfnhead i{font-style:normal;color:var(--pk-mut)!important;font-size:14px!important}
+body.pxypet #view .updfndue{border-radius:999px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px}
+
+/* L4: Alles IM Display ist Pixelwelt mit hellem Grund – dunkle Schrift (vorher erbte die Lach-Blase das helle PXY-Weiß: 1,2 : 1) */
+body.pxymode #view .lcdbox{color:#1a1030}
+body.pxymode #view .lcdbubble{color:#1a1030}
+body.pxymode #view .lcdbubble small{color:#3a3050}
+body.pxypet #view :is(.tutor .bubble,.tipbox){color:#1a1030}
+
+/* PXY-Knopf „Spiele“ und Stufen-Pille mit genug Kontrast */
+body.pxymode .pxyb.pri,body.pxypet .pxyb.pri{background:#2f5fcf;border-color:#5b8cff;color:#fff}
+body.pxypet #view .lvpill{background:#c2306f!important}
+
+/* L10: Pflege-Knöpfe wirken dick wie das PXY-Steuerkreuz – Kunststoff-Verlauf, hohe Kante, Mulde; Licht beim Drücken bleibt */
+body.pxypet #view .actions{row-gap:14px}
+body.pxypet #view .actions .act{background:radial-gradient(ellipse at 50% 35%,#4a4f5b 0,#383c46 45%,#2a2d35 100%),linear-gradient(180deg,#454a54,#1f2227)!important;
+  border:1px solid #0b0c0f!important;border-radius:18px!important;
+  box-shadow:0 6px 0 #14161b,0 7px 0 #000,0 10px 14px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.35),inset 0 -6px 0 color-mix(in srgb,var(--ac,#5b8cff) 55%,transparent)!important}
+body.pxypet #view .actions .act:active{transform:translateY(5px)!important;
+  box-shadow:0 1px 0 #14161b,0 2px 0 #000,inset 0 2px 4px rgba(0,0,0,.5),inset 0 -3px 0 var(--ac,#5b8cff),0 0 16px color-mix(in srgb,var(--ac,#5b8cff) 70%,transparent)!important}
+body.pxypet #view .actions .act.hot{border-color:var(--ac,#5b8cff)!important;
+  box-shadow:0 6px 0 #14161b,0 7px 0 #000,0 0 16px color-mix(in srgb,var(--ac,#5b8cff) 60%,transparent),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -6px 0 color-mix(in srgb,var(--ac,#5b8cff) 70%,transparent)!important}
+@media (prefers-reduced-motion:reduce){body.pxypet #view .actions .act:active{transform:none!important}}
+
+/* K3: Infozeile der Entwicklung im PXY-Look */
+body.pxypet #view .dinfo{border:1px solid var(--pk-line);border-radius:12px;background:var(--pk-well,#0b0d12);color:#c3cad9}
+body.pxypet #view .dinfo.on{border-color:var(--pk-acc);color:var(--pk-ink);background:var(--pk-card2)}
+body.pxypet #view .dtile.dsel{box-shadow:0 0 0 2px var(--pk-acc)!important}
+body.pxypet #view :is(.stagedots,.rbbar,.pxdig,.nextsil).dsel{outline:2px solid var(--pk-acc);outline-offset:3px}
+
+/* L3: Meldungen (Toasts) und Status-Punkt der Bedürfnisse im PXY-Look statt Pixel-Kasten */
+body.pxymode .toast{background:rgba(24,27,35,.96);color:#e9ecf5;border:1px solid #3a4054;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:14px;line-height:1.35;padding:9px 14px;animation:none}
+body.pxymode .toast *{font-family:inherit!important;font-size:inherit!important;color:inherit}
+body.pxymode .toast b{color:#9fb8ff}
+body.pxypet #view .nstat i{border-radius:50%;box-shadow:0 0 6px currentColor}
+
+/* L2: Schrittzähler und Wetter über dem Gerät im PXY-Look (Ei, Konsole, Querformat) – Karte, Systemschrift, Linien-Symbol */
+body.pxypet #view .devtop :is(.stepchip,.wxchip){background:var(--pk-card2)!important;border:1px solid var(--pk-line)!important;border-radius:12px!important;box-shadow:none!important;color:var(--pk-ink)!important;height:40px;overflow:hidden}
+body.pxypet #view .devtop .stepchip.done{background:#173322!important;border-color:#2f7a48!important}
+body.pxypet #view .devtop :is(.stepchip .sci,.wxchip span){display:grid;place-items:center;color:var(--pk-acc)}
+body.pxypet #view .devtop :is(.stepchip .scv b,.wxchip b){font:700 13px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:var(--pk-ink)!important;letter-spacing:0!important}
+body.pxypet #view .devtop :is(.stepchip .scv small,.wxchip small){font:600 10px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;color:var(--pk-mut)!important;letter-spacing:.04em}
+body.pxypet #view .devtop .stepchip .scb{height:3px;background:#262b38;border-radius:0 0 12px 12px}
+body.pxypet #view .devtop .stepchip .scb i{background:var(--pk-acc)}
+body.pxypet #view .devtop .stepchip.done .scb i{background:#51cf66}
 /* ================= v3.349 (Welle 2): Aussehen-Reiter, Muster-Leiste, Einrichtung & Onboarding ================= */
 
 /* H1 · Drei individuell gestaltete Reiter: Monster (lila), Klamotten (pink), Zimmer (gelb) */
@@ -3210,9 +3296,8 @@ button.panel.shopds{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;
 .shopv .shopcc .chip{min-height:44px;margin:0;padding:4px 4px;border-width:2px!important;box-shadow:2px 2px 0 #1a1030;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left-width:6px!important}
 
 .shopv .shopcc .chip[data-sg]{background:#fff;color:#1a1030;border:2px solid #1a1030!important;border-left:6px solid var(--sgc,#9b6bff)!important}
-.shopv .shopcc .chip[data-sg].on{background:var(--sgc,#9b6bff);color:#fff;text-shadow:1px 1px 0 #1a1030;border-left-color:#1a1030!important}
+.shopv .shopcc .chip[data-sg].on{background:var(--sgc,#9b6bff);color:#1a1030;text-shadow:none;border-left-color:#1a1030!important}
 .shopv .shopcat-life .chip{grid-column:span 2}
-.shopv .chip[data-sg="special"].on,.shopv .chip[data-sg="deco"].on,.shopv .chip[data-sg="reward"].on{color:#1a1030;text-shadow:none}
 @media (orientation:landscape) and (max-height:500px){.shopcats{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.shopcc{display:flex;flex-wrap:wrap}.shopv .shopcc .chip{padding:4px 10px;overflow:visible}.shopv .shopcat-life .chip{grid-column:auto}}
 /* ===== v3.324 Intro „Das leere Gerät“ (Kapitel 0, 86-intro-vm.js) – alles unter #rpc.intro ===== */
 #rpc.intro #rpcx,#rpc.intro #rpcback,#rpc.intro #rpcphos,#rpc.intro #rpcoff{visibility:hidden}
@@ -7461,7 +7546,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.350';
+const APP_VERSION = '3.351';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -13719,15 +13804,15 @@ function devTiles(p, nx) {
   const eta = !nx ? '★' : avg > 0 ? Math.max(1, Math.ceil((nx - p.xp) / avg)) : '–';
   let best = null; S.habits.filter(h => !h.archived && h.type !== 'once').forEach(h => { const st = streakOf(h); if (!best || st > best.st) best = {st, h}; });
   const pxL = pxLook();   // v3.345: im PXY-Modus moderne Linien-Symbole (67-pxy-design.js)
-  const T = (cls, spr, cols, val, lbl, sub) => `<div class="dtile ${cls}"><span class="dti">${pxL ? pxIcon(spr, 22, cols[0]) : ic(spr, cols, 22)}</span><b class="dtv">${val}</b><span class="dtl">${lbl}</span>${sub ? `<small class="dts">${sub}</small>` : ''}</div>`;
+  const T = (cls, spr, cols, val, lbl, sub) => `<div class="dtile ${cls}" data-dinfo="${cls}" tabindex="0"><span class="dti">${pxL ? pxIcon(spr, 22, cols[0]) : ic(spr, cols, 22)}</span><b class="dtv">${val}</b><span class="dtl">${lbl}</span>${sub ? `<small class="dts">${sub}</small>` : ''}</div>`;
   return `<div class="dtiles">
     ${T('t1', 'cake', ['#ff8fc7', '#fff6e0', '#ff5ca8'], fmtN(petAge(p)), petAge(p) === 1 ? 'TAG ALT' : 'TAGE ALT', '')}
     ${T('t2', 'check', ['#58d26b'], fmtN(done), 'QUESTS', 'mit ' + esc(p.name || 'ihm'))}
     ${T('t3', 'star', ['#ffd23f', '#ff9f3f'], '+' + fmtN(today), 'XP HEUTE', avg ? 'Ø ' + fmtN(Math.round(avg)) + ' / Tag' : '')}
     ${T('t4', 'clock', ['#5ce1e6'], nx ? (eta === '–' ? '–' : '~' + eta) : 'MAX', nx ? (eta === 1 ? 'TAG BIS LV ' + (p.stage + 1) : 'TAGE BIS LV ' + (p.stage + 1)) : 'STUFE', nx ? (eta === '–' ? 'mehr Quests' : 'dein Tempo') : 'Legende!')}
     ${T('t6', 'chart', ['#9b6bff'], q7 == null ? '–' : q7 + '%', 'QUOTE 7 TAGE', q7 == null ? 'noch zu früh' : `${done7} von ${plan7}`)}
-    ${fav ? `<div class="dtile t7" style="--tc:${fav.col}"><span class="dti">${pxL ? pxCatIcon(fav, 22) : catIc(fav, 22)}</span><b class="dtv dtcat">${esc(fav.short)}</b><span class="dtl">LIEBLING</span><small class="dts">${cc[favId]} Quests</small></div>` : `<div class="dtile t7"><span class="dti">${pxL ? pxIcon('heart', 22, '#ff5ca8') : ic('heart', ['#ff5ca8'], 22)}</span><b class="dtv">–</b><span class="dtl">LIEBLING</span><small class="dts">noch offen</small></div>`}
-    ${best ? `<div class="dtile t5 wide"><span class="dti">${pxL ? pxIcon('flame', 22, '#ff8a3d') : '🔥'}</span><div class="grow"><span class="dtl">BESTE SERIE</span><b class="dtv">${best.st} ${best.st === 1 ? 'Tag' : 'Tage'}</b><small class="dts">${esc(best.h.name)}</small></div><div class="dtflames">${Array.from({length: 7}, (_, i) => `<i class="${i < Math.min(7, best.st) ? 'on' : ''}"></i>`).join('')}</div></div>` : ''}
+    ${fav ? `<div class="dtile t7" data-dinfo="t7" tabindex="0" style="--tc:${fav.col}"><span class="dti">${pxL ? pxCatIcon(fav, 22) : catIc(fav, 22)}</span><b class="dtv dtcat">${esc(fav.short)}</b><span class="dtl">LIEBLING</span><small class="dts">${cc[favId]} Quests</small></div>` : `<div class="dtile t7" data-dinfo="t7" tabindex="0"><span class="dti">${pxL ? pxIcon('heart', 22, '#ff5ca8') : ic('heart', ['#ff5ca8'], 22)}</span><b class="dtv">–</b><span class="dtl">LIEBLING</span><small class="dts">noch offen</small></div>`}
+    ${best ? `<div class="dtile t5 wide" data-dinfo="t5" tabindex="0"><span class="dti">${pxL ? pxIcon('flame', 22, '#ff8a3d') : '🔥'}</span><div class="grow"><span class="dtl">BESTE SERIE</span><b class="dtv">${best.st} ${best.st === 1 ? 'Tag' : 'Tage'}</b><small class="dts">${esc(best.h.name)}</small></div><div class="dtflames">${Array.from({length: 7}, (_, i) => `<i class="${i < Math.min(7, best.st) ? 'on' : ''}"></i>`).join('')}</div></div>` : ''}
   </div>`;
 }
 function viewPet() {
@@ -13747,20 +13832,21 @@ function viewPet() {
     h += `<div class="panel needpanel ${nd.length ? 'needbad' : 'needok'}"><button class="foldhead" id="needsfold">${secHead('BEDÜRFNISSE', nf ? '' : 'Das braucht dein Pixelmonster jetzt', `${nd.length ? `<span class="nstat bad"><i></i>${nd.length} offen</span>` : '<span class="nstat ok"><i></i>alles ok</span>'}<em class="fold">${nf ? '▸' : '▾'}</em>`)}</button>${nf ? `<div class="needmini">${[['Hunger', st.hunger, '#ff8a00'], ['Laune', st.fun, '#ff5ca8'], ['Hygiene', st.hygiene, '#2ec8c8'], ['Energie', st.energy, '#f2b400'], ['Gesundh.', st.health, '#3fbf55'], ['Diszipl.', st.discipline, '#9b6bff']].map(([n, v, c]) => `<span style="--c:${c}" data-v="${Math.round(v)}"><i><b style="height:${Math.max(6, Math.round(v))}%"></b></i><small>${n}</small></span>`).join('')}</div>` : `<div class="stats">
       ${[['Hunger', st.hunger, '#ff8a00'], ['Laune', st.fun, '#ff5ca8'], ['Hygiene', st.hygiene, '#2ec8c8'], ['Energie', st.energy, '#f2b400'], ['Gesundheit', st.health, '#3fbf55'], ['Disziplin', st.discipline, '#9b6bff']].map(([n, v, c]) => `<div class="stat" data-nd="${n}"><div class="lbl"><span>${n}</span><span class="muted">${Math.round(v)}</span></div>${bars(v, c)}</div>`).join('')}<div class="needtip" id="needtip"><b>💡 Tipp</b>Tippe auf ein Bedürfnis oder fahr mit dem Finger darüber.</div>
     </div>`}`;
+    /* v3.351 (Andi, K2): Pflege-Symbole nach ihrem sichtbaren Inhalt zentrieren (ic(..., 1) → data-ctr) – z. B. die Glühbirne saß 1 Pixel links */
     const acts = [['feed', 'Füttern', 'sushi', ['#ff8a5c', '#f6f6f6']], ['play', 'Spielen', 'fussball', ['#1a1030']], ['clean', 'Baden', 'schwamm', ['#ffd23f', '#d9a800', '#3fb950']], ['poop', 'Klo', 'poop', ['#8a5a2a']], ['med', 'Medizin', 'syringe', ['#c9c9d9', '#c9c9d9', '#ff5ca8']],
       ['light', 'Licht', 'bulb', ['#c9c9d9', '#c9c9d9', p.lightOff ? '#555' : '#ffe14f']], ['pet', 'Kuscheln', 'heart', ['#ff3d6d']], ['disc', 'Erziehen', 'gradcap', ['#3a2a6a', '#7a5cd0', '#ffd23f']], ['train', 'Training', 'dumbbell', ['#c9c9d9', '#ff6b3d']], ['wardrobe', 'Outfit', 'tshirt', ['#9b6bff', '#ffcf3f']]];
-    h += `<div class="actions mt">${acts.map(([id, n, spr, c]) => `<button class="act arc ${nd.includes(id) ? 'hot' : ''}" data-act="${id}" style="--ac:${({feed: '#ff8a3d', play: '#3fa9ff', clean: '#2ec8c8', poop: '#b07a3a', med: '#ff3d5a', light: '#ffd23f', cuddle: '#ff5ca8', disc: '#9b6bff', train: '#58d26b', look: '#c67bff', portal: '#ff8a00'})[id] || '#9b6bff'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>${updFnHtml()}</div>`;   /* v3.258: Update-Funktionen eigener, einklappbarer Bereich */
+    h += `<div class="actions mt">${acts.map(([id, n, spr, c]) => `<button class="act arc ${nd.includes(id) ? 'hot' : ''}" data-act="${id}" style="--ac:${({feed: '#ff8a3d', play: '#3fa9ff', clean: '#2ec8c8', poop: '#b07a3a', med: '#ff3d5a', light: '#ffd23f', cuddle: '#ff5ca8', disc: '#9b6bff', train: '#58d26b', look: '#c67bff', portal: '#ff8a00'})[id] || '#9b6bff'}">${ic(spr, c, 28, 1)}<span>${n}</span></button>`).join('')}</div>${updFnHtml()}</div>`;   /* v3.258: Update-Funktionen eigener, einklappbarer Bereich */
     h += erlebenPanel(p);
     const L = LINES[p.line]; const nx = p.stage < 10 ? STAGE_XP[p.stage + 1] : null; const pr = nx ? Math.max(0, Math.min(1, (p.xp - STAGE_XP[p.stage]) / (nx - STAGE_XP[p.stage]))) : 1; const age = daysBetween(new Date(p.born), new Date()) + 1; const bl = Math.floor((p.bond || 0) / 50);
     const rb = ['#ff4d6d', '#ff9f3f', '#ffe14f', '#58d26b', '#5ce1e6', '#9b6bff']; const segs = 24, on = Math.round(pr * segs);
     h += `<div class="panel devpanel">${secHead('ENTWICKLUNG', 'Wächst durch Quests (XP)', `<span class="pill lvpill">LV ${p.stage}</span>`)}
       <div class="row" style="justify-content:space-between;gap:8px"><b class="devname">${esc(p.name || L.name)} ${p.shiny ? '<span class="pill" style="background:#ffcf3f;color:#000">GLANZ</span>' : ''}</b><span class="muted">${STAGE_NAMES[p.stage]} · ${L.elem} · Gen. ${p.gen}</span></div>
-      <div class="stagedots">${Array.from({length: 10}, (_, i) => `<i class="${i < p.stage ? 'on' : ''}${i === p.stage - 1 ? ' cur' : ''}" style="--c:${rb[i % 6]}"></i>`).join('')}</div>
-      <div class="devrow"><div class="grow"><div class="rbbar">${Array.from({length: segs}, (_, i) => `<i style="${i < on ? `background:${rb[Math.floor(i / 4) % 6]}` : ''}"></i>`).join('')}</div>
-        ${pxLook() ? `<div class="pxdig" aria-hidden="true"><span><small>XP</small><b>${String(Math.round(p.xp)).padStart(5, '0')}</b></span><span><small>ZIEL</small><b>${nx ? String(nx).padStart(5, '0') : 'MAX'}</b></span><span><small>FORTSCHRITT</small><b>${String(Math.round(pr * 100)).padStart(3, '0')}%</b></span></div>` : ''}
+      <div class="stagedots" data-dinfo="stage" tabindex="0">${Array.from({length: 10}, (_, i) => `<i class="${i < p.stage ? 'on' : ''}${i === p.stage - 1 ? ' cur' : ''}" style="--c:${rb[i % 6]}"></i>`).join('')}</div>
+      <div class="devrow"><div class="grow"><div class="rbbar" data-dinfo="xp" tabindex="0">${Array.from({length: segs}, (_, i) => `<i style="${i < on ? `background:${rb[Math.floor(i / 4) % 6]}` : ''}"></i>`).join('')}</div>
+        ${pxLook() ? `<div class="pxdig" data-dinfo="dig" tabindex="0"><span><small>XP</small><b>${String(Math.round(p.xp)).padStart(5, '0')}</b></span><span><small>ZIEL</small><b>${nx ? String(nx).padStart(5, '0') : 'MAX'}</b></span><span><small>FORTSCHRITT</small><b>${String(Math.round(pr * 100)).padStart(3, '0')}%</b></span></div>` : ''}
         <div class="hint">${nx ? `<b>${fmtN(p.xp)}</b> / ${fmtN(nx)} XP · noch ${fmtN(nx - p.xp)} bis ${STAGE_NAMES[p.stage + 1]}` : 'Maximale Stufe – eine echte Legende!'}${p.frozenUntil > now() ? ' · eingefroren' : ''}${p.sick ? ' · krank' : ''}${p.sleeping ? ' · schläft' : ''}</div></div>
-        ${nx ? `<div class="nextsil" title="Nächste Form"><canvas id="nextsil" width="48" height="48"></canvas><span>?</span><small>NÄCHSTE<br>FORM</small></div>` : ''}</div>
-      ${devTiles(p, nx)}</div>`;
+        ${nx ? `<div class="nextsil" title="Nächste Form" data-dinfo="next" tabindex="0"><canvas id="nextsil" width="48" height="48"></canvas><span>?</span><small>NÄCHSTE<br>FORM</small></div>` : ''}</div>
+      ${devTiles(p, nx)}<p class="dinfo" id="dinfo" aria-live="polite">${DEV_INFO_HINT}</p></div>`;
     if (nx) setTimeout(() => { const c = $('#nextsil'); if (!c) return; try { const src = monsterThumb(p.line, p.stage + 1, false, 46, 'idle'); const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, 48, 48); const k = Math.min(46 / src.width, 46 / src.height); const w = src.width * k, hh = src.height * k; x.drawImage(src, (48 - w) / 2, 48 - hh, w, hh); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#2a1a4a'; x.fillRect(0, 0, 48, 48); x.globalCompositeOperation = 'source-over'; } catch (e) { logErr('43:86', e); } }, 0);
     const extras = `<div class="charstats"><span data-ct="power" title="Gesamtstärke: Stufe × 100 + 40 pro Eigenschafts-Level + 60 pro angelegtem Accessoire. Zählt in der Arena.">${pxLook() ? pxIcon('bolt', 16) : '⚡'} Power <b>${petPower(p)}</b></span><span data-ct="bond" title="Wächst durch Kuscheln, Pflege und gemeinsame Zeit. Alle 50 Punkte steigt die Freundschaft um eine Stufe.">${pxLook() ? pxIcon('heart', 16) : '♥'} Freundschaft <b>${bl}</b></span><span data-ct="xpb" title="Extra-XP für jede Quest durch seltene Accessoires (je nach Seltenheit, höchstens +30 %).">${pxLook() ? pxIcon('star', 16) : '★'} XP-Bonus <b>+${Math.round(gearBonus() * 100)}%</b></span></div>`;
     h += `<div class="panel charpanel">${secHead('CHARAKTER', S.ui.traitRadar ? 'Netzdiagramm deiner Eigenschaften' : 'Wachsen durch deine Quests', `<button class="viewsw" id="traitsw" title="Ansicht wechseln">${S.ui.traitRadar ? '☰' : '✳︎'}</button>`)}${S.ui.traitRadar ? `<div class="radarwrap"><canvas id="traitradar" width="320" height="280"></canvas></div>` : usedCats().map(c => { const x = p.traits[c.id] || 0, lv = traitLv(x), {cur, nx} = traitNext(x); return `<div class="trait" data-trait="${c.id}" style="--cc:${c.col}"><span class="tic">${pxLook() ? pxCatIcon(c, 22) : catIc(c, 22)}</span><span class="tn">${c.trait}<small>${c.short}</small></span><div class="tb"><b style="width:${Math.round((x - cur) / (nx - cur) * 100)}%;background:${c.col}"></b><i style="--p:${Math.round((x - cur) / (nx - cur) * 100)}"></i></div><span class="tl">LV ${pxLook() ? String(lv).padStart(2, '0') : lv}</span></div>`; }).join('')}${extras}</div>`;
@@ -13881,7 +13967,35 @@ function batt(level, sm) { const n = ENERGY[level] ? ENERGY[level][1] : 0; retur
    Klappzustand wie bei Quests/Shop nur für den laufenden Tag (40-klappen.js). */
 function updFnList() { const L = [['pxos', 'PX-OS', 'retropc', ['#d8cfb4', '#3fdc6a', '#efe8d4'], '#3fdc6a']]; if (typeof fwShowBtn === 'function' && fwShowBtn()) L.unshift(['upd', 'Update', 'floppy', ['#3a3550', '#f6f1ff', '#ffcf3f'], '#ffcf3f']);   /* v3.325: Update bereit → Updater am Retro-PC */ /* v3.345 (Andi): Reihenfolge wie die Story – PX-OS, Schoner, Port, PXY, 3DPX */ if (typeof saverUnlocked === 'function' && saverUnlocked()) L.push(['saver', 'Schoner', 'saver', ['#7ad7ff', '#1a1030', '#ffe14f'], '#3fa9ff']); if (typeof portalOn === 'function' && portalOn()) L.push(['portal', S.walk ? 'Port zu' : 'Port', 'portal', ['#ff8a00', '#2a0f4a', '#ffe14f'], '#ff8a00']); if (typeof pxyUnlocked === 'function' && pxyUnlocked()) L.push(['pxy', 'PXY', 'pxy', ['#1c1e24', '#3f6fd8', '#8f96a3'], '#5b8cff']); if (typeof storyUnlocked === 'function' && storyUnlocked('dpx')) L.push(['dpx', '3DPX', 'dpx', ['#1a1030', '#9a6bff', '#5a3aa8'], '#9a6bff']); return L; }   /* v3.265: Schoner (Update 2.0) neben dem Port; v3.296: PXY-Konsole daneben (67-pxy-konsole.js); 5. Eintrag = Akzentfarbe */
 function updFnHtml() { const L = updFnList(); if (!L.length) return ''; const open = foldGet('updfn', !!S.walk);
-  return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span>${L[0][0] === 'upd' ? '<b class="updfndue">UPDATE BEREIT</b>' : ''}<em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }
+  return `<div class="updfn"><button type="button" class="updfnhead" data-updfn="1" aria-expanded="${open}"><span>✦ UPDATE-FUNKTIONEN</span>${L[0][0] === 'upd' ? '<b class="updfndue">UPDATE BEREIT</b>' : ''}<em>${L.length}</em><i>${open ? '▾' : '▸'}</i></button>${open ? `<div class="actions mt updfnrow">${L.map(([id, n, spr, c, ac]) => `<button class="act arc" data-act="${id}" style="--ac:${ac || '#ff8a00'}">${ic(spr, c, 28, 1)}<span>${n}</span></button>`).join('')}</div>` : ''}</div>`; }
+
+/* v3.351 (Andi, K3): Reiter „Entwicklung“ bleibt ohne Aktions-Knöpfe – Antippen einer Anzeige erklärt sie in der Infozeile darunter.
+   Die Zeile hat immer dieselbe Höhe (kein Springen); erneutes Antippen oder Tippen daneben setzt den Hinweis zurück. */
+const DEV_INFO_HINT = 'Tippe auf eine Anzeige – hier steht, was sie bedeutet.';
+const DEV_INFO = {
+  stage: ['Stufen', 'Jeder Punkt ist eine Entwicklungsstufe. Der helle Punkt zeigt, wo dein Pixelmonster gerade steht.'],
+  xp: ['XP-Leiste', 'Füllt sich mit jeder erledigten Quest. Ist sie voll, entwickelt sich dein Pixelmonster zur nächsten Stufe.'],
+  dig: ['Digitale Anzeige', 'XP gesammelt, XP-Ziel der nächsten Stufe und wie viel Prozent des Wegs geschafft sind.'],
+  next: ['Nächste Form', 'Der Schatten zeigt, wie dein Pixelmonster nach der nächsten Entwicklung ungefähr aussieht.'],
+  t1: ['Alter', 'So viele Tage begleitet dich dein Pixelmonster schon.'],
+  t2: ['Quests', 'Alle Quests, die du zusammen mit diesem Pixelmonster erledigt hast.'],
+  t3: ['XP heute', 'XP aus den heutigen Quests. Darunter dein Schnitt der letzten 7 Tage.'],
+  t4: ['Bis zur nächsten Stufe', 'Geschätzte Tage bis zur nächsten Entwicklung, berechnet aus deinem Tempo der letzten Woche.'],
+  t6: ['Quote 7 Tage', 'Anteil der geplanten Quests, die du in den letzten 7 Tagen geschafft hast.'],
+  t7: ['Lieblings-Kategorie', 'Die Kategorie, in der du die meisten Quests erledigt hast. Sie prägt dein Pixelmonster am stärksten.'],
+  t5: ['Beste Serie', 'Deine längste laufende Serie: so viele Tage am Stück hast du diese Quest geschafft.']
+};
+document.addEventListener('click', e => {
+  try {
+    const box = document.getElementById('dinfo'); if (!box) return;
+    const t = e.target.closest && e.target.closest('#view .devpanel [data-dinfo]'); const cur = document.querySelector('#view .devpanel .dsel');
+    if (cur) cur.classList.remove('dsel');
+    if (!t || t === cur) { box.textContent = DEV_INFO_HINT; box.classList.remove('on'); return; }
+    const I = DEV_INFO[t.dataset.dinfo]; if (!I) return;
+    t.classList.add('dsel'); box.innerHTML = `<b>${esc(I[0])}:</b> ${esc(I[1])}`; box.classList.add('on'); sfx('sel');
+  } catch (err) { logErr('43:dinfo', err); }
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#view .devpanel [data-dinfo]')) { e.preventDefault(); e.target.click(); } });
 /* ================= VIEW: QUESTS im Clean-Design (v3.329, Etappe Q1) =================
    docs/26-story-konzept.md §6.1 · docs/17-quests.md §6.
    Nur das AUSSEHEN ist neu: Filter und Reihenfolge kommen aus questFilter/questSort (44-view-quests.js), Abhaken/Zählen
@@ -15361,7 +15475,7 @@ function bsodPrank() {
   const el = $('#bsod'); if (!el) return; el.innerHTML = '<p class="center" style="margin-top:40%">Neustart …</p>'; sfx('sel');
   setTimeout(() => { bsodOn = false; const b = $('#bsod'); if (b) b.remove(); const p = S.pet; let neu = false; try { neu = typeof pfxCanRun === 'function' && pfxCanRun() && pfxStart('react-laughfloor', {source: 'game'}); } catch (e) { logErr('46:96', e); } // neue Pixel-FX-Reaktion, sonst alte Engine-Animation
     if (!neu) { anim = {type: 'laugh', t0: now(), idle: true}; sfx('laugh'); }
-    const box = $('#lcdslot'); if (box) { box.insertAdjacentHTML('beforeend', `<div class="lcdbubble" id="lbub">HAHA! 😂 Reingelegt!<br><small>${esc(p.name || 'Dein Pixelmonster')} hat sich nur einen Scherz erlaubt.</small></div>`); setTimeout(() => { const x = $('#lbub'); if (x) x.remove(); }, 4200); }
+    const box = $('#lcdslot'); if (box) { box.insertAdjacentHTML('beforeend', `<div class="lcdbubble" id="lbub">HAHA! Reingelegt!<br><small>${esc(p.name || 'Dein Pixelmonster')} hat sich nur einen Scherz erlaubt.</small></div>`); setTimeout(() => { const x = $('#lbub'); if (x) x.remove(); }, 4200); }
     if (!S.stats.easter) { S.stats.easter = 1; addCoins(25); setTimeout(() => toast('🥚 Easter Egg gefunden! +25 Münzen'), 4300); } track('easter', {name: 'Bluescreen'}); save(); renderTop(); }, 700);
 }
 function checkBsod() {
@@ -16536,7 +16650,7 @@ function checkStepGoal() {
 function stepChip() {
   const C = stepsCfg(); const n = stepsToday(); const pr = Math.min(1, n / C.goal);
   const sub = C.on ? '' : healthPlugin() ? 'verbinden' : 'eintragen';
-  return `<button class="stepchip ${n >= C.goal ? 'done' : ''}" id="stepchip" aria-label="Schritte"><span class="sci">👣</span><span class="scv"><b>${n ? fmtN(n) : sub ? '+' : '0'}</b><small>${n ? Math.round(pr * 100) + '%' : 'SCHRITTE'}</small></span><i class="scb"><i style="width:${Math.round(pr * 100)}%"></i></i></button>`;
+  return `<button class="stepchip ${n >= C.goal ? 'done' : ''}" id="stepchip" aria-label="Schritte"><span class="sci">${typeof pxLook === 'function' && pxLook() ? pxIcon('steps', 18) : '👣'}</span><span class="scv"><b>${n ? fmtN(n) : sub ? '+' : '0'}</b><small>${n ? Math.round(pr * 100) + '%' : 'SCHRITTE'}</small></span><i class="scb"><i style="width:${Math.round(pr * 100)}%"></i></i></button>`;
 }
 function updateStepChip() { const el = $('#stepchip'); if (!el) return; el.outerHTML = stepChip(); const n = $('#stepchip'); if (n) n.onclick = stepsModal; }
 function stepsModal() {
@@ -18485,10 +18599,10 @@ function drawBeanie(ctx, x, top) { // Wintermütze bei Schnee
   P(ctx, x, top - 5, '#ffffff'); P(ctx, x - 1, top - 4, '#ffffff'); P(ctx, x + 1, top - 4, '#ffffff');
 }
 // Chip auf dem Pixelmonster-Reiter
-function wxChip() { const w = wxCfg(); const k = wxKind();
-  if (!w.on && !(S.ui && S.ui.wxForce)) return `<button class="wxchip off" id="wxchip" aria-label="Wetter einrichten"><span>🌦️</span><small>AUS</small></button>`;
-  if (!k) return `<button class="wxchip" id="wxchip"><span>⏳</span><small>${w.err ? 'OFFLINE' : 'LÄDT'}</small></button>`;
-  const t = wxTemp(); return `<button class="wxchip" id="wxchip" aria-label="Wetter: ${WX[k].n}"><span>${WX[k].i}</span><b>${t != null ? t + '°' : '–'}</b></button>`; }
+function wxChip() { const w = wxCfg(); const k = wxKind(); const px = typeof pxLook === 'function' && pxLook(), I = (n, e) => px ? pxIcon(n, 18) : e;   /* v3.351 (L2): im PXY-Modus Linien-Symbole */
+  if (!w.on && !(S.ui && S.ui.wxForce)) return `<button class="wxchip off" id="wxchip" aria-label="Wetter einrichten"><span>${I('rain', '🌦️')}</span><small>AUS</small></button>`;
+  if (!k) return `<button class="wxchip" id="wxchip"><span>${I('hourglass', '⏳')}</span><small>${w.err ? 'OFFLINE' : 'LÄDT'}</small></button>`;
+  const t = wxTemp(); return `<button class="wxchip" id="wxchip" aria-label="Wetter: ${WX[k].n}"><span>${I(PXI_WX[k] || 'sun', WX[k].i)}</span><b>${t != null ? t + '°' : '–'}</b></button>`; }
 function bindWxChip() { const c = $('#wxchip'); if (c) c.onclick = () => { sfx('sel'); weatherModal(); }; }
 function weatherModal() {
   const w = wxCfg(); const k = wxKind();
@@ -25865,6 +25979,20 @@ const PXI = {
   coin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.9 2.5 2.1-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.5M12 6v1.5M12 16.5V18"/>',
   house: '<path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>'
 };
+/* v3.351 (Andi, L2): Linien-Symbole für Schritt- und Wetter-Anzeige im PXY-Modus (statt Emoji) */
+Object.assign(PXI, {
+  steps: '<path d="M8 3.5c1.7 0 2.6 1.8 2.6 4.2 0 2-1 3.3-2.6 3.3S5.4 9.7 5.4 7.7C5.4 5.3 6.3 3.5 8 3.5zM6 13.5h4.2l-.4 2.6a1.7 1.7 0 01-3.4 0zM16 7.5c1.7 0 2.6 1.8 2.6 4.2 0 2-1 3.3-2.6 3.3s-2.6-1.3-2.6-3.3c0-2.4.9-4.2 2.6-4.2zM14 17.5h4.2l-.4 2.6a1.7 1.7 0 01-3.4 0z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  cloud: '<path d="M7 18h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 18z"/>',
+  partly: '<path d="M8.5 5V3.5M4 9.5H2.5M5.3 6.3l-1-1M12.2 6.3l1-1"/><path d="M5.6 11.5A3.5 3.5 0 0111.8 8"/><path d="M9 19h8.5a3.5 3.5 0 00.5-7 4.8 4.8 0 00-9.2 1A3 3 0 009 19z"/>',
+  rain: '<path d="M7 14h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+  snow: '<path d="M7 14h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 14z"/><path d="M8 18h.01M12 18h.01M16 18h.01M10 21h.01M14 21h.01"/>',
+  thunder: '<path d="M7 13h10a4 4 0 00.6-8 5.5 5.5 0 00-10.6 1.2A3.4 3.4 0 007 13z"/><path d="M12.5 13l-2.5 4h3l-2 4"/>',
+  fog: '<path d="M4 9h16M6 13h12M4 17h16"/>',
+  wind: '<path d="M3 9h11a2.5 2.5 0 10-2.5-2.5M3 15h15a2.5 2.5 0 11-2.5 2.5M3 12h8"/>',
+  hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5"/>'
+});
+const PXI_WX = {sun: 'sun', hot: 'sun', partly: 'partly', cloudy: 'cloud', fog: 'fog', drizzle: 'rain', rain: 'rain', storm: 'rain', thunder: 'thunder', snow: 'snow', blizzard: 'snow', wind: 'wind', night: 'moon'};
 const PXI_CAT = {fit: 'dumbbell', health: 'heart', food: 'apple', mind: 'moon', crea: 'brush', learn: 'book', money: 'coin', social: 'people', home: 'house'};
 function pxIcon(name, size = 22, col = '') {
   return `<svg class="pxi" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false" fill="none" stroke="${col || 'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PXI[name] || PXI.star}</svg>`;
@@ -31848,7 +31976,10 @@ function moreHero() {
   return `<div class="mhq"><div class="mhq-sky"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div><div class="mhq-top"><div class="mhq-sign"><small>WILLKOMMEN IM</small><b>HAUPTQUARTIER</b></div>${ok ? `<div class="mhq-pet">${icPet(p, 60, 'happy')}</div>` : ''}</div>
     <div class="mhq-row">${tile('ach', achN + '/' + achT, 'Erfolge')}${tile('mood', dN, 'Tagebuch')}${tile('album', fN, 'Fotos')}</div></div>`;
 }
-function viewMore() { const groups = ['Fortschritt', 'Leben', 'Pixelmonster', 'Pixel Me & Gerät', 'System', 'PX-OS']; const GC = {Fortschritt: '#ffd23f', Leben: '#58d26b', Pixelmonster: '#ff8fc7', 'Pixel Me & Gerät': '#9b6bff', System: '#5ce1e6', 'PX-OS': '#3fdc6a'}; return tutor('more') + moreHero() + (S.dev ? `<div class="panel devmore"><b class="px">ENTWICKLERMODUS AKTIV</b><p class="muted">Du bist im getrennten Testprofil. Dein echtes Profil bleibt unberührt.</p><div class="row" style="gap:6px"><button class="btn pri grow" data-more="dev">Entwickler-Menü</button><button class="btn bad" data-devoff="1">Ausschalten</button></div></div>` : '') + newItemsHtml() + groups.map(g => `<div class="panel morepanel" style="--tc:${GC[g]}"><h3>${esc(g.toUpperCase())}</h3><div class="menu">${Object.entries(MORE).filter(([id, v]) => v[4] === g && id !== 'dev').map(([id, [n, spr, , c]]) => moreTile(id, n, spr, c)).join('')}</div></div>`).join(''); }
+/* v3.351 (Andi, L7): „System“ ganz unten, darin Daten · Firewall / Hilfe & FAQ · Einstellungen (2×2, links oben beginnend) */
+const MORE_ORDER = {System: ['data', 'firewall', 'help', 'settings']};
+const moreSort = g => ([a], [b]) => { const O = MORE_ORDER[g]; if (!O) return 0; const i = x => { const n = O.indexOf(x); return n < 0 ? 99 : n; }; return i(a) - i(b); };
+function viewMore() { const groups = ['Fortschritt', 'Leben', 'Pixelmonster', 'Pixel Me & Gerät', 'PX-OS', 'System']; const GC = {Fortschritt: '#ffd23f', Leben: '#58d26b', Pixelmonster: '#ff8fc7', 'Pixel Me & Gerät': '#9b6bff', System: '#5ce1e6', 'PX-OS': '#3fdc6a'}; return tutor('more') + moreHero() + (S.dev ? `<div class="panel devmore"><b class="px">ENTWICKLERMODUS AKTIV</b><p class="muted">Du bist im getrennten Testprofil. Dein echtes Profil bleibt unberührt.</p><div class="row" style="gap:6px"><button class="btn pri grow" data-more="dev">Entwickler-Menü</button><button class="btn bad" data-devoff="1">Ausschalten</button></div></div>` : '') + newItemsHtml() + groups.map(g => `<div class="panel morepanel" style="--tc:${GC[g]}"><h3>${esc(g.toUpperCase())}</h3><div class="menu">${Object.entries(MORE).filter(([id, v]) => v[4] === g && id !== 'dev').sort(moreSort(g)).map(([id, [n, spr, , c]]) => moreTile(id, n, spr, c)).join('')}</div></div>`).join(''); }
 function invModal() {
   const p = S.pet; const items = ITEMS.filter(i => CONSUMABLE(i.type) && S.inv[i.id] > 0); const toys = ITEMS.filter(i => i.type === 'toy' && S.owned[i.id]); const upg = ITEMS.filter(i => i.type === 'upg' && S.owned[i.id]);
   const row = i => `<button class="bagit" data-ii="${i.id}">${icItem(i.id, 34)}<span class="grow"><b>${esc(i.name)}${S.inv[i.id] ? ` <em>×${S.inv[i.id]}</em>` : ''}</b><small>${esc(i.desc || '')}</small></span><i>›</i></button>`;
