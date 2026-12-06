@@ -27,7 +27,7 @@ test('Erst ab Update 3; Ein/Aus setzt body.pxymode, Leiste zusätzlich zu den Pf
   assert.equal(a.ev(`!!document.querySelector('#view [data-act="feed"]')`), true, 'v3.343: Pflege-Knöpfe bleiben im Modus');
   assert.equal(a.ev(`updFnList().find(x => x[0] === 'pxy')[1]`), 'PXY', 'v3.345 (Andi): Knopf heißt immer PXY');
   assert.equal(a.ev(`updFnList().map(x => x[0]).filter(k => k !== 'upd').join(',')`).replace(',dpx', ''), 'pxos,saver,portal,pxy', 'Reihenfolge wie die Story');
-  a.ev(`document.querySelector('#view .pxybar [data-act="pxyend"]').click(); null`);
+  a.ev(`document.querySelector('#view .pxybar [data-act="pxyend"]').click(); if (pxyShutOn()) pxyShutEnd(true); null`);   // v3.352: mit Herunterfahr-Animation (hier übersprungen)
   assert.equal(a.ev(`!!S.saga.pxyMode`), false, 'Knopf beendet den Modus');
   assert.equal(a.ev(`document.body.classList.contains('pxymode')`), false);
   assert.equal(a.ev(`!!document.querySelector('#view [data-act="feed"]')`), true, 'Pflege-Knöpfe zurück');

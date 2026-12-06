@@ -96,7 +96,7 @@ test('Gehäuse: Effekte für Premium, Charakter für Fast-Doppel, 5 neue Gehäus
   assert.match(css, /prefers-reduced-motion/);
   const data = R('14-data-items-extra.js'); ['sh_winter', 'sh_arcade', 'sh_holz', 'sh_camo', 'sh_metall'].forEach(id => assert.match(data, new RegExp(`\\['${id}', '[^']+', \\d+, \\[`), id));
   const v = R('43-view-pet.js'); assert.match(v, /data-shell="\$\{esc\(sv\.id \|\| shellId \|\| ''\)\}"/); assert.match(v, /<div class="shellfx"><\/div>/); assert.match(v, /dv\.dataset\.shell = sv2\.id/);
-  const d = R('74-patches-v3.33-v3.50.js'); assert.match(d, /data-dspk/); assert.match(d, /st\.shellPrintStrongBy = orig\.shellPrintStrongBy/);
+  const d = R('84-geraet-design.js'); // v3.348: designSheet zog von 74 nach 84 assert.match(d, /data-dspk/); assert.match(d, /st\.shellPrintStrongBy = orig\.shellPrintStrongBy/);
 });
 
 test('Neue Upgrades: 8 Stück mit Bild und Gruppe, Wirkung im Code, Meldung einmal am Tag', () => {

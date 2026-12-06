@@ -103,6 +103,57 @@
 9. Keine sichtbare Änderung (das Gameboard kommt mit G2). Alte Ergebnisse gehen nicht verloren.
 10. Alte Titel per Git-Geschichte geprüft: nur „Pixel-Regen/-Schnitt/-Hopser/-Snake/-Pong“ und „Stick Bridge“ kamen je in `gameResult` vor. Ältere Namen vor v3.284 sind im Repo nicht mehr nachweisbar; sie landen notfalls als „alt:…“ im Archiv statt verloren zu gehen.
 
+## 06.12.2026 – Sammelauftrag (Wellen 0–8, Vollmodus)
+
+Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
+
+### v3.357 – Dojo und Alltag pro Woche
+
+`MANNERS` mit `g` (schöner Moment) und `o: [{t, ok, r}]`; `mannersToday` ersetzt durch `mannersWeek` (Woche ab Montag `mnWeek`, fester Tag und Moment je Woche per `mnHash`, Verlauf `recent`), `mannersDue`, `mnOpts` (feste Mischung je Woche). Alter Stand (`manners.day/done`) wird beim ersten Aufruf auf die Woche umgestellt, Zähler bleiben. `DISC_ACTS` und `MN_GOOD` entfallen. Titel `Dojo` (Bereich pixel, Thema disc bleibt über `discModal`).
+
+### v3.356 – Welle 5 Schritt 3
+
+`atkArenaMoves` + `ATK_ARENA`/`ATK_POW`/`ATK_CD` in 61-kampfschule.js. In 45-arena-rundenkampf.js: `RK_SET_N`, `rkAvailMoves`, `rkDefaultSet`, `rkSetIds`, `rkSetMoves`, `rkSetPut`; `rkPetMoves` = Rempler + Set. `rkDraw` zeichnet keine HP-Zahlen/Chips mehr, sondern ruft `akHud`. In 45-arena-kampf.js: `akPick` neu (+ `akPickKeep` ohne Springen), `AK_K = 2` mit `akBig` (ganzzahlige Vergrößerung), `akPos` angepasst, Abstand `IW * .46`, DOM-Anzeige `akHud`/`akHudPlace`, Canvas-Balken und Namen entfernt.
+
+### v3.355 – Welle 5 Schritt 2
+
+Neue Dateien `61-kampfschule.js` (ATK_CATS, ATK_NAMES, atkState/atkOpen/atkOutOk/atkCode, Oberfläche ksRender/ksPick/ksKey/ksResult, Bühne ksStage, atkPotion) und `65-welt-zerstoerung-lernen.js` (CZ_DO heilregen/aura/flammenwand/dornen, czHealAround). Die alte Trick-Schule (TRICKS, trickPick … trickButtons) ist aus 61-training-cuddle.js entfernt; `trickIdlePool` nutzt jetzt gelernte Attacken. `czNextAct` nimmt die Größen aus `CZ_SIZE` (keine Kopie mehr) und filtert den Pool mit `atkOutOk`, ebenso der Ersatz-Versuch und `btEntries`. Migration 12 legt die neuen Felder an. PXI-Symbole bomb, sword, drop ergänzt.
+
+### v3.354 – Welle 5 Schritt 1
+
+`MANNERS` in 61-training-cuddle.js neu (24 Einträge), `MN_GOOD` wird aus `a === 'lob'` abgeleitet. `mannersToday` löscht `manners.live`, wenn die ID nicht mehr existiert. `discModal` setzt `S.ui.discTab` bei jedem Öffnen auf `tricks` (oder `manners` bei wartendem Moment). Die Kampfschule zeigt noch die alten Tricks, die Attacken kommen in Schritt 2.
+
+### v3.353 – C3 Jo-Jo
+
+`assets/toys/jojo.svg` neu (alle Kreise auf x = 256, Schnur senkrecht), `node scripts/spielzeug-bilder.js` erzeugt `src/js/65-welt-spielzeug-art.js` neu. Bewegung (`79-toy-tap.js`, `OT_MASS`) unverändert, sie war nicht die Ursache. Konzept für den Rest von Welle 5 liegt Andi zur Bestätigung vor.
+
+### v3.352 – Welle 4b
+
+`pxyModeExit`/`pxyShutDraw`/`pxyShutSwitch`/`pxyShutEnd` in 67-pxy-modus.js (Knopf `pxyend` ruft `pxyModeExit`; `pxyModeSet(false)` bleibt sofort, z. B. für Tests). `pxyReattach` hängt Boot- und Shut-Canvas bei Neuzeichnen ins neue `#lcdslot`. Neue Datei `src/js/67-pxy-hintergruende.js` (SVG-Quellen, ~66 KB).
+
+### v3.351 – Welle 4a
+
+Neue Datei `src/css/67-pxy-politur.css` (lädt nach 67-pxy-look/-modus). `moreSort`/`MORE_ORDER` in 81-view-more.js, `DEV_INFO` + Klick-Handler in 43-view-pet.js, PXI-Symbole für Schritte/Wetter in 67-pxy-design.js. Kontrast-Scan per Playwright (alle Textknoten in #view/#nav gegen den nächsten deckenden Hintergrund).
+
+### v3.350 – Welle 3 (J1–J9)
+
+`qcCatIc` in 44-view-quests-clean.js (pxCatIcon bei pxLook), `#projq` neben Favoriten, `ckEditRow` + Editor im habitModal (sync liest `.ckin` + offene Eingabe). Stil in 44-quests-clean.css (Abschnitt v3.350) und 60-quest-hud.css (Checklisten-Editor Pixel). Emoji aus `todField`, `projPicker`, Erinnerung und Archivieren entfernt.
+
+### v3.349 – Welle 2 (H1–H4)
+
+Look-Reiter dreigeteilt, `lookPatRow` neu, `.lkfold`-Pfeil ohne `margin-left:auto` (zwei Auto-Ränder hatten den Kasten mittig gesetzt). Onboarding: `eggModal`, `profileModal`, `starterQuests` (zwei Ebenen, Inhalt wird getauscht + `hydrate`), `askReminders`, `permModal` (PERMS jetzt `[id, icon, name, text, farbe]`). Alte `.permrow/.permfoot`-Optik entfällt im Fenster. Shop: `.shopsup` → `.shopcats`. Messung per Playwright: scrollHeight = clientHeight bei allen Einführungs-Fenstern außer „Es ist geschlüpft“ (E-40).
+
+### W1 – Shop und Gerät & Design (v3.348)
+1. F1–F8 · 3. neu `src/js/84-geraet-design.js`, `src/css/68-geraet-design.css`, `tests/geraet-design.test.js`; geändert `80-view-shop.js` (`SHOP_SUPER`), `12-data-items.js`, `71-patches-v2.80.js` (Sticker je Gerät, `stkShopHtml`), `74-…` (`designSheet` entfernt, `pbgBack` 'design', Shop-Fotos raus), `75-…` (`ownStkProcess`, Verschieben), `43-view-pet.js` (`deviceMarkup` 5. Parameter), `84-view-settings.js`, `30-state.js` (v11), CSS `67-pxy-modus.css`
+4. Shop mischte Gerät-Sachen; G&D baute bei jeder Auswahl neu; PXY ohne Sticker; Rand pixelig.
+6. F1: im Browser und mit Touch-Emulation (Foto wählen, speichern, Anzeige) fehlerfrei – Ursache auf Android nicht nachstellbar, Rückfrage an Andi. F7 PXY: CSS `body.pxymode … [class*=stklayer]{display:none}` und nur zwei Fächer (egg/console).
+10. Playwright 390×844 und 844×390: Shop, G&D, Klappen/Auswahl (0 px Versatz gemessen), PXY-Sticker setzen → neu laden → bleibt, Ei getrennt; eigener Sticker mit Stern-Form.
+
+### W0 – Namen (v3.347)
+1. E1 · 3. `13-data-monster-lines.js`, `73-patches-v3.24-v3.38.js`, `78-wesen-fuchs-robo.js`, `78-wesen-urzeit-haufen.js` (Kommentar), `23-creatures.js`, `67-3dpx-viewer.js`, `46-pet-extras-deco.js`, Spiele-Bündel `src/games/*/game.js` + Quelle `tools/games/pixel-racing/src/*`, Doku 02/03/10, `src/README.md`
+7. Reines Umbenennen, Schlüssel bleiben. In `docs/10` stand bei `spross` fälschlich „Baumwesen“ – jetzt „Pilz“.
+10. Suche nach den alten Namen: nur noch Changelog-Historie und Archiv.
+
 ### N3 – Sprungfeder (v3.346, 06.12.)
 1. Nachtrag · 2. 06.12.2026 · 3. geändert `99-dev-pixel-shellfx.js` (neu `shxSpringFront`), `99-dev-pixel-xfx-power.js` (`pfxPwrUnder`)
 4. Feder lag seitlich als Zickzack in der Fassung. 7. Andi: „Sprungfeder falsch herum“ – jetzt Spirale, die zum Betrachter heraussteht.

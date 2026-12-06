@@ -65,6 +65,17 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 05.12. 22:40 | v3.338 | `npm run verify` | 652/652 grün (+1 `pxy-modus.test.js`: Gaming-Room) |
 | 05.12. 23:10 | v3.339 | `npm run verify` | 653/653 grün (+1 `pxy-modus.test.js`: 3D-Scan) |
 | 05.12. 23:40 | v3.340 | `npm run verify` | 654/654 grün (+1 `pxy-modus.test.js`: Finale) |
+| 06.12. 09:05 | v3.347 | `npm run verify` | 663/663 grün (nur Texte) |
+| 06.12. 10:40 | v3.348 | `npm run verify` | 668/668 grün (+5 `geraet-design.test.js`; 3 Quelltext-Tests auf die neue Datei umgestellt) |
+| 06.12. 10:45 | v3.349 | `npm run verify` | Welle 2: neue `tests/einrichtung.test.js` (4), angepasst `starterquests`, `v3275`, `notification`, `geraet-design` |
+| 06.12. 11:40 | v3.350 | `npm run verify` | Welle 3: neue `tests/clean-quests-w3.test.js` (4) |
+| 06.12. 12:40 | v3.351 | `npm run verify` | Welle 4a: neue `tests/pxy-welle4.test.js` (5) |
+| 06.12. 13:30 | v3.352 | `npm run verify` | Welle 4b: `tests/pxy-welle4.test.js` um 2 Tests erweitert (7) |
+| 06.12. 14:10 | v3.353 | `npm run verify` | C3: neuer `tests/jojo-art.test.js` (1 Test) |
+| 06.12. 11:40 | v3.354 | `npm run verify` | Welle 5 Schritt 1: neuer `tests/kampfschule.test.js` (2 Tests) |
+| 06.12. 11:35 | v3.355 | `npm run verify` | Welle 5 Schritt 2: `tests/kampfschule.test.js` um 4 Tests erweitert (6) |
+| 06.12. 11:55 | v3.356 | `npm run verify` | Welle 5 Schritt 3: neuer `tests/arena-set.test.js` (3 Tests) |
+| 06.12. 12:05 | v3.357 | `npm run verify` | Dojo/Alltag: Tests in `tests/kampfschule.test.js` neu gefasst (6) |
 | 06.12. 05:10 | v3.346 | `npm run verify` | 663/663 grün (nur Grafik der Feder; per Screenshot geprüft) |
 | 05.12. 21:30 | v3.345 | `npm run verify` | 663/663 grün (+1 PXY-Leiste/Symbole/Anzeigen; PXY-Name und Reihenfolge) |
 | 05.12. 20:10 | v3.344 | `npm run verify` | 662/662 grün (+6 `pxy-design.test.js`: introwait, pxypet, PXY-Design, Migration v10, Clean-Fenster) |

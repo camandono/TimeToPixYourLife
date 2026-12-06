@@ -120,6 +120,9 @@ Beim Start in `idb`-Stand holt `preloadExtras()` die Daten in `XMEM`, `readExtra
 - v3.250: `S.settings.bgTod` (fehlt = an), `S.settings.bgMove` (fehlt = an), `S.settings.bgSeason` (Standard aus) – Hintergrund-Licht, Bewegung, Jahreszeit. Entwickler: `S.ui.bgPhaseDev` ('morgen'|'abend'|'nacht'), `S.ui.bgSeasonDev`.
 - v3.248: `S.settings.talkLvl` (`'wenig' | 'normal' | 'viel'`, fehlt = normal) – Gesprächigkeit; `S.settings.talkName` (fehlt = an) – mit Profilnamen ansprechen; `S.sayMem` (`{Topf: [Textanfänge]}`, höchstens 12 je Topf) – zuletzt gesagte Sprüche, damit sich nichts wiederholt. Kein Schema-Sprung nötig.
 
+### Sammelauftrag (ab v3.348)
+- v3.348 (Migration v11, Schema 11): `S.stk.pxy` – Sticker-Gestaltung der PXY (wie `S.stk.egg`/`S.stk.console`); im PXY-Modus klebt alles dort (`stkFrame()` = `'pxy'`). `defaultState()` legt `S.stk` jetzt gleich an. `S.ui.shopLast` (`{Obergruppe: Bereich}`) merkt den zuletzt gewählten Shop-Bereich je Obergruppe; ein alter `S.ui.shopGrp = 'sticker'` wird zu `'device'`.
+
 ### Tagebuch-Einträge: neue optionale Felder (v3.200)
 `S.diary[]` – `ti` (Überschrift), `pp` (Papier: linie/kariert/rosa/mint/himmel/nacht, Standard linie), `st` (bis zu 3 Sticker-Emojis). Fehlen sie, wird der Eintrag wie bisher gezeigt – keine Migration nötig. `S.ui.diaryPP` = zuletzt gewähltes Papier.
 

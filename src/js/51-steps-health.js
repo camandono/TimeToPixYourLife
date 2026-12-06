@@ -41,7 +41,7 @@ function checkStepGoal() {
 function stepChip() {
   const C = stepsCfg(); const n = stepsToday(); const pr = Math.min(1, n / C.goal);
   const sub = C.on ? '' : healthPlugin() ? 'verbinden' : 'eintragen';
-  return `<button class="stepchip ${n >= C.goal ? 'done' : ''}" id="stepchip" aria-label="Schritte"><span class="sci">👣</span><span class="scv"><b>${n ? fmtN(n) : sub ? '+' : '0'}</b><small>${n ? Math.round(pr * 100) + '%' : 'SCHRITTE'}</small></span><i class="scb"><i style="width:${Math.round(pr * 100)}%"></i></i></button>`;
+  return `<button class="stepchip ${n >= C.goal ? 'done' : ''}" id="stepchip" aria-label="Schritte"><span class="sci">${typeof pxLook === 'function' && pxLook() ? pxIcon('steps', 18) : '👣'}</span><span class="scv"><b>${n ? fmtN(n) : sub ? '+' : '0'}</b><small>${n ? Math.round(pr * 100) + '%' : 'SCHRITTE'}</small></span><i class="scb"><i style="width:${Math.round(pr * 100)}%"></i></i></button>`;
 }
 function updateStepChip() { const el = $('#stepchip'); if (!el) return; el.outerHTML = stepChip(); const n = $('#stepchip'); if (n) n.onclick = stepsModal; }
 function stepsModal() {

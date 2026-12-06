@@ -107,13 +107,16 @@ function qcProjSub(n, list, k) {
   if (m && m.due && !m.doneAt) bits.push(dueText(kDays(k, m.due)));
   return bits.join(' · ');
 }
+/* v3.350 (Andi, J1/J9): Kategorie-Köpfe mit Symbol-Kachel in Kategoriefarbe – Linien-Symbole wie im PXY-Modus bei „Charakter“
+   (Clean zeigt nie Pixel-Grafik, darum auch ohne PXY dieselben modernen Symbole) */
+function qcCatIc(g) { const c = g.kind === 'cat' && CAT[g.id]; if (!c) return '<i class="qc-dot"></i>'; return `<i class="qc-gic" aria-hidden="true">${pxCatIcon(c, 18)}</i>`; }
 function qcGroupHtml(g, k) {
   const gd = g.list.filter(x => doneOn(x, k)).length, open = g.list.filter(x => isSched(x, k) && !doneOn(x, k));
   if (g.kind === 'archive') return `<section class="qc-group qc-arch"><h3 class="qc-gh">${qcIcon('box', 16)}<span>Archiv</span><small>${g.list.length}</small></h3><p class="qc-note">Archivierte Quests stehen nicht mehr an und reißen keine Serie.</p><div class="qc-list">${g.list.map(x => qcArchRow(x)).join('')}</div></section>`;
   const foldable = g.kind === 'cat' || g.kind === 'proj', sum = g.folded ? (open.length ? `${open.length} offen · als Nächstes: ${esc(open[0].name)}` : gd ? 'Für heute erledigt' : 'Heute nichts geplant') : '';
   const sub = g.kind === 'proj' && g.proj ? qcProjSub(g.proj, g.list, k) : '';
   const head = foldable
-    ? `<button class="qc-gh qc-ghb" data-fold="${esc(g.id)}" data-folded="${g.folded ? 1 : 0}" aria-expanded="${!g.folded}">${qcIcon('chev', 16, 'qc-chev')}<i class="qc-dot"></i><span class="qc-gn">${esc(g.name)}${sub ? `<small>${esc(sub)}</small>` : ''}${sum ? `<small class="qc-sum">${sum}</small>` : ''}</span><small>${gd} von ${g.list.length}</small></button>`
+    ? `<button class="qc-gh qc-ghb" data-fold="${esc(g.id)}" data-folded="${g.folded ? 1 : 0}" aria-expanded="${!g.folded}">${qcIcon('chev', 16, 'qc-chev')}${qcCatIc(g)}<span class="qc-gn">${esc(g.name)}${sub ? `<small>${esc(sub)}</small>` : ''}${sum ? `<small class="qc-sum">${sum}</small>` : ''}</span><small>${gd} von ${g.list.length}</small></button>`
     : `<h3 class="qc-gh"><i class="qc-dot"></i><span>${esc(g.name)}</span><small>${gd} von ${g.list.length}</small></h3>`;
   const body = g.folded ? '' : `<div class="qc-list">${g.list.length ? g.list.map(x => qcRow(x, k)).join('') : '<p class="qc-note">Keine Quests im aktuellen Filter.</p>'}${g.kind === 'proj' && g.proj ? `<div class="qc-prj"><button class="qc-link" data-pjnew="${esc(g.proj)}">${qcIcon('plus', 16)}<span>Quest in „${esc(g.proj)}“</span></button><button class="qc-link" data-pjd="${esc(g.proj)}">${qcIcon('folder', 16)}<span>Projekt-Details</span></button></div>` : ''}</div>`;
   return `<section class="qc-group ${g.folded ? 'qc-folded' : ''}" style="--qc-cat:${g.col || 'var(--qc-acc)'}">${head}${body}</section>`;
@@ -161,7 +164,7 @@ function viewQuestsClean() {
     <div class="qc-ring" style="--qc-p:${pct}" role="img" aria-label="${dn} von ${n} Quests erledigt"><span><b>${dn}</b><small>von ${n}</small></span></div>
     <p class="qc-motto">${qcMotto(n, dn, hard)}</p>
     <div class="qc-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    <div class="qc-actions"><button class="qc-btn qc-pri" id="addq">${qcIcon('plus', 18)}<span>Neue Quest</span></button><button class="qc-btn" id="favq">${qcIcon('star', 18)}<span>Favoriten</span>${favN ? `<em class="qc-badge">${favN}</em>` : ''}</button></div>
+    <div class="qc-actions"><button class="qc-btn qc-pri" id="addq">${qcIcon('plus', 18)}<span>Neue Quest</span></button><button class="qc-btn qc-favb" id="favq">${qcIcon('star', 18)}<span>Favoriten</span>${favN ? `<em class="qc-badge">${favN}</em>` : ''}</button><button class="qc-btn qc-projb" id="projq" aria-label="${projList(true).length ? 'Projekte verwalten' : 'Projekt anlegen'}">${qcIcon('folder', 18)}<span>Projekte</span></button></div>
     <div class="qc-quick">
       <button class="qc-qb" id="focusq">${qcIcon('clock', 22)}<span>Fokus</span></button>
       <button class="qc-qb" id="winq">${qcIcon('trophy', 22)}<span>Sieg</span></button>

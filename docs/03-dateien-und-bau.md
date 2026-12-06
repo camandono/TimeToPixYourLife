@@ -44,7 +44,7 @@ Die Zahl am Dateianfang bestimmt die Ladereihenfolge. Spätere Dateien dürfen f
 | `50–54` | Statistik, Tagebuch, Schritte, Garten, Lebenskalender, Backup & Widget |
 | `60–64` | Fokus, Snake, Tricks/Kuscheln, Sprechblasen, Finanzen, Wetter, Hilfe, Berechtigungen, Sounds |
 | `70–76` | Nachträgliche Patches (in Reihenfolge belassen!) |
-| `78` | Neue Wesen Mondfuchs + Mega-Roboter (`78-wesen-fuchs-robo.js`, v3.162), Dino + Häufchen (`78-wesen-urzeit-haufen.js`, v3.302) |
+| `78` | Neue Wesen Fuchs + Roboter (`78-wesen-fuchs-robo.js`, v3.162), Dino + Häufchen (`78-wesen-urzeit-haufen.js`, v3.302) |
 | `79` | Spielzeug antippen: Mini-Animation je Spielzeug (`79-toy-tap.js`, v3.165) |
 | `80–89` | Ansichten: Shop, Mehr, Aussehen, Statistik, Einstellungen, Spiele, Lebenszyklus, Entwickler |
 | `90` | Haupt-Schleife und Start (Boot) |
@@ -111,7 +111,7 @@ Signiert wird mit `keystore/debug.keystore` (nur für privates Sideloading; für
 
 ## 9b. Neues Wesen (Pixelmonster-Linie) anlegen – Checkliste
 
-Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wesen-urzeit-haufen.js` (Dino, Häufchen). Zusätzlich je neues Wesen ein 3D-Bauteil in `67-3dpx-viewer.js` (`DPX_LINES`, `DPX_COL`, `LINES`, `build…`, `BUILDERS`). Neue Wesen gehören in eine **eigene Datei hinter `72`**, weil `STORY_LINES` (72) sowie `SAY_LINE`/`SCENES` (62) als `const` erst dort existieren.
+Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-haufen.js` (Dino, Häufchen). Zusätzlich je neues Wesen ein 3D-Bauteil in `67-3dpx-viewer.js` (`DPX_LINES`, `DPX_COL`, `LINES`, `build…`, `BUILDERS`). Neue Wesen gehören in eine **eigene Datei hinter `72`**, weil `STORY_LINES` (72) sowie `SAY_LINE`/`SCENES` (62) als `const` erst dort existieren.
 
 1. **`LINES.<id>`** – `name`, `elem`, `base`, `belly`, `acc`, `shiny`, `egg: [hell, dunkel]`, `desc`. Die Reihenfolge der Einträge bestimmt die Reihenfolge der Eier in der Auswahl.
 2. **`EMBLEM.<id>`** – 5×5-Symbol (`'#'`/`'.'`).
@@ -191,7 +191,8 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `55-photo-pixelfx.js` | PIXEL-STIL FÜR FOTOS (Tagebuch) |
 | `56-polaroid-data.js` | (Bilddaten seit v3.312 in `src/data/polaroid-obst.json`) v3.182 Polaroid „Mich juckt's“: Obst-Fotos von Andi (Banane, Pfirsich, Birne – je mit einem Haar). Zugeschnitten auf den Fotoinhalt, |
 | `60-focus-snake.js` | FOKUS-MODUS: DAS MONSTER LERNT (Snake ist seit v3.313 in `85-spiele-snake-lcd.js`) |
-| `61-training-cuddle.js` | ERZIEHEN: ALLTAG (v3.286) & TRICK-SCHULE, KUSCHELN mit Lieblingsstelle |
+| `61-kampfschule.js` | KAMPFSCHULE (v3.355): 22 Attacken in 9 Kategorien (`ATK_CATS`, `ATK_NAMES`), Stufen 0–3 in `p.atk`, Merkspiel mit wachsenden Codes (`atkCode`), Bühne `ksStage`, Freigabe draußen `atkOutOk`, Kampf-Trank `atkPotion` |
+| `61-training-cuddle.js` | ERZIEHEN: ALLTAG (v3.286, Momente neu v3.354), Fenster `discModal` (Kampfschule zuerst), KUSCHELN mit Lieblingsstelle |
 | `62-speech-daily-scenes.js` | SPRECHBLASEN: DAS MONSTER REDET |
 | `62-sprueche.js` | SPRÜCHE: zusätzliche Sprüche je Anlass und Wesen, Auswahl mit Gedächtnis (`sayPick`, `S.sayMem`), Platzhalter `{name}`/`{pet}` (`sayFill`), Gesprächigkeit (`TALK_LVL`), neue Anlässe (`sayContexts`, `sayQuestKey`) |
 | `63-lock-finance-weather-misc.js` | TAGEBUCH-SPERRE (Fingerabdruck / Gesicht / Geräte-PIN) |
@@ -209,6 +210,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `65-welt-zerstoerung-targets.js` | ZERSTÖRUNG: Zielwahl – Farbe/Art (`czColorOf`, `czColorKind`, `czKindOfHsl`), Kandidaten `czTargets`/`czPickNear`, semantische Ebenen `czSemanticLayer` (0–5) + `czPickTarget`, Stehflächen `czPlatsFor`/`czSurf`, Form-Cache `czForm` |
 | `65-welt-zerstoerung-parts.js` | ZERSTÖRUNG: Schadensgedächtnis – Teile (`czPartOfRec/El/Piece`, `czParts`, `czDamaged`, `czPartFor`), Schnitt `czSlice`, `czCut`, `czCutV`, Zertrümmern `czShatter`; v3.274 Material-Reaktion je Schnitt `czMatOnCut` (Funken, Fasern, Glas springt weiter); v3.276 echte Oberkante `czTopAt`/`czTopSpan` |
 | `65-welt-zerstoerung-actions.js` | ZERSTÖRUNG: die 19 Aktionen `CZ_DO` (`messer` … `splitter`, je `{ dur, start, step, draw? }`), Zauber-Strahl `czCast`, WILD-Extraknall `czExtraBoom`, Explosion `czBoom` |
+| `65-welt-zerstoerung-lernen.js` | Vier Lern-Attacken für draußen (v3.355): `heilregen`, `aura`, `flammenwand`, `dornen`, Helfer `czHealAround`; trägt sie in `CZ_ACTS`/`CZ_NAMES` ein |
 | `65-welt-zerstoerung-draw.js` | ZERSTÖRUNG: Zeichnen & Beben – `czDraw` (Ebenen `under`/`over`), Werkzeuge (`czKnife`, `czBlade`, `czBucket`, `czOrb`, `czBeam`, `czBolt`, `czFlame`, `czVine`, `czWhirlDraw`), Materialseite/Glut `czDepthDraw`, Laser-Spuren `#czburn` (`czBurnDraw`), Glas-Sprünge `#czglass` (`czGlassDraw`, `czStarDraw`), `czPieceShadow`, `czPetFilter`, Beben `czQuakeInit/Flash/Update`, `czRewindFx`; v3.276 Eis (`czIceAdd/Frost/Burst/Step/Draw`), Ranken-Lebenszyklus (`CZ_VINE`, `czVineStep`), Wasser-Zeichnung auf schräger Kante |
 | `65-welt-zerstoerung-physik.js` | v3.270: BRUCHSTÜCK-PHYSIK – Starrkörper mit echter Form: `czPiecePhys` (bewegtes Stück: Schwerpunkt/Trägheit aus dem Polygon, Ecken und Auflage-Kanten stoßen auf Boden, Stehflächen, Elemente, liegende Stücke; Aufprall mit Drehimpuls, Reibung, Abprall nach Material, Wände), `czRestCheck` (liegendes Stück: Auflage weg → fällt wieder), Material `czMaterial`/`CZ_MTL`, Schwerkraft `CZ_G`; Aufruf aus `czWorld` |
 | `65-welt-spielzeug-art.js` | (seit v3.312 nur noch die Hülle, Daten in `src/data/spielzeug-art.json` und `fx-art.json`) v3.257: Spielzeug-Grafiken (`OT_ART`, data-URLs) – erzeugt von `scripts/spielzeug-bilder.js` aus `assets/toys/*.svg` (Fußball als PNG) und `assets/fx/*.png` (`FX_ART`, z. B. Fallschirm), nicht von Hand ändern |
@@ -216,6 +218,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `65-welt-zerstoerung.js` | ZERSTÖRUNG DRAUSSEN „PIXEL-CHAOS“ (v3.242, modular seit v3.274): Ablauf – nach Leerlauf nimmt das Pixelmonster den Bildschirm auseinander, Tippen spult alles zurück (`_cz`, `czStart`, `czTick`, `czNextAct`, `czWorld`, `czFx`, `czIgnite`, `czImpulse`, `czRestore`, `czHold`); Mini-Fassung `chaosmini`, DEV-Einträge `cz_*`. Bausteine: -config, -geometry, -dom, -targets, -parts, -physik, -actions, -draw |
 | `66-build-log.js` | BUILD-LOG (v3.334, Ideen-Runde 1 · D3.2): Wochenbericht Sonntag ab 18 Uhr aus `weekStats` (`buildDueMon`, `buildReport`, `buildTick` aus `fwTick`), Logbuch-Eintrag, Desktop-Karte (`buildDeskCard`, `buildSeen`); Stand in `S.saga.flags.buildWeek/buildLast/buildSeen` |
 | `67-pxy-design.js` | PXY-DESIGN (v3.344): `PXY_SHELLS` (6 Gehäuse mit Akzent), `PXY_BGS` (Standard + 4 Platzhalter, `img` für Andis Bilder), `pxyShellCur`, `pxyBgCur`, `pxyBgCss`, `pxyLookApply` (CSS-Variablen am body, aus `pxyModeSync`), `pxyDesignHtml`/`pxyDesignBind` (Bereich „PXY“ in `designSheet`); v3.345 `PXI`, `pxIcon`, `pxCatIcon`, `pxLook` (moderne Symbole im PXY-Modus) |
+| `67-pxy-hintergruende.js` | Drei selbst gezeichnete PXY-Hintergründe als SVG (`PXY_BG_ART`: Neon-Stadt, Kosmos, Tiefsee, v3.352); trägt sie beim Laden in `PXY_BGS` ein (Kennungen p1–p3, p4 entfällt). Austausch: SVG/Bild hier ersetzen. |
 | `67-pxy-gaming-room.js` | GAMING-ROOM (v3.338, Story S5c · B9): `pxyRoomOn`, `pxyRoomToggle`, `pxyRoomMount` (aus `bindView`), `pxyRoomStop`, `pxyRoomPose` (zocken/jubeln/ärgern), `pxyRoomGeo`, `pxyRoomDraw` (Pixel-Ebene 120 × Display) |
 | `67-pxy-modus.js` | PXY-MODUS (v3.336, Story S5a): `pxyModeOn`, `pxyModeSet` (Ein/Aus, Logbuch beim ersten Mal), `pxyModeSync` (body.pxymode, v3.344 body.pxypet, aus `renderNav`), `pxySafeAt` (Schutz in `stepSim`), `pxyModeBar` (Leiste im Pixel-Reiter); v3.337 Hochfahren B6–B8 (`pxyBootPlay`, `pxyBootDraw`, `pxyBootPixels`, `pxyBootQuiet`, `pxyBootOn`, `pxyBootEnd`) |
 | `66-holzpferd.js` | VERSTECKTES HOLZPFERD (v3.335, Ideen-Runde 1 · D2.1): 12 Orte (`HORSE_PLACES`, `horsePlace`), Plan 1×/Tag (`horseDue`, `horsePlan`, `horseTick` alle 3 s), Anzeige (`horseShow`, `horseGone`), Fund/Belohnung (`horseTap`, `horseFound`), DEV `horseDev`, Erfolg `horses12` |
@@ -238,12 +241,12 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `70-patches-v2.60-v2.83.js` | v2.60: Rettung, Comeback, Tageszeiten, Wochenrückblick |
 | `71-patches-v2.80.js` | v2.80: Sticker für Ei und Konsole (Bilddaten seit v3.312 in `src/data/sticker-images.json`, eingesetzt per `@include`) |
 | `72-patches-v3.13-v3.23.js` | v3.13: Kampfring-Hintergrund für Gegner-Fenster |
-| `73-patches-v3.24-v3.38.js` | v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baumwesen (Jahreszeiten) |
+| `73-patches-v3.24-v3.38.js` | v3.24: Zwei neue Pixelmonster – Elefant (Steppe) und Baum (Jahreszeiten) |
 | `74-patches-v3.33-v3.50.js` | v3.33: Eigene Foto-Hintergründe „Bei dir“ – max. 3, von Anfang an frei |
 | `75-patches-v3.51-v3.64.js` | v3.51: Reiter-Leiste als echte Spielkassetten mit Pixel-Cover |
 | `76-deadlines.js` | v3.71: Fristen – Hinweise vor, an und nach dem Fälligkeitsdatum (Quests & Projekte) |
 | `77-repeat-skip.js` | v3.91: Flexible Wiederholung (X× pro Woche, alle X Tage, monatlich, jährlich) & Überspringen / Verschieben |
-| `78-wesen-fuchs-robo.js` | v3.162: Zwei neue Wesen – Mondfuchs (Element Mond) und Roboter (Element Technik) |
+| `78-wesen-fuchs-robo.js` | v3.162: Zwei neue Wesen – Fuchs (Element Mond) und Roboter (Element Technik) |
 | `78-wesen-urzeit-haufen.js` | v3.302: Zwei neue Wesen – Dino (Element Urzeit) und Häufchen (Element Kompost) |
 | `79-toy-tap.js` | v3.165: Spielzeug antippen  kleine, passende Mini-Animation |
 | `80-sticker-sammlung.js` | STICKER: Sammelsets (`STK_SETS`, Erfolge + Set-Bonus), Belohnungs-Sticker (`stkRewardCheck`), Pixel-Look (`stkPixelImg`), Reaktion aufs Bekleben (`stkReact`) |
@@ -251,6 +254,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Mondfuchs, Mega-Roboter) und `78-wese
 | `81-view-more.js` | VIEW: MEHR |
 | `82-look-editor.js` | AUSSEHEN & OUTFIT |
 | `83-views-stats-diary-money-trophies.js` | STATISTIK & VERLAUF |
+| `84-geraet-design.js` | v3.348: Gerät & Design (`designSheet`, klappbare Bereiche `dsFold`, eigene Fotos `dsPbgHtml`, Sticker-Sammlung, Pixel-Update) – vorher in `74-patches-v3.33-v3.50.js` |
 | `84-view-settings.js` | EINSTELLUNGEN |
 | `85-view-games.js` | SPIELE: `startGame`, `gameResult`, `setupGameCanvas` (Pixel-Regen liegt seit v3.316 in `85-spiele-regen.js`) |
 | `85-spiele-kern.js` | v3.315: SPIEL-KERN für alle Minispiele: Sitzung (`gkBegin`/`gkEnd`, `gkNext` statt `requestAnimationFrame`, Doppelstart-Sperre), Bereit-/Pause-Schicht (`gkPause`/`gkResume`, Auto-Pause im Hintergrund), Statistik `S.gameStats` und Medaillen Bronze/Silber/Gold (`GAME_META`, `gkRecord`) |
@@ -315,6 +319,9 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `69-retro-pc-intro.css` | Intro Kapitel 0 (v3.324): `#rpc.intro`, VM-Fenster `.ivm` (seit v3.325 auch vom Updater genutzt), Segment-Balken, Start-Knopf, Zoom `.izoom`, Phosphor-Blitz `#introflash`, Kurzfassung `.ifade` |
 | `67-pxy-look.css` | PXY-Look (v3.344): `body.pxypet` – ganzer Pixel-Reiter dunkel, Systemschrift, runde Flächen; Vorschau/Kacheln des PXY-Bereichs in „Gerät & Design“ (`.pxydsprev`, `.dsf3`) |
 | `67-pxy-modus.css` | PXY-Modus (v3.336): `body.pxymode` – Gerät als moderne PXY, CD-Regal-Nav (v3.337 echte CDs mit Glanz/Glitzer), `.pxybar`, `.pxyboot`, `.pxyfold`, `body.pxyin`, v3.338 `.pxyroom` |
+| `68-geraet-design.css` | Gerät & Design (v3.348): klappbare Bereiche `.dsfold`, eigene Fotos `.dspbg`, Shop-Bereiche als kleine Knöpfe je Obergruppe `.shopcats/.shopcat/.shopcc` (v3.349), Hinweis-Karte `.shopds` |
+| `67-pxy-politur.css` | PXY-Feinschliff Welle 4 (v3.351): eine gemeinsame Breite im Pixel-Reiter, moderne Hinweis-Punkte an CDs und Pflege-Knöpfen, Aufräumen-Knopf, Update-Funktionen-Kopf, lesbare Display-Blasen, dicke Pflege-Knöpfe wie das Steuerkreuz, Infozeile Entwicklung. Lädt nach `67-pxy-look/-modus` (Name bewusst so gewählt). |
+| `68-einrichtung.css` | Welle 2 (v3.349): Aussehen-Reiter `.looktabs.lt3`, Muster-Leiste `.lkpat/.lkp/.lkpi`, Farbkasten vor dem Pfeil (`.lkfold`), Einrichtung/Onboarding `.obsheet/.obpro/.oblist/.obrow/.obsw`, Ei-Raster `.eggpick2`, Profil `.pfgrid/.pfsleep`, Quest-Raster `.sqgrid/.sqcat/.sqlist` |
 | `66-holzpferd.css` | Holzpferd (v3.335): `.hrs` (Wippen, Wegspringen `.hop`, Fund `.got`), still bei reduzierter Bewegung |
 | `69-retro-pc-logbuch.css` | Logbuch (v3.333): `.logm-wrap`, `.loglist`, `.logrow`, Bericht-Karte `.logbuild`; v3.334 Desktop-Karte `.rbuild` |
 | `69-retro-pc-updater.css` | Updater + Update-Szenen (v3.325): `#rpc.updbusy`, `#updskip`, rotes `!` (`.rdue`), Updater-Schirm `.updm`, Diskette am Laufwerk `.upddisk`, Laufwerkslampe, Schoner-Szene `.updsv`, Wiedergabe `.reprow`, Kopf-Hinweis `.updfndue` |

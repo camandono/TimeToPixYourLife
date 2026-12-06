@@ -10,8 +10,10 @@ body.pxymode #view .device::before{display:none!important}
 body.pxymode #view .device::after{content:"PXY"!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important;
   margin:12px auto 0;text-align:center;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.5em;color:#8f97aa;opacity:1!important}
 body.pxymode #view .device .brand,body.pxymode #view .device .dpad,body.pxymode #view .device .dbtns,body.pxymode #view .device .cstripe,body.pxymode #view .device .ledrow,
-body.pxymode #view .device .stk,body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
-body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell,body.pxymode #view .device [class*="stklayer"]{display:none!important}
+body.pxymode #view .device .chain,body.pxymode #view .device .shellprint,body.pxymode #view .device .shellfx,body.pxymode #view .device .gloss,
+body.pxymode #view .device .grill,body.pxymode #view .device .pwr,body.pxymode #view .device .ssbtns,body.pxymode #view .device .abwell{display:none!important}
+/* v3.348 (Andi, F7): Sticker auch auf der PXY – eigene Gestaltung (S.stk.pxy), zugeschnitten auf die abgerundete Form */
+body.pxymode #view .device .stklayer{clip-path:inset(0 round 26px)!important;z-index:2}
 body.pxymode #view .device .bezel{background:#0b0c10!important;border:2px solid #000!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
 body.pxymode #view .device::marker{content:none}
 body.pxymode #view .devtop .framesw{display:none}
@@ -67,7 +69,7 @@ body.pxymode #nav.cartnav > button.cartb.on .cshell{box-shadow:0 3px 0 #05060a,0
 
 /* leichter PXY-Stil der Hauptreiter (Fenster und Unterbereiche bleiben, wie sie sind) */
 body.pxymode{background-color:#151720}
-body.pxymode #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}
+body.pxypet #view>.panel,body.pxymode #view .panel.needpanel,body.pxymode #view .devpanel,body.pxymode #view .charpanel{border-radius:16px}   /* v3.351 (L8): nur im Pixel-Reiter – „Mehr“ und andere Reiter bleiben eckig */
 body.pxymode .top{background:linear-gradient(#20232c,#171920)}
 
 /* v3.337 (S5b): B6 Umbau · B7/B8 Hochfahren im Display */
@@ -91,6 +93,12 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 #lcdslot .pxyroomhint{position:absolute;right:6px;bottom:4px;padding:1px 6px;border-radius:6px;background:rgba(10,11,16,.75);color:#cfe0ff;font:600 11px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none}
 .pxyb.on{background:#2c3a66;border-color:#9fb8ff}
 /* v3.345 (Andi): gewählte CD hebt sich (wie bisher) UND dreht sich langsam */
-body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .cshell{animation:pxycdspin 6s linear infinite}
-@keyframes pxycdspin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .cshell{animation:none}}
+/* v3.351 (Andi, L6): Nur der Aufdruck der CD dreht sich – schnell wie eine echte CD. Schale, Regenbogen-Spiegelung und
+   Beschriftung („Pixel“, „Quests“ …) bleiben gerade stehen (die Spiegelung hängt am Licht, nicht an der Drehung). */
+body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycdspin 1.6s linear infinite}
+@keyframes pxycdspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .clabel{animation:none}}
+/* v3.352 (Andi, L1): Herunterfahren – Gerät klappt spiegelverkehrt zum Aufklappen zu */
+body.pxymode #view .device.pxyunfold{animation:pxyunfold .32s cubic-bezier(.6,0,.8,.4) both}
+@keyframes pxyunfold{0%{transform:none;filter:none}35%{transform:scale(1.02,.92);filter:brightness(1.3)}100%{transform:scale(.9,.06);filter:brightness(2.2)}}
+@media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyunfold{animation:none}}

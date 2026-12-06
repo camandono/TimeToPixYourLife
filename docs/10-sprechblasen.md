@@ -65,7 +65,7 @@ Gespeichert in `SAY_LINE`, je nach Monster-Art (`S.pet.line`):
 |-----------|-------------|----------|
 | `glut` | Drache | „Drachen sammeln Schätze. Ich sammle Quests! 💰“ |
 | `welle` | Qualle | „Meine Tentakel sind heute extra wackelig!“ |
-| `spross` | Baumwesen | „Ich glaub, auf meinem Hut wächst was 🍄“ |
+| `spross` | Pilz | „Ich glaub, auf meinem Hut wächst was 🍄“ |
 | `funke` | Roboter | „Bieeep bop … Nachricht vom Mutterschiff: Mach weiter! 🛸“ |
 | `schatten` | Geist | „Buuuh! … hab ich dich erschreckt? 👻“ |
 | `kristall` | Kristall | „Steinhart und trotzdem kuschelig 💎“ |

@@ -21,7 +21,7 @@ function todOf(h) { if (h.tod) return h.tod; if (h.remind) { const hr = +h.remin
 function todNow() { const hr = new Date().getHours(); return hr < 11 ? 'm' : hr < 17 ? 'd' : 'e'; }
 const todRank = h => ({m: 0, d: 1, e: 2})[todOf(h)] ?? 3;
 function todTag(h) { const t = TOD.find(x => x[0] === todOf(h)); return t ? `<span class="tag tod" title="${t[2]}">${t[1]}</span>` : ''; }
-function todField(h) { return `<div class="field"><label>Tageszeit (optional)</label><div class="seg">${[['', 'Egal']].concat(TOD.map(t => [t[0], t[1] + ' ' + t[2]])).map(([v, n]) => `<button data-tod="${v}" class="${(h.tod || '') === v ? 'on' : ''}" type="button">${n}</button>`).join('')}</div><div class="hint" style="margin:3px 0 0">Sortiert die Quest in deinen Tag ein. Filter „JETZT“ zeigt nur, was gerade dran ist.</div></div>`; }
+function todField(h) { return `<div class="field"><label>Tageszeit (optional)</label><div class="seg">${[['', 'Egal']].concat(TOD.map(t => [t[0], t[2]]))   /* v3.350 (J5): ohne Emoji – Name reicht */.map(([v, n]) => `<button data-tod="${v}" class="${(h.tod || '') === v ? 'on' : ''}" type="button">${n}</button>`).join('')}</div><div class="hint" style="margin:3px 0 0">Sortiert die Quest in deinen Tag ein. Filter „JETZT“ zeigt nur, was gerade dran ist.</div></div>`; }
 
 // --- Serien zu einem Stichtag ---
 function streakAt(h, k0) {

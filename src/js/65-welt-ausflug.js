@@ -144,7 +144,7 @@ function walkStart() {
   const p = S.pet;
   if (S.walk || !needAlive()) return;
   if (p.sleeping || p.lightOff) { sfx('no'); return toast('Psst … ' + esc(p.name || 'dein Pixelmonster') + ' schläft. Der Magische Port geht erst, wenn es wieder wach ist.'); }   // v3.266: gar nicht erst öffnen
-  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Shop → Gerät).'); }   // v3.257
+  if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
   const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
   closeModal(); anim = null; S.walk = { start: now(), dur: WALK_CFG.dur };

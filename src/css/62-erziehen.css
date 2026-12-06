@@ -16,7 +16,7 @@
 .mnres{border:3px solid #1a1030;padding:10px;margin-bottom:8px;background:#effbea;border-left:8px solid #58d26b}.mnres.no{background:#fff0f6;border-left-color:#ff8fc7}
 .mnres b{font-family:var(--pf);font-size:8px}.mnres p{margin:6px 0 4px;font-size:17px;line-height:1.2}.mnres small{font-size:15px;color:#4a3d6e}
 .mndone{display:flex;gap:12px;align-items:center;background:#fff3b0;border:3px solid #1a1030;padding:12px}.mndone p{margin:0;font-size:18px}.mndone canvas{display:block;flex:none}
-/* Trick-Schule */
+/* Kampfschule (früher Trick-Schule) */
 .trstage .trbub{z-index:2}
 .tkpad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#2a1a4a;border:3px solid #000;border-top:0;padding:10px}
 .tkbox{min-width:0;color:#fff;display:grid;gap:5px}.tkbox .tkname{font-family:var(--pf);font-size:8px;color:#ffd23f}.tkbox .tkhint{font-size:16px;color:#cbb8f0}
@@ -46,3 +46,24 @@
 .mnday small{font-size:10px;color:#6a5d86;margin-top:2px}
 .mnlast{list-style:none;margin:6px 0 0;padding:0;font-size:12px;line-height:1.35}
 .mnlast li{padding:2px 0;border-top:1px dashed #cbb8f0}.mnlast li.ok{color:#1f7a3a}.mnlast li.no{color:#a0303a}
+
+/* v3.355 (Sammelauftrag A2/A3): Kampfschule – Kategorien, Attacken mit Stufen-Sternen, vierter Knopf D ab Stufe 3 */
+.kshead{justify-content:space-between;align-items:center;margin:10px 0 6px}.kshead .px{font-size:9px}
+.kscats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.kscat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:5px 3px;border:3px solid #1a1030;background:#fff;color:#1a1030;box-shadow:inset 0 -5px 0 var(--kc);cursor:pointer;text-align:center}
+.kscat b{font-family:var(--pf);font-size:7px;line-height:1.25}.kscat small{font-size:13px;color:#4a3d6e}
+.kscat.on{background:color-mix(in srgb,var(--kc) 32%,#fff);outline:3px solid var(--kc);outline-offset:-6px}
+.ksbtn{border-left:8px solid var(--kc)}.ksbtn > i{display:block;height:6px;background:#e4dcf6;border:1px solid #1a1030}.ksbtn > i > i{display:block;height:100%;background:var(--kc)}
+.kstars{display:flex;gap:3px}.kstars i{width:11px;height:11px;border:2px solid #1a1030;background:#e4dcf6;transform:rotate(45deg)}.kstars i.on{background:#ffd23f}
+.tkkeys.k4{gap:4px}.tkkeys.k4 .tkkey{width:44px;height:44px;min-width:44px}
+.tkkey[data-tk="D"]{background:radial-gradient(circle at 35% 30%,#d7f8ff,#5ce1e6 45%,#1f9fb0)}
+@media (orientation:landscape) and (max-height:500px){.kscats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+body.pxymode .kscat{border-radius:12px;border-width:2px}
+
+/* v3.357 (Andi): Alltag einmal pro Woche, drei eigene Antworten je Moment */
+.mnwk{font-size:14px;color:#6a5d86}
+.mnwait{display:flex;gap:12px;align-items:center;background:#fff3b0;border:3px solid #1a1030;padding:12px;margin:0 0 8px}.mnwait p{margin:0;font-size:18px;line-height:1.2}
+.mnopts.mnopts3{grid-template-columns:1fr}
+.mnopts3 .mnopt{height:auto;min-height:48px;padding:8px 10px;text-align:left;font-family:var(--tf);font-size:18px;line-height:1.15;border-bottom-width:4px;--mc:#7a5cd0}
+.mnbetter{font-size:16px;color:#6a2a3a}
+.mnres small{display:block}

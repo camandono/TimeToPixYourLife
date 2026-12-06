@@ -118,7 +118,7 @@ function bsodPrank() {
   const el = $('#bsod'); if (!el) return; el.innerHTML = '<p class="center" style="margin-top:40%">Neustart …</p>'; sfx('sel');
   setTimeout(() => { bsodOn = false; const b = $('#bsod'); if (b) b.remove(); const p = S.pet; let neu = false; try { neu = typeof pfxCanRun === 'function' && pfxCanRun() && pfxStart('react-laughfloor', {source: 'game'}); } catch (e) { logErr('46:96', e); } // neue Pixel-FX-Reaktion, sonst alte Engine-Animation
     if (!neu) { anim = {type: 'laugh', t0: now(), idle: true}; sfx('laugh'); }
-    const box = $('#lcdslot'); if (box) { box.insertAdjacentHTML('beforeend', `<div class="lcdbubble" id="lbub">HAHA! 😂 Reingelegt!<br><small>${esc(p.name || 'Dein Pixelmonster')} hat sich nur einen Scherz erlaubt.</small></div>`); setTimeout(() => { const x = $('#lbub'); if (x) x.remove(); }, 4200); }
+    const box = $('#lcdslot'); if (box) { box.insertAdjacentHTML('beforeend', `<div class="lcdbubble" id="lbub">HAHA! Reingelegt!<br><small>${esc(p.name || 'Dein Pixelmonster')} hat sich nur einen Scherz erlaubt.</small></div>`); setTimeout(() => { const x = $('#lbub'); if (x) x.remove(); }, 4200); }
     if (!S.stats.easter) { S.stats.easter = 1; addCoins(25); setTimeout(() => toast('🥚 Easter Egg gefunden! +25 Münzen'), 4300); } track('easter', {name: 'Bluescreen'}); save(); renderTop(); }, 700);
 }
 function checkBsod() {
@@ -295,7 +295,7 @@ function nameModal() {
   const p = S.pet; if (!p || p.stage === 0) return; const L = LINES[p.line]; let fr = 0;
   const draw = () => {
     const shells = ITEMS.filter(i => i.type === 'shell' && S.owned[i.id]), bgs = ITEMS.filter(i => i.type === 'bg' && S.owned[i.id] && !bgIsHd(i)); /* v3.282: ohne HD-Bilder → je 4 Kacheln, keine Lücke */
-    const body = openModal('Es ist geschlüpft!', `<p class="center">Ein kleiner <b>${L.name}</b> (${L.elem})! Gestalte dein Pixel-Ich – alles lässt sich später unter „Outfit“ ändern.</p>
+    const body = openModal('Es ist geschlüpft!', `<p class="center">Dein Pixelmonster ist da: <b>${esc(L.name)}</b> (${esc(L.elem)})! Gestalte dein Pixel-Ich – alles lässt sich später unter „Outfit“ ändern.</p>
       <div class="lookprev"><canvas id="hatchcv" width="240" height="192"></canvas></div>
       <h4 class="sub">Name</h4><input id="pname" class="lkname" value="${esc(p.name || L.name)}" maxlength="14" enterkeyhint="done">
       ${lookFoldSec('hatch_col', 'Körperfarbe', p.look.col || L.base, `<div class="row wrap">${LOOK_COLORS.map(c => `<button class="swatch ${p.look.col === c ? 'on' : ''}" data-lc="${c || ''}" style="background:${c || L.base}">${c ? '' : '★'}</button>`).join('')}</div>`)}

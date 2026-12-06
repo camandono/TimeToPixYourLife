@@ -29,11 +29,11 @@ function pbgRender(img, o) {
       if (yy === top) c = o.floor === 'wiese' ? F[2] : F[2]; x.fillStyle = c; x.fillRect(xx, yy, 1, 1); } }
   return cv;
 }
-// v3.157: Der Foto-Editor wird auch aus dem Shop („Zuhause“) geöffnet – danach dorthin zurück, nicht ins Aussehen-Fenster
+// v3.157: Der Foto-Editor wird auch von außerhalb des Aussehen-Fensters geöffnet – danach dorthin zurück · v3.348 (Andi, F2): aus „Gerät & Design“
 let _pbgFrom = 'look';
-function pbgBack() { if (_pbgFrom === 'shop') { closeModal(); renderView(); } else lookModal('room'); }
+function pbgBack() { if (_pbgFrom === 'design') designSheet('bg'); else if (_pbgFrom === 'shop') { closeModal(); renderView(); } else lookModal('room'); }
 function pbgEditor(slot, from) {
-  _pbgFrom = from === 'shop' ? 'shop' : 'look';
+  _pbgFrom = from === 'design' || from === 'shop' ? from : 'look';
   const list = pbgList(); if (slot == null && list.length >= PBG_MAX) return toast(`Maximal ${PBG_MAX} eigene Hintergründe – lösche erst einen.`);
   let img = null; const o = {zoom: 1, dx: 0, dy: 0, style: 'farbe', dither: true, floor: 'none'};
   const body = openModal('Eigener Hintergrund', `<p style="margin-top:0">Mach ein Foto oder wähle eins aus – es wird in echten Pixel-Look umgewandelt. Gespeichert wird nur die kleine Pixel-Version.</p>
@@ -64,20 +64,8 @@ function pbgEditor(slot, from) {
     pbgRegister(); try { _itemIconCache.clear(); } catch (e) { logErr('74:60', e); } if (lookDraft) lookDraft.bg = b.id; S.settings.bg = b.id; track('photo_bg', {n: list.length}); save(); sfx('fanfare');
     setTimeout(() => { if (S.pet && S.pet.stage > 0) petSay('Wo sind wir denn hier? Gefällt mir!', true); }, 600); toast(`<b>${esc(name)}</b> ist jetzt dein Hintergrund.`); pbgBack(); };
 }
-function pbgDelete(id, from) { _pbgFrom = from === 'shop' ? 'shop' : 'look'; const list = pbgList(); const i = list.findIndex(x => x.id === id); if (i < 0) return; { const g = list[i]; if (typeof trashPut === 'function') trashPut('pbg', g.name || 'Foto-Hintergrund', g); } list.splice(i, 1); delete BG_DRAW[id]; delete ITEM[id]; delete S.owned[id]; if (S.settings.bg === id) S.settings.bg = 'bg_zimmer'; if (lookDraft && lookDraft.bg === id) lookDraft.bg = S.settings.bg; track('photo_bg_del', {}); save(); toast('Foto-Hintergrund im Papierkorb (Mehr → Papierkorb).'); pbgBack(); }
-/* v3.157: Eigene Foto-Hintergründe auch im Shop → „Zuhause“ – gleich aufgebaut wie „Eigene Sticker“ im Sticker-Shop:
-   Kopfzeile mit Zähler und „+ Foto“, Kacheln (antippen = als Hintergrund nutzen, × = löschen mit Rückfrage), leere „+“-Plätze. */
-function pbgShopHtml() {
-  const L = pbgList(), cur = S.settings.bg;
-  return `<div class="panel ownstk pbgshop"><div class="row" style="align-items:center;gap:8px"><span class="grow"><b>Eigene Hintergründe</b> <small class="muted">${L.length}/${PBG_MAX} · aus deinen Fotos</small></span>${L.length < PBG_MAX ? '<button class="btn sm ok" data-pbgshopadd="1">+ Foto</button>' : ''}</div>
-  <div class="osgrid">${L.map(b => `<div class="osit ${cur === b.id ? 'on' : ''}" data-pbgshopuse="${b.id}" role="button" tabindex="0" aria-label="${esc(b.name)} als Hintergrund nutzen"><img src="${b.img}" alt=""><small>${esc(b.name)}</small>${cur === b.id ? '<span class="pbgon">✓</span>' : ''}<button class="pbgx" data-pbgshopdel="${b.id}" aria-label="Löschen">×</button></div>`).join('')}${Array.from({length: PBG_MAX - L.length}, () => '<div class="osit empty" data-pbgshopadd="1"><b>+</b></div>').join('')}</div></div>`;
-}
-document.addEventListener('click', e => {
-  const t = e.target; if (!t || !t.closest) return;
-  const d = t.closest('[data-pbgshopdel]'); if (d) { e.stopPropagation(); if (!d.dataset.sure) return sureBox(d, 'Diesen Foto-Hintergrund löschen?', 'Ja, löschen'); return pbgDelete(d.dataset.pbgshopdel, 'shop'); }
-  if (t.closest('[data-pbgshopadd]')) return pbgEditor(null, 'shop');
-  const u = t.closest('[data-pbgshopuse]'); if (u) { const id = u.dataset.pbgshopuse; if (S.settings.bg === id) return; S.settings.bg = id; sfx('ok'); save(); renderView(); toast(`<b>${esc((ITEM[id] || {}).name || 'Foto')}</b> ist jetzt dein Hintergrund.`); }
-});
+function pbgDelete(id, from) { _pbgFrom = from === 'design' || from === 'shop' ? from : 'look'; const list = pbgList(); const i = list.findIndex(x => x.id === id); if (i < 0) return; { const g = list[i]; if (typeof trashPut === 'function') trashPut('pbg', g.name || 'Foto-Hintergrund', g); } list.splice(i, 1); delete BG_DRAW[id]; delete ITEM[id]; delete S.owned[id]; if (S.settings.bg === id) S.settings.bg = 'bg_zimmer'; if (lookDraft && lookDraft.bg === id) lookDraft.bg = S.settings.bg; track('photo_bg_del', {}); save(); toast('Foto-Hintergrund im Papierkorb (Mehr → Papierkorb).'); pbgBack(); }
+/* v3.348 (Andi, F2): „Eigene Hintergründe“ stehen nicht mehr im Shop, sondern in Gerät & Design direkt unter „Display-Hintergrund“ (dsPbgHtml in 84-geraet-design.js). */
 // In der Garderobe: eigene Fotos + „Foto hinzufügen“ direkt im Abschnitt Hintergrund
 function pbgInject() {
   const mb = $('#mbody'); if (!mb) return; const any = mb.querySelector('[data-bg]'); if (!any) return; const grid = any.parentElement; if (grid.querySelector('.pbgsec')) return;
@@ -90,7 +78,7 @@ function pbgInject() {
   const ad = $('#pbgadd', sec); if (ad) ad.onclick = () => pbgEditor(null);
 }
 hooks.before('boot', () => pbgRegister());
-FAQ.push(['Wie nutze ich ein eigenes Foto als Hintergrund?', 'Shop → Zuhause → „Eigene Hintergründe“ → „+ Foto“, oder Aussehen → Zimmer → Hintergrund → „+ Foto“ (oder Gehäuse lange drücken). Foto machen oder aus der Galerie wählen, zuschneiden, Look wählen (Pixel-Farbe, Game-Boy-Grün, Sepia, Abendlicht) – fertig. Bis zu 3 eigene Hintergründe, von Anfang an frei. Gespeichert wird nur die kleine Pixel-Version, nie das Originalfoto.']);
+FAQ.push(['Wie nutze ich ein eigenes Foto als Hintergrund?', 'Gerät & Design (Gehäuse lange drücken oder Mehr → Gerät & Design) → Display-Hintergrund → „Eigene Fotos“ → „+ Foto“, oder Aussehen → Zimmer → Hintergrund → „+ Foto“ (oder Gehäuse lange drücken). Foto machen oder aus der Galerie wählen, zuschneiden, Look wählen (Pixel-Farbe, Game-Boy-Grün, Sepia, Abendlicht) – fertig. Bis zu 3 eigene Hintergründe, von Anfang an frei. Gespeichert wird nur die kleine Pixel-Version, nie das Originalfoto.']);
 ACHIEVEMENTS.push(['photobg', 'Bei mir zuhause', 'Einen eigenen Foto-Hintergrund angelegt', s => (s.photoBgs || []).length > 0]);
 try { EV_NAMES.photo_bg = 'Foto-Hintergrund angelegt'; EV_NAMES.photo_bg_del = 'Foto-Hintergrund gelöscht'; } catch (e) { logErr('74:79', e); }
 
@@ -214,46 +202,7 @@ setInterval(() => { try { const p = S && S.pet; if (!p || p.dead || p.stage === 
 // Schütteln: alles im Zimmer hüpft durcheinander
 { const _ts = window.triggerShake; if (typeof _ts === 'function') window.triggerShake = function (...a) { try { toysOut().forEach(t => { const q = _toyP[t.id]; if (q) { q.vy = -2 - Math.random() * 2; q.vx = (Math.random() - .5) * 4; q.hop = 8; } }); if (S.visitor) S.visitor.shook = now(); } catch (e) { logErr('74:175', e); } return _ts.apply(this, a); }; }
 
-/* ===== v3.38: Gehäuse lange drücken → Gerät & Design, Änderungen erst mit „Speichern“ ===== */
-function designSheet() {
-  const st = S.settings; const orig = {frame: st.frame || 'egg', shellBy: Object.assign({}, st.shellBy), lcdBy: Object.assign({}, st.lcdBy), bg: st.bg, sky: st.petSky, shellPrintBy: Object.assign({}, st.shellPrintBy), shellPrintStrongBy: Object.assign({}, st.shellPrintStrongBy), pxyShell: st.pxyShell, pxyBg: st.pxyBg}; let saved = false; let dsView = typeof pxyModeOn === 'function' && pxyModeOn() ? 'pxy' : 'dev';
-  const own = t => ITEMS.filter(i => i.type === t && (S.owned[i.id] || i.price === 0));
-  const apply = () => { try { renderView(); } catch (e) { logErr('74:181', e); } };
-  const draw = () => {
-    const shells = own('shell'), lcds = own('lcd'), bgs = [...own('bg'), ...pbgList().map(b => ITEM[b.id]).filter(Boolean)];
-    const grid = (arr, cur, key) => `<div class="dsgrid">${arr.map(i => `<button class="dsit ${cur === i.id ? 'on' : ''}" data-ds="${key}" data-id="${i.id}">${key === 'bg' && i.id.startsWith('bgf_') ? `<img src="${(pbgList().find(b => b.id === i.id) || {}).img}" alt="">` : icItem(i.id, 30)}<span>${esc(i.name)}</span></button>`).join('')}</div>`;
-    const sh0 = document.querySelector('#modalRoot .sheet'), sy = sh0 && sh0.querySelector('.dsprev') ? sh0.scrollTop : 0; const old = document.querySelector('#view #devprev, #modalRoot #devprev'); if (old) old.id = 'devprev0';
-    /* v3.344 (Andi): ab Update 3 dritter Knopf „PXY“ – Gehäuse und Hintergründe im PXY-Stil (67-pxy-design.js) */
-    const pxOk = typeof pxyUnlocked === 'function' && pxyUnlocked(), pxV = pxOk && dsView === 'pxy';
-    const segH = `<div class="field"><label>Gerät</label><div class="seg dsframe${pxOk ? ' dsf3' : ''}"><button data-dsf="egg" class="${!pxV && st.frame !== 'console' ? 'on' : ''}">Ei</button><button data-dsf="console" class="${!pxV && st.frame === 'console' ? 'on' : ''}">Konsole</button>${pxOk ? `<button data-dsf="pxy" class="${pxV ? 'on' : ''}">PXY</button>` : ''}</div></div>`;
-    const footH = `<div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`;
-    const body = openModal('Gerät & Design', pxV ? pxyDesignHtml(segH) + footH : `<div class="devprev dsprev" id="devprev"></div><p class="hint" style="margin-top:0">Übernommen wird erst mit <b>Speichern</b>.</p>
-      ${segH}
-      <h4 class="sub">Gehäuse <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(shells, st.shell, 'shell')}
-      <h4 class="sub">Display <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${grid(lcds, st.lcd, 'lcd')}
-      <h4 class="sub">Display-Hintergrund <small class="muted">(für beide)</small></h4>${grid(bgs, st.bg, 'bg')}
-      <h4 class="sub">Gehäusemuster <small class="muted">(nur ${st.frame === 'console' ? 'Konsole' : 'Ei'})</small></h4>${(() => { /* v3.257: Vorschau-Kacheln statt Wortknöpfe, Stärke nur sichtbar, wenn ein Muster gewählt ist */
-        const cur = st.shellPrint === 'auto' ? shellPrintAuto('auto', st.shell) : (st.shellPrint || 'none');   /* v3.262 (Andi): Kachel „Passend: …“ entfernt – sie zeigte nur ein Muster doppelt; altes „auto“ wird als das passende Thema markiert */
-        const tile = (k, n, th) => `<button class="dspt ${cur === k ? 'on' : ''}" data-dsp="${k}" aria-label="Gehäusemuster ${esc(n)}${cur === k ? ' (gewählt)' : ''}"><i style="${th ? `background-image:${shellPrintTheme(th).replace(/"/g, "'")}` : ''}">${th ? '' : '⊘'}</i><span>${esc(n)}</span></button>`;
-        return `<div class="dsptgrid">${tile('none', 'Ohne', '')}${Object.entries(SHELL_THEMES).map(([k, v]) => tile(k, v.n, k)).join('')}</div>
-        ${cur !== 'none' ? `<div class="field mt dspk"><label>Wie kräftig?</label><div class="seg">${[['', 'Zart'], ['1', 'Deutlich']].map(([k, n]) => `<button class="${(st.shellPrintStrong ? '1' : '') === k ? 'on' : ''}" data-dspk="${k}">${n}</button>`).join('')}</div></div>` : ''}`; })()}
-      <h4 class="sub">Außen-Hintergrund <small class="muted">(rund ums Gerät)</small></h4><div class="dssky">${pskySettingsHtml().replace('<label>Hintergrund Pixel-Ansicht</label>', '')}</div>
-      <div class="dslinks"><button id="dsstk"><b>Sticker bekleben</b><small>Speichert dein Design</small></button><button id="dsshop"><b>Mehr im Shop</b><small>Gehäuse, Displays, Hintergründe</small></button></div>
-      <div class="row dsfoot" style="gap:8px"><button class="btn" id="dsno">Abbrechen</button><button class="btn ok grow" id="dsok">Speichern</button></div>`, () => { if (!saved) { st.frame = orig.frame; st.shellBy = orig.shellBy; st.lcdBy = orig.lcdBy; st.bg = orig.bg; st.petSky = orig.sky; st.shellPrintBy = orig.shellPrintBy; st.shellPrintStrongBy = orig.shellPrintStrongBy; st.pxyShell = orig.pxyShell; st.pxyBg = orig.pxyBg; if (typeof pxyLookApply === 'function') pxyLookApply(); try { installFrameLooks(); } catch (e) { logErr('74:193', e); } apply(); } const o2 = document.getElementById('devprev0'); if (o2) o2.id = 'devprev'; });
-    { const dp = $('#devprev', body); if (dp) devicePreview(dp); const sh1 = body.closest('.sheet'); if (sh1 && sy) sh1.scrollTop = sy; }
-    body.querySelectorAll('[data-dsf]').forEach(b => b.onclick = () => { if (b.dataset.dsf === 'pxy') dsView = 'pxy'; else { dsView = 'dev'; st.frame = b.dataset.dsf; } sfx('sel'); apply(); draw(); });
-    if (pxV) pxyDesignBind(body, draw);
-    body.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { st[b.dataset.ds] = b.dataset.id; sfx('sel'); apply(); draw(); });
-    body.querySelectorAll('[data-dsp]').forEach(b => b.onclick = () => { st.shellPrint = b.dataset.dsp; sfx('sel'); apply(); draw(); });
-    body.querySelectorAll('[data-dspk]').forEach(b => b.onclick = () => { st.shellPrintStrong = !!b.dataset.dspk; sfx('sel'); apply(); draw(); }); /* v3.251: Muster zart/deutlich */
-    $('#dsno', body).onclick = () => closeModal();
-    $('#dsok', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); };
-    if (!pxV) $('#dsstk', body).onclick = () => { saved = true; track('design', {frame: st.frame}); save(); closeModal(); toast('Design gespeichert.'); setTimeout(() => stkEditStart(), 80); }; /* v3.263: Design wird vor dem Bekleben übernommen – vorher setzte closeModal() alles zurück (saved war false) */
-    if (!pxV) $('#dsshop', body).onclick = () => { closeModal(); S.ui.tab = 'shop'; renderNav(); renderView(); };
-  };
-  // st.shellBy/lcdBy sind Objekte – für die Vorschau Kopien bearbeiten, damit Abbrechen sauber zurücksetzt
-  st.shellBy = Object.assign({}, st.shellBy); st.lcdBy = Object.assign({}, st.lcdBy); st.shellPrintBy = Object.assign({}, st.shellPrintBy); st.shellPrintStrongBy = Object.assign({}, st.shellPrintStrongBy); try { installFrameLooks(); } catch (e) { logErr('74:203', e); } draw();
-}
+/* ===== v3.38: Gehäuse lange drücken → Gerät & Design (designSheet steht seit v3.348 in 84-geraet-design.js) ===== */
 { let lpT = 0, lpXY = null;
   document.addEventListener('pointerdown', e => { const dv = e.target.closest && e.target.closest('#view .device'); if (!dv || e.target.closest('canvas, button, .stk, #toytidy, #discooff') || document.body.classList.contains('stkedit') || (S && S.focus)) return;
     if (!S || !S.ui || S.ui.tab !== 'pet' || document.getElementById('mod') || (typeof screenCovered === 'function' && screenCovered()) || /\b(pxyopen|rpcopen|dpxopen)\b/.test(document.body.className)) return;   // v3.299: nur im Pixel-Reiter, nie hinter PXY/Retro-PC/Fenstern

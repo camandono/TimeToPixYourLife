@@ -4,6 +4,93 @@
 
 ---
 
+## v3.357 – Dojo statt Erziehen, Alltag einmal pro Woche mit passenden Antworten (06.12.2026)
+
+- **Andi:** „Erziehen“ heißt jetzt **Dojo** (Knopf und Fenster), die Reiter heißen „Attacken lernen“ und „Alltag“.
+- **Andi:** Ein Alltags-Moment kommt nur noch **einmal pro Woche** an einem zufälligen Tag (vorher drei am Tag). Vorher steht dort: „Diese Woche passiert noch etwas.“ Die Meldung erscheint nur an diesem Tag und nur einmal. Die letzten 8 Momente kommen nicht gleich wieder.
+- **Andi:** Statt der immer gleichen Knöpfe (Loben, Ermahnen, Ablenken …) hat jeder Moment **drei eigene Antworten**, die zur Szene passen, jede mit eigener Reaktion. Danach steht die Erklärung und bei falscher Wahl die bessere Antwort. Richtig: Disziplin +8 und +10 Münzen.
+
+## v3.356 – Sammelauftrag Welle 5, Schritt 3: Arena mit Attacken-Set, Kampfwerten und größerem Kampfbild (06.12.2026)
+
+- **A5:** In der Kampfschule gelernte Attacken gelten auch in der Arena, zusätzlich zu den Attacken der Rasse. Stärke nach Stufe: Schaden 12/17/22, Heilung 18/23/28 %, mit passenden Zuständen (z. B. Feuer brennt nach, Eis verlangsamt, Natur vergiftet). Die Boss-Sets bleiben unverändert.
+- **A6:** Das Auswahlfenster ist neu aufgebaut: Gegner mit Leben, Angriff und Abwehr, darunter die Kampfwerte deines Pixelmons (Leben, Angriff, Abwehr, Volltreffer) und das Attacken-Set mit 4 Plätzen. Platz antippen, dann darunter eine Attacke wählen (Rasse bis zur aktuellen Stufe oder aus der Kampfschule). Der Pixel-Rempler ist immer zusätzlich dabei. Das Set wird gespeichert; ohne Wahl gibt es ein sinnvolles Standard-Set. „KAMPF!“ bleibt unten immer sichtbar. Querformat: zweispaltig.
+- **A7:** Im Kampf stehen Pixelmon und Gegner weiter auseinander und sind doppelt so groß. Name, Stufe, Lebensbalken mit Zahl und Zustände stehen in einer großen Anzeige über dem Bild statt klein in der Ecke.
+
+## v3.355 – Sammelauftrag Welle 5, Schritt 2: Attacken lernen in der Kampfschule (06.12.2026)
+
+- **A3:** Die Kampfschule lehrt jetzt 22 Attacken in 9 Kategorien (Heilen, Feuer, Bomben, Schneiden, Blitz & Energie, Eis & Wasser, Wucht & Wind, Natur, Magie & Chaos) statt Sitz, Pfote & Co. Jede Attacke hat Stufe 0–3 (Sterne). In einer Kategorie wird die nächste Attacke erst lernbar, wenn die vorige gelernt ist. Draußen setzt das Pixelmon Lern-Attacken erst ein, wenn sie gelernt sind und der Port offen ist; Bilder, Buchstaben, Kritzeln, Farbe, Schraube, Kratzer, Funken, Pixelstaub und Sanft bleiben frei. Gilt auch für den Battle Controller. Vier neue Attacken draußen: Heilregen, Schutz-Aura, Flammenwand, Dornenfalle.
+- **A2:** Das Merkspiel wird mit jeder Stufe schwerer: Code 4/5/6 Zeichen, Zeigezeit 1,6/1,2/0,9 s, 3/4/5 Runden bis zur nächsten Stufe, ab Stufe 3 mit vierter Taste D. Pro Attacke zählen höchstens 3 gewonnene Runden am Tag.
+- **Andi (Bild):** Die Kampfschule zeigt einen Boxring mit Trainingspuppe, der Kopf des Erziehen-Fensters eine Dojo-Holzwand mit Lampion und rotem Gurt statt der Tafel, der Grund helle Matten statt Schulheft-Linien.
+- Shop: Trick-Trank heißt Kampf-Trank (+25 % auf alle lernbaren Attacken), Trick-Pfeife heißt Kampf-Pfeife (schneller lernen).
+- Spielstand Schema 12: `pet.atk`, `pet.atkDay`, `pet.rkSet`, `stamina` (Arena-Set und Ausdauer folgen in den nächsten Schritten).
+
+## v3.354 – Sammelauftrag Welle 5, Schritt 1: Kampfschule vorne, neue Alltag-Momente (06.12.2026)
+
+- **A4:** Im Erziehen-Fenster steht die Kampfschule (bisher „Trick-Schule“) jetzt als erster Reiter und ist beim Öffnen gewählt. Wartet gerade ein Alltags-Moment, öffnet das Fenster wie bisher dort.
+- **A1:** Alle 18 kindlichen Benimm-Momente sind ersetzt durch 24 neue Momente mit Erwachsenen-Humor, strikt jugendfrei (z. B. WLAN-Passwort geändert, siebenmal Schlummern, Topf „weicht nur kurz ein“, Brief vom Amt). Antworten und Ablauf bleiben (3 Momente am Tag). Ein noch wartender Moment aus der alten Liste wird verworfen, damit das Achtung-Symbol nicht hängen bleibt.
+
+## v3.353 – Sammelauftrag Welle 5 (vorgezogen): Jo-Jo draußen (06.12.2026)
+
+- **C3:** Das Jo-Jo sah in der Außenwelt falsch aus. Ursache: Die Vorlage `assets/toys/jojo.svg` zeigte zwei Kreise nebeneinander (blau und pink) mit einer Schnur schräg nach unten – das wirkte wie zwei Bälle. Neu gezeichnet als ein Jo-Jo von vorn: Scheibe mit pinkem Ring, Achse in der Mitte, Schnur mit Fingerschlaufe nach oben. Das Bild ist unten bündig, liegt also beim Aufprall, Hochnehmen und Werfen richtig auf dem Boden. Im Zimmer bleibt die Pixel-Fassung.
+
+## v3.352 – Sammelauftrag Welle 4b: Herunterfahren der PXY, drei PXY-Hintergründe (06.12.2026)
+
+- **L1:** „PXY beenden“ fährt jetzt mit kurzer Animation herunter (etwa 1,9 s), spiegelverkehrt zum Hochfahren: Das Pixelmon zerfällt in Pixel, das PXY-Logo blinkt kurz auf, das Gerät klappt zu, und im gewohnten Gerät (Ei oder Konsole) setzen sich dieselben Pixel wieder zum Pixelmon zusammen. Beim Hoch- und Herunterfahren wird der aktuelle Stand verwendet (Stimmung, Outfit, Farben). Antippen, Esc oder App-Wechsel brechen sauber ab; „Bewegung reduzieren“ = ohne Animation. Wird der Reiter zwischendurch neu gezeichnet, läuft die Animation im neuen Display weiter (galt auch fürs Hochfahren).
+- **L11:** Ursache des Wechsel-Fehlers: Das alte Fenster „Gerät & Design“ hat die PXY-Kacheln nie mit einer Aktion verbunden (`pxyDesignBind` wurde nicht aufgerufen) – Antippen tat nichts, auch nicht „Standard“. Mit dem Neubau in v3.348 behoben, jetzt per Test abgesichert. Neu: drei selbst gezeichnete Hintergründe (Vektorgrafik): Neon-Stadt, Kosmos, Tiefsee. Sie ersetzen die Platzhalter 1–3 (gespeicherte Wahl bleibt), Platzhalter 4 entfällt (→ Standard). Austausch jederzeit in `src/js/67-pxy-hintergruende.js`.
+- **L9:** Status: Die digitale LED-Bedürfnisleiste ist seit v3.345 gebaut (leuchtende Segmente, Ziffern in Monospace) – entspricht der gewünschten Richtung, keine Änderung nötig.
+
+## v3.351 – Sammelauftrag Welle 4a: PXY-Feinschliff, „Mehr“-Reihenfolge, Erklärungen in „Entwicklung“ (06.12.2026)
+
+Bestand geprüft (v3.344/3.345): LED-Bedürfnisleiste, PXY-Tasten-Optik der Pflege-Knöpfe und moderne Symbole waren schon da; Schritt-/Wetter-Stil griff nur in der Kopfleiste, nicht über dem Gerät.
+
+- **L2:** Schrittzähler und Wetter über dem Gerät im PXY-Look (Karte, Systemschrift, Linien-Symbole statt Emoji) – Ei, Konsole, Querformat.
+- **L3:** Pixel-Reste im PXY-Modus modernisiert: Neuigkeiten-Punkte und Zahlen an den CDs (rund, leuchtend), Achtung-Marke an Pflege-Knöpfen (rund, kein Blinken), Aufräumen-Knopf im Display, Kopf „Update-Funktionen“, Meldungen (Toasts), Status-Punkt der Bedürfnisse. Gefundene Stellen: `#nav .dot/.num/.ddot`, `.act.arc.hot:after`, `.toytidy`, `.updfnhead`, `.toast`, `.nstat i`, `.stepchip/.wxchip` in `.devtop`.
+- **L4:** Ursache: Die Lach-Blase nach dem Bluescreen (`.lcdbubble`) hatte keine eigene Schriftfarbe und erbte im PXY-Modus das helle PXY-Weiß (Kontrast 1,2 : 1) und lag zusätzlich über der normalen Sprechblase. Jetzt dunkle Schrift für alles im Display, Sprechblase pausiert solange, Emoji entfernt. Kontrast-Scan aller Texte im PXY-Pixel-Reiter: keine Stelle mehr unter 3 : 1 (auch „Spiele“-Knopf und LV-Pille nachgeschärft).
+- **L5:** Konsole, PXY-Leiste und alle Kästen im Pixel-Reiter haben eine gemeinsame Breite (die der Konsole), auch im Querformat (vorher 372 / 456 / 480 px).
+- **L6:** Nur der Aufdruck der CD dreht sich (1,6 s pro Umdrehung), Schale, Spiegelung und Beschriftung stehen still. Bewegung reduzieren = still.
+- **L7:** „Mehr“: PX-OS vor System, System ganz unten; darin Daten · Firewall / Hilfe & FAQ · Einstellungen (alle Modi).
+- **L8:** Runde Kästen nur noch im Pixel-Reiter des PXY-Modus; „Mehr“ bleibt eckig (Regel griff vorher für jeden Reiter).
+- **L10:** Pflege-Knöpfe dick wie das Steuerkreuz: Kunststoff-Verlauf, hohe Kante, beim Drücken tiefer mit Farblicht.
+- **K2:** Pflege-Symbole werden nach ihrem sichtbaren Inhalt zentriert (Glühbirne saß 1 Pixel links; galt in allen Darstellungen).
+- **K3:** „Entwicklung“: Antippen einer Anzeige (Stufen, XP-Leiste, Digitalanzeige, nächste Form, alle Kacheln) erklärt sie in einer Infozeile fester Höhe; keine neuen Knöpfe.
+- Shop: gewählter Bereich mit dunkler Schrift (Kontrast).
+
+## v3.350 – Sammelauftrag Welle 3: Clean-Quests „sauber, aber deutlich“ (06.12.2026)
+
+Status vorab geprüft: „Neue Quest“ war seit v3.344 schon farbig (J2 erledigt); Stern grau, Schalter-Knopf eckig, Kategorien nur als Punkt, „Projekt anlegen“ nur im Filter.
+
+- **J1:** Kategorie-Köpfe kräftig: Farbfläche, Rand links in Kategoriefarbe, Symbol-Kachel. Quests darin sanft in derselben Farbe (leichte Tönung, farbiger Rand links).
+- **J3:** Favoriten-Stern gelb (Knopf, Markierung an der Quest, Fenster „Als Favorit merken“).
+- **J4:** Gewählte Segmente (Alle/Offen/Erledigt, Art, Rang, Tageszeit) in Akzentfarbe mit weißer Schrift; gewählte Kategorie in ihrer eigenen Farbe; ungewählte ruhiger.
+- **J5:** Quest-Fenster ohne Emoji (Tageszeit, Projekt, Erinnerung, Archivieren); Kontrast-Test unverändert grün.
+- **J6:** „Als Favorit merken“-Schalter rund wie ein System-Schalter (grün, runder Knopf).
+- **J7:** Neuer Knopf „Projekte“ direkt neben „Neue Quest“ und „Favoriten“.
+- **J8:** Checkliste beim Anlegen/Bearbeiten als eine Zeile je Punkt mit Entfernen-Knopf und Hinzufügen-Zeile (Enter oder „+ Punkt“), in Pixel- und Clean-Fenster. Bestehende Checklisten bleiben unverändert nutzbar; ein noch nicht bestätigter Punkt wird beim Speichern mitgenommen.
+- **J9:** Clean-Ansicht: Kategorie-Symbole im modernen PXY-Stil (wie „Charakter“), in der Liste und in „Neue Quest“ – im PXY-Modus und auch ohne, weil Clean grundsätzlich keine Pixel-Grafik zeigt.
+
+## v3.349 – Sammelauftrag Welle 2: Aussehen, „Es ist geschlüpft“, Einrichtung, Onboarding (06.12.2026)
+
+- **H1:** Aussehen & Outfit hat drei eigens gestaltete Reiter: Monster (Name, Farben, Muster, lila), Klamotten (Outfit-Teile, pink), Zimmer (gelb). Je Reiter Symbol, Name und Kurzinfo; auf schmalen Handys Symbol über dem Namen.
+- **H4:** Muster-Leiste lesbar: sechs kleine Knöpfe mit gezeichneter Muster-Vorschau (CSS, kein Emoji) und Namen in normaler Schrift, eine Reihe. Farbkasten bei Körper- und Augenfarbe sitzt ganz rechts direkt vor dem Pfeil – gleich im Schlüpf-Fenster und in Aussehen & Outfit.
+- **H2/H3:** Einrichtung und Onboarding ohne Scrollen (geprüft 390×844 und 360×740): Ei-Auswahl als kleines Raster mit Beschreibungszeile und Bestätigen; Profil mit Name/Geburtstag nebeneinander und Schlafzeiten in einer Zeile; Quest-Auswahl in zwei Ebenen (3×3-Kategorien, dann 8 Vorlagen mit Zurück, Fenster wird nur einmal geöffnet); Erinnerungen und Freigaben sachlich wie System-Einstellungen (Zeilen mit Symbol-Kachel, Uhrzeit und Schalter bzw. „Erlauben“). Neue Datei `src/css/68-einrichtung.css`.
+- **Shop (Andi-Rückmeldung zu Welle 1):** Keine großen Obergruppen-Karten mehr – alle Bereiche als kleine farbige Knöpfe sofort sichtbar, unter einer schmalen Überschrift je Obergruppe.
+- **F1:** Andi bestätigt: Die Knöpfe im Shop gingen nicht; durch den Umzug nach Gerät & Design behoben.
+
+## v3.348 – Welle 1: Shop und Gerät & Design (06.12.2026)
+
+- **Shop = reiner Shop (F8):** drei Obergruppen über den Bereichen: **Pixelmon** (Essen, Spielzeug, Outfit, Spezial), **Zuhause & Gerät** (Zuhause, Deko, Upgrades, Gerät), **Belohnungen**. Der zuletzt gewählte Bereich je Obergruppe bleibt (`S.ui.shopLast`). In „Zuhause“ und „Gerät“ führt eine Karte nach Gerät & Design.
+- **Gerät & Design neu (F2–F5):** eigene Datei `84-geraet-design.js` (vorher in `74-…`). Alle Bereiche klappbar (`dsFold`), klappen an Ort und Stelle; Auswahl markiert nur um – das Fenster wird nicht neu aufgebaut und springt nicht. Reihenfolge: Gehäuse, Display, Display-Hintergrund (direkt darunter **Eigene Fotos** mit „+ Foto“/Löschen), Gehäusemuster, Außen-Hintergrund, **Sticker** (Überschrift, „Sticker bekleben“, „Mehr im Shop“, eigene Sticker, Sammlung), **Pixel-Update** ganz unten. Wer in ein Unterfenster geht (Sticker kaufen, Foto, Update), übernimmt vorher den Entwurf und kommt danach an dieselbe Stelle zurück. Querformat: Vorschau scrollt mit.
+- **Sticker-Kategorien klappbar (F6):** in Gerät & Design und im Sticker-Fenster.
+- **Sticker auf der PXY (F7):** eigene Gestaltung je Gerät (Ei, Konsole, PXY; `S.stk.pxy`, Migration v11). Im PXY-Modus zeigt die Bearbeiten-Leiste „PXY“, im PXY-Bereich von Gerät & Design gibt es „Sticker bekleben“. Die PXY blendete Sticker vorher per CSS aus.
+- **Eigene Sticker (F7):** glatter weißer Rand aus der glatten Form (128 px statt 64 px, weiche Kante, leichter Schatten), „Pixel-Look“ verpixelt nur noch das Motiv und ist standardmäßig aus. Das Bild lässt sich jetzt mit dem Finger verschieben (vorher nur Zoom).
+- **Eigener Hintergrund (F1):** im Browser (auch mit Touch) einwandfrei – Ursache auf dem Handy noch offen, siehe Abgabe.
+- Texte/FAQ: Wege „Shop → Sticker/Gerät“ zeigen auf Gerät & Design. Test: `tests/geraet-design.test.js` (5 Tests).
+
+## v3.347 – Welle 0: Namen der Pixelmon vereinheitlicht (06.12.2026)
+
+- **Namen (E1):** Pilzwesen heißt jetzt **Pilz**, Kristallwesen **Kristall**, Baumwesen **Baum**, Mega-Roboter **Roboter**, Mondfuchs **Fuchs** – in Einrichtung, Kopfleiste, Legenden-Texten, 3DPX-Betrachter (`DPX_LINES`), Pixel Racing/Runner (Fahrernamen) und Doku. Interne Schlüssel (`spross`, `kristall`, `baum`, `robo`, `fuchs`) bleiben.
+- **„Es ist geschlüpft“:** Satz grammatisch neutral („Dein Pixelmonster ist da: **Pilz** (Wald)!“), weil „Ein kleiner …“ bei Qualle und Häufchen falsch wäre.
+
 ## v3.346 – Sprungfeder beim B-Knopf richtig herum (06.12.2026)
 
 - **Strom-Animation (Konsole/Ei):** Wenn der B-Knopf nach dem Stromschlag herausspringt, ragt die Feder jetzt aus der Fassung zum Betrachter heraus (Spirale in leichter Schrägsicht, `shxSpringFront`), statt als seitlich liegende Zickzack-Feder in der Fassung zu stecken. Sie federt nach und zieht sich beim Zurückkehren des Knopfs ein.

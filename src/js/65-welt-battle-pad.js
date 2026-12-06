@@ -44,8 +44,9 @@ function btEntries(catId) {
   const isCz = id => typeof CZ_DO !== 'undefined' && CZ_DO[id] && typeof CZ_NAMES !== 'undefined' && CZ_NAMES[id];
   const isWk = id => typeof WALK_DEV_NAMES !== 'undefined' && WALK_DEV_NAMES[id];
   const cz = id => ({ id, name: btShort(CZ_NAMES[id][1]), run: 'cz' }), wk = id => ({ id, name: btShort(WALK_DEV_NAMES[id][1]), run: 'walk' });
-  if (catId === 'kampf') return BT_KAMPF.filter(id => isCz(id) || isWk(id)).map(id => (isCz(id) ? cz(id) : wk(id)));
-  if (catId === 'magie') return (typeof CZ_ACTS !== 'undefined' ? CZ_ACTS : []).filter(id => !BT_KAMPF.includes(id) && isCz(id)).map(cz);
+  const learnt = id => typeof atkOutOk !== 'function' || atkOutOk(id);   // v3.355: Lern-Attacken erst nach der Kampfschule
+  if (catId === 'kampf') return BT_KAMPF.filter(id => (isCz(id) || isWk(id)) && learnt(id)).map(id => (isCz(id) ? cz(id) : wk(id)));
+  if (catId === 'magie') return (typeof CZ_ACTS !== 'undefined' ? CZ_ACTS : []).filter(id => !BT_KAMPF.includes(id) && isCz(id) && learnt(id)).map(cz);
   if (catId === 'aktion') return (typeof WALK_KIND !== 'undefined' ? WALK_KIND.friedlich : []).filter(id => id !== 'scene' && isWk(id)).map(wk);
   if (catId === 'item') return BT_ITEMS.slice();
   return [];

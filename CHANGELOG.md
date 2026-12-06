@@ -2,6 +2,21 @@
 
 > Zusammenfassung in zeitlicher Reihenfolge (neueste oben). **Das vollständige Versionsarchiv mit allen Einzelheiten ist [`docs/08-changelog.md`](docs/08-changelog.md)** (ein Eintrag je Version, der Lint prüft dort die Versionsnummer). Fehler im Detail: [`docs/BUGFIX_HISTORY.md`](docs/BUGFIX_HISTORY.md), Arbeitsablauf: [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).
 
+## Sammelauftrag (ab v3.347, 06.12.2026)
+
+### Neue Funktionen
+- v3.357: Dojo statt Erziehen, Alltag einmal pro Woche mit drei passenden Antworten
+- v3.356: Welle 5 Schritt 3 – Arena: Attacken-Set mit 4 Plätzen, Kampfwerte, größeres Kampfbild mit großer Anzeige
+- v3.355: Welle 5 Schritt 2 – Kampfschule mit 22 Attacken in 9 Kategorien, schwereres Merkspiel, Dojo-Look
+- v3.354: Welle 5 Schritt 1 – Kampfschule vorne, 24 neue Alltag-Momente für Erwachsene
+- v3.353: Welle 5 vorgezogen – Jo-Jo draußen neu gezeichnet
+- v3.352: Welle 4b – PXY fährt mit Animation herunter, drei neue PXY-Hintergründe, Hintergrund-Wechsel abgesichert
+- v3.351: Welle 4a – PXY-Feinschliff (CD, Hinweis-Punkte, Blasen, Breite, Pflege-Knöpfe), „Mehr“-Reihenfolge, Erklärungen in „Entwicklung“
+- v3.350: Welle 3 – Clean-Quests farbig und deutlich, Projekte-Knopf, Checkliste als Zeilen, PXY-Symbole
+- v3.349: Welle 2 – Aussehen-Reiter, lesbare Muster, kompakte Einrichtung ohne Scrollen, Shop-Bereiche als kleine Knöpfe
+- v3.348: Welle 1 – Shop mit Obergruppen; Gerät & Design klappbar mit eigenen Fotos, Sticker-Sammlung und Pixel-Update; Sticker auch auf der PXY; glatte eigene Sticker.
+- v3.347: Welle 0 – Pixelmon-Namen vereinheitlicht: Pilz, Kristall, Baum, Roboter, Fuchs.
+
 ## Story „Retro-PC bis 3D“ (ab v3.323, 05.12.2026)
 
 ### Neue Funktionen

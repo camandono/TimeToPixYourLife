@@ -23,8 +23,8 @@ const has = (a, sel) => a.ev(`!!document.querySelector('${sel}')`);
 const modalTitle = a => a.ev(`(document.querySelector('#modalRoot h2') || {}).textContent || ''`);
 /** Neue Quest im „Neue Quest“-Fenster benennen und speichern */
 const saveCustom = (a, name) => { a.ev(`const i = document.querySelector('#hn'); i.value = ${JSON.stringify(name)}; i.dispatchEvent(new Event('input', {bubbles: true})); i.dispatchEvent(new Event('change', {bubbles: true}))`); click(a, '#hsave'); };
-/** Erste Vorlage anhaken (Kategorie bei Bedarf aufklappen – im Onboarding ist „fit“ schon offen) */
-const pickFirstPreset = a => { if (!has(a, '[data-pk]')) click(a, '[data-oc]'); click(a, '[data-pk]'); };
+/** Erste Vorlage anhaken (erst eine Kategorie im Raster antippen (v3.349: zwei Ebenen)) */
+const pickFirstPreset = a => { if (!has(a, '[data-pk]')) click(a, '[data-sqcat]'); click(a, '[data-pk]'); };
 
 test('leere Quest-Liste: „Quests auswählen“ öffnet die Auswahl mit dem Button „Eigene Quest erstellen“', () => {
   const a = app();

@@ -131,7 +131,7 @@ function bindQuests() {
   on('#miniedit', () => { S.ui.miniEdit = !S.ui.miniEdit; renderView(); });
   on('#miniadd', () => { const v = ($('#miniin').value || '').trim(); if (!v) return; S.customMini = S.customMini || []; S.customMini.push({id: 'c' + uid(), name: v.slice(0, 40)}); track('mini_new', {name: v}); sfx('ok'); save(); renderView(); });
   on('[data-minidel]', b => { const id = b.dataset.minidel; if (id.startsWith('c')) S.customMini = (S.customMini || []).filter(m => m.id !== id); else { S.miniHidden = S.miniHidden || []; S.miniHidden.push(id); } track('mini_del', {name: miniName(id)}); save(); renderView(); }); on('[data-ck]', b => { const [id, i] = b.dataset.ck.split('|'); toggleCheckItem(id, +i); });
-  on('[data-qc]', b => { S.ui.questCat = b.dataset.qc; save(); renderView(); }); on('[data-qp]', b => { S.ui.questProj = S.ui.questProj === b.dataset.qp ? '' : b.dataset.qp; sfx('sel'); save(); renderView(); }); on('#projman', () => projModal()); on('[data-qg]', b => { S.ui.qGroup = b.dataset.qg; sfx('sel'); save(); renderView(); if (b.dataset.qg === 'proj') tutor('proj'); }); on('[data-pjd]', b => projDetail(b.dataset.pjd)); on('[data-pjnew]', b => habitModal(null, {project: b.dataset.pjnew, cat: S.habits.find(x => x.project === b.dataset.pjnew)?.cat || 'fit'})); on('[data-fold]', b => { foldSet('q_' + b.dataset.fold, b.dataset.folded === '1'); sfx('sel'); renderView(); }); /* v3.257: Zustand nur für heute (40-klappen.js) */
+  on('[data-qc]', b => { S.ui.questCat = b.dataset.qc; save(); renderView(); }); on('[data-qp]', b => { S.ui.questProj = S.ui.questProj === b.dataset.qp ? '' : b.dataset.qp; sfx('sel'); save(); renderView(); }); on('#projman', () => projModal()); on('#projq', () => projModal()); on('[data-qg]', b => { S.ui.qGroup = b.dataset.qg; sfx('sel'); save(); renderView(); if (b.dataset.qg === 'proj') tutor('proj'); }); on('[data-pjd]', b => projDetail(b.dataset.pjd)); on('[data-pjnew]', b => habitModal(null, {project: b.dataset.pjnew, cat: S.habits.find(x => x.project === b.dataset.pjnew)?.cat || 'fit'})); on('[data-fold]', b => { foldSet('q_' + b.dataset.fold, b.dataset.folded === '1'); sfx('sel'); renderView(); }); /* v3.257: Zustand nur für heute (40-klappen.js) */
   on('#hardday', hardModal); on('#hardend', hardModal); on('#qcfilt', () => { S.ui.qcPanel = !S.ui.qcPanel; sfx('sel'); renderView(); }); /* v3.330: Filterfeld der Clean-Ansicht */
   bindQuestSwipe();
 }
@@ -145,6 +145,8 @@ function winModal() {
 }
 /* v3.212: ruhiger Fenster-Kopf für Quest-Fenster (kein Bild, keine Animation – nur ein getöntes Feld mit Symbol und einem Satz) */
 const qIntro = (icon, cols, title, text, col = '#7a5cd0') => `<div class="qintro" style="--qi:${col}"><span class="qintroic">${ic(icon, cols, 26, 1)}</span><span><b>${title}</b><small>${text}</small></span></div>`;
+/* v3.349 (J8): eine Zeile im Checklisten-Editor (Pixel- und Clean-Fenster) */
+function ckEditRow(t) { return `<div class="ckrow"><i class="ckdot" aria-hidden="true"></i><input class="ckin" maxlength="60" value="${esc(t)}" aria-label="Checklisten-Punkt"><button type="button" class="ckdel" aria-label="Punkt entfernen"><span aria-hidden="true">×</span></button></div>`; }
 function habitModal(id, preset, onDone) {
   let moreOpen = false;
   const ex = id ? S.habits.find(h => h.id === id) : null;
@@ -167,22 +169,22 @@ function habitModal(id, preset, onDone) {
       ${h.type !== 'once' ? repField(h) : ''}
       ${h.type === 'count' ? `<div class="row"><div class="field grow"><label>Tagesziel (0 = ohne)</label><input id="htg" type="number" min="0" value="${h.target || 0}"></div><div class="field grow"><label>Einheit</label><input id="hu" value="${esc(h.unit || '')}" placeholder="z. B. Gläser"></div><div class="field" style="width:80px"><label>Schritt</label><input id="hst" type="number" min="1" value="${h.step || 1}"></div></div>` : ''}
       ${h.type === 'once' ? `<div class="field"><label>Fällig am (optional)</label><input id="hdue" type="date" value="${h.due || ''}"></div>` : ''}
-      <div class="field"><label>Kategorie <span class="muted">→ trainiert ${c.trait}</span></label><div class="catgrid">${CATS.map(x => `<button data-hc="${x.id}" class="${h.cat === x.id ? 'on' : ''}" style="--cc:${x.col}">${catIc(x, 20)}<span>${x.short}</span></button>`).join('')}<button class="catnew" id="hcnew"><b>＋</b><span>Neue</span></button></div>${S.ui.newCat ? newCatForm() : catColRow(h.cat)}</div>
+      <div class="field"><label>Kategorie <span class="muted">→ trainiert ${c.trait}</span></label><div class="catgrid">${CATS.map(x => `<button data-hc="${x.id}" class="${h.cat === x.id ? 'on' : ''}" style="--cc:${x.col}">${qcOn() ? pxCatIcon(x, 20) : catIc(x, 20)}<span>${x.short}</span></button>`).join('')}<button class="catnew" id="hcnew"><b>＋</b><span>Neue</span></button></div>${S.ui.newCat ? newCatForm() : catColRow(h.cat)}</div>
       <div class="field"><label>Rang (Schwierigkeit)</label><div class="seg">${Object.keys(RANKS).map(r => `<button data-hr="${r}" class="${h.rank === r ? 'on' : ''}">${r}<br><small>+${RANKS[r].xp} XP</small></button>`).join('')}</div><div class="hint" style="margin:3px 0 0">E = ${RANKS.E.n} … S = ${RANKS.S.n}. Schwerer = mehr XP, Münzen und Schaden.</div></div>
       ${(() => { const on = ex ? !!favOf(h) : !!h._fav; return `<button type="button" class="favrow ${on ? 'on' : ''}" id="hfav"><span class="favst">${on ? '★' : '☆'}</span><span class="grow"><b>${on ? 'Ist ein Favorit' : 'Als Favorit merken'}</b><small>Favoriten sind Vorlagen: Mit einem Tipp legst du diese Quest später wieder an.${ex && on ? ' Änderungen übernimmt der Favorit beim Speichern.' : ''}</small></span><i class="tgl ${on ? 'on' : ''}"></i></button>${ex && on ? '<input type="checkbox" id="hfavupd" checked hidden>' : ''}`; })()}
       ${(() => { const n = [h.desc, h.mini, h.project, h.remind, h.tod && h.tod !== 'any' ? h.tod : '', (h.checklist || []).length].filter(Boolean).length; return `<button type="button" class="qmorebtn ${moreOpen ? 'on' : ''}" id="hmore"><span class="grow">Mehr Optionen<small>Beschreibung, Mini-Version, Erinnerung, Tageszeit, Checkliste, Projekt</small></span>${n ? `<i class="qmn">${n}</i>` : ''}<em>▾</em></button>`; })()}
       <div class="qmore ${moreOpen ? 'on' : ''}">
       <div class="field"><label>Beschreibung (optional)</label><textarea id="hdesc" maxlength="160" rows="2" placeholder="z. B. Einmal um den Block, ohne Handy">${esc(h.desc || '')}</textarea><div class="hint" style="margin:3px 0 0">Was genau gehört dazu? Steht klein unter der Quest.</div></div>
       <div class="field"><label>Mini-Version für schwere Tage (optional)</label><input id="hmini" value="${esc(h.mini || '')}" placeholder="z. B. 5 Min statt 30"></div>
-      <div class="field"><label>🔔 Erinnerung um (optional)</label><div class="row" style="gap:6px"><input id="hrem" type="time" value="${h.remind || ''}" style="flex:1"><button class="btn sm" id="hremx" type="button">Keine</button></div><div class="hint">Nur an geplanten Tagen – und nur, wenn die Quest noch offen ist.</div></div>
+      <div class="field"><label>Erinnerung um (optional)</label><div class="row" style="gap:6px"><input id="hrem" type="time" value="${h.remind || ''}" style="flex:1"><button class="btn sm" id="hremx" type="button">Keine</button></div><div class="hint">Nur an geplanten Tagen – und nur, wenn die Quest noch offen ist.</div></div>
       ${h.type !== 'once' ? todField(h) : ''}
-      <div class="field"><label>Checkliste (optional, ein Punkt pro Zeile)${h.type === 'once' ? '' : ' <span class="muted">– Haken werden jeden Tag zurückgesetzt</span>'}</label><textarea id="hcl" rows="3" placeholder="z. B.&#10;Aufwärmen&#10;3 Sätze&#10;Dehnen">${esc((h.checklist || []).map(x => x.t).join('\n'))}</textarea></div>
+      <div class="field ckfield"><label for="hckin">Checkliste <span class="muted">(optional)${h.type === 'once' ? '' : ' – Haken werden jeden Tag zurückgesetzt'}</span></label><div class="ckedit" id="hcl">${(h.checklist || []).map(x => ckEditRow(x.t)).join('')}</div><div class="ckaddrow"><input id="hckin" maxlength="60" placeholder="${(h.checklist || []).length ? 'Weiterer Punkt' : 'Erster Punkt, z. B. Aufwärmen'}" enterkeyhint="enter" aria-label="Neuer Checklisten-Punkt"><button type="button" class="btn sm ckadd" id="hckadd" aria-label="Punkt hinzufügen">+ Punkt</button></div></div>
       ${projPicker(h.project)}
       </div>
-      ${btnRow(`<button class="btn ok" id="hsave">Speichern</button>${ex ? `<button class="btn" id="harch">${ex.archived ? '↩ Zurückholen' : '📦 Archivieren'}</button><button class="btn bad" id="hdel">Löschen</button>` : ''}`)}`, onDone); readable(body);
+      ${btnRow(`<button class="btn ok" id="hsave">Speichern</button>${ex ? `<button class="btn" id="harch">${ex.archived ? '↩ Zurückholen' : 'Archivieren'}</button><button class="btn bad" id="hdel">Löschen</button>` : ''}`)}`, onDone); readable(body);
     body.classList.add('qform'); qcModalMark(body); // v3.212 · v3.344: im Clean-Modus im Clean-Stil ruhige Gestaltung (Abschnitte als helle Karten)
     { const mb = $('#hmore', body); if (mb) mb.onclick = () => { moreOpen = !moreOpen; const q = body.querySelector('.qmore'); if (q) q.classList.toggle('on', moreOpen); mb.classList.toggle('on', moreOpen); sfx('sel'); if (moreOpen) setTimeout(() => mb.scrollIntoView({block: 'start', behavior: 'smooth'}), 30); }; }
-    const sync = () => { syncRepField(h); h.name = $('#hn').value; if ($('#hdesc')) h.desc = $('#hdesc').value.trim().slice(0, 160); if ($('#hproj') && $('#hproj').value.trim()) h.project = $('#hproj').value.trim().replace(/\s+/g, ' '); h.mini = $('#hmini').value; if ($('#hrem')) h.remind = $('#hrem').value || ''; if ($('#htg')) h.target = Math.max(0, +$('#htg').value || 0); if ($('#hu')) h.unit = $('#hu').value; if ($('#hst')) h.step = Math.max(1, +$('#hst').value || 1); if ($('#hdue')) h.due = $('#hdue').value; if ($('#hcl')) { const old = h.checklist || []; h.checklist = $('#hcl').value.split('\n').map(t => t.trim()).filter(Boolean).map(t => ({t, done: (old.find(o => o.t === t) || {}).done || false})); } };
+    const sync = () => { syncRepField(h); h.name = $('#hn').value; if ($('#hdesc')) h.desc = $('#hdesc').value.trim().slice(0, 160); if ($('#hproj') && $('#hproj').value.trim()) h.project = $('#hproj').value.trim().replace(/\s+/g, ' '); h.mini = $('#hmini').value; if ($('#hrem')) h.remind = $('#hrem').value || ''; if ($('#htg')) h.target = Math.max(0, +$('#htg').value || 0); if ($('#hu')) h.unit = $('#hu').value; if ($('#hst')) h.step = Math.max(1, +$('#hst').value || 1); if ($('#hdue')) h.due = $('#hdue').value; if ($('#hcl')) { const old = h.checklist || [], L = [...$('#hcl').querySelectorAll('.ckin')].map(i => i.value), pend = $('#hckin') ? $('#hckin').value : ''; if (pend.trim()) L.push(pend); h.checklist = L.map(t => t.trim()).filter(Boolean).map(t => ({t, done: (old.find(o => o.t === t) || {}).done || false})); } };
     { const qDirty = () => { try { sync(); } catch (e) { logErr('q:sync', e); } return _qSig(h) !== _q0 && (!!ex || !!String(h.name || '').trim() || !!String(h.desc || '').trim() || (h.checklist || []).length > 0); };
       const qKeep = () => { if (qDirty()) draftSave(_qdk, h, h.name || 'Neue Quest'); else draftDrop(_qdk); };
       modalGuard({keep: qKeep, dirty: qDirty}); body.addEventListener('input', () => { clearTimeout(body._qk); body._qk = setTimeout(qKeep, 700); });
@@ -206,6 +208,12 @@ function habitModal(id, preset, onDone) {
     body.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { sync(); h.rank = b.dataset.hr; draw(); });
     body.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { sync(); const x = +b.dataset.hd; h.days = h.days.includes(x) ? h.days.filter(y => y !== x) : [...h.days, x]; draw(); });
     { const x = $('#hremx'); if (x) x.onclick = () => { $('#hrem').value = ''; }; }
+    /* v3.349 (Andi, J8): Checkliste als eine Zeile je Punkt + Hinzufügen-Zeile statt eines Textfelds. Ändert nur das DOM (kein Neuaufbau, kein Springen). */
+    { const box = $('#hcl', body), inp = $('#hckin', body); if (box && inp) {
+      const add = () => { const t = inp.value.trim(); if (!t) return inp.focus(); box.insertAdjacentHTML('beforeend', ckEditRow(t)); inp.value = ''; inp.placeholder = 'Weiterer Punkt'; sfx('sel'); inp.focus(); };
+      $('#hckadd', body).onclick = add; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
+      box.onclick = e => { const d = e.target.closest('.ckdel'); if (!d) return; const r = d.closest('.ckrow'); if (r) { r.remove(); sfx('sel'); } };
+    } }
     { const fb = $('#hfav'); if (fb) fb.onclick = () => { sync(); if (ex) { if (!h.name.trim()) return toast('Gib der Quest erst einen Namen.'); const on = favToggle(ex); Object.assign(h, {favId: ex.favId}); sfx(on ? 'ok' : 'sel'); toast(on ? '⭐ Als Favorit gespeichert.' : 'Favorit entfernt.'); } else { h._fav = !h._fav; sfx('sel'); } draw(); };
       const ff = $('#hfromfav'); if (ff) ff.onclick = () => favModal(true);
       const fs = $('#hfromstd'); if (fs) fs.onclick = () => { sync(); sfx('sel'); stdQuestPick(h.cat, p => habitModal(null, p, onDone), () => habitModal(null, Object.assign({}, h), onDone)); }; }
@@ -239,32 +247,41 @@ function stdQuestPick(cat0, onPick, onBack) {
   };
   draw();
 }
+/* v3.349 (Andi, H3): Zwei Ebenen statt langer Klappliste – erst ein 3×3-Raster der Kategorien, dann die 8 Vorlagen
+   der gewählten Kategorie mit „Zurück“. Das Fenster wird nur EINMAL geöffnet; beim Ebenenwechsel tauscht nur der Inhalt
+   (kein Neuaufbau, kein Springen). Auswahl bleibt über beide Ebenen erhalten. Kein Scrollen auf 360×740. */
 function starterQuests(fromOnboarding) {
-  const sel = new Set(); let open = fromOnboarding ? 'fit' : null; const have = new Set(S.habits.map(h => h.name)); let _sqScroll = false;
+  const sel = new Set(); const have = new Set(S.habits.map(h => h.name)); let cat = null;
+  const cats = CATS.filter(c => PRESETS[c.id]);
+  const nIn = cid => PRESETS[cid].filter((q, i) => sel.has(cid + i)).length;
+  const okTxt = () => sel.size ? sel.size + (sel.size === 1 ? ' Quest übernehmen' : ' Quests übernehmen') : (fromOnboarding ? 'Später – überspringen' : 'Schließen');
+  const sub = p => p.mini ? 'Mini: ' + esc(p.mini) : (p.type === 'count' ? 'Zählen' : p.type === 'once' ? 'Einmalig' : p.days ? p.days.map(x => WD[x]).join(' ') : 'täglich');
+  const body = openModal('Quests auswählen', `<div id="sqin"></div>
+    <div class="obfoot sqfoot"><button class="btn" id="sqnew" type="button">＋ Eigene Quest</button><button class="btn pri grow" id="sqok" type="button">${okTxt()}</button></div>`, fromOnboarding ? obOnClose('quests') : null);
+  body.closest('.sheet').classList.add('obsheet', 'sqsheet');
+  const box = $('#sqin', body);
+  const grid = () => `<p class="obintro">Tippe eine Kategorie an. Jede trainiert eine Eigenschaft deines Pixelmonsters.</p>
+    <div class="sqgrid">${cats.map(c => { const n = nIn(c.id); return `<button class="sqcat" type="button" data-sqcat="${c.id}" style="--cc:${c.col}">${catIc(c, 26)}<b>${esc(c.short)}</b><small>${esc(c.trait)}</small><span class="sqn${n ? '' : ' off'}">${n}</span></button>`; }).join('')}</div>`;
+  const list = cid => { const c = CAT[cid]; return `<div class="sqhead" style="--cc:${c.col}"><button class="btn sqback" type="button" id="sqback" aria-label="Zurück zu den Kategorien">‹ Zurück</button>${catIc(c, 22)}<span class="grow"><b>${esc(c.name)}</b><small>trainiert ${esc(c.trait)}</small></span></div>
+    <div class="sqlist">${PRESETS[cid].map((p, i) => { const k = cid + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow sqrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" type="button" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><small>${dup ? 'Schon angelegt' : sub(p)}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>`; };
   const draw = () => {
-    const body = openModal('Quests auswählen', `<p>Jede Kategorie trainiert eine Eigenschaft deines Pixelmonsters.</p>
-      ${CATS.filter(c => PRESETS[c.id]).map(c => { const n = PRESETS[c.id].filter((p, i) => sel.has(c.id + i)).length; const isOpen = open === c.id; return `<div class="catsec" style="--cc:${c.col}"><button class="cathead" data-oc="${c.id}">${catIc(c, 26)}<span class="grow"><b>${c.name}</b><small>trainiert ${c.trait} · ${c.desc}</small></span><span class="pill sqpill${n ? '' : ' off'}" style="background:#3fbf55">${n} GEWÄHLT</span><em>${isOpen ? '▾' : '▸'}</em></button>${isOpen ? `<div class="catbody">${PRESETS[c.id].map((p, i) => { const k = c.id + i, on = sel.has(k), dup = have.has(p.t); return `<button class="pickrow ${on ? 'on' : ''} ${dup ? 'have' : ''}" data-pk="${k}" ${dup ? 'disabled' : ''}><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span class="grow"><b>${esc(p.t)}</b><br><small>${dup ? 'Schon angelegt' : (p.mini ? 'Mini: ' + esc(p.mini) : '') + (p.type === 'count' ? ' · Zählen' : p.type === 'once' ? ' · Einmalig' : p.days ? ' · ' + p.days.map(x => WD[x]).join(' ') : ' · täglich')}</small></span>${rankBadge(p.r)}</button>`; }).join('')}</div>` : ''}</div>`; }).join('')}
-      <div class="sticky-foot"><button class="btn" id="sqnew" style="margin-bottom:6px">＋ Eigene Quest erstellen</button><button class="btn pri" id="sqok">${sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen')}</button></div>`, fromOnboarding ? obOnClose('quests') : null); readable(body);
-    body.querySelectorAll('[data-oc]').forEach(b => b.onclick = () => { open = open === b.dataset.oc ? null : b.dataset.oc; _sqScroll = !!open; sfx('sel'); draw(); });
-    /* v3.289: Ein Tipp auf eine Vorlage baut das Fenster NICHT mehr neu auf (das war das Ruckeln/Springen): nur Haken, Zähler und Knopf werden umgeschaltet. */
-    body.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
+    box.innerHTML = cat ? list(cat) : grid(); hydrate(box);
+    box.querySelectorAll('[data-sqcat]').forEach(b => b.onclick = () => { cat = b.dataset.sqcat; sfx('sel'); draw(); });
+    const bk = $('#sqback', box); if (bk) bk.onclick = () => { cat = null; sfx('sel'); draw(); };
+    box.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { const k = b.dataset.pk, on = !sel.has(k); if (on) sel.add(k); else sel.delete(k); sfx('sel');
       b.classList.toggle('on', on); const ck = b.querySelector('.chk'); if (ck) { ck.classList.toggle('on', on); ck.textContent = on ? '✓' : ''; }
-      const cid = k.replace(/\d+$/, ''), n = PRESETS[cid].filter((q, i) => sel.has(cid + i)).length, hd = body.querySelector(`[data-oc="${cid}"]`);
-      if (hd) { const pl = hd.querySelector('.sqpill'); if (pl) { pl.textContent = n + ' GEWÄHLT'; pl.classList.toggle('off', !n); } }   // v3.305: Etikett ist immer da (Platz reserviert) → Kopf wird nie höher/niedriger
-      const ok = $('#sqok', body); if (ok) ok.textContent = sel.size ? sel.size + ' Quests übernehmen' : (fromOnboarding ? 'Später – überspringen' : 'Schließen'); });
-    const commit = () => sel.forEach(k => { const cat = k.replace(/\d+$/, ''), i = +k.slice(cat.length); const p = PRESETS[cat][i]; S.habits.push({id: uid(), name: p.t, cat, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
-    $('#sqok', body).onclick = () => {
-      commit();
-      closeModal(); save(); if (fromOnboarding) obNext('quests'); else afterChange();   // v3.275: Erststart → Gegner (feste Reihenfolge)
-    };
-    // Eigene Quest: schon angehakte Vorlagen werden übernommen, dann öffnet das normale „Neue Quest“-Fenster.
-    // Im Onboarding geht es danach (gespeichert oder abgebrochen) wie gewohnt mit den Gegnern weiter.
-    $('#sqnew', body).onclick = () => {
-      commit(); sel.clear(); save(); sfx('sel');
-      if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
-      else { afterChange(); habitModal(); }
-    };
-    const mb = $('#mbody'); if (mb && open && _sqScroll) { _sqScroll = false; const el = mb.querySelector(`[data-oc="${open}"]`); if (el) el.scrollIntoView({block: 'nearest'}); }   // nur beim Aufklappen, nicht bei jedem Tipp
+      $('#sqok', body).textContent = okTxt(); });
+  };
+  const commit = () => sel.forEach(k => { const c = k.replace(/\d+$/, ''), i = +k.slice(c.length); const p = PRESETS[c][i]; S.habits.push({id: uid(), name: p.t, cat: c, type: p.type || 'check', rank: p.r, mini: p.mini || '', target: p.target || 0, unit: p.unit || '', step: p.step || 1, days: p.days || [], due: '', checklist: [], created: now(), log: {}}); });
+  $('#sqok', body).onclick = () => {
+    commit();
+    closeModal(); save(); if (fromOnboarding) obNext('quests'); else afterChange();   // v3.275: Erststart → Gegner (feste Reihenfolge)
+  };
+  // Eigene Quest: schon angehakte Vorlagen werden übernommen, dann öffnet das normale „Neue Quest“-Fenster.
+  $('#sqnew', body).onclick = () => {
+    commit(); sel.clear(); save(); sfx('sel');
+    if (fromOnboarding) habitModal(null, null, () => obNext('quests'));
+    else { afterChange(); habitModal(); }
   };
   draw();
 }

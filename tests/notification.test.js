@@ -30,14 +30,12 @@ test('Quests-Reiter: Kachel heißt „Ruhetag“ (v3.257, vorher „Schwerer Tag
   assert.ok(!src.includes("'Schwer'"));
 });
 
-test('Erinnerungs-Einrichtung (Start-Popup): alle Gruppen und Uhrzeiten einstellbar, nichts fest auf 19 Uhr', () => {
+test('Erinnerungs-Einrichtung (Start-Popup): eine Seite mit den wichtigsten Schaltern, Rest in den Einstellungen, nichts fest auf 19 Uhr', () => {
   const src = read('src/js/86-lifecycle-onboarding.js');
-  const fn = src.slice(src.indexOf('function askReminders('), src.indexOf('function welcome()'));
-  for (const k of ['daily', 'evening', 'streak', 'quest', 'weekly', 'due', 'pet', 'morning', 'night', 'trip', 'rescue',
-    'steps', 'diary', 'money', 'boss', 'water', 'chest', 'focusR', 'bossEve', 'bday', 'quiet', 'quietWe', 'petInApp']) {
-    assert.ok(fn.includes(`'${k}'`), 'fehlt im Popup: ' + k);
-  }
-  for (const t of ['dailyTime', 'eveningTime', 'streakTime', 'stepsTime', 'diaryTime', 'moneyTime', 'bossTime']) assert.ok(fn.includes(`'${t}'`), 'fehlt: ' + t);
+  const fn = src.slice(src.indexOf('const OB_REMIND'), src.indexOf('function welcome()'));   // v3.349 (Andi, H3): kein Scrollen mehr – kompakte Schalterzeilen
+  for (const k of ['daily', 'streak', 'due', 'pet', 'rescue', 'trip', 'quiet']) assert.ok(fn.includes(`'${k}'`), 'fehlt im Popup: ' + k);
+  for (const t of ['dailyTime', 'streakTime']) assert.ok(fn.includes(`'${t}'`), 'fehlt: ' + t);
+  assert.ok(fn.includes('Einstellungen → Erinnerungen'), 'Hinweis auf die ausführlichen Einstellungen');
   assert.ok(!fn.includes('19:00'));
   assert.ok(fn.includes('Object.assign(S.settings.notif, dr)'), 'Auswahl wird erst beim Speichern übernommen');
 });

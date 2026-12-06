@@ -3,7 +3,7 @@ import * as THREE_NS from 'three';
 
 // Die 12 Pixelmon-Linien als 3D-Fahrer (gleiche Figuren wie die 3DPX-Ansicht der App, src/js/67-3dpx-viewer.js).
 // Die Figuren-Bausätze unten sind eine Kopie von dpxMakeDriver (Typen entfernt); bei Änderungen an den 3D-Modellen beide Stellen angleichen.
-export const PIXELMON: Record<string, [string, [string, string, string]]> = {glut:["Drache",["#e8503a", "#ffd9a0", "#ffcf3f"]],welle:["Qualle",["#ff8fd0", "#ffe6f5", "#7ae0ff"]],spross:["Pilzwesen",["#e8d8b8", "#fff6e6", "#e83a3a"]],funke:["Alien",["#6fe0a0", "#e6fff2", "#ff4fd8"]],schatten:["Geist",["#6b4a9e", "#8c70c4", "#7ae0ff"]],kristall:["Kristallwesen",["#a98cff", "#e6dcff", "#5ce1e6"]],fuchs:["Mondfuchs",["#ff9a4a", "#fff3e0", "#7ae0ff"]],robo:["Mega-Roboter",["#e8403a", "#f4f6fa", "#ffd23f"]],elefant:["Elefant",["#8a9ab8", "#c9d4e6", "#ff9ac0"]],baum:["Baumwesen",["#5ac84a", "#e8c89a", "#ff8fc7"]],dino:["Dino",["#3fb8a0", "#fff0b8", "#ff8a3d"]],haufen:["Häufchen",["#8a5a2e", "#c9955a", "#7ae04a"]]};
+export const PIXELMON: Record<string, [string, [string, string, string]]> = {glut:["Drache",["#e8503a", "#ffd9a0", "#ffcf3f"]],welle:["Qualle",["#ff8fd0", "#ffe6f5", "#7ae0ff"]],spross:["Pilz",["#e8d8b8", "#fff6e6", "#e83a3a"]],funke:["Alien",["#6fe0a0", "#e6fff2", "#ff4fd8"]],schatten:["Geist",["#6b4a9e", "#8c70c4", "#7ae0ff"]],kristall:["Kristall",["#a98cff", "#e6dcff", "#5ce1e6"]],fuchs:["Fuchs",["#ff9a4a", "#fff3e0", "#7ae0ff"]],robo:["Roboter",["#e8403a", "#f4f6fa", "#ffd23f"]],elefant:["Elefant",["#8a9ab8", "#c9d4e6", "#ff9ac0"]],baum:["Baum",["#5ac84a", "#e8c89a", "#ff8fc7"]],dino:["Dino",["#3fb8a0", "#fff0b8", "#ff8a3d"]],haufen:["Häufchen",["#8a5a2e", "#c9955a", "#7ae04a"]]};
 export const PIXELMON_LINES = Object.keys(PIXELMON);
 
 function makePixelmonKit(THREE) {
@@ -693,7 +693,7 @@ function makePixelmonKit(THREE) {
     return root;
   }
 
-  // ===== Spross (Pilzwesen) =====
+  // ===== Spross (Pilz) =====
   function buildSpross(palette )  {
     const root = createGroup('pixelmon-spross');
 
@@ -779,7 +779,7 @@ function makePixelmonKit(THREE) {
     return root;
   }
 
-  // ===== Kristall (Kristallwesen) =====
+  // ===== Kristall (Kristall) =====
   function buildKristall(palette )  {
     const root = createGroup('pixelmon-kristall');
 
@@ -805,7 +805,7 @@ function makePixelmonKit(THREE) {
     return root;
   }
 
-  // ===== Fuchs (Mondfuchs) =====
+  // ===== Fuchs (Fuchs) =====
   function buildFuchs(palette )  {
     const root = createGroup('pixelmon-fuchs');
 
@@ -838,7 +838,7 @@ function makePixelmonKit(THREE) {
     return root;
   }
 
-  // ===== Robo (Mega-Roboter) =====
+  // ===== Robo (Roboter) =====
   function buildRobo(palette )  {
     const root = createGroup('pixelmon-robo');
 
@@ -910,7 +910,7 @@ function makePixelmonKit(THREE) {
     return root;
   }
 
-  // ===== Baum (Baumwesen) =====
+  // ===== Baum (Baum) =====
   function buildBaum(palette) {
     const root = createGroup('pixelmon-baum');
 

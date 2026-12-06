@@ -101,7 +101,7 @@ function czTick(o, w, ts, dt) {
      Angriffe, die zur Lage passen, öfter (viele Ziele → Fläche; wenige → präzise; brennt etwas → Wasser).
    - Kleine Geschichten: nach manchen Angriffen folgt mit 35 % ein passender (CZ_FOLLOW).
    - Tempo nach Größe: kurze Pausen nach kleinen, eine Verschnaufpause (mit Jubel-Pose) nach großen Angriffen. */
-const CZ_SIZE = { small: ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben', 'kratzer', 'funken', 'pixelstaub', 'mini_bombe', 'sanft'], mid: ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel', 'wohlfuehl'], big: ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'] };
+const CZ_SIZE = { small: ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben', 'kratzer', 'funken', 'pixelstaub', 'mini_bombe', 'sanft', 'dornen'], mid: ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel', 'wohlfuehl', 'heilregen', 'flammenwand', 'aura'], big: ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'] };
 const czActSize = id => CZ_SIZE.big.includes(id) ? 'big' : CZ_SIZE.mid.includes(id) ? 'mid' : 'small';
 const CZ_FOLLOW = { feuer: ['wasser'], blitz: ['energie', 'feuer'], ranke: ['feuer'], farbe: ['kritzel'], schraube: ['messer'], freeze: ['bombe', 'splitter'], wasser: ['blitz'], wohlfuehl: ['pixelstaub'], funken: ['kratzer'], mini_bombe: ['bombe'] };
 function czPickAct(C, pool, targets) {
@@ -131,9 +131,7 @@ function czNextAct(C, ts) {
   const n = C.n;
   const progress = clamp(Math.max(1 - remainingCount / C._initialTotal, (n - 5) / 24), 0, 1);
   const fewLeft = remainingCount < 5 && n >= 7;
-  const small = ['messer', 'schraube', 'bombe', 'kritzel', 'magie', 'ranke', 'bilder', 'buchstaben', 'kratzer', 'funken', 'pixelstaub', 'mini_bombe', 'sanft'];   // v3.288: +5 leichte Aktionen
-  const mid = ['energie', 'feuer', 'wasser', 'blitz', 'laser', 'farbe', 'wirbel', 'wohlfuehl'];
-  const big = ['plasma', 'freeze', 'blackhole', 'bomber', 'splitter', 'wut'];
+  const small = CZ_SIZE.small, mid = CZ_SIZE.mid, big = CZ_SIZE.big;   // v3.355: eine Liste (CZ_SIZE) statt Kopie
   const sweep = ['wut', 'blackhole', 'plasma', 'freeze', 'splitter', 'laser', 'bomber', 'wirbel', 'bombe', 'mini_bombe'];     // Finale: letzte Stücke
   let pool;
   if (n < 5) pool = small;
@@ -147,13 +145,15 @@ function czNextAct(C, ts) {
   else pool = mid.concat(big);
   // Wild-Modus: öfter große Aktionen – aber auch dort nicht gleich zu Beginn
   if (czWild() && n >= 5) pool = pool.concat(big, ['wut']);
+  /* v3.355 (Sammelauftrag A3): Lern-Attacken erst nach der Kampfschule (atkOutOk, 61-kampfschule.js); sonst bleiben die freien. */
+  if (typeof atkOutOk === 'function') { const ok = pool.filter(atkOutOk); pool = ok.length ? ok : CZ_SIZE.small.filter(atkOutOk); if (!pool.length) pool = ['kratzer']; }
   let id = C.seq && C.seq.length ? C.seq.shift() : C.only || (C.nextId || czPickAct(C, pool, targets));   // v3.275: Combo-Pad gibt die Reihenfolge vor · v3.282: gewichtete Wahl statt reinem Zufall
   C.nextId = null;
   if (id === C.lastId && !C.only && !C.seqMode && pool.length > 1 && Math.random() < .8) id = pick(pool.filter(a => a !== id));   // v3.267: Wiederholung nur aus dem Pool (vorher aus ALLEN Aktionen → große Angriffe sprangen früh dazwischen)
   if (id === 'wasser' && !C.fires.length && !C.seqMode && Math.random() < .5) id = 'feuer';
   let A = CZ_DO[id]; C.actId = id; let st = null; try { st = A.start(C, ts); } catch (e) { logErr('cz:start:' + id, e); }
   if (!st && !C.seqMode && !C.only) {   // v3.279 (Andi: „manchmal ruhig, findet keine Punkte“): sofort andere Aktionen probieren statt 300 ms Pause pro Fehlversuch
-    const tried = new Set([id]); for (const alt of CZ_ACTS.slice().sort(() => Math.random() - .5)) { if (tried.size > 6) break; if (tried.has(alt)) continue; tried.add(alt);
+    const tried = new Set([id]); for (const alt of CZ_ACTS.filter(x => typeof atkOutOk !== 'function' || atkOutOk(x)).sort(() => Math.random() - .5)) { if (tried.size > 6) break; if (tried.has(alt)) continue; tried.add(alt);
       try { st = CZ_DO[alt].start(C, ts); } catch (e) { logErr('cz:start:' + alt, e); } if (st) { id = alt; C.actId = alt; break; } } }
   if (!st && !C.mini) { czBgMark(C, ts); const o = C.o; czHop(o, czR(o.m + 10, innerWidth - o.m - 10), o.y + czR(-40, 40), performance.now()); o.cz.pose = { mood: 'surprised', turn: Math.random() < .5 ? 1 : -1, squash: 1 }; }   // nichts passt: herumhüpfen und Ruß/Risse statt Stillstand
   if (!st) { C.next = ts + 300; C.fail = (C.fail || 0) + 1; if (C.fail > 12) { C.fail = 0; C.next = ts + 2000; } if (C.mini && !(C.seq && C.seq.length)) { if (typeof C.onDone === 'function') { try { C.onDone(C); } catch (e) { logErr('cz:seqdone', e); } } return czRestore('auto'); } return; }

@@ -33,3 +33,39 @@
 .rkb.rkback,.rkb.rkinfo{border-color:#8a7aa8;background:#120a24}
 .rkb.rklock{border-style:dashed}
 .akfight .rkm{touch-action:manipulation}
+
+/* ===== v3.355 (Sammelauftrag A6): Auswahlfenster mit Kampfwerten und Attacken-Set ===== */
+.akpick{gap:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+.aksec{width:min(100%,520px);display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.akfoe{align-items:center}.akfoe #akpv{width:min(100%,340px)}
+.akname em{font-style:normal;color:#ff5c7a;font-size:9px;margin-left:6px}
+.akfst{display:flex;gap:12px;justify-content:center;color:#cbb8f0;font-family:'VT323',monospace;font-size:18px}.akfst b{color:#fff}
+.akh{color:#ffd23f;font-size:9px}
+.akstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.akstats span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;background:#1a1030;border:2px solid #3a2a6a}
+.akstats small{font-family:'Press Start 2P',monospace;font-size:6px;color:#bfe8ff}.akstats b{font-family:'Press Start 2P',monospace;font-size:12px;color:#fff}
+.akset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.akavail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.akmv{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-height:48px;padding:7px 9px;background:#1c1040;color:#fff;border:2px solid #3a2a6a;border-left:6px solid var(--mc,#6a94f0);cursor:pointer}
+.akmv b{font-family:'Press Start 2P',monospace;font-size:8px;font-weight:400;line-height:1.35}.akmv b i{font-style:normal;color:#ffd23f}
+.akmv small{font-family:'VT323',monospace;font-size:15px;line-height:1;color:#bfe8ff}
+.akslot{background:#24145a}.akslot.on{outline:3px solid #ffd23f;outline-offset:-1px}
+.akslot.empty{border-style:dashed;border-left-style:dashed;--mc:#5a4a8a}
+.akmv.inset{opacity:.5}
+.aknote{margin:0;color:#cbb8f0;font-size:15px}
+.akgobar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(rgba(12,6,24,0),#0c0618 40%);z-index:3}
+@media (orientation:landscape) and (max-height:500px){.akpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;column-gap:14px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}.aktit{grid-column:1/-1}.akfoe{grid-row:span 3}.aksec{width:100%}.akfoe #akpv{max-height:46vh;width:auto;max-width:100%}}
+@media (prefers-reduced-motion:reduce){.akmv{transition:none}}
+/* ===== v3.355 (Sammelauftrag A7): große Lebens- und Namensanzeige über dem Kampfbild ===== */
+.akhud{position:fixed;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;pointer-events:none}
+.akhc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;padding:8px 10px;background:rgba(20,10,44,.92);border:3px solid #000;box-shadow:3px 3px 0 #000;color:#fff}
+.akhc.boss{border-color:#5a1a2a}
+.akhc b{font-family:'Press Start 2P',monospace;font-size:10px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.akhc small{font-family:'Press Start 2P',monospace;font-size:7px;color:#ffd23f;white-space:nowrap}
+.akbar{grid-column:1/-1;display:block;height:10px;background:#3a2a50;border:2px solid #000}
+.akbar i{display:block;height:100%;transition:width .35s steps(6)}.akbar i.g{background:#3fff7a}.akbar i.y{background:#ffd23f}.akbar i.r{background:#ff3d3d}
+.akhc em{grid-column:1/-1;font-style:normal;font-family:'VT323',monospace;font-size:18px;line-height:1;color:#dfe8ff}
+.akst{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px}.akst:empty{display:none}
+.akst i{font-style:normal;font-family:'Press Start 2P',monospace;font-size:6px;color:#1a1030;background:var(--sc);border:2px solid #000;padding:2px 3px}
+@media (prefers-reduced-motion:reduce){.akbar i{transition:none}}
+@media (orientation:landscape) and (max-height:500px){.akhc{padding:4px 8px;gap:2px 6px}.akhc em{font-size:15px}.akbar{height:8px}}

@@ -2,10 +2,10 @@
 const LINES = {
   glut:     {name:'Drache',        elem:'Feuer',    base:'#e8503a', belly:'#ffd9a0', acc:'#ffcf3f', shiny:'#3fc4a0', egg:['#fff1e0','#e8503a'], desc:'Vom Knubbel-Drachen mit Flammenschwänzchen zum geflügelten Feuerdrachen mit Krone aus Flammen.'},
   welle:    {name:'Qualle',        elem:'Meer',     base:'#ff8fd0', belly:'#ffe6f5', acc:'#7ae0ff', shiny:'#9b8cff', egg:['#fdeaff','#ff8fd0'], desc:'Eine schwebende Leuchtqualle – mit jeder Stufe mehr Tentakel, Leuchtpunkte und eine zweite Glocke.'},
-  spross:   {name:'Pilzwesen',     elem:'Wald',     base:'#e8d8b8', belly:'#fff6e6', acc:'#e83a3a', shiny:'#7a5cff', egg:['#fff6e6','#e83a3a'], desc:'Ein Fliegenpilz-Wesen: Hut, Lamellen, Moos und Sporen – später leuchten die Punkte.'},
+  spross:   {name:'Pilz',     elem:'Wald',     base:'#e8d8b8', belly:'#fff6e6', acc:'#e83a3a', shiny:'#7a5cff', egg:['#fff6e6','#e83a3a'], desc:'Ein Fliegenpilz-Wesen: Hut, Lamellen, Moos und Sporen – später leuchten die Punkte.'},
   funke:    {name:'Alien',         elem:'Weltall',  base:'#6fe0a0', belly:'#e6fff2', acc:'#ff4fd8', shiny:'#ffb84f', egg:['#e6fff2','#6fe0a0'], desc:'Ein kleines Alien mit Antennen – bekommt ein drittes Auge, Glashelm, vier Arme und ein eigenes UFO.'},
   schatten: {name:'Geist',         elem:'Geister',  base:'#eef0ff', belly:'#ffffff', acc:'#7ae0ff', shiny:'#ffd6f2', egg:['#f4f2ff','#9a8cff'], desc:'Ein verspieltes Gespenst mit Irrlichtern – wird mit jeder Stufe größer, durchsichtiger und geheimnisvoller.'},
-  kristall: {name:'Kristallwesen', elem:'Kristall', base:'#a98cff', belly:'#e6dcff', acc:'#5ce1e6', shiny:'#ff7ab8', egg:['#efe8ff','#a98cff'], desc:'Ein Edelstein-Kiesel, der zum Steingolem mit leuchtendem Kern, Kristallkrone und Splitterflügeln wird.'},
+  kristall: {name:'Kristall', elem:'Kristall', base:'#a98cff', belly:'#e6dcff', acc:'#5ce1e6', shiny:'#ff7ab8', egg:['#efe8ff','#a98cff'], desc:'Ein Edelstein-Kiesel, der zum Steingolem mit leuchtendem Kern, Kristallkrone und Splitterflügeln wird.'},
 };
 /* v3.168: deutlich mehr Auswahl (Körper 48, Augen 28) + freier Farbwähler im Aussehen-Fenster (look.col / look.eye = beliebiges #rrggbb).
    Augenfarben sind bewusst kräftig und weit auseinander – die Augen sind nur wenige Pixel groß, dunkle Töne sahen alle gleich aus. */
@@ -101,7 +101,7 @@ const FAQ = [
   ['Was ist der Perfekte Tag?', 'Erledigst du alle geplanten Quests (mindestens 3), gibt es einen Bonus mit XP und Münzen. Nimmst du eine zurück, wird der Bonus wieder abgezogen.'],
   ['Kann ich eine Quest genauer beschreiben?', 'Ja – im Quest-Fenster unter „Beschreibung“. Sie erscheint klein unter dem Namen, in der Statistik, bei Favoriten und Projekten und in der Erinnerung.'],
   ['Wie funktionieren Projekte?', 'Im Quests-Reiter auf „＋ PROJEKT“ ein Projekt anlegen oder im Quest-Fenster eins auswählen. Oben in der Filterleiste „PROJEKT ▾“ filtert nach einem Projekt, „Projekte“ zeigt alle Quests als Projekt-Ordner mit Fortschritt; ⋯ öffnet Ziel, Frist, Farbe und Statistik.'],
-  ['Wie klebe ich Sticker auf mein Gerät?', 'Shop → Sticker kaufen → „Bekleben“. Antippen zum Auswählen, ziehen zum Verschieben, unten skalieren, drehen oder ablösen. Ei und Konsole haben eigene Sticker.'],
+  ['Wie klebe ich Sticker auf mein Gerät?', 'Gerät & Design (Gehäuse lange drücken) → Sticker: kaufen, dann „Sticker bekleben“. Ei, Konsole und PXY haben je ihre eigene Gestaltung. Antippen zum Auswählen, ziehen zum Verschieben, unten skalieren, drehen oder ablösen. Ei und Konsole haben eigene Sticker.'],
   ['Was bringt die Widerstands-Combo in der Arena?', 'Widerstehst du einem Gewohnheits-Boss an mehreren Tagen hintereinander, steigt der Schaden um 20 % pro Tag (bis +100 %). Ist er unter 25 % HP, zählt dein Widerstand doppelt. Verklickt? Nochmal auf „✓ HEUTE“ tippen nimmt es zurück.'],
   ['Was kann der SOS-Knopf?', 'Einen Werkzeugkasten gegen den Drang: Atemübung (ruhiges Vollbild), Monster-Kampf (Tipp-Spiel gegen einen deiner Gegner, ohne Gegner gegen den inneren Schweinehund), 5-4-3-2-1-Übung, Ablenk-Würfel und deine eigenen Gründe. Danach kannst du es als „Widerstanden“ werten.'],
   ['Mein Widget bleibt leer – was tun?', 'Einstellungen → Handy-Widget → „🩺 Widget prüfen“ zeigt, wo es hakt. Hilft oft: „Einfaches Widget“ einschalten, Widget entfernen und neu hinzufügen; bei Xiaomi zusätzlich Autostart für die App erlauben.'],

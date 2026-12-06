@@ -254,10 +254,10 @@ function drawBeanie(ctx, x, top) { // Wintermütze bei Schnee
   P(ctx, x, top - 5, '#ffffff'); P(ctx, x - 1, top - 4, '#ffffff'); P(ctx, x + 1, top - 4, '#ffffff');
 }
 // Chip auf dem Pixelmonster-Reiter
-function wxChip() { const w = wxCfg(); const k = wxKind();
-  if (!w.on && !(S.ui && S.ui.wxForce)) return `<button class="wxchip off" id="wxchip" aria-label="Wetter einrichten"><span>🌦️</span><small>AUS</small></button>`;
-  if (!k) return `<button class="wxchip" id="wxchip"><span>⏳</span><small>${w.err ? 'OFFLINE' : 'LÄDT'}</small></button>`;
-  const t = wxTemp(); return `<button class="wxchip" id="wxchip" aria-label="Wetter: ${WX[k].n}"><span>${WX[k].i}</span><b>${t != null ? t + '°' : '–'}</b></button>`; }
+function wxChip() { const w = wxCfg(); const k = wxKind(); const px = typeof pxLook === 'function' && pxLook(), I = (n, e) => px ? pxIcon(n, 18) : e;   /* v3.351 (L2): im PXY-Modus Linien-Symbole */
+  if (!w.on && !(S.ui && S.ui.wxForce)) return `<button class="wxchip off" id="wxchip" aria-label="Wetter einrichten"><span>${I('rain', '🌦️')}</span><small>AUS</small></button>`;
+  if (!k) return `<button class="wxchip" id="wxchip"><span>${I('hourglass', '⏳')}</span><small>${w.err ? 'OFFLINE' : 'LÄDT'}</small></button>`;
+  const t = wxTemp(); return `<button class="wxchip" id="wxchip" aria-label="Wetter: ${WX[k].n}"><span>${I(PXI_WX[k] || 'sun', WX[k].i)}</span><b>${t != null ? t + '°' : '–'}</b></button>`; }
 function bindWxChip() { const c = $('#wxchip'); if (c) c.onclick = () => { sfx('sel'); weatherModal(); }; }
 function weatherModal() {
   const w = wxCfg(); const k = wxKind();

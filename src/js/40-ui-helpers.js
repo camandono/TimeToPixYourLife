@@ -134,7 +134,7 @@ function openModal(title, html, onClose) {
 const MODAL_AREAS = [['sos', /^SOS|Verlangen|Atmen|Drang/], ['erfolg', /Erfolg|Album|Troph|Lerneinheit|geschafft|Sieges-Archiv/], ['geld', /Geld|Budget|Schatz/],
   ['system', /Einstellung|Gerät|Berechtig|Backup|Firewall|Profil|Hilfe|Entwickler|Sound|Widget|zurücksetzen|Update|Wetter|Erinnerungen|Sensor/],
   ['quest', /Quest|Favorit|Projekt|Frist|Kalender|Ausrutscher|Kleiner Sieg|Papierkorb|Check-in|Schwerer Tag|Fokus|Statistik|Woche|Gegner|Boss|Arena/],
-  ['pixel', /Pixel|Magische|Status|Ei\b|geschlüpft|Hotel|Friedhof|Spiel|Würfel|Münz|Links oder|Kurze Frage|Foto|Sticker|Hintergrund|Aussehen|Garten|Schritt|Rucksack|Kuschel|Training|Erziehen|Ausflug|Freunde|Story|Willkommen|Medizin|Füttern|Kochen/]];
+  ['pixel', /Pixel|Magische|Status|Ei\b|geschlüpft|Hotel|Friedhof|Spiel|Würfel|Münz|Links oder|Kurze Frage|Foto|Sticker|Hintergrund|Aussehen|Garten|Schritt|Rucksack|Kuschel|Training|Erziehen|Dojo|Ausflug|Freunde|Story|Willkommen|Medizin|Füttern|Kochen/]];
 function modalArea(title) { const t = String(title || ''); const a = MODAL_AREAS.find(([, re]) => re.test(t)); return a ? a[0] : 'info'; }
 const MODAL_OK_RE = /^[^A-Za-zÄÖÜäöü0-9]*(Speichern|Eintragen|Übernehmen|Bestätigen|Anlegen|Hinzufügen|Erledigt|Fertig|OK\b|Ja\b|Kochen|Fokus starten|Ei aussuchen|Eintragen & weitermachen|Schonmodus aktivieren|\d+ Quests übernehmen)/i;
 function modalPolish(sheet, title) {

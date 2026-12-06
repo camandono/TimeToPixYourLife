@@ -45,7 +45,7 @@ test('Gerät & Design: Knopf „PXY“ erst ab Update 3, Auswahl wirkt sofort, A
   assert.equal(J(a, 'S.settings.pxyShell'), 'graphit'); assert.equal(J(a, 'S.settings.pxyBg'), 'none');
   a.ev(`designSheet(); document.querySelector('#modalRoot [data-dsf="pxy"]').click(); null`);
   assert.equal(J(a, `document.querySelectorAll('#modalRoot [data-pxyds="shell"]').length`), 6);
-  assert.equal(J(a, `document.querySelectorAll('#modalRoot [data-pxyds="bg"]').length`), 5, 'Standard + 4 Platzhalter');
+  assert.equal(J(a, `document.querySelectorAll('#modalRoot [data-pxyds="bg"]').length`), 4, 'Standard + 3 Motive (v3.352: Neon-Stadt, Kosmos, Tiefsee)');
   a.ev(`document.querySelector('#modalRoot [data-pxyds="shell"][data-id="glut"]').click(); null`);
   assert.equal(J(a, 'S.settings.pxyShell'), 'glut');
   assert.equal(J(a, `document.body.style.getPropertyValue('--pxy-acc')`), '#ff6b81', 'Akzent gesetzt');
@@ -55,20 +55,20 @@ test('Gerät & Design: Knopf „PXY“ erst ab Update 3, Auswahl wirkt sofort, A
   assert.equal(J(a, `!!document.querySelector('#modalRoot .pxydsprev')`), true, 'im PXY-Modus öffnet direkt der PXY-Bereich');
   a.ev(`document.querySelector('#modalRoot [data-pxyds="bg"][data-id="p3"]').click(); document.getElementById('dsok').click(); null`);
   assert.equal(J(a, 'S.settings.pxyBg'), 'p3');
-  assert.match(J(a, `document.body.style.getPropertyValue('--pxy-pagebg')`), /linear-gradient/);
+  assert.match(J(a, `document.body.style.getPropertyValue('--pxy-pagebg')`), /^url\("data:image\/svg\+xml.*linear-gradient/);
 });
 
 test('Platzhalter: ein eingetragenes Bild wird als Hintergrund genutzt', async () => {
   const a = await app(3);
   assert.match(J(a, `pxyBgCss({css: 'linear-gradient(#000,#111)', img: 'bg/x.png'})`), /^url\("bg\/x\.png"\) center\/cover no-repeat, linear-gradient/);
-  assert.equal(J(a, `PXY_BGS.filter(b => b.id !== 'none').every(b => b.img === null)`), true, 'vorerst nur Platzhalter');
+  assert.equal(J(a, `PXY_BGS.filter(b => b.id !== 'none').every(b => String(b.img).startsWith('data:image/svg+xml,'))`), true, 'v3.352: drei selbst gezeichnete Motive statt Platzhalter');
 });
 
 test('Migration v10 legt pxyShell/pxyBg an', async () => {
   const a = await app(3);
   const r = J(a, `(() => { const st = {settings: {}}; MIGRATIONS.find(m => m.v === 10).run(st); return st.settings; })()`);
   assert.deepEqual(r, {pxyShell: 'graphit', pxyBg: 'none'});
-  assert.equal(J(a, 'SCHEMA_V'), 10);
+  assert.ok(J(a, 'SCHEMA_V') >= 10); // v3.348: Schema 11 (Sticker PXY)
 });
 
 test('Clean-Quests: Fenster „Neue Quest“ und „Favoriten“ im Clean-Stil, andere Fenster nicht', async () => {

@@ -1,0 +1,127 @@
+/* ================= v3.349 (Welle 2): Aussehen-Reiter, Muster-Leiste, Einrichtung & Onboarding ================= */
+
+/* H1 · Drei individuell gestaltete Reiter: Monster (lila), Klamotten (pink), Zimmer (gelb) */
+.looktabs.lt3{gap:6px}
+.looktabs.lt3 .lt{display:flex;align-items:center;gap:6px;min-height:52px;padding:6px 6px;text-align:left;font-family:var(--tf);background:#fff;border:3px solid #1a1030;box-shadow:3px 3px 0 #1a1030;position:relative;min-width:0}
+.looktabs.lt3 .lt .lti{flex:none;width:32px;height:32px;display:grid;place-items:center;background:var(--ltc2);border:2px solid #1a1030}
+.looktabs.lt3 .lt .lti canvas{width:26px;height:26px}
+.looktabs.lt3 .lt .ltx{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.looktabs.lt3 .lt .ltx b{font-family:var(--pf);font-size:8px;color:#1a1030;white-space:nowrap}
+.looktabs.lt3 .lt .ltx small{font-size:11px;color:#5a4a78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.looktabs.lt3 .lt-monster{--ltc:#7a5cff;--ltc2:#e8e0ff}
+.looktabs.lt3 .lt-outfit{--ltc:#ff4f9a;--ltc2:#ffe0ef}
+.looktabs.lt3 .lt-room{--ltc:#e8a400;--ltc2:#fff2c4}
+.looktabs.lt3 .lt{border-bottom:5px solid var(--ltc)}
+.looktabs.lt3 .lt.on{background:var(--ltc);box-shadow:3px 3px 0 #1a1030,inset 0 -3px 0 rgba(0,0,0,.25);transform:translate(1px,1px)}
+.looktabs.lt3 .lt.on .ltx b{color:#fff;text-shadow:1px 1px 0 #1a1030}
+.looktabs.lt3 .lt.on .ltx small{color:#fff}
+.looktabs.lt3 .lt.on .lti{background:#fff}
+@media (max-width:380px){.looktabs.lt3 .lt .ltx small{display:none}.looktabs.lt3 .lt{gap:4px;padding:6px 4px}.looktabs.lt3 .lt .lti{width:28px;height:28px}}
+
+/* H4 · Farbkasten ganz rechts direkt vor dem Pfeil – auf gleicher Höhe in allen Zeilen */
+.fsec.lkfold .fhead{flex-wrap:nowrap}
+.fsec.lkfold .fhead b{flex:1;min-width:0}
+.fsec.lkfold .fhead .lkdot{margin-left:auto;margin-right:0}
+.fsec.lkfold .fhead em{margin-left:0;width:14px;text-align:center;flex:none}
+
+/* H4 · Muster-Leiste: kleine Muster-Vorschau + lesbarer Name, eine Reihe, nichts abgeschnitten */
+.lkpat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:4px 0 8px}
+.lkpat .lkp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:5px 2px;background:#fff;border:2px solid #1a1030;box-shadow:2px 2px 0 #1a1030;color:#1a1030;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:600;line-height:1.1;min-width:0}
+.lkpat .lkp span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lkpat .lkp.on{background:#7a5cff;color:#fff;box-shadow:inset 0 0 0 2px #fff,2px 2px 0 #1a1030}
+.lkpi{display:block;width:22px;height:16px;border:2px solid #1a1030;background:#ffcf6a}
+.lkp.on .lkpi{border-color:#fff}
+.lkpi-none{background:#ffcf6a}
+.lkpi-spots{background:radial-gradient(circle,#8a3a00 0 2px,transparent 2.5px) 0 0/8px 8px,#ffcf6a}
+.lkpi-stripes{background:repeating-linear-gradient(90deg,#ffcf6a 0 3px,#8a3a00 3px 5px)}
+.lkpi-stars{background:conic-gradient(from 45deg at 50% 50%,#8a3a00 0 25%,transparent 0 50%,#8a3a00 0 75%,transparent 0) 50% 50%/6px 6px no-repeat,linear-gradient(#8a3a00,#8a3a00) 50% 50%/2px 10px no-repeat,linear-gradient(#8a3a00,#8a3a00) 50% 50%/10px 2px no-repeat,#ffcf6a}
+.lkpi-hearts{background:radial-gradient(circle at 35% 40%,#e8336f 0 2px,transparent 2.5px),radial-gradient(circle at 65% 40%,#e8336f 0 2px,transparent 2.5px),conic-gradient(from 135deg at 50% 78%,#e8336f 0 25%,transparent 0) 0 0/100% 100%,#ffcf6a}
+.lkpi-blush{border-radius:0;background:radial-gradient(ellipse at 28% 60%,#ff7aa8 0 3px,transparent 3.5px),radial-gradient(ellipse at 72% 60%,#ff7aa8 0 3px,transparent 3.5px),#ffcf6a}
+@media (max-width:359px){.lkpat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* H2/H3 · Einrichtungs- und Onboarding-Fenster: kompakt, sachlich, ohne Scrollen */
+.sheet.obsheet{max-height:calc(100dvh - 24px)}
+.obsheet .obintro{margin:0 0 10px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.4;color:var(--ink)}
+.obsheet .obnote{margin:6px 0 0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;line-height:1.35;color:var(--muted)}
+.obfoot{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+.obfoot .btn{min-height:44px}
+.obfoot .grow{flex:1}
+
+/* Systemrechte-Optik: Liste mit Trennlinien, Symbol in farbiger Kachel, Schalter rechts */
+.oblist{border:2px solid #1a1030;background:#fff;box-shadow:3px 3px 0 #1a1030}
+.obrow{display:flex;align-items:center;gap:10px;padding:7px 10px;min-height:50px;border-top:1px solid #e3dcef}
+.obrow:first-child{border-top:0}
+.obic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--obc);color:#fff}
+.obi{width:20px;height:20px;display:block}
+.obtx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.obtx b{font-size:14px;line-height:1.2;font-weight:700;color:#1a1030}
+.obtx small{font-size:12px;color:#5a4a78;margin-top:1px}
+.obtime{flex:none;width:84px;padding:4px 4px;font-size:14px;border:1px solid #b8aed0;border-radius:6px;background:#fff;color:#1a1030;min-height:36px}
+.obtime:disabled{opacity:.4}
+.obsw{flex:none;position:relative;width:48px;height:28px;min-height:28px;border-radius:14px;border:0;background:#c9c1d8;padding:0;cursor:pointer;transition:background .15s}
+.obsw::before{content:"";position:absolute;inset:-8px -2px}
+.obsw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .15s}
+.obsw.on{background:#3fbf55}
+.obsw.on i{transform:translateX(20px)}
+.obok{flex:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;font-weight:700;color:#1f8a35;padding:4px 8px;border-radius:12px;background:#e3f7e7}
+.obask{flex:none;min-height:36px;font-size:8px;padding:6px 8px}
+.obfoot2{margin-top:8px}
+.obrow.ps-ok{background:#f2fbf3}
+.obfoot2 .permprog{height:8px}
+.obfoot2 .permprog{margin:0}
+.obfoot2 .permcnt{margin:4px 0 0;font-size:12px}
+@media (prefers-reduced-motion:reduce){.obsw,.obsw i{transition:none}}
+
+/* Ei-Auswahl: kleines Raster, Beschreibung darunter */
+.eggpick2{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:5px}
+.eggpick2 button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;min-height:58px;background:#fff;border:2px solid #1a1030;box-shadow:2px 2px 0 #1a1030;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;color:#1a1030;min-width:0}
+.eggpick2 button b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.eggpick2 .egi{display:flex;align-items:flex-end;gap:2px;height:40px}
+.eggpick2 .egi canvas:first-child{width:22px;height:22px}
+.eggpick2 button.on{background:#ffcf3f;box-shadow:inset 0 0 0 2px #1a1030,2px 2px 0 #1a1030}
+.eggdesc{min-height:40px;margin:8px 0;padding:6px 8px;border:2px dashed #b8aed0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;line-height:1.35;color:var(--ink)}
+
+/* Profil: Name und Geburtstag nebeneinander, Schlafzeiten in einer Zeile */
+.pfhead{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.pfhead canvas{flex:none}
+.pfhead .obintro{margin:0}
+.pfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pfgrid .field,.pfsleep .field{margin:0}
+.pfgrid input{min-width:0;width:100%}
+.pfsleep{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:end;margin:8px 0 0}
+.pfsleep .pfsl{font-family:var(--pf);font-size:8px;padding-bottom:12px}
+.pfsleep input{width:100%;min-width:0}
+@media (max-width:360px){.pfsleep{grid-template-columns:1fr 1fr}.pfsleep .pfsl{grid-column:1/-1;padding:0}}
+
+/* Quest-Auswahl: 3×3-Raster, dann Vorlagenliste */
+.sqgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sqcat{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 3px 6px;min-height:76px;background:#fff;border:2px solid #1a1030;border-bottom:5px solid var(--cc);box-shadow:2px 2px 0 #1a1030;color:#1a1030;min-width:0}
+.sqcat b{font-family:var(--pf);font-size:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sqcat small{font-size:11px;color:#5a4a78}
+.sqcat .sqn{position:absolute;top:3px;right:3px;min-width:18px;height:18px;border-radius:9px;background:#3fbf55;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.sqcat .sqn.off{visibility:hidden}
+.sqhead{display:flex;align-items:center;gap:8px;padding:0 0 8px;margin:0 0 6px;border-bottom:4px solid var(--cc)}
+.sqhead .grow{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.sqhead b{font-family:var(--pf);font-size:8px}
+.sqhead small{font-size:12px;color:var(--muted)}
+.sqhead .sqback{flex:none;min-height:44px;padding:6px 8px;font-size:8px}
+.sqlist .sqrow{margin:3px 0;padding:4px 6px;min-height:44px;font-size:14px}
+.sqlist .sqrow .grow{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.sqlist .sqrow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sqlist .sqrow small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Querformat: Fenster dürfen breiter werden, Raster nutzt die Breite */
+@media (orientation:landscape) and (max-height:500px){
+  .sheet.obsheet{max-height:calc(100dvh - 12px)}
+  .sqgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .sqcat{min-height:60px;padding:5px 3px}
+  .eggpick2{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .obrow{min-height:44px;padding:4px 10px}
+}
+
+@media (max-height:760px){.obrow{padding:5px 10px;min-height:46px}.obtx small{font-size:11px}.obsheet .obintro{font-size:13px;margin-bottom:8px}}
+.sqgrid .sqcat b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0}
+.sqgrid .sqcat small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:400;color:#5a4a78;letter-spacing:0}
+.eggpick2 .egi canvas:first-child{width:26px;height:26px}
+@media (max-width:440px){.looktabs.lt3 .lt{flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:5px 3px}.looktabs.lt3 .lt .ltx{align-items:center}.looktabs.lt3 .lt .ltx small{display:block;max-width:100%}}
+@media (max-width:380px){.looktabs.lt3 .lt .ltx small{display:none}}

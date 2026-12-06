@@ -21,7 +21,7 @@ test('Erststart: Willkommen → Ei → Profil → Quests → Gegner → Erinneru
   a.ev(`if (!S.pet && !S.onboard && !document.querySelector('#mod')) welcome(); null`);
   const seen = [];
   seen.push(await waitTitle(a, /Willkommen/)); click(a, '#mx');
-  seen.push(await waitTitle(a, /Ei/)); click(a, '[data-egg="glut"]');
+  seen.push(await waitTitle(a, /Ei/)); click(a, '[data-egg="glut"]'); click(a, '#eggok');   // v3.349: erst auswählen, dann „…-Ei nehmen“
   seen.push(await waitTitle(a, /Wer bist du/)); click(a, '#pflater');   // X geht im echten Chrome genauso (geprüft); in jsdom fragt der Eingabe-Schutz nach
   seen.push(await waitTitle(a, /Quests/)); click(a, '#mx');
   seen.push(await waitTitle(a, /Gegner/)); click(a, '#mx');
@@ -66,7 +66,7 @@ test('Einstellungen: Auswahl-Knöpfe als randlose Pillen, „alle an/aus“ ohne
   const css = R('css/50-v3-additions.css');
   assert.match(css, /\.ngbtn\{[^}]*font-family:var\(--rf\)/, '„alle an/aus“ in normaler Schrift');
   assert.match(css, /\.optrow \.opt\{[^}]*border-radius:999px/);
-  assert.match(R('js/86-lifecycle-onboarding.js'), /class="ngbtn /, 'Erinnerungen einrichten nutzt dieselben Knöpfe');
+  assert.match(R('js/86-lifecycle-onboarding.js'), /class="obsw /, 'Erinnerungen einrichten: Schalterzeilen (v3.349, H3)');
 });
 
 test('Einstellungen: Draußen-Schalter stehen unter Pixelmonster, Klang ist gegliedert, Tastenklang als Auswahlliste', () => {

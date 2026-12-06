@@ -25,7 +25,7 @@ function load() {
 test('Module: Ladereihenfolge wie im Build, Orchestrator zuletzt, keine Altdatei', () => {
   const f = czFiles();
   assert.deepEqual(f, ['65-welt-zerstoerung-actions.js', '65-welt-zerstoerung-config.js', '65-welt-zerstoerung-dom.js', '65-welt-zerstoerung-draw.js',
-    '65-welt-zerstoerung-geometry.js', '65-welt-zerstoerung-parts.js', '65-welt-zerstoerung-physik.js', '65-welt-zerstoerung-targets.js', '65-welt-zerstoerung.js']);
+    '65-welt-zerstoerung-geometry.js', '65-welt-zerstoerung-lernen.js', '65-welt-zerstoerung-parts.js', '65-welt-zerstoerung-physik.js', '65-welt-zerstoerung-targets.js', '65-welt-zerstoerung.js']);
   assert.ok(!fs.existsSync(path.join(JS, '65-welt-zerstoerung-schaden.js')));
 });
 
@@ -40,7 +40,7 @@ test('Alles, was andere Dateien aufrufen, ist definiert (Zeichnen, Takt, Filter,
 
 test('Jede Aktion aus CZ_ACTS hat Name und { dur, start, step } – keine Sofort-Hüllen ohne Animation', () => {
   const { api } = load();
-  assert.equal(api.CZ_ACTS.length, 27);
+  assert.equal(api.CZ_ACTS.length, 31); // v3.355: +4 Lern-Attacken (heilregen, aura, flammenwand, dornen)
   api.CZ_ACTS.forEach(id => {
     const A = api.CZ_DO[id]; assert.ok(A, id); assert.ok(api.CZ_NAMES[id], id);
     assert.equal(typeof A.start, 'function', id); assert.equal(typeof A.step, 'function', id);

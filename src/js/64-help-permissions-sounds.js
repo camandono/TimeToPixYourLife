@@ -119,12 +119,13 @@ const GEO_MSG = {denied: 'Standort nicht erlaubt – in den Android-Einstellunge
 function geoMsg(r) { return GEO_MSG[r && r.why] || GEO_MSG.timeout; }
 
 // ---- Berechtigungen: einmal gesammelt am Anfang, später einzeln ----
+/* v3.349 (Andi, H2): sachlich wie eine System-Einstellung – Linien-Symbole (obIcon, 86-…) statt Emojis, kurze Zeilen, alles auf einer Seite */
 const PERMS = [
-  ['notif', '🔔', 'Benachrichtigungen', 'Erinnerungen an Quests und wenn dein Pixelmonster dich braucht.'],
-  ['steps', '👣', 'Schritte (Health Connect)', 'Deine Schritte kommen automatisch – Schrittziel bringt Münzen und XP.'],
-  ['loc', '📍', 'Ungefährer Standort', 'Nur für das Wetter im Display. Kein genauer Standort, keine Speicherung.'],
-  ['cam', '📷', 'Kamera', 'Für Selfies mit deinem Pixelmonster im Pixel-Rahmen.'],
-  ['bio', '🔒', 'Fingerabdruck / Gesicht', 'Schützt Tagebuch, Finanzen und Fotos. Einmal kurz testen.']
+  ['notif', 'bellring', 'Benachrichtigungen', 'Erinnerungen an Quests und dein Pixelmonster', '#7a5cff'],
+  ['steps', 'steps', 'Schritte (Health Connect)', 'Schrittziel bringt Münzen und XP', '#1faa6b'],
+  ['loc', 'pin', 'Ungefährer Standort', 'Nur fürs Wetter im Display, wird nicht gespeichert', '#ff7a3d'],
+  ['cam', 'camera', 'Kamera', 'Fotos und Selfies mit deinem Pixelmonster', '#18a8b8'],
+  ['bio', 'finger', 'Fingerabdruck / Gesicht', 'Schützt Tagebuch, Finanzen und Fotos', '#ff4f8b']
 ];
 const permState = () => (S.perm = S.perm || {});
 let silentLoc = false; // v3.161: stiller Abgleich zeigt keine Fehlermeldungen
@@ -143,15 +144,17 @@ async function permRequest(id) {
   } catch (e) { ok = false; }
   P[id] = ok ? 'ok' : 'no'; save(); try { renderTop(); renderView(); } catch (e) { logErr('64:98', e); } return ok;
 }
-function permModal(first, after) {   // after (v3.275): Erststart – danach weiter
-  const P = permState(); const native = isNativeApp();
-  const body = openModal(first ? 'Willkommen! Kurz einrichten' : 'Berechtigungen', `${first ? `<p>Damit alles funktioniert, braucht Pixel You ein paar Freigaben. Du kannst alle auf einmal erlauben oder einzeln – und alles später unter <b>Einstellungen → Sensoren & Daten</b> ändern.</p>` : '<p class="muted">Hier kannst du jede Freigabe einzeln erteilen oder erneut anfragen. Ganz entziehen geht in den Android-Einstellungen der App.</p>'}
-    ${PERMS.map(([id, i, n, d]) => `<div class="permrow ${P[id] || ''}"><span class="permi">${i}</span><span class="grow"><b>${n}</b><small>${d}</small></span><button class="btn sm ${P[id] === 'ok' ? 'ok' : ''}" data-perm="${id}">${P[id] === 'ok' ? '✓ Erlaubt' : P[id] === 'no' ? 'Nochmal' : 'Erlauben'}</button></div>`).join('')}
-    ${native ? '' : '<p class="hint">Im Browser gehen nicht alle Freigaben – in der Handy-App schon.</p>'}
-    <div class="permfoot">${(() => { const n = PERMS.filter(([id]) => P[id] === 'ok').length, all = n === PERMS.length; return `<div class="permprog"><i style="width:${Math.round(n / PERMS.length * 100)}%"></i></div><p class="permcnt">${n} von ${PERMS.length} erlaubt</p>${all ? '' : '<button class="btn pri permbig" id="permall">✓ Alle erlauben</button>'}<button class="btn permsec ${all ? 'ok permbig' : ''}" id="permlater">${all ? 'Fertig – weiter' : first ? 'Später entscheiden' : 'Schließen'}</button>`; })()}</div>`, () => { S.permAsked = true; S.permAskedV = 2; save(); if (after) after(); });
-  readable(body);
+function permModal(first, after) {   // after (v3.275): Erststart – danach weiter · v3.349 (Andi, H2): kompakt, eine Seite, professionell
+  const P = permState(); const native = isNativeApp(); const n = PERMS.filter(([id]) => P[id] === 'ok').length, all = n === PERMS.length;
+  const st = id => P[id] === 'ok' ? '<span class="obok">Erlaubt</span>' : `<button type="button" class="btn sm obask" data-perm="${id}">${P[id] === 'no' ? 'Nochmal' : 'Erlauben'}</button>`;
+  const body = openModal(first ? 'Einrichten' : 'Berechtigungen', `<p class="obintro">${first ? 'Pixel You braucht ein paar Freigaben. Erlaube alle auf einmal oder einzeln – ändern kannst du alles unter <b>Einstellungen → Sensoren &amp; Daten</b>.' : 'Jede Freigabe einzeln erteilen oder erneut anfragen. Ganz entziehen geht in den Android-Einstellungen der App.'}</p>
+    <div class="oblist">${PERMS.map(([id, icn, nm, d, c]) => `<div class="obrow ps-${P[id] || 'open'}"><span class="obic" style="--obc:${c}">${obIcon(icn, c)}</span><span class="obtx"><b>${nm}</b><small>${d}</small></span>${st(id)}</div>`).join('')}</div>
+    ${native ? '' : '<p class="obnote">Im Browser gehen nicht alle Freigaben – in der Handy-App schon.</p>'}
+    <div class="obfoot2"><div class="permprog" role="progressbar" aria-valuemin="0" aria-valuemax="${PERMS.length}" aria-valuenow="${n}"><i style="width:${Math.round(n / PERMS.length * 100)}%"></i></div><p class="permcnt">${n} von ${PERMS.length} erlaubt</p>
+    <div class="obfoot">${all ? '' : `<button class="btn" id="permlater">${first ? 'Später' : 'Schließen'}</button>`}<button class="btn ${all ? 'ok' : 'pri'} grow" id="${all ? 'permlater' : 'permall'}">${all ? 'Fertig – weiter' : 'Alle erlauben'}</button></div></div>`, () => { S.permAsked = true; S.permAskedV = 2; save(); if (after) after(); });
+  body.closest('.sheet').classList.add('obsheet', 'obpro'); readable(body);
   body.querySelectorAll('[data-perm]').forEach(b => b.onclick = async () => { b.disabled = true; b.textContent = '…'; const ok = await permRequest(b.dataset.perm); sfx(ok ? 'ok' : 'no'); if ($('#permlater')) permModal(first, after); });
-  const pall = $('#permall', body); if (pall) pall.onclick = async () => { const btn = $('#permall', body); btn.disabled = true; for (const [id] of PERMS) { if (permState()[id] === 'ok') continue; btn.textContent = 'Frage an: ' + PERMS.find(x => x[0] === id)[2] + ' …'; await permRequest(id); } sfx('ok'); const n = PERMS.filter(([id]) => permState()[id] === 'ok').length; toast(`✓ ${n} von ${PERMS.length} Freigaben erteilt.`); if ($('#permlater')) permModal(first, after); };
+  const pall = $('#permall', body); if (pall) pall.onclick = async () => { const btn = $('#permall', body); btn.disabled = true; for (const [id] of PERMS) { if (permState()[id] === 'ok') continue; btn.textContent = PERMS.find(x => x[0] === id)[2] + ' …'; await permRequest(id); } sfx('ok'); const k = PERMS.filter(([id]) => permState()[id] === 'ok').length; toast(`${k} von ${PERMS.length} Freigaben erteilt.`); if ($('#permlater') || $('#permall')) permModal(first, after); };
   $('#permlater', body).onclick = () => closeModal();
 }
 function permAutoAsk() { // beim ersten Start (nur Handy-App), sobald nichts anderes offen ist

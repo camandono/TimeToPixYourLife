@@ -261,7 +261,7 @@ const SHOP_GROUPS = [
  {id:'bg',    n:'Zuhause'},
  {id:'deco',  n:'Deko',       sub:[['wand','Wand'],['boden','Boden'],['decke','Decke']]},
  {id:'device',n:'Gerät',      sub:[['shell','Gehäuse'],['lcd','Display']]},
- {id:'sticker',n:'Sticker'},
+ /* v3.348 (Andi, F4): Sticker stehen in Gerät & Design (84-geraet-design.js) */
  {id:'upg',   n:'Upgrades',   sub:[['quest','Quests'],['clean','Baden'],['klo','Klo'],['pflege','Pflege'],['garten','Garten'],['bonus','Boni'],['extra','Extras'],['werkzeug','Werkzeug']]}, /* v3.249: Garten fehlte (Upgrades waren unsichtbar), Werkzeug, Quests, Extras neu */
  {id:'special',n:'Spezial'},
  {id:'reward',n:'Belohnungen'},

@@ -26,7 +26,7 @@ test('Gehäuse-Muster: Standard neutral, wählbar für Ei und Konsole, Abbrechen
   const p = R('52-garden-case-prints.js');
   assert.match(p, /S\.settings\.shellPrint\) \|\| 'none'; if \(pick === 'none' \|\| \(pick !== 'auto' && !SHELL_THEMES\[pick\]\)\) return 'none';/);
   assert.match(R('43-view-pet.js'), /<div class="shellprint" style=/, 'nicht mehr nur Ei');
-  const d = R('74-patches-v3.33-v3.50.js');
+  const d = R('84-geraet-design.js'); // v3.348: designSheet zog von 74 nach 84
   assert.match(d, /data-dsp="\$\{k\}"/); assert.match(d, /tile\('none', 'Ohne', ''\)\}\$\{Object\.entries\(SHELL_THEMES\)/); assert.doesNotMatch(d, /'Passend: '/); // v3.257: Vorschau-Kacheln, je Gerät; v3.262: ohne „Passend“
   assert.match(d, /st\.shellPrintBy = orig\.shellPrintBy;/);
 });

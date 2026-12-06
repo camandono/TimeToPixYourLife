@@ -28,7 +28,7 @@ ITEMS.forEach(i => { if (!ITEM[i.id]) ITEM[i.id] = i; });
 const UPG_NOTE = {
   muenzmagnet: 'Münz-Magnet: +5 % Münzen', napf: 'Großer Napf: Essen wirkt 20 % stärker', reisekoffer: 'Reisekoffer: +50 % Münzen vom Ausflug', seife: 'Seifenschaum-Plus: +15 Hygiene',
   regentonne: 'Regentonne: Garten doppelt gegossen', samenglueck: 'Samen-Glück: Samen zurückbekommen', kuschelkissen: 'Kuschelkissen: +50 % Laune beim Kuscheln', trainingsmatte: 'Trainingsmatte: weniger Energie verbraucht',
-  trickpfeife: 'Trick-Pfeife: Trick klappt besser', kuehlschrank: 'Kühlschrank: ein Snack liegt im Rucksack', schrittmedaille: 'Schritt-Medaille: doppelte Belohnung', fokuslampe: 'Fokus-Lampe: höheres Fokus-XP-Limit',
+  trickpfeife: 'Kampf-Pfeife: Attacken lernen schneller', kuehlschrank: 'Kühlschrank: ein Snack liegt im Rucksack', schrittmedaille: 'Schritt-Medaille: doppelte Belohnung', fokuslampe: 'Fokus-Lampe: höheres Fokus-XP-Limit',
   sternkarte: 'Sternenkarte: Ausflug 25 % kürzer', traumfaenger: 'Traumfänger: Nickerchen lädt doppelt', xpkristall: 'XP-Kristall: +10 % XP', serienschild: 'Serien-Schild hat deine Serie gerettet!',
 };
 function upgUse(id) {

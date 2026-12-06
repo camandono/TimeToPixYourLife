@@ -113,3 +113,15 @@ nav button .dot.ddot.dc-over{background:#ff3d3d;animation:qdblink2 1.2s steps(2)
 .qcard.done .qn{color:#5a7a5f}
 .qcard .qst.on{color:#c45a00}
 .qrew{font-weight:700;color:#1d7a28;white-space:nowrap} /* v3.256: Belohnungs-Vorschau auf der Quest-Karte */
+
+/* v3.350 (Andi, J8): Checkliste als eine Zeile je Punkt + Hinzufügen-Zeile (Pixel-Stil; Clean-Anpassung in 44-quests-clean.css) */
+.ckedit{display:flex;flex-direction:column;margin:2px 0 6px}
+.ckrow{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px dashed #d4c8ea}
+.ckrow .ckdot{flex:none;width:16px;height:16px;border:2px solid #1a1030;background:#fff}
+.ckrow .ckin{flex:1;min-width:0;border:0;background:transparent;padding:6px 2px;font-size:16px;color:var(--ink)}
+.ckrow .ckin:focus{outline:2px solid var(--acc,#7a5cff);outline-offset:1px}
+.ckdel{flex:none;width:36px;height:36px;display:grid;place-items:center;background:#f3ecff;border:2px solid #1a1030;color:#1a1030;font:700 20px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;position:relative}
+.ckdel::before{content:"";position:absolute;inset:-4px}
+.ckaddrow{display:flex;gap:6px;align-items:center}
+.ckaddrow input{flex:1;min-width:0}
+.ckaddrow .ckadd{flex:none;min-height:44px;width:auto;margin:0}

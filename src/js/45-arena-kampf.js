@@ -70,24 +70,38 @@ function akClose() {
 
 /* ---- Schritt 1: Auswahl – klassisches „Pixelmon vs. Boss“-Bild ---- */
 function akPick() {
+  /* v3.355 (Sammelauftrag A6): Auswahl neu – Gegner oben, darunter Kampfwerte und das Attacken-Set (4 Plätze, Rempler immer dabei).
+     Tippen auf einen Platz wählt ihn, darunter stehen alle wählbaren Attacken (Rasse bis zur Stufe + Kampfschule). */
   const A = _ak, L = A.list || akFoes(); if (!L.length) { akClose(); return; }
-  const f = L.find(x => x.id === A.sel) || L[0]; A.sel = f.id; A.mode = 'pick'; cancelAnimationFrame(A.raf);
+  const f = L.find(x => x.id === A.sel) || L[0], p = S.pet; A.sel = f.id; A.mode = 'pick'; cancelAnimationFrame(A.raf); A.slot = A.slot | 0;
+  const ps = rkPetStats(p), fs = rkFoeStats(f), set = rkSetMoves(p), avail = rkAvailMoves(p), meta = m => [m.type === 'dmg' ? 'Stärke ' + m.pow : 'Heilt ' + m.pow + ' %', m.cd ? 'Pause ' + m.cd : '', rkFxText(m.fx)].filter(Boolean).join(' · ');
+  const col = m => m.col || '#6a94f0', mv = (m, attr) => `<button class="akmv ${m.learnt ? 'lrn' : ''}" ${attr} style="--mc:${col(m)}"><b>${esc(m.name)}${m.lv ? ` <i>${'★'.repeat(m.lv)}</i>` : ''}</b><small>${esc(meta(m))}</small></button>`;
   A.ov.className = 'akov akpick';
-  A.ov.innerHTML = `<button class="akx" id="akx" aria-label="Zurück"></button><b class="px aktit">WÄHLE DEINEN GEGNER</b><canvas id="akpv" width="320" height="256"></canvas>`
-    + `<div class="akname px">${esc(f.name)}${f.lvl > 1 ? ' Lv.' + f.lvl : ''}</div><div class="aktiles">${L.map(x => `<button class="aktile ${x.id === f.id ? 'on' : ''}" data-ak="${x.id}"><canvas width="48" height="48"></canvas><small>${esc(x.name)}</small></button>`).join('')}</div>`
-    + `<button class="btn pri akgo" id="akgo">KAMPF!</button>`;
-  A.ov.querySelectorAll('.aktile').forEach((b, i) => { const cx = b.querySelector('canvas').getContext('2d'); cx.imageSmoothingEnabled = false; cx.drawImage(foeThumb(L[i].look, 48), 0, 0); b.onclick = () => { A.sel = b.dataset.ak; sfx('sel'); akPick(); }; });
+  A.ov.innerHTML = `<button class="akx" id="akx" aria-label="Zurück"></button><b class="px aktit">ARENA</b>`
+    + `<section class="aksec akfoe"><canvas id="akpv" width="320" height="256"></canvas><div class="akname px">${esc(f.name)}${f.lvl > 1 ? ' Lv.' + f.lvl : ''}${rkIsBoss(f) ? ' <em>BOSS</em>' : ''}</div>`
+    + `<div class="akfst"><span>Leben <b>${fs.max}</b></span><span>Angriff <b>${Math.round(fs.atk)}</b></span><span>Abwehr <b>${Math.round(fs.def)}</b></span></div>`
+    + `<div class="aktiles">${L.map(x => `<button class="aktile ${x.id === f.id ? 'on' : ''}" data-ak="${x.id}" aria-label="${esc(x.name)}"><canvas width="48" height="48"></canvas><small>${esc(x.name)}</small></button>`).join('')}</div>` + `</section>`
+    + `<section class="aksec"><b class="px akh">${esc(rkPN())} · KAMPFWERTE</b><div class="akstats"><span><small>LEBEN</small><b>${ps.max}</b></span><span><small>ANGRIFF</small><b>${Math.round(ps.atk)}</b></span><span><small>ABWEHR</small><b>${Math.round(ps.def)}</b></span><span><small>VOLLTREFFER</small><b>${Math.round(ps.crit * 100)} %</b></span></div></section>`
+    + `<section class="aksec"><b class="px akh">ATTACKEN-SET</b><div class="akset">${Array.from({length: RK_SET_N}, (_, i) => set[i] ? mv(set[i], `data-slot="${i}" ${i === A.slot ? 'aria-pressed="true"' : ''}`).replace('class="akmv', `class="akmv akslot ${i === A.slot ? 'on' : ''}`) : `<button class="akmv akslot empty ${i === A.slot ? 'on' : ''}" data-slot="${i}"><b>Frei</b><small>Attacke wählen</small></button>`).join('')}</div>`
+    + `<p class="aknote">Pixel-Rempler ist immer dabei. Tippe einen Platz an und wähle darunter eine Attacke.</p>`
+    + `<div class="akavail">${avail.map(m => mv(m, `data-mv="${m.id}"`).replace('class="akmv', `class="akmv ${set.some(x => x.id === m.id) ? 'inset' : ''}`)).join('') || '<p class="aknote">Noch keine weiteren Attacken.</p>'}</div></section>`
+    + `<div class="akgobar"><button class="btn pri akgo" id="akgo">KAMPF!</button></div>`;
+  A.ov.querySelectorAll('.aktile').forEach(b => { const x = L.find(q => q.id === b.dataset.ak); const cx = b.querySelector('canvas').getContext('2d'); cx.imageSmoothingEnabled = false; cx.drawImage(foeThumb(x.look, 48), 0, 0); b.onclick = () => { A.sel = b.dataset.ak; sfx('sel'); akPickKeep(); }; });
+  A.ov.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { A.slot = +b.dataset.slot; sfx('sel'); akPickKeep(); });
+  A.ov.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { rkSetPut(p, A.slot, b.dataset.mv); A.slot = Math.min(RK_SET_N - 1, A.slot + 1); sfx('ok'); akPickKeep(); });
   document.getElementById('akx').onclick = akClose;
   document.getElementById('akgo').onclick = () => { sfx('boss'); akFight(f); };
   let fr = 0; const loop = () => { if (!_ak || _ak.mode !== 'pick') return; fr++; const cv = document.getElementById('akpv'); if (!cv) return; try { drawFoeScene(cv, f, Math.floor(fr / 8), {}); } catch (e) { logErr('45:akpv', e); return; } A.raf = requestAnimationFrame(loop); };
   loop();
 }
+/* Neu zeichnen, ohne dass das Fenster springt (Scroll-Lage bleibt) */
+function akPickKeep() { const A = _ak; if (!A) return; const y = A.ov.scrollTop; akPick(); A.ov.scrollTop = y; }
 
 /* ---- Schritt 2: Vollbild-Arena ---- */
 function akFight(f) {
   const A = _ak; cancelAnimationFrame(A.raf); A.mode = 'fight'; A.foe = f;
   A.ov.className = 'akov akfight';
-  A.ov.innerHTML = '<canvas id="akcv"></canvas><button class="akexit" id="akexit" aria-label="Arena verlassen"></button>';
+  A.ov.innerHTML = '<canvas id="akcv"></canvas><div class="akhud" id="akhud" aria-live="polite"></div><button class="akexit" id="akexit" aria-label="Arena verlassen"></button>'; A.hudKey = '';
   document.getElementById('akexit').onclick = akClose;
   A.cv = document.getElementById('akcv'); A.g = A.cv.getContext('2d'); A.off = document.createElement('canvas'); A.c = A.off.getContext('2d');
   if (A.rs) window.removeEventListener('resize', A.rs);   // v3.321: „NOCHMAL“/neuer Kampf hängte sonst jedes Mal einen weiteren resize-Listener an
@@ -121,11 +135,28 @@ function akSize() {
   // Logical coordinates for game logic (320×256 space)
   A.floorY = Math.round(IH * .66);
   A.hudY = Math.round((st / A.cssScale) + 72 / A.cssScale); // safe area in logical coords
-  const sep = Math.min(IW * .5, 70); A.px = Math.round(IW / 2 - sep / 2); A.bx = Math.round(IW / 2 + sep / 2);
+  const sep = Math.round(IW * .46); A.px = Math.round(IW / 2 - sep / 2); A.bx = Math.round(IW / 2 + sep / 2);   // v3.355 (A7): weiter auseinander (vorher 70)
+  akHudPlace(A);
   A.crowd = null;
 }
+/* v3.355 (Sammelauftrag A7): Name, Stufe, Lebensbalken mit Zahl und Zustände groß über dem Kampfbild.
+   Hochformat: in den freien Platz über dem Bild; Querformat: oben über das Publikum (unter der Verlassen-Fläche). */
+function akHudPlace(A) {
+  const el = document.getElementById('akhud'); if (!el) return; const top = A.cssTx > 72 ? A.sat + 8 : Math.max(A.sat + 66, A.cssTy - 78);   // seitlicher Rand frei (Querformat): ganz nach oben
+  el.style.top = top + 'px'; el.style.left = Math.max(8, A.cssTx + 8) + 'px'; el.style.right = Math.max(8, A.cssTx + 8) + 'px';
+}
+function akHud(A) {
+  const el = document.getElementById('akhud'); if (!el) return; const B = A.btl, p = S.pet, f = A.foe;
+  const hp = who => B ? [Math.max(0, B.hp[who]), B.max[who]] : [A.hp[who], 100];
+  const st = who => B ? B.st[who].map(x => `<i style="--sc:${RK_STATUS[x.id].col}">${RK_STATUS[x.id].ab}${x.t}</i>`).join('') : '';
+  const card = (who, name, lv) => { const [h, m] = hp(who), k = m ? h / m : 0; return `<div class="akhc ${who}"><b>${esc(name)}</b><small>${lv}</small><span class="akbar"><i class="${k > .5 ? 'g' : k > .25 ? 'y' : 'r'}" style="width:${Math.round(k * 100)}%"></i></span><em>${h}/${m}</em><span class="akst">${st(who)}</span></div>`; };
+  const html = card('pet', p.name || 'Pixelmon', 'Stufe ' + (p.stage || 1)) + card('boss', f.name, rkIsBoss(f) ? 'BOSS' + (f.lvl > 1 ? ' · Lv.' + f.lvl : '') : 'Lv.' + (f.lvl || 1));
+  if (html !== A.hudKey) { A.hudKey = html; el.innerHTML = html; }
+}
 function akReset(ts) { const A = _ak; A.hp = {pet: 100, boss: 100}; A.turn = null; A.over = null; A.hurt = null; A.shake = 0; A.fx = []; A.who = 'pet'; A.next = ts + 900; A.last = ''; }
-const akPos = (A, who) => ({x: who === 'pet' ? A.px : A.bx, y: A.floorY - 16});
+const AK_K = 2;   // v3.355 (A7): Pixelmon und Gegner doppelt so groß gezeichnet (ganzzahlig, damit die Pixel gleich groß bleiben)
+const akPos = (A, who) => ({x: who === 'pet' ? A.px : A.bx, y: A.floorY - 16 * AK_K});
+const akBig = (c, x, y, fn) => { c.save(); c.translate(x, y); c.scale(AK_K, AK_K); c.translate(-x, -y); try { fn(); } finally { c.restore(); } };
 
 function akFrame(ts) {
   const A = _ak; if (!A || A.mode !== 'fight') return;
@@ -177,7 +208,7 @@ function akDraw(A, ts) {
   const T = A.turn, over = A.over, hurt = A.hurt && ts - A.hurt.t0 < 420 ? A.hurt : null;
   const petDead = over && over.win === 'boss', bossDead = over && over.win === 'pet';
   // Schatten
-  c.fillStyle = 'rgba(0,0,0,.32)'; [A.px, A.bx].forEach(x => c.fillRect(x - 12, fl - 1, 24, 2));
+  c.fillStyle = 'rgba(0,0,0,.32)'; [A.px, A.bx].forEach(x => c.fillRect(x - 12 * AK_K, fl - 1, 24 * AK_K, 3));
   // Anlauf des Angreifers (Approach phase) und Rückstoß des Getroffenen
   const off = who => {
     let o = 0;
@@ -193,14 +224,12 @@ function akDraw(A, ts) {
   const blink = who => hurt && hurt.who === who && Math.floor(ts / 60) % 2 === 0;
   // Boss
   const bk = fi + (bossDead ? 'd' : ''); if (A.bk !== bk) { A.bk = bk; A.bb = buildFoe(f.look, fi, !!bossDead); }
-  if (!blink('boss')) { const bx = Math.round(A.bx + off('boss')), by = fl - 24 + (bossDead ? 7 : (fi % 8 < 4 ? 0 : 1)); A.bb.b.draw(c, bx, by); A.bb.face.draw(c, bx, by); }
+  if (!blink('boss')) { const bx = Math.round(A.bx + off('boss')), by = fl - 24 + (bossDead ? 7 : (fi % 8 < 4 ? 0 : 1)); akBig(c, bx, fl, () => { A.bb.b.draw(c, bx, by); A.bb.face.draw(c, bx, by); }); }
   // Pixelmonster
   const mood = petDead ? 'dead' : ((T && T.who === 'pet') || (over && over.win === 'pet') ? 'happy' : (hurt && hurt.who === 'pet' ? 'sad' : 'idle'));
   const pk = fi + mood; if (A.pk !== pk) { A.pk = pk; A.pm = buildMonster(p.line, Math.min(p.stage, 6), {mood, shiny: p.shiny, frame: fi, look: p.look}); }
-  if (!blink('pet')) { const jump = over && over.win === 'pet' ? -Math.abs(Math.sin(ts / 150)) * 4 : (petDead ? 3 : 0); drawPet(c, A.pm, Math.round(A.px + off('pet')), Math.round(fl - A.pm.geo.bottom + jump), p.equip, fi); }
-  // Lebensbalken
-  const bw = Math.min(60, Math.floor(IW / 2 - 8)), hy = A.hudY, bar = (x, hp, rev) => { R(c, x - 1, hy - 1, bw + 2, 6, '#000'); R(c, x, hy, bw, 4, '#3a2a50'); const w = Math.round(bw * hp / 100), col = hp > 50 ? '#3fff7a' : hp > 25 ? '#ffd23f' : '#ff3d3d'; R(c, rev ? x + bw - w : x, hy, w, 4, col); };
-  bar(4, A.hp.pet, false); bar(IW - 4 - bw, A.hp.boss, true);
+  if (!blink('pet')) { const jump = over && over.win === 'pet' ? -Math.abs(Math.sin(ts / 150)) * 4 : (petDead ? 3 : 0), x = Math.round(A.px + off('pet')); akBig(c, x, fl, () => drawPet(c, A.pm, x, Math.round(fl - A.pm.geo.bottom + jump), p.equip, fi)); }
+  // v3.355 (A7): Lebens- und Namensanzeige als große Leiste über dem Bild (akHud), nicht mehr klein im Canvas
   // Draw to screen canvas with shake (applied to offscreen draw)
   const g = A.g; g.imageSmoothingEnabled = false; g.fillStyle = '#000'; g.fillRect(0, 0, A.cv.width, A.cv.height);
   let sx = 0, sy = 0; if (ts < A.shake) { const k = Math.min(1, (A.shake - ts) / 260); sx = czR(-5, 5) * k; sy = czR(-4, 4) * k; }
@@ -237,9 +266,6 @@ function akText(A, g, ts, over) {
   // Font size in logical pixels (320x256 space) - base size ~8px at 320 width
   const fs = 8;
   g.save(); g.textBaseline = 'top'; g.font = `${fs}px 'Press Start 2P', monospace`;
-  const bw = Math.min(60, Math.floor(IW / 2 - 8)), y = A.hudY + 6;
-  g.fillStyle = '#000'; g.fillText(String(p.name || 'PIXELMON').toUpperCase().slice(0, 10), 4 + 2, y + 2); g.fillText(String(f.name).toUpperCase().slice(0, 10), IW - 4 - bw + 2, y + 2);
-  g.fillStyle = '#fff'; g.fillText(String(p.name || 'PIXELMON').toUpperCase().slice(0, 10), 4, y); g.fillText(String(f.name).toUpperCase().slice(0, 10), IW - 4 - bw, y);
   // schwach sichtbarer Hinweis auf die unsichtbare Verlassen-Fläche (top-left in logical coords)
   
   // Schadenszahlen (in logical coords)

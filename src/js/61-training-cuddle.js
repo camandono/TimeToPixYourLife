@@ -1,178 +1,62 @@
-/* ================= ERZIEHEN: BENIMM-MOMENTE & TRICK-SCHULE (v3.92) ================= */
-// Dein Pixelmonster lernt Kommandos. Jedes richtig ausgeführte Kommando bringt Übung – bei 100 % sitzt der Trick.
-const TRICKS = [
-  {id: 'sitz', n: 'Sitz!', ic: '🪑', code: ['A', 'A'], d: 'Setzt sich brav hin'},
-  {id: 'pfote', n: 'Pfote!', ic: '🖐️', code: ['B', 'A'], d: 'Gibt dir die Pfote'},
-  {id: 'huepf', n: 'Hüpf!', ic: '⤴️', code: ['C', 'C', 'A'], d: 'Macht einen Riesensprung'},
-  {id: 'rolle', n: 'Rolle!', ic: '🔄', code: ['A', 'C', 'B'], d: 'Rollt sich einmal um sich selbst'},
-  {id: 'tanz', n: 'Tanz!', ic: '🕺', code: ['B', 'C', 'B', 'C'], d: 'Legt eine Disco-Einlage hin'},
-  {id: 'peng', n: 'Peng!', ic: '💥', code: ['C', 'A', 'A', 'B'], d: 'Stellt sich tot – Oscar-reif'},
-  {id: 'verbeug', n: 'Verbeugung!', ic: '🎩', code: ['A', 'B', 'C', 'B', 'A'], d: 'Verbeugt sich wie ein Gentleman'},
-  {id: 'kreisel', n: 'Kreisel!', ic: '🌀', code: ['C', 'B', 'A', 'C', 'B', 'A'], d: 'Dreht sich dreimal wie ein Kreisel'},
-];
-const TRICK_MS = 1900;
-function trickState(p) { p.tricks = p.tricks || {}; TRICKS.forEach(t => { if (p.tricks[t.id] == null) p.tricks[t.id] = 0; }); return p.tricks; }
-const trickOpen = (p, i) => i === 0 || trickState(p)[TRICKS[i - 1].id] >= 100;
-const trickLearned = p => TRICKS.filter(t => trickState(p)[t.id] >= 100).map(t => t.id);
-// Pose eines Tricks zum Zeitpunkt a (0..1)
-function trickPose(id, a, g) {
-  const o = {dx: 0, dy: 0, rot: 0, squash: 0, armsUp: false, mood: 'happy', lie: false};
-  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-  switch (id) {
-    case 'sitz': o.squash = a > .15 && a < .9 ? 1 : 0; o.dy = a > .15 && a < .9 ? 2 : 0; o.mood = 'happy'; break;
-    case 'pfote': o.armsUp = a > .2 && a < .85 && Math.floor(a * 14) % 2 === 0; o.dx = a > .2 && a < .85 ? 2 : 0; break;
-    case 'huepf': { const h = a < .7 ? Math.sin(a / .7 * Math.PI) : 0; o.dy = -Math.round(h * 16); o.armsUp = h > .2; o.squash = a < .08 || (a > .7 && a < .8) ? 1 : 0; break; }
-    case 'rolle': o.rot = a > .1 && a < .8 ? ease((a - .1) / .7) * Math.PI * 2 : 0; o.dx = a > .1 && a < .8 ? Math.round(Math.sin((a - .1) / .7 * Math.PI) * 6) : 0; break;
-    case 'tanz': o.dx = Math.round(Math.sin(a * 20) * 3); o.armsUp = Math.floor(a * 10) % 2 === 0; o.dy = -(Math.floor(a * 10) % 2); break;
-    case 'peng': o.rot = a > .2 && a < .8 ? Math.min(1, (a - .2) * 8) * Math.PI / 2 : a >= .8 ? Math.max(0, 1 - (a - .8) * 8) * Math.PI / 2 : 0; o.lie = a > .2 && a < .85; o.mood = a > .3 && a < .8 ? 'sleep' : 'happy'; break;
-    case 'verbeug': o.rot = a > .2 && a < .75 ? -Math.sin((a - .2) / .55 * Math.PI) * .55 : 0; o.armsUp = a > .75; break;
-    case 'kreisel': o.flip = Math.floor(a * 18) % 2 === 1 && a < .85; o.dy = -Math.round(Math.abs(Math.sin(a * Math.PI * 3)) * 3); o.armsUp = true; break;
-  }
-  return o;
-}
-let _ts = null; // laufende Trick-Bühne
-function trickStage(cv) {
-  const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const p = S.pet; const g = speciesGeo(p.stage, p.line);
-  const draw = () => {
-    if (!cv.isConnected) { _ts = null; return; }
-    const st = _ts; const t = now(); const old = LCD_MODE; LCD_MODE = false; const f = Math.floor(t / 120);
-    // Hintergrund: Trainingsplatz
-    R(ctx, 0, 0, 80, 56, '#9fe0ff'); R(ctx, 0, 0, 80, 6, '#bfeaff');
-    const cx = (f >> 1) % 100 - 10; R(ctx, cx, 6, 8, 2, '#ffffff'); R(ctx, cx + 2, 5, 4, 1, '#ffffff'); R(ctx, (cx + 52) % 100 - 10, 11, 6, 2, '#ffffff');
-    R(ctx, 0, 34, 80, 22, '#7ad97a'); for (let x = 0; x < 80; x += 3) P(ctx, x + (x % 2), 34, '#5cc45c'); R(ctx, 0, 46, 80, 10, '#6acb6a');
-    for (let x = 2; x < 80; x += 8) { R(ctx, x, 26, 2, 9, '#c98a54'); } R(ctx, 0, 28, 80, 1, '#e0a86a'); R(ctx, 0, 31, 80, 1, '#e0a86a');
-    R(ctx, 4, 12, 18, 12, '#5e3a1e'); R(ctx, 5, 13, 16, 10, '#2f6a4a'); stxt(ctx, 'ABC', 6, 15, '#ffffff'); R(ctx, 12, 24, 2, 10, '#5e3a1e');
-    [[64, 40], [72, 44]].forEach(([x, y]) => { R(ctx, x, y, 5, 1, '#ff8a00'); R(ctx, x + 1, y - 2, 3, 2, '#ff8a00'); R(ctx, x + 2, y - 4, 1, 2, '#ff8a00'); R(ctx, x + 1, y - 2, 3, 1, '#ffffff'); });
-    // Pixelmonster
-    let a = st && st.t0 ? (t - st.t0) / TRICK_MS : 1; if (a > 1) a = 1;
-    const pose = st && st.t0 && a < 1 ? trickPose(st.shown, a, g) : {dx: 0, dy: 0, rot: 0, squash: 0, armsUp: false, mood: st && st.res === 'ok' && t - st.t0 < TRICK_MS + 1600 ? 'happy' : 'happy'};
-    const ox = 34 + pose.dx; let oy = 48 - g.bottom + pose.dy; if (oy + g.top < 1) oy = 1 - g.top; const cy = oy + (g.top + g.bottom) / 2;
-    const idleBob = !st || !st.t0 || a >= 1 ? (f % 8 < 4 ? 0 : 1) : 0;
-    ctx.save(); ctx.translate(ox, cy + idleBob); if (pose.rot) ctx.rotate(pose.rot); if (pose.flip) ctx.scale(-1, 1);
-    drawPetCached(ctx, p.line, p.stage, {mood: pose.mood, shiny: p.shiny, blink: f % 30 === 0, frame: f, squash: pose.squash, armsUp: pose.armsUp, step: false, look: p.look}, p.equip, 0, oy - cy);
-    ctx.restore();
-    if (pose.lie && Math.floor(t / 300) % 2) stxt(ctx, 'x', ox + g.rx + 2, cy - 6, '#1a1030');
-    // Trainer-Hand mit Leckerli
-    if (st && st.t0 && t - st.t0 < TRICK_MS + 1400) {
-      const ht = t - st.t0; const hx = ht < 300 ? 80 - ht / 300 * 16 : 64; R(ctx, hx, 20, 10, 6, '#ffd2a8'); R(ctx, hx - 3, 21, 4, 2, '#ffd2a8'); R(ctx, hx, 26, 10, 1, '#d9a27a'); R(ctx, hx + 9, 19, 3, 9, '#3fa9ff');
-      if (!(st.res === 'ok' && ht > TRICK_MS)) { R(ctx, hx - 5, 18, 4, 3, '#c98a54'); P(ctx, hx - 4, 19, '#7a4a2a'); P(ctx, hx - 2, 18, '#7a4a2a'); }
-      // Sprechblase mit Kommando
-      if (ht > TRICK_MS) { // Ergebnis
-        const r = ht - TRICK_MS;
-        if (st.res === 'ok') { const k = Math.min(1, r / 400); P(ctx, Math.round(hx - 4 - k * (hx - 4 - ox)), Math.round(19 + k * (oy + g.eyeY + 3 - 19)), '#c98a54'); for (let i = 0; i < 3; i++) if ((f + i) % 4 < 3) drawMiniHeart(ctx, ox - 10 + i * 9, oy + g.top - 6 - ((r / 120 + i * 3) % 8)); }
-        else { R(ctx, ox + g.rx, oy + g.top - 9, 7, 8, '#ffffff'); R(ctx, ox + g.rx - 1, oy + g.top - 8, 1, 6, '#8a80a0'); R(ctx, ox + g.rx + 7, oy + g.top - 8, 1, 6, '#8a80a0'); stxt(ctx, '?', ox + g.rx + 2, oy + g.top - 8, '#7a4ad0'); }
-      }
-    }
-    if (st && st.party && t - st.party < 2500) for (let i = 0; i < 18; i++) P(ctx, (i * 37 + 7) % 80, ((t - st.party) / 30 * (1 + i % 3) + i * 11) % 56, ['#ff5ca8', '#ffcf3f', '#5ce1e6', '#58d26b'][i % 4]);
-    LCD_MODE = old; requestAnimationFrame(draw);
-  };
-  _ts = _ts || {}; requestAnimationFrame(draw);
-}
-// --- Trick-Schule: Jeder Trick hat einen Kommando-Code aus A/B/C. Erst mit Spickzettel, dann kurz gezeigt, dann auswendig. ---
-const trickHintMode = v => v < 34 ? 'show' : v < 67 ? 'flash' : 'none';
-const codeHtml = (code, hide) => code.map(c => `<i class="kc kc${c} ${hide ? 'hid' : ''}">${hide ? '?' : c}</i>`).join('');
-let _tk = null; // laufende Eingabe {id, input:[], demo}
-function trickPick(id) {
-  const p = S.pet; const T = trickState(p); const v = Math.min(100, T[id]); const tr = TRICKS.find(t => t.id === id); if (!tr) return;
-  const demo = !!S.ui.trickShow; _tk = {id, input: [], demo};
-  const mode = demo ? 'none' : trickHintMode(v);
-  const box = $('#tkcode'); if (box) { box.innerHTML = `<b class="tkname">${tr.n}</b><span class="tkcode">${codeHtml(tr.code, mode === 'none')}</span><span class="tkin" id="tkin">${tr.code.map(() => '<i></i>').join('')}</span>`; }
-  if (mode === 'flash') setTimeout(() => { if (_tk && _tk.id === id && !_tk.input.length) document.querySelectorAll('.tkcode .kc').forEach(e => { e.classList.add('hid'); e.textContent = '?'; }); }, 1600);
-  const msg = $('#trmsg'); if (msg) msg.innerHTML = demo ? `🎭 Gib den Code für <b>${tr.n}</b> ein – aus dem Kopf!` : mode === 'show' ? `Drück die Knöpfe in dieser Reihenfolge: <b>${tr.code.join(' · ')}</b>` : mode === 'flash' ? 'Gut merken – der Code verschwindet gleich!' : `Jetzt aus dem Kopf: Wie geht <b>${tr.n}</b>?`;
-  document.querySelectorAll('.trbtn').forEach(b => b.classList.toggle('sel', b.dataset.tr === id)); sfx('sel');
-}
-function trickKey(k) {
-  const p = S.pet; if (!needAlive()) return; if (_ts && _ts.t0 && now() - _ts.t0 < TRICK_MS + 200) return;
-  const freeplay = !_tk; if (freeplay) { if (!S.ui.trickShow) return toast('Wähle zuerst einen Trick aus der Liste.'); _tk = {id: null, input: [], demo: true}; }
-  if (!_tk.demo) { if (p.sleeping || p.lightOff) return toast('Pssst – es schläft gerade.'); if (p.st.energy < 5) return toast('Zu müde zum Üben. Lass es erst ausruhen.'); }
-  _tk.input.push(k); sfx('pet');
-  const pips = $('#tkin'); if (pips) pips.innerHTML = (_tk.id ? TRICKS.find(t => t.id === _tk.id).code : _tk.input).map((_, i) => `<i class="${_tk.input[i] ? 'kc kc' + _tk.input[i] : ''}">${_tk.input[i] || ''}</i>`).join('');
-  if (_tk.id) { const code = TRICKS.find(t => t.id === _tk.id).code, i = _tk.input.length - 1;
-    if (_tk.input[i] !== code[i]) return trickResult(false);
-    if (_tk.input.length === code.length) return trickResult(true);
-  } else { // Vorführ-Modus ohne Auswahl: passt die Eingabe zu einem gelernten Trick?
-    const learned = TRICKS.filter(t => trickState(p)[t.id] >= 100); const hit = learned.find(t => t.code.join('') === _tk.input.join(''));
-    if (hit) { _tk.id = hit.id; return trickResult(true); }
-    if (!learned.some(t => t.code.join('').startsWith(_tk.input.join('')))) { _tk = null; const m = $('#trmsg'); if (m) m.innerHTML = '🤷 Diesen Code kennt es nicht. Nochmal!'; sfx('no'); trickButtons(); }
-  }
-}
-function trickResult(ok) {
-  const p = S.pet; const T = trickState(p); const id = _tk.id; const tr = TRICKS.find(t => t.id === id); const demo = _tk.demo; const i = TRICKS.indexOf(tr);
-  const shown = ok ? id : pick(TRICKS.filter(t => t.id !== id)).id;
-  if (!demo) p.st.energy = clamp(p.st.energy - 3, 0, 100);
-  _ts = Object.assign(_ts || {}, {t0: now(), shown, res: ok ? 'ok' : 'no', id});
-  const bub = $('#trbub'); if (bub) { bub.textContent = tr.n; bub.classList.add('on'); setTimeout(() => bub.classList.remove('on'), TRICK_MS * .6); }
-  _tk = null;
-  setTimeout(() => {
-    const msg = $('#trmsg'); let txt = '';
-    if (demo && ok) { p.st.fun = clamp(p.st.fun + 2, 0, 100); txt = `👏 ${esc(p.name)} zeigt stolz: <b>${tr.n}</b>`; sfx('pet'); }
-    else if (ok) {
-      const before = T[id], mode = trickHintMode(before); const base = mode === 'show' ? 14 : mode === 'flash' ? 18 : 24;
-      const gain = before >= 100 ? 0 : Math.min(100 - before, base + Math.floor(p.st.discipline / 12) + (upgUse('trickpfeife') ? 4 : 0)); T[id] = before + gain;
-      p.st.discipline = clamp(p.st.discipline + 3, 0, 100); p.st.fun = clamp(p.st.fun + 2, 0, 100); careXP(1); sfx('ok');
-      if (before < 100 && T[id] >= 100) { addCoins(15); S.stats.tricks = (S.stats.tricks || 0) + 1; _ts.party = now(); sfx('fanfare'); track('trick', {name: tr.n}); txt = `🎓 <b>Trick gelernt: ${tr.n}</b> +15 Münzen! ${esc(p.name)} zeigt ihn jetzt auch mal von allein.${TRICKS[i + 1] ? ` Neu freigeschaltet: <b>${TRICKS[i + 1].n}</b>` : ''}`; }
-      else if (gain) { const nm = trickHintMode(T[id]); txt = `✓ Richtig! <b>${tr.n}</b> +${gain} % · Disziplin +3${nm !== mode ? (nm === 'flash' ? '<br><small>Ab jetzt siehst du den Code nur noch kurz.</small>' : '<br><small>Ab jetzt ohne Spickzettel – aus dem Kopf!</small>') : ''}`; }
-      else txt = '✓ Perfekt – den Trick kann es schon.';
-    } else { const w = TRICKS.find(t => t.id === shown); txt = demo ? `🤔 Falscher Code – es macht <b>${w.n}</b>. Nochmal!` : `🤔 Falscher Knopf – es macht <b>${w.n}</b> statt <b>${tr.n}</b>. Schau dir den Code nochmal an.`; sfx('no'); if (!demo) p.st.discipline = clamp(p.st.discipline + 1, 0, 100); }
-    track('disc', {kind: 'trick', trick: id, ok: ok ? 1 : 0}); save();
-    if (msg) msg.innerHTML = txt; trickButtons(); discMeter();
-  }, TRICK_MS);
-}
-function trickButtons() {
-  const box = $('#trbtns'); if (!box) return; const p = S.pet; const T = trickState(p);
-  box.innerHTML = TRICKS.map((t, i) => { const open = trickOpen(p, i), v = Math.min(100, T[t.id]), md = trickHintMode(v);
-    return `<button class="trbtn ${v >= 100 ? 'done' : ''}" data-tr="${t.id}" ${open ? '' : 'disabled'}><b>${open ? t.n : '???'}</b><span class="tkmini">${open ? codeHtml(t.code, v >= 34) : codeHtml(t.code.map(() => ''), true)}</span><i><i style="width:${v}%"></i></i><small>${!open ? 'erst vorherigen lernen' : v >= 100 ? 'gelernt ★' : `${v} % · ${md === 'show' ? 'mit Spickzettel' : md === 'flash' ? 'Code kurz sehen' : 'aus dem Kopf'}`}</small></button>`; }).join('');
-  box.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => trickPick(b.dataset.tr));
-  const cb = $('#tkcode'); if (cb && !_tk) cb.innerHTML = `<b class="tkname">${S.ui.trickShow ? 'VORFÜHRUNG' : 'KOMMANDO'}</b><span class="tkhint">${S.ui.trickShow ? 'Code eintippen – oder Trick wählen' : 'Wähle unten einen Trick'}</span>`;
-}
-
-// --- Benimm-Momente: 3 Alltagssituationen pro Tag, du entscheidest, wie du reagierst ---
-const DISC_ACTS = {lob: ['Loben', '#58d26b'], erm: ['Ermahnen', '#ff5c5c'], abl: ['Ablenken', '#5ce1e6'], ign: ['Ignorieren', '#b8a8e0'], tro: ['Trösten', '#ff8fc7']};
+/* ================= ERZIEHEN: BENIMM-MOMENTE (v3.92) & KAMPFSCHULE (v3.355, 61-kampfschule.js) ================= */
+// --- Alltag (v3.357, Andi): EIN Moment pro Woche an einem zufälligen Tag – ganz nebenbei. Jeder Moment hat drei eigene Antworten. ---
+/* v3.354 (Sammelauftrag A1): Momente für Erwachsene – augenzwinkernd, strikt jugendfrei.
+   v3.357 (Andi: „Auswahlmöglichkeiten undurchdacht“): statt der fünf gleichen Knöpfe (Loben, Ermahnen …) drei Antworten, die zur Szene passen,
+   je mit eigener Reaktion. g = schöner Moment (Szene fröhlich), o[].ok = die gute Antwort, why = Erklärung danach. */
 const MANNERS = [
-  {id: 'teilen', spr: 'teddy', t: '{n} teilt freiwillig sein Lieblingsspielzeug mit einem Besucher.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Gutes Verhalten sofort loben – so lernt es, dass Teilen sich lohnt.'},
-  {id: 'kissen', spr: 'chair', t: '{n} knabbert am Sofakissen.', a: 'abl', o: ['erm', 'abl', 'ign'], why: 'Langeweile! Ein Kauspielzeug anbieten lenkt um – Schimpfen allein erklärt nicht, was es stattdessen tun soll.'},
-  {id: 'klo', spr: 'toilet', t: '{n} hat ganz allein den Weg aufs Klo gefunden.', a: 'lob', o: ['lob', 'ign', 'tro'], why: 'Riesenschritt – unbedingt loben, dann klappt es wieder.'},
-  {id: 'betteln', spr: 'burger', t: '{n} bettelt am Tisch und macht große Augen.', a: 'ign', o: ['lob', 'ign', 'erm'], why: 'Wer fürs Betteln Aufmerksamkeit bekommt, bettelt öfter. Freundlich ignorieren wirkt am besten.'},
-  {id: 'schubsen', spr: 'people', t: '{n} schubst ein anderes Monster vom Spielplatz.', a: 'erm', o: ['erm', 'ign', 'tro'], why: 'Wer anderen wehtut, braucht eine klare Grenze – ruhig, aber deutlich.'},
-  {id: 'warten', spr: 'clock', t: '{n} wartet geduldig, bis du fertig telefoniert hast.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Geduld ist schwer – genau das verdient Lob.'},
-  {id: 'nachtdisco', spr: 'moon', t: '{n} will um Mitternacht noch Disco machen.', a: 'abl', o: ['erm', 'abl', 'lob'], why: 'Leise Musik und Licht dimmen bringen es runter – Ablenken statt Streit vor dem Schlafen.'},
-  {id: 'gewitter', spr: 'sos', t: 'Draußen donnert es. {n} versteckt sich zitternd unter der Decke.', a: 'tro', o: ['tro', 'erm', 'ign'], why: 'Angst ist kein Fehlverhalten. Trösten gibt Sicherheit.'},
-  {id: 'ketchup', spr: 'brush', t: '{n} malt mit Ketchup an die Wand.', a: 'erm', o: ['lob', 'erm', 'ign'], why: 'Kreativ – aber nicht an der Wand. Klar sagen, was nicht geht (und danach Papier geben).'},
-  {id: 'zaehne', spr: 'sponge', t: '{n} macht beim Zähneputzen ohne Murren mit.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Ungeliebte Routinen werden leichter, wenn sie gelobt werden.'},
-  {id: 'verloren', spr: 'trophy', t: '{n} hat beim Spiel verloren und ist richtig traurig.', a: 'tro', o: ['tro', 'erm', 'abl'], why: 'Erst trösten, dann zusammen nochmal probieren – Verlieren will gelernt sein.'},
-  {id: 'tisch', spr: 'excl', t: '{n} springt immer wieder auf den Tisch, nur um gesehen zu werden.', a: 'ign', o: ['ign', 'lob', 'tro'], why: 'Es will Aufmerksamkeit. Bekommt es keine, wird der Trick langweilig.'},
-  {id: 'aufraeumen', spr: 'bag', t: '{n} räumt seine Spielsachen von allein weg.', a: 'lob', o: ['lob', 'ign', 'erm'], why: 'Selbstständigkeit feiern! So wird Aufräumen zur Gewohnheit.'},
-  {id: 'arena', spr: 'sword', t: '{n} ist vor dem ersten Arena-Kampf total nervös.', a: 'tro', o: ['tro', 'erm', 'ign'], why: 'Mut machen statt Druck – mit Zuspruch kämpft es besser.'},
-  {id: 'post', spr: 'house', t: '{n} kläfft den Postboten an.', a: 'abl', o: ['abl', 'lob', 'tro'], why: 'Mit einem Kommando oder Leckerli umlenken – dann hat es was Besseres zu tun.'},
-  {id: 'gemuese', spr: 'carrot', t: '{n} probiert zum ersten Mal Gemüse – und isst es auf!', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Neues probieren ist mutig. Lob macht Lust auf mehr.'},
-  {id: 'quengel', spr: 'heart', t: '{n} quengelt laut, obwohl es satt, sauber und ausgeschlafen ist.', a: 'erm', o: ['erm', 'tro', 'lob'], why: 'Quengeln ohne Grund: ruhig ermahnen. Fehlt wirklich etwas, lieber kümmern.'},
-  {id: 'kaputt', spr: 'lamp', t: '{n} hat die Lampe umgeworfen – und bringt dir die Scherben.', a: 'lob', o: ['lob', 'erm', 'ign'], why: 'Ehrlichkeit loben! Sonst versteckt es beim nächsten Mal, was passiert ist.'},
+  {id: 'kalender', spr: 'clock', g: 0, t: '{n} antwortet auf jede Bitte mit „Laut meinem Kalender passt mir das nicht“.', o: [{t: 'Freundlich, aber klar: Die Ausrede zieht nicht.', ok: 1, r: '{n} seufzt, klappt den Kalender zu und hilft doch.'}, {t: 'Du trägst ihm einen Termin ein: „Jetzt helfen“.', ok: 0, r: '{n} verschiebt den Termin auf nächstes Jahr.'}, {t: 'Du nickst und machst es selbst.', ok: 0, r: '{n} plant gleich noch drei Ausreden für morgen.'}], why: 'Grenzen setzen ist okay. Termine erfinden nicht.'},
+  {id: 'wlan', spr: 'excl', g: 0, t: '{n} hat heimlich das WLAN-Passwort in „PixelmonIstDerBoss“ geändert.', o: [{t: 'Du änderst es zurück und erklärst, wer hier Admin ist.', ok: 1, r: '{n} schaut beeindruckt. Respekt vor der Technik!'}, {t: 'Du lobst die Hacker-Skills.', ok: 0, r: 'Das neue Passwort heißt jetzt „DuKommstHierNichtRein“.'}, {t: 'Du lebst einfach ohne Internet.', ok: 0, r: 'Nach zehn Minuten hältst du es nicht mehr aus.'}], why: 'Respekt für die Technik, aber Admin bist immer noch du.'},
+  {id: 'pflanze', spr: 'carrot', g: 1, t: '{n} hat zum ersten Mal ohne Erinnerung die Pflanze gegossen.', o: [{t: 'Ein großes Lob – und der Pflanze auch.', ok: 1, r: '{n} strahlt und gießt gleich noch den Kaktus.'}, {t: 'Du sagst nichts, ist ja selbstverständlich.', ok: 0, r: '{n} vergisst es nächste Woche prompt wieder.'}, {t: 'Du erklärst, dass es eigentlich zu viel Wasser war.', ok: 0, r: '{n} lässt die Gießkanne ab jetzt lieber stehen.'}], why: 'Erwachsensein beginnt bei Zimmerpflanzen. Unbedingt loben.'},
+  {id: 'kissen2', spr: 'chair', g: 0, t: '{n} sortiert seit 40 Minuten die Sofakissen um, statt aufzuräumen.', o: [{t: 'Du gibst ihm eine kleine, echte Aufgabe: „Erst die Tassen.“', ok: 1, r: 'Drei Tassen später ist {n} richtig in Fahrt.'}, {t: 'Du hilfst beim Kissen-Sortieren.', ok: 0, r: 'Jetzt seid ihr zu zweit am Aufschieben.'}, {t: 'Du schimpfst über die Unordnung.', ok: 0, r: '{n} baut aus den Kissen eine Festung und versteckt sich.'}], why: 'Klassisches Aufschieben. Eine kleine echte Aufgabe hilft mehr als Schimpfen.'},
+  {id: 'kuehlschrank', spr: 'burger', g: 0, t: '{n} sitzt vor dem Kühlschrank und wartet, dass er sich von selbst füllt.', o: [{t: 'Du setzt dich dazu und schreibst mit ihm einen Einkaufszettel.', ok: 1, r: '{n} kritzelt fröhlich „Pizza“ und „Gemüse (vielleicht)“ drauf.'}, {t: 'Du erklärst, wie Kühlschränke funktionieren.', ok: 0, r: '{n} wartet trotzdem weiter. Man weiß ja nie.'}, {t: 'Du bestellst Essen.', ok: 0, r: 'Lecker, aber morgen sitzt es wieder da.'}], why: 'Montag. Kennen wir alle. Trösten und gemeinsam planen hilft.'},
+  {id: 'reden', spr: 'heart', g: 0, t: '{n} hat die Nachricht „Wir müssen reden“ bekommen und versteckt sich unter der Decke.', o: [{t: 'Du setzt dich dazu und sagst, dass es bestimmt nur halb so wild ist.', ok: 1, r: 'Es ging nur um den Abwasch. {n} atmet auf.'}, {t: 'Du ziehst die Decke weg: „Stell dich nicht so an.“', ok: 0, r: '{n} zieht sich eine zweite Decke drüber.'}, {t: 'Du antwortest einfach mit einem Daumen-hoch.', ok: 0, r: 'Jetzt wollen ALLE mit ihm reden.'}], why: 'Meistens geht es nur um den Abwasch. Trotzdem: erst trösten.'},
+  {id: 'gruppenchat', spr: 'people', g: 0, t: '{n} schickt um 23 Uhr 14 Sprachnachrichten in den Familien-Chat.', o: [{t: 'Du stellst das Handy stumm und reagierst nicht.', ok: 1, r: 'Ohne Publikum hört {n} nach der 15. auf.'}, {t: 'Du antwortest mit einer 20-Minuten-Sprachnachricht.', ok: 0, r: 'Der Chat explodiert. Oma ist auch wach.'}, {t: 'Du schickst ein Herzchen.', ok: 0, r: 'Jetzt kommen noch 14 Nachrichten als Dank.'}], why: 'Wer dafür Aufmerksamkeit bekommt, schickt morgen 28. Freundlich ignorieren.'},
+  {id: 'schublade', spr: 'bag', g: 1, t: '{n} hat die Krimskrams-Schublade aufgeräumt. Freiwillig.', o: [{t: 'Du feierst das mit einem kleinen Tänzchen.', ok: 1, r: '{n} räumt aus Übermut gleich noch die zweite auf.'}, {t: 'Du fragst, wo jetzt der Flaschenöffner ist.', ok: 0, r: '{n} weiß es auch nicht mehr. Die Freude ist dahin.'}, {t: 'Du kippst aus Versehen alles wieder aus.', ok: 0, r: '{n} starrt dich wortlos an.'}], why: 'Ein Wunder. So etwas muss man feiern, sonst passiert es nie wieder.'},
+  {id: 'snooze', spr: 'moon', g: 0, t: '{n} drückt zum siebten Mal auf Schlummern.', o: [{t: 'Licht an, Lieblingslied an.', ok: 1, r: '{n} tanzt schlaftrunken ins Bad.'}, {t: 'Du hältst eine Rede über Schlafhygiene.', ok: 0, r: '{n} ist bei Punkt drei wieder eingeschlafen.'}, {t: 'Du drückst einfach mit auf Schlummern.', ok: 0, r: 'Ihr wacht beide zum Mittagessen auf.'}], why: 'Ablenken mit etwas Schönem wirkt besser als jede Predigt.'},
+  {id: 'ausrede', spr: 'book', g: 0, t: '{n} sagt, es kann heute nicht helfen, es ist „mental schon im Wochenende“.', o: [{t: 'Du sagst ruhig: „Körperlich bist du aber noch hier.“', ok: 1, r: '{n} lacht und packt mit an.'}, {t: 'Du schickst es schon mal ins Wochenende.', ok: 0, r: 'Jetzt ist es auch nächste Woche mental im Wochenende.'}, {t: 'Du jammerst, dass du auch müde bist.', ok: 0, r: 'Ihr liegt beide auf dem Sofa. Nichts passiert.'}], why: 'Kreative Ausrede, aber ruhig und klar dranbleiben.'},
+  {id: 'pfand', spr: 'coin', g: 1, t: '{n} hat endlich die Pfandflaschen weggebracht. Alle 63.', o: [{t: 'Du lobst den neuen Sparplan.', ok: 1, r: '{n} rechnet stolz vor: 15 Münzen und 12 Cent!'}, {t: 'Du fragst, warum das so lange gedauert hat.', ok: 0, r: '{n} sammelt ab jetzt wieder heimlich unter der Spüle.'}, {t: 'Du sagst nichts.', ok: 0, r: '{n} stellt die leere Tasche demonstrativ vor dich.'}], why: 'Das ist praktisch ein Sparplan. Loben!'},
+  {id: 'steuer', spr: 'book', g: 0, t: '{n} hat den Brief vom Amt gesehen und starrt seitdem die Wand an.', o: [{t: 'Du setzt dich dazu: „Wir machen das Schritt für Schritt.“', ok: 1, r: 'Nach einer Tasse Tee ist der Brief nur noch halb so gruselig.'}, {t: 'Du sagst, das ist doch ganz einfach.', ok: 0, r: '{n} versteckt den Brief im Gefrierfach.'}, {t: 'Du legst den Brief ungeöffnet in eine Schublade.', ok: 0, r: 'Die Schublade wird immer voller. Und gruseliger.'}], why: 'Papierkram macht allen Angst. Erst trösten, dann gemeinsam anfangen.'},
+  {id: 'paket', spr: 'house', g: 0, t: '{n} rennt bei jedem Motorgeräusch zur Tür, weil vielleicht ein Paket kommt.', o: [{t: 'Du machst einfach weiter und lässt es rennen.', ok: 1, r: 'Nach dem fünften Fehlalarm gibt {n} auf und spielt.'}, {t: 'Du rennst jedes Mal mit.', ok: 0, r: 'Jetzt rennt ihr beide. Der Nachbar winkt verwirrt.'}, {t: 'Du schimpfst über das Gerenne.', ok: 0, r: '{n} rennt jetzt nur noch leiser.'}], why: 'Vorfreude ist schön, aber Aufmerksamkeit dafür macht es nur hibbeliger.'},
+  {id: 'pizza', spr: 'burger', g: 0, t: '{n} bestellt Pizza auf deinen Namen. Mit extra Käse.', o: [{t: 'Du sagst ein klares Nein und stornierst.', ok: 1, r: '{n} schmollt kurz und isst dann brav die Reste von gestern.'}, {t: 'Du lobst den guten Geschmack.', ok: 0, r: 'Morgen kommen drei Pizzen.'}, {t: 'Du isst die Pizza einfach mit.', ok: 0, r: 'Lecker. Aber nächste Woche kommt Sushi.'}], why: 'Geschmack hat es. Ein klares Nein trotzdem.'},
+  {id: 'socke', spr: 'sponge', g: 1, t: '{n} hat eine verschollene Socke wiedergefunden. Das Paar ist komplett.', o: [{t: 'Du rufst einen Feiertag aus.', ok: 1, r: '{n} trägt die Socke wie einen Pokal herum.'}, {t: 'Du sagst: „Ist doch nur eine Socke.“', ok: 0, r: '{n} versteckt sie wieder. Aus Protest.'}, {t: 'Du wirfst beide versehentlich weg.', ok: 0, r: 'Das Drama ist unbeschreiblich.'}], why: 'Historischer Moment. Lob ist Pflicht.'},
+  {id: 'smalltalk', spr: 'people', g: 1, t: '{n} hat beim Nachbarn höflich Smalltalk übers Wetter gemacht. Zwei volle Minuten.', o: [{t: 'Du lobst es für die soziale Höchstleistung.', ok: 1, r: '{n} plant schon das nächste Gespräch: über Regen.'}, {t: 'Du fragst, warum es nicht länger war.', ok: 0, r: '{n} versteckt sich ab jetzt im Treppenhaus.'}, {t: 'Du erzählst, wie peinlich dein letzter Smalltalk war.', ok: 0, r: 'Ihr seid jetzt beide verunsichert.'}], why: 'Soziale Höchstleistung. Gebührend loben.'},
+  {id: 'fernbedienung', spr: 'lamp', g: 0, t: '{n} hat die Fernbedienung versteckt, damit keiner den Sender wechselt.', o: [{t: 'Du schlägst ein Spiel vor, bei dem man sie suchen muss.', ok: 1, r: '{n} ruft „heiß, heißer!“ und rückt sie freiwillig raus.'}, {t: 'Du durchsuchst schimpfend die Wohnung.', ok: 0, r: 'Die Fernbedienung bleibt verschollen. Für immer.'}, {t: 'Du kaufst eine neue.', ok: 0, r: '{n} versteckt jetzt beide.'}], why: 'Ein Spiel anbieten lenkt um, dann kommt die Fernbedienung von allein wieder.'},
+  {id: 'diaet', spr: 'carrot', g: 0, t: '{n} wollte ab Montag gesund essen. Es ist Montag, 10:15 Uhr, und der Keks ist weg.', o: [{t: 'Du sagst: „Ein Keks ist kein Weltuntergang.“', ok: 1, r: '{n} isst erleichtert einen Apfel zum Mittag.'}, {t: 'Du hältst einen Vortrag über Zucker.', ok: 0, r: '{n} isst aus Trotz noch zwei Kekse.'}, {t: 'Du isst auch einen Keks.', ok: 0, r: 'Die Dose ist leer. Ab nächstem Montag dann.'}], why: 'Vorsätze sind schwer. Trösten statt Schimpfen, morgen ist auch ein Tag.'},
+  {id: 'meeting', spr: 'clock', g: 0, t: '{n} macht in deinem Video-Call Grimassen im Hintergrund.', o: [{t: 'Du ignorierst es und machst ernst weiter.', ok: 1, r: 'Ohne Lacher wird es {n} schnell langweilig.'}, {t: 'Du lachst laut los.', ok: 0, r: 'Jetzt grimassieren auch deine Kollegen.'}, {t: 'Du schimpfst mitten im Meeting.', ok: 0, r: 'Dein Chef fragt, mit wem du redest.'}], why: 'Es will Publikum. Ohne Reaktion wird es schnell langweilig.'},
+  {id: 'geburtstag', spr: 'heart', g: 1, t: '{n} hat an Omas Geburtstag gedacht. Ohne Erinnerung im Handy.', o: [{t: 'Du lobst es überschwänglich.', ok: 1, r: 'Oma ist gerührt, {n} auch.'}, {t: 'Du fragst, ob es ein Geschenk hat.', ok: 0, r: 'Hat es nicht. Die Stimmung ist dahin.'}, {t: 'Du gibst zu, dass du es vergessen hättest.', ok: 0, r: '{n} schaut dich enttäuscht an.'}], why: 'Das schaffen nicht mal alle Erwachsenen. Riesen-Lob!'},
+  {id: 'abwasch', spr: 'sponge', g: 0, t: '{n} lässt den Topf „nur kurz einweichen“. Seit drei Tagen.', o: [{t: 'Du sagst freundlich, aber deutlich: „Heute noch.“', ok: 1, r: '{n} schrubbt. Darunter kommt sogar wieder Metall zum Vorschein.'}, {t: 'Du weichst ihn noch einen Tag länger ein.', ok: 0, r: 'Im Topf wächst jetzt etwas. Es winkt.'}, {t: 'Du spülst ihn selbst ab.', ok: 0, r: '{n} lernt: Einweichen funktioniert!'}], why: 'Einweichen ist keine Lebenseinstellung. Freundlich, aber deutlich.'},
+  {id: 'sport', spr: 'trophy', g: 1, t: '{n} war beim Sport, obwohl es draußen regnet.', o: [{t: 'Du lobst die Disziplin wie bei einem Profi.', ok: 1, r: '{n} lässt seine Muskeln spielen. Beide.'}, {t: 'Du fragst, warum es so nass ist.', ok: 0, r: '{n} geht nächstes Mal lieber nicht.'}, {t: 'Du sagst, bei Regen hätte es auch zuhause bleiben können.', ok: 0, r: '{n} nimmt das Angebot dankend an. Für immer.'}], why: 'Disziplin wie ein Profi. Genau das verdient Lob.'},
+  {id: 'verloren2', spr: 'trophy', g: 0, t: '{n} hat beim Spieleabend verloren und behauptet, die Würfel sind kaputt.', o: [{t: 'Du tröstest es und bietest eine Revanche an.', ok: 1, r: 'In der Revanche gewinnt {n}. Die Würfel sind plötzlich wieder heil.'}, {t: 'Du sagst, dass es einfach schlecht gespielt hat.', ok: 0, r: '{n} versteckt alle Würfel im Haus.'}, {t: 'Du schenkst ihm den Sieg.', ok: 0, r: '{n} glaubt jetzt, es sei unschlagbar.'}], why: 'Verlieren tut weh. Erst trösten, dann eine Revanche anbieten.'},
+  {id: 'update', spr: 'lamp', g: 0, t: '{n} will ein Update installieren. Mitten im Film.', o: [{t: 'Du reichst ihm das Popcorn und sagst: „Nach dem Abspann.“', ok: 1, r: '{n} ist abgelenkt und schaut gebannt mit.'}, {t: 'Du lässt es machen.', ok: 0, r: 'Noch 2 Stunden und 47 Minuten. Der Film ist vorbei.'}, {t: 'Du ziehst den Stecker.', ok: 0, r: 'Jetzt startet das Gerät gar nicht mehr.'}], why: 'Später erinnern und erst mal Popcorn reichen.'},
 ];
-function mannersToday(p) {
-  const k = dkey(); p.manners = p.manners || {}; if (p.manners.day !== k) p.manners = {day: k, done: [], ok: p.manners.ok || 0, total: p.manners.total || 0};
-  let h = 0; for (const c of k + (p.id || p.name || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const L = MANNERS.slice(), pickd = []; while (pickd.length < 3 && L.length) { h = (h * 1103515245 + 12345) >>> 0; pickd.push(L.splice(h % L.length, 1)[0]); }
-  return pickd;
+const mnWeek = (k = dkey()) => kAdd(k, -((new Date(k + 'T12:00').getDay() + 6) % 7));   // Montag der Woche
+function mnHash(str) { let h = 7; for (const c of str) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+/* Moment der Woche: fester Tag (Mo–So) und fester Moment je Woche und Pixelmon; die letzten 8 kommen nicht gleich wieder. */
+function mannersWeek(p) {
+  const wk = mnWeek(); let M = p.manners;
+  if (!M || typeof M !== 'object' || M.wk !== wk) {
+    const old = M && typeof M === 'object' ? M : {}, recent = Array.isArray(old.recent) ? old.recent.slice(-8) : [], h = mnHash(wk + (p.id || p.name || ''));
+    const pool = MANNERS.filter(m => !recent.includes(m.id)), L = pool.length ? pool : MANNERS, m = L[h % L.length];
+    M = p.manners = {wk, id: m.id, day: kAdd(wk, (h >>> 5) % 7), res: null, live: null, liveAt: 0, ok: old.ok || 0, total: old.total || 0, recent: recent.concat(m.id)};
+  }
+  if (M.live && M.live !== M.id) M.live = null;
+  return MANNERS.find(m => m.id === M.id) || MANNERS[0];
 }
+const mannersDue = p => { const M = p.manners; return !!M && !M.res && dkey() >= M.day; };
+function mnOpts(m, wk) { const h = mnHash(wk + m.id); const o = m.o.map((x, i) => Object.assign({i}, x)); for (let i = o.length - 1; i > 0; i--) { const j = (h >>> i) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 function mannersHtml() {
-  const p = S.pet; const M = mannersToday(p), D = p.manners.done; const live = p.manners.live && M.find(m => m.id === p.manners.live && !D.some(d => d.id === m.id)); const cur = live || M.find(m => !D.some(d => d.id === m.id));
-  const pips = M.map(m => { const d = D.find(x => x.id === m.id); return `<i class="${d ? (d.ok ? 'ok' : 'no') : ''}"></i>`; }).join('');
-  const last = D.length ? D[D.length - 1] : null, lm = last && MANNERS.find(m => m.id === last.id);
-  const res = last && lm && p.manners.show ? `<div class="mnres ${last.ok ? 'ok' : 'no'}"><b>${last.ok ? '✓ Gut gemacht!' : `Hmm – besser wäre: ${DISC_ACTS[lm.a][0]}`}</b><p>${esc(lm.why)}</p>${last.ok ? '<small>Disziplin +8 · Bindung +1</small>' : '<small>Disziplin +1 – nächstes Mal klappt’s.</small>'}</div>` : '';
-  const nm = esc(p.name || 'Dein Pixelmonster');
-  const shown = p.manners.show ? lm : cur;
-  return `<div class="mnhead"><b class="px">ERZIEHEN IM ALLTAG</b><span class="mnpips">${pips}</span></div>
-    ${shown ? `<div class="mnscene"><canvas id="mncv" width="80" height="44"></canvas>${live && !p.manners.show ? '<span class="mnlive">GERADE EBEN</span>' : ''}</div>` : ''}${res}
-    ${cur && !p.manners.show ? `<div class="mncard"><span class="mnic">${ic(cur.spr, ['#ffd23f', '#ff8a00', '#ffffff'], 40, 1)}</span><p>${esc(cur.t).replace('{n}', `<b>${nm}</b>`)}</p></div><div class="mnopts">${cur.o.map(a => `<button class="mnopt" data-mn="${cur.id}|${a}" style="--mc:${DISC_ACTS[a][1]}">${DISC_ACTS[a][0]}</button>`).join('')}</div>`
-      : cur ? '<button class="btn pri mt" id="mnnext" style="width:100%">Nächster Moment ▸</button>'
-      : `<div class="mndone">${ic('star', ['#ffd23f', '#ffd23f', '#ffd23f'], 30, 1)}<p><b>Für heute alles erzogen!</b><br>${D.filter(d => d.ok).length} von ${M.length} richtig. Morgen warten neue Momente.</p></div>`}${mannersHist(p)}`;
+  const p = S.pet, m = mannersWeek(p), M = p.manners, nm = esc(p.name || 'Dein Pixelmonster'), due = mannersDue(p), res = M.res;
+  const head = `<div class="mnhead"><b class="px">ALLTAG</b><span class="mnwk">einmal pro Woche</span></div>`;
+  if (!due && !res) return head + `<div class="mnwait">${ic('clock', ['#ffd23f', '#ff8a00', '#ffffff'], 32, 1)}<p>Diese Woche passiert noch etwas. Wann genau, weiß nur <b>${nm}</b>.</p></div>${mannersHist(p)}`;
+  const scene = `<div class="mnscene"><canvas id="mncv" width="80" height="44"></canvas>${M.live && !res ? '<span class="mnlive">GERADE EBEN</span>' : ''}</div>`;
+  if (res) { const o = m.o[res.i] || m.o[0], good = m.o.find(x => x.ok);
+    return head + scene + `<div class="mnres ${res.ok ? 'ok' : 'no'}"><b>${res.ok ? 'Gut gemacht!' : 'Hmm, nicht ganz.'}</b><p>${esc(o.r.replace('{n}', p.name || 'Es'))}</p>${res.ok ? '' : `<p class="mnbetter">Besser wäre: ${esc(good.t)}</p>`}<small>${esc(m.why)}</small><small>${res.ok ? 'Disziplin +8 · +10 Münzen' : 'Disziplin +1'} · Nächste Woche wartet ein neuer Moment.</small></div>${mannersHist(p)}`; }
+  return head + scene + `<div class="mncard"><span class="mnic">${ic(m.spr, ['#ffd23f', '#ff8a00', '#ffffff'], 40, 1)}</span><p>${esc(m.t).replace('{n}', `<b>${nm}</b>`)}</p></div>`
+    + `<div class="mnopts mnopts3">${mnOpts(m, M.wk).map(o => `<button class="mnopt" data-mn="${m.id}|${o.i}">${esc(o.t)}</button>`).join('')}</div>${mannersHist(p)}`;
 }
-/* v3.282 (Andi): „Erziehen im Alltag“ – die Momente passieren nebenbei: Das Pixelmonster macht ab und zu Unfug (oder etwas Tolles),
-   das Achtung-Symbol erscheint, und im Fenster läuft die Szene als kleine Animation. Unten: letzte Situationen + Disziplin-Verlauf. */
-const MN_GOOD = new Set(['teilen', 'klo', 'warten', 'zaehne', 'aufraeumen', 'gemuese', 'kaputt']);
 let _mnRaf = 0;
 function mannersScene(cv, m, res) {
-  cancelAnimationFrame(_mnRaf); if (!cv || !m) return; const p = S.pet, ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const good = MN_GOOD.has(m.id), t0 = now();
+  cancelAnimationFrame(_mnRaf); if (!cv || !m) return; const p = S.pet, ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const good = !!m.g, t0 = now();
   const step = () => { if (!cv.isConnected) return; const t = now() - t0, f = Math.floor(t / 140), old = LCD_MODE; LCD_MODE = false;
     try { drawBG(ctx, S.settings.bg, f, false); ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(0, 0, 80, 44);
       const g = speciesGeo(Math.min(p.stage, 4), p.line), mood = res ? (res.ok ? 'happy' : 'idle') : good ? 'happy' : f % 6 < 3 ? 'happy' : 'idle';
@@ -187,64 +71,51 @@ function mannersScene(cv, m, res) {
   step();
 }
 function mannersHist(p) {
-  const days = [...Array(7)].map((_, i) => kAdd(dkey(), i - 6)), cnt = {}; (S.events || []).forEach(e => { if (e.k === 'disc' && e.kind === 'manners' && days.includes(e.d)) { const c = cnt[e.d] || (cnt[e.d] = [0, 0]); c[e.ok ? 0 : 1]++; } });
-  const bars = days.map(d => { const c = cnt[d] || [0, 0]; return `<span class="mnday" title="${deDate(d)}"><i class="ok" style="height:${c[0] * 9}px"></i><i class="no" style="height:${c[1] * 9}px"></i><small>${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][new Date(d + 'T12:00').getDay()]}</small></span>`; }).join('');
-  const last = (S.events || []).filter(e => e.k === 'disc' && e.kind === 'manners').slice(-4).reverse().map(e => { const m = MANNERS.find(x => x.id === e.m); return m ? `<li class="${e.ok ? 'ok' : 'no'}">${e.ok ? '✓' : '✗'} ${esc(m.t.replace('{n}', p.name || 'Es'))}</li>` : ''; }).join('');
-  return `<div class="mnhist"><b class="px">DIE LETZTEN 7 TAGE</b><div class="mnbars">${bars}</div>${last ? `<ul class="mnlast">${last}</ul>` : '<p class="muted">Noch keine Situationen erlebt.</p>'}</div>`;
+  const last = (S.events || []).filter(e => e.k === 'disc' && e.kind === 'manners').slice(-5).reverse().map(e => { const m = MANNERS.find(x => x.id === e.m); return m ? `<li class="${e.ok ? 'ok' : 'no'}">${e.ok ? '✓' : '✗'} ${esc(m.t.replace('{n}', p.name || 'Es'))}</li>` : ''; }).join('');
+  return last ? `<div class="mnhist"><b class="px">LETZTE MOMENTE</b><ul class="mnlast">${last}</ul></div>` : '';
 }
-/* Alltags-Moment auslösen: höchstens alle paar Minuten, nur auf dem Pixel-Reiter, wach, ohne Fenster, nicht im Fokus/Pause/Ausflug */
+/* Moment auslösen: ab seinem Tag genau einmal, nur auf dem Pixel-Reiter, wach, ohne Fenster, nicht im Fokus/Pause/Ausflug */
 function mannersLiveTick() {
   try {
     const p = S && S.pet; if (!p || p.dead || p.stage === 0 || p.sleeping || S.focus || S.petPause || S.trip || document.hidden || S.ui.tab !== 'pet' || document.getElementById('mod')) return;
-    const M = mannersToday(p); if (p.manners.live || p.manners.show) return; const open = M.filter(m => !p.manners.done.some(d => d.id === m.id)); if (!open.length) return;
-    if (now() - (p.manners.liveAt || 0) < 8 * 6e4 || Math.random() > .25) return;
-    const m = open[0]; p.manners.live = m.id; p.manners.liveAt = now(); anim = {type: MN_GOOD.has(m.id) ? 'happy' : 'laugh', t0: now(), idle: true}; sfx('sel');
-    toast(`${esc(m.t.replace('{n}', p.name || 'Dein Pixelmonster'))} <b>→ Erziehen</b>`, 4200); save(); renderView();
+    const m = mannersWeek(p), M = p.manners; if (!mannersDue(p) || M.live || M.liveAt) return;
+    if (Math.random() > .25) return;
+    M.live = m.id; M.liveAt = now(); anim = {type: m.g ? 'happy' : 'laugh', t0: now(), idle: true}; sfx('sel');
+    toast(`${esc(m.t.replace('{n}', p.name || 'Dein Pixelmonster'))} <b>→ Dojo</b>`, 4200); save(); renderView();
   } catch (e) { logErr('mn:live', e); }
 }
 if (typeof setInterval === 'function') setInterval(mannersLiveTick, 60000);
-function mannersAnswer(mid, a) {
-  const p = S.pet; mannersToday(p); const m = MANNERS.find(x => x.id === mid); if (!m || p.manners.done.some(d => d.id === mid)) return;
-  const ok = a === m.a; p.manners.done.push({id: mid, a, ok}); p.manners.total++; if (p.manners.live === mid) p.manners.live = null; if (ok) p.manners.ok++; p.manners.show = true;
-  if (ok) { p.st.discipline = clamp(p.st.discipline + 8, 0, 100); careXP(1); sfx('ok'); anim = {type: 'happy', t0: now()}; } else { p.st.discipline = clamp(p.st.discipline + 1, 0, 100); sfx('no'); }
-  if (p.manners.done.length === 3 && p.manners.done.every(d => d.ok)) { addCoins(10); setTimeout(() => toast('🌟 Alle 3 Benimm-Momente richtig! +10 Münzen'), 400); }
+function mannersAnswer(mid, i) {
+  const p = S.pet, m = mannersWeek(p), M = p.manners; if (m.id !== mid || M.res || !mannersDue(p)) return; const o = m.o[+i]; if (!o) return;
+  const ok = !!o.ok; M.res = {i: +i, ok}; M.total++; M.live = null; if (ok) M.ok++;
+  if (ok) { p.st.discipline = clamp(p.st.discipline + 8, 0, 100); addCoins(10); careXP(1); sfx('ok'); anim = {type: 'happy', t0: now()}; } else { p.st.discipline = clamp(p.st.discipline + 1, 0, 100); sfx('no'); }
   track('disc', {kind: 'manners', m: mid, ok: ok ? 1 : 0}); save(); discRender();
 }
 function discMeter() { const p = S.pet, el = $('#discmeter'); if (!el || !p) return; const v = Math.round(p.st.discipline); el.innerHTML = `<span class="dmlbl"><b>DISZIPLIN</b><em>${v}/100</em></span><span class="dmseg">${Array.from({length: 10}, (_, i) => `<i class="${i < Math.round(v / 10) ? 'on' : ''} ${i >= 7 ? 'gold' : ''}"></i>`).join('')}</span><small>${v >= 75 ? '★ Ab 75: +10 % XP – aktiv!' : `Ab 75 gibt es +10 % XP · noch ${75 - v}`}</small>`; }
 function discRender() {
-  const box = $('#discbody'); if (!box) return; const tab = S.ui.discTab || 'manners';
+  const box = $('#discbody'); if (!box) return; const tab = S.ui.discTab || 'tricks';
   document.querySelectorAll('[data-dtab]').forEach(b => b.classList.toggle('on', b.dataset.dtab === tab)); discMeter();
-  if (tab === 'manners') { _ts = null; box.innerHTML = mannersHtml(); hydrate(box);
-    { const pm = S.pet.manners, D = pm.done, lastD = D[D.length - 1], M = mannersToday(S.pet), cur = (pm.live && M.find(m => m.id === pm.live)) || M.find(m => !D.some(d => d.id === m.id)); mannersScene($('#mncv', box), pm.show && lastD ? MANNERS.find(m => m.id === lastD.id) : cur, pm.show ? lastD : null); }
-    box.querySelectorAll('[data-mn]').forEach(b => b.onclick = () => { const [m, a] = b.dataset.mn.split('|'); mannersAnswer(m, a); });
-    const nx = $('#mnnext', box); if (nx) nx.onclick = () => { S.pet.manners.show = false; sfx('sel'); discRender(); };
+  if (tab === 'manners') { _ks = null; box.innerHTML = mannersHtml(); hydrate(box);
+    { const p = S.pet, m = mannersWeek(p); mannersScene($('#mncv', box), m, p.manners.res); }
+    box.querySelectorAll('[data-mn]').forEach(b => b.onclick = () => { const [m, i] = b.dataset.mn.split('|'); mannersAnswer(m, i); });
     return; }
-  const p = S.pet; const learned = trickLearned(p).length;
-  box.innerHTML = `<div class="trstage"><canvas id="trcv" width="80" height="56"></canvas><div class="trbub" id="trbub"></div></div>
-    <div class="trmsg" id="trmsg">Wähle einen Trick und gib seinen Code mit A · B · C ein. Jeder Versuch kostet 3 Energie.</div>
-    <div class="tkpad"><div class="tkbox" id="tkcode"></div><div class="tkkeys">${['A', 'B', 'C'].map(k => `<button class="tkkey" data-tk="${k}" aria-label="Knopf ${k}">${k}</button>`).join('')}</div></div>
-    <div class="row" style="justify-content:space-between;align-items:center;margin:10px 0 6px"><b class="px" style="font-size:9px">TRICKS ${learned}/${TRICKS.length}</b>${learned ? `<button class="chip ${S.ui.trickShow ? 'on' : ''}" id="trshow">VORFÜHR-MODUS</button>` : ''}</div>
-    <div class="trbtns" id="trbtns"></div>`;
-  box.querySelectorAll('[data-tk]').forEach(b => b.onclick = () => trickKey(b.dataset.tk));
-  const sh = $('#trshow', box); if (sh) sh.onclick = () => { S.ui.trickShow = !S.ui.trickShow; _tk = null; sh.classList.toggle('on', S.ui.trickShow); $('#trmsg').innerHTML = S.ui.trickShow ? '🎭 Vorführ-Modus: Tipp einfach den Code eines gelernten Tricks ein – kostet keine Energie.' : 'Übungs-Modus: Wähle einen Trick.'; trickButtons(); };
-  _ts = null; _tk = null; trickStage($('#trcv', box)); trickButtons();
+  ksRender(box);
 }
 function discModal() {
-  if (!needAlive()) return; const p = S.pet; trickState(p); mannersToday(p); S.ui.trickShow = false; _tk = null;
-  if (!S.ui.discTab) S.ui.discTab = 'manners'; if (p.manners && p.manners.live) S.ui.discTab = 'manners'; /* v3.282: wartender Alltags-Moment zuerst */
-  const body = openModal('Erziehen', `
+  if (!needAlive()) return; const p = S.pet; atkState(p); mannersWeek(p); _kk = null;
+  S.ui.discTab = p.manners && p.manners.live ? 'manners' : 'tricks'; /* v3.354 (A4): Kampfschule zuerst, wartender Alltags-Moment hat Vorrang */ /* v3.282: wartender Alltags-Moment zuerst */
+  const body = openModal('Dojo', `   /* v3.357 (Andi): „Erziehen“ heißt jetzt Dojo */
     ${p.fakeCall ? `<div class="banner" style="background:#ffe8a8;margin:0 0 10px"><span class="duebic">${ic('excl', ['#ffd23f'], 26, 1)}</span><div class="grow"><b class="px" style="font-size:9px">ES QUENGELT!</b><br>Es ruft – aber eigentlich fehlt ihm nichts.</div><button class="btn sm bad" id="scold">Ermahnen</button></div>` : ''}
     <div class="discmeter" id="discmeter"></div>
-    <div class="qgseg discseg"><button data-dtab="manners">Alltag</button><button data-dtab="tricks">Trick-Schule</button></div>
-    <div id="discbody"></div>`, () => { _ts = null; _tk = null; });
+    <div class="qgseg discseg"><button data-dtab="tricks">Attacken lernen</button><button data-dtab="manners">Alltag</button></div>
+    <div id="discbody"></div>`, () => { _ks = null; _kk = null; });
   const sc = $('#scold', body); if (sc) sc.onclick = () => discipline('scold');
   body.querySelectorAll('[data-dtab]').forEach(b => b.onclick = () => { S.ui.discTab = b.dataset.dtab; sfx('sel'); discRender(); });
   discRender();
 }
 
-// Gelernte Tricks tauchen auf dem Hauptbildschirm als spontane Gesten auf
-const TRICK_IDLE = {sitz: 'duck', pfote: 'wave', huepf: 'hop', rolle: 'spinjump', tanz: 'dance', verbeug: 'stretch', kreisel: 'spinjump'};
-function trickIdlePool(p) { return p && p.tricks ? trickLearned(p).map(id => TRICK_IDLE[id]).filter(Boolean) : []; }
+// v3.355: Wer Attacken gelernt hat, zeigt auf dem Hauptbildschirm ab und zu eine kleine Kampfpose
+function trickIdlePool(p) { const n = p ? atkLearned(p).length : 0; return n ? (n >= 6 ? ['spinjump', 'hop', 'stretch'] : ['spinjump']) : []; }
 /* ================= KUSCHELN & TRAINING ================= */
 // Kuscheln: mit dem Finger über das Pixelmonster streicheln – Kopf kraulen, Bauch kitzeln, die geheime Kitzelstelle finden.
 let _cud = null;
