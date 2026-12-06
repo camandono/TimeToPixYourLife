@@ -4,6 +4,12 @@
 
 ---
 
+## v3.365 – Seltene, lebendige Besuche; CD läuft an wie eine echte (06.12.2026)
+
+- **Andi (Besuche):** Zufällige Besuche kommen seltener: höchstens einer alle 2 bis 3 Tage, vorher bis zu zwei am Tag. Der Gast läuft von links herein, hat Mimik (schaut, blinzelt, lacht, winkt), tröstet das Pixelmon, wenn es traurig, krank oder hungrig ist, gähnt abends und hat ab und zu einen gemeinsamen Moment mit ihm. Am Ende läuft er wieder hinaus, statt einfach zu verschwinden. Antippen begrüßt ihn wie bisher.
+- **Andi:** Freunde aus älteren Spielständen mit einer Pixelmon-Art, die es nicht mehr gibt, werden als aktuelle Art gezeichnet.
+- **Andi (PXY-CDs):** Die gewählte CD startet im bisherigen Tempo und beschleunigt in 2,4 Sekunden gleichmäßig auf 0,5 Sekunden je Umdrehung, ohne Sprung beim Übergang.
+
 ## v3.364 – PXY-Wechsel mit dem echten Pixelmon, Defender-Schild, Dojo-Symbol (06.12.2026)
 
 - **Andi (PXY-Wechsel):** Die Ein- und Aus-Animation geht jetzt vom echten Pixelmon aus: gleiche Stelle im Display, gleiche Stimmung, gleiches Outfit. Die Animation liegt deckungsgleich über dem Display, und solange sie läuft, ist das Pixelmon im LCD unsichtbar und bleibt stehen. Es gibt nie mehr zwei Pixelmon gleichzeitig.

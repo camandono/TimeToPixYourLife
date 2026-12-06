@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.365: Besuche seltener und lebendig; PXY-CD läuft an wie eine echte
 - v3.364: PXY-Wechsel mit dem echten Pixelmon und nur von drinnen; Defender-Schild; Dojo-Kampfanzug
 - v3.363: Freunde einladen: bis zu zwei Gäste im Display bis abends, gemeinsame Momente
 - v3.362: Port: Schild statt Sanduhr, Doppeltipp holt zurück; Eintritt sieht echt aus

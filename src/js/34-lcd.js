@@ -212,7 +212,7 @@ function render() {
     if (anim && (anim.type === 'pet' || anim.type === 'happy')) { for (let i = 0; i < 3; i++) { const hy = headTop - 2 - ((FRAME * 2 + i * 6) % 14); drawMiniHeart(ctx, ox - 8 + i * 8, hy); } }
     if (p.stage > 0 && !(p.sleeping || p.lightOff) && ((anim && anim.type === 'bday') || (typeof isBirthday === 'function' && isBirthday(p)))) drawPartyHat(ctx, ox, headTop, at, anim && anim.type === 'bday');
     if (anim && anim.type === 'bday') for (let i = 0; i < 14; i++) P(ctx, (i * 13 + FRAME * (i % 3 + 1)) % W, 9 + (i * 7 + FRAME * 2) % 48, ['#ff5ca8', '#ffe14f', '#5ce1e6', '#3fbf55'][i % 4]);
-    if (S.visitor) drawVisitor(ctx);
+    if (S.visitor) drawVisitor(ctx, ox, headTop);
     if (S.guests && S.guests.length && typeof drawGuests === 'function') drawGuests(ctx, ox, oy, g, headTop);   // v3.363 (D1/D2)
     if (anim && anim.type === 'grad') drawGradFx(ctx, ox, oy, g, at);
     if (anim && anim.type === 'sparkle') for (let i = 0; i < 8; i++) { const a = FRAME / 3 + i; P(ctx, ox + Math.cos(a) * (g.brx + 4), oy + (g.top + g.bottom) / 2 + Math.sin(a) * ((g.bottom - g.top) / 2 + 2), '#ffe14f'); }

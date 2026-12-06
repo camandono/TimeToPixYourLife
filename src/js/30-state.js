@@ -20,7 +20,7 @@ function defaultState() {
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, questDesign: 'pixel', saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', pxyShell: 'graphit', pxyBg: 'none', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
-    gameStats: {}, gameDaily: null, stamina: {v: 0, day: '', done: [], last: ''}, guests: [], guestFun: {d: '', n: 0}, saga: sagaDefault(), stk: {own: {}, egg: [], console: [], pxy: []}, ui: {tab: 'pet', shopGrp: 'food', shopLast: {}, shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
+    gameStats: {}, gameDaily: null, stamina: {v: 0, day: '', done: [], last: ''}, guests: [], guestFun: {d: '', n: 0}, visitLast: '', saga: sagaDefault(), stk: {own: {}, egg: [], console: [], pxy: []}, ui: {tab: 'pet', shopGrp: 'food', shopLast: {}, shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
@@ -79,7 +79,7 @@ const MIGRATIONS = [
     if (!st.stamina || typeof st.stamina !== 'object') st.stamina = {v: 0, day: '', done: [], last: ''};
   }},
   {v: 13, name: 'Freunde einladen (Sammelauftrag D1/D2)', run: st => { // v3.363
-    if (!Array.isArray(st.guests)) st.guests = []; if (!st.guestFun || typeof st.guestFun !== 'object') st.guestFun = {d: '', n: 0};
+    if (!Array.isArray(st.guests)) st.guests = []; if (!st.guestFun || typeof st.guestFun !== 'object') st.guestFun = {d: '', n: 0}; if (typeof st.visitLast !== 'string') st.visitLast = '';   // v3.365: Tag des letzten Zufallsbesuchs
   }}
 ];
 /* v3.323: Spielstand der Retro-PC-Story (docs/26-story-konzept.md). NICHT S.story – das gehört zum Story-Buch (stState). */

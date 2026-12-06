@@ -126,6 +126,7 @@ Beim Start in `idb`-Stand holt `preloadExtras()` die Daten in `XMEM`, `readExtra
 - v3.359: `S.stamina.tr` = Tage mit Kraftzirkel/Yoga. `S.stamina.v` ist nur ein Zwischenwert: Die Ausdauer wird immer aus `h.rew[Tag].n` und `tr` neu berechnet (`stamCalc`).
 - v3.360: Einträge in `S.outToys` können `tmp: 1` tragen (aus dem Shop geworfenes Spielzeug, C1). Sie gelten nur, solange das Pixelmon draußen und der Shop-Reiter offen ist, und werden sonst von `outToys()` entfernt. `S.stats.toySmash` zählt zertrümmertes Spielzeug (C2, kommt immer heil zurück).
 - v3.363 (Migration v13, Schema 13): `S.guests` = eingeladene Freunde `[{id, until, at}]` (höchstens 2, bis 21 Uhr), `S.guestFun` = `{d, n}` (Laune aus gemeinsamen Momenten, höchstens 5 am Tag).
+- v3.365 (gleiche Migration v13): `S.visitLast` = Tag des letzten Zufallsbesuchs (höchstens einer alle 2–3 Tage).
 
 ### Tagebuch-Einträge: neue optionale Felder (v3.200)
 `S.diary[]` – `ti` (Überschrift), `pp` (Papier: linie/kariert/rosa/mint/himmel/nacht, Standard linie), `st` (bis zu 3 Sticker-Emojis). Fehlen sie, wird der Eintrag wie bisher gezeigt – keine Migration nötig. `S.ui.diaryPP` = zuletzt gewähltes Papier.

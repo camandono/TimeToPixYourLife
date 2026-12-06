@@ -95,7 +95,12 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 /* v3.345 (Andi): gewählte CD hebt sich (wie bisher) UND dreht sich langsam */
 /* v3.351 (Andi, L6): Nur der Aufdruck der CD dreht sich – schnell wie eine echte CD. Schale, Regenbogen-Spiegelung und
    Beschriftung („Pixel“, „Quests“ …) bleiben gerade stehen (die Spiegelung hängt am Licht, nicht an der Drehung). */
-body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycdspin 1.6s linear infinite}
+/* v3.365 (Andi): Die CD läuft an wie eine echte – startet im bisherigen Tempo (1,6 s je Umdrehung = 225°/s) und beschleunigt in 2,4 s
+   gleichmäßig auf 720°/s (0,5 s je Umdrehung), danach läuft sie gleichmäßig weiter. Die Anlauf-Kurve ist eine exakte Parabel
+   (cubic-bezier mit Start-/Endsteigung 0,476 / 1,524), der Anlauf endet bei 1134° = 54° → die Dauerdrehung beginnt genau dort, kein Sprung. */
+body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{will-change:transform;animation:pxycdup 2.4s cubic-bezier(.333,.159,.667,.492) both,pxycdfast .5s linear 2.4s infinite}
+@keyframes pxycdup{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(1134deg)}}
+@keyframes pxycdfast{from{transform:translate(-50%,-50%) rotate(54deg)}to{transform:translate(-50%,-50%) rotate(414deg)}}
 @keyframes pxycdspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .clabel{animation:none}}
 /* v3.352 (Andi, L1): Herunterfahren – Gerät klappt spiegelverkehrt zum Aufklappen zu */

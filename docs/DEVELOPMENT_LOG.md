@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.365 – Besuche und CD-Anlauf
+
+`visitAllowed` (`VISIT_GAP`, `S.visitLast`), `VISIT_CHANCE` 1,5 % je 15-s-Takt. `drawVisitor` gibt an `visitorDraw` (46-freunde-besuch.js) ab: `visitorX` (herein/hinaus), Mimik `guestFace`, Momente über `guestMomentTick(t, 1, _vs)`. `guestLine` ersetzt unbekannte Arten. CSS: `pxycdup` (Parabel per cubic-bezier, endet bei 1134°) und `pxycdfast` (ab 54°, 0,5 s).
+
 ### v3.364 – PXY-Wechsel und Dojo-Symbol
 
 `pxyPetPixels()` zeichnet das Pixelmon mit `drawPetCached` an `p.x`/Boden auf eine 80×64-Leinwand (LCD-Raster); Hoch- und Herunterfahren nutzen diese Pixel statt einer zentrierten Vorschau. `pxyPetHoldSet` blendet das Pixelmon im `render` aus (`pxyPetHidden`) und hält es an (`pxyPetHold`). `pxyNeedHome(next)` in `pxyModeSet`/`pxyModeExit` ruft `walkClose('pxy')` und startet den Wechsel nach der Heimkehr. `walkStart` wartet, solange `pxySwitching()`. Neues Sprite `gi`, PXI-Linie `gi`, LCD-Menü-Glyphe `disc`, `NEED_ICON.disc`.

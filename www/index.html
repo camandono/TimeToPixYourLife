@@ -3174,7 +3174,12 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 /* v3.345 (Andi): gewählte CD hebt sich (wie bisher) UND dreht sich langsam */
 /* v3.351 (Andi, L6): Nur der Aufdruck der CD dreht sich – schnell wie eine echte CD. Schale, Regenbogen-Spiegelung und
    Beschriftung („Pixel“, „Quests“ …) bleiben gerade stehen (die Spiegelung hängt am Licht, nicht an der Drehung). */
-body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycdspin 1.6s linear infinite}
+/* v3.365 (Andi): Die CD läuft an wie eine echte – startet im bisherigen Tempo (1,6 s je Umdrehung = 225°/s) und beschleunigt in 2,4 s
+   gleichmäßig auf 720°/s (0,5 s je Umdrehung), danach läuft sie gleichmäßig weiter. Die Anlauf-Kurve ist eine exakte Parabel
+   (cubic-bezier mit Start-/Endsteigung 0,476 / 1,524), der Anlauf endet bei 1134° = 54° → die Dauerdrehung beginnt genau dort, kein Sprung. */
+body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{will-change:transform;animation:pxycdup 2.4s cubic-bezier(.333,.159,.667,.492) both,pxycdfast .5s linear 2.4s infinite}
+@keyframes pxycdup{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(1134deg)}}
+@keyframes pxycdfast{from{transform:translate(-50%,-50%) rotate(54deg)}to{transform:translate(-50%,-50%) rotate(414deg)}}
 @keyframes pxycdspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .clabel{animation:none}}
 /* v3.352 (Andi, L1): Herunterfahren – Gerät klappt spiegelverkehrt zum Aufklappen zu */
@@ -7685,7 +7690,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.364';
+const APP_VERSION = '3.365';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -11898,7 +11903,7 @@ function defaultState() {
     stats: {totalDone: 0, coinsEarned: 0, games: 0, hatched: 0, feeds: 0, cleans: 0, poops: 0, bestCatch: 0, bestBridge: 0, bestSlice: 0, bestDoodle: 0, focusMin: 0, bosses: 0, deaths: 0, revives: 0, bought: 0, maxStage: 0, bestStreak: 0, shiny: 0, miniDone: 0, resists: 0, relapses: 0, cravings: 0, rewards: 0, lowDone: 0, comebacks: 0, restDays: 0},
     settings: {life: true, restless: false, questDesign: 'pixel', saverText: 'Send Pix', saverAnim: 'spin', saverSpeed: 'normal', lifeFx: 'normal', frame: 'egg', pxyShell: 'graphit', pxyBg: 'none', shell: 'sh_lila', lcd: 'lcd_farbe', bg: 'bg_zimmer', bed: 22, wake: 7, gentle: false, rest: false, dayStart: 0, sound: true, music: false, vol: 0.5, vib: true, photoFx: 'aus', keyset: 'klack', keysetGlobal: false, orient: 'auto',
       notif: {asked: false, on: false, daily: true, dailyTime: '19:00', evening: false, boss: false, pet: false, petInApp: true}},
-    gameStats: {}, gameDaily: null, stamina: {v: 0, day: '', done: [], last: ''}, guests: [], guestFun: {d: '', n: 0}, saga: sagaDefault(), stk: {own: {}, egg: [], console: [], pxy: []}, ui: {tab: 'pet', shopGrp: 'food', shopLast: {}, shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
+    gameStats: {}, gameDaily: null, stamina: {v: 0, day: '', done: [], last: ''}, guests: [], guestFun: {d: '', n: 0}, visitLast: '', saga: sagaDefault(), stk: {own: {}, egg: [], console: [], pxy: []}, ui: {tab: 'pet', shopGrp: 'food', shopLast: {}, shopSort: 'price', shopFav: false, questCat: 'all', fold: {}}};
 }
 /* ----- Laden: sicher, mit Sicherheitskopie und Migrationen (v3.85) -----
    Reihenfolge: aktueller Stand → letzte Sicherheitskopie (_prev) → neu starten.
@@ -11957,7 +11962,7 @@ const MIGRATIONS = [
     if (!st.stamina || typeof st.stamina !== 'object') st.stamina = {v: 0, day: '', done: [], last: ''};
   }},
   {v: 13, name: 'Freunde einladen (Sammelauftrag D1/D2)', run: st => { // v3.363
-    if (!Array.isArray(st.guests)) st.guests = []; if (!st.guestFun || typeof st.guestFun !== 'object') st.guestFun = {d: '', n: 0};
+    if (!Array.isArray(st.guests)) st.guests = []; if (!st.guestFun || typeof st.guestFun !== 'object') st.guestFun = {d: '', n: 0}; if (typeof st.visitLast !== 'string') st.visitLast = '';   // v3.365: Tag des letzten Zufallsbesuchs
   }}
 ];
 /* v3.323: Spielstand der Retro-PC-Story (docs/26-story-konzept.md). NICHT S.story – das gehört zum Story-Buch (stState). */
@@ -12769,7 +12774,7 @@ function render() {
     if (anim && (anim.type === 'pet' || anim.type === 'happy')) { for (let i = 0; i < 3; i++) { const hy = headTop - 2 - ((FRAME * 2 + i * 6) % 14); drawMiniHeart(ctx, ox - 8 + i * 8, hy); } }
     if (p.stage > 0 && !(p.sleeping || p.lightOff) && ((anim && anim.type === 'bday') || (typeof isBirthday === 'function' && isBirthday(p)))) drawPartyHat(ctx, ox, headTop, at, anim && anim.type === 'bday');
     if (anim && anim.type === 'bday') for (let i = 0; i < 14; i++) P(ctx, (i * 13 + FRAME * (i % 3 + 1)) % W, 9 + (i * 7 + FRAME * 2) % 48, ['#ff5ca8', '#ffe14f', '#5ce1e6', '#3fbf55'][i % 4]);
-    if (S.visitor) drawVisitor(ctx);
+    if (S.visitor) drawVisitor(ctx, ox, headTop);
     if (S.guests && S.guests.length && typeof drawGuests === 'function') drawGuests(ctx, ox, oy, g, headTop);   // v3.363 (D1/D2)
     if (anim && anim.type === 'grad') drawGradFx(ctx, ox, oy, g, at);
     if (anim && anim.type === 'sparkle') for (let i = 0; i < 8; i++) { const a = FRAME / 3 + i; P(ctx, ox + Math.cos(a) * (g.brx + 4), oy + (g.top + g.bottom) / 2 + Math.sin(a) * ((g.bottom - g.top) / 2 + 2), '#ffe14f'); }
@@ -15571,6 +15576,8 @@ const _gs = { next: 0, cur: null, face: {} };
 function guestUntil(t = now()) { const d = new Date(t), e = new Date(t); e.setHours(GUEST_EVENING, 0, 0, 0); if (d.getHours() >= GUEST_EVENING - 2) e.setDate(e.getDate() + 1); return +e; }
 function guestList() { if (!Array.isArray(S.guests)) S.guests = []; const t = now(); S.guests = S.guests.filter(g => g && g.until > t && (S.friends || []).some(f => f.id === g.id)); return S.guests; }
 const guestFriend = g => (S.friends || []).find(f => f.id === g.id);
+/* v3.365 (Andi): ältere Spielstände können Freunde mit einer Art haben, die es nicht mehr gibt → als aktuelle Art zeichnen */
+const guestLine = l => (typeof LINES !== 'undefined' && LINES[l]) ? l : 'glut';
 const guestIs = id => guestList().some(g => g.id === id);
 function guestBlock() {   // Grund, warum gerade niemand eingeladen werden kann (oder '')
   const p = S.pet; if (!p || p.dead || p.stage === 0) return 'Erst wenn dein Pixelmon geschlüpft ist.';
@@ -15597,11 +15604,11 @@ function guestFace(g, i, t) {
   if (t > F.until) { const r = Math.random(); F.mood = r < .45 ? 'happy' : r < .75 ? 'idle' : r < .9 ? 'surprised' : 'sleep'; F.arms = Math.random() < .15; F.look = Math.random() < .5 ? 1 : 0; F.until = t + (F.mood === 'sleep' ? 260 : 1800 + Math.random() * 2600); }
   return F;
 }
-function guestMomentTick(t, n) {
-  const p = S.pet; if (_gs.cur && t > _gs.cur.end) _gs.cur = null; if (_gs.cur || !n) return;
-  if (!_gs.next) _gs.next = t + rint(...GUEST_MOMENT_MS); if (t < _gs.next) return; _gs.next = t + rint(...GUEST_MOMENT_MS);
+function guestMomentTick(t, n, st = _gs) {   // st: _gs (eingeladene Gäste) oder _vs (zufälliger Besuch, v3.365)
+  const p = S.pet; if (st.cur && t > st.cur.end) st.cur = null; if (st.cur || !n) return;
+  if (!st.next) st.next = t + rint(...GUEST_MOMENT_MS); if (t < st.next) return; st.next = t + rint(...GUEST_MOMENT_MS);
   if (!p || p.sleeping || p.lightOff || mode !== 'normal' || anim || document.hidden || (typeof pixelWorldPaused === 'function' && pixelWorldPaused())) return;
-  const id = pick(Object.keys(GUEST_MOMENTS)), M = GUEST_MOMENTS[id], gi = rint(0, n - 1); _gs.cur = { id, gi, t0: t, end: t + M.dur * 1000 };
+  const id = pick(Object.keys(GUEST_MOMENTS)), M = GUEST_MOMENTS[id], gi = rint(0, n - 1); st.cur = { id, gi, t0: t, end: t + M.dur * 1000 };
   if (M.petAnim) anim = { type: M.petAnim, t0: now() };
   const k = dkey(); if (!S.guestFun || S.guestFun.d !== k) S.guestFun = { d: k, n: 0 };
   if (S.guestFun.n < GUEST_FUN_MAX) { S.guestFun.n++; p.st.fun = clamp(p.st.fun + 2, 0, 100); }
@@ -15614,7 +15621,7 @@ function drawGuests(ctx, ox, oy, pg, headTop) {
     L.slice(0, GUEST_MAX).forEach((g, i) => {
       const f = guestFriend(g); if (!f) return; let x = GUEST_SLOTS[i]; if (Math.abs(x - ox) < 14) x = ox < 40 ? Math.min(72, ox + 22) : Math.max(8, ox - 22);
       const F = guestFace(g, i, t), inM = M && C.gi === i, mood = inM ? M.mood : F.mood, arms = inM ? !!M.arms : F.arms || (_gs.wave && _gs.wave.id === g.id && t < _gs.wave.end);
-      const m = buildMonster(f.line, Math.min(f.stage, 3), { mood, frame: FRAME, look: { col: f.col }, armsUp: arms, step: false, blink: mood === 'sleep' });
+      const m = buildMonster(guestLine(f.line), Math.min(f.stage, 3), { mood, frame: FRAME, look: { col: f.col }, armsUp: arms, step: false, blink: mood === 'sleep' });
       const jump = inM && M.jump ? Math.round(Math.abs(Math.sin(e * Math.PI * 3)) * 4) : 0, by = GROUND - m.geo.bottom - jump - (FRAME % 16 < 8 ? 0 : 1);
       drawPet(ctx, m, x, by, {}, FRAME);
       if (inM && M.fx) guestFx(ctx, M.fx, x, by + m.geo.top, ox, headTop, e);
@@ -15644,6 +15651,39 @@ function guestBind(body, re) {
   body.querySelectorAll('[data-gsend]').forEach(b => b.onclick = () => { guestSend(b.dataset.gsend); re(); });
 }
 FAQ.push(['Kann ich Freunde einladen?', `Ja. Im Freundebuch steht bei jedem Freund, den dein Pixelmon schon getroffen hat, „Einladen“. Er kommt ins Display und bleibt bis zum Abend, höchstens ${GUEST_MAX} gleichzeitig. Ab und zu haben die beiden einen kleinen gemeinsamen Moment. Geht dein Pixelmon durch den Magischen Port hinaus, gehen die Freunde nach Hause. Freunde sind nie traurig, wenn du keine Zeit hast.`]);
+
+/* ================= v3.365 (Andi: „Besuche kommen zu oft und stehen nur wie ein Sticker da“) =================
+   Zufälliger Besuch: höchstens einer alle VISIT_GAP Tage (am zweiten Tag zur Hälfte, ab dem dritten sicher möglich), dann pro Takt
+   (15 s auf dem Pixel-Reiter) VISIT_CHANCE. Der Gast läuft von links herein, hat dieselbe Mimik wie eingeladene Freunde, reagiert auf
+   die Laune des Pixelmons (tröstet, wenn es traurig, krank oder hungrig ist), gähnt abends, hat gemeinsame Momente (GUEST_MOMENTS)
+   und läuft am Ende wieder hinaus, statt zu verschwinden. Antippen begrüßt ihn wie bisher (greetVisitor: Freundebuch + Geschenk). */
+const VISIT_GAP = 2, VISIT_CHANCE = .015, VISIT_WALK = 1600, VISIT_X = 13;
+const _vs = { next: 0, cur: null, face: {} };
+function visitAllowed() {
+  const k = dkey(), last = S.visitLast || ''; if (S.visitDay === k && (S.visitN || 0) >= 1) return false;
+  if (!last) return true; const d = typeof daysBetween === 'function' ? daysBetween(new Date(last), new Date(k)) : 3;
+  if (d >= VISIT_GAP + 1) return true; if (d === VISIT_GAP) return mnHashDay(k) % 2 === 0; return false;
+}
+const mnHashDay = k => [...String(k)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+function visitorX(v, t) {   // hereinlaufen, stehen, hinauslaufen (Anzeige-Koordinate im LCD)
+  const tin = (now() - (v.t0 || 0)) / VISIT_WALK, tout = (v.until - now()) / VISIT_WALK;
+  if (tin < 1) return Math.round(-10 + (VISIT_X + 10) * tin); if (tout < 1) return Math.round(-10 + (VISIT_X + 10) * Math.max(0, tout)); return VISIT_X;
+}
+function visitorDraw(ctx, ox, headTop) {
+  const v = S.visitor; if (!v) return; const p = S.pet, t = performance.now();
+  if (now() > v.until) { S.visitor = null; _vs.cur = null; return; }
+  const x = visitorX(v, t), walking = x !== VISIT_X; let F = guestFace({ id: 'visit:' + v.name }, 0, t);
+  const sad = p && (p.sick || (typeof needs === 'function' && needs(p).length >= 3) || p.st.fun < 25), late = new Date().getHours() >= 21;
+  if (!walking) guestMomentTick(t, 1, _vs); const C = _vs.cur, M = C ? GUEST_MOMENTS[C.id] : null, e = C ? (t - C.t0) / (C.end - C.t0) : 0;
+  let mood = M ? M.mood : sad ? (F.mood === 'happy' ? 'sad' : F.mood) : late && Math.random() < .002 ? 'sleep' : F.mood, arms = M ? !!M.arms : F.arms;
+  if (walking) { mood = 'happy'; arms = false; }
+  const m = buildMonster(guestLine(v.line), Math.min(v.stage, 3), { mood, frame: FRAME, look: { col: v.col }, step: walking && FRAME % 8 < 4, armsUp: arms, blink: mood === 'sleep' });
+  const jump = M && M.jump ? Math.round(Math.abs(Math.sin(e * Math.PI * 3)) * 4) : 0, oy = GROUND - m.geo.bottom - jump - (walking && FRAME % 8 < 4 ? 1 : 0);
+  drawPet(ctx, m, x, oy, {}, FRAME);
+  if (M && M.fx) guestFx(ctx, M.fx, x, oy + m.geo.top, ox, headTop, e);
+  else if (sad && !walking && FRAME % 24 < 12) drawMiniHeart(ctx, Math.round((x + ox) / 2), Math.min(oy + m.geo.top, headTop) - 4);   // tröstet
+  else if (!walking && FRAME % 10 < 6 && !M) drawMiniHeart(ctx, x - 3, oy + m.geo.top - 6);
+}
 /* ================= DEKO ================= */
 function drawDecoItem(ctx, id, f, night) {
   const b = new PixBuf();
@@ -15802,13 +15842,14 @@ const VISITOR_NAMES = ['Pipo', 'Mochi', 'Kiki', 'Bolt', 'Nori', 'Fizz', 'Lumi', 
 function maybeVisitor() {
   if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return;   // v3.318 (vorher Wrapper in 73-patches): kein Besuch im Fokus, in der Pause oder bei Licht aus
   const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || (S.guests && S.guests.length) || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
-  const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (S.visitN >= 2 || Math.random() > 0.04) return;
-  S.visitN++; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
+  const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (typeof visitAllowed === 'function' ? (!visitAllowed() || Math.random() > VISIT_CHANCE) : (S.visitN >= 2 || Math.random() > 0.04)) return;   // v3.365 (Andi): seltener – höchstens einer alle 2–3 Tage
+  S.visitN++; S.visitLast = k; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
   const name = pick(VISITOR_NAMES); const fr = S.friends.find(x => x.name === name);
-  S.visitor = fr ? Object.assign({}, fr, {until: now() + 3 * 6e4}) : {name, line: pick(Object.keys(LINES)), stage: rint(2, 7), col: pick(LOOK_COLORS.filter(Boolean)), until: now() + 3 * 6e4};
+  S.visitor = fr ? Object.assign({}, fr, {until: now() + 4 * 6e4, t0: now()}) : {name, line: pick(Object.keys(LINES)), stage: rint(2, 7), col: pick(LOOK_COLORS.filter(Boolean)), until: now() + 4 * 6e4, t0: now()};   // v3.365: t0 = hereinlaufen, 4 Min.
   sfx('call'); if (typeof lifeSoon === 'function') lifeSoon('visitor', 600); toast(`<b>BESUCH!</b> ${esc(name)} schaut vorbei – tipp ihn auf dem Display an!`, 4000);
 }
-function drawVisitor(ctx) {
+function drawVisitor(ctx, ox, headTop) {
+  if (typeof visitorDraw === 'function') return visitorDraw(ctx, ox == null ? 40 : ox, headTop == null ? 30 : headTop);   // v3.365: lebendiger Besuch (46-freunde-besuch.js)
   const v = S.visitor; if (!v) return; if (now() > v.until) { S.visitor = null; return; }
   const m = buildMonster(v.line, Math.min(v.stage, 3), {mood: 'happy', frame: FRAME, look: {col: v.col}, step: FRAME % 8 < 4});
   const oy = GROUND - m.geo.bottom - (FRAME % 10 < 5 ? 1 : 0); drawPet(ctx, m, 13, oy, {}, FRAME);

@@ -56,3 +56,17 @@ test('D1: Migration 13 legt guests an', async () => {
   a.ev(`window._t = {pet: null}; runMigrations(_t, 12); null`);
   assert.deepEqual(J(a, `[_t.guests, _t.guestFun]`), [[], { d: '', n: 0 }]);
 });
+
+test('v3.365: Zufallsbesuch höchstens einmal alle 2–3 Tage, läuft herein und hinaus, alte Arten werden ersetzt', async () => {
+  const a = await app();
+  a.ev(`S.visitLast = ''; S.visitDay = dkey(); S.visitN = 0; null`);
+  assert.equal(J(a, `visitAllowed()`), true);
+  a.ev(`S.visitN = 1; null`); assert.equal(J(a, `visitAllowed()`), false, 'heute schon einer');
+  a.ev(`S.visitN = 0; S.visitLast = kAdd(dkey(), -1); null`); assert.equal(J(a, `visitAllowed()`), false, 'gestern war einer');
+  a.ev(`S.visitLast = kAdd(dkey(), -3); null`); assert.equal(J(a, `visitAllowed()`), true);
+  a.ev(`S.visitor = {name: 'Pipo', line: 'robo', stage: 3, col: '', t0: now(), until: now() + 6e4}; null`);
+  assert.ok(J(a, `visitorX(S.visitor)`) < 13, 'kommt von links herein');
+  a.ev(`S.visitor.t0 = now() - 5000; null`); assert.equal(J(a, `visitorX(S.visitor)`), 13);
+  a.ev(`S.visitor.until = now() + 400; null`); assert.ok(J(a, `visitorX(S.visitor)`) < 13, 'läuft wieder hinaus');
+  assert.equal(J(a, `guestLine('blub')`), 'glut'); assert.equal(J(a, `guestLine('robo')`), 'robo');
+});

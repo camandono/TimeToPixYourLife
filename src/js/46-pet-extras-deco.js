@@ -156,13 +156,14 @@ const VISITOR_NAMES = ['Pipo', 'Mochi', 'Kiki', 'Bolt', 'Nori', 'Fizz', 'Lumi', 
 function maybeVisitor() {
   if (S && (S.focus || S.petPause || (S.pet && S.pet.lightOff))) return;   // v3.318 (vorher Wrapper in 73-patches): kein Besuch im Fokus, in der Pause oder bei Licht aus
   const p = S.pet; if (pixelWorldPaused() || !p || p.dead || p.stage === 0 || S.trip || S.visitor || (S.guests && S.guests.length) || p.sleeping || mode !== 'normal' || document.hidden || S.ui.tab !== 'pet') return;
-  const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (S.visitN >= 2 || Math.random() > 0.04) return;
-  S.visitN++; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
+  const k = dkey(); if (S.visitDay !== k) { S.visitDay = k; S.visitN = 0; } if (typeof visitAllowed === 'function' ? (!visitAllowed() || Math.random() > VISIT_CHANCE) : (S.visitN >= 2 || Math.random() > 0.04)) return;   // v3.365 (Andi): seltener – höchstens einer alle 2–3 Tage
+  S.visitN++; S.visitLast = k; if (Math.random() < .2 && typeof lifeSoon === 'function' && lifeOn()) { lifeSoon('visitor_cat', 400); track('visit_cat', {}); return toast('Eine Pixel-Katze huscht durchs Zimmer!', 3000); } /* v3.205 Katzenbesuch (Zoomies) */
   const name = pick(VISITOR_NAMES); const fr = S.friends.find(x => x.name === name);
-  S.visitor = fr ? Object.assign({}, fr, {until: now() + 3 * 6e4}) : {name, line: pick(Object.keys(LINES)), stage: rint(2, 7), col: pick(LOOK_COLORS.filter(Boolean)), until: now() + 3 * 6e4};
+  S.visitor = fr ? Object.assign({}, fr, {until: now() + 4 * 6e4, t0: now()}) : {name, line: pick(Object.keys(LINES)), stage: rint(2, 7), col: pick(LOOK_COLORS.filter(Boolean)), until: now() + 4 * 6e4, t0: now()};   // v3.365: t0 = hereinlaufen, 4 Min.
   sfx('call'); if (typeof lifeSoon === 'function') lifeSoon('visitor', 600); toast(`<b>BESUCH!</b> ${esc(name)} schaut vorbei – tipp ihn auf dem Display an!`, 4000);
 }
-function drawVisitor(ctx) {
+function drawVisitor(ctx, ox, headTop) {
+  if (typeof visitorDraw === 'function') return visitorDraw(ctx, ox == null ? 40 : ox, headTop == null ? 30 : headTop);   // v3.365: lebendiger Besuch (46-freunde-besuch.js)
   const v = S.visitor; if (!v) return; if (now() > v.until) { S.visitor = null; return; }
   const m = buildMonster(v.line, Math.min(v.stage, 3), {mood: 'happy', frame: FRAME, look: {col: v.col}, step: FRAME % 8 < 4});
   const oy = GROUND - m.geo.bottom - (FRAME % 10 < 5 ? 1 : 0); drawPet(ctx, m, 13, oy, {}, FRAME);
