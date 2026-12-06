@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.353 – C3 Jo-Jo
+
+`assets/toys/jojo.svg` neu (alle Kreise auf x = 256, Schnur senkrecht), `node scripts/spielzeug-bilder.js` erzeugt `src/js/65-welt-spielzeug-art.js` neu. Bewegung (`79-toy-tap.js`, `OT_MASS`) unverändert, sie war nicht die Ursache. Konzept für den Rest von Welle 5 liegt Andi zur Bestätigung vor.
+
 ### v3.352 – Welle 4b
 
 `pxyModeExit`/`pxyShutDraw`/`pxyShutSwitch`/`pxyShutEnd` in 67-pxy-modus.js (Knopf `pxyend` ruft `pxyModeExit`; `pxyModeSet(false)` bleibt sofort, z. B. für Tests). `pxyReattach` hängt Boot- und Shut-Canvas bei Neuzeichnen ins neue `#lcdslot`. Neue Datei `src/js/67-pxy-hintergruende.js` (SVG-Quellen, ~66 KB).

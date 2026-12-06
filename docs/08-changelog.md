@@ -4,6 +4,10 @@
 
 ---
 
+## v3.353 – Sammelauftrag Welle 5 (vorgezogen): Jo-Jo draußen (06.12.2026)
+
+- **C3:** Das Jo-Jo sah in der Außenwelt falsch aus. Ursache: Die Vorlage `assets/toys/jojo.svg` zeigte zwei Kreise nebeneinander (blau und pink) mit einer Schnur schräg nach unten – das wirkte wie zwei Bälle. Neu gezeichnet als ein Jo-Jo von vorn: Scheibe mit pinkem Ring, Achse in der Mitte, Schnur mit Fingerschlaufe nach oben. Das Bild ist unten bündig, liegt also beim Aufprall, Hochnehmen und Werfen richtig auf dem Boden. Im Zimmer bleibt die Pixel-Fassung.
+
 ## v3.352 – Sammelauftrag Welle 4b: Herunterfahren der PXY, drei PXY-Hintergründe (06.12.2026)
 
 - **L1:** „PXY beenden“ fährt jetzt mit kurzer Animation herunter (etwa 1,9 s), spiegelverkehrt zum Hochfahren: Das Pixelmon zerfällt in Pixel, das PXY-Logo blinkt kurz auf, das Gerät klappt zu, und im gewohnten Gerät (Ei oder Konsole) setzen sich dieselben Pixel wieder zum Pixelmon zusammen. Beim Hoch- und Herunterfahren wird der aktuelle Stand verwendet (Stimmung, Outfit, Farben). Antippen, Esc oder App-Wechsel brechen sauber ab; „Bewegung reduzieren“ = ohne Animation. Wird der Reiter zwischendurch neu gezeichnet, läuft die Animation im neuen Display weiter (galt auch fürs Hochfahren).

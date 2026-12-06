@@ -14,12 +14,13 @@
  .shine{fill:#fff;opacity:.72}
  .shadow{fill:#27324b;opacity:.12}
 </style>
-
-<path d="M256 285 C290 340 350 330 382 360" fill="none" stroke="#29324d" stroke-width="9"/>
-<path d="M256 285 C290 340 350 330 382 360" fill="none" stroke="#fff" stroke-width="4"/>
-<circle cx="190" cy="235" r="110" fill="#3fa9ff" class="ol"/>
-<circle cx="322" cy="235" r="110" fill="#ff5ca8" class="ol"/>
-<circle cx="190" cy="235" r="67" fill="#168de8" class="thin"/>
-<circle cx="322" cy="235" r="67" fill="#ec438f" class="thin"/>
-<path d="M145 160 Q185 125 218 159" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".7"/>
+<path d="M256 300 L256 150" fill="none" stroke="#29324d" stroke-width="10" stroke-linecap="round"/>
+<path d="M256 300 L256 150" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="256" cy="136" r="20" fill="none" stroke="#29324d" stroke-width="10"/>
+<circle cx="256" cy="136" r="20" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="256" cy="310" r="150" fill="url(#blue)" class="ol"/>
+<circle cx="256" cy="310" r="112" fill="url(#pink)" class="thin"/>
+<circle cx="256" cy="310" r="74" fill="url(#blue)" class="thin"/>
+<circle cx="256" cy="310" r="26" fill="url(#white)" class="thin"/>
+<path d="M170 222 Q215 188 262 196" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".7"/>
 </svg>

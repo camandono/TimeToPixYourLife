@@ -5,6 +5,7 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.353: Welle 5 vorgezogen – Jo-Jo draußen neu gezeichnet
 - v3.352: Welle 4b – PXY fährt mit Animation herunter, drei neue PXY-Hintergründe, Hintergrund-Wechsel abgesichert
 - v3.351: Welle 4a – PXY-Feinschliff (CD, Hinweis-Punkte, Blasen, Breite, Pflege-Knöpfe), „Mehr“-Reihenfolge, Erklärungen in „Entwicklung“
 - v3.350: Welle 3 – Clean-Quests farbig und deutlich, Projekte-Knopf, Checkliste als Zeilen, PXY-Symbole
