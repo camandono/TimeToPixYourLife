@@ -24,7 +24,7 @@ const WALK_CFG = { dur: 10 * 60000, roomSpeed: 22, speed: 52, jumpUp: 120, gap: 
   zapGapMs: 3 * 60000, zapMinDist: 150, zapSize: .8,
   g: 1100, step: 1 / 120, accel: 260, decel: 320, crouch: .11, turnMs: 150 };   // v3.243 Physik: Schwerkraft, fester Rechenschritt, Anlaufen/Bremsen, Absprung-Hocke, Umdrehen vor dem Loslaufen   // v3.195 Gegner-Alarm: Abstand zwischen zwei Alarmen, Mindestabstand zur Figur, Größe (× Figur-Maßstab)
 const WALK_DOOR = { x: 61, y: 25, w: 16, h: 31 };   // Tür im Zimmer (LCD-Pixel, rechte Wand, steht auf GROUND) – v3.185 größer, deckt den Schrank ab
-const WALK_BTN = { x: 54, y: 31, w: 6, h: 12 };     // v3.227: Sanduhr an der Wand links neben der Tür = Zurückrufen (zeigt die Restzeit); Tür antippen geht auch
+const WALK_BTN = { x: 34, y: 22, w: 13, h: 16 };   // v3.362 (Sammelauftrag I2): Schild mitten im Display statt Sanduhr neben dem Port;      // v3.227: Sanduhr an der Wand links neben der Tür = Zurückrufen (zeigt die Restzeit); Tür antippen geht auch
 const WALK_GLYPH = ['#####', '#...#', '#..##', '#...#', '#####'];
 // Stehpunkte: [Selektor, Typ, Merkmal]. Typ: boden (breit: laufen, Kante, Pause) · sockel (klein: draufstellen, umschauen)
 // · aussicht (oben an der Konsole: in die Ferne schauen) · versteck (Tab-Leiste: abtauchen, rausspitzen) · fenster (offenes Fenster)
@@ -150,7 +150,7 @@ function walkStart() {
   closeModal(); anim = null; S.walk = { start: now(), dur: typeof stamWalkMs === 'function' ? stamWalkMs() : WALK_CFG.dur };   // v3.359: + Ausdauer (61-ausdauer.js)
   _wk = { phase: here ? 'door' : 'out', t0: performance.now() }; sfx('bling'); save();
   if (here) renderView(); else walkOverlayStart(null, true);
-  if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Sanduhr neben dem Port oder den Port selbst antippen.', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
+  if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Schild im Display doppelt antippen (einmal tippen fragt nach).', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
   toast(`🌀 Ein Magischer Port öffnet sich! ${esc(p.name || 'Dein Pixelmonster')} darf nach draußen.`, 3500);
 }
 function walkClose(reason) {
@@ -214,19 +214,24 @@ function walkModal() {
    dahinter das INNENLEBEN des Geräts (Platine, Leiterbahnen, Chips, Kondensator, blinkende LEDs) mit magischem Schimmer und
    kreisenden Funken. open = 0 (zu) … 1 (offen), rev = 0…1 Erscheinen von unten nach oben. */
 /* v3.257: Die Holztür ist durch den Magischen Port ersetzt (walkPortalDraw, 65-welt-portal.js). */
-function walkBtnDraw(ctx, t) { // v3.227: Sanduhr an der Wand neben der Tür – Sand oben = Restzeit, rieselt; unter 1 Min. rot und blinkend
-  const b = WALK_BTN, pal = LCD_MODE, left = clamp(walkRem() / S.walk.dur, 0, 1), soon = walkRem() < WALK_CFG.warnMs, blink = soon && FRAME % 8 < 4;
-  const K = pal ? LCD_PAL[0] : '#1a1030', WD = pal ? LCD_PAL[1] : '#8a5427', WL = pal ? LCD_PAL[2] : '#c98a54', GL = pal ? LCD_PAL[3] : '#dff1ff', SA = pal ? LCD_PAL[1] : (soon ? (blink ? '#ffffff' : '#ff5a6e') : '#ffcf3f');
-  const x = b.x, y = b.y, w = b.w, h = b.h, cx = x + Math.floor(w / 2);
-  P(ctx, cx, y - 2, K); P(ctx, cx, y - 1, K);                                                                        // Nagel + Schnur
-  R(ctx, x, y, w, 2, K); R(ctx, x + 1, y, w - 2, 1, WL); R(ctx, x, y + h - 2, w, 2, K); R(ctx, x + 1, y + h - 1, w - 2, 1, WD); // Holz oben/unten
-  const half = Math.floor((h - 4) / 2), g0 = y + 2;
-  for (let k = 0; k < half; k++) { const ins = Math.floor(k * 2 / half); R(ctx, x + ins, g0 + k, 1, 1, K); R(ctx, x + w - 1 - ins, g0 + k, 1, 1, K); R(ctx, x + 1 + ins, g0 + k, Math.max(0, w - 2 - 2 * ins), 1, GL); }      // Glas oben (verjüngt)
-  for (let k = 0; k < half; k++) { const ins = Math.floor((half - 1 - k) * 2 / half); R(ctx, x + ins, g0 + half + k, 1, 1, K); R(ctx, x + w - 1 - ins, g0 + half + k, 1, 1, K); R(ctx, x + 1 + ins, g0 + half + k, Math.max(0, w - 2 - 2 * ins), 1, GL); } // Glas unten
-  const top = Math.round(half * left), bot = half - top;
-  for (let k = half - top; k < half; k++) { const ins = Math.floor(k * 2 / half); R(ctx, x + 1 + ins, g0 + k, Math.max(0, w - 2 - 2 * ins), 1, SA); }              // Sand oben (Restzeit)
-  for (let k = half - bot; k < half; k++) { const ins = Math.floor((half - 1 - k) * 2 / half); R(ctx, x + 1 + ins, g0 + half + k, Math.max(0, w - 2 - 2 * ins), 1, SA); } // Sand unten
-  if (left > 0 && FRAME % 4 < 3) P(ctx, cx, g0 + half + (FRAME % 3), SA);                                                                                       // rieselt
+function walkBtnDraw(ctx, t) { // v3.362 (Sammelauftrag I2, Andi): SCHILD („Defender“) mitten im Display – erst farblos, füllt sich mit der Zeit
+  // von unten: unten rot, dann gelb, oben grün. Voll = die Zeit draußen ist um, der Port schließt sich. Unter 1 Min. blinkt der Rand.
+  const b = WALK_BTN, pal = LCD_MODE, fill = 1 - clamp(walkRem() / S.walk.dur, 0, 1), soon = walkRem() < WALK_CFG.warnMs, blink = soon && FRAME % 8 < 4;
+  const K = pal ? LCD_PAL[0] : (blink ? '#ffffff' : '#1a1030'), E = pal ? LCD_PAL[3] : '#d9d4e4', E2 = pal ? LCD_PAL[2] : '#bdb6cc', HI = pal ? LCD_PAL[3] : '#ffffff';
+  const ZC = pal ? [LCD_PAL[1], LCD_PAL[1], LCD_PAL[0]] : ['#ff4d5a', '#ffcf3f', '#58d26b'], ZD = pal ? ZC : ['#c8283a', '#d9a800', '#2f9e44'];
+  const x = b.x, y = b.y, w = b.w, h = b.h, cx = x + Math.floor(w / 2), hwMax = Math.floor(w / 2);
+  const hw = k => k < 9 ? hwMax : Math.max(0, hwMax - Math.ceil((k - 8) * hwMax / (h - 8)));
+  const lvl = Math.round(fill * (h - 2));   // gefüllte Reihen von unten (ohne Rand)
+  for (let k = 0; k < h; k++) {
+    const r = hw(k), yy = y + k; if (k === 0 || r === 0) { R(ctx, cx - r, yy, r * 2 + 1, 1, K); continue; }
+    P(ctx, cx - r, yy, K); P(ctx, cx + r, yy, K);
+    const fromBot = h - 1 - k, filled = fromBot <= lvl && k < h - 1, z = fromBot < (h - 2) / 3 ? 0 : fromBot < (h - 2) * 2 / 3 ? 1 : 2;
+    for (let xx = cx - r + 1; xx <= cx + r - 1; xx++) P(ctx, xx, yy, filled ? (xx === cx + r - 1 ? ZD[z] : ZC[z]) : (xx > cx ? E2 : E));
+    if (k === h - 1) P(ctx, cx, yy, K);
+  }
+  R(ctx, cx - 1, y + 3, 3, 1, K); R(ctx, cx, y + 2, 1, 3, K);   // kleines Wappen-Kreuz
+  if (!pal) { P(ctx, x + 2, y + 2, HI); P(ctx, x + 2, y + 3, HI); }   // Glanz
+  if (fill >= 2 / 3 && !pal && FRAME % 12 < 2) { P(ctx, x - 1, y + 1, '#fff1c2'); P(ctx, x + w, y + 4, '#fff1c2'); }   // grün = Schild wirkt, funkelt
 }
 function walkTapHint(ctx, t) { // die ersten Male: kleiner Pfeil + Blinken zeigt, wo man zurückruft
   if ((S.ui.walkTap || 0) >= 3 || t > 7) return; const b = WALK_BTN, on = FRAME % 10 < 6; if (!on) return;
@@ -241,15 +246,15 @@ function walkRoomTick(ctx, p) {
   const w = _wk; if (!w) return false;
   const t = (performance.now() - w.t0) / 1000, dx = WALK_DOOR.x + WALK_DOOR.w / 2, rk = w.rk || .5, st = FRAME % 8 < 4;
   p.poops.forEach(q => drawSpr(ctx, 'poop', q.x - 2, q.y - 9, ['#8a5a2a']));
-  let open = .8, btn = true, done = false; const pmid = PORTAL_POS.cx, pcy = PORTAL_POS.cy;   /* v3.257: Portal statt Tür (open 0…1) */
+  let open = .8, btn = true, done = false, front = null; const pmid = PORTAL_POS.cx, pcy = PORTAL_POS.cy;   /* v3.257: Portal statt Tür (open 0…1) */
   if (w.phase === 'door') { // Portal öffnet sich: ein Funke zeichnet den Kreis, dann reißt es auf
     open = clamp(t / 1.2, 0, 1); if (!w.creak) { w.creak = 1; sfx('portal'); } if (t > .9 && !w.creak3) { w.creak3 = 1; sfx('bling'); }
-    walkRoomPet(ctx, p, p.x, 1, 1, t > .5 ? 'surprised' : 'happy', false, false);
+    front = () => walkRoomPet(ctx, p, p.x, 1, 1, t > .5 ? 'surprised' : 'happy', false, false);
     if (t > 1.5) { w.phase = 'go'; w.t0 = performance.now(); w.x0 = p.x; }
   } else if (w.phase === 'go') { // hinlaufen, dann vom Sog erfasst: Spirale in die Portalmitte, schrumpft, dreht sich
     open = 1; const wt = Math.abs(pmid - w.x0) / WALK_CFG.roomSpeed, e = clamp((t - wt - .25) / 1.1, 0, 1), ee = e * e;
-    if (e <= 0) { const x = t < wt ? w.x0 + (pmid - w.x0) * t / wt : pmid; walkRoomPet(ctx, p, x, 1, 1, t < wt ? 'happy' : 'surprised', t < wt && st, t >= wt, null, t >= wt ? -Math.round(Math.sin((t - wt) * 20)) : 0); }
-    else { const g = speciesGeo(p.stage, p.line), my0 = GROUND - (g.bottom - g.top) / 2; w.pull = { mx: pmid + Math.sin(e * Math.PI) * 6, my: my0 + (pcy - my0) * ee, sc: 1 - e * .9, al: 1 - Math.pow(e, 4), rot: ee * Math.PI * 4 }; }
+    if (e <= 0) { const x = t < wt ? w.x0 + (pmid - w.x0) * t / wt : pmid; front = () => walkRoomPet(ctx, p, x, 1, 1, t < wt ? 'happy' : 'surprised', t < wt && st, t >= wt, null, t >= wt ? -Math.round(Math.sin((t - wt) * 20)) : 0); }
+    else { const g = speciesGeo(p.stage, p.line), my0 = GROUND - (g.bottom - g.top) / 2; w.pull = { mx: pmid + Math.sin(e * Math.PI) * 6, my: my0 + (pcy - my0) * ee, sc: 1 - e * .9, al: 1 - Math.pow(e, 4), rot: ee * Math.PI * 4, e }; }
     if (e >= 1 && !w.spark) { w.spark = 1; walkPortalSparkBurst(8); sfx('bling'); }
     if (t >= wt + 1.6) { w.phase = 'out'; w.pull = null; walkOverlayStart(walkDoorScreen()); }
   } else if (w.phase === 'enter') { // Portal flammt auf, Pixelmonster purzelt heraus (dreht sich rückwärts), fällt, federt
@@ -260,12 +265,15 @@ function walkRoomTick(ctx, p) {
     if (t > 1.25) { w.phase = 'shut'; w.t0 = performance.now(); w.open0 = 1; w.pull = null; p.x = tx; }
   } else if (w.phase === 'shut') { // Portal fällt in sich zusammen – Funkenstoß
     btn = false; open = clamp((w.open0 ? 1 : .6) * (1 - t / .55), 0, 1); if (!w.creak2) { w.creak2 = 1; sfx('swoosh'); } if (t > .55 && !w.burst) { w.burst = 1; walkPortalSparkBurst(10); }
-    if (S.pet.stage > 0) walkRoomPet(ctx, p, p.x, 1, 1, 'happy', false, false);
+    if (S.pet.stage > 0) front = () => walkRoomPet(ctx, p, p.x, 1, 1, 'happy', false, false);
     if (t > 1.0) done = true;
   }
   walkPortalDraw(ctx, open, t + performance.now() / 1000);
-  if (w.pull) { const q = w.pull; walkRoomPetAt(ctx, p, q.mx, q.my, q.sc, q.al, q.rot, w.phase === 'enter' ? 'surprised' : 'happy'); }
-  if (btn) { walkBtnDraw(ctx, t); if (w.phase === 'out') walkTapHint(ctx, t); }
+  if (front) front();   // v3.362 (Sammelauftrag I1): Pixelmon steht VOR dem Port (Port hängt hinten an der Wand) – vorher lief es erst dahinter und sprang beim Einsaugen plötzlich nach vorn
+  if (w.pull) { const q = w.pull, inPort = w.phase === 'go' && q.e > .45;   // v3.362 (I1): die zweite Hälfte des Sogs nur noch innerhalb der Port-Öffnung → es verschwindet IM Port
+    if (inPort) { ctx.save(); ctx.beginPath(); ctx.arc(pmid, pcy, PORTAL_POS.r + (1 - q.e) * 14, 0, Math.PI * 2); ctx.clip(); }
+    walkRoomPetAt(ctx, p, q.mx, q.my, q.sc, q.al, q.rot, w.phase === 'enter' ? 'surprised' : 'happy'); if (inPort) ctx.restore(); }
+  if (btn && w.phase === 'out') { walkBtnDraw(ctx, t); walkTapHint(ctx, t); }   // v3.362: Schild nur, solange das Pixelmon draußen ist
   drawMenuBar(ctx); if (done && !w.fin) { w.fin = 1; setTimeout(() => walkFinish('done'), 0); }
   return true;
 }
@@ -273,9 +281,23 @@ function walkRoomTick(ctx, p) {
 function walkLcdTap(pt) {
   if (!S.walk || !_wk) return false; const b = WALK_BTN, D = WALK_DOOR;
   const onBtn = pt.x >= b.x - 3 && pt.x <= b.x + b.w + 2 && pt.y >= b.y - 4 && pt.y <= b.y + b.h + 2, onDoor = pt.x >= D.x - 2 && pt.x <= D.x + D.w + 2 && pt.y >= D.y - 2 && pt.y <= GROUND + 1;
-  if (!['enter', 'shut'].includes(_wk.phase) && (onBtn || onDoor)) { S.ui.walkTap = (S.ui.walkTap || 0) + 1; walkClose('user'); return true; } /* v3.227: Sanduhr oder Tür antippen = zurückrufen */
+  if (!['enter', 'shut'].includes(_wk.phase) && (onBtn || onDoor)) { walkRecallTap(); return true; } /* v3.227: Tür antippen = zurückrufen · v3.362 (I2, Andi): Schild oder Port – doppelt tippen sofort, einmal tippen fragt */
   if (pt.x > 56 && pt.y > 28) { sfx('bling'); fx.push({ k: 'spark', x: pt.x, y: pt.y, t: 6 }); }
   return true;
+}
+/* v3.362 (Sammelauftrag I2, Andi): Zurückrufen über Schild oder Port. Doppelt tippen (innerhalb WALK_DBL ms) holt das Pixelmon sofort
+   zurück, einmal tippen fragt nach (damit niemand es aus Versehen hereinholt). */
+const WALK_DBL = 340; let _wkTap = 0;
+function walkRecallTap() {
+  if (_wkTap) { clearTimeout(_wkTap); _wkTap = 0; S.ui.walkTap = (S.ui.walkTap || 0) + 1; walkClose('user'); return 'now'; }
+  _wkTap = setTimeout(() => { _wkTap = 0; try { walkRecallAsk(); } catch (e) { logErr('walk:ask', e); } }, WALK_DBL); return 'wait';
+}
+function walkRecallAsk() {
+  if (!S.walk || !_wk || ['enter', 'shut'].includes(_wk.phase)) return; sfx('sel');
+  const body = openModal('Zurückholen?', `<p>${walkSay('ist gerade draußen')}. Noch <b>${fmtLeft(walkRem())}</b>, dann ist das Schild grün und der Port schließt sich von selbst.</p>
+    <p class="hint">Tipp: Doppelt auf das Schild tippen holt es sofort zurück.</p><div class="row wrap mt"><button class="btn pri" id="wkback">Jetzt zurückholen</button><button class="btn" id="wkstay">Draußen lassen</button></div>`);
+  $('#wkback', body).onclick = () => { closeModal(); S.ui.walkTap = (S.ui.walkTap || 0) + 1; walkClose('user'); };
+  $('#wkstay', body).onclick = () => closeModal();
 }
 function walkDoorScreen() {
   if (!lcd || !lcd.isConnected || !S.ui || S.ui.tab !== 'pet') return null; const r = lcd.getBoundingClientRect();
@@ -1110,4 +1132,4 @@ ACHIEVEMENTS.push(['door1', 'Durch den Port', 'Erster Ausflug durch den Magische
   ['golf1', 'Einlochen!', 'Dein Pixelmonster hat draußen eine Runde Golf gespielt', s => (s.stats.golf || 0) >= 1],
   ['rope10', 'Kletterass', '10× mit Seil und Haken hochgezogen', s => (s.stats.ropes || 0) >= 10],
   ['zap1', 'Pixel-Laser', 'Dein Pixelmonster hat draußen einen Gegner weggepustet', s => (s.stats.zaps || 0) >= 1]);
-FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft 10 Minuten (mit Ausdauer bis zu 70 Minuten, siehe Training) frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Port oder den Port im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magischer Port“.']);
+FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft 10 Minuten (mit Ausdauer bis zu 70 Minuten, siehe Training) frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Schild oder Port im Display doppelt antippen (einmal tippen fragt nach) – oder warten, bis das Schild grün und voll ist. Ausblenden: Einstellungen → „Magischer Port“.']);

@@ -162,3 +162,21 @@ body.pxypet #view .cleanpanel .xpbar b{background:linear-gradient(90deg,#1fb6c8,
 body.pxypet #view :is(.cleanpanel,.poopanel) :is(.row,.btnrow){margin:12px 16px 0!important;gap:8px}
 body.pxypet #view :is(.cleanpanel,.poopanel) .btn{min-height:44px;font-size:14px!important;font-weight:600}
 body.pxypet #view .cleanpanel .bub{border-color:rgba(92,225,230,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7) 0 18%,rgba(92,225,230,.08) 20%)}
+
+/* v3.362 (Andi: „an diese Fenster auch gedacht?“): Auswahlfenster „Womit baden?“ / „Aufräumen – womit?“ im PXY-Look */
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]){--pkc:rgba(31,182,200,.38);background:linear-gradient(160deg,#1c1f29,#13151c)!important;background-image:none;color:var(--pk-ink);border:1px solid var(--pk-line)!important;border-radius:22px 22px 0 0!important;box-shadow:0 -10px 30px rgba(0,0,0,.5)!important}
+body.pxypet .sheet[data-nm=klo]{--pkc:rgba(176,122,58,.42)}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo])>h2{background:linear-gradient(90deg,var(--pkc),transparent)!important;color:#fff!important;text-shadow:none!important;border:0!important;border-radius:14px!important;box-shadow:none!important;
+  font:650 16px var(--pk-font)!important;letter-spacing:.02em;padding:10px 14px!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) :is(p,small,b,span,i,button):not(canvas){font-family:var(--pk-font)!important;text-shadow:none!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .hint{color:var(--pk-mut)!important;font-size:14px!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .bagit{background:var(--pk-card2)!important;color:var(--pk-ink)!important;border:1px solid var(--pk-line)!important;border-radius:14px!important;box-shadow:none!important;padding:10px 12px;min-height:56px}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .bagit.bagfx{border-color:var(--pk-acc)!important;box-shadow:0 0 0 1px var(--pk-acc) inset!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .bagit b{font:600 15px var(--pk-font)!important;color:var(--pk-ink)!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .bagit small{font-size:13px!important;color:var(--pk-mut)!important;line-height:1.35}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .bagit>i{color:var(--pk-mut)!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .bagit canvas{background:#0b0d12;border-radius:10px;padding:3px}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) h2 button{background:rgba(255,255,255,.1)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo])>h2>:not(button){background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;padding:0!important;font:inherit!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo])>h2::before,body.pxypet .sheet:is([data-nm=bath],[data-nm=klo])>h2::after{display:none!important}
+body.pxypet .sheet:is([data-nm=bath],[data-nm=klo]) .hint{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important}

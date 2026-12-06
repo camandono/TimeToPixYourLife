@@ -4,6 +4,13 @@
 
 ---
 
+## v3.362 – Port: Schild statt Sanduhr, echter Eintritt; PXY-Auswahlfenster; Belohnungen-Link (06.12.2026)
+
+- **I1:** Eintritt in den Magischen Port wirkt echter. Das Pixelmon steht jetzt vor dem Port und verschwindet beim Einsaugen in der Port-Öffnung. Vorher lief es erst dahinter und sprang beim Einsaugen plötzlich nach vorn.
+- **I2 (Andi):** Die Sanduhr ist durch ein **Schild** ersetzt, mitten im Display und nur solange das Pixelmon draußen ist. Es ist erst farblos und füllt sich mit der Zeit von unten: rot, dann gelb, oben grün. Ist es voll und grün, schließt sich der Port. In der letzten Minute blinkt der Rand. **Doppelt tippen** (Schild oder Port) holt das Pixelmon sofort zurück, **einmal tippen** fragt nach.
+- **Andi (PXY):** Die Auswahlfenster „Womit baden?“ und „Aufräumen – womit?“ sind im PXY-Modus dunkel im PXY-Stil.
+- **Andi (Shop):** Die grüne Überschrift „Belohnungen“ ist weg. Belohnungen ist jetzt ein kleiner Link-Knopf rechts, klar anders als die Bereichs-Kacheln (Tippfläche weiter 44 px).
+
 ## v3.361 – PXY: Baden, Klo und PXY-Leiste sauber; Belohnungen-Knopf schlichter (06.12.2026)
 
 - **Andi (PXY):** Die Bade- und Klo-Leiste unter der Konsole war im PXY-Modus nicht lesbar (helle Schrift auf hellem Kasten). Beide haben jetzt einen eigenen dunklen PXY-Stil mit farbigem Kopf (Bad türkis, Klo braun), gut lesbarer Schrift und 44 px hohen Knöpfen.

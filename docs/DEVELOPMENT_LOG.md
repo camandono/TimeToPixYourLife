@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.362 – Schild und Port-Eintritt
+
+`walkBtnDraw` zeichnet das Schild (`WALK_BTN` 13×16, Mitte x 40), Füllstand = verstrichene Zeit, Farbzonen je Drittel. `walkLcdTap` ruft `walkRecallTap` (Doppeltipp-Fenster `WALK_DBL` 340 ms, sonst `walkRecallAsk`). `walkRoomTick` zeichnet das Pixelmon über `front()` nach dem Port und clippt die zweite Sog-Hälfte auf die Port-Öffnung. PXY-Stil für `.sheet[data-nm=bath|klo]` in `67-pxy-look.css`.
+
 ### v3.361 – PXY-Pflegeleisten
 
 `67-pxy-look.css`: `.cleanpanel`/`.poopanel` unter `body.pxypet` neu gestaltet (der helle Innenkasten aus `40-game-world.css` blieb sonst stehen). Klo-Leiste hat die Klasse `poopanel`. `toolPick(title, opts, go, theme)` ruft `themeSheet('bath'|'klo')`. `.bagit b` nutzt `var(--rf, var(--pf))`, weil `--rf` nur in `.sheet.rd` gesetzt ist. `pxyModeBar()` steht in `viewPet` jetzt vor `weakBanner/banners`.
