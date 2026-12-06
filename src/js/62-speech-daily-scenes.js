@@ -38,7 +38,7 @@ const SAY_LINE = {
 function talkOn() { return S.settings.talk !== false; }
 // Sagt etwas: Text + passende Animation. force = wichtige Momente (ignoriert Abkühlzeit)
 function petSay(entry, force) {
-  const p = S.pet; if (!p || p.stage === 0 || p.dead || !talkOn() || S.petPause) return false; if (typeof pfxTvBusy === 'function' && pfxTvBusy()) return false; /* v3.160: Fernseher läuft – nichts übers Video */ if (!force && (p.sleeping || p.lightOff)) return false;
+  const p = S.pet; if (!p || p.stage === 0 || p.dead || !talkOn() || S.petPause) return false; if (typeof pfxTvBusy === 'function' && pfxTvBusy()) return false; /* v3.160: Fernseher läuft – nichts übers Video */ if (typeof diaryOpen === 'function' && diaryOpen()) return false; /* v3.366 (G2): beim Tagebuch-Schreiben keine Sprechblasen, auch nicht erzwungen */ if (!force && (p.sleeping || p.lightOff)) return false;
   if (!force && now() - _say.lastAny < talkLvl().gap) return false; /* v3.248: Gesprächigkeit */ if (_say.until > now() && !force) return false;
   const [raw, an] = Array.isArray(entry) ? entry : [entry, null]; const text = sayFill(raw); /* v3.248: {name}/{pet} */
   _say.text = text; _say.until = now() + Math.max(3500, Math.min(7000, text.length * 85)); _say.lastAny = now();

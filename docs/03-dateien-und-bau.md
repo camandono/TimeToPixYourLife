@@ -183,6 +183,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `46-freunde-besuch.js` | FREUNDE EINLADEN (v3.363, D1/D2): `guestInvite`, `guestSend`, `guestsLeave` (Port), Zeichnen `drawGuests` mit Mimik `guestFace`, Register `GUEST_MOMENTS` (gemeinsame Momente), `guestTap`, Freundebuch-Knopf `guestBtnHtml` |
 | `46-upgrades.js` | UPGRADES: 8 neue Upgrades (Pinnwand, Glöckchen, Serien-Schild, Tagebuch-Feder, Sprüche-Buch, Album-Deluxe, Kletterseil, Jukebox) mit Bildern; `upgUse` zählt Wirkung und meldet sie (`S.upgUse`) |
 | `50-quest-calendar-diary-stats.js` | QUEST-KALENDER (Planer + Rückblick) |
+| `50-tagebuch-seiten.js` | Tagebuch: Blättern nach Woche/Monat, Springen, Wischen (G3), mehrere Bilder je Eintrag `phx` (G4), `diaryOpen()` für Ruhe beim Schreiben (G2) – v3.366 |
 | `51-steps-health.js` | SCHRITTZÄHLER (Health Connect) |
 | `52-garden-case-prints.js` | PIXEL-GARTEN |
 | `53-life-calendar.js` | LEBENS-KALENDER (Quests + Tagebuch + Stimmung + Schritte + Arena) |
@@ -309,6 +310,7 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `30-v2-components.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
 | `40-game-world.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
 | `50-v3-additions.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
+| `51-tagebuch-seiten.css` | Tagebuch im Vollbild (`.sheet.dfull`), Blätterleiste, Bildergitter – v3.366 |
 | `57-polaroid.css` | Polaroid-Foto |
 | `60-quest-hud.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
 | `61-repeat-skip.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |

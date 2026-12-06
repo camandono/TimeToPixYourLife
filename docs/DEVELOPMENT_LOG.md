@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.366 – Tagebuch: Vollbild, Ruhe, Blättern, mehrere Bilder (Welle 7)
+
+Neue Dateien `50-tagebuch-seiten.js` (diaryPg, diaryPageRange, diaryPagerHtml/Bind, diaryPageGo, diaryPhx, diaryRawPhotos, diaryOpen) und `51-tagebuch-seiten.css`. `diaryLimit`/#dmore entfernt. openModal entfernt `dfull` beim nächsten Fenster. Kein neues Spielstand-Feld mit Migration: `phx` ist optional (docs/04).
+
 ### v3.365 – Besuche und CD-Anlauf
 
 `visitAllowed` (`VISIT_GAP`, `S.visitLast`), `VISIT_CHANCE` 1,5 % je 15-s-Takt. `drawVisitor` gibt an `visitorDraw` (46-freunde-besuch.js) ab: `visitorX` (herein/hinaus), Mimik `guestFace`, Momente über `guestMomentTick(t, 1, _vs)`. `guestLine` ersetzt unbekannte Arten. CSS: `pxycdup` (Parabel per cubic-bezier, endet bei 1134°) und `pxycdfast` (ab 54°, 0,5 s).

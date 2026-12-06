@@ -4,6 +4,13 @@
 
 ---
 
+## v3.366 – Tagebuch im Vollbild, Blättern, mehrere Bilder (Welle 7, G1–G4) (06.12.2026)
+
+- G1: Tagebuch und Schreibseite öffnen im Vollbild (`.sheet.dfull`, Sicherheitsabstände für Notch/Gestenleiste, Kopf bleibt beim Scrollen oben, Schließen-Knopf 44 px).
+- G2: Solange das Tagebuch offen ist (`diaryOpen()`), keine Sprechblasen (auch keine erzwungenen), keine Töne (Vibration wie in der Ruhezone, unabhängig von quietEdit), `screenCovered()` meldet verdeckt.
+- G3: Das Buch zeigt eine Woche oder einen Monat statt endloser Liste. ‹ › blättert und springt über leere Zeiten, Datumsfeld springt direkt, Wischen links/rechts blättert. Frisch geöffnet = neueste Seite; Zurück aus dem Schreiben bleibt auf der Seite.
+- G4: Bis zu 4 Bilder je Eintrag aus der Galerie (Mehrfachauswahl). Hauptbild `ph`, weitere in `phx`; im Buch als Bildergitter, im Editor einzeln entfernbar. Bilder liegen in `S.photos` und sind damit in der Sicherung.
+
 ## v3.365 – Seltene, lebendige Besuche; CD läuft an wie eine echte (06.12.2026)
 
 - **Andi (Besuche):** Zufällige Besuche kommen seltener: höchstens einer alle 2 bis 3 Tage, vorher bis zu zwei am Tag. Der Gast läuft von links herein, hat Mimik (schaut, blinzelt, lacht, winkt), tröstet das Pixelmon, wenn es traurig, krank oder hungrig ist, gähnt abends und hat ab und zu einen gemeinsamen Moment mit ihm. Am Ende läuft er wieder hinaus, statt einfach zu verschwinden. Antippen begrüßt ihn wie bisher.

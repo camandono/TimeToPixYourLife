@@ -31,7 +31,7 @@ const VR_INPUT_QUIET = 4000;
 const VR_MORNING_OFF = ['effect', 'polaroid'];
 let _vrInput = 0;
 /** v3.257: Ist die App gerade von einem Vollbild verdeckt (Retro-PC) oder verborgen? Dann braucht niemand Animationen im Hintergrund. */
-function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov')));   /* v3.261: auch hinter dem Arena-Kampf */ }
+function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov') || (typeof diaryOpen === 'function' && diaryOpen())));   /* v3.366 (G2): Tagebuch im Vollbild */   /* v3.261: auch hinter dem Arena-Kampf */ }
 
 /* Welche Abläufe laufen gerade? → [{ who, rank }] (ohne Doppelte) */
 function vrActive() {

@@ -130,6 +130,7 @@ Beim Start in `idb`-Stand holt `preloadExtras()` die Daten in `XMEM`, `readExtra
 
 ### Tagebuch-Einträge: neue optionale Felder (v3.200)
 `S.diary[]` – `ti` (Überschrift), `pp` (Papier: linie/kariert/rosa/mint/himmel/nacht, Standard linie), `st` (bis zu 3 Sticker-Emojis). Fehlen sie, wird der Eintrag wie bisher gezeigt – keine Migration nötig. `S.ui.diaryPP` = zuletzt gewähltes Papier.
+- v3.366 (Welle 7, G4): `phx` = optionale Liste weiterer Foto-Zeitstempel (`S.photos[].t`) neben dem Hauptbild `ph`, zusammen höchstens `DIARY_PH_MAX` = 4. Fehlt das Feld, gibt es nur `ph` – keine Migration nötig. Die Bilder liegen wie alle Fotos in `S.photos` und sind damit automatisch in der Sicherung. Blätter-Ansicht (Woche/Monat) und Seite leben nur zur Laufzeit (`diaryPg` in `50-tagebuch-seiten.js`), nicht im Spielstand.
 
 ### Migration v3 (v3.203)
 Gegner/Trophäen mit Namen „Gras-Nebelgeist“ → „Weed-Nebelgeist“ (eigene Namen unverändert).

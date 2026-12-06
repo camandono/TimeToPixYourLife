@@ -585,7 +585,7 @@ const PET_SAYS = [
  ['Nicht so dein Tag. Ich setz mich einfach neben dich.', 'Auch schwere Tage gehen vorbei.', 'Du hast trotzdem weitergemacht. Das zählt.'],
  ['Heute zählt nur, dass du da bist.', 'Sei sanft zu dir. Ich bin es auch.', 'Morgen schauen wir weiter. Ganz in Ruhe.']
 ].forEach((v, i) => { PET_SAYS[i] = PET_SAYS[i].concat(v); });
-let diaryTab = 'book', diaryDraft = null, diaryDay = null, diaryLimit = 15, diaryCal = null, diarySearch = {q: '', tag: '', mood: -1};
+let diaryTab = 'book', diaryDraft = null, diaryDay = null, diaryCal = null, diarySearch = {q: '', tag: '', mood: -1};
 
 function diaryList() {
   if (!Array.isArray(S.diary)) S.diary = [];
@@ -616,13 +616,13 @@ function diaryCard(e, compact) {
     ${e.q ? `<div class="dq">„${esc(e.q)}“</div>` : ''}
     ${e.text ? `<div class="dtext">${esc(e.text).replace(/\n/g, '<br>')}</div>` : ''}
     ${e.grat && e.grat.filter(Boolean).length ? `<div class="dgrat"><b>🙏 Dankbar für</b>${e.grat.filter(Boolean).map(g => `<span>· ${esc(g)}</span>`).join('')}</div>` : ''}
-    ${ph ? `<img src="${ph.img}" class="dphoto" data-dimg="${ph.t}">` : ''}
+    ${ph ? `<img src="${ph.img}" class="dphoto" data-dimg="${ph.t}">` : ''}${diaryPhx(e).length ? `<div class="dphx">${diaryPhx(e).map(t => diaryPhoto(t)).filter(Boolean).map(q => `<img src="${q.img}" class="dphoto sm" data-dimg="${q.t}" alt="Foto">`).join('')}</div>` : ''}
     ${e.tags && e.tags.length ? `<div class="dtags">${e.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
     ${e.pet ? `<div class="dsign">${p && p.stage > 0 ? icPet(p, 26) : ''}<span><b>${esc(e.pet.n)}</b> hat unterschrieben:<br>${esc(e.pet.s)}</span></div>` : ''}
   </div>`;
 }
 function diaryDayBlock(d, entries) {
-  const w = (S.wins || []).filter(x => x.d === d); const loose = (S.photos || []).filter(p => p.diary && p.d === d && !entries.some(e => e.ph === p.t));
+  const w = (S.wins || []).filter(x => x.d === d); const loose = (S.photos || []).filter(p => p.diary && p.d === d && !entries.some(e => e.ph === p.t || diaryPhx(e).includes(p.t)));
   const x = fromKey(d); const WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
   return `<div class="dday"><div class="dhead"><span class="dstamp"><b>${x.getDate()}</b><small>${['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'][x.getMonth()]}</small></span><span><b>${WDL[x.getDay()]}</b><br>${deDate(d)}</span>${d === dkey() ? ' <span class="pill">HEUTE</span>' : ''}</div>
     ${entries.sort((a, b) => b.t - a.t).map(e => diaryCard(e)).join('')}
@@ -632,6 +632,7 @@ function diaryDayBlock(d, entries) {
 
 function moodModal(tab) {
   if (!diaryOk(() => moodModal(tab))) return;
+  if (!document.querySelector('#mod .sheet.dfull')) diaryPg.at = null;   // v3.366 (G3): frisch geöffnet = neueste Seite
   if (tab) diaryTab = tab; const L = diaryList(); const k = dkey(); const todayN = L.filter(e => e.d === k).length; const st = diaryStreak();
   const tabs = [['book', '📖 Buch'], ['notes', '🗒 Notizblock'], ['cal', '📅 Kalender'], ['memo', '💭 Rückblick'], ['find', '🔍 Suche']]; if (diaryTab === 'cal') diaryTab = 'book';
   const pp = S.pet; const who = (S.profile && S.profile.name) ? esc(S.profile.name) : '';
@@ -642,7 +643,9 @@ function moodModal(tab) {
     <div class="sttabs five mt">${tabs.map(([id, n]) => `<button data-dt="${id}" class="${diaryTab === id ? 'on' : ''}">${n}</button>`).join('')}</div><div id="dpane">`;
   if (diaryTab === 'book') {
     const days = [...new Set([...L.map(e => e.d), ...(S.wins || []).map(w => w.d), ...(S.photos || []).filter(p => p.diary).map(p => p.d)])].sort().reverse();
-    h += days.length ? days.slice(0, diaryLimit).map(d => diaryDayBlock(d, L.filter(e => e.d === d))).join('') + (days.length > diaryLimit ? `<button class="btn mt" id="dmore">Ältere Seiten laden</button>` : '') : `<div class="dempty">📖<p>Dein Tagebuch ist noch leer.<br>Schreib deinen ersten Eintrag – ${S.pet && S.pet.stage > 0 ? esc(S.pet.name || 'dein Pixelmonster') + ' unterschreibt' : 'dein Pixelmonster unterschreibt'} jede Seite!</p></div>`;
+    /* v3.366 (G3): Blättern nach Woche oder Monat statt endloser Liste */
+    const pg = diaryPageRange(days), inPg = days.filter(d => d >= pg.from && d <= pg.to);
+    h += days.length ? diaryPagerHtml(pg) + `<div class="dpgbody" id="dpgbody">${inPg.length ? inPg.map(d => diaryDayBlock(d, L.filter(e => e.d === d))).join('') : `<p class="dpgempty">${pg.mode === 'week' ? 'In dieser Woche' : 'In diesem Monat'} steht nichts. Blättere weiter oder schreib etwas Neues.</p>`}</div>` : `<div class="dempty">📖<p>Dein Tagebuch ist noch leer.<br>Schreib deinen ersten Eintrag – ${S.pet && S.pet.stage > 0 ? esc(S.pet.name || 'dein Pixelmonster') + ' unterschreibt' : 'dein Pixelmonster unterschreibt'} jede Seite!</p></div>`;
   }
   if (diaryTab === 'cal') {
     const mk = diaryCal || k.slice(0, 7); const [yy, mm] = mk.split('-').map(Number); const first = new Date(yy, mm - 1, 1); const off = (first.getDay() + 6) % 7; const dim = new Date(yy, mm, 0).getDate();
@@ -670,7 +673,7 @@ function moodModal(tab) {
       <div class="chips wrapchips">${DIARY_TAGS.concat(Object.keys(L.reduce((a, e) => { (e.tags || []).forEach(t => a[t] = 1); return a; }, {})).filter(t => !DIARY_TAGS.includes(t))).map(t => `<button class="chip ${diarySearch.tag === t ? 'on' : ''}" data-dst="${esc(t)}">#${esc(t)}</button>`).join('')}</div><div id="dres"></div>`;
   }
   h += '</div>';
-  const body = openModal('Tagebuch', h); readable(body); { const sh = body.closest('.sheet'); if (sh) sh.classList.add('dsheet'); } bindDiary(body); if (diaryTab === 'notes') bindNotes(body);
+  const body = openModal('Tagebuch', h); readable(body); { const sh = body.closest('.sheet'); if (sh) sh.classList.add('dsheet', 'dfull'); } bindDiary(body);   // v3.366 (G1): Vollbild if (diaryTab === 'notes') bindNotes(body);
   if (diaryTab === 'find') runDiarySearch();
 }
 function runDiarySearch() {
@@ -687,7 +690,7 @@ function bindDiary(body) {
   const on = (s, f) => { const el = $(s, body); if (el) el.onclick = f; };
   on('#dnew', () => diaryEditor()); on('#mci', checkinModal); on('#mwin', winModal); on('#mph', () => diaryPhotoModal());
   body.querySelectorAll('[data-dt]').forEach(b => b.onclick = () => { if (b.dataset.dt === 'cal') { S.ui.calLens = 'mood'; sfx('sel'); return calModal(); } diaryTab = b.dataset.dt; sfx('sel'); moodModal(); });
-  on('#dmore', () => { diaryLimit += 15; moodModal(); });
+  diaryPagerBind(body);   // v3.366 (G3): Blättern, Springen, Wischen
   body.querySelectorAll('[data-dcm]').forEach(b => b.onclick = () => { const [y, m] = (diaryCal || dkey().slice(0, 7)).split('-').map(Number); const d = new Date(y, m - 1 + +b.dataset.dcm, 1); diaryCal = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; moodModal(); });
   body.querySelectorAll('[data-dday]').forEach(b => b.onclick = () => { diaryDay = b.dataset.dday; sfx('sel'); moodModal(); });
   on('#dnewday', () => diaryEditor(null, diaryDay));
@@ -720,15 +723,15 @@ function diaryEditor(ex, forDay) {
     <label class="dl">Sticker <small class="muted">(bis zu 3)</small></label><div class="dstkpick">${DIARY_STICKERS.map(x => `<button data-stk="${x}" class="${D.st.includes(x) ? 'on' : ''}">${x}</button>`).join('')}</div>
     <label class="dl">🙏 Drei Dinge, für die ich dankbar bin <small class="muted">(optional)</small></label>${D.grat.map((g, i) => `<input class="dgin" data-dg="${i}" value="${esc(g)}" placeholder="${['z. B. Kaffee am Morgen', 'z. B. ein nettes Gespräch', 'z. B. Sonne auf dem Heimweg'][i]}">`).join('')}
     <label class="dl">Themen</label><div class="chips wrapchips" id="dtags">${DIARY_TAGS.concat(custom).map(t => `<button class="chip ${D.tags.includes(t) ? 'on' : ''}" data-tg="${esc(t)}">#${esc(t)}</button>`).join('')}<button class="chip" id="dtagadd">+ eigenes</button></div>
-    <label class="dl">Foto</label>${ph ? `<div class="row" style="gap:8px"><img src="${ph.img}" class="dphoto sm"><button class="btn sm" id="dphdel">Entfernen</button></div>` : `<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" id="dphadd">📷 Foto mit Pixelmonster</button><label class="btn sm" id="dphraw">🖼 Normales Foto<input type="file" accept="image/*" id="dphrawin" hidden></label></div><p class="hint" style="margin:4px 0 0">„Normales Foto“: in guter Qualität (Kamera oder Galerie). Darunter wählst du, ob es Original bleibt oder einen Pixel-Stil bekommt.</p><h4 class="sub" style="margin-top:8px">Pixel-Stil fürs Foto</h4>${pixFxPicker('dpfxe')}`}
+    <label class="dl">Foto</label>${ph ? `<div class="row wrap dphrow" style="gap:8px"><img src="${ph.img}" class="dphoto sm">${diaryPhx(D).map(t => diaryPhoto(t)).filter(Boolean).map(q => `<span class="dphxed"><img src="${q.img}" class="dphoto sm" alt="Zusatzbild"><button class="dico" data-dphx="${q.t}" aria-label="Bild entfernen"><span>✕</span></button></span>`).join('')}<button class="btn sm" id="dphdel">Alle entfernen</button></div>` : `<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" id="dphadd">📷 Foto mit Pixelmonster</button><label class="btn sm" id="dphraw">🖼 Aus Galerie<input type="file" accept="image/*" id="dphrawin" multiple hidden></label></div><p class="hint" style="margin:4px 0 0">„Aus Galerie“: bis zu ${DIARY_PH_MAX} Bilder auf einmal, in guter Qualität. Darunter wählst du, ob es Original bleibt oder einen Pixel-Stil bekommt.</p><h4 class="sub" style="margin-top:8px">Pixel-Stil fürs Foto</h4>${pixFxPicker('dpfxe')}`}
     </div>
     <button type="button" class="dprevbtn" id="dprev" aria-label="Vorschau der Seite">👁 Vorschau</button>
     <div class="row mt" style="gap:6px">${ex ? '<button class="btn bad" id="ddel">Löschen</button>' : ''}<button class="btn pri grow" id="dsave">Speichern</button></div>
-    <button class="btn sm mt" id="dback">Zurück zum Tagebuch</button>`); readable(body);
+    <button class="btn sm mt" id="dback">Zurück zum Tagebuch</button>`); readable(body); { const sh = body.closest('.sheet'); if (sh) sh.classList.add('dfull'); }   // v3.366 (G1): Schreiben im Vollbild
   const sync = () => { D.text = $('#dtext').value; D.ti = $('#dti').value; body.querySelectorAll('[data-dg]').forEach(i => D.grat[+i.dataset.dg] = i.value); const n = D.text.trim() ? D.text.trim().split(/\s+/).length : 0; $('#dcount').textContent = n ? n + (n === 1 ? ' Wort' : ' Wörter') : ''; };
   $('#dtext').oninput = sync; $('#dti').oninput = sync; body.querySelectorAll('[data-dg]').forEach(i => i.oninput = sync); sync();
   const dHas = () => !!(D.text.trim() || (D.ti || '').trim() || D.grat.some(g => g.trim()) || D.ph || (D.st || []).length || (!ex && D.m != null && !(S.moods[D.d] && S.moods[D.d].m === D.m)));
-  const dDirty = () => ex ? JSON.stringify(['text', 'ti', 'm', 'e', 'q', 'grat', 'tags', 'ph', 'pp', 'st'].map(f => D[f]).concat(diaryFO(D))) !== JSON.stringify(['text', 'ti', 'm', 'e', 'q', 'grat', 'tags', 'ph', 'pp', 'st'].map(f => f === 'grat' ? (ex.grat || []).concat(['', '', '']).slice(0, 3) : f === 'st' ? ex.st || [] : f === 'tags' ? ex.tags || [] : f === 'pp' ? diaryPP(ex) : ex[f] ?? (f === 'm' || f === 'ph' ? null : '')).concat(diaryFO(ex))) : dHas();
+  const dDirty = () => ex ? JSON.stringify(['text', 'ti', 'm', 'e', 'q', 'grat', 'tags', 'ph', 'pp', 'st'].map(f => D[f]).concat(diaryFO(D), String(diaryPhx(D)))) !== JSON.stringify(['text', 'ti', 'm', 'e', 'q', 'grat', 'tags', 'ph', 'pp', 'st'].map(f => f === 'grat' ? (ex.grat || []).concat(['', '', '']).slice(0, 3) : f === 'st' ? ex.st || [] : f === 'tags' ? ex.tags || [] : f === 'pp' ? diaryPP(ex) : ex[f] ?? (f === 'm' || f === 'ph' ? null : '')).concat(diaryFO(ex), String(diaryPhx(ex)))) : dHas();
   const dKeep = () => { sync(); if (dDirty()) draftSave(_dkey, D, D.ti || D.text.trim().slice(0, 40) || 'Tagebucheintrag'); else draftDrop(_dkey); };
   modalGuard({keep: dKeep, dirty: () => { sync(); return dDirty(); }});
   body.addEventListener('input', () => { clearTimeout(body._dk); body._dk = setTimeout(dKeep, 700); }); body.addEventListener('click', () => setTimeout(() => { if (document.body.contains(body)) dKeep(); }, 0));
@@ -736,7 +739,7 @@ function diaryEditor(ex, forDay) {
   body.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => { D.pp = b.dataset.pp; sfx('sel'); body.querySelectorAll('[data-pp]').forEach(x => x.classList.toggle('on', x.dataset.pp === D.pp)); const ta = $('#dtext'); ta.className = 'dwrite dpp-' + D.pp + ' dfo-' + diaryFO(D); dPrevPeek(); });
   body.querySelectorAll('[data-fo]').forEach(b => b.onclick = () => { D.fo = b.dataset.fo; sfx('sel'); body.querySelectorAll('[data-fo]').forEach(x => x.classList.toggle('on', x.dataset.fo === D.fo)); const ta = $('#dtext'); ta.className = 'dwrite dpp-' + D.pp + ' dfo-' + diaryFO(D); dPrevPeek(); });
   /* v3.222: Vorschau – zeigt die Seite genau so, wie sie im Buch steht (Papier, Schrift, Sticker, Unterschrift) */
-  const dPrevEntry = () => { sync(); return {id: D.id, t: ex ? ex.t : now(), d: D.d, m: D.m, e: D.e, text: D.text.trim(), q: D.text.trim() ? D.q : '', grat: D.grat, tags: D.tags, ph: D.ph, ti: (D.ti || '').trim(), pp: D.pp, fo: diaryFO(D), st: D.st, pet: ex && ex.pet ? ex.pet : (S.pet && S.pet.stage > 0 && !S.pet.dead ? petComment(D.m) : null)}; };
+  const dPrevEntry = () => { sync(); return {id: D.id, t: ex ? ex.t : now(), d: D.d, m: D.m, e: D.e, text: D.text.trim(), q: D.text.trim() ? D.q : '', grat: D.grat, tags: D.tags, ph: D.ph, phx: diaryPhx(D), ti: (D.ti || '').trim(), pp: D.pp, fo: diaryFO(D), st: D.st, pet: ex && ex.pet ? ex.pet : (S.pet && S.pet.stage > 0 && !S.pet.dead ? petComment(D.m) : null)}; };
   const dPrevShow = () => { const sh = body.closest('.sheet'); if (!sh) return; let ov = sh.querySelector('.dprevov'); if (ov) ov.remove(); const e = dPrevEntry();
     ov = document.createElement('div'); ov.className = 'dprevov'; ov.innerHTML = `<div class="dprevin"><b class="dprevt">So sieht deine Seite aus</b>${e.text || e.ti || e.m != null ? diaryCard(e, true) : diaryCard(Object.assign({}, e, {text: 'Hier steht gleich dein Text …'}), true)}<button class="btn pri" type="button">Weiter schreiben</button></div>`;
     sh.appendChild(ov); hydrate(ov); sfx('sel'); const close = () => ov.remove(); ov.querySelector('.btn').onclick = close; ov.addEventListener('click', ev => { if (ev.target === ov) close(); }); };
@@ -752,14 +755,15 @@ function diaryEditor(ex, forDay) {
   $('#dtagadd').onclick = () => { const t = (prompt('Eigenes Thema (ohne #):') || '').trim().replace(/^#/, '').slice(0, 20); if (!t) return; sync(); if (!D.tags.includes(t)) D.tags.push(t); diaryEditor(ex, forDay); };
   const pa = $('#dphadd', body); if (pa) pa.onclick = () => { sync(); dKeep(); diaryPhotoModal(phObj => { D.ph = phObj.t; diaryEditor(ex, forDay); }); modalParentSet(() => diaryEditor(ex, forDay)); }; /* v3.221: Zurück aus dem Foto = zurück in den Eintrag */
   pixFxBind(body, 'dpfxe');
-  const pr = $('#dphrawin', body); if (pr) pr.onchange = e => { const f = e.target.files[0]; if (!f) return; sync(); dKeep(); diaryRawPhoto(f, phObj => { D.ph = phObj.t; diaryEditor(ex, forDay); }); setTimeout(() => { if (modalTitle && !/Eintrag/.test(modalTitle)) modalParentSet(() => diaryEditor(ex, forDay)); }, 0); };
-  const pd = $('#dphdel', body); if (pd) pd.onclick = () => { sync(); D.ph = null; diaryEditor(ex, forDay); };
+  const pr = $('#dphrawin', body); if (pr) pr.onchange = e => { const fs = [...(e.target.files || [])].slice(0, DIARY_PH_MAX); if (!fs.length) return; sync(); dKeep(); diaryRawPhotos(fs, ts => { if (!ts.length) return; D.ph = ts[0]; D.phx = ts.slice(1); diaryEditor(ex, forDay); });   /* v3.366 (G4): mehrere Bilder */ setTimeout(() => { if (modalTitle && !/Eintrag/.test(modalTitle)) modalParentSet(() => diaryEditor(ex, forDay)); }, 0); };
+  const pd = $('#dphdel', body); if (pd) pd.onclick = () => { sync(); D.ph = null; D.phx = []; diaryEditor(ex, forDay); };
+  body.querySelectorAll('[data-dphx]').forEach(b => b.onclick = () => { sync(); D.phx = diaryPhx(D).filter(t => String(t) !== b.dataset.dphx); diaryEditor(ex, forDay); });   // v3.366 (G4): einzelnes Zusatzbild entfernen
   $('#dback').onclick = () => { sync(); if (dDirty()) { dKeep(); toast('💾 Entwurf gesichert – öffne den Eintrag wieder, um weiterzuschreiben.', 3200); } else { draftDrop(_dkey); diaryDraft = null; } moodModal(); };
   const dl = $('#ddel', body); if (dl) dl.onclick = () => { if (!dl.dataset.sure) { dl.dataset.sure = 1; dl.textContent = 'Wirklich löschen?'; return; } const entry = JSON.parse(JSON.stringify(ex)); S.diary = diaryList().filter(e => e.id !== ex.id); track('diary_del', {}); diaryDraft = null; draftDrop(_dkey); const tid = trashPut('diary', entry.ti || deDate(entry.d), entry, (entry.text || '').split(/\s+/).filter(Boolean).length + ' Wörter'); save(); toast('Eintrag in den Papierkorb gelegt. ' + trashUndoLink(tid), 8000); moodModal(); };
   $('#dsave').onclick = () => {
     sync(); if (!D.text.trim() && !D.ti.trim() && D.m == null && !D.grat.some(g => g.trim()) && !D.ph) return toast('Schreib etwas oder wähle deine Stimmung.');
     const L = diaryList(); const firstToday = !L.some(e => e.d === D.d);
-    const entry = {id: D.id, t: ex ? ex.t : (D.d === dkey() ? now() : fromKey(D.d).getTime() + 20 * 36e5), d: D.d, m: D.m, e: D.e, text: D.text.trim(), q: D.text.trim() ? D.q : '', grat: D.grat.map(g => g.trim()), tags: D.tags, ph: D.ph, ti: D.ti.trim(), pp: D.pp, fo: diaryFO(D), st: D.st.slice(0, 3), fav: ex ? ex.fav : false, kind: ex ? ex.kind : 'entry', pet: ex && ex.pet ? ex.pet : petComment(D.m)};
+    const entry = {id: D.id, t: ex ? ex.t : (D.d === dkey() ? now() : fromKey(D.d).getTime() + 20 * 36e5), d: D.d, m: D.m, e: D.e, text: D.text.trim(), q: D.text.trim() ? D.q : '', grat: D.grat.map(g => g.trim()), tags: D.tags, ph: D.ph, phx: diaryPhx(D), ti: D.ti.trim(), pp: D.pp, fo: diaryFO(D), st: D.st.slice(0, 3), fav: ex ? ex.fav : false, kind: ex ? ex.kind : 'entry', pet: ex && ex.pet ? ex.pet : petComment(D.m)};
     if (ex) Object.assign(ex, entry); else L.push(entry); S.ui.diaryPP = D.pp; S.ui.diaryFO = diaryFO(D);
     if (D.m != null) S.moods[D.d] = {m: D.m, note: (S.moods[D.d] || {}).note || ''}; if (D.e) S.checkin[D.d] = Object.assign({}, S.checkin[D.d] || {}, {energy: D.e, mood: D.m ?? (S.checkin[D.d] || {}).mood});
     track(ex ? 'diary_edit' : 'diary', {mood: D.m != null ? MOODS[D.m][0] : '', words: entry.text ? entry.text.split(/\s+/).length : 0});
