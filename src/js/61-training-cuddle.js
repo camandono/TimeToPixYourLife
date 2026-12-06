@@ -209,66 +209,76 @@ function cuddleRun(mid) {
   requestAnimationFrame(draw);
 }
 
-// Training: drei Übungen mit Rhythmus-Leiste – im richtigen Moment tippen!
+// Training (v3.359, Sammelauftrag B1 + Andi): Ausdauertraining. Hanteln und Seilspringen sind EIN Spiel, der Kraftzirkel:
+// abwechselnd je zwei Hantel- und zwei Seil-Takte, Treffer in Folge bauen eine Combo auf, alle 5 Treffer wird es schneller. Dazu Yoga.
+// Beides gibt einmal am Tag +1 Ausdauer (61-ausdauer.js). Alte Rekorde von Hanteln/Seil zählen für den Kraftzirkel (gleiche Statistik 'train').
 const EXERCISES = {
-  hantel: {n: 'Hanteln', ic: '', spr: 'dumbbell', c: ['#5a5a6a', '#2a2a3a'], d: 'Tippe, wenn der Zeiger im grünen Feld ist – dein Pixelmonster stemmt die Hantel.'},
-  seil: {n: 'Seilspringen', ic: '', spr: 'yoyo', c: ['#c0392b', '#ffcf3f'], d: 'Tippe, wenn das Seil unten ist – sonst stolpert es!'},
-  yoga: {n: 'Yoga', ic: '', spr: 'moon', c: ['#9b6bff', '#ffe14f'], d: 'Halte den Knopf gedrückt, während der Kreis wächst – loslassen, wenn er schrumpft. Ruhig atmen …'},
+  kraft: {n: 'Kraftzirkel', spr: 'dumbbell', c: ['#5a5a6a', '#2a2a3a'], d: 'Hantel: tippen, wenn der Zeiger im grünen Feld ist. Seil: tippen, wenn das Seil unten ist. Treffer in Folge machen es schneller.'},
+  yoga: {n: 'Yoga', spr: 'moon', c: ['#9b6bff', '#ffe14f'], d: 'Halte den Knopf gedrückt, während der Kreis wächst, und lass los, wenn er schrumpft. Ruhig atmen.'},
 };
+const KZ_REPS = 12;
+const kzMode = i => Math.floor(i / 2) % 2 ? 'seil' : 'hantel';
 let _tr = null;
 function trainModal() {
   const p = S.pet; if (!needAlive() || asleepBlock()) return;
   if (p.st.energy < 15) return toast('Zu müde zum Trainieren. Erst ausruhen!');
-  openModal('Training 💪', `<p class="hint" style="margin-top:0">Wähle eine Übung. Training senkt das Gewicht, stärkt die Disziplin und macht hungrig.</p>
+  openModal('Training', `${stamHtml()}<p class="hint" style="margin-top:8px">Wähle eine Übung. Training senkt das Gewicht, stärkt die Disziplin und macht hungrig. Einmal am Tag gibt es +1 Ausdauer.</p>
     <div class="exgrid">${Object.entries(EXERCISES).map(([id, e]) => `<button class="exbtn" data-ex="${id}"><span>${ic(e.spr, e.c, 34)}</span><b>${e.n}</b><small>${e.d}</small></button>`).join('')}</div>`, () => { if (_tr) _tr.stop = true; _tr = null; });
   document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => trainRun(b.dataset.ex));
 }
 function trainRun(ex) {
-  const p = S.pet; const E = EXERCISES[ex]; const REPS = ex === 'yoga' ? 4 : 8;
-  const body = openModal(`${E.ic} ${E.n}`, `<div class="trstage"><canvas id="trcv2" width="80" height="56"></canvas></div>
+  const p = S.pet; const E = EXERCISES[ex] || EXERCISES.kraft; ex = EXERCISES[ex] ? ex : 'kraft'; const REPS = ex === 'yoga' ? 4 : KZ_REPS;
+  const body = openModal(E.n, `<div class="trstage"><canvas id="trcv2" width="80" height="56"></canvas><span class="kzcombo" id="kzcombo"></span></div>
     ${ex === 'yoga' ? '' : '<div class="rbar"><i class="rzone" id="rzone"></i><i class="rptr" id="rptr"></i></div>'}
     <div class="trmsg" id="trm2">${E.d}</div><button class="btn pri bigbtn mt" id="trtap">${ex === 'yoga' ? 'GEDRÜCKT HALTEN' : 'JETZT!'}</button><p class="hint center" id="trcount">Wiederholung 0 von ${REPS}</p>`, () => { if (_tr) _tr.stop = true; _tr = null; });
   const cv = $('#trcv2', body); const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const g = speciesGeo(p.stage, p.line);
-  const T = _tr = {ex, good: 0, miss: 0, rep: 0, ptr: 0, dir: 1, zone: [.4, .6], speed: .012, act: 0, actOk: true, hold: false, breath: 0, inhale: true, stop: false, done: false};
+  const T = _tr = {ex, good: 0, miss: 0, rep: 0, combo: 0, best: 0, ptr: 0, dir: 1, zone: [.4, .6], speed: .012, act: 0, actOk: true, hold: false, breath: 0, inhale: true, stop: false, done: false, t0: now(), ph0: now()};
+  const mode = () => ex === 'yoga' ? 'yoga' : kzMode(T.rep), tempo = () => 1 + .15 * Math.floor(T.combo / 5), period = () => 700 / tempo();
   const msg = h => { const m = $('#trm2'); if (m) m.innerHTML = h; };
-  const count = () => { const c = $('#trcount'); if (c) c.innerHTML = `<span class="trpips">${Array.from({length: REPS}, (_, i) => `<i class="${i < T.rep ? (T.hist && T.hist[i] ? 'ok' : 'no') : ''}"></i>`).join('')}</span>Wiederholung ${Math.min(T.rep, REPS)} von ${REPS}${T.good ? ` · davon ${T.good} perfekt` : ''}`; };
-  const newZone = () => { const w = Math.max(.12, .22 - T.rep * .012); const a = rnd(.1, .9 - w); T.zone = [a, a + w]; const z = $('#rzone'); if (z) { z.style.left = a * 100 + '%'; z.style.width = w * 100 + '%'; } };
-  if (ex !== 'yoga') newZone();
-  const rep = ok => { (T.hist = T.hist || []).push(ok); T.rep++; if (ok) T.good++; else T.miss++; T.act = now(); T.actOk = ok; sfx(ok ? 'ok' : 'no'); msg(ok ? pick(['💪 Perfekt!', '🔥 Stark!', '✨ Saubere Wiederholung!', '😤 Weiter so!']) : pick(['😵 Daneben!', '🙈 Hoppla …', '😅 Nochmal!'])); count(); if (ex !== 'yoga') newZone(); T.speed = Math.min(.03, T.speed + .0015); if (T.rep >= REPS) finish(); };
+  const count = () => { const c = $('#trcount'); if (c) c.innerHTML = `<span class="trpips">${Array.from({length: REPS}, (_, i) => `<i class="${i < T.rep ? (T.hist && T.hist[i] ? 'ok' : 'no') : ''}"></i>`).join('')}</span>Wiederholung ${Math.min(T.rep, REPS)} von ${REPS}${T.good ? ` · davon ${T.good} perfekt` : ''}`;
+    const k = $('#kzcombo'); if (k) { k.textContent = T.combo >= 2 ? `COMBO ${T.combo}` : ''; k.classList.toggle('hot', T.combo >= 5); } };
+  const newZone = () => { const w = Math.max(.12, .22 - T.rep * .01); const a = rnd(.1, .9 - w); T.zone = [a, a + w]; const z = $('#rzone'); if (z) { z.style.left = a * 100 + '%'; z.style.width = w * 100 + '%'; } };
+  const setMode = () => { if (ex === 'yoga') return; const m = mode(), z = $('#rzone'); if (m === 'hantel') newZone(); else if (z) { z.style.left = '13%'; z.style.width = '24%'; } };
+  setMode();
+  const rep = ok => { (T.hist = T.hist || []).push(ok); const before = mode(); T.rep++; if (ok) { T.good++; T.combo++; T.best = Math.max(T.best, T.combo); } else { T.miss++; T.combo = 0; } T.act = now(); T.actOk = ok; sfx(ok ? 'ok' : 'no');
+    msg(ok ? pick(['Perfekt!', 'Stark!', 'Saubere Wiederholung!', 'Weiter so!']) + (T.combo && T.combo % 5 === 0 ? ' <b>Schneller!</b>' : '') : pick(['Daneben!', 'Hoppla …', 'Nochmal!'])); count();
+    if (T.rep >= REPS) return finish(); if (ex !== 'yoga') { setMode(); if (mode() !== before) msg(mode() === 'seil' ? '<b>Seil!</b> Tippen, wenn das Seil unten ist.' : '<b>Hantel!</b> Tippen im grünen Feld.'); } };
   const tapBtn = $('#trtap', body);
   if (ex === 'yoga') {
     const down = e => { e.preventDefault(); T.hold = true; }, upH = () => { T.hold = false; };
     tapBtn.addEventListener('pointerdown', down); tapBtn.addEventListener('pointerup', upH); tapBtn.addEventListener('pointerleave', upH);
-  } else tapBtn.onclick = () => { if (T.done || now() - T.act < 250) return; const inZone = T.ptr >= T.zone[0] && T.ptr <= T.zone[1]; if (ex === 'seil') { const ph = (T.ptr * 4) % 1; rep(inZone); void ph; } else rep(inZone); };
+  } else tapBtn.onclick = () => { if (T.done || now() - T.act < 250) return;
+    if (mode() === 'seil') { const ph = ((now() - T.ph0) / period()) % 1; rep(ph > .13 && ph < .37); }
+    else rep(T.ptr >= T.zone[0] && T.ptr <= T.zone[1]); };
   const finish = () => { T.done = true; const perfect = T.good; p.st.energy = clamp(p.st.energy - (upgUse('trainingsmatte') ? 8 : 12), 0, 100); p.st.hunger = clamp(p.st.hunger - 6, 0, 100); p.weight = Math.max(baseWeight(p.stage) - 2, p.weight - 1);
     p.st.discipline = clamp(p.st.discipline + 2 + Math.floor(perfect / 2), 0, 100); if (p.trainDay !== dkey()) { p.trainDay = dkey(); p.trainN = 0; } const xp = p.trainN++ < 3 ? playXP(3 + Math.floor(perfect / 2)) : 0; if (perfect >= REPS - 1) p.traits.fit = (p.traits.fit || 0) + 3; addBond(1);
-    track('train', {ex, good: perfect, reps: REPS}); save(); sfx(perfect >= REPS - 1 ? 'fanfare' : 'chest');
-    msg(`🏅 <b>${E.n} geschafft!</b> ${perfect} von ${REPS} perfekt · Disziplin +${2 + Math.floor(perfect / 2)}${xp ? ` · +${xp} XP` : ''}${perfect >= REPS - 1 ? ' · Stärke +3 💪' : ''}`); tapBtn.textContent = 'Fertig'; tapBtn.onclick = () => { closeModal(); anim = {type: 'train', t0: now()}; renderView(); };
+    const st0 = stamState(), first = !st0.tr.includes(dkey()); stamTrainDone();
+    track('train', {ex, good: perfect, reps: REPS, combo: T.best}); save(); sfx(perfect >= REPS - 1 ? 'fanfare' : 'chest');
+    msg(`<b>${E.n} geschafft!</b> ${perfect} von ${REPS} perfekt${T.best >= 3 ? ` · beste Combo ${T.best}` : ''} · Disziplin +${2 + Math.floor(perfect / 2)}${xp ? ` · +${xp} XP` : ''}${perfect >= REPS - 1 ? ' · Stärke +3' : ''}${first ? ' · Ausdauer +1' : ''}`); tapBtn.textContent = 'Fertig'; tapBtn.onclick = () => { closeModal(); anim = {type: 'train', t0: now()}; renderView(); };
   };
   const draw = () => {
-    if (T.stop || !cv.isConnected) return; const t = now(), f = Math.floor(t / 120); const old = LCD_MODE; LCD_MODE = false;
+    if (T.stop || !cv.isConnected) return; const t = now(), f = Math.floor(t / 120); const old = LCD_MODE; LCD_MODE = false; const md = T.done ? (ex === 'yoga' ? 'yoga' : kzMode(Math.max(0, T.rep - 1))) : mode();
     // Fitnessraum
     R(ctx, 0, 0, 80, 56, '#ffe8c8'); for (let x = 0; x < 80; x += 8) R(ctx, x, 0, 4, 40, '#ffdcb0'); R(ctx, 0, 40, 80, 16, '#c98a54'); for (let x = 0; x < 80; x += 10) R(ctx, x, 40, 1, 16, '#a86a3a'); R(ctx, 18, 46, 44, 4, '#5a8adf'); R(ctx, 18, 46, 44, 1, '#7aa8ff');
     R(ctx, 4, 8, 14, 10, '#ffffff'); R(ctx, 5, 9, 12, 8, '#3fa9ff'); stxt(ctx, '+', 9, 11, '#ffffff'); R(ctx, 64, 10, 10, 14, '#c0392b'); R(ctx, 66, 8, 6, 2, '#1a1030');
     const sinceA = t - T.act; let dy = 0, armsUp = false, mood = 'idle', squash = 0, rot = 0;
-    if (ex === 'hantel') { const lift = sinceA < 500 && T.actOk; armsUp = lift || (f % 10 < 1); mood = lift ? 'happy' : T.act && !T.actOk && sinceA < 600 ? 'sad' : 'idle'; squash = lift && sinceA < 150 ? 1 : 0; }
-    if (ex === 'seil') { const jump = sinceA < 450 && T.actOk; dy = jump ? -Math.round(Math.sin(sinceA / 450 * Math.PI) * 8) : 0; mood = T.act && !T.actOk && sinceA < 600 ? 'sad' : 'happy'; if (T.act && !T.actOk && sinceA < 600) rot = .4; }
-    if (ex === 'yoga') { mood = 'sleep'; armsUp = T.hold; dy = -Math.round(T.breath * 3); }
+    if (md === 'hantel') { const lift = sinceA < 500 && T.actOk; armsUp = lift || (f % 10 < 1); mood = lift ? 'happy' : T.act && !T.actOk && sinceA < 600 ? 'sad' : 'idle'; squash = lift && sinceA < 150 ? 1 : 0; }
+    if (md === 'seil') { const jump = sinceA < 450 && T.actOk; dy = jump ? -Math.round(Math.sin(sinceA / 450 * Math.PI) * 8) : 0; mood = T.act && !T.actOk && sinceA < 600 ? 'sad' : 'happy'; if (T.act && !T.actOk && sinceA < 600) rot = .4; }
+    if (md === 'yoga') { mood = 'sleep'; armsUp = T.hold; dy = -Math.round(T.breath * 3); }
     const ox = 40, oy = 47 - g.bottom + dy; const cy = oy + (g.top + g.bottom) / 2; const top = Math.max(1, oy + g.top); const oyy = oy + (top - (oy + g.top));
     ctx.save(); ctx.translate(ox, cy + (oyy - oy)); ctx.rotate(rot); drawPetCached(ctx, p.line, p.stage, {mood, shiny: p.shiny, blink: false, frame: f, squash, armsUp, step: false, look: p.look}, {head: p.equip.head, face: p.equip.face, neck: p.equip.neck}, 0, oy - cy); ctx.restore();
-    if (ex === 'hantel') { const hy = (armsUp ? oyy + g.top - 3 : oyy + g.armY + 2); const hw = Math.max(g.brx, g.rx) + 6; R(ctx, ox - hw, hy, hw * 2, 1, '#5a5a6a'); for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 7, '#2a2a3a'); R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 1, '#6a6a80'); } }
-    if (ex === 'seil') { const ph = (t / 700) % 1; const hw = Math.max(g.brx, g.rx) + 8; const ry = oyy + g.armY; const below = ph < .5; const ay = below ? 47 + Math.round(Math.sin(ph * 2 * Math.PI) * 2) : oyy + g.top - 4 - Math.round(Math.sin((ph - .5) * 2 * Math.PI) * 3);
-      for (let i = 0; i <= 60; i++) { const u = i / 60; const x = ox - hw + u * hw * 2; const y = ry + (ay - ry) * Math.sin(u * Math.PI); P(ctx, x, y, '#c0392b'); P(ctx, x, y + 1, '#8a1a2a'); } for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - 1, ry - 1, 3, 4, '#ffcf3f'); R(ctx, ox + sg * hw - 1, ry - 1, 3, 1, '#1a1030'); } T.ptr = below ? .5 + (.5 - Math.abs(ph - .25) * 2) * .0 : 0; T.zone = [.3, .7]; T.ptr = below && ph > .15 && ph < .35 ? .5 : 0; }
-    if (ex === 'yoga') { T.breath = clamp(T.breath + (T.hold ? .012 : -.012), 0, 1); const R0 = 4 + T.breath * 10; for (let a = 0; a < Math.PI * 2; a += .15) P(ctx, 66 + Math.cos(a) * R0 / 2, 16 + Math.sin(a) * R0 / 2, T.inhale ? '#58d26b' : '#3fa9ff');
-      if (T.inhale && T.breath >= .98) { T.inhale = false; sfx('sel'); msg('Und jetzt langsam loslassen … ausatmen 🌬️'); } if (!T.inhale && T.breath <= .02) { T.inhale = true; rep(true); if (!T.done) msg('Einatmen … gedrückt halten 🌿'); } }
+    if (md === 'hantel') { const hy = (armsUp ? oyy + g.top - 3 : oyy + g.armY + 2); const hw = Math.max(g.brx, g.rx) + 6; R(ctx, ox - hw, hy, hw * 2, 1, '#5a5a6a'); for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 7, '#2a2a3a'); R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 1, '#6a6a80'); } }
+    if (md === 'seil') { const ph = ((t - T.ph0) / period()) % 1; const hw = Math.max(g.brx, g.rx) + 8; const ry = oyy + g.armY; const below = ph < .5; const ay = below ? 47 + Math.round(Math.sin(ph * 2 * Math.PI) * 2) : oyy + g.top - 4 - Math.round(Math.sin((ph - .5) * 2 * Math.PI) * 3);
+      for (let i = 0; i <= 60; i++) { const u = i / 60; const x = ox - hw + u * hw * 2; const y = ry + (ay - ry) * Math.sin(u * Math.PI); P(ctx, x, y, '#c0392b'); P(ctx, x, y + 1, '#8a1a2a'); } for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - 1, ry - 1, 3, 4, '#ffcf3f'); R(ctx, ox + sg * hw - 1, ry - 1, 3, 1, '#1a1030'); } }
+    if (md === 'yoga') { T.breath = clamp(T.breath + (T.hold ? .012 : -.012), 0, 1); const R0 = 4 + T.breath * 10; for (let a = 0; a < Math.PI * 2; a += .15) P(ctx, 66 + Math.cos(a) * R0 / 2, 16 + Math.sin(a) * R0 / 2, T.inhale ? '#58d26b' : '#3fa9ff');
+      if (!T.done && T.inhale && T.breath >= .98) { T.inhale = false; sfx('sel'); msg('Und jetzt langsam loslassen … ausatmen.'); } if (!T.done && !T.inhale && T.breath <= .02) { T.inhale = true; rep(true); if (!T.done) msg('Einatmen … gedrückt halten.'); } }
     if (T.act && sinceA < 600) stxt(ctx, T.actOk ? '+' : 'x', ox + g.rx + 3, oyy + g.top - 2 - Math.round(sinceA / 80), T.actOk ? '#58d26b' : '#ff3d3d');
     if (T.done) for (let i = 0; i < 12; i++) P(ctx, (i * 29 + 5) % 80, ((t / 25) * (1 + i % 3) + i * 9) % 56, ['#ffcf3f', '#ff5ca8', '#58d26b'][i % 3]);
     LCD_MODE = old;
-    if (ex === 'hantel' && !T.done) { T.ptr += T.speed * T.dir; if (T.ptr > 1) { T.ptr = 1; T.dir = -1; } if (T.ptr < 0) { T.ptr = 0; T.dir = 1; } const pt = $('#rptr'); if (pt) pt.style.left = (T.ptr * 100) + '%'; }
-    if (ex === 'seil' && !T.done) { const pt = $('#rptr'); const ph = (t / 700) % 1; if (pt) pt.style.left = (ph * 100) + '%'; const z = $('#rzone'); if (z) { z.style.left = '15%'; z.style.width = '20%'; } }
+    if (md === 'hantel' && !T.done) { T.ptr += T.speed * tempo() * T.dir; if (T.ptr > 1) { T.ptr = 1; T.dir = -1; } if (T.ptr < 0) { T.ptr = 0; T.dir = 1; } const pt = $('#rptr'); if (pt) pt.style.left = (T.ptr * 100) + '%'; }
+    if (md === 'seil' && !T.done) { const pt = $('#rptr'); const ph = ((t - T.ph0) / period()) % 1; if (pt) pt.style.left = (ph * 100) + '%'; }
     requestAnimationFrame(draw);
   };
-  if (ex === 'seil') { tapBtn.onclick = () => { if (T.done || now() - T.act < 300) return; const ph = (now() / 700) % 1; rep(ph > .13 && ph < .37); }; }
   count(); requestAnimationFrame(draw);
 }
 

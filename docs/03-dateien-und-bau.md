@@ -191,6 +191,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `55-photo-pixelfx.js` | PIXEL-STIL FÜR FOTOS (Tagebuch) |
 | `56-polaroid-data.js` | (Bilddaten seit v3.312 in `src/data/polaroid-obst.json`) v3.182 Polaroid „Mich juckt's“: Obst-Fotos von Andi (Banane, Pfirsich, Birne – je mit einem Haar). Zugeschnitten auf den Fotoinhalt, |
 | `60-focus-snake.js` | FOKUS-MODUS: DAS MONSTER LERNT (Snake ist seit v3.313 in `85-spiele-snake-lcd.js`) |
+| `61-ausdauer.js` | AUSDAUER (v3.359): Wert 0–100 aus der Quest-Historie berechnet (`stamCalc`: Fitness +2 max 3/Tag, andere +0,5 max +2/Tag, Training +1/Tag, Wochenziel 15 Quests +5, Tag ohne Quest −1), `stamWalkMs` verlängert den Ausflug um bis zu 60 Minuten, Anzeige `stamHtml` |
 | `61-kampfschule.js` | KAMPFSCHULE (v3.355): 22 Attacken in 9 Kategorien (`ATK_CATS`, `ATK_NAMES`), Stufen 0–3 in `p.atk`, Merkspiel mit wachsenden Codes (`atkCode`), Bühne `ksStage`, Freigabe draußen `atkOutOk`, Kampf-Trank `atkPotion` |
 | `61-training-cuddle.js` | ERZIEHEN: ALLTAG (v3.286, Momente neu v3.354), Fenster `discModal` (Kampfschule zuerst), KUSCHELN mit Lieblingsstelle |
 | `62-speech-daily-scenes.js` | SPRECHBLASEN: DAS MONSTER REDET |

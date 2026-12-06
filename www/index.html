@@ -2407,6 +2407,20 @@ body.pxymode .kscat{border-radius:12px;border-width:2px}
 .mnopts3 .mnopt{height:auto;min-height:48px;padding:8px 10px;text-align:left;font-family:var(--tf);font-size:18px;line-height:1.15;border-bottom-width:4px;--mc:#7a5cd0}
 .mnbetter{font-size:16px;color:#6a2a3a}
 .mnres small{display:block}
+
+/* v3.359 (Sammelauftrag B1/B2): Ausdauer-Anzeige im Training, Combo im Kraftzirkel */
+.stambox{display:grid;gap:5px;padding:9px 10px;border:3px solid #1a1030;background:#effbea;box-shadow:3px 3px 0 #1a1030}
+.stamlbl{display:flex;justify-content:space-between;align-items:baseline}.stamlbl b{font-family:var(--pf);font-size:8px}.stamlbl em{font-style:normal;font-family:var(--pf);font-size:9px;color:#1f7a3a}
+.stambar{display:block;height:12px;border:2px solid #1a1030;background:#d8eed0}.stambar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#3fb950 0 8px,#58d26b 8px 10px)}
+.stambox small{font-size:15px;line-height:1.15;color:#3a4a3a}
+.kzcombo{position:absolute;right:6px;top:6px;line-height:1.2;font-family:var(--pf);font-size:7px;color:#1a1030;background:#ffd23f;border:2px solid #1a1030;padding:3px 5px}.kzcombo:empty{display:none}
+.kzcombo.hot{background:#ff5c7a;color:#fff}
+.exgrid .exbtn small{font-family:var(--tf);font-size:15px;line-height:1.15}
+.exgrid .exbtn{min-height:44px}
+@media (orientation:landscape) and (max-height:500px){
+  .trstage{display:flex;justify-content:center}.trstage canvas{width:auto;height:44vh;max-width:100%}
+  .exgrid{grid-template-columns:1fr 1fr}
+}
 /* Auswahl-Kacheln im Foto-Dialog (Pose, Position, Pixel-Stil): gleiche Farbe, klar getrennt, aktive Kachel gefüllt */
 .pickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .pickgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -7608,7 +7622,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.358';
+const APP_VERSION = '3.359';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -17616,6 +17630,49 @@ function focusDone(m, fx, coins, lp) {
     <p class="hint mt">${live ? esc(p.name) + ' hat die ganze Zeit mitgelernt und ist jetzt ein bisschen schlauer.' : ''}${fx === 0 ? ' Das Tageslimit für Fokus-XP (' + (has('fokuslampe') ? FOCUS_XP_LAMP : FOCUS_XP_DAY) + ') ist heute schon erreicht – Münzen gibt es trotzdem.' : ''}</p></div>`);
   readable($('#mbody'));
 }
+/* ================= AUSDAUER (v3.359, Sammelauftrag B2 + Andi 06.12.) =================
+   Ausdauer 0–100 bestimmt, wie lange das Pixelmon draußen (Magischer Port) bleiben kann: 10 Minuten + 0,6 Minuten je Punkt,
+   also bis zu 70 Minuten. Von Andi bestätigt:
+     - jede erledigte Fitness-Quest (Kategorie fit): +2, höchstens 3 am Tag
+     - jede andere erledigte Quest: +0,5, höchstens 4 am Tag (+2)
+     - Wochenziel: STAM_WEEK Quests in einer Woche (ab Montag) → einmal +5
+     - Kraftzirkel oder Yoga im Training: +1, einmal am Tag
+     - ein Tag ganz ohne Quest: −1
+   Die Ausdauer wird jedes Mal aus dem Verlauf NEU BERECHNET (h.rew[Tag].n der Quests, S.stamina.tr = Trainingstage). Dadurch zählt
+   eine Quest nur einmal am Tag, und zurückgenommene Haken ziehen die Punkte automatisch wieder ab – nichts lässt sich ausnutzen. */
+const STAM_DAYS = 150, STAM_WEEK = 15, STAM_MIN = 0.6;
+let _stamMemo = null;
+function stamState() { if (!S.stamina || typeof S.stamina !== 'object') S.stamina = {v: 0, day: '', done: [], last: ''}; if (!Array.isArray(S.stamina.tr)) S.stamina.tr = []; return S.stamina; }
+/* Ausdauer heute (0–100), gemerkt bis sich Tag, Quest-Zähler oder Trainingstage ändern */
+function stamCalc() {
+  const st = stamState(), today = dkey(), key = today + '|' + ((S.stats && S.stats.totalDone) || 0) + '|' + st.tr.length + '|' + (S.habits || []).length;
+  if (_stamMemo && _stamMemo.key === key) return _stamMemo.v;
+  const start0 = kAdd(today, -STAM_DAYS), created = S.created ? fmtD(new Date(+S.created)) : start0, start = created > start0 ? created : start0;
+  const tr = new Set(st.tr), H = (S.habits || []).filter(h => h && h.rew);
+  let v = 0, wk = '', wkN = 0, wkDone = false;
+  for (let d = start; d <= today; d = kAdd(d, 1)) {
+    const w = typeof mnWeek === 'function' ? mnWeek(d) : d; if (w !== wk) { wk = w; wkN = 0; wkDone = false; }
+    let fit = 0, other = 0; H.forEach(h => { const R = h.rew[d]; if (!R || !(R.n > 0)) return; if (h.cat === 'fit') fit++; else other++; });
+    const n = fit + other; wkN += n;
+    v += Math.min(3, fit) * 2 + Math.min(4, other) * .5 + (tr.has(d) ? 1 : 0);
+    if (!wkDone && wkN >= STAM_WEEK) { wkDone = true; v += 5; }
+    if (!n && d < today) v -= 1;
+    v = clamp(v, 0, 100);
+  }
+  v = Math.round(v * 10) / 10; st.v = v; st.day = today;
+  _stamMemo = {key, v}; return v;
+}
+const stamMinutes = () => Math.round(stamCalc() * STAM_MIN);
+const stamWalkMs = () => (typeof WALK_CFG !== 'undefined' ? WALK_CFG.dur : 600000) + stamMinutes() * 60000;
+function stamTrainDone() { const st = stamState(), k = dkey(); if (!st.tr.includes(k)) { st.tr.push(k); if (st.tr.length > STAM_DAYS + 10) st.tr = st.tr.slice(-STAM_DAYS); } }
+/* Diese Woche: erledigte Quests (für den Hinweis auf das Wochenziel) */
+function stamWeekCount() { const w = mnWeek(), today = dkey(); let n = 0; (S.habits || []).forEach(h => { if (!h || !h.rew) return; for (let d = w; d <= today; d = kAdd(d, 1)) if (h.rew[d] && h.rew[d].n > 0) n++; }); return n; }
+/* Anzeige: Balken + Zahl. Vor dem Port kein Wort über draußen (wie in der Kampfschule). */
+function stamHtml() {
+  const v = stamCalc(), port = typeof storyUnlocked === 'function' && storyUnlocked('port'), wn = stamWeekCount();
+  return `<div class="stambox"><span class="stamlbl"><b>AUSDAUER</b><em>${Math.round(v)}/100</em></span><span class="stambar"><i style="width:${v}%"></i></span>`
+    + `<small>${port ? `Draußen bis zu <b>${10 + stamMinutes()} Minuten</b>. ` : ''}Steigt mit Fitness-Quests, allen erledigten Quests und dem Wochenziel (${Math.min(wn, STAM_WEEK)}/${STAM_WEEK}).</small></div>`;
+}
 /* ================= KAMPFSCHULE: ATTACKEN LERNEN (v3.355, Sammelauftrag Welle 5 A2/A3) =================
    Ersetzt die alte Trick-Schule (Sitz, Pfote …). Das Pixelmon lernt 22 Attacken in 9 Kategorien. Jede Attacke hat Stufe 0–3:
    Stufe 1 = gelernt, 2 und 3 = stärker. Gelernt wird mit dem Merkspiel (Kommando-Code aus A/B/C, ab Stufe 3 auch D):
@@ -18023,66 +18080,76 @@ function cuddleRun(mid) {
   requestAnimationFrame(draw);
 }
 
-// Training: drei Übungen mit Rhythmus-Leiste – im richtigen Moment tippen!
+// Training (v3.359, Sammelauftrag B1 + Andi): Ausdauertraining. Hanteln und Seilspringen sind EIN Spiel, der Kraftzirkel:
+// abwechselnd je zwei Hantel- und zwei Seil-Takte, Treffer in Folge bauen eine Combo auf, alle 5 Treffer wird es schneller. Dazu Yoga.
+// Beides gibt einmal am Tag +1 Ausdauer (61-ausdauer.js). Alte Rekorde von Hanteln/Seil zählen für den Kraftzirkel (gleiche Statistik 'train').
 const EXERCISES = {
-  hantel: {n: 'Hanteln', ic: '', spr: 'dumbbell', c: ['#5a5a6a', '#2a2a3a'], d: 'Tippe, wenn der Zeiger im grünen Feld ist – dein Pixelmonster stemmt die Hantel.'},
-  seil: {n: 'Seilspringen', ic: '', spr: 'yoyo', c: ['#c0392b', '#ffcf3f'], d: 'Tippe, wenn das Seil unten ist – sonst stolpert es!'},
-  yoga: {n: 'Yoga', ic: '', spr: 'moon', c: ['#9b6bff', '#ffe14f'], d: 'Halte den Knopf gedrückt, während der Kreis wächst – loslassen, wenn er schrumpft. Ruhig atmen …'},
+  kraft: {n: 'Kraftzirkel', spr: 'dumbbell', c: ['#5a5a6a', '#2a2a3a'], d: 'Hantel: tippen, wenn der Zeiger im grünen Feld ist. Seil: tippen, wenn das Seil unten ist. Treffer in Folge machen es schneller.'},
+  yoga: {n: 'Yoga', spr: 'moon', c: ['#9b6bff', '#ffe14f'], d: 'Halte den Knopf gedrückt, während der Kreis wächst, und lass los, wenn er schrumpft. Ruhig atmen.'},
 };
+const KZ_REPS = 12;
+const kzMode = i => Math.floor(i / 2) % 2 ? 'seil' : 'hantel';
 let _tr = null;
 function trainModal() {
   const p = S.pet; if (!needAlive() || asleepBlock()) return;
   if (p.st.energy < 15) return toast('Zu müde zum Trainieren. Erst ausruhen!');
-  openModal('Training 💪', `<p class="hint" style="margin-top:0">Wähle eine Übung. Training senkt das Gewicht, stärkt die Disziplin und macht hungrig.</p>
+  openModal('Training', `${stamHtml()}<p class="hint" style="margin-top:8px">Wähle eine Übung. Training senkt das Gewicht, stärkt die Disziplin und macht hungrig. Einmal am Tag gibt es +1 Ausdauer.</p>
     <div class="exgrid">${Object.entries(EXERCISES).map(([id, e]) => `<button class="exbtn" data-ex="${id}"><span>${ic(e.spr, e.c, 34)}</span><b>${e.n}</b><small>${e.d}</small></button>`).join('')}</div>`, () => { if (_tr) _tr.stop = true; _tr = null; });
   document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => trainRun(b.dataset.ex));
 }
 function trainRun(ex) {
-  const p = S.pet; const E = EXERCISES[ex]; const REPS = ex === 'yoga' ? 4 : 8;
-  const body = openModal(`${E.ic} ${E.n}`, `<div class="trstage"><canvas id="trcv2" width="80" height="56"></canvas></div>
+  const p = S.pet; const E = EXERCISES[ex] || EXERCISES.kraft; ex = EXERCISES[ex] ? ex : 'kraft'; const REPS = ex === 'yoga' ? 4 : KZ_REPS;
+  const body = openModal(E.n, `<div class="trstage"><canvas id="trcv2" width="80" height="56"></canvas><span class="kzcombo" id="kzcombo"></span></div>
     ${ex === 'yoga' ? '' : '<div class="rbar"><i class="rzone" id="rzone"></i><i class="rptr" id="rptr"></i></div>'}
     <div class="trmsg" id="trm2">${E.d}</div><button class="btn pri bigbtn mt" id="trtap">${ex === 'yoga' ? 'GEDRÜCKT HALTEN' : 'JETZT!'}</button><p class="hint center" id="trcount">Wiederholung 0 von ${REPS}</p>`, () => { if (_tr) _tr.stop = true; _tr = null; });
   const cv = $('#trcv2', body); const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const g = speciesGeo(p.stage, p.line);
-  const T = _tr = {ex, good: 0, miss: 0, rep: 0, ptr: 0, dir: 1, zone: [.4, .6], speed: .012, act: 0, actOk: true, hold: false, breath: 0, inhale: true, stop: false, done: false};
+  const T = _tr = {ex, good: 0, miss: 0, rep: 0, combo: 0, best: 0, ptr: 0, dir: 1, zone: [.4, .6], speed: .012, act: 0, actOk: true, hold: false, breath: 0, inhale: true, stop: false, done: false, t0: now(), ph0: now()};
+  const mode = () => ex === 'yoga' ? 'yoga' : kzMode(T.rep), tempo = () => 1 + .15 * Math.floor(T.combo / 5), period = () => 700 / tempo();
   const msg = h => { const m = $('#trm2'); if (m) m.innerHTML = h; };
-  const count = () => { const c = $('#trcount'); if (c) c.innerHTML = `<span class="trpips">${Array.from({length: REPS}, (_, i) => `<i class="${i < T.rep ? (T.hist && T.hist[i] ? 'ok' : 'no') : ''}"></i>`).join('')}</span>Wiederholung ${Math.min(T.rep, REPS)} von ${REPS}${T.good ? ` · davon ${T.good} perfekt` : ''}`; };
-  const newZone = () => { const w = Math.max(.12, .22 - T.rep * .012); const a = rnd(.1, .9 - w); T.zone = [a, a + w]; const z = $('#rzone'); if (z) { z.style.left = a * 100 + '%'; z.style.width = w * 100 + '%'; } };
-  if (ex !== 'yoga') newZone();
-  const rep = ok => { (T.hist = T.hist || []).push(ok); T.rep++; if (ok) T.good++; else T.miss++; T.act = now(); T.actOk = ok; sfx(ok ? 'ok' : 'no'); msg(ok ? pick(['💪 Perfekt!', '🔥 Stark!', '✨ Saubere Wiederholung!', '😤 Weiter so!']) : pick(['😵 Daneben!', '🙈 Hoppla …', '😅 Nochmal!'])); count(); if (ex !== 'yoga') newZone(); T.speed = Math.min(.03, T.speed + .0015); if (T.rep >= REPS) finish(); };
+  const count = () => { const c = $('#trcount'); if (c) c.innerHTML = `<span class="trpips">${Array.from({length: REPS}, (_, i) => `<i class="${i < T.rep ? (T.hist && T.hist[i] ? 'ok' : 'no') : ''}"></i>`).join('')}</span>Wiederholung ${Math.min(T.rep, REPS)} von ${REPS}${T.good ? ` · davon ${T.good} perfekt` : ''}`;
+    const k = $('#kzcombo'); if (k) { k.textContent = T.combo >= 2 ? `COMBO ${T.combo}` : ''; k.classList.toggle('hot', T.combo >= 5); } };
+  const newZone = () => { const w = Math.max(.12, .22 - T.rep * .01); const a = rnd(.1, .9 - w); T.zone = [a, a + w]; const z = $('#rzone'); if (z) { z.style.left = a * 100 + '%'; z.style.width = w * 100 + '%'; } };
+  const setMode = () => { if (ex === 'yoga') return; const m = mode(), z = $('#rzone'); if (m === 'hantel') newZone(); else if (z) { z.style.left = '13%'; z.style.width = '24%'; } };
+  setMode();
+  const rep = ok => { (T.hist = T.hist || []).push(ok); const before = mode(); T.rep++; if (ok) { T.good++; T.combo++; T.best = Math.max(T.best, T.combo); } else { T.miss++; T.combo = 0; } T.act = now(); T.actOk = ok; sfx(ok ? 'ok' : 'no');
+    msg(ok ? pick(['Perfekt!', 'Stark!', 'Saubere Wiederholung!', 'Weiter so!']) + (T.combo && T.combo % 5 === 0 ? ' <b>Schneller!</b>' : '') : pick(['Daneben!', 'Hoppla …', 'Nochmal!'])); count();
+    if (T.rep >= REPS) return finish(); if (ex !== 'yoga') { setMode(); if (mode() !== before) msg(mode() === 'seil' ? '<b>Seil!</b> Tippen, wenn das Seil unten ist.' : '<b>Hantel!</b> Tippen im grünen Feld.'); } };
   const tapBtn = $('#trtap', body);
   if (ex === 'yoga') {
     const down = e => { e.preventDefault(); T.hold = true; }, upH = () => { T.hold = false; };
     tapBtn.addEventListener('pointerdown', down); tapBtn.addEventListener('pointerup', upH); tapBtn.addEventListener('pointerleave', upH);
-  } else tapBtn.onclick = () => { if (T.done || now() - T.act < 250) return; const inZone = T.ptr >= T.zone[0] && T.ptr <= T.zone[1]; if (ex === 'seil') { const ph = (T.ptr * 4) % 1; rep(inZone); void ph; } else rep(inZone); };
+  } else tapBtn.onclick = () => { if (T.done || now() - T.act < 250) return;
+    if (mode() === 'seil') { const ph = ((now() - T.ph0) / period()) % 1; rep(ph > .13 && ph < .37); }
+    else rep(T.ptr >= T.zone[0] && T.ptr <= T.zone[1]); };
   const finish = () => { T.done = true; const perfect = T.good; p.st.energy = clamp(p.st.energy - (upgUse('trainingsmatte') ? 8 : 12), 0, 100); p.st.hunger = clamp(p.st.hunger - 6, 0, 100); p.weight = Math.max(baseWeight(p.stage) - 2, p.weight - 1);
     p.st.discipline = clamp(p.st.discipline + 2 + Math.floor(perfect / 2), 0, 100); if (p.trainDay !== dkey()) { p.trainDay = dkey(); p.trainN = 0; } const xp = p.trainN++ < 3 ? playXP(3 + Math.floor(perfect / 2)) : 0; if (perfect >= REPS - 1) p.traits.fit = (p.traits.fit || 0) + 3; addBond(1);
-    track('train', {ex, good: perfect, reps: REPS}); save(); sfx(perfect >= REPS - 1 ? 'fanfare' : 'chest');
-    msg(`🏅 <b>${E.n} geschafft!</b> ${perfect} von ${REPS} perfekt · Disziplin +${2 + Math.floor(perfect / 2)}${xp ? ` · +${xp} XP` : ''}${perfect >= REPS - 1 ? ' · Stärke +3 💪' : ''}`); tapBtn.textContent = 'Fertig'; tapBtn.onclick = () => { closeModal(); anim = {type: 'train', t0: now()}; renderView(); };
+    const st0 = stamState(), first = !st0.tr.includes(dkey()); stamTrainDone();
+    track('train', {ex, good: perfect, reps: REPS, combo: T.best}); save(); sfx(perfect >= REPS - 1 ? 'fanfare' : 'chest');
+    msg(`<b>${E.n} geschafft!</b> ${perfect} von ${REPS} perfekt${T.best >= 3 ? ` · beste Combo ${T.best}` : ''} · Disziplin +${2 + Math.floor(perfect / 2)}${xp ? ` · +${xp} XP` : ''}${perfect >= REPS - 1 ? ' · Stärke +3' : ''}${first ? ' · Ausdauer +1' : ''}`); tapBtn.textContent = 'Fertig'; tapBtn.onclick = () => { closeModal(); anim = {type: 'train', t0: now()}; renderView(); };
   };
   const draw = () => {
-    if (T.stop || !cv.isConnected) return; const t = now(), f = Math.floor(t / 120); const old = LCD_MODE; LCD_MODE = false;
+    if (T.stop || !cv.isConnected) return; const t = now(), f = Math.floor(t / 120); const old = LCD_MODE; LCD_MODE = false; const md = T.done ? (ex === 'yoga' ? 'yoga' : kzMode(Math.max(0, T.rep - 1))) : mode();
     // Fitnessraum
     R(ctx, 0, 0, 80, 56, '#ffe8c8'); for (let x = 0; x < 80; x += 8) R(ctx, x, 0, 4, 40, '#ffdcb0'); R(ctx, 0, 40, 80, 16, '#c98a54'); for (let x = 0; x < 80; x += 10) R(ctx, x, 40, 1, 16, '#a86a3a'); R(ctx, 18, 46, 44, 4, '#5a8adf'); R(ctx, 18, 46, 44, 1, '#7aa8ff');
     R(ctx, 4, 8, 14, 10, '#ffffff'); R(ctx, 5, 9, 12, 8, '#3fa9ff'); stxt(ctx, '+', 9, 11, '#ffffff'); R(ctx, 64, 10, 10, 14, '#c0392b'); R(ctx, 66, 8, 6, 2, '#1a1030');
     const sinceA = t - T.act; let dy = 0, armsUp = false, mood = 'idle', squash = 0, rot = 0;
-    if (ex === 'hantel') { const lift = sinceA < 500 && T.actOk; armsUp = lift || (f % 10 < 1); mood = lift ? 'happy' : T.act && !T.actOk && sinceA < 600 ? 'sad' : 'idle'; squash = lift && sinceA < 150 ? 1 : 0; }
-    if (ex === 'seil') { const jump = sinceA < 450 && T.actOk; dy = jump ? -Math.round(Math.sin(sinceA / 450 * Math.PI) * 8) : 0; mood = T.act && !T.actOk && sinceA < 600 ? 'sad' : 'happy'; if (T.act && !T.actOk && sinceA < 600) rot = .4; }
-    if (ex === 'yoga') { mood = 'sleep'; armsUp = T.hold; dy = -Math.round(T.breath * 3); }
+    if (md === 'hantel') { const lift = sinceA < 500 && T.actOk; armsUp = lift || (f % 10 < 1); mood = lift ? 'happy' : T.act && !T.actOk && sinceA < 600 ? 'sad' : 'idle'; squash = lift && sinceA < 150 ? 1 : 0; }
+    if (md === 'seil') { const jump = sinceA < 450 && T.actOk; dy = jump ? -Math.round(Math.sin(sinceA / 450 * Math.PI) * 8) : 0; mood = T.act && !T.actOk && sinceA < 600 ? 'sad' : 'happy'; if (T.act && !T.actOk && sinceA < 600) rot = .4; }
+    if (md === 'yoga') { mood = 'sleep'; armsUp = T.hold; dy = -Math.round(T.breath * 3); }
     const ox = 40, oy = 47 - g.bottom + dy; const cy = oy + (g.top + g.bottom) / 2; const top = Math.max(1, oy + g.top); const oyy = oy + (top - (oy + g.top));
     ctx.save(); ctx.translate(ox, cy + (oyy - oy)); ctx.rotate(rot); drawPetCached(ctx, p.line, p.stage, {mood, shiny: p.shiny, blink: false, frame: f, squash, armsUp, step: false, look: p.look}, {head: p.equip.head, face: p.equip.face, neck: p.equip.neck}, 0, oy - cy); ctx.restore();
-    if (ex === 'hantel') { const hy = (armsUp ? oyy + g.top - 3 : oyy + g.armY + 2); const hw = Math.max(g.brx, g.rx) + 6; R(ctx, ox - hw, hy, hw * 2, 1, '#5a5a6a'); for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 7, '#2a2a3a'); R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 1, '#6a6a80'); } }
-    if (ex === 'seil') { const ph = (t / 700) % 1; const hw = Math.max(g.brx, g.rx) + 8; const ry = oyy + g.armY; const below = ph < .5; const ay = below ? 47 + Math.round(Math.sin(ph * 2 * Math.PI) * 2) : oyy + g.top - 4 - Math.round(Math.sin((ph - .5) * 2 * Math.PI) * 3);
-      for (let i = 0; i <= 60; i++) { const u = i / 60; const x = ox - hw + u * hw * 2; const y = ry + (ay - ry) * Math.sin(u * Math.PI); P(ctx, x, y, '#c0392b'); P(ctx, x, y + 1, '#8a1a2a'); } for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - 1, ry - 1, 3, 4, '#ffcf3f'); R(ctx, ox + sg * hw - 1, ry - 1, 3, 1, '#1a1030'); } T.ptr = below ? .5 + (.5 - Math.abs(ph - .25) * 2) * .0 : 0; T.zone = [.3, .7]; T.ptr = below && ph > .15 && ph < .35 ? .5 : 0; }
-    if (ex === 'yoga') { T.breath = clamp(T.breath + (T.hold ? .012 : -.012), 0, 1); const R0 = 4 + T.breath * 10; for (let a = 0; a < Math.PI * 2; a += .15) P(ctx, 66 + Math.cos(a) * R0 / 2, 16 + Math.sin(a) * R0 / 2, T.inhale ? '#58d26b' : '#3fa9ff');
-      if (T.inhale && T.breath >= .98) { T.inhale = false; sfx('sel'); msg('Und jetzt langsam loslassen … ausatmen 🌬️'); } if (!T.inhale && T.breath <= .02) { T.inhale = true; rep(true); if (!T.done) msg('Einatmen … gedrückt halten 🌿'); } }
+    if (md === 'hantel') { const hy = (armsUp ? oyy + g.top - 3 : oyy + g.armY + 2); const hw = Math.max(g.brx, g.rx) + 6; R(ctx, ox - hw, hy, hw * 2, 1, '#5a5a6a'); for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 7, '#2a2a3a'); R(ctx, ox + sg * hw - (sg < 0 ? 2 : 0), hy - 3, 3, 1, '#6a6a80'); } }
+    if (md === 'seil') { const ph = ((t - T.ph0) / period()) % 1; const hw = Math.max(g.brx, g.rx) + 8; const ry = oyy + g.armY; const below = ph < .5; const ay = below ? 47 + Math.round(Math.sin(ph * 2 * Math.PI) * 2) : oyy + g.top - 4 - Math.round(Math.sin((ph - .5) * 2 * Math.PI) * 3);
+      for (let i = 0; i <= 60; i++) { const u = i / 60; const x = ox - hw + u * hw * 2; const y = ry + (ay - ry) * Math.sin(u * Math.PI); P(ctx, x, y, '#c0392b'); P(ctx, x, y + 1, '#8a1a2a'); } for (const sg of [-1, 1]) { R(ctx, ox + sg * hw - 1, ry - 1, 3, 4, '#ffcf3f'); R(ctx, ox + sg * hw - 1, ry - 1, 3, 1, '#1a1030'); } }
+    if (md === 'yoga') { T.breath = clamp(T.breath + (T.hold ? .012 : -.012), 0, 1); const R0 = 4 + T.breath * 10; for (let a = 0; a < Math.PI * 2; a += .15) P(ctx, 66 + Math.cos(a) * R0 / 2, 16 + Math.sin(a) * R0 / 2, T.inhale ? '#58d26b' : '#3fa9ff');
+      if (!T.done && T.inhale && T.breath >= .98) { T.inhale = false; sfx('sel'); msg('Und jetzt langsam loslassen … ausatmen.'); } if (!T.done && !T.inhale && T.breath <= .02) { T.inhale = true; rep(true); if (!T.done) msg('Einatmen … gedrückt halten.'); } }
     if (T.act && sinceA < 600) stxt(ctx, T.actOk ? '+' : 'x', ox + g.rx + 3, oyy + g.top - 2 - Math.round(sinceA / 80), T.actOk ? '#58d26b' : '#ff3d3d');
     if (T.done) for (let i = 0; i < 12; i++) P(ctx, (i * 29 + 5) % 80, ((t / 25) * (1 + i % 3) + i * 9) % 56, ['#ffcf3f', '#ff5ca8', '#58d26b'][i % 3]);
     LCD_MODE = old;
-    if (ex === 'hantel' && !T.done) { T.ptr += T.speed * T.dir; if (T.ptr > 1) { T.ptr = 1; T.dir = -1; } if (T.ptr < 0) { T.ptr = 0; T.dir = 1; } const pt = $('#rptr'); if (pt) pt.style.left = (T.ptr * 100) + '%'; }
-    if (ex === 'seil' && !T.done) { const pt = $('#rptr'); const ph = (t / 700) % 1; if (pt) pt.style.left = (ph * 100) + '%'; const z = $('#rzone'); if (z) { z.style.left = '15%'; z.style.width = '20%'; } }
+    if (md === 'hantel' && !T.done) { T.ptr += T.speed * tempo() * T.dir; if (T.ptr > 1) { T.ptr = 1; T.dir = -1; } if (T.ptr < 0) { T.ptr = 0; T.dir = 1; } const pt = $('#rptr'); if (pt) pt.style.left = (T.ptr * 100) + '%'; }
+    if (md === 'seil' && !T.done) { const pt = $('#rptr'); const ph = ((t - T.ph0) / period()) % 1; if (pt) pt.style.left = (ph * 100) + '%'; }
     requestAnimationFrame(draw);
   };
-  if (ex === 'seil') { tapBtn.onclick = () => { if (T.done || now() - T.act < 300) return; const ph = (now() / 700) % 1; rep(ph > .13 && ph < .37); }; }
   count(); requestAnimationFrame(draw);
 }
 
@@ -19804,7 +19871,7 @@ function walkStart() {
   if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
   const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
-  closeModal(); anim = null; S.walk = { start: now(), dur: WALK_CFG.dur };
+  closeModal(); anim = null; S.walk = { start: now(), dur: typeof stamWalkMs === 'function' ? stamWalkMs() : WALK_CFG.dur };   // v3.359: + Ausdauer (61-ausdauer.js)
   _wk = { phase: here ? 'door' : 'out', t0: performance.now() }; sfx('bling'); save();
   if (here) renderView(); else walkOverlayStart(null, true);
   if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Sanduhr neben dem Port oder den Port selbst antippen.', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
@@ -19815,7 +19882,7 @@ function walkClose(reason) {
   if (['back', 'enter', 'shut'].includes(w.phase)) return;
   sfx('sel');
   if (typeof czAbort === 'function') czAbort();   // v3.242: Zerstörung sofort rückgängig
-  if (w.phase === 'out') { if (w.o.st === 'golf') walkGolfEnd(w.o, false); w.phase = 'back'; w.o.backN = 0; w.o.act = null; w.o.tx = null; w.o.after = null; w.o.idleUntil = 0; return toast(reason === 'time' ? `⏰ Die zehn Minuten sind um – ${walkSay('kommt nach Hause!')}` : walkSay('wird zurückgerufen …')); }
+  if (w.phase === 'out') { if (w.o.st === 'golf') walkGolfEnd(w.o, false); w.phase = 'back'; w.o.backN = 0; w.o.act = null; w.o.tx = null; w.o.after = null; w.o.idleUntil = 0; return toast(reason === 'time' ? `Die Zeit draußen ist um – ${walkSay('kommt nach Hause!')}` : walkSay('wird zurückgerufen …')); }
   w.open0 = w.phase === 'door' && performance.now() - w.t0 < 900 ? 0 : 1; w.phase = 'shut'; w.t0 = performance.now();
 }
 function walkFinish(reason) {
@@ -20767,7 +20834,7 @@ ACHIEVEMENTS.push(['door1', 'Durch den Port', 'Erster Ausflug durch den Magische
   ['golf1', 'Einlochen!', 'Dein Pixelmonster hat draußen eine Runde Golf gespielt', s => (s.stats.golf || 0) >= 1],
   ['rope10', 'Kletterass', '10× mit Seil und Haken hochgezogen', s => (s.stats.ropes || 0) >= 10],
   ['zap1', 'Pixel-Laser', 'Dein Pixelmonster hat draußen einen Gegner weggepustet', s => (s.stats.zaps || 0) >= 1]);
-FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft bis zu 10 Minuten frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Port oder den Port im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magischer Port“.']);
+FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft 10 Minuten (mit Ausdauer bis zu 70 Minuten, siehe Training) frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Port oder den Port im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magischer Port“.']);
 /* ================= BATTLE CONTROLLER (v3.298, komplett neu – Wunsch von Andi: „so einfach wie möglich, wie ein Spiel“) =================
    Ersetzt Battle Engine (Combo-Pad), Battle Controller (zwei Sticks, Fadenkreuz) und Battle Pilot. Nur draußen sinnvoll (Magischer Port offen).
    Aufruf: Rucksack-Blase 1× tippen → „Battle Controller“ (walkBagMenu unten) · Spielwiese „🎮 Pad“ · DEV-Pult → Draußen.

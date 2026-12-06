@@ -147,7 +147,7 @@ function walkStart() {
   if (!portalUnlocked()) { sfx('no'); return toast('🔒 Der Magische Port öffnet sich erst mit dem zweiten Pixel-Update (Gerät & Design → Pixel-Update).'); }   // v3.257
   if (S.focus || S.petPause) { sfx('no'); return toast('Gerade nicht möglich – erst Fokus bzw. Pause beenden.'); }
   const here = S.ui.tab === 'pet' && !!lcd && lcd.isConnected;   /* v3.267: Der Port geht in JEDEM Reiter auf – nicht mehr nur im Pixelmonster-Reiter (kein erzwungener Reiterwechsel) */
-  closeModal(); anim = null; S.walk = { start: now(), dur: WALK_CFG.dur };
+  closeModal(); anim = null; S.walk = { start: now(), dur: typeof stamWalkMs === 'function' ? stamWalkMs() : WALK_CFG.dur };   // v3.359: + Ausdauer (61-ausdauer.js)
   _wk = { phase: here ? 'door' : 'out', t0: performance.now() }; sfx('bling'); save();
   if (here) renderView(); else walkOverlayStart(null, true);
   if (!S.ui.walkHint) { S.ui.walkHint = 1; save(); setTimeout(() => toast('Tipp: Dein Pixelmonster läuft gleich frei durch die App. Es stört nicht – du kannst alles ganz normal bedienen. Zurückrufen: Sanduhr neben dem Port oder den Port selbst antippen.', 7000), 2600); } // v3.187: Hinweis beim ersten Mal
@@ -158,7 +158,7 @@ function walkClose(reason) {
   if (['back', 'enter', 'shut'].includes(w.phase)) return;
   sfx('sel');
   if (typeof czAbort === 'function') czAbort();   // v3.242: Zerstörung sofort rückgängig
-  if (w.phase === 'out') { if (w.o.st === 'golf') walkGolfEnd(w.o, false); w.phase = 'back'; w.o.backN = 0; w.o.act = null; w.o.tx = null; w.o.after = null; w.o.idleUntil = 0; return toast(reason === 'time' ? `⏰ Die zehn Minuten sind um – ${walkSay('kommt nach Hause!')}` : walkSay('wird zurückgerufen …')); }
+  if (w.phase === 'out') { if (w.o.st === 'golf') walkGolfEnd(w.o, false); w.phase = 'back'; w.o.backN = 0; w.o.act = null; w.o.tx = null; w.o.after = null; w.o.idleUntil = 0; return toast(reason === 'time' ? `Die Zeit draußen ist um – ${walkSay('kommt nach Hause!')}` : walkSay('wird zurückgerufen …')); }
   w.open0 = w.phase === 'door' && performance.now() - w.t0 < 900 ? 0 : 1; w.phase = 'shut'; w.t0 = performance.now();
 }
 function walkFinish(reason) {
@@ -1110,4 +1110,4 @@ ACHIEVEMENTS.push(['door1', 'Durch den Port', 'Erster Ausflug durch den Magische
   ['golf1', 'Einlochen!', 'Dein Pixelmonster hat draußen eine Runde Golf gespielt', s => (s.stats.golf || 0) >= 1],
   ['rope10', 'Kletterass', '10× mit Seil und Haken hochgezogen', s => (s.stats.ropes || 0) >= 10],
   ['zap1', 'Pixel-Laser', 'Dein Pixelmonster hat draußen einen Gegner weggepustet', s => (s.stats.zaps || 0) >= 1]);
-FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft bis zu 10 Minuten frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Port oder den Port im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magischer Port“.']);
+FAQ.push(['Was ist der Magische Port?', 'Knopf „Port“ unter dem Display (ab dem zweiten Pixel-Update): Dein Pixelmonster öffnet einen Funken-Port im Display und läuft 10 Minuten (mit Ausdauer bis zu 70 Minuten, siehe Training) frei durch die App – auf Panels, Knöpfen, Fenstern, mit Seil und Haken, Alltagsszenen und manchmal einer Runde Golf. Es fängt keine Berührung ab: Du kannst alles ganz normal bedienen, auf dem Quest-Reiter bleibt es stumm. Hochnehmen: Finger etwa eine halbe Sekunde ruhig auf die Figur halten, dann hängt sie an deinem Finger – ziehen, loslassen zum Absetzen oder wischen zum Werfen. Zurückrufen: Sanduhr neben dem Port oder den Port im Display antippen (oder die Zeit läuft ab). Ausblenden: Einstellungen → „Magischer Port“.']);

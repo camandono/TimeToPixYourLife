@@ -4,6 +4,12 @@
 
 ---
 
+## v3.359 – Ausdauertraining: Kraftzirkel, Yoga und Ausdauer (06.12.2026)
+
+- **B1:** Hanteln und Seilspringen sind jetzt ein Spiel, der **Kraftzirkel**: 12 Wiederholungen, immer zwei Hantel- und zwei Seil-Takte im Wechsel. Treffer in Folge bauen eine Combo auf, alle 5 Treffer wird es schneller. Yoga bleibt. Keine Emojis mehr in den Meldungen.
+- **B2 (Andi):** Neue **Ausdauer** (0–100). Fitness-Quest +2 (höchstens 3 am Tag), jede andere Quest +0,5 (höchstens +2 am Tag), Wochenziel 15 Quests +5, Kraftzirkel oder Yoga +1 am Tag, ein Tag ganz ohne Quest −1. Jeder Punkt verlängert die Zeit draußen um 0,6 Minuten, also bis zu 60 Minuten mehr (insgesamt bis 70). Die Ausdauer wird aus dem Verlauf berechnet, zurückgenommene Haken zählen also nicht. Anzeige oben im Training.
+- Training: Übungs-Knöpfe gut lesbar, im Querformat nebeneinander, Trainingsbühne passt ins Querformat.
+
 ## v3.358 – Trainingspuppe in der Arena (06.12.2026)
 
 - **Andi:** In der Arena-Auswahl steht neben den Gegnern immer eine **Trainingspuppe**. Sie greift nie an und fällt nie um: Unter 20 % Leben wird sie neu gestopft. Es gibt keine Belohnung und keinen Gewinner. So kann man Attacken, Abklingzeiten und Zustände in Ruhe ausprobieren. „◀ Zurück zur Auswahl“ im Kampfmenü und das ✕ führen jederzeit hinaus.

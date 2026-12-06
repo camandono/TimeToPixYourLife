@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.359 – Ausdauer
+
+Neue Datei `61-ausdauer.js` (`stamCalc`, `stamWalkMs`, `stamTrainDone`, `stamHtml`). `stamCalc` rechnet höchstens 150 Tage aus `h.rew[Tag].n` und `S.stamina.tr` nach und merkt sich das Ergebnis, bis sich Tag, Quest-Zähler oder Trainingstage ändern. `walkStart` nutzt `stamWalkMs()`. `EXERCISES` hat nur noch `kraft` und `yoga`, `kzMode(i)` legt die Takte fest.
+
 ### v3.358 – Trainingspuppe
 
 `AK_DUMMY` (look `dummy`, neu in `buildFoe`), wird in `akOpen` an die Liste gehängt. `rkIsBoss` ist für die Puppe immer falsch, `rkChoose` lässt den Gegnerzug weg, `rkAdvance` füllt die Puppe unter 20 % wieder auf, `rkRender` zeigt einen Zurück-Knopf. Gewohnheits-HP bleiben unberührt (`rnd: true`).

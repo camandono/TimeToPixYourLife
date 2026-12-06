@@ -67,3 +67,17 @@ body.pxymode .kscat{border-radius:12px;border-width:2px}
 .mnopts3 .mnopt{height:auto;min-height:48px;padding:8px 10px;text-align:left;font-family:var(--tf);font-size:18px;line-height:1.15;border-bottom-width:4px;--mc:#7a5cd0}
 .mnbetter{font-size:16px;color:#6a2a3a}
 .mnres small{display:block}
+
+/* v3.359 (Sammelauftrag B1/B2): Ausdauer-Anzeige im Training, Combo im Kraftzirkel */
+.stambox{display:grid;gap:5px;padding:9px 10px;border:3px solid #1a1030;background:#effbea;box-shadow:3px 3px 0 #1a1030}
+.stamlbl{display:flex;justify-content:space-between;align-items:baseline}.stamlbl b{font-family:var(--pf);font-size:8px}.stamlbl em{font-style:normal;font-family:var(--pf);font-size:9px;color:#1f7a3a}
+.stambar{display:block;height:12px;border:2px solid #1a1030;background:#d8eed0}.stambar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#3fb950 0 8px,#58d26b 8px 10px)}
+.stambox small{font-size:15px;line-height:1.15;color:#3a4a3a}
+.kzcombo{position:absolute;right:6px;top:6px;line-height:1.2;font-family:var(--pf);font-size:7px;color:#1a1030;background:#ffd23f;border:2px solid #1a1030;padding:3px 5px}.kzcombo:empty{display:none}
+.kzcombo.hot{background:#ff5c7a;color:#fff}
+.exgrid .exbtn small{font-family:var(--tf);font-size:15px;line-height:1.15}
+.exgrid .exbtn{min-height:44px}
+@media (orientation:landscape) and (max-height:500px){
+  .trstage{display:flex;justify-content:center}.trstage canvas{width:auto;height:44vh;max-width:100%}
+  .exgrid{grid-template-columns:1fr 1fr}
+}
