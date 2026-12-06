@@ -4,6 +4,11 @@
 
 ---
 
+## v3.354 – Sammelauftrag Welle 5, Schritt 1: Kampfschule vorne, neue Alltag-Momente (06.12.2026)
+
+- **A4:** Im Erziehen-Fenster steht die Kampfschule (bisher „Trick-Schule“) jetzt als erster Reiter und ist beim Öffnen gewählt. Wartet gerade ein Alltags-Moment, öffnet das Fenster wie bisher dort.
+- **A1:** Alle 18 kindlichen Benimm-Momente sind ersetzt durch 24 neue Momente mit Erwachsenen-Humor, strikt jugendfrei (z. B. WLAN-Passwort geändert, siebenmal Schlummern, Topf „weicht nur kurz ein“, Brief vom Amt). Antworten und Ablauf bleiben (3 Momente am Tag). Ein noch wartender Moment aus der alten Liste wird verworfen, damit das Achtung-Symbol nicht hängen bleibt.
+
 ## v3.353 – Sammelauftrag Welle 5 (vorgezogen): Jo-Jo draußen (06.12.2026)
 
 - **C3:** Das Jo-Jo sah in der Außenwelt falsch aus. Ursache: Die Vorlage `assets/toys/jojo.svg` zeigte zwei Kreise nebeneinander (blau und pink) mit einer Schnur schräg nach unten – das wirkte wie zwei Bälle. Neu gezeichnet als ein Jo-Jo von vorn: Scheibe mit pinkem Ring, Achse in der Mitte, Schnur mit Fingerschlaufe nach oben. Das Bild ist unten bündig, liegt also beim Aufprall, Hochnehmen und Werfen richtig auf dem Boden. Im Zimmer bleibt die Pixel-Fassung.

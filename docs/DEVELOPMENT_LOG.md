@@ -107,6 +107,10 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.354 – Welle 5 Schritt 1
+
+`MANNERS` in 61-training-cuddle.js neu (24 Einträge), `MN_GOOD` wird aus `a === 'lob'` abgeleitet. `mannersToday` löscht `manners.live`, wenn die ID nicht mehr existiert. `discModal` setzt `S.ui.discTab` bei jedem Öffnen auf `tricks` (oder `manners` bei wartendem Moment). Die Kampfschule zeigt noch die alten Tricks, die Attacken kommen in Schritt 2.
+
 ### v3.353 – C3 Jo-Jo
 
 `assets/toys/jojo.svg` neu (alle Kreise auf x = 256, Schnur senkrecht), `node scripts/spielzeug-bilder.js` erzeugt `src/js/65-welt-spielzeug-art.js` neu. Bewegung (`79-toy-tap.js`, `OT_MASS`) unverändert, sie war nicht die Ursache. Konzept für den Rest von Welle 5 liegt Andi zur Bestätigung vor.

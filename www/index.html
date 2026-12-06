@@ -2319,7 +2319,7 @@ nav button .dot.ddot.dc-over{background:#ff3d3d;animation:qdblink2 1.2s steps(2)
 .mnres{border:3px solid #1a1030;padding:10px;margin-bottom:8px;background:#effbea;border-left:8px solid #58d26b}.mnres.no{background:#fff0f6;border-left-color:#ff8fc7}
 .mnres b{font-family:var(--pf);font-size:8px}.mnres p{margin:6px 0 4px;font-size:17px;line-height:1.2}.mnres small{font-size:15px;color:#4a3d6e}
 .mndone{display:flex;gap:12px;align-items:center;background:#fff3b0;border:3px solid #1a1030;padding:12px}.mndone p{margin:0;font-size:18px}.mndone canvas{display:block;flex:none}
-/* Trick-Schule */
+/* Kampfschule (früher Trick-Schule) */
 .trstage .trbub{z-index:2}
 .tkpad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#2a1a4a;border:3px solid #000;border-top:0;padding:10px}
 .tkbox{min-width:0;color:#fff;display:grid;gap:5px}.tkbox .tkname{font-family:var(--pf);font-size:8px;color:#ffd23f}.tkbox .tkhint{font-size:16px;color:#cbb8f0}
@@ -7550,7 +7550,7 @@ const numIn = s => { let t = String(s).trim().replace(/[€\s]/g, ''); t = t.inc
    Statt Fehler stumm zu verschlucken (`catch (e) {}`) landen sie hier in einem kleinen Ring-Puffer
    (max. 60 verschiedene Einträge, gleiche Fehler werden hochgezählt). Das Protokoll liegt in
    localStorage und lässt sich in Einstellungen → Backup kopieren. */
-const APP_VERSION = '3.353';
+const APP_VERSION = '3.354';
 const ERRKEY = 'pixelyou_errlog', ERR_MAX = 60;
 const ERRLOG = (() => { try { const a = JSON.parse(localStorage.getItem(ERRKEY) || '[]'); return Array.isArray(a) ? a.slice(-ERR_MAX) : []; } catch (e) { return []; } })();
 let _errSaveT = 0;
@@ -17582,7 +17582,7 @@ function trickStage(cv) {
   };
   _ts = _ts || {}; requestAnimationFrame(draw);
 }
-// --- Trick-Schule: Jeder Trick hat einen Kommando-Code aus A/B/C. Erst mit Spickzettel, dann kurz gezeigt, dann auswendig. ---
+// --- Kampfschule (bis v3.353 Trick-Schule): Jeder Trick hat einen Kommando-Code aus A/B/C. Erst mit Spickzettel, dann kurz gezeigt, dann auswendig. ---
 const trickHintMode = v => v < 34 ? 'show' : v < 67 ? 'flash' : 'none';
 const codeHtml = (code, hide) => code.map(c => `<i class="kc kc${c} ${hide ? 'hid' : ''}">${hide ? '?' : c}</i>`).join('');
 let _tk = null; // laufende Eingabe {id, input:[], demo}
@@ -17642,28 +17642,36 @@ function trickButtons() {
 
 // --- Benimm-Momente: 3 Alltagssituationen pro Tag, du entscheidest, wie du reagierst ---
 const DISC_ACTS = {lob: ['Loben', '#58d26b'], erm: ['Ermahnen', '#ff5c5c'], abl: ['Ablenken', '#5ce1e6'], ign: ['Ignorieren', '#b8a8e0'], tro: ['Trösten', '#ff8fc7']};
+/* v3.354 (Sammelauftrag A1): Alltag-Momente für Erwachsene – augenzwinkernd, strikt jugendfrei. Ersetzt die 18 kindlichen Momente. */
 const MANNERS = [
-  {id: 'teilen', spr: 'teddy', t: '{n} teilt freiwillig sein Lieblingsspielzeug mit einem Besucher.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Gutes Verhalten sofort loben – so lernt es, dass Teilen sich lohnt.'},
-  {id: 'kissen', spr: 'chair', t: '{n} knabbert am Sofakissen.', a: 'abl', o: ['erm', 'abl', 'ign'], why: 'Langeweile! Ein Kauspielzeug anbieten lenkt um – Schimpfen allein erklärt nicht, was es stattdessen tun soll.'},
-  {id: 'klo', spr: 'toilet', t: '{n} hat ganz allein den Weg aufs Klo gefunden.', a: 'lob', o: ['lob', 'ign', 'tro'], why: 'Riesenschritt – unbedingt loben, dann klappt es wieder.'},
-  {id: 'betteln', spr: 'burger', t: '{n} bettelt am Tisch und macht große Augen.', a: 'ign', o: ['lob', 'ign', 'erm'], why: 'Wer fürs Betteln Aufmerksamkeit bekommt, bettelt öfter. Freundlich ignorieren wirkt am besten.'},
-  {id: 'schubsen', spr: 'people', t: '{n} schubst ein anderes Monster vom Spielplatz.', a: 'erm', o: ['erm', 'ign', 'tro'], why: 'Wer anderen wehtut, braucht eine klare Grenze – ruhig, aber deutlich.'},
-  {id: 'warten', spr: 'clock', t: '{n} wartet geduldig, bis du fertig telefoniert hast.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Geduld ist schwer – genau das verdient Lob.'},
-  {id: 'nachtdisco', spr: 'moon', t: '{n} will um Mitternacht noch Disco machen.', a: 'abl', o: ['erm', 'abl', 'lob'], why: 'Leise Musik und Licht dimmen bringen es runter – Ablenken statt Streit vor dem Schlafen.'},
-  {id: 'gewitter', spr: 'sos', t: 'Draußen donnert es. {n} versteckt sich zitternd unter der Decke.', a: 'tro', o: ['tro', 'erm', 'ign'], why: 'Angst ist kein Fehlverhalten. Trösten gibt Sicherheit.'},
-  {id: 'ketchup', spr: 'brush', t: '{n} malt mit Ketchup an die Wand.', a: 'erm', o: ['lob', 'erm', 'ign'], why: 'Kreativ – aber nicht an der Wand. Klar sagen, was nicht geht (und danach Papier geben).'},
-  {id: 'zaehne', spr: 'sponge', t: '{n} macht beim Zähneputzen ohne Murren mit.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Ungeliebte Routinen werden leichter, wenn sie gelobt werden.'},
-  {id: 'verloren', spr: 'trophy', t: '{n} hat beim Spiel verloren und ist richtig traurig.', a: 'tro', o: ['tro', 'erm', 'abl'], why: 'Erst trösten, dann zusammen nochmal probieren – Verlieren will gelernt sein.'},
-  {id: 'tisch', spr: 'excl', t: '{n} springt immer wieder auf den Tisch, nur um gesehen zu werden.', a: 'ign', o: ['ign', 'lob', 'tro'], why: 'Es will Aufmerksamkeit. Bekommt es keine, wird der Trick langweilig.'},
-  {id: 'aufraeumen', spr: 'bag', t: '{n} räumt seine Spielsachen von allein weg.', a: 'lob', o: ['lob', 'ign', 'erm'], why: 'Selbstständigkeit feiern! So wird Aufräumen zur Gewohnheit.'},
-  {id: 'arena', spr: 'sword', t: '{n} ist vor dem ersten Arena-Kampf total nervös.', a: 'tro', o: ['tro', 'erm', 'ign'], why: 'Mut machen statt Druck – mit Zuspruch kämpft es besser.'},
-  {id: 'post', spr: 'house', t: '{n} kläfft den Postboten an.', a: 'abl', o: ['abl', 'lob', 'tro'], why: 'Mit einem Kommando oder Leckerli umlenken – dann hat es was Besseres zu tun.'},
-  {id: 'gemuese', spr: 'carrot', t: '{n} probiert zum ersten Mal Gemüse – und isst es auf!', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Neues probieren ist mutig. Lob macht Lust auf mehr.'},
-  {id: 'quengel', spr: 'heart', t: '{n} quengelt laut, obwohl es satt, sauber und ausgeschlafen ist.', a: 'erm', o: ['erm', 'tro', 'lob'], why: 'Quengeln ohne Grund: ruhig ermahnen. Fehlt wirklich etwas, lieber kümmern.'},
-  {id: 'kaputt', spr: 'lamp', t: '{n} hat die Lampe umgeworfen – und bringt dir die Scherben.', a: 'lob', o: ['lob', 'erm', 'ign'], why: 'Ehrlichkeit loben! Sonst versteckt es beim nächsten Mal, was passiert ist.'},
+  {id: 'kalender', spr: 'clock', t: '{n} antwortet auf jede Bitte mit „Laut meinem Kalender passt mir das nicht“.', a: 'erm', o: ['erm', 'lob', 'ign'], why: 'Grenzen setzen ist okay. Termine erfinden nicht.'},
+  {id: 'wlan', spr: 'excl', t: '{n} hat heimlich das WLAN-Passwort in „PixelmonIstDerBoss“ geändert.', a: 'erm', o: ['erm', 'lob', 'ign'], why: 'Respekt für die Technik, aber Admin bist immer noch du.'},
+  {id: 'pflanze', spr: 'carrot', t: '{n} hat zum ersten Mal ohne Erinnerung die Pflanze gegossen.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Erwachsensein beginnt bei Zimmerpflanzen. Unbedingt loben.'},
+  {id: 'kissen2', spr: 'chair', t: '{n} sortiert seit 40 Minuten die Sofakissen um, statt aufzuräumen.', a: 'abl', o: ['abl', 'lob', 'erm'], why: 'Klassisches Aufschieben. Eine kleine echte Aufgabe hilft mehr als Schimpfen.'},
+  {id: 'kuehlschrank', spr: 'burger', t: '{n} sitzt vor dem Kühlschrank und wartet, dass er sich von selbst füllt.', a: 'tro', o: ['tro', 'erm', 'lob'], why: 'Montag. Kennen wir alle. Erst trösten, dann gemeinsam einkaufen.'},
+  {id: 'reden', spr: 'heart', t: '{n} hat die Nachricht „Wir müssen reden“ bekommen und versteckt sich unter der Decke.', a: 'tro', o: ['tro', 'erm', 'ign'], why: 'Meistens geht es nur um den Abwasch. Trotzdem: erst trösten.'},
+  {id: 'gruppenchat', spr: 'people', t: '{n} schickt um 23 Uhr 14 Sprachnachrichten in den Familien-Chat.', a: 'ign', o: ['ign', 'erm', 'lob'], why: 'Wer dafür Aufmerksamkeit bekommt, schickt morgen 28. Freundlich ignorieren.'},
+  {id: 'schublade', spr: 'bag', t: '{n} hat die Krimskrams-Schublade aufgeräumt. Freiwillig.', a: 'lob', o: ['lob', 'ign', 'erm'], why: 'Ein Wunder. So etwas muss man feiern, sonst passiert es nie wieder.'},
+  {id: 'snooze', spr: 'moon', t: '{n} drückt zum siebten Mal auf Schlummern.', a: 'abl', o: ['abl', 'erm', 'tro'], why: 'Licht an, Lieblingsmusik an: Ablenken wirkt besser als jede Predigt.'},
+  {id: 'ausrede', spr: 'book', t: '{n} sagt, es kann heute nicht helfen, es ist „mental schon im Wochenende“.', a: 'erm', o: ['erm', 'lob', 'tro'], why: 'Kreative Ausrede, aber ruhig und klar dranbleiben.'},
+  {id: 'pfand', spr: 'coin', t: '{n} hat endlich die Pfandflaschen weggebracht. Alle 63.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Das ist praktisch ein Sparplan. Loben!'},
+  {id: 'steuer', spr: 'book', t: '{n} hat den Brief vom Amt gesehen und starrt seitdem die Wand an.', a: 'tro', o: ['tro', 'erm', 'abl'], why: 'Papierkram macht allen Angst. Trösten, dann Schritt für Schritt.'},
+  {id: 'paket', spr: 'house', t: '{n} rennt bei jedem Motorgeräusch zur Tür, weil vielleicht ein Paket kommt.', a: 'ign', o: ['ign', 'erm', 'lob'], why: 'Vorfreude ist schön, aber Aufmerksamkeit dafür macht es nur hibbeliger.'},
+  {id: 'pizza', spr: 'burger', t: '{n} bestellt Pizza auf deinen Namen. Mit extra Käse.', a: 'erm', o: ['erm', 'lob', 'ign'], why: 'Geschmack hat es. Ein klares Nein trotzdem.'},
+  {id: 'socke', spr: 'sponge', t: '{n} hat eine verschollene Socke wiedergefunden. Das Paar ist komplett.', a: 'lob', o: ['lob', 'ign', 'erm'], why: 'Historischer Moment. Lob ist Pflicht.'},
+  {id: 'smalltalk', spr: 'people', t: '{n} hat beim Nachbarn höflich Smalltalk übers Wetter gemacht. Zwei volle Minuten.', a: 'lob', o: ['lob', 'ign', 'tro'], why: 'Soziale Höchstleistung. Gebührend loben.'},
+  {id: 'fernbedienung', spr: 'lamp', t: '{n} hat die Fernbedienung versteckt, damit keiner den Sender wechselt.', a: 'abl', o: ['abl', 'erm', 'ign'], why: 'Ein Spiel anbieten lenkt um, dann kommt die Fernbedienung von allein wieder.'},
+  {id: 'diaet', spr: 'carrot', t: '{n} wollte ab Montag gesund essen. Es ist Montag, 10:15 Uhr, und der Keks ist weg.', a: 'tro', o: ['tro', 'erm', 'lob'], why: 'Vorsätze sind schwer. Trösten statt Schimpfen, morgen ist auch ein Tag.'},
+  {id: 'meeting', spr: 'clock', t: '{n} macht in deinem Video-Call Grimassen im Hintergrund.', a: 'ign', o: ['ign', 'erm', 'abl'], why: 'Es will Publikum. Ohne Reaktion wird es schnell langweilig.'},
+  {id: 'geburtstag', spr: 'heart', t: '{n} hat an Omas Geburtstag gedacht. Ohne Erinnerung im Handy.', a: 'lob', o: ['lob', 'ign', 'abl'], why: 'Das schaffen nicht mal alle Erwachsenen. Riesen-Lob!'},
+  {id: 'abwasch', spr: 'sponge', t: '{n} lässt den Topf „nur kurz einweichen“. Seit drei Tagen.', a: 'erm', o: ['erm', 'tro', 'ign'], why: 'Einweichen ist keine Lebenseinstellung. Freundlich, aber deutlich.'},
+  {id: 'sport', spr: 'trophy', t: '{n} war beim Sport, obwohl es draußen regnet.', a: 'lob', o: ['lob', 'ign', 'tro'], why: 'Disziplin wie ein Profi. Genau das verdient Lob.'},
+  {id: 'verloren2', spr: 'trophy', t: '{n} hat beim Spieleabend verloren und behauptet, die Würfel sind kaputt.', a: 'tro', o: ['tro', 'erm', 'abl'], why: 'Verlieren tut weh. Erst trösten, dann eine Revanche anbieten.'},
+  {id: 'update', spr: 'lamp', t: '{n} will ein Update installieren. Mitten im Film.', a: 'abl', o: ['abl', 'erm', 'ign'], why: 'Später erinnern und erst mal Popcorn reichen.'},
 ];
 function mannersToday(p) {
   const k = dkey(); p.manners = p.manners || {}; if (p.manners.day !== k) p.manners = {day: k, done: [], ok: p.manners.ok || 0, total: p.manners.total || 0};
+  if (p.manners.live && !MANNERS.some(m => m.id === p.manners.live)) p.manners.live = null; /* v3.354: Moment aus der alten Liste */
   let h = 0; for (const c of k + (p.id || p.name || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const L = MANNERS.slice(), pickd = []; while (pickd.length < 3 && L.length) { h = (h * 1103515245 + 12345) >>> 0; pickd.push(L.splice(h % L.length, 1)[0]); }
   return pickd;
@@ -17683,7 +17691,7 @@ function mannersHtml() {
 }
 /* v3.282 (Andi): „Erziehen im Alltag“ – die Momente passieren nebenbei: Das Pixelmonster macht ab und zu Unfug (oder etwas Tolles),
    das Achtung-Symbol erscheint, und im Fenster läuft die Szene als kleine Animation. Unten: letzte Situationen + Disziplin-Verlauf. */
-const MN_GOOD = new Set(['teilen', 'klo', 'warten', 'zaehne', 'aufraeumen', 'gemuese', 'kaputt']);
+const MN_GOOD = new Set(MANNERS.filter(m => m.a === 'lob').map(m => m.id)); /* v3.354: gute Momente = die mit Lob als Antwort */
 let _mnRaf = 0;
 function mannersScene(cv, m, res) {
   cancelAnimationFrame(_mnRaf); if (!cv || !m) return; const p = S.pet, ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; const good = MN_GOOD.has(m.id), t0 = now();
@@ -17726,7 +17734,7 @@ function mannersAnswer(mid, a) {
 }
 function discMeter() { const p = S.pet, el = $('#discmeter'); if (!el || !p) return; const v = Math.round(p.st.discipline); el.innerHTML = `<span class="dmlbl"><b>DISZIPLIN</b><em>${v}/100</em></span><span class="dmseg">${Array.from({length: 10}, (_, i) => `<i class="${i < Math.round(v / 10) ? 'on' : ''} ${i >= 7 ? 'gold' : ''}"></i>`).join('')}</span><small>${v >= 75 ? '★ Ab 75: +10 % XP – aktiv!' : `Ab 75 gibt es +10 % XP · noch ${75 - v}`}</small>`; }
 function discRender() {
-  const box = $('#discbody'); if (!box) return; const tab = S.ui.discTab || 'manners';
+  const box = $('#discbody'); if (!box) return; const tab = S.ui.discTab || 'tricks';
   document.querySelectorAll('[data-dtab]').forEach(b => b.classList.toggle('on', b.dataset.dtab === tab)); discMeter();
   if (tab === 'manners') { _ts = null; box.innerHTML = mannersHtml(); hydrate(box);
     { const pm = S.pet.manners, D = pm.done, lastD = D[D.length - 1], M = mannersToday(S.pet), cur = (pm.live && M.find(m => m.id === pm.live)) || M.find(m => !D.some(d => d.id === m.id)); mannersScene($('#mncv', box), pm.show && lastD ? MANNERS.find(m => m.id === lastD.id) : cur, pm.show ? lastD : null); }
@@ -17745,11 +17753,11 @@ function discRender() {
 }
 function discModal() {
   if (!needAlive()) return; const p = S.pet; trickState(p); mannersToday(p); S.ui.trickShow = false; _tk = null;
-  if (!S.ui.discTab) S.ui.discTab = 'manners'; if (p.manners && p.manners.live) S.ui.discTab = 'manners'; /* v3.282: wartender Alltags-Moment zuerst */
+  S.ui.discTab = p.manners && p.manners.live ? 'manners' : 'tricks'; /* v3.354 (A4): Kampfschule zuerst, wartender Alltags-Moment hat Vorrang */ /* v3.282: wartender Alltags-Moment zuerst */
   const body = openModal('Erziehen', `
     ${p.fakeCall ? `<div class="banner" style="background:#ffe8a8;margin:0 0 10px"><span class="duebic">${ic('excl', ['#ffd23f'], 26, 1)}</span><div class="grow"><b class="px" style="font-size:9px">ES QUENGELT!</b><br>Es ruft – aber eigentlich fehlt ihm nichts.</div><button class="btn sm bad" id="scold">Ermahnen</button></div>` : ''}
     <div class="discmeter" id="discmeter"></div>
-    <div class="qgseg discseg"><button data-dtab="manners">Alltag</button><button data-dtab="tricks">Trick-Schule</button></div>
+    <div class="qgseg discseg"><button data-dtab="tricks">Kampfschule</button><button data-dtab="manners">Alltag</button></div>
     <div id="discbody"></div>`, () => { _ts = null; _tk = null; });
   const sc = $('#scold', body); if (sc) sc.onclick = () => discipline('scold');
   body.querySelectorAll('[data-dtab]').forEach(b => b.onclick = () => { S.ui.discTab = b.dataset.dtab; sfx('sel'); discRender(); });

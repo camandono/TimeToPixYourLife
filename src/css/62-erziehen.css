@@ -16,7 +16,7 @@
 .mnres{border:3px solid #1a1030;padding:10px;margin-bottom:8px;background:#effbea;border-left:8px solid #58d26b}.mnres.no{background:#fff0f6;border-left-color:#ff8fc7}
 .mnres b{font-family:var(--pf);font-size:8px}.mnres p{margin:6px 0 4px;font-size:17px;line-height:1.2}.mnres small{font-size:15px;color:#4a3d6e}
 .mndone{display:flex;gap:12px;align-items:center;background:#fff3b0;border:3px solid #1a1030;padding:12px}.mndone p{margin:0;font-size:18px}.mndone canvas{display:block;flex:none}
-/* Trick-Schule */
+/* Kampfschule (früher Trick-Schule) */
 .trstage .trbub{z-index:2}
 .tkpad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#2a1a4a;border:3px solid #000;border-top:0;padding:10px}
 .tkbox{min-width:0;color:#fff;display:grid;gap:5px}.tkbox .tkname{font-family:var(--pf);font-size:8px;color:#ffd23f}.tkbox .tkhint{font-size:16px;color:#cbb8f0}
