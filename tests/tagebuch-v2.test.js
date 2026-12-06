@@ -17,8 +17,8 @@ test('Unterschrift ist auf jedem Papier lesbar', () => {
   assert.match(C, /\.dsign span\{color:#1a1030!important;background:#fffdf5!important/);
 });
 test('Tagebuch-Fenster hat eigenen Hintergrund, andere Fenster erben ihn nicht', () => {
-  assert.match(J, /sh\.classList\.add\('dsheet'\)/); assert.match(C, /\.sheet\.dsheet\{background:/);
-  assert.match(fs.readFileSync(path.join(__dirname, '..', 'src/js/40-ui-helpers.js'), 'utf8'), /sheet\.classList\.remove\('rd', 'dsheet'(?:, 'qcm')?\)/);
+  assert.match(J, /sh\.classList\.add\('dsheet'(?:, 'dfull')?\)/); assert.match(C, /\.sheet\.dsheet\{background:/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'src/js/40-ui-helpers.js'), 'utf8'), /sheet\.classList\.remove\('rd', 'dsheet'(?:, 'qcm')?(?:, 'dfull')?\)/);
 });
 test('Notizblock: Reiter, Schnellnotiz mit Entwurf, Bearbeiten, Papierkorb', () => {
   assert.match(J, /\['notes', '🗒 Notizblock'\]/); assert.match(J, /function notesPane\(\)/); assert.match(J, /draftSave\('note:quick'/);

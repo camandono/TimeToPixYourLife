@@ -20,8 +20,8 @@ async function app() {
 
 test('L6: Nur der Aufdruck der CD dreht sich, schnell; Beschriftung steht; Bewegung reduzieren = still', () => {
   const css = R('src/css/67-pxy-modus.css');
-  assert.match(css, /button\.cartb\.on \.clabel\{animation:pxycdspin 1\.6s linear infinite\}/);
-  assert.doesNotMatch(css, /\.cshell\{animation:pxycdspin/, 'Schale samt Name dreht nicht mehr');
+  assert.match(css, /button\.cartb\.on \.clabel\{will-change:transform;animation:pxycdup 2\.4s cubic-bezier\(\.333,\.159,\.667,\.492\) both,pxycdfast \.5s linear 2\.4s infinite\}/);   // v3.365: Anlauf wie eine echte CD
+  assert.doesNotMatch(css, /\.cshell\{animation:pxycd(spin|up|fast)/, 'Schale samt Name dreht nicht mehr');
   assert.match(css, /prefers-reduced-motion:reduce\)\{body\.pxymode #nav\.cartnav > button\.cartb\.on \.clabel\{animation:none\}/);
 });
 

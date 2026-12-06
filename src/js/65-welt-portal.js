@@ -119,14 +119,14 @@ function walkPortalOverlay(c, o, ts) {
     c.strokeStyle = `rgba(255,${Math.round(170 + 80 * f)},80,${f.toFixed(2)})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x - s.vx * .02, y - (s.vy + 520 * e) * .02); c.stroke(); });
   c.restore();
 }
-FAQ.push(['Was ist der Magische Port?', 'Seit dem zweiten Pixel-Update steht ein Magischer Port offen, durch den dein Pixelmonster nach draußen kann: Es wird im Display hineingezogen und fällt irgendwo in der App aus einem zweiten Port. Dort läuft es bis zu zehn Minuten frei herum. Zurückrufen: Sanduhr oder Port im Display antippen. Starten: Knopf „Port“ unter dem Display.']);
+FAQ.push(['Was ist der Magische Port?', 'Seit dem zweiten Pixel-Update steht ein Magischer Port offen, durch den dein Pixelmonster nach draußen kann: Es wird im Display hineingezogen und fällt irgendwo in der App aus einem zweiten Port. Dort läuft es bis zu zehn Minuten frei herum. Zurückrufen: Schild oder Port im Display doppelt antippen, einmal tippen fragt nach. Das Schild füllt sich mit der Zeit von Rot über Gelb bis Grün. Starten: Knopf „Port“ unter dem Display.']);
 /* Freischaltung (nach Update 2, v3.323): Fenster mit sich öffnendem Pixel-Port, „Jetzt ausprobieren“ startet den Ausflug. */
 function portalUnlockShow() {
   if (!portalUnlocked() || (S.ui && S.ui.portalShown)) return; S.ui.portalShown = 1; save(); sfx('fanfare');
   const nm = esc((S.pet && S.pet.name) || 'Dein Pixelmonster');
   const body = openModal('Neu freigeschaltet!', `<div class="center"><canvas id="ptcv" width="32" height="32" style="width:128px;height:128px;image-rendering:pixelated;background:#1a1030;border:3px solid #000;box-shadow:4px 4px 0 #000"></canvas>
     <p class="bigtxt">✦ MAGISCHER PORT ✦</p><p>Update 2 hat eine Lücke ins System gerissen – und sie bleibt offen: einen Funken-Port nach draußen. ${nm} springt hinein und fällt irgendwo in der App wieder heraus – und streift dann bis zu zehn Minuten frei herum.</p>
-    <p class="muted">Starten: Knopf „Port“ unter dem Display. Zurückrufen: Sanduhr oder Port im Display antippen.</p></div>
+    <p class="muted">Starten: Knopf „Port“ unter dem Display. Zurückrufen: Schild oder Port im Display doppelt antippen, einmal tippen fragt nach. Das Schild füllt sich mit der Zeit von Rot über Gelb bis Grün.</p></div>
     <button class="btn ok" id="pttry" style="width:100%">Jetzt ausprobieren</button><button class="btn" id="ptlater" style="width:100%;margin-top:8px">Später</button>`);
   const cv = $('#ptcv', body), c = cv && cv.getContext('2d'), t0 = performance.now();
   const loop = () => { if (!cv || !cv.isConnected) return; c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 32, 32); c.translate(-(PORTAL_POS.cx - 16), -(PORTAL_POS.cy - 16));

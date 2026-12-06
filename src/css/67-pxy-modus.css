@@ -95,10 +95,18 @@ body.pxyin #nav.cartnav > button.cartb:nth-child(5) .cshell{animation-delay:.28s
 /* v3.345 (Andi): gewählte CD hebt sich (wie bisher) UND dreht sich langsam */
 /* v3.351 (Andi, L6): Nur der Aufdruck der CD dreht sich – schnell wie eine echte CD. Schale, Regenbogen-Spiegelung und
    Beschriftung („Pixel“, „Quests“ …) bleiben gerade stehen (die Spiegelung hängt am Licht, nicht an der Drehung). */
-body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{animation:pxycdspin 1.6s linear infinite}
+/* v3.365 (Andi): Die CD läuft an wie eine echte – startet im bisherigen Tempo (1,6 s je Umdrehung = 225°/s) und beschleunigt in 2,4 s
+   gleichmäßig auf 720°/s (0,5 s je Umdrehung), danach läuft sie gleichmäßig weiter. Die Anlauf-Kurve ist eine exakte Parabel
+   (cubic-bezier mit Start-/Endsteigung 0,476 / 1,524), der Anlauf endet bei 1134° = 54° → die Dauerdrehung beginnt genau dort, kein Sprung. */
+body.pxymode:not(.pxyin) #nav.cartnav > button.cartb.on .clabel{will-change:transform;animation:pxycdup 2.4s cubic-bezier(.333,.159,.667,.492) both,pxycdfast .5s linear 2.4s infinite}
+@keyframes pxycdup{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(1134deg)}}
+@keyframes pxycdfast{from{transform:translate(-50%,-50%) rotate(54deg)}to{transform:translate(-50%,-50%) rotate(414deg)}}
 @keyframes pxycdspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #nav.cartnav > button.cartb.on .clabel{animation:none}}
 /* v3.352 (Andi, L1): Herunterfahren – Gerät klappt spiegelverkehrt zum Aufklappen zu */
 body.pxymode #view .device.pxyunfold{animation:pxyunfold .32s cubic-bezier(.6,0,.8,.4) both}
 @keyframes pxyunfold{0%{transform:none;filter:none}35%{transform:scale(1.02,.92);filter:brightness(1.3)}100%{transform:scale(.9,.06);filter:brightness(2.2)}}
 @media (prefers-reduced-motion:reduce){body.pxymode #view .device.pxyunfold{animation:none}}
+/* v3.361 (Andi: „liegt immer noch unter der PXY-Konsole“): Die PXY-Leiste steht direkt unter der Konsole (vor den Hinweisen),
+   hat Abstand zum Konsolen-Fuß und liegt sicher ÜBER dessen Schatten. */
+body.pxypet #view>.pxybar{position:relative;z-index:3;margin-top:14px!important}

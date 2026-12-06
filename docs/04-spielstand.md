@@ -122,9 +122,15 @@ Beim Start in `idb`-Stand holt `preloadExtras()` die Daten in `XMEM`, `readExtra
 
 ### Sammelauftrag (ab v3.348)
 - v3.348 (Migration v11, Schema 11): `S.stk.pxy` – Sticker-Gestaltung der PXY (wie `S.stk.egg`/`S.stk.console`); im PXY-Modus klebt alles dort (`stkFrame()` = `'pxy'`). `defaultState()` legt `S.stk` jetzt gleich an. `S.ui.shopLast` (`{Obergruppe: Bereich}`) merkt den zuletzt gewählten Shop-Bereich je Obergruppe; ein alter `S.ui.shopGrp = 'sticker'` wird zu `'device'`.
+- v3.355–3.357 (Migration v12, Schema 12): `S.pet.atk` (`{Attacke: {lv 0–3, pr}}`, Dojo/Attacken lernen), `S.pet.atkDay` (`{day, n:{Attacke: Versuche}}`), `S.pet.rkSet` (4 Set-Plätze der Arena, `null` = Standard), `S.pet.manners` (Alltag einmal pro Woche: `{wk, id, day, res, live, liveAt, ok, total, recent}`), `S.stamina` (`{v, day, done, last}`).
+- v3.359: `S.stamina.tr` = Tage mit Kraftzirkel/Yoga. `S.stamina.v` ist nur ein Zwischenwert: Die Ausdauer wird immer aus `h.rew[Tag].n` und `tr` neu berechnet (`stamCalc`).
+- v3.360: Einträge in `S.outToys` können `tmp: 1` tragen (aus dem Shop geworfenes Spielzeug, C1). Sie gelten nur, solange das Pixelmon draußen und der Shop-Reiter offen ist, und werden sonst von `outToys()` entfernt. `S.stats.toySmash` zählt zertrümmertes Spielzeug (C2, kommt immer heil zurück).
+- v3.363 (Migration v13, Schema 13): `S.guests` = eingeladene Freunde `[{id, until, at}]` (höchstens 2, bis 21 Uhr), `S.guestFun` = `{d, n}` (Laune aus gemeinsamen Momenten, höchstens 5 am Tag).
+- v3.365 (gleiche Migration v13): `S.visitLast` = Tag des letzten Zufallsbesuchs (höchstens einer alle 2–3 Tage).
 
 ### Tagebuch-Einträge: neue optionale Felder (v3.200)
 `S.diary[]` – `ti` (Überschrift), `pp` (Papier: linie/kariert/rosa/mint/himmel/nacht, Standard linie), `st` (bis zu 3 Sticker-Emojis). Fehlen sie, wird der Eintrag wie bisher gezeigt – keine Migration nötig. `S.ui.diaryPP` = zuletzt gewähltes Papier.
+- v3.366 (Welle 7, G4): `phx` = optionale Liste weiterer Foto-Zeitstempel (`S.photos[].t`) neben dem Hauptbild `ph`, zusammen höchstens `DIARY_PH_MAX` = 4. Fehlt das Feld, gibt es nur `ph` – keine Migration nötig. Die Bilder liegen wie alle Fotos in `S.photos` und sind damit automatisch in der Sicherung. Blätter-Ansicht (Woche/Monat) und Seite leben nur zur Laufzeit (`diaryPg` in `50-tagebuch-seiten.js`), nicht im Spielstand.
 
 ### Migration v3 (v3.203)
 Gegner/Trophäen mit Namen „Gras-Nebelgeist“ → „Weed-Nebelgeist“ (eigene Namen unverändert).
@@ -145,7 +151,7 @@ Gegner/Trophäen mit Namen „Gras-Nebelgeist“ → „Weed-Nebelgeist“ (eige
 - `S.settings.vib` (Standard `true`) jetzt schaltbar (Einstellungen → Klang, Ton-Knopf oben: Ton an → nur Vibration → lautlos); `false` sperrt jede Vibration zentral (`31-bildschirm-aus.js`).
 - `pet.dirt[].hp`, `pet.poops[].hp` – Aushalten beim Baden bzw. Hand-Tipps beim Klo.
 - `pet.cudFav = {d, z, side, found}` – Lieblingsstelle des Tages beim Kuscheln.
-- `pet.manners.live`, `pet.manners.liveAt` – wartender Alltags-Moment beim Erziehen.
+- `pet.manners.live`, `pet.manners.liveAt` – wartender Alltags-Moment im Dojo (Reiter „Alltag“, 1× pro Woche seit v3.357).
 - `S.ui.diceCol` wird nicht mehr benutzt (Würfelfarbe entfernt), bleibt harmlos im Stand.
 
 ## v3.258

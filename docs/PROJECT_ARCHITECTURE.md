@@ -1,6 +1,6 @@
 # PROJECT_ARCHITECTURE – Technische Gesamtarchitektur von Pixel You
 
-> Stand v3.343 (05.12.2026). Diese Datei ist der Überblick für neue Entwickler. Die Detail-Quellen sind
+> Stand v3.367 (06.12.2026, Sammelauftrag eingearbeitet). Diese Datei ist der Überblick für neue Entwickler. Die Detail-Quellen sind
 > `docs/02-architektur.md` (Denkmodell, bekannte Schulden), `docs/03-dateien-und-bau.md` (Dateikarte, vom Lint geprüft),
 > `docs/04-spielstand.md` (Spielstand) und `docs/16-register.md` (Register-Stellen). Bei Widerspruch gilt der Code, dann diese Detail-Dateien.
 
@@ -37,6 +37,7 @@ src/fonts, media, games ┘   (eine Datei, ~10 MB)     └─► Capacitor 7 ─
 3. **Zeit:** `stepSim` in 10-Minuten-Schritten (Bedürfnisse, Häufchen, Krankheit), deterministisch testbar über `SIM_RNG`.
 4. **Ereignisse:** `track(name, daten)` schreibt Verlauf (Statistik, Tagebuch, Erfolge über `checkAch()`), große Daten liegen in IndexedDB (`36-idb-store.js`).
 5. **Anzeige:** LCD 80×64 (`34-lcd.js`, `render()`), Fenster über `openModal`, Minispiele in eigenen Canvas (80×100) oder auf dem LCD (Snake).
+6. **Ruhe hinter Fenstern (v3.367):** Solange ein Fenster offen ist (`body.mopen`), zeichnet `renderLoop` das Display nicht (`lcdCalm`, Ausnahme `data-lcdlive`) und CSS-Animationen der Ansicht pausieren. Regelmäßiges Auffrischen nutzt `renderViewSoft()` (baut nur bei geändertem HTML neu). Siehe D-019.
 
 ## 4. Zentrale Schnittstellen
 
@@ -52,6 +53,9 @@ src/fonts, media, games ┘   (eine Datei, ~10 MB)     └─► Capacitor 7 ─
 | `gkBegin/gkEnd/gkNext/gkPause/gkResume/gkRecord` | **Spiel-Kern**: Sitzung, Pause, Statistik, Medaillen | `85-spiele-kern.js` |
 | `pxyRegisterGame(id, def)` | Spiele der PXY-Konsole | `67-pxy-konsole.js` |
 | `track()`, `checkAch()`, `ACHIEVEMENTS.push()` | Ereignisse, Erfolge | `41`, `83`, `13` |
+| `screenCovered()`, `lcdCalm()`, `diaryOpen()` | Wann Abläufe/Display ruhen (Retro-PC, Arena, Tagebuch, Fenster) | `39-vorrang.js`, `50-tagebuch-seiten.js` |
+| `pxyNeedHome(next)` | PXY-Wechsel erst mit dem Pixelmon im Gerät (D-018) | `67-pxy-modus.js` |
+| `GUEST_MOMENTS`, `guestInvite` | Freunde-Besuch, gemeinsame Momente | `46-freunde-besuch.js` |
 
 ## 5. Abhängigkeiten
 

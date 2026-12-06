@@ -8,7 +8,7 @@ const MENU = [
   {id: 'poop', g: ['..#..', '.###.', '.###.', '#####', '#####']},
   {id: 'clean', g: ['#####', '#.#.#', '#####', '.#.#.', '#.#.#']},
   {id: 'stats', g: ['....#', '...##', '..###', '.####', '#####']},
-  {id: 'disc', g: ['..#..', '#####', '.####', '.###.', '....#']},
+  {id: 'disc', g: ['##.##', '#.#.#', '.###.', '#####', '##.##']},   // v3.364: Kampfanzug mit Gürtel (Dojo)
 ];
 function lcdPalette() { const it = ITEM[S.settings.lcd] || ITEM.lcd_farbe; LCD_MODE = it.id !== 'lcd_farbe'; LCD_PAL = it.pal; }
 function setupLCD(cv) {
@@ -48,6 +48,7 @@ function onLcdDown(pt) {
   if (S.petPause) { toast('⏸ Pausiert – Pause beenden, um zu spielen.'); return; }
   if ((p.sleeping || p.lightOff) && onPet(pt, petPos())) { tryWake(); return; }
   if (S.visitor && Math.abs(pt.x - 12) < 9 && pt.y > 30) return greetVisitor();
+  if (typeof guestTap === 'function' && guestTap(pt)) return;   // v3.363 (D1): eingeladene Freunde winken zurück
   if (onPet(pt, petPos())) { doPet(); if (Math.random() < .18) petSayFrom(Math.random() < .3 ? S.pet.line : 'tap', true); }
 }
 const CLEAN_SPOT_HP = 45, CLEAN_MIN_WORK = 260;   // v3.282: Aushalten je Fleck · Mindest-Rubbelarbeit (Strecke × Kraft) fürs ganze Bad
@@ -135,7 +136,7 @@ function render() {
       if ((p.x <= g.brx + 3 || p.x >= 77 - g.brx) && Math.random() < 0.015) { if (!lifeTiltReact('tilt_wall')) anim = {type: 'grumble', t0: now(), idle: true}; } // v3.159: Katalog-Auslöser tilt_wall
       else if (Math.abs(_tilt.g) > 22 && Math.random() < 0.012) { if (!lifeTiltReact('tilt_hard')) anim = {type: 'duck', t0: now(), idle: true}; } // v3.159: Katalog-Auslöser tilt_hard
     }
-    if (!lean && !anim && !(typeof _devPetPose !== 'undefined' && _devPetPose) && mode === 'normal' && !S.petPause && !(p.sleeping || p.lightOff) && !p.sick && !(p.ctrlUntil > now()) && FRAME % 4 === 0) { p.vx = p.vx || 1; const rl = typeof restlessOn === 'function' && restlessOn(); if (Math.random() < (rl ? 0.22 : 0.08)) p.vx = -p.vx; if (Math.random() < (rl ? 0.7 : 0.3)) p.x += p.vx * (rl ? 2 : 1); p.x = clamp(p.x, g.brx + 5 + (typeof compPad === 'function' ? compPad('L') : 0), (p.poops.length ? 54 : 76) - g.brx - 2 - (typeof compPad === 'function' ? compPad('R') : 0)); }
+    if (!lean && !anim && !(typeof _devPetPose !== 'undefined' && _devPetPose) && mode === 'normal' && !S.petPause && !(p.sleeping || p.lightOff) && !p.sick && !(p.ctrlUntil > now()) && !(typeof pxyPetHidden === 'function' && pxyPetHold()) && FRAME % 4 === 0) { p.vx = p.vx || 1; const rl = typeof restlessOn === 'function' && restlessOn(); if (Math.random() < (rl ? 0.22 : 0.08)) p.vx = -p.vx; if (Math.random() < (rl ? 0.7 : 0.3)) p.x += p.vx * (rl ? 2 : 1); p.x = clamp(p.x, g.brx + 5 + (typeof compPad === 'function' ? compPad('L') : 0), (p.poops.length ? 54 : 76) - g.brx - 2 - (typeof compPad === 'function' ? compPad('R') : 0)); }
     if (anim && !anim._lv && typeof lifeUpgrade === 'function') lifeUpgrade(); // v3.127: alte Engine-Animation → neue Reaktion (Pixelmon-Leben)
     let oy = GROUND - g.bottom, ox = Math.round(p.x); let mood = petMood(p); let squash = 0, armsUp = false, step = FRAME % 8 < 4;
     const at = anim ? (now() - anim.t0) / 1000 : 0; let limb = null, lie = null; // lie: Liegepose (pose.rot) · limb: optionale Einzelpose pro Arm/Bein (armL/armR/legL/legR), siehe limbArm() in 23-creatures.js
@@ -181,6 +182,7 @@ function render() {
     }
     if (typeof pfxLayer === 'function') pfxLayer(ctx, 'back', p, g, ox, oy); // Pixel-FX hinter dem Pixelmon
     const blink = FRAME % 37 === 0 || FRAME % 37 === 1;
+    const _pxyHid = typeof pxyPetHidden === 'function' && pxyPetHidden(); if (_pxyHid) { ctx.save(); ctx.globalAlpha = 0; }   // v3.364 (Andi): beim PXY-Wechsel ist das echte Pixelmon die Animation – nie zwei gleichzeitig
     if (anim && anim.type === 'evolve' && Math.floor(at * 8) % 2) { const g2 = speciesGeo(Math.max(1, p.stage - 1), p.line); drawPetCached(ctx, p.line, Math.max(1, p.stage - 1), {mood: 'happy', shiny: p.shiny, look: p.look}, {}, ox, GROUND - g2.bottom); }
     else if (anim && anim.type === 'shake') drawShaken(ctx, p, g, at);
     else if (anim && anim.type === 'laugh' && at >= 1 && at < 3.8) { // vor Lachen am Boden wälzen
@@ -194,6 +196,7 @@ function render() {
     }
     else if (lean) { const cy0 = oy + (g.top + g.bottom) / 2; ctx.save(); ctx.translate(Math.round(p.x), Math.round(cy0)); ctx.rotate(lean); drawPetCached(ctx, p.line, p.stage, {mood: Math.abs(lean) > .2 ? 'sad' : mood, shiny: p.shiny, blink, frame: FRAME, squash, armsUp: Math.abs(lean) > .2, step: FRAME % 4 < 2, look: p.look}, p.equip, 0, oy - cy0); ctx.restore(); }
     else drawPetCached(ctx, p.line, p.stage, Object.assign({mood, shiny: p.shiny, blink, frame: FRAME, squash, armsUp, step, look: p.look}, limb), p.equip, ox, oy);
+    if (_pxyHid) ctx.restore();
     if (typeof drawCompanion === 'function') { try { drawCompanion(ctx, p, g, Math.round(p.x), mode, anim, lean); } catch (e) { logErr('34:167', e); } }
     p.dirt.forEach(d => { P(ctx, ox + d.dx, oy + d.dy, '#6a4a2a'); P(ctx, ox + d.dx + 1, oy + d.dy, '#8a6a3a'); P(ctx, ox + d.dx, oy + d.dy + 1, '#8a6a3a'); });
     const headTop = oy + g.top;
@@ -209,7 +212,8 @@ function render() {
     if (anim && (anim.type === 'pet' || anim.type === 'happy')) { for (let i = 0; i < 3; i++) { const hy = headTop - 2 - ((FRAME * 2 + i * 6) % 14); drawMiniHeart(ctx, ox - 8 + i * 8, hy); } }
     if (p.stage > 0 && !(p.sleeping || p.lightOff) && ((anim && anim.type === 'bday') || (typeof isBirthday === 'function' && isBirthday(p)))) drawPartyHat(ctx, ox, headTop, at, anim && anim.type === 'bday');
     if (anim && anim.type === 'bday') for (let i = 0; i < 14; i++) P(ctx, (i * 13 + FRAME * (i % 3 + 1)) % W, 9 + (i * 7 + FRAME * 2) % 48, ['#ff5ca8', '#ffe14f', '#5ce1e6', '#3fbf55'][i % 4]);
-    if (S.visitor) drawVisitor(ctx);
+    if (S.visitor) drawVisitor(ctx, ox, headTop);
+    if (S.guests && S.guests.length && typeof drawGuests === 'function') drawGuests(ctx, ox, oy, g, headTop);   // v3.363 (D1/D2)
     if (anim && anim.type === 'grad') drawGradFx(ctx, ox, oy, g, at);
     if (anim && anim.type === 'sparkle') for (let i = 0; i < 8; i++) { const a = FRAME / 3 + i; P(ctx, ox + Math.cos(a) * (g.brx + 4), oy + (g.top + g.bottom) / 2 + Math.sin(a) * ((g.bottom - g.top) / 2 + 2), '#ffe14f'); }
     if (anim && anim.type === 'evolve') { for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28 + at * 3; P(ctx, ox + Math.cos(a) * (g.brx + 8), oy + (g.top + g.bottom) / 2 + Math.sin(a) * ((g.bottom - g.top) / 2 + 5), i % 2 ? '#ffe14f' : '#ffffff'); } }

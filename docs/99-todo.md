@@ -26,7 +26,7 @@ Die folgenden `src/js/`-Module sind noch nicht in `docs/09-algorithmen.md` oder 
 | `src/js/54-backup-widget.js` | Backup & Widget (Text-Backup, parse/restore) | ⚠️ nur in `docs/04-spielstand.md` angerissen |
 | `src/js/55-photo-pixelfx.js` | Fotos + Pixel-FX | ❌ nicht dokumentiert |
 | `src/js/60-focus-snake.js` | Fokus-Modus (Snake liegt seit v3.313 in `85-spiele-snake-lcd.js`) | ❌ Fokus nicht dokumentiert; Snake ✅ in `docs/24-minispiele.md` (v3.317) |
-| `src/js/61-training-cuddle.js` | Training, Kuscheln, Erziehen | ✅ Grundzüge in `09-algorithmen.md` §9 (v3.286) |
+| `src/js/61-training-cuddle.js` | Training, Kuscheln, Dojo (früher Erziehen) | ✅ Grundzüge in `09-algorithmen.md` §9 (v3.286) |
 | `src/js/62-speech-daily-scenes.js` | Sprechblasen, Alltagsszenen | ❌ nicht dokumentiert |
 | `src/js/63-lock-finance-weather-misc.js` | Finanzen, Wetter, Sonstiges | ❌ nicht dokumentiert |
 | `src/js/64-help-permissions-sounds.js` | Hilfe, Berechtigungen, Sounds | ❌ nicht dokumentiert |
@@ -220,6 +220,7 @@ Wichtig: Freunde werden **nie traurig und gehen nie**, wenn Tage verpasst werden
 - Fernseh-Modus und Virus-Wurm (§6) – später, erst besprechen.
 - [ ] **Hochnehmen/Werfen/Physik (v3.239/v3.240) auf dem echten Handy prüfen:** Haltedauer (380 ms), Wurftempo, Federn, Rutschen, Hindernisse – Werte in `WALK_CFG`. Danach `docs/12-welt-ausflug.md` („Bekannte Grenzen“) anpassen.
 - [ ] jsdom-Tests (29 Dateien, u. a. Smoke-Test) lassen sich ohne Netz nicht lokal laufen: nach jeder Abgabe den GitHub-Lauf prüfen (`docs/01-regeln.md`, Abschnitt 0).
+- [ ] **Sammelauftrag v3.347–v3.367 auf dem Handy prüfen** (Prüfliste §8 in Andis `PixelYou_Sammelauftrag.md`): besonders Welle 8 – Ruhe hinter Fenstern und Geräte-Vorschau ohne Aufblitzen im Android-WebView; Tagebuch-Vollbild mit Notch/Gestenleiste; Wischen im Tagebuch; Mehrfachauswahl in der Galerie.
 - [ ] **v3.249–v3.254 auf dem Handy prüfen:** Tageszeit-Licht (abends/nachts) auf mehreren Hintergründen, bewegte Ebenen (Akku/Ruckeln?), Gehäuse-Effekte (Hologramm, Gold, Galaxie, Lava), Pixel-Look der Sticker, Wand-Upgrades nicht zu voll, Gesprächigkeit „normal“ angenehm?
 
 

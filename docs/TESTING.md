@@ -10,13 +10,13 @@
 | `node scripts/build.js --check` | Syntax aller Dateien | Sekunden |
 | `node scripts/lint.js` | doppelte Funktionen, leere `catch`, Wrapper, Versionsgleichheit, Dateikarte | Sekunden |
 | `node scripts/build.js && node --test tests/NAME.test.js` | einzelne Testdatei (vorher bauen, Tests lesen `www/index.html`) | Sekunden bis 1 Min |
-| `npm run verify` | alles: Syntax, Lint, Build, alle Tests | ~2,5 Min |
+| `npm run verify` | alles: Syntax, Lint, Build, alle Tests | ~3,5 Min |
 
 Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests/helpers/app.js`: `bootApp()`, `a.ev(code)`, `a.jsErrors`), andere laden nur einzelne Quelldateien in eine VM (ohne jsdom). `tests/landscape-screenshots.spec.js` ist ein Playwright-Test und läuft nicht in `npm run verify`.
 
 ## 2. Bestand
 
-- **95 Testdateien** in `tests/` (Stand v3.341), **663 Tests** (v3.345: +1 `pxy-design.test.js`) (v3.344: 96 Dateien, +6 `pxy-design.test.js`) (v3.343: 656) (v3.342: 657; zwei PXY-Schutz-Tests durch einen Pause-Test ersetzt) (v3.341: 656) (v3.340: 654) (v3.339: 653) (v3.338: 652) (v3.337: 651) (v3.336: 649 Tests) (v3.335: 93 Dateien, 646 Tests) (v3.328: 89 Dateien, 629 Tests) (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
+- **Stand v3.367: 109 Testdateien, 718 Tests** (`npm run verify` ≈ 3,5 Min). Früher: **95 Testdateien** in `tests/` (Stand v3.341), **663 Tests** (v3.345: +1 `pxy-design.test.js`) (v3.344: 96 Dateien, +6 `pxy-design.test.js`) (v3.343: 656) (v3.342: 657; zwei PXY-Schutz-Tests durch einen Pause-Test ersetzt) (v3.341: 656) (v3.340: 654) (v3.339: 653) (v3.338: 652) (v3.337: 651) (v3.336: 649 Tests) (v3.335: 93 Dateien, 646 Tests) (v3.328: 89 Dateien, 629 Tests) (v3.326: 88 Dateien, 623 Tests) (v3.322: 84 Dateien, 594 Tests). Fresh-Boot-Tests laufen ohne Intro (`PIXEL_NO_INTRO`), nur `intro.test.js` mit `bootApp({intro: true})`. (Ausgangsstand v3.314: 81 Dateien, 577 Tests).
 - Abgedeckt: Spielstand/Migrationen/Backup/Krypto, Simulation (deterministisch), Regeln/Münzen, Quests und Zeitpläne, Arena, Items/Shop, Pixelmon-Leben und Pixel-FX, Ausflug/Welt, Vorrang-Regel, Konsole und Spiele, Minispiele und Spiel-Kern, Patch-Abbau.
 - Nicht abgedeckt (bekannt): einzelne Fenster (`favModal`, `projModal`, `friendsModal`, `sos*`), Zeichnen (`drawPet`, `drawAway`) nur indirekt, echte Android-Funktionen (Sensoren, Benachrichtigungen, Widget) nur per Code-Prüfung.
 
@@ -76,6 +76,17 @@ Die Tests laufen mit `node --test`. Viele starten die ganze App in jsdom (`tests
 | 06.12. 11:35 | v3.355 | `npm run verify` | Welle 5 Schritt 2: `tests/kampfschule.test.js` um 4 Tests erweitert (6) |
 | 06.12. 11:55 | v3.356 | `npm run verify` | Welle 5 Schritt 3: neuer `tests/arena-set.test.js` (3 Tests) |
 | 06.12. 12:05 | v3.357 | `npm run verify` | Dojo/Alltag: Tests in `tests/kampfschule.test.js` neu gefasst (6) |
+| 06.12. 12:20 | v3.358 | `npm run verify` | Trainingspuppe: `tests/arena-set.test.js` +1 Test (4), `tests/arena-kampf.test.js` Kachelzahl angepasst |
+| 06.12. 12:15 | v3.359 | `npm run verify` | Ausdauer und Kraftzirkel: `tests/ausdauer.test.js` (3 Tests) |
+| 06.12. 15:20 | v3.360 | `npm run verify` | Shop-Wurf und Spielzeug-Ziel: `tests/zerstoerung-spielzeug.test.js` (3 Tests), `tests/zerstoerung-module.test.js` angepasst (33 Aktionen, Ladereihenfolge) |
+| 06.12. 15:20 | v3.361 | `npm run verify` | Kein neuer Test (reine Darstellung); geprüft per Bildschirmfoto Hoch- und Querformat, PXY und normal |
+| 06.12. 15:30 | v3.362 | `npm run verify` | Schild und Zurückrufen: `tests/port-schild.test.js` (2 Tests) |
+| 06.12. 15:45 | v3.363 | `npm run verify` | Freunde einladen: `tests/freunde-besuch.test.js` (4 Tests) |
+| 06.12. 16:00 | v3.364 | `npm run verify` | PXY-Wechsel und Dojo-Symbol: `tests/port-schild.test.js` +2 Tests (4) |
+| 06.12. 16:10 | v3.365 | `npm run verify` | Besuche: `tests/freunde-besuch.test.js` +1 Test (5); `tests/pxy-welle4.test.js` an den CD-Anlauf angepasst |
+| 06.12. 15:53 | v3.366 | `npm run verify` | tests/tagebuch-welle7.test.js (4 Tests: Vollbild, Ruhe, Blättern/Woche/Springen/Wischen, mehrere Bilder + Sicherung); tagebuch.test.js und tagebuch-v2.test.js an dfull/diaryPhx angepasst. |
+| 06.12. 16:11 | v3.367 | `npm run verify` | tests/flackern-k1.test.js (5 Tests: Display-Ruhe, Neubau nur bei Änderung, Canvas-Vorschau, Vorschau bei reduzierter Bewegung, Holzpferd) |
+| 06.12. 16:18 | v3.368 | `npm run verify` | keine neuen Tests (nur Doku); volle Suite zur Sicherheit |
 | 06.12. 05:10 | v3.346 | `npm run verify` | 663/663 grün (nur Grafik der Feder; per Screenshot geprüft) |
 | 05.12. 21:30 | v3.345 | `npm run verify` | 663/663 grün (+1 PXY-Leiste/Symbole/Anzeigen; PXY-Name und Reihenfolge) |
 | 05.12. 20:10 | v3.344 | `npm run verify` | 662/662 grün (+6 `pxy-design.test.js`: introwait, pxypet, PXY-Design, Migration v10, Clean-Fenster) |

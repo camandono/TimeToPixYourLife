@@ -4,6 +4,78 @@
 
 ---
 
+## v3.368 – Doku-Abgleich zum Abschluss des Sammelauftrags (06.12.2026)
+
+- Alle `docs/` gegen den Stand v3.367 geprüft (Andis Wunsch). Aktualisiert: GAMEPLAY_SYSTEMS (neuer Abschnitt Sammelauftrag), PROJECT_ARCHITECTURE (Ruhe hinter Fenstern, neue Schnittstellen), TECHNICAL_DECISIONS (D-018 PXY-Wechsel, D-019 Ruhe hinter Fenstern), TESTING (109 Dateien, 718 Tests), 09-algorithmen (Dojo statt Erziehen), 12-welt-ausflug (Schild-Farben, PXY-Regel, Sanduhr als Altstand), 16-register (CZ_DO/CZ_SIZE, MANNERS, EXERCISES, RK_MOVES), 21-pxy-konsole (PXY-Look, Leiste, Wechsel, CD-Anlauf), 22-arena (Set, Puppe, Attacken), 03/04/99 (Dojo-Bezeichnung, Handy-Prüfliste), 14-arbeitsprotokoll (Sammelauftrag, Hinweis zum alten Repo-Namen).
+- Kein Code geändert außer der Versionsnummer.
+
+## v3.367 – Ruhiger und flüssiger: Flackern und Grafikfehler (Welle 8, K1) (06.12.2026)
+
+- Erst gemessen (Bild-für-Bild-Aufnahme, Neuzeichnen, Neubauten, Animationen), dann behoben – Liste mit Ursache und Fix in docs/BUGFIX_HISTORY.md B-009.
+- Hinter offenen Fenstern steht das Display still und alle Dauer-Animationen pausieren (`lcdCalm`, `66-ruhe-hinter-fenstern.css`).
+- Die Pixel-Ansicht wird beim regelmäßigen Auffrischen nur noch neu gebaut, wenn sich etwas geändert hat (`renderViewSoft`).
+- Geräte-Vorschau in Einstellungen und Gerät & Design als Canvas statt nachladendem Bild (kein Aufblitzen).
+- Holzpferd verschwindet sofort, wenn ein anderes Fenster aufgeht.
+- Aussehen- und Anprobe-Vorschau stehen bei „Bewegung reduzieren“ und im Hintergrund.
+
+## v3.366 – Tagebuch im Vollbild, Blättern, mehrere Bilder (Welle 7, G1–G4) (06.12.2026)
+
+- G1: Tagebuch und Schreibseite öffnen im Vollbild (`.sheet.dfull`, Sicherheitsabstände für Notch/Gestenleiste, Kopf bleibt beim Scrollen oben, Schließen-Knopf 44 px).
+- G2: Solange das Tagebuch offen ist (`diaryOpen()`), keine Sprechblasen (auch keine erzwungenen), keine Töne (Vibration wie in der Ruhezone, unabhängig von quietEdit), `screenCovered()` meldet verdeckt.
+- G3: Das Buch zeigt eine Woche oder einen Monat statt endloser Liste. ‹ › blättert und springt über leere Zeiten, Datumsfeld springt direkt, Wischen links/rechts blättert. Frisch geöffnet = neueste Seite; Zurück aus dem Schreiben bleibt auf der Seite.
+- G4: Bis zu 4 Bilder je Eintrag aus der Galerie (Mehrfachauswahl). Hauptbild `ph`, weitere in `phx`; im Buch als Bildergitter, im Editor einzeln entfernbar. Bilder liegen in `S.photos` und sind damit in der Sicherung.
+
+## v3.365 – Seltene, lebendige Besuche; CD läuft an wie eine echte (06.12.2026)
+
+- **Andi (Besuche):** Zufällige Besuche kommen seltener: höchstens einer alle 2 bis 3 Tage, vorher bis zu zwei am Tag. Der Gast läuft von links herein, hat Mimik (schaut, blinzelt, lacht, winkt), tröstet das Pixelmon, wenn es traurig, krank oder hungrig ist, gähnt abends und hat ab und zu einen gemeinsamen Moment mit ihm. Am Ende läuft er wieder hinaus, statt einfach zu verschwinden. Antippen begrüßt ihn wie bisher.
+- **Andi:** Freunde aus älteren Spielständen mit einer Pixelmon-Art, die es nicht mehr gibt, werden als aktuelle Art gezeichnet.
+- **Andi (PXY-CDs):** Die gewählte CD startet im bisherigen Tempo und beschleunigt in 2,4 Sekunden gleichmäßig auf 0,5 Sekunden je Umdrehung, ohne Sprung beim Übergang.
+
+## v3.364 – PXY-Wechsel mit dem echten Pixelmon, Defender-Schild, Dojo-Symbol (06.12.2026)
+
+- **Andi (PXY-Wechsel):** Die Ein- und Aus-Animation geht jetzt vom echten Pixelmon aus: gleiche Stelle im Display, gleiche Stimmung, gleiches Outfit. Die Animation liegt deckungsgleich über dem Display, und solange sie läuft, ist das Pixelmon im LCD unsichtbar und bleibt stehen. Es gibt nie mehr zwei Pixelmon gleichzeitig.
+- **Andi (Regel in der App):** Den PXY-Modus gibt es nur mit Pixelmon im Gerät. Ist es draußen, holt der Port es zuerst zurück, dann läuft der Wechsel. Das gilt für Ein- und Ausschalten und für jeden Weg dorthin. Während des Wechsels bleibt der Port zu.
+- **Andi (Schild):** Das Schild hat die breite Form eines Defender-Schilds, zweifarbig geteilt. Die ganze Füllung hat die Farbe der Phase: erst rot, dann ganz gelb, am Ende ganz grün mit Haken.
+- **Andi (Dojo):** Neues Symbol für das Dojo, überall in der App: ein Kampfanzug mit Gürtel (Pflege-Knopf, Bedürfnis-Blase, LCD-Menü, PXY).
+- Freundebuch: Die Knöpfe stehen in allen Karten auf gleicher Höhe.
+
+## v3.363 – Freunde einladen und gemeinsame Momente (06.12.2026)
+
+- **D1:** Im Freundebuch steht bei jedem Freund „Einladen“. Er kommt ins Display und bleibt bis 21 Uhr. Wer nach 19 Uhr einlädt, hat ihn bis zum nächsten Abend. Höchstens zwei Freunde gleichzeitig, nur drinnen. Die Gäste schauen, blinzeln, lachen und winken, lösen aber selbst nichts aus. Antippen: Der Freund winkt zurück. „Nach Hause“ schickt ihn heim. Geht das Pixelmon durch den Magischen Port hinaus, gehen die Freunde nach Hause. Freunde sind nie traurig.
+- **D2:** Ab und zu haben Pixelmon und Gast einen kurzen gemeinsamen Moment: Herzchen, Jubeln, Abklatschen, Kichern oder Winken. Das gibt höchstens fünfmal am Tag +2 Laune, sonst ändert sich nichts.
+- Solange Gäste da sind, kommt kein zufälliger Besuch dazu.
+
+## v3.362 – Port: Schild statt Sanduhr, echter Eintritt; PXY-Auswahlfenster; Belohnungen-Link (06.12.2026)
+
+- **I1:** Eintritt in den Magischen Port wirkt echter. Das Pixelmon steht jetzt vor dem Port und verschwindet beim Einsaugen in der Port-Öffnung. Vorher lief es erst dahinter und sprang beim Einsaugen plötzlich nach vorn.
+- **I2 (Andi):** Die Sanduhr ist durch ein **Schild** ersetzt, mitten im Display und nur solange das Pixelmon draußen ist. Es ist erst farblos und füllt sich mit der Zeit von unten: rot, dann gelb, oben grün. Ist es voll und grün, schließt sich der Port. In der letzten Minute blinkt der Rand. **Doppelt tippen** (Schild oder Port) holt das Pixelmon sofort zurück, **einmal tippen** fragt nach.
+- **Andi (PXY):** Die Auswahlfenster „Womit baden?“ und „Aufräumen – womit?“ sind im PXY-Modus dunkel im PXY-Stil.
+- **Andi (Shop):** Die grüne Überschrift „Belohnungen“ ist weg. Belohnungen ist jetzt ein kleiner Link-Knopf rechts, klar anders als die Bereichs-Kacheln (Tippfläche weiter 44 px).
+
+## v3.361 – PXY: Baden, Klo und PXY-Leiste sauber; Belohnungen-Knopf schlichter (06.12.2026)
+
+- **Andi (PXY):** Die Bade- und Klo-Leiste unter der Konsole war im PXY-Modus nicht lesbar (helle Schrift auf hellem Kasten). Beide haben jetzt einen eigenen dunklen PXY-Stil mit farbigem Kopf (Bad türkis, Klo braun), gut lesbarer Schrift und 44 px hohen Knöpfen.
+- **Andi (PXY):** Die Leiste mit Gaming-Room, Spiele und PXY beenden steht jetzt direkt unter der Konsole, vor den Hinweisen, mit Abstand und sicher über dem Konsolenschatten.
+- Die Auswahl-Fenster „Womit baden?“ und „Aufräumen – womit?“ haben eigene Themen (Badfliesen, Holzdielen) wie Füttern und Medizin, und ihre Beschreibungen sind nicht mehr in übergroßer Pixelschrift.
+- **Andi (Shop):** „Belohnungen“ ist ein kleiner, schlichter Knopf neben der Überschrift statt einer breiten, fetten Kachel.
+
+## v3.360 – Shop-Wurf und Spielzeug als Ziel draußen (06.12.2026)
+
+- **C1:** Ist das Pixelmon draußen und der Shop-Reiter offen, greift es sich sichtbare Artikel. **Spielzeug** wirft es richtig hinaus: es liegt dann draußen wie zugeworfenes Spielzeug, kostet nichts und gehört dir nicht. Verlässt du den Shop-Reiter oder endet der Ausflug, verschwindet es wieder. Bei allen anderen Artikeln fliegt nur das Bild heraus, Aufräumen holt es zurück. Liegt dasselbe Spielzeug schon draußen oder sind schon fünf draußen, fliegt nur das Bild, damit nie ein echtes Spielzeug verdrängt wird.
+- **C2:** Spielzeug, das draußen liegt, ist jetzt ein Angriffsziel. Das Pixelmon hüpft hin und zertrümmert es, Splitter fliegen in den Farben des Spielzeugs. Nach gut zwei Sekunden taucht es funkelnd und heil wieder auf. Nichts geht verloren.
+- Spielstand-Doku (docs/04) um die Felder aus Welle 5 ergänzt.
+
+## v3.359 – Ausdauertraining: Kraftzirkel, Yoga und Ausdauer (06.12.2026)
+
+- **B1:** Hanteln und Seilspringen sind jetzt ein Spiel, der **Kraftzirkel**: 12 Wiederholungen, immer zwei Hantel- und zwei Seil-Takte im Wechsel. Treffer in Folge bauen eine Combo auf, alle 5 Treffer wird es schneller. Yoga bleibt. Keine Emojis mehr in den Meldungen.
+- **B2 (Andi):** Neue **Ausdauer** (0–100). Fitness-Quest +2 (höchstens 3 am Tag), jede andere Quest +0,5 (höchstens +2 am Tag), Wochenziel 15 Quests +5, Kraftzirkel oder Yoga +1 am Tag, ein Tag ganz ohne Quest −1. Jeder Punkt verlängert die Zeit draußen um 0,6 Minuten, also bis zu 60 Minuten mehr (insgesamt bis 70). Die Ausdauer wird aus dem Verlauf berechnet, zurückgenommene Haken zählen also nicht. Anzeige oben im Training.
+- Training: Übungs-Knöpfe gut lesbar, im Querformat nebeneinander, Trainingsbühne passt ins Querformat.
+
+## v3.358 – Trainingspuppe in der Arena (06.12.2026)
+
+- **Andi:** In der Arena-Auswahl steht neben den Gegnern immer eine **Trainingspuppe**. Sie greift nie an und fällt nie um: Unter 20 % Leben wird sie neu gestopft. Es gibt keine Belohnung und keinen Gewinner. So kann man Attacken, Abklingzeiten und Zustände in Ruhe ausprobieren. „◀ Zurück zur Auswahl“ im Kampfmenü und das ✕ führen jederzeit hinaus.
+- Kampfmenü: Das Rucksack-Emoji beim Item-Knopf ist durch ein Pixel-Zeichen ersetzt.
+
 ## v3.357 – Dojo statt Erziehen, Alltag einmal pro Woche mit passenden Antworten (06.12.2026)
 
 - **Andi:** „Erziehen“ heißt jetzt **Dojo** (Knopf und Fenster), die Reiter heißen „Attacken lernen“ und „Alltag“.

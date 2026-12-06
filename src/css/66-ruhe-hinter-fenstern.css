@@ -1,0 +1,3 @@
+/* v3.367 (Welle 8, K1): Hinter einem offenen Fenster pausieren alle Dauer-Animationen der Ansicht und der Leiste
+   (Puls, Wackeln, Blinken, CD-Drehen). „paused“ statt „none“, damit beim Schließen nichts springt. */
+body.mopen #app *,body.mopen #app *::before,body.mopen #app *::after,body.mopen nav *,body.mopen nav *::before,body.mopen nav *::after{animation-play-state:paused!important}

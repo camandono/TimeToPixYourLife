@@ -5,6 +5,17 @@
 ## Sammelauftrag (ab v3.347, 06.12.2026)
 
 ### Neue Funktionen
+- v3.368: Doku auf den Stand des Sammelauftrags gebracht.
+- v3.367: Ruhiger hinter Fenstern, kein Zucken mehr beim Auffrischen, Vorschauen ohne Aufblitzen.
+- v3.366: Tagebuch im Vollbild und ohne Störungen, blättern nach Woche oder Monat, bis zu 4 Bilder je Eintrag.
+- v3.365: Besuche seltener und lebendig; PXY-CD läuft an wie eine echte
+- v3.364: PXY-Wechsel mit dem echten Pixelmon und nur von drinnen; Defender-Schild; Dojo-Kampfanzug
+- v3.363: Freunde einladen: bis zu zwei Gäste im Display bis abends, gemeinsame Momente
+- v3.362: Port: Schild statt Sanduhr, Doppeltipp holt zurück; Eintritt sieht echt aus
+- v3.361: PXY: Baden/Klo lesbar, PXY-Leiste direkt unter der Konsole, Belohnungen-Knopf kleiner
+- v3.360: Pixelmon wirft draußen Shop-Spielzeug hinaus und zertrümmert Spielzeug (kommt heil zurück)
+- v3.359: Training wird Ausdauertraining: Kraftzirkel + Yoga, Ausdauer verlängert die Zeit draußen
+- v3.358: Trainingspuppe in der Arena: Attacken in Ruhe ausprobieren
 - v3.357: Dojo statt Erziehen, Alltag einmal pro Woche mit drei passenden Antworten
 - v3.356: Welle 5 Schritt 3 – Arena: Attacken-Set mit 4 Plätzen, Kampfwerte, größeres Kampfbild mit großer Anzeige
 - v3.355: Welle 5 Schritt 2 – Kampfschule mit 22 Attacken in 9 Kategorien, schwereres Merkspiel, Dojo-Look

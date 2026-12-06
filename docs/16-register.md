@@ -2,7 +2,7 @@
 
 > Ein Blatt für alle, die dem Pixelmonster etwas Neues beibringen wollen: **Daten** (Tabellen) stehen getrennt vom **Verhalten** (Funktionen).
 > Neue Inhalte werden in eine dieser Tabellen eingetragen – nie durch Neudefinition oder Wrapper. Schritt für Schritt: `docs/05-dev-animationen.md`.
-> Stand v3.189 (im Code geprüft), Balance-/Sicherheits-Tabelle v3.256.
+> Stand v3.189 (im Code geprüft), Balance-/Sicherheits-Tabelle v3.256, Sammelauftrag-Register v3.367.
 
 ## 1. Register (Daten) – eine Zeile pro Inhalt
 
@@ -26,6 +26,11 @@
 | **Ausflug:** Knabbern, Krümel, Trampolin | `WALK_NIB`, `WALK_NIB_SEL` (Knabbergut), `WALK_EXTRA.nibble/trampolin` | `65-welt-knabbern.js` | Selektor in `WALK_NIB_SEL`; Zähler `S.stats.nibbles/tramps` |
 | **Ausflug:** Art einer Animation (friedlich / Zerstörung), Schalter | `WALK_KIND` (Name → Art), `WALK_KINDS` (Art → Schalter-Schlüssel in `S.settings`), `walkActAllowed(n)` | `65-welt-arten.js` | neue Außen-Animation: Namen in die passende Liste von `WALK_KIND` eintragen (Präfix `cz_` = Zerstörung); nicht eingetragen = basis, immer erlaubt |
 | **Zerstörung:** Material und Physik der Bruchstücke | `CZ_MTL` (`rho` Gewicht, `e` Abprall, `mu` Reibung, `brk` Bruchgeschwindigkeit, `snd`), `czMaterial(el)`, `CZ_G`; Aufruf `czPiecePhys` / `czRestCheck` in `czWorld` | `65-welt-zerstoerung-physik.js` | neues Material: Zeile in `CZ_MTL` + Zweig in `czMaterial`; Test `tests/zerstoerung-physik.test.js` |
+| **Zerstörung draußen:** Aktionen und Größenklassen | `CZ_DO` (ID → Ablauf), `CZ_SIZE` (Größe → IDs), Gewichtung `czPickAct` | `65-welt-zerstoerung*.js` (Shop-Wurf/Spielzeug-Kick: `65-welt-zerstoerung-spielzeug.js`, v3.360) | neue Aktion: Eintrag in `CZ_DO` + `CZ_SIZE`, Kategorie im Kampfschule-/Dojo-Freigabe-Test |
+| **Dojo-Alltag:** Momente mit je 3 Antworten (v3.354/357) | `MANNERS` | `61-training-cuddle.js` | `id`, `spr` (Symbol), `g`, `t` (Text mit `{n}`), `o` = 3 Antworten `{t, ok, r}` |
+| **Kraftzirkel/Yoga:** Übungen (v3.359) | `EXERCISES` | `61-training-cuddle.js` | `kraft`, `yoga` → `n` Name, `spr` Symbol, `c` Farben, `d` Anleitung |
+| **Arena:** Attacken (v3.355) | `RK_MOVES` | `45-arena-moves.js` | `id`, `name`, `anim`, `type`, `pow`, `stage`, `cd`, `fx`, `desc` |
+| **Freunde zu Besuch:** gemeinsame Momente (v3.363) | `GUEST_MOMENTS` | `46-freunde-besuch.js` | ID → `dur`, `mood`, `arms`, `jump`, `fx` (`hearts`/`stars`/`clap`/`notes`), `petAnim`, `say` |
 | Spielzeug antippen | `TOYTAP` | `79-toy-tap.js` | Spielzeug-ID → `dur`, Töne, `pose`, `fx` |
 | Geräusche (Effekte) | `sfxPlay()` + `SFX_LEVEL`, `SFX_SOFT` | `31-audio.js` | Name → Ton, Pegel |
 | Pixelmonster-Geräusche | `PS`, `PS_LEVEL`, `PSND` | `64-help-permissions-sounds.js` | Name → Ton, Pegel, Schalter-Gruppe |

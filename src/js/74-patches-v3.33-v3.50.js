@@ -173,15 +173,16 @@ FAQ.push(['Wo ist das Spielzeug nach dem Spielen?', 'Es bleibt im Zimmer deines 
 ACHIEVEMENTS.push(['tidy10', 'Ordnung muss sein', '10× Spielzeug aufgeräumt', s => (s.stats.tidy || 0) >= 10]);
 
 /* ===== v3.35: Upgrades selbst auswählen – Baden & Klo ===== */
-function toolPick(title, opts, go) {
+function toolPick(title, opts, go, theme) {   // v3.361: theme = eigenes Fenster-Thema (bath/klo)
   const body = openModal(title, `<p class="hint" style="margin-top:0">Womit möchtest du? Deine Wahl wird fürs nächste Mal gemerkt.</p><div class="baglist">${opts.map(o => `<button class="bagit ${o.last ? 'bagfx' : ''}" data-tp="${o.id}">${o.ic}<span class="grow"><b>${o.n}</b><small>${o.d}</small></span><i>›</i></button>`).join('')}</div>`);
+  if (theme && typeof themeSheet === 'function') themeSheet(theme);
   body.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { closeModal(); go(b.dataset.tp); });
 }
 { const _sc = window.startClean; window.startClean = function (...a) {
   if (window._cleanTool !== undefined && window._cleanTool !== null) return _sc.apply(this, a);
   const tools = [['schwamm', 'Schwamm', 'Handarbeit: gründlich rubbeln, dauert eine Weile.', 'sponge', ['#ffcf3f', '#7ae0ff']], ['schlauch', 'Gartenschlauch', 'Gut doppelt so schnell, breiter Wasserstrahl.', 'hose', ITEM.schlauch.c], ['hochdruck', 'Hochdruckreiniger', 'Der Turbo: riesiger Strahl, in Sekunden sauber.', 'washer', ITEM.hochdruck.c]].filter(t => t[0] === 'schwamm' || has(t[0]));
   if (tools.length < 2 || !needAlive()) return _sc.apply(this, a);
-  toolPick('Womit baden?', tools.map(([id, n, d, spr, c]) => ({id, n: n + (id !== 'schwamm' && has('seife') ? ' + Seifenschaum' : ''), d, ic: ic(spr, c, 34), last: S.ui.lastClean === id})), id => { S.ui.lastClean = id; window._cleanTool = id; _sc.apply(this, a); window._cleanTool = null; });
+  toolPick('Womit baden?', tools.map(([id, n, d, spr, c]) => ({id, n: n + (id !== 'schwamm' && has('seife') ? ' + Seifenschaum' : ''), d, ic: ic(spr, c, 34), last: S.ui.lastClean === id})), id => { S.ui.lastClean = id; window._cleanTool = id; _sc.apply(this, a); window._cleanTool = null; }, 'bath');
 }; }
 { const _sp = window.startPoop; window.startPoop = function (...a) {
   const p = S.pet; if (!p || !p.poops || !p.poops.length || (!has('schaufel') && !has('spuelung') && !has('roboter'))) { window._noShovel = false; return _sp.apply(this, a); }
@@ -194,7 +195,7 @@ function toolPick(title, opts, go) {
     if (id === 'roboter') { const left = (p.lastRobot || 0) + 72e5 - now(); if (left > 0) { sfx('no'); return toast(`Der Roboter lädt noch ${Math.ceil(left / 6e4)} Min.`); } const n = p.poops.length; window._robotRun = now(); p.lastRobot = now(); sfx('scrub'); S.ui.tab = 'pet'; renderView();
       setTimeout(() => { S.stats.poops = (S.stats.poops || 0) + n; p.poops = []; careXP(1); track('poop', {n, tool: 'roboter'}); anim = {type: 'happy', t0: now()}; save(); renderView(); toast(`Putz-Roboter: ${n} Häufchen weg!`); }, 1500); return; }
     if (id === 'spuelung') { const n = p.poops.length; S.ui.tab = 'pet'; renderView(); flush(); setTimeout(() => { careXP(1); track('poop', {n, tool: 'spuelung'}); anim = {type: 'happy', t0: now()}; save(); renderView(); toast(`Turbo-Spülung: ${n} Häufchen weggespült!`); }, 1300); return; } // die Welle selbst spült die Häufchen weg
-    _sp.apply(this, a); });
+    _sp.apply(this, a); }, 'klo');
 }; }
 // Roboter reagiert zeitnah (nicht erst beim nächsten 10-Minuten-Schritt der Simulation)
 setInterval(() => { try { const p = S && S.pet; if (!p || p.dead || p.stage === 0 || S.petPause || !has('roboter') || !p.poops.length || now() - (p.lastRobot || 0) <= 72e5 || document.hidden) return;

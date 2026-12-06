@@ -180,8 +180,10 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `45-arena-moves.js` | ARENA-RUNDENKAMPF Daten (Update 5): Status (`RK_STATUS`), Fähigkeiten je Rasse (`RK_MOVES`), Boss-Sets je Gegner-Aussehen (`RK_BOSS`), Item-Regeln (`RK_TOY_FX`, `RK_SPECIAL_FX`) |
 | `45-arena-rundenkampf.js` | ARENA-RUNDENKAMPF Logik (Update 5): Werte aus Eigenschaften, Runden/Status/Items/Boss-Phasen, Finale mit Freunden (Kamehameha), Menü (`rkStart`, `rkStep`, `rkDraw`, `rkFx`) |
 | `46-pet-extras-deco.js` | DEKO |
+| `46-freunde-besuch.js` | FREUNDE EINLADEN (v3.363, D1/D2): `guestInvite`, `guestSend`, `guestsLeave` (Port), Zeichnen `drawGuests` mit Mimik `guestFace`, Register `GUEST_MOMENTS` (gemeinsame Momente), `guestTap`, Freundebuch-Knopf `guestBtnHtml` |
 | `46-upgrades.js` | UPGRADES: 8 neue Upgrades (Pinnwand, Glöckchen, Serien-Schild, Tagebuch-Feder, Sprüche-Buch, Album-Deluxe, Kletterseil, Jukebox) mit Bildern; `upgUse` zählt Wirkung und meldet sie (`S.upgUse`) |
 | `50-quest-calendar-diary-stats.js` | QUEST-KALENDER (Planer + Rückblick) |
+| `50-tagebuch-seiten.js` | Tagebuch: Blättern nach Woche/Monat, Springen, Wischen (G3), mehrere Bilder je Eintrag `phx` (G4), `diaryOpen()` für Ruhe beim Schreiben (G2) – v3.366 |
 | `51-steps-health.js` | SCHRITTZÄHLER (Health Connect) |
 | `52-garden-case-prints.js` | PIXEL-GARTEN |
 | `53-life-calendar.js` | LEBENS-KALENDER (Quests + Tagebuch + Stimmung + Schritte + Arena) |
@@ -191,8 +193,9 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `55-photo-pixelfx.js` | PIXEL-STIL FÜR FOTOS (Tagebuch) |
 | `56-polaroid-data.js` | (Bilddaten seit v3.312 in `src/data/polaroid-obst.json`) v3.182 Polaroid „Mich juckt's“: Obst-Fotos von Andi (Banane, Pfirsich, Birne – je mit einem Haar). Zugeschnitten auf den Fotoinhalt, |
 | `60-focus-snake.js` | FOKUS-MODUS: DAS MONSTER LERNT (Snake ist seit v3.313 in `85-spiele-snake-lcd.js`) |
+| `61-ausdauer.js` | AUSDAUER (v3.359): Wert 0–100 aus der Quest-Historie berechnet (`stamCalc`: Fitness +2 max 3/Tag, andere +0,5 max +2/Tag, Training +1/Tag, Wochenziel 15 Quests +5, Tag ohne Quest −1), `stamWalkMs` verlängert den Ausflug um bis zu 60 Minuten, Anzeige `stamHtml` |
 | `61-kampfschule.js` | KAMPFSCHULE (v3.355): 22 Attacken in 9 Kategorien (`ATK_CATS`, `ATK_NAMES`), Stufen 0–3 in `p.atk`, Merkspiel mit wachsenden Codes (`atkCode`), Bühne `ksStage`, Freigabe draußen `atkOutOk`, Kampf-Trank `atkPotion` |
-| `61-training-cuddle.js` | ERZIEHEN: ALLTAG (v3.286, Momente neu v3.354), Fenster `discModal` (Kampfschule zuerst), KUSCHELN mit Lieblingsstelle |
+| `61-training-cuddle.js` | DOJO (früher Erziehen): ALLTAG 1×/Woche (v3.286, Momente neu v3.354, Antworten je Moment v3.357), Fenster `discModal` (Reiter „Attacken lernen“ zuerst), Kraftzirkel/Yoga (v3.359), KUSCHELN mit Lieblingsstelle |
 | `62-speech-daily-scenes.js` | SPRECHBLASEN: DAS MONSTER REDET |
 | `62-sprueche.js` | SPRÜCHE: zusätzliche Sprüche je Anlass und Wesen, Auswahl mit Gedächtnis (`sayPick`, `S.sayMem`), Platzhalter `{name}`/`{pet}` (`sayFill`), Gesprächigkeit (`TALK_LVL`), neue Anlässe (`sayContexts`, `sayQuestKey`) |
 | `63-lock-finance-weather-misc.js` | TAGEBUCH-SPERRE (Fingerabdruck / Gesicht / Geräte-PIN) |
@@ -211,6 +214,7 @@ Beispiel: `src/js/78-wesen-fuchs-robo.js` (Fuchs, Roboter) und `78-wesen-urzeit-
 | `65-welt-zerstoerung-parts.js` | ZERSTÖRUNG: Schadensgedächtnis – Teile (`czPartOfRec/El/Piece`, `czParts`, `czDamaged`, `czPartFor`), Schnitt `czSlice`, `czCut`, `czCutV`, Zertrümmern `czShatter`; v3.274 Material-Reaktion je Schnitt `czMatOnCut` (Funken, Fasern, Glas springt weiter); v3.276 echte Oberkante `czTopAt`/`czTopSpan` |
 | `65-welt-zerstoerung-actions.js` | ZERSTÖRUNG: die 19 Aktionen `CZ_DO` (`messer` … `splitter`, je `{ dur, start, step, draw? }`), Zauber-Strahl `czCast`, WILD-Extraknall `czExtraBoom`, Explosion `czBoom` |
 | `65-welt-zerstoerung-lernen.js` | Vier Lern-Attacken für draußen (v3.355): `heilregen`, `aura`, `flammenwand`, `dornen`, Helfer `czHealAround`; trägt sie in `CZ_ACTS`/`CZ_NAMES` ein |
+| `65-welt-zerstoerung-spielzeug.js` | Shop-Wurf und Spielzeug-Ziel (v3.360, C1/C2): `shopwurf` wirft Shop-Spielzeug echt hinaus (vorübergehend, `t.tmp`, `czShopToySweep`), sonst nur das Bild; `spielzeugkick` zertrümmert Spielzeug draußen, es kommt nach `CZ_TOY_BACK` heil zurück |
 | `65-welt-zerstoerung-draw.js` | ZERSTÖRUNG: Zeichnen & Beben – `czDraw` (Ebenen `under`/`over`), Werkzeuge (`czKnife`, `czBlade`, `czBucket`, `czOrb`, `czBeam`, `czBolt`, `czFlame`, `czVine`, `czWhirlDraw`), Materialseite/Glut `czDepthDraw`, Laser-Spuren `#czburn` (`czBurnDraw`), Glas-Sprünge `#czglass` (`czGlassDraw`, `czStarDraw`), `czPieceShadow`, `czPetFilter`, Beben `czQuakeInit/Flash/Update`, `czRewindFx`; v3.276 Eis (`czIceAdd/Frost/Burst/Step/Draw`), Ranken-Lebenszyklus (`CZ_VINE`, `czVineStep`), Wasser-Zeichnung auf schräger Kante |
 | `65-welt-zerstoerung-physik.js` | v3.270: BRUCHSTÜCK-PHYSIK – Starrkörper mit echter Form: `czPiecePhys` (bewegtes Stück: Schwerpunkt/Trägheit aus dem Polygon, Ecken und Auflage-Kanten stoßen auf Boden, Stehflächen, Elemente, liegende Stücke; Aufprall mit Drehimpuls, Reibung, Abprall nach Material, Wände), `czRestCheck` (liegendes Stück: Auflage weg → fällt wieder), Material `czMaterial`/`CZ_MTL`, Schwerkraft `CZ_G`; Aufruf aus `czWorld` |
 | `65-welt-spielzeug-art.js` | (seit v3.312 nur noch die Hülle, Daten in `src/data/spielzeug-art.json` und `fx-art.json`) v3.257: Spielzeug-Grafiken (`OT_ART`, data-URLs) – erzeugt von `scripts/spielzeug-bilder.js` aus `assets/toys/*.svg` (Fußball als PNG) und `assets/fx/*.png` (`FX_ART`, z. B. Fallschirm), nicht von Hand ändern |
@@ -306,6 +310,7 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `30-v2-components.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
 | `40-game-world.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
 | `50-v3-additions.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
+| `51-tagebuch-seiten.css` | Tagebuch im Vollbild (`.sheet.dfull`), Blätterleiste, Bildergitter – v3.366 |
 | `57-polaroid.css` | Polaroid-Foto |
 | `60-quest-hud.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
 | `61-repeat-skip.css` | Grundstile / ältere Bereiche (siehe Kommentar am Dateianfang) |
@@ -322,6 +327,7 @@ Die Stylesheets werden in Dateinamen-Reihenfolge verklebt. Bisher nicht einzeln 
 | `68-geraet-design.css` | Gerät & Design (v3.348): klappbare Bereiche `.dsfold`, eigene Fotos `.dspbg`, Shop-Bereiche als kleine Knöpfe je Obergruppe `.shopcats/.shopcat/.shopcc` (v3.349), Hinweis-Karte `.shopds` |
 | `67-pxy-politur.css` | PXY-Feinschliff Welle 4 (v3.351): eine gemeinsame Breite im Pixel-Reiter, moderne Hinweis-Punkte an CDs und Pflege-Knöpfen, Aufräumen-Knopf, Update-Funktionen-Kopf, lesbare Display-Blasen, dicke Pflege-Knöpfe wie das Steuerkreuz, Infozeile Entwicklung. Lädt nach `67-pxy-look/-modus` (Name bewusst so gewählt). |
 | `68-einrichtung.css` | Welle 2 (v3.349): Aussehen-Reiter `.looktabs.lt3`, Muster-Leiste `.lkpat/.lkp/.lkpi`, Farbkasten vor dem Pfeil (`.lkfold`), Einrichtung/Onboarding `.obsheet/.obpro/.oblist/.obrow/.obsw`, Ei-Raster `.eggpick2`, Profil `.pfgrid/.pfsleep`, Quest-Raster `.sqgrid/.sqcat/.sqlist` |
+| `66-ruhe-hinter-fenstern.css` | Welle 8 K1 (v3.367): hinter offenem Fenster (`body.mopen`) pausieren alle Dauer-Animationen von Ansicht und Leiste |
 | `66-holzpferd.css` | Holzpferd (v3.335): `.hrs` (Wippen, Wegspringen `.hop`, Fund `.got`), still bei reduzierter Bewegung |
 | `69-retro-pc-logbuch.css` | Logbuch (v3.333): `.logm-wrap`, `.loglist`, `.logrow`, Bericht-Karte `.logbuild`; v3.334 Desktop-Karte `.rbuild` |
 | `69-retro-pc-updater.css` | Updater + Update-Szenen (v3.325): `#rpc.updbusy`, `#updskip`, rotes `!` (`.rdue`), Updater-Schirm `.updm`, Diskette am Laufwerk `.upddisk`, Laufwerkslampe, Schoner-Szene `.updsv`, Wiedergabe `.reprow`, Kopf-Hinweis `.updfndue` |

@@ -51,7 +51,7 @@ test('A3: 22 Attacken in 9 Kategorien, jede mit mindestens zwei, alle draußen v
   assert.equal(J(a, `ATK_CATS.reduce((n, c) => n + c.L.length, 0)`), 22);
   assert.equal(J(a, `ATK_CATS.every(c => c.L.length >= 2)`), true);
   assert.deepEqual(J(a, `ATK_CATS.flatMap(c => c.L).filter(id => !CZ_DO[id] || !CZ_ACTS.includes(id) || !ATK_NAMES[id])`), []);
-  assert.deepEqual(J(a, `CZ_ACTS.filter(id => !atkIsLearnable(id)).sort()`), ['bilder', 'buchstaben', 'farbe', 'funken', 'kratzer', 'kritzel', 'pixelstaub', 'sanft', 'schraube']);
+  assert.deepEqual(J(a, `CZ_ACTS.filter(id => !atkIsLearnable(id)).sort()`), ['bilder', 'buchstaben', 'farbe', 'funken', 'kratzer', 'kritzel', 'pixelstaub', 'sanft', 'schraube', 'shopwurf', 'spielzeugkick']);   // v3.360: Shop-Wurf und Spielzeug-Kick sind frei (wie Bilder klauen)
 });
 
 test('A3: draußen nur gelernte Attacken mit offenem Port, freie immer', async () => {

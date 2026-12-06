@@ -1,0 +1,30 @@
+/* v3.366 Welle 7: Tagebuch im Vollbild (G1), Blättern (G3), mehrere Bilder (G4) */
+#mod .sheet.dfull{width:100%;max-width:none;height:100dvh;height:100vh;height:100dvh;max-height:none;border:none;padding:0 calc(12px + env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));animation:dfullin .16s steps(3)}
+@keyframes dfullin{from{opacity:.4}to{opacity:1}}
+#mod .sheet.dfull>h2,#mod .sheet.dfull>#mbody{max-width:720px;margin-left:auto;margin-right:auto}
+#mod .sheet.dfull>h2{position:sticky;top:0;z-index:4;padding:calc(10px + env(safe-area-inset-top,0px)) 0 8px;background:var(--panel)}
+#mod .sheet.dfull.dsheet>h2{background:#2a1a4e}
+#mod .sheet.dfull>h2 .x{min-width:44px;min-height:44px}
+/* G3: Blätterleiste */
+.dpager{display:flex;align-items:center;gap:8px;margin:10px 0 4px}
+.dpager .dpgbtn{min-width:44px;min-height:44px;font-size:18px;flex:none}
+.dpager .dpgbtn[disabled]{opacity:.35}
+.dpgmid{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.dpglbl{font-family:var(--pf);font-size:10px;line-height:1.3;text-align:center}
+.dpgtools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.dpgmode{display:inline-flex;border:2px solid currentColor;border-radius:6px;overflow:hidden}
+.dpgmode button{min-height:44px;padding:0 12px;font:inherit;font-size:16px;background:transparent;color:inherit;border:none}
+.dpgmode button.on{background:#ffe9b8;color:#2a1a4e}
+.dpgjump{display:inline-flex;align-items:center;gap:6px;font-size:16px}
+.dpgjump input{min-height:44px;font:inherit;font-size:16px;border:2px solid #000;border-radius:6px;padding:0 6px}
+.dpgbody{touch-action:pan-y;min-height:40vh}
+.dpgempty{text-align:center;opacity:.85;margin:28px 8px}
+/* G4: mehrere Bilder */
+.dphx{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:4px 0}
+.dphx .dphoto.sm{max-width:none;width:100%;aspect-ratio:1;object-fit:cover;margin:0}
+.dphrow{align-items:center}
+.dphxed{position:relative;display:inline-block}
+.dphxed .dico{position:absolute;top:-10px;right:-10px;min-width:44px;min-height:44px;padding:0;background:transparent;border:none;display:flex;align-items:flex-start;justify-content:flex-end}
+.dphxed .dico span{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#1a1030;border:2px solid #000;font-size:12px;line-height:1;box-shadow:1px 1px 0 #000}
+@media (orientation:landscape) and (max-height:520px){#mod .sheet.dfull>h2{padding-top:calc(4px + env(safe-area-inset-top,0px))}.dpager{margin-top:4px}}
+@media (prefers-reduced-motion:reduce){#mod .sheet.dfull{animation:none}}

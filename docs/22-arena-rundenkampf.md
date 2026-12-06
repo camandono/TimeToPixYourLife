@@ -21,3 +21,8 @@ Gegner: Sucht-Gegner 200 HP (+25 je Stufe `tier`), Gewohnheits-Bosse `maxHp` (60
 - Neuer Gegner: `RK_BOSS[look]` mit 4 Fähigkeiten (sonst `_default`).
 - Neuer Status: `RK_STATUS[id]` (`dot`, `heal`, `out`, `inn`, `fail`, `self`, `skip`, `dodge`).
 - Neues Item mit Kampfwirkung: Spezial-Items in `RK_SPECIAL_FX`, Spielzeug in `RK_TOY_FX`/`RK_TOY_RACE`; Essen wird automatisch aus `eff` abgeleitet (`rkFoodFx`).
+
+## Sammelauftrag (v3.354–v3.358)
+- **Attacken lernen im Dojo (v3.355):** Attacken haben Stufen 0–3 (`S.pet.atk`), geübt wird mit einem Merkspiel; Versuche je Tag in `S.pet.atkDay`.
+- **Kampf-Set (v3.356):** 4 Set-Plätze (`S.pet.rkSet`) wie bei den Boss-Sets, dazu immer der Rempler. Kategorien frei wählbar.
+- **Trainingspuppe (v3.358, Andi):** immer wählbar (`foe.dummy`). Greift nicht an, kann nicht verlieren (wird bei 20 % neu gestopft), gibt keine Belohnung, jederzeit verlassen.

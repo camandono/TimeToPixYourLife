@@ -107,6 +107,50 @@
 
 Branch `claude/project-thread-c68r4p` von main (v3.346). Ausgangslage: `npm run verify` 663/663 grün.
 
+### v3.368 – Doku-Abgleich
+
+Suche nach veralteten Begriffen (Erziehen, Sanduhr, alte Wesen-Namen, alter Repo-Name) und nach neuen Systemen ohne Doku (Dojo, Ausdauer, Freunde, Tagebuch-Seiten, PXY-Wechsel, Zerstörung Shop/Spielzeug, Ruhe hinter Fenstern). Alte Wesen-Namen: keine Treffer mehr. Konzept- und Archiv-Dateien (11, 13, archiv/) bleiben als Historie unverändert.
+
+### v3.367 – K1 Flackern und Grafikfehler (Welle 8)
+
+Messskripte (Playwright + CDP-Screencast) zählten je Fenster Display-Bilder, Animationen, Neubauten und Layout-Verschiebungen. Fünf Funde, alle behoben (B-009). Neue Funktionen `lcdCalm`, `previewStill` (39-vorrang.js), `renderViewSoft` (42-render-shell.js), `horseRecheck` (66-holzpferd.js), neue CSS-Datei `66-ruhe-hinter-fenstern.css`.
+
+### v3.366 – Tagebuch: Vollbild, Ruhe, Blättern, mehrere Bilder (Welle 7)
+
+Neue Dateien `50-tagebuch-seiten.js` (diaryPg, diaryPageRange, diaryPagerHtml/Bind, diaryPageGo, diaryPhx, diaryRawPhotos, diaryOpen) und `51-tagebuch-seiten.css`. `diaryLimit`/#dmore entfernt. openModal entfernt `dfull` beim nächsten Fenster. Kein neues Spielstand-Feld mit Migration: `phx` ist optional (docs/04).
+
+### v3.365 – Besuche und CD-Anlauf
+
+`visitAllowed` (`VISIT_GAP`, `S.visitLast`), `VISIT_CHANCE` 1,5 % je 15-s-Takt. `drawVisitor` gibt an `visitorDraw` (46-freunde-besuch.js) ab: `visitorX` (herein/hinaus), Mimik `guestFace`, Momente über `guestMomentTick(t, 1, _vs)`. `guestLine` ersetzt unbekannte Arten. CSS: `pxycdup` (Parabel per cubic-bezier, endet bei 1134°) und `pxycdfast` (ab 54°, 0,5 s).
+
+### v3.364 – PXY-Wechsel und Dojo-Symbol
+
+`pxyPetPixels()` zeichnet das Pixelmon mit `drawPetCached` an `p.x`/Boden auf eine 80×64-Leinwand (LCD-Raster); Hoch- und Herunterfahren nutzen diese Pixel statt einer zentrierten Vorschau. `pxyPetHoldSet` blendet das Pixelmon im `render` aus (`pxyPetHidden`) und hält es an (`pxyPetHold`). `pxyNeedHome(next)` in `pxyModeSet`/`pxyModeExit` ruft `walkClose('pxy')` und startet den Wechsel nach der Heimkehr. `walkStart` wartet, solange `pxySwitching()`. Neues Sprite `gi`, PXI-Linie `gi`, LCD-Menü-Glyphe `disc`, `NEED_ICON.disc`.
+
+### v3.363 – Freunde einladen
+
+Neue Datei `46-freunde-besuch.js` (`guestInvite`, `guestSend`, `guestsLeave`, `drawGuests`, `guestFace`, `guestMomentTick`, Register `GUEST_MOMENTS`, `guestTap`, `guestBtnHtml`/`guestBind`). Migration 13 (`S.guests`, `S.guestFun`). Hooks: `render` (34-lcd) zeichnet Gäste nach `drawVisitor`, `onLcdDown` fragt `guestTap`, `walkStart` ruft `guestsLeave('port')`, `maybeVisitor` pausiert bei Gästen, `friendsModal` zeigt die Knöpfe.
+
+### v3.362 – Schild und Port-Eintritt
+
+`walkBtnDraw` zeichnet das Schild (`WALK_BTN` 13×16, Mitte x 40), Füllstand = verstrichene Zeit, Farbzonen je Drittel. `walkLcdTap` ruft `walkRecallTap` (Doppeltipp-Fenster `WALK_DBL` 340 ms, sonst `walkRecallAsk`). `walkRoomTick` zeichnet das Pixelmon über `front()` nach dem Port und clippt die zweite Sog-Hälfte auf die Port-Öffnung. PXY-Stil für `.sheet[data-nm=bath|klo]` in `67-pxy-look.css`.
+
+### v3.361 – PXY-Pflegeleisten
+
+`67-pxy-look.css`: `.cleanpanel`/`.poopanel` unter `body.pxypet` neu gestaltet (der helle Innenkasten aus `40-game-world.css` blieb sonst stehen). Klo-Leiste hat die Klasse `poopanel`. `toolPick(title, opts, go, theme)` ruft `themeSheet('bath'|'klo')`. `.bagit b` nutzt `var(--rf, var(--pf))`, weil `--rf` nur in `.sheet.rd` gesetzt ist. `pxyModeBar()` steht in `viewPet` jetzt vor `weakBanner/banners`.
+
+### v3.360 – Shop-Wurf und Spielzeug-Ziel
+
+Neue Datei `65-welt-zerstoerung-spielzeug.js` mit `CZ_DO.shopwurf` und `CZ_DO.spielzeugkick`. Shop-Spielzeug läuft über `outToyAdd` mit `tmp: 1`; `outToys()` filtert es, sobald `czShopToyKeep()` falsch ist, `czShopToySweep()` (alle 2 s aus `otFrame`) räumt die Leinwände mit einer Wolke weg. Zertrümmern setzt `q.brk` (Leinwand unsichtbar) und `q.realT0` (Funkeln beim Wiederkommen). `czPickAct` gewichtet `shopwurf` im Shop ×3 und `spielzeugkick` bei Spielzeug draußen ×2.
+
+### v3.359 – Ausdauer
+
+Neue Datei `61-ausdauer.js` (`stamCalc`, `stamWalkMs`, `stamTrainDone`, `stamHtml`). `stamCalc` rechnet höchstens 150 Tage aus `h.rew[Tag].n` und `S.stamina.tr` nach und merkt sich das Ergebnis, bis sich Tag, Quest-Zähler oder Trainingstage ändern. `walkStart` nutzt `stamWalkMs()`. `EXERCISES` hat nur noch `kraft` und `yoga`, `kzMode(i)` legt die Takte fest.
+
+### v3.358 – Trainingspuppe
+
+`AK_DUMMY` (look `dummy`, neu in `buildFoe`), wird in `akOpen` an die Liste gehängt. `rkIsBoss` ist für die Puppe immer falsch, `rkChoose` lässt den Gegnerzug weg, `rkAdvance` füllt die Puppe unter 20 % wieder auf, `rkRender` zeigt einen Zurück-Knopf. Gewohnheits-HP bleiben unberührt (`rnd: true`).
+
 ### v3.357 – Dojo und Alltag pro Woche
 
 `MANNERS` mit `g` (schöner Moment) und `o: [{t, ok, r}]`; `mannersToday` ersetzt durch `mannersWeek` (Woche ab Montag `mnWeek`, fester Tag und Moment je Woche per `mnHash`, Verlauf `recent`), `mannersDue`, `mnOpts` (feste Mischung je Woche). Alter Stand (`manners.day/done`) wird beim ersten Aufruf auf die Woche umgestellt, Zähler bleiben. `DISC_ACTS` und `MN_GOOD` entfallen. Titel `Dojo` (Bereich pixel, Thema disc bleibt über `discModal`).

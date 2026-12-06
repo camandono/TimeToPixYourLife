@@ -32,7 +32,8 @@ const SFX_SOFT = new Set(['sel', 'ok', 'no', 'coin', 'eat', 'pong', 'page', 'pet
 const SFX_QUIET_OK = new Set(['quest', 'evolve', 'hatch', 'death', 'call']);   // in der Ruhezone erlaubt (Abhaken leise, seltene Ereignisse)
 const QUIET_SEL = '#mod textarea, #mod input:not([type]), #mod input[type=text], #mod input[type=search], #mod input[type=number], #mod input[type=date], #mod input[type=time], #mod [contenteditable="true"]';
 function soundQuiet() {
-  try { if (!S || !S.settings || S.settings.quietEdit === false) return false; return !!(S.ui && S.ui.tab === 'quests') || !!document.querySelector(QUIET_SEL); }
+  try { if (typeof diaryOpen === 'function' && diaryOpen()) return true;   /* v3.366 (G2): Tagebuch offen = Ruhe, unabhängig von quietEdit */
+    if (!S || !S.settings || S.settings.quietEdit === false) return false; return !!(S.ui && S.ui.tab === 'quests') || !!document.querySelector(QUIET_SEL); }
   catch (e) { logErr('31:quiet', e); return false; }
 }
 function quietBuzz(ms) { if (S.settings.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { logErr('31:buzz', e); } }

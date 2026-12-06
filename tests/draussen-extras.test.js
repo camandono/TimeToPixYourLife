@@ -32,9 +32,9 @@ test('Spielzeug zuwerfen: draußen statt Zimmer, verschwindet beim Reiterwechsel
   assert.match(X, /S\.ui\.tab !== tab \|\| now\(\) - t0 > 25000/); assert.match(X, /WALK_EXTRA\.spielzeug = \{ w: 0/);
   assert.match(X, /function walkToyEffect\(id\)/); assert.doesNotMatch(X, /window\.useToy = /);
 });
-test('Magisches Tor (v3.257 statt Tür): Pixel-Tor im Zimmer, Sanduhr/Tor zum Zurückrufen; Golf: echtes Loch ohne Fahne', () => {
-  assert.match(A, /const WALK_BTN = \{ x: 54, y: 31, w: 6, h: 12 \};/); assert.match(A, /walkPortalDraw\(ctx, open, t \+ performance\.now\(\) \/ 1000\);/); assert.match(A, /walkRoomPetAt\(ctx, p, q\.mx, q\.my, q\.sc, q\.al, q\.rot/);
-  assert.match(A, /onBtn \|\| onDoor\)\) \{ S\.ui\.walkTap/);
+test('Magisches Tor (v3.257 statt Tür): Pixel-Tor im Zimmer, Schild/Tor zum Zurückrufen (v3.362); Golf: echtes Loch ohne Fahne', () => {
+  assert.match(A, /const WALK_BTN = \{ x: 33, y: 22, w: 15, h: 16 \};/); assert.match(A, /walkPortalDraw\(ctx, open, t \+ performance\.now\(\) \/ 1000\);/); assert.match(A, /walkRoomPetAt\(ctx, p, q\.mx, q\.my, q\.sc, q\.al, q\.rot/);
+  assert.match(A, /onBtn \|\| onDoor\)\) \{ walkRecallTap\(\); return true; \}/);
   assert.match(A, /function walkHoleDraw\(c, x, y, rx, ry, b, glow\)/); assert.doesNotMatch(A.slice(A.indexOf('function walkGolfDraw'), A.indexOf('/* ---------- Enterhaken:')), /ff3d6d|Fähnchen/);
 });
 test('v3.229: Spielzeug bleibt draußen liegen, Physik, Antippen, Aufräumen am Gerät', () => {

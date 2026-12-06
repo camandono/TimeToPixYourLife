@@ -9,7 +9,7 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'src/js/50-quest-calendar
 function card(e) {
   const a = src.indexOf('const DIARY_PAPERS'), b = src.indexOf('function diaryDayBlock');
   const ctx = { S: { photos: [], pet: null }, MOODS: [['Super', '#0f0', ':)']], esc: s => String(s), pad: n => String(n).padStart(2, '0'), batt: () => '', icPet: () => '' };
-  vm.createContext(ctx); vm.runInContext('const diaryPhoto = () => null;\n' + src.slice(a, b) + '\n;this.diaryCard = diaryCard; this.P = DIARY_PAPERS; this.ST = DIARY_STICKERS;', ctx);
+  vm.createContext(ctx); vm.runInContext('const diaryPhoto = () => null; const diaryPhx = () => [];\n' + src.slice(a, b) + '\n;this.diaryCard = diaryCard; this.P = DIARY_PAPERS; this.ST = DIARY_STICKERS;', ctx);
   return { html: ctx.diaryCard(Object.assign({ id: 'x', t: 0, d: '2026-11-29', text: 'Hallo' }, e)), P: ctx.P, ST: ctx.ST };
 }
 

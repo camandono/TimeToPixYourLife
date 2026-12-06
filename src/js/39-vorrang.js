@@ -31,7 +31,7 @@ const VR_INPUT_QUIET = 4000;
 const VR_MORNING_OFF = ['effect', 'polaroid'];
 let _vrInput = 0;
 /** v3.257: Ist die App gerade von einem Vollbild verdeckt (Retro-PC) oder verborgen? Dann braucht niemand Animationen im Hintergrund. */
-function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov')));   /* v3.261: auch hinter dem Arena-Kampf */ }
+function screenCovered() { const b = typeof document !== 'undefined' && document.body; return !!(b && (document.hidden || b.classList.contains('rpcopen') || b.classList.contains('pxyopen') || b.classList.contains('dpxopen') || b.classList.contains('SS3dTextActive') || !!document.getElementById('akov') || (typeof diaryOpen === 'function' && diaryOpen())));   /* v3.366 (G2): Tagebuch im Vollbild */   /* v3.261: auch hinter dem Arena-Kampf */ }
 
 /* Welche Abläufe laufen gerade? → [{ who, rank }] (ohne Doppelte) */
 function vrActive() {
@@ -99,3 +99,16 @@ function vrEditing() { try { const a = document.activeElement; if (a && a.matche
 function vrUserBusy(ms = VR_BUSY_MS) { return Date.now() - _vrInput < ms || vrEditing(); }
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, e => { if (e && e.target && e.target.closest && e.target.closest('#btlpad')) return; vrInput(ev); }, { passive: true, capture: true }));   // v3.298: Tasten des Battle Controllers zählen nicht als „Nutzer arbeitet“
 document.addEventListener('scroll', () => vrInput('scroll'), { passive: true, capture: true });   // capture: auch Scrollen in Fenstern/Listen
+
+/* v3.367 (Welle 8, K1): Ruhe hinter Fenstern. Solange ein Fenster offen ist (body.mopen), steht das Display dahinter still
+   und CSS-Animationen der Ansicht pausieren (66-ruhe-hinter-fenstern.css). Gemessen: hinter jedem Fenster liefen das Display mit
+   ~8 Bildern/s plus 9–15 Dauer-Animationen weiter – zusammen mit einer Vorschau im Fenster wirkte das unruhig.
+   Spiel-Logik läuft normal weiter; nur das Zeichnen pausiert. Ausnahme: Fenster mit data-lcdlive (zeigen bewusst das echte Display). */
+function lcdCalm() {
+  try { const b = typeof document !== 'undefined' && document.body; if (!b || !b.classList.contains('mopen')) return false; return !document.querySelector('#modalRoot [data-lcdlive]'); }
+  catch (e) { logErr('39:calm', e); return false; }
+}
+/* v3.367 K1: Fenster-Vorschauen (Aussehen, Anprobe) laufen nur, wenn Bewegung erwünscht ist; sonst bleibt das erste Bild stehen. */
+function previewStill() {
+  try { return typeof pfxReduced === 'function' && pfxReduced(); } catch (e) { logErr('39:still', e); return false; }
+}
